@@ -1,0 +1,190 @@
+In late 2019, one of the brightest stars in the night sky began to fade. By February, it had lost more than two-thirds of its light.
+People wondered if Betelgeuse was about to explode.
+It wasn't.
+Betelgeuse is a red supergiant so big that more than four hundred million Suns could fit inside.
+Hubble saw a huge burst of hot gas leave its surface. Out in space, it most likely cooled into a cloud of dust that blocked part of the star.
+By April 2020, it was back to normal.
+And that dimming did not really happen in 2019. Betelgeuse is so far away that its light takes hundreds of years to reach us.
+But the star had a second mystery: a slow brightness cycle, about six years long, that puzzled astronomers.
+For about a century, some suspected a hidden companion star.
+In 2024, a team led by a NASA scientist caught a likely glimpse of a faint star, right where it was predicted, hugging the edge of the giant.
+They named it Siwarha, which means her bracelet.
+In 2026, astronomers using Hubble and telescopes on the ground reported its wake.
+Siwarha orbits so close that it plows through Betelgeuse's outer atmosphere, like a boat through water.
+That may finally explain the six-year cycle.
+So will Betelgeuse explode? One day, yes. But one detailed study puts that around a hundred thousand years away.
+And when it does, it will be too far away to harm us.
+Telescopes get their next good look at Siwarha in November 2027.
+
+---
+SOURCES (for approval — every claim in the script, with the number behind it)
+
+Sources, read on 2026-11-25 through the Firecrawl scraper:
+- NASA20: NASA/Hubble, "Hubble Finds that Betelgeuse's Mysterious Dimming Is Due
+  to a Traumatic Outburst" (13 Aug 2020),
+  science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/
+  — reporting Dupree et al. 2020, The Astrophysical Journal 899:68,
+  doi:10.3847/1538-4357/aba516 (the paper itself not read here).
+- M21: Montargès et al., "A dusty veil shading Betelgeuse during its Great
+  Dimming", Nature 594, 365-368 (2021), doi:10.1038/s41586-021-03546-8
+  (abstract and Nature summary read).
+- NASA25: NASA Ames, "NASA Scientist Finds Predicted Companion Star to
+  Betelgeuse" (23 Jul 2025),
+  www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/
+  — reporting Howell et al. 2025, "The Probable Direct-imaging Detection of
+  the Stellar Companion to Betelgeuse", The Astrophysical Journal Letters
+  988:L47, doi:10.3847/2041-8213/adeaaf (abstract read by the A7 pass; NASA's
+  page headlines it as a "Discovery").
+- NASA26: NASA/Hubble, "NASA Hubble Helps Detect 'Wake' of Betelgeuse's Elusive
+  Companion Star" (5 Jan 2026),
+  science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/
+  — reporting Dupree et al. 2026, "Betelgeuse: Detection of the Expanding Wake
+  of the Companion Star", The Astrophysical Journal 998:50,
+  doi:10.3847/1538-4357/ae2ed5 (arXiv 2601.00470; the paper itself not read
+  here).
+- J20: Joyce et al., "Standing on the Shoulders of Giants: New Mass and Distance
+  Estimates for Betelgeuse...", The Astrophysical Journal 902:63 (2020),
+  doi:10.3847/1538-4357/abb8db; with the ANU release (15 Oct 2020),
+  www.anu.edu.au/news/all-news/supergiant-betelgeuse-smaller-closer-than-first-thought
+
+1. "In late 2019, one of the brightest stars in the night sky began to fade."
+   NASA25: Betelgeuse is "the 10th brightest star in our night sky". NASA20: the
+   Great Dimming "started in October 2019".
+
+2. "By February, it had lost more than two-thirds of its light."
+   NASA20: "By mid-February 2020, the monster star had lost more than
+   two-thirds of its brilliance." "Light" stands for brilliance (visible
+   brightness).
+
+3. "People wondered if Betelgeuse was about to explode."
+   ANU (J20): the drops in brightness "prompted speculation it could be about
+   to explode". NASA20: "Some astronomers think the sudden dimming may be a
+   pre-supernova event."
+
+4. "It wasn't."
+   It has not exploded, and the dimming is explained without one (claims 6-7).
+   ANU (J20): "It's burning helium in its core at the moment, which means it's
+   nowhere near exploding". NASA20, Dupree: "the chance of the star going
+   supernova anytime soon is pretty small."
+
+5. "Betelgeuse is a red supergiant so big that more than four hundred million
+   Suns could fit inside."
+   NASA26: "Betelgeuse is a red supergiant star so large that more than 400
+   million Suns could fit inside." Consistent with J20's radius of 750 solar
+   radii (750^3 = 4.2x10^8). Other estimates are larger (NASA20 says its
+   surface would reach past Jupiter's orbit); the script takes the smaller,
+   more recent figure, which is the narrower claim (A3).
+
+6. "Hubble saw a huge burst of hot gas leave its surface."
+   NASA20: Hubble observations show "an immense amount of hot material ejected
+   into space"; "superhot plasma unleashed from an upwelling of a large
+   convection cell"; "Hubble captured signs of dense, heated material moving
+   through the star's atmosphere in September, October, and November 2019".
+   "Hot gas" is the plain word for the hot plasma.
+
+7. "Out in space, it most likely cooled into a cloud of dust that blocked part
+   of the star."
+   NASA20: the dimming "was most likely caused by ... hot material ejected into
+   space, forming a dust cloud that blocked starlight"; the material "cooled
+   down enough to form dust"; the cloud "blocked light from about a quarter of
+   the star's surface". M21 (independent, VLT imaging): the southern hemisphere
+   was "ten times darker than usual", "owing to a cool patch on the photosphere
+   and associated dust formation". M21 also credits a cool patch, so the
+   script says "most likely" and "part of the star", and does not say the dust
+   was the only cause.
+
+8. "By April 2020, it was back to normal."
+   NASA20: "By April 2020, the star returned to normal brightness."
+
+9. "And that dimming did not really happen in 2019. Betelgeuse is so far away
+   that its light takes hundreds of years to reach us."
+   Distances disagree: J20 548 (+88/-49) light-years (ANU release: "a mere 530
+   light years"); NASA26 "roughly 650 light-years"; NASA20 "about 725
+   light-years", adding "which means the dimming would have happened around
+   the year 1300". Every estimate is several hundred light-years, so the
+   script gives no number (A3). "Did not really happen in 2019" = the light
+   that showed it left the star centuries earlier.
+
+10. "But the star had a second mystery: a slow brightness cycle, about six years
+    long, that puzzled astronomers."
+    NASA26: "Two distinct periods of variation in the star were especially
+    puzzling for scientists: a short 400-day cycle ... and the long, 2,100-day
+    secondary period." 2,100 days = 5.75 years; NASA26 itself says "every six
+    years, or about 2,100 days".
+
+11. "For about a century, some suspected a hidden companion star."
+    NASA25: "A century-old hypothesis that Betelgeuse ... is orbited by a very
+    close companion star"; fluctuations in its brightness and velocity "had
+    long presented clues that it may have a partner".
+
+12. "In 2024, a team led by a NASA scientist caught a likely glimpse of a faint
+    star, right where it was predicted, hugging the edge of the giant."
+    NASA25 (23 Jul 2025): a team "led by a scientist at NASA's Ames Research
+    Center"; "Howell's team detected the very faint companion star right where
+    it was predicted to be, orbiting very close to the outer edge of
+    Betelgeuse", using the Gemini North telescope and NASA's 'Alopeke speckle
+    camera. Year: the images were taken in 2024 (Howell 2025 abstract: a
+    "probable detection of a companion in 2024"; NASA's image file is dated
+    20241209); 2025 is when it was published. Certainty: the paper calls it
+    only a 1.5-sigma detection and "probable", and NASA26 calls it "a possible
+    detection", so the script says "a likely glimpse", not that it was seen
+    for certain (first A7 pass flagged "spotted" and "2025"). NASA26's "firm
+    evidence" comes in claim 14.
+
+13. "They named it Siwarha, which means her bracelet."
+    NASA25: "Howell's team named the orbiting companion 'Siwarha,' meaning 'her
+    bracelet.'" (Betelgeuse "derives from Arabic, meaning 'the hand of
+    al-Jawza''.)
+
+14. "In 2026, astronomers using Hubble and telescopes on the ground reported its
+    wake."
+    NASA26 (5 Jan 2026): "Using new observations from NASA's Hubble Space
+    Telescope and ground-based observatories, astronomers tracked the
+    influence of a recently discovered companion star, Siwarha", revealing "a
+    trail of dense gas"; "for the first time, they have firm evidence that a
+    companion is disrupting the atmosphere of this supergiant star." Year: the
+    paper was received 2025-11-18 and accepted 2025-12-16 (Crossref), posted
+    to arXiv 2026-01-01 and presented at AAS 247 on 5 Jan 2026; the light was
+    tracked "over nearly eight years". So 2026 is when it was reported, not
+    found, and the script says "reported" (second A7 pass flagged "found").
+
+15. "Siwarha orbits so close that it plows through Betelgeuse's outer
+    atmosphere, like a boat through water."
+    NASA26: the changes "show the effects of the previously unconfirmed
+    companion as it plows through the outer atmosphere of Betelgeuse"; the
+    companion "is so close to Betelgeuse that it is passing through the
+    extended outer atmosphere of the supergiant". The boat comparison is the
+    lead author's: Dupree, "It's a bit like a boat moving through water."
+
+16. "That may finally explain the six-year cycle."
+    NASA26: "Recent studies concluded that the long secondary period was best
+    explained by the presence of a low-mass companion"; the wake "appears just
+    after the companion crosses in front of Betelgeuse every six years, or
+    about 2,100 days, confirming theoretical models"; the finding "resolves one
+    of the biggest mysteries about the giant star". NASA25: the discovery "may
+    explain why other similar red supergiant stars undergo periodic changes in
+    their brightness on the scale of many years". The script keeps "may".
+
+17. "So will Betelgeuse explode? One day, yes."
+    NASA20: "The red supergiant is destined to end its life in a supernova
+    blast." NASA26: stars like this "eventually explode as supernovae".
+
+18. "But one detailed study puts that around a hundred thousand years away."
+    J20 / ANU: "We could be looking at around 100,000 years before an explosion
+    happens." Disagreement recorded: Saio, Nandal, Meynet & Ekström (2023,
+    MNRAS 526:2765, doi:10.1093/mnras/stad2949) argued from its pulsation
+    periods that Betelgeuse may be near the end of core carbon burning: carbon
+    runs out "likely in less than ~300 years", with core collapse "in a few
+    tens of years" after that. That reading is contested. Hence "one detailed
+    study", not "scientists say".
+
+19. "And when it does, it will be too far away to harm us."
+    ANU (J20): "Betelgeuse is still too far from Earth for the eventual
+    explosion to have significant impact here." "Harm us" stands for
+    "significant impact here".
+
+20. "Telescopes get their next good look at Siwarha in November 2027."
+    NASA25: "The companion star will again return to its greatest separation
+    from Betelgeuse in November 2027, a time when it will be easiest to
+    detect." NASA26: "astronomers are planning new observations for its next
+    emergence in 2027." "Telescopes" makes clear it is not a naked-eye event.
