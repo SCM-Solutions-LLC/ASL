@@ -2,7 +2,6 @@ import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { CAPTION } from "./fonts";
 import { GRS, Planet } from "./shorts/great-red-spot/planet";
-import { Betelgeuse as BetelgeuseStar } from "./shorts/betelgeuse";
 
 // Custom 9:16 thumbnails for the uploaded shorts, rendered with `npx remotion still thumb-<slug> --scale=2`
 // (2160x3840, YouTube's recommended Shorts size). Every picture is one the short already ships and
@@ -282,66 +281,30 @@ const CleopatraPyramid: React.FC = () => {
   );
 };
 
-// Betelgeuse: the short's own star, with Siwarha and its wake inside the outer atmosphere. The question
-// the short answers (no: one detailed study puts it ~100,000 years away), not a claim that it will.
-const BetelgeuseCover: React.FC = () => {
-  const [cx, cy, r] = [540, 1120, 300];
-  const orbit = 1.6 * r;
-  const th = (128 * Math.PI) / 180;
-  return (
-    <AbsoluteFill
+// Betelgeuse: a still of the short's own 3D star (public/img/betelgeuse-thumb-3d.jpg, own work), low in
+// the frame under the headline. The question the short answers (no: one detailed study puts it
+// ~100,000 years away), not a claim that it will.
+const BetelgeuseCover: React.FC = () => (
+  <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
+    <Img
+      src={staticFile("img/betelgeuse-thumb-3d.jpg")}
       style={{
-        background:
-          "radial-gradient(circle at 50% 60%, #1a0c10 0%, #04030a 70%)",
-        overflow: "hidden",
+        position: "absolute",
+        left: -90,
+        top: 260,
+        width: 1260,
+        height: 2240,
       }}
-    >
-      <BetelgeuseStar x={cx} y={cy} r={r} dark={0} dust={0} f={0} aura={1} />
-      <svg
-        width={1080}
-        height={1920}
-        style={{ position: "absolute", inset: 0 }}
-      >
-        {Array.from({ length: 26 }, (_, i) => {
-          const a = th + (i + 1) * 4.5 * (Math.PI / 180);
-          const rr = orbit + i * 4;
-          return (
-            <circle
-              key={i}
-              cx={cx + rr * Math.cos(a)}
-              cy={cy + rr * Math.sin(a)}
-              r={10 + i * 2.6}
-              fill="#7a1e10"
-              opacity={0.55 * (1 - i / 26)}
-            />
-          );
-        })}
-        <circle
-          cx={cx + orbit * Math.cos(th)}
-          cy={cy + orbit * Math.sin(th)}
-          r={34}
-          fill="#9cc7ff"
-          opacity={0.3}
-        />
-        <circle
-          cx={cx + orbit * Math.cos(th)}
-          cy={cy + orbit * Math.sin(th)}
-          r={13}
-          fill="#e6f0ff"
-        />
-      </svg>
-      <div style={{ ...word(64, "#ffb36b"), top: 300, letterSpacing: "0.1em" }}>
-        BETELGEUSE
-      </div>
-      <div style={{ ...word(150), top: 385, whiteSpace: "nowrap" }}>
-        ABOUT TO
-      </div>
-      <div style={{ ...word(170, GOLD), top: 535, whiteSpace: "nowrap" }}>
-        EXPLODE?
-      </div>
-    </AbsoluteFill>
-  );
-};
+    />
+    <div style={{ ...word(64, "#ffb36b"), top: 300, letterSpacing: "0.1em" }}>
+      BETELGEUSE
+    </div>
+    <div style={{ ...word(150), top: 385, whiteSpace: "nowrap" }}>ABOUT TO</div>
+    <div style={{ ...word(170, GOLD), top: 535, whiteSpace: "nowrap" }}>
+      EXPLODE?
+    </div>
+  </AbsoluteFill>
+);
 
 export const THUMBS = [
   { id: "thumb-altar-stone", component: AltarStone },

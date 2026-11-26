@@ -36,8 +36,19 @@ export type Short = {
   ui?: (L: Layout) => React.ReactNode;
   sfx?: { at: number; name: string; volume?: number }[];
   /** The category bed under the read: a file in public/music/, without its extension. */
-  music?: "space" | "geology" | "science" | "history" | "egypt" | "sun" | "cells" | "gravity-turn" | "discovery";
+  music?:
+    | "space"
+    | "geology"
+    | "science"
+    | "history"
+    | "egypt"
+    | "sun"
+    | "cells"
+    | "gravity-turn"
+    | "discovery";
   camera?: { zoom?: (f: number) => number; shake?: (f: number) => number };
-  /** Dark gradient behind the captions. On by default. */
+  /** Dark gradient behind burned-in captions, when there are any. On with them by default. */
   scrim?: boolean;
+  /** Burned-in captions. Off by default: the platforms' own captions do it (GUARDRAILS E5). */
+  captions?: boolean;
 };

@@ -12,6 +12,7 @@ They named it Siwarha, which means her bracelet.
 In 2026, astronomers using Hubble and telescopes on the ground reported its wake.
 Siwarha orbits so close that it plows through Betelgeuse's outer atmosphere, like a boat through water.
 That may finally explain the six-year cycle.
+And in July 2026, Europe's Very Large Telescope released the clearest image yet of what is most likely Siwarha: a star about three times the mass of the Sun.
 So will Betelgeuse explode? One day, yes. But one detailed study puts that around a hundred thousand years away.
 And when it does, it will be too far away to harm us.
 Telescopes get their next good look at Siwarha in November 2027.
@@ -165,11 +166,37 @@ Sources, read on 2026-11-25 through the Firecrawl scraper:
     explain why other similar red supergiant stars undergo periodic changes in
     their brightness on the scale of many years". The script keeps "may".
 
-17. "So will Betelgeuse explode? One day, yes."
+17. "And in July 2026, Europe's Very Large Telescope released the clearest image
+    yet of what is most likely Siwarha: a star about three times the mass of
+    the Sun."
+    ESO26: ESO press release eso2611 (28 Jul 2026), "Astronomers find strongest
+    evidence yet that Betelgeuse has a companion",
+    www.eso.org/public/news/eso2611/ — reporting Montargès et al. 2026, "VLT/
+    SPHERE images the candidate companion of Betelgeuse", Astronomy &
+    Astrophysics 711, L12 (2026A&A...711L..12M). ESO: "Using the European
+    Southern Observatory's Very Large Telescope (ESO's VLT), a team led by
+    French researcher Miguel Montargès obtained the clearest image ever of
+    what likely is Betelgeuse B, the star orbiting Betelgeuse"; "Betelgeuse B
+    has instead around two to three times the mass of the Sun"; the paper
+    itself (eso2611a.pdf) gives 2.6 to 3.1 solar masses, assuming the two
+    stars formed together, so the script says "about three times", which both
+    the paper's range and ESO's rounding support (an A7 pass flagged "two to
+    three" as covering 2 to 2.6, which the paper rules out). Year: the
+    images were taken in December 2024 and published on 28 July 2026, so the
+    line says "released", not "took". Certainty: ESO says "what likely is"
+    and "To be certain that the companion is really there, we still need to
+    observe it in one year on the other side of the star", so the script says
+    "most likely". Name: ESO calls it Betelgeuse B; Siwarha is the name
+    Howell's team gave the predicted companion (NASA25), and ESO links the
+    two by citing Howell's "possible direct detection" of the same star.
+    "Europe's Very Large Telescope" = ESO's VLT (ESO is the European Southern
+    Observatory).
+
+18. "So will Betelgeuse explode? One day, yes."
     NASA20: "The red supergiant is destined to end its life in a supernova
     blast." NASA26: stars like this "eventually explode as supernovae".
 
-18. "But one detailed study puts that around a hundred thousand years away."
+19. "But one detailed study puts that around a hundred thousand years away."
     J20 / ANU: "We could be looking at around 100,000 years before an explosion
     happens." Disagreement recorded: Saio, Nandal, Meynet & Ekström (2023,
     MNRAS 526:2765, doi:10.1093/mnras/stad2949) argued from its pulsation
@@ -178,12 +205,12 @@ Sources, read on 2026-11-25 through the Firecrawl scraper:
     tens of years" after that. That reading is contested. Hence "one detailed
     study", not "scientists say".
 
-19. "And when it does, it will be too far away to harm us."
+20. "And when it does, it will be too far away to harm us."
     ANU (J20): "Betelgeuse is still too far from Earth for the eventual
     explosion to have significant impact here." "Harm us" stands for
     "significant impact here".
 
-20. "Telescopes get their next good look at Siwarha in November 2027."
+21. "Telescopes get their next good look at Siwarha in November 2027."
     NASA25: "The companion star will again return to its greatest separation
     from Betelgeuse in November 2027, a time when it will be easiest to
     detect." NASA26: "astronomers are planning new observations for its next
