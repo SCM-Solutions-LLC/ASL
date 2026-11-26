@@ -14,58 +14,21 @@ import { Starfield } from "../../scenes/space";
 import type { Short } from "../types";
 import { ease, ramp } from "../altar-stone/shots";
 
-// Betelgeuse, cut for retention and shot for realism: 28 shots, each opening on a punch-in and moving
-// all the time. The star is 3D (tools/blender/betelgeuse_world.py → public/3d/betelgeuse-*.mp4); the
-// proof moments are real ESO VLT photos (public/img/betelgeuse-eso*.jpg, CC BY 4.0, credit burned in
-// while each shows); the text and diagram beats stay drawn. It opens mid-action on the surface and the
-// last shot dives back toward it, so the end loops into the start.
+// Betelgeuse: 28 shots joined by short dissolves, each moving all the time. The star is 3D
+// (tools/blender/betelgeuse_world.py → public/3d/betelgeuse-*.mp4); the proof moments are real ESO VLT
+// photos (public/img/betelgeuse-eso*.jpg, CC BY 4.0, credit burned in while each shows); text and
+// diagram beats are drawn. It opens on the surface and the last shot dives back toward it, so it loops.
+//
+// Layout: in 9:16 everything that matters sits in the Shorts safe zone, clear of YouTube's top bar,
+// right-hand buttons and bottom title (output x 48-930, y 200-1440; stage x 557-1280, y -46-970), so the
+// visual centre is x 918, not 960. Words are sized to fit that width.
 //
 // VO: Kokoro (`npm run tts -- betelgeuse --speed 1.1 --trim 0.18`) from script/betelgeuse.txt,
 // fact-checked in factcheck/betelgeuse.json. On-screen claims: review/betelgeuse.a6.md. Rules from the
 // SOURCES block: the dust covers part of the star, in its southern half (NASA20, M21); no distance is
-// one number (claim 9); both supernova flashes are labelled as imagined; the companion, its orbit and
-// the light curve are schematic.
-const edit = makeEdit({
-  alignment,
-  maxWords: 4,
-  keyPhrases: [
-    ["two-thirds"],
-    ["explode?"],
-    ["explode."],
-    ["four", "hundred", "million", "Suns"],
-    ["dust"],
-    ["hundreds", "of", "years"],
-    ["six", "years"],
-    ["hidden", "companion", "star."],
-    ["Siwarha,"],
-    ["her", "bracelet."],
-    ["wake."],
-    ["boat"],
-    ["clearest", "image"],
-    ["three", "times"],
-    ["hundred", "thousand", "years"],
-    ["harm"],
-    ["November", "2027."],
-  ],
-  breakAfter: [
-    "2019,",
-    "February,",
-    "explode?",
-    "space,",
-    "cycle,",
-    "long,",
-    "century,",
-    "2024,",
-    "star,",
-    "predicted,",
-    "Siwarha,",
-    "2026,",
-    "atmosphere,",
-    "Siwarha:",
-    "day,",
-    "does,",
-  ],
-});
+// one number (claim 9); both supernova flashes are labelled imagined; the companion, its orbit and
+// the light curve are schematic. No burned-in captions (GUARDRAILS E5).
+const edit = makeEdit({ alignment });
 
 const at = edit.at;
 const F = {
@@ -105,7 +68,6 @@ const F = {
   like: at("like"),
   finally: at("finally"),
   july: at("july"),
-  clearest: at("clearest"),
   three: at("three"),
   soWill: at("will"),
   yes: at("yes"),
@@ -127,16 +89,19 @@ const GREEN = "#8fe0a0";
 const SHADOW = "0 3px 14px rgba(0,0,0,0.95), 0 0 30px rgba(0,0,0,0.75)";
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const D = Math.PI / 180;
 const rnd = (i: number, k = 1) => {
   const s = Math.sin(i * 127.1 * k + k * 3.7) * 43758.5453;
   return s - Math.floor(s);
 };
 const v = (L: Layout, a: number, b: number) => (L.vertical ? a : b);
-const CX = 960;
+// The visual centre: set per frame by Scene, so 9:16 is centred in the safe zone (x 918), 16:9 at 960.
+let CX = 960;
 const CY = 400;
+const MID = 577; // the vertical middle of the 9:16 frame, where the 3D clips put their subject
+const TOP = (L: Layout) => v(L, 10, 40); // the first line of text, under YouTube's top bar
+const BOT = (L: Layout) => v(L, 820, 830); // the last big word, above YouTube's bottom title
 
-// ---------------------------------------------------------------- the 2D star (the cover uses it)
+// ---------------------------------------------------------------- the 2D star (shot 23 uses it)
 
 const CELLS = Array.from({ length: 16 }, (_, i) => ({
   x: rnd(i, 1),
@@ -240,13 +205,13 @@ const Fill: React.FC<{ c: string; o?: number }> = ({ c, o = 1 }) => (
   />
 );
 
-// The vertical picture box: the whole 9:16 frame; in 16:9 a centred 9:16 column.
-const box = (L: Layout) =>
+const FRAME = (L: Layout) =>
   L.vertical
-    ? { x: 960 - 442.6, y: 577 - 786.9, w: 885.2, h: 1573.8 }
-    : { x: 960 - 303.75, y: 0, w: 607.5, h: 1080 };
+    ? { x: 517.4, y: -209.9, w: 885.2, h: 1573.8 }
+    : { x: 0, y: 0, w: 1920, h: 1080 };
 
-// A rendered 3D clip in the picture box. 16:9 fills its sides with a blurred, darkened copy.
+// A rendered 3D clip. 9:16: a box a little larger than the frame, shifted so the subject sits at the
+// safe-zone centre. 16:9: a centred 9:16 column over a blurred, darkened copy.
 const CLIP_LEN: Record<string, number> = {
   surface: 150,
   hero: 240,
@@ -262,9 +227,11 @@ const Clip: React.FC<{
   from?: number;
   filter?: string;
 }> = ({ name, L, len, from = 0, filter = "saturate(1.12) contrast(1.06)" }) => {
-  const B = box(L);
   const rate = Math.min(1, (CLIP_LEN[name] - from - 2) / Math.max(1, len)); // stretch, never run past the end
   const src = staticFile(`3d/betelgeuse-${name}.mp4`);
+  const B = L.vertical
+    ? { x: 517.4 - 60 + (CX - 960), y: -209.9 - 30, w: 1005.2, h: 1633.8 }
+    : { x: 960 - 303.75, y: 0, w: 607.5, h: 1080 };
   return (
     <>
       {L.vertical ? null : (
@@ -303,8 +270,7 @@ const Clip: React.FC<{
   );
 };
 
-// A real photo in the picture box: (fx, fy) in image pixels lands at the box centre; `span` image
-// pixels fill the box's width at zoom 1.
+// A real photo: image pixel (fx, fy) lands at (CX, ty), at s stage px per image px. Black around it.
 const Photo: React.FC<{
   src: string;
   L: Layout;
@@ -312,82 +278,52 @@ const Photo: React.FC<{
   ih: number;
   fx: number;
   fy: number;
-  span: number;
-  zoom?: number;
-  filter?: string;
-}> = ({ src, L, iw, ih, fx, fy, span, zoom = 1, filter }) => {
-  const B = box(L);
-  const s = (B.w / span) * zoom;
-  const img = (
-    <Img
-      src={staticFile(src)}
+  ty: number;
+  s: number;
+}> = ({ src, L, iw, ih, fx, fy, ty, s }) => {
+  const R = FRAME(L);
+  return (
+    <div
       style={{
         position: "absolute",
-        left: B.w / 2 - fx * s,
-        top: B.h / 2 - fy * s,
-        width: iw * s,
-        height: ih * s,
-        filter,
+        left: R.x,
+        top: R.y,
+        width: R.w,
+        height: R.h,
+        overflow: "hidden",
+        background: "#000",
       }}
-    />
-  );
-  return (
-    <>
-      {L.vertical ? null : (
-        <div
-          style={{
-            position: "absolute",
-            left: 0,
-            top: 0,
-            width: 1920,
-            height: 1080,
-            overflow: "hidden",
-            filter: "blur(40px) brightness(0.4)",
-          }}
-        >
-          <Img
-            src={staticFile(src)}
-            style={{
-              position: "absolute",
-              left: 0,
-              top: 0,
-              width: 1920,
-              height: 1080,
-              objectFit: "cover",
-            }}
-          />
-        </div>
-      )}
-      <div
+    >
+      <Img
+        src={staticFile(src)}
         style={{
           position: "absolute",
-          left: B.x,
-          top: B.y,
-          width: B.w,
-          height: B.h,
-          overflow: "hidden",
-          background: "#000",
+          left: CX - R.x - fx * s,
+          top: ty - R.y - fy * s,
+          width: iw * s,
+          height: ih * s,
+          // A picture shorter than the 9:16 frame fades into the black instead of ending on a hard line.
+          maskImage:
+            "linear-gradient(transparent, #000 6%, #000 94%, transparent)",
         }}
-      >
-        {img}
-      </div>
-    </>
+      />
+    </div>
   );
 };
 
-// Burned-in credit, as ESO's CC BY 4.0 terms ask, just above the captions.
+// Burned-in credit, as ESO's CC BY 4.0 terms ask, low in the safe zone.
 const Credit: React.FC<{ L: Layout; text: string }> = ({ L, text }) => (
   <div
     style={{
       position: "absolute",
       left: CX,
-      top: v(L, 950, 1040),
+      top: v(L, 925, 1040),
       translate: "-50% 0",
       fontFamily: SERIF,
       fontStyle: "italic",
       fontSize: v(L, 22, 20),
       color: "#e8e0d4",
-      opacity: 0.9,
+      opacity: 0.92,
       textShadow: SHADOW,
       whiteSpace: "nowrap",
     }}
@@ -409,8 +345,8 @@ const Slam: React.FC<{
   const k = Math.min(1, t / 6);
   const s =
     t < 6
-      ? lerp(1.45, 0.96, ease(k))
-      : lerp(0.96, 1, ease(Math.min(1, (t - 6) / 5)));
+      ? lerp(1.3, 0.97, ease(k))
+      : lerp(0.97, 1, ease(Math.min(1, (t - 6) / 5)));
   return (
     <div
       style={{
@@ -429,7 +365,7 @@ const Slam: React.FC<{
           fontFamily: SANS,
           fontWeight: 900,
           fontSize: size,
-          lineHeight: 1,
+          lineHeight: 1.02,
           letterSpacing: "0.02em",
           textTransform: "uppercase",
           color,
@@ -443,7 +379,7 @@ const Slam: React.FC<{
           style={{
             fontFamily: SERIF,
             fontStyle: "italic",
-            fontSize: size * 0.32,
+            fontSize: Math.max(22, size * 0.32),
             color: DIM,
             marginTop: 10,
             textShadow: SHADOW,
@@ -475,7 +411,8 @@ const Tag: React.FC<{
         fontFamily: SANS,
         fontWeight: 700,
         fontSize: size,
-        letterSpacing: "0.12em",
+        lineHeight: 1.3,
+        letterSpacing: "0.1em",
         textTransform: "uppercase",
         color,
         opacity: o,
@@ -503,10 +440,10 @@ const Boom: React.FC<{ x: number; y: number; t: number }> = ({ x, y, t }) =>
               key={d}
               cx={x}
               cy={y}
-              r={60 + k * 34}
+              r={60 + k * 30}
               fill="none"
               stroke={d ? "#ffd27a" : "#fff"}
-              strokeWidth={Math.max(2, 26 - k)}
+              strokeWidth={Math.max(2, 24 - k)}
               opacity={Math.max(0, 1 - k / 26)}
             />
           ) : null;
@@ -515,15 +452,15 @@ const Boom: React.FC<{ x: number; y: number; t: number }> = ({ x, y, t }) =>
       <div
         style={{
           position: "absolute",
-          left: x - 700,
-          top: y - 700,
-          width: 1400,
-          height: 1400,
+          left: x - 600,
+          top: y - 600,
+          width: 1200,
+          height: 1200,
           borderRadius: "50%",
           background:
-            "radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,220,150,0.6) 25%, transparent 60%)",
+            "radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(255,220,150,0.5) 25%, transparent 60%)",
           opacity: Math.max(0, 1 - t / 18),
-          scale: String(0.4 + t / 14),
+          scale: String(0.4 + t / 16),
         }}
       />
     </>
@@ -541,19 +478,20 @@ const Meter: React.FC<{
       style={{
         fontFamily: SANS,
         fontWeight: 800,
-        fontSize: 24,
-        letterSpacing: "0.14em",
+        fontSize: 22,
+        letterSpacing: "0.12em",
         color: DIM,
         textShadow: SHADOW,
         marginBottom: 10,
+        whiteSpace: "nowrap",
       }}
     >
       {label}
     </div>
     <div
       style={{
-        height: 30,
-        borderRadius: 15,
+        height: 28,
+        borderRadius: 14,
         background: "rgba(40,30,40,0.9)",
         overflow: "hidden",
         boxShadow: "0 0 0 2px rgba(255,255,255,0.08)",
@@ -582,9 +520,9 @@ const BEFORE = {
   src: "img/betelgeuse-eso2003c.jpg",
   iw: 1640,
   ih: 820,
-  jan: [369, 368],
-  dec: [1100, 368],
-};
+  jan: [374, 368],
+  dec: [1099, 368],
+}; // panel centres
 const EPOCHS = {
   src: "img/betelgeuse-eso2109a.jpg",
   iw: 1866,
@@ -595,15 +533,15 @@ const COMP = {
   src: "img/betelgeuse-eso2611b.jpg",
   iw: 1009,
   ih: 1006,
-  cross: [282, 553],
-};
-const ESO_CREDIT = "ESO/M. Montargès et al.";
+  mid: [407, 500],
+}; // between crosshair and circle
+const ESO_CREDIT = "ESO/M. Montargès et al. (cropped, edges faded)";
+const SKY_CREDIT = "ESO/N. Risinger (skysurvey.org)";
 
 // ---------------------------------------------------------------- the shots
 
 type Shot = {
   at: number;
-  flash?: boolean;
   render: (t: number, len: number, L: Layout) => React.ReactNode;
 };
 
@@ -614,7 +552,7 @@ const SHOTS: Shot[] = [
     render: (t, len, L) => (
       <>
         <Clip name="surface" L={L} len={len} />
-        <Slam t={t - 14} x={CX} y={v(L, -40, 120)} size={110} color={GOLD}>
+        <Slam t={t - 14} x={CX} y={v(L, 130, 140)} size={110} color={GOLD}>
           2019
         </Slam>
       </>
@@ -630,22 +568,23 @@ const SHOTS: Shot[] = [
           L={L}
           iw={SKY.iw}
           ih={SKY.ih}
-          fx={lerp(SKY.bx + 120, SKY.bx, ease(t / len))}
-          fy={lerp(SKY.by + 380, SKY.by + 60, ease(t / len))}
-          span={lerp(700, 430, ease(t / len))}
+          fx={SKY.bx}
+          fy={SKY.by}
+          ty={v(L, 200, 300)}
+          s={lerp(1.6, 2.0, ease(t / len))}
         />
         <Tag
           x={CX}
-          y={v(L, -110, 40)}
+          y={TOP(L)}
           text="Betelgeuse · in Orion"
           color="#ffb36b"
-          size={28}
+          size={26}
         />
-        <Credit L={L} text="ESO/N. Risinger (skysurvey.org)" />
+        <Credit L={L} text={SKY_CREDIT} />
       </>
     ),
   },
-  // 3. The real thing: VLT images of the star in January 2019, then December 2019. "⅔" slams in.
+  // 3. The real thing: VLT images of the star in Jan 2019, then Dec 2019. "⅔" slams in.
   {
     at: F.feb,
     render: (t, len, L) => {
@@ -660,14 +599,22 @@ const SHOTS: Shot[] = [
             iw={BEFORE.iw}
             ih={BEFORE.ih}
             fx={fx}
-            fy={fy + 10}
-            span={lerp(460, 400, t / len)}
+            fy={fy}
+            ty={v(L, 400, 420)}
+            s={lerp(1.02, 1.08, t / len)}
+          />
+          <Tag
+            x={CX}
+            y={TOP(L)}
+            text={"VLT image · " + (dec ? "Dec 2019" : "Jan 2019")}
+            color={GOLD}
+            size={26}
           />
           <Slam
             t={t - (F.thirds - F.feb)}
             x={CX}
-            y={v(L, 160, 220)}
-            size={130}
+            y={v(L, 150, 180)}
+            size={100}
             color={GOLD}
             sub="of its light, gone"
           >
@@ -675,19 +622,12 @@ const SHOTS: Shot[] = [
           </Slam>
           <Meter
             x={CX}
-            y={v(L, 780, 820)}
-            w={v(L, 700, 560)}
+            y={v(L, 790, 830)}
+            w={v(L, 640, 560)}
             v={b}
             label="BRIGHTNESS · OCT 2019 → FEB 2020"
           />
-          <Tag
-            x={CX}
-            y={v(L, -110, 40)}
-            text={"VLT image · " + (dec ? "Dec 2019" : "Jan 2019")}
-            color={GOLD}
-            size={26}
-          />
-          <Credit L={L} text={ESO_CREDIT + " (cropped)"} />
+          <Credit L={L} text={ESO_CREDIT} />
         </>
       );
     },
@@ -697,25 +637,15 @@ const SHOTS: Shot[] = [
     at: F.people,
     render: (t, len, L) => {
       const k = F.explode - F.people;
+      const y = v(L, MID, 540);
       return (
         <>
           <Clip name="hero" L={L} len={len} />
-          <Boom x={CX} y={CY + 150} t={t - k} />
-          <Slam
-            t={t - k - 4}
-            x={CX}
-            y={CY + 150}
-            size={v(L, 96, 140)}
-            color={GOLD}
-          >
+          <Boom x={CX} y={y} t={t - k} />
+          <Slam t={t - k - 4} x={CX} y={y} size={v(L, 84, 140)} color={GOLD}>
             Supernova?
           </Slam>
-          <Tag
-            x={CX}
-            y={v(L, -110, 40)}
-            text="what people imagined"
-            size={24}
-          />
+          <Tag x={CX} y={TOP(L)} text="what people imagined" size={24} />
         </>
       );
     },
@@ -726,7 +656,7 @@ const SHOTS: Shot[] = [
     render: (t, len, L) => (
       <>
         <Fill c="#000" />
-        <Slam t={20} x={CX} y={CY} size={v(L, 96, 140)} color={DIM}>
+        <Slam t={20} x={CX} y={CY} size={v(L, 76, 140)} color={DIM}>
           Supernova?
         </Slam>
         <svg
@@ -735,12 +665,12 @@ const SHOTS: Shot[] = [
           style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}
         >
           <line
-            x1={CX - 330}
-            y1={CY + 45}
-            x2={CX - 330 + 660 * ease(ramp(t, 2, 8))}
-            y2={CY + 45 - 90 * ease(ramp(t, 2, 8))}
+            x1={CX - v(L, 290, 420)}
+            y1={CY + 40}
+            x2={CX - v(L, 290, 420) + v(L, 580, 840) * ease(ramp(t, 2, 8))}
+            y2={CY + 40 - 80 * ease(ramp(t, 2, 8))}
             stroke={RED}
-            strokeWidth={22}
+            strokeWidth={20}
             strokeLinecap="round"
           />
         </svg>
@@ -755,15 +685,15 @@ const SHOTS: Shot[] = [
         <Clip name="scale" L={L} len={len} />
         <Tag
           x={CX}
-          y={v(L, -110, 40)}
+          y={TOP(L)}
           text={t < len * 0.35 ? "The Sun" : "the Sun · drawn to scale"}
           color={GOLD}
-          size={28}
+          size={26}
         />
         <Slam
           t={t - (F.four - F.size)}
           x={CX}
-          y={v(L, 800, 830)}
+          y={BOT(L)}
           size={v(L, 64, 72)}
           color={GOLD}
           sub="Suns could fit inside"
@@ -776,21 +706,20 @@ const SHOTS: Shot[] = [
   // 7. Hubble sees hot gas burst off the limb (3D).
   {
     at: F.hubble,
-    flash: true,
     render: (t, len, L) => (
       <>
         <Clip name="burst" L={L} len={len} />
         <Tag
           x={CX}
-          y={v(L, -110, 40)}
+          y={TOP(L)}
           text="Hubble · Sept–Nov 2019"
           color={GOLD}
-          size={28}
+          size={26}
         />
         <Slam
           t={t - (F.burst - F.hubble)}
           x={CX}
-          y={v(L, 720, 760)}
+          y={BOT(L)}
           size={86}
           color={GOLD}
         >
@@ -805,13 +734,7 @@ const SHOTS: Shot[] = [
     render: (t, len, L) => (
       <>
         <Clip name="burst" L={L} len={len} from={60} />
-        <Slam
-          t={t - (F.dust - F.out)}
-          x={CX}
-          y={v(L, 760, 800)}
-          size={110}
-          color={INK}
-        >
+        <Slam t={t - (F.dust - F.out)} x={CX} y={BOT(L)} size={100} color={INK}>
           Dust
         </Slam>
       </>
@@ -825,15 +748,15 @@ const SHOTS: Shot[] = [
         <Clip name="dusty" L={L} len={len} />
         <Tag
           x={CX}
-          y={v(L, 640, 680)}
+          y={v(L, 690, 680)}
           text={"Dust cloud\nblocked ~¼ of the star"}
           color={INK}
-          size={28}
+          size={26}
         />
         <Meter
           x={CX}
           y={v(L, 800, 820)}
-          w={v(L, 700, 560)}
+          w={v(L, 640, 560)}
           v={0.3}
           label="BRIGHTNESS"
         />
@@ -844,31 +767,40 @@ const SHOTS: Shot[] = [
   {
     at: F.april,
     render: (t, len, L) => {
-      const k = ramp(t, 0, len);
-      const i = Math.min(4, Math.floor(k * 5));
+      const i = Math.min(4, Math.floor(ramp(t, 0, len) * 5));
       const pw = EPOCHS.iw / 4;
       return (
         <>
-          {i < 4 ? (
-            <Photo
-              src={EPOCHS.src}
-              L={L}
-              iw={EPOCHS.iw}
-              ih={EPOCHS.ih}
-              fx={pw * i + pw / 2}
-              fy={EPOCHS.ih / 2}
-              span={pw * 0.92}
-              zoom={1 + 0.05 * ((k * 5) % 1)}
-            />
-          ) : (
-            <Clip name="hero" L={L} len={len} from={120} />
-          )}
+          <Photo
+            src={EPOCHS.src}
+            L={L}
+            iw={EPOCHS.iw}
+            ih={EPOCHS.ih}
+            fx={pw * Math.min(i, 3) + pw / 2}
+            fy={EPOCHS.ih / 2}
+            ty={v(L, 430, 460)}
+            s={v(L, 1.45, 1.2)}
+          />
+          {/* April: the 3D star fades up over the March image instead of cutting in. */}
+          {i === 4 ? (
+            <div
+              style={{
+                opacity: ramp(
+                  t,
+                  Math.ceil((len * 4) / 5),
+                  Math.ceil((len * 4) / 5) + 10,
+                ),
+              }}
+            >
+              <Clip name="hero" L={L} len={len} from={120} />
+            </div>
+          ) : null}
           <Slam
             key={i}
             t={(t % Math.max(1, len / 5)) + 6}
             x={CX}
-            y={v(L, -60, 80)}
-            size={72}
+            y={v(L, 70, 90)}
+            size={64}
             color={i === 4 ? GREEN : INK}
           >
             {i < 4 ? EPOCHS.months[i] : "Apr 2020"}
@@ -876,13 +808,13 @@ const SHOTS: Shot[] = [
           {i === 4 ? (
             <Tag
               x={CX}
-              y={v(L, 10, 140)}
+              y={v(L, 120, 140)}
               text="back to normal"
               color={GREEN}
-              size={30}
+              size={28}
             />
           ) : (
-            <Credit L={L} text={ESO_CREDIT + " (cropped)"} />
+            <Credit L={L} text={ESO_CREDIT} />
           )}
         </>
       );
@@ -891,10 +823,10 @@ const SHOTS: Shot[] = [
   // 11. Pattern interrupt: "2019" crossed out, years rewinding to when the light left.
   {
     at: F.dimming,
-    flash: true,
-    render: (t, len) => {
+    render: (t, len, L) => {
       const k = ease(ramp(t, 8, len - 6));
       const year = Math.round(lerp(2019, 1400, k));
+      const done = k > 0.98;
       return (
         <>
           <Fill c="#0a0612" />
@@ -903,17 +835,17 @@ const SHOTS: Shot[] = [
             t={20}
             x={CX}
             y={CY - 80}
-            size={160}
+            size={done ? v(L, 92, 140) : v(L, 150, 160)}
             color={k > 0.02 ? GOLD : INK}
           >
-            {k > 0.98 ? "~1300–1500" : String(year)}
+            {done ? "~1300–1500" : String(year)}
           </Slam>
           <Tag
             x={CX}
-            y={CY + 60}
-            text={k > 0.98 ? "when that light left the star" : "rewinding"}
+            y={CY + 50}
+            text={done ? "when that light\nleft the star" : "rewinding"}
             color={DIM}
-            size={28}
+            size={26}
           />
           {t < 8 ? (
             <svg
@@ -991,15 +923,15 @@ const SHOTS: Shot[] = [
               opacity={0.5}
             />
             <circle
-              cx={lerp(CX - 300, CX - 1400, k)}
+              cx={lerp(CX - 280, CX - 1400, k)}
               cy={CY}
-              r={60}
+              r={50}
               fill="#ff9a4a"
             />
             <circle
-              cx={lerp(CX + 1500, CX + 260, ease(ramp(t, len * 0.55, len)))}
+              cx={lerp(CX + 1500, CX + 240, ease(ramp(t, len * 0.55, len)))}
               cy={CY}
-              r={46}
+              r={42}
               fill="#5aa2ff"
             />
           </svg>
@@ -1008,13 +940,13 @@ const SHOTS: Shot[] = [
             y={CY + 80}
             text="a pulse of its light"
             color={GOLD}
-            size={26}
+            size={24}
           />
           <Slam
             t={t - (F.hundreds - F.far)}
             x={CX}
-            y={v(L, 760, 800)}
-            size={v(L, 64, 72)}
+            y={BOT(L)}
+            size={v(L, 52, 72)}
             color={INK}
             sub="estimates: 530 to 725 light-years"
           >
@@ -1027,7 +959,6 @@ const SHOTS: Shot[] = [
   // 13. Pattern interrupt: mystery #2.
   {
     at: F.but,
-    flash: true,
     render: (t, len, L) => (
       <>
         <Fill c="#0b0714" />
@@ -1035,7 +966,7 @@ const SHOTS: Shot[] = [
           t={t}
           x={CX}
           y={CY - 40}
-          size={v(L, 130, 150)}
+          size={v(L, 110, 150)}
           color={GOLD}
           sub="the star had a second one"
         >
@@ -1044,22 +975,22 @@ const SHOTS: Shot[] = [
       </>
     ),
   },
-  // 14. The slow cycle, drawn across the frame as the camera pans along it.
+  // 14. The slow cycle, drawn across the safe width as the camera creeps in.
   {
     at: F.slow,
     render: (t, len, L) => {
-      const pan = t * 3.2;
-      const W = 2600;
-      const path = Array.from({ length: 200 }, (_, i) => {
-        const x = 300 + (W * i) / 199 - pan;
+      const w = v(L, 680, 1400);
+      const x0 = CX - w / 2;
+      const path = Array.from({ length: 160 }, (_, i) => {
+        const x = x0 + (w * i) / 159;
         const y =
           CY +
           60 +
-          90 * Math.sin((i / 199) * 2 * Math.PI * 2.5) +
-          18 * Math.sin((i / 199) * 2 * Math.PI * 22);
+          80 * Math.sin((i / 159) * 2 * Math.PI * 2.5) +
+          14 * Math.sin((i / 159) * 2 * Math.PI * 22);
         return `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`;
       }).join(" ");
-      const per = W / 2.5;
+      const per = w / 2.5;
       const o = ramp(t, F.six - F.slow - 4, F.six - F.slow + 6);
       return (
         <>
@@ -1079,31 +1010,31 @@ const SHOTS: Shot[] = [
               d={path}
               fill="none"
               stroke="#ffb36b"
-              strokeWidth={8}
-              strokeDasharray={6000}
-              strokeDashoffset={6000 * (1 - ease(ramp(t, 0, len * 0.7)))}
+              strokeWidth={7}
+              strokeDasharray={5000}
+              strokeDashoffset={5000 * (1 - ease(ramp(t, 0, len * 0.7)))}
             />
             <line
-              x1={300 + per * 0.6 - pan}
-              y1={CY + 220}
-              x2={300 + per * 1.6 - pan}
-              y2={CY + 220}
+              x1={x0 + per * 0.6}
+              y1={CY + 210}
+              x2={x0 + per * 1.6}
+              y2={CY + 210}
               stroke={GOLD}
               strokeWidth={6}
               opacity={o}
             />
           </svg>
           <Tag
-            x={300 + per * 1.1 - pan}
-            y={CY + 236}
+            x={x0 + per * 1.1}
+            y={CY + 226}
             text="~6 years"
             color={GOLD}
-            size={34}
+            size={32}
             o={o}
           />
           <Tag
             x={CX}
-            y={v(L, -110, 40)}
+            y={TOP(L)}
             text="brightness · schematic"
             color={DIM}
             size={24}
@@ -1112,82 +1043,55 @@ const SHOTS: Shot[] = [
       );
     },
   },
-  // 15. Old suspicion, in sepia: the 3D star, a dashed orbit and a question mark.
+  // 15. Old suspicion, in sepia: the 3D star and a question mark beside it.
   {
     at: F.century,
-    render: (t, len, L) => {
-      const th = (120 - t * 0.8) * D;
-      const r = v(L, 420, 380);
-      return (
-        <>
-          <Clip
-            name="hero"
-            L={L}
-            len={len}
-            filter="sepia(0.9) contrast(1.1) brightness(0.9)"
-          />
-          <svg
-            width={1920}
-            height={1080}
-            style={{
-              position: "absolute",
-              left: 0,
-              top: 0,
-              overflow: "visible",
-            }}
-          >
-            <circle
-              cx={CX}
-              cy={CY + 170}
-              r={r}
-              fill="none"
-              stroke={INK}
-              strokeWidth={4}
-              strokeDasharray="14 14"
-              opacity={0.6}
-            />
-            <text
-              x={CX + r * Math.cos(th)}
-              y={CY + 170 + r * Math.sin(th) + 24}
-              textAnchor="middle"
-              fontFamily={SANS}
-              fontWeight={900}
-              fontSize={72}
-              fill={INK}
-            >
-              ?
-            </text>
-          </svg>
-          <Slam
-            t={t - (F.companion - F.century)}
-            x={CX}
-            y={v(L, 820, 840)}
-            size={60}
-            color={INK}
-            sub="suspected for about a century"
-          >
-            {"A hidden\ncompanion?"}
-          </Slam>
-        </>
-      );
-    },
+    render: (t, len, L) => (
+      <>
+        <Clip
+          name="hero"
+          L={L}
+          len={len}
+          filter="sepia(0.9) contrast(1.1) brightness(0.85)"
+        />
+        <Slam
+          t={t - 6}
+          x={CX + v(L, 260, 360)}
+          y={v(L, 200, 220)}
+          size={140}
+          color={INK}
+        >
+          ?
+        </Slam>
+        <Slam
+          t={t - (F.companion - F.century)}
+          x={CX}
+          y={BOT(L)}
+          size={60}
+          color={INK}
+          sub="suspected for about a century"
+        >
+          {"A hidden\ncompanion?"}
+        </Slam>
+      </>
+    ),
   },
   // 16. Through the telescope: a blurred star in the eyepiece, Gemini North, 2024 (drawn).
   {
     at: F.y2024,
-    flash: true,
     render: (t, len, L) => {
-      const z = lerp(1, 1.4, ease(ramp(t, 0, len)));
+      const z = lerp(1, 1.35, ease(ramp(t, 0, len)));
+      const R = 310;
       return (
         <>
           <Fill c="#000" />
           <div
             style={{
               position: "absolute",
-              left: CX - 380,
-              top: CY - 380,
-              width: 760,
-              height: 760,
+              left: CX - R,
+              top: CY - R,
+              width: 2 * R,
+              height: 2 * R,
               borderRadius: "50%",
               overflow: "hidden",
               background: "#05040a",
@@ -1197,10 +1101,10 @@ const SHOTS: Shot[] = [
             <div
               style={{
                 position: "absolute",
-                left: 380 - 160 * z,
-                top: 380 - 160 * z,
-                width: 320 * z,
-                height: 320 * z,
+                left: R - 130 * z,
+                top: R - 130 * z,
+                width: 260 * z,
+                height: 260 * z,
                 borderRadius: "50%",
                 background:
                   "radial-gradient(circle, #ffe2b0 0%, #ff9a4a 35%, rgba(210,70,31,0.5) 60%, transparent 75%)",
@@ -1212,8 +1116,8 @@ const SHOTS: Shot[] = [
                 key={i}
                 style={{
                   position: "absolute",
-                  left: 380 + (rnd(i, 21) - 0.5) * 300 * z,
-                  top: 380 + (rnd(i, 22) - 0.5) * 300 * z,
+                  left: R + (rnd(i, 21) - 0.5) * 250 * z,
+                  top: R + (rnd(i, 22) - 0.5) * 250 * z,
                   width: 6,
                   height: 6,
                   borderRadius: "50%",
@@ -1225,14 +1129,14 @@ const SHOTS: Shot[] = [
           </div>
           <Tag
             x={CX}
-            y={v(L, -110, 30)}
-            text={"Gemini North telescope · 2024"}
+            y={TOP(L)}
+            text={"Gemini North telescope\n2024"}
             color={GOLD}
-            size={28}
+            size={26}
           />
           <Tag
             x={CX}
-            y={v(L, 810, 830)}
+            y={CY + R + 30}
             text="illustration"
             color={DIM}
             size={20}
@@ -1241,22 +1145,23 @@ const SHOTS: Shot[] = [
       );
     },
   },
-  // 17. Zoom in: a faint dot, blinking, "likely".
+  // 17. Zoom in: a faint dot at the edge, blinking, "likely".
   {
     at: F.glimpse,
-    render: (t) => {
+    render: (t, len, L) => {
       const blink = 0.55 + 0.45 * Math.sin(t / 3);
-      const dot = { x: CX - 120, y: CY + 230 };
+      const R = 330;
+      const dot = { x: CX - 105, y: CY + 200 };
       return (
         <>
           <Fill c="#000" />
           <div
             style={{
               position: "absolute",
-              left: CX - 420,
-              top: CY - 420,
-              width: 840,
-              height: 840,
+              left: CX - R,
+              top: CY - R,
+              width: 2 * R,
+              height: 2 * R,
               borderRadius: "50%",
               overflow: "hidden",
               background: "#05040a",
@@ -1266,10 +1171,10 @@ const SHOTS: Shot[] = [
             <div
               style={{
                 position: "absolute",
-                left: 420 - 260,
-                top: 420 - 260,
-                width: 520,
-                height: 520,
+                left: R - 210,
+                top: R - 210,
+                width: 420,
+                height: 420,
                 borderRadius: "50%",
                 background:
                   "radial-gradient(circle, #ffe2b0 0%, #ff9a4a 35%, rgba(210,70,31,0.5) 60%, transparent 75%)",
@@ -1297,7 +1202,7 @@ const SHOTS: Shot[] = [
             <circle
               cx={dot.x}
               cy={dot.y}
-              r={34 + 4 * Math.sin(t / 4)}
+              r={32 + 4 * Math.sin(t / 4)}
               fill="none"
               stroke={BLUE}
               strokeWidth={4}
@@ -1306,8 +1211,8 @@ const SHOTS: Shot[] = [
           </svg>
           <Slam
             t={t - 8}
-            x={dot.x}
-            y={dot.y + 90}
+            x={CX}
+            y={v(L, 820, 830)}
             size={54}
             color={BLUE}
             sub="a likely glimpse"
@@ -1318,7 +1223,7 @@ const SHOTS: Shot[] = [
       );
     },
   },
-  // 18. Hugging the edge: the companion just off the 3D star's limb (orbit clip).
+  // 18. Hugging the edge: the companion close to the 3D star (orbit clip).
   {
     at: F.hugging,
     render: (t, len, L) => (
@@ -1326,10 +1231,10 @@ const SHOTS: Shot[] = [
         <Clip name="orbit" L={L} len={len} />
         <Tag
           x={CX}
-          y={v(L, 790, 800)}
-          text="hugging the edge of the giant"
+          y={v(L, 830, 820)}
+          text={"hugging the edge\nof the giant"}
           color={BLUE}
-          size={28}
+          size={26}
         />
       </>
     ),
@@ -1337,7 +1242,6 @@ const SHOTS: Shot[] = [
   // 19. The name, in big type: SIWARHA, "her bracelet", over the orbit.
   {
     at: F.named,
-    flash: true,
     render: (t, len, L) => (
       <>
         <Clip
@@ -1347,14 +1251,14 @@ const SHOTS: Shot[] = [
           from={50}
           filter="saturate(1.1) brightness(0.55)"
         />
-        <Slam t={t - 6} x={CX} y={CY - 10} size={v(L, 130, 150)} color={BLUE}>
+        <Slam t={t - 6} x={CX} y={300} size={v(L, 110, 150)} color={BLUE}>
           Siwarha
         </Slam>
         <Slam
           t={t - (F.bracelet - F.named) + 4}
           x={CX}
-          y={CY + 120}
-          size={56}
+          y={v(L, 410, 420)}
+          size={50}
           color={INK}
         >
           “her bracelet”
@@ -1370,16 +1274,16 @@ const SHOTS: Shot[] = [
         <Clip name="orbit" L={L} len={len} from={90} />
         <Tag
           x={CX}
-          y={v(L, -110, 30)}
-          text={"Hubble + ground telescopes · reported 2026"}
+          y={TOP(L)}
+          text={"Reported 2026\nHubble + ground telescopes"}
           color={DIM}
           size={24}
         />
         <Slam
           t={t - (F.wake - F.y2026)}
           x={CX}
-          y={v(L, 790, 810)}
-          size={90}
+          y={BOT(L)}
+          size={86}
           color="#ff9b84"
         >
           Its wake
@@ -1409,44 +1313,44 @@ const SHOTS: Shot[] = [
               transform={`translate(${-((t * (6 + j * 2)) % 400)} 0)`}
             />
           ))}
-          {Array.from({ length: 24 }, (_, i) => (
+          {Array.from({ length: 16 }, (_, i) => (
             <circle
               key={i}
-              cx={CX - 60 - i * 34}
+              cx={CX - 50 - i * 26}
               cy={CY + Math.sin(i / 3) * (6 + i * 3)}
-              r={14 + i * 4}
+              r={12 + i * 4}
               fill="#2a0905"
-              opacity={0.6 * (1 - i / 24)}
+              opacity={0.6 * (1 - i / 16)}
             />
           ))}
-          <circle cx={CX} cy={CY} r={70} fill={BLUE} opacity={0.25} />
-          <circle cx={CX} cy={CY} r={30} fill="#e6f0ff" />
+          <circle cx={CX} cy={CY} r={66} fill={BLUE} opacity={0.25} />
+          <circle cx={CX} cy={CY} r={28} fill="#e6f0ff" />
         </svg>
         <Tag
           x={CX}
-          y={v(L, -110, 30)}
-          text={"inside the giant's outer atmosphere"}
+          y={TOP(L)}
+          text={"inside the giant's\nouter atmosphere"}
           color={INK}
           size={26}
         />
-        <Tag x={CX} y={CY + 90} text="Siwarha" color={BLUE} size={32} />
+        <Tag x={CX} y={CY + 90} text="Siwarha" color={BLUE} size={30} />
       </>
     ),
   },
   // 22. Like a boat through water: the same V-shaped wake, side by side.
   {
     at: F.like,
-    flash: true,
     render: (t, len, L) => {
       const half = v(L, 0, 1);
-      const W = { y: half ? CY : CY - 230 };
-      const S = { y: half ? CY : CY + 230 };
+      const W = { y: half ? CY : CY - 220 };
+      const S = { y: half ? CY : CY + 220 };
+      const pw = 600;
       const boatX = half ? CX - 420 : CX;
       const starX = half ? CX + 420 : CX;
       const wake = (x: number, y: number, c: string) => (
         <g>
           {Array.from({ length: 6 }, (_, i) => {
-            const d = ((t * 3 + i * 28) % 170) + 20;
+            const d = ((t * 3 + i * 28) % 160) + 20;
             return (
               <path
                 key={i}
@@ -1454,7 +1358,7 @@ const SHOTS: Shot[] = [
                 fill="none"
                 stroke={c}
                 strokeWidth={5}
-                opacity={Math.max(0, 1 - d / 190)}
+                opacity={Math.max(0, 1 - d / 180)}
               />
             );
           })}
@@ -1466,10 +1370,10 @@ const SHOTS: Shot[] = [
           <div
             style={{
               position: "absolute",
-              left: boatX - 300,
-              top: W.y - 170,
-              width: 600,
-              height: 340,
+              left: boatX - pw / 2,
+              top: W.y - 160,
+              width: pw,
+              height: 320,
               borderRadius: 24,
               background: "linear-gradient(#1d4f7a, #0d2d4d)",
             }}
@@ -1477,10 +1381,10 @@ const SHOTS: Shot[] = [
           <div
             style={{
               position: "absolute",
-              left: starX - 300,
-              top: S.y - 170,
-              width: 600,
-              height: 340,
+              left: starX - pw / 2,
+              top: S.y - 160,
+              width: pw,
+              height: 320,
               borderRadius: 24,
               background:
                 "radial-gradient(circle at 70% 50%, #6a2410, #2a0a06)",
@@ -1496,27 +1400,51 @@ const SHOTS: Shot[] = [
               overflow: "visible",
             }}
           >
-            {wake(boatX + 120, W.y, "#d8f0ff")}
-            <path
-              d={`M${boatX + 60} ${W.y - 22} L${boatX + 190} ${W.y - 22} L${boatX + 220} ${W.y} L${boatX + 190} ${W.y + 22} L${boatX + 60} ${W.y + 22} Z`}
-              fill="#f4f0e8"
-            />
-            {wake(starX + 120, S.y, "#ff9b84")}
-            <circle cx={starX + 140} cy={S.y} r={22} fill="#e6f0ff" />
+            <defs>
+              <clipPath id="boat-panel">
+                <rect
+                  x={boatX - pw / 2}
+                  y={W.y - 160}
+                  width={pw}
+                  height={320}
+                  rx={24}
+                />
+              </clipPath>
+              <clipPath id="star-panel">
+                <rect
+                  x={starX - pw / 2}
+                  y={S.y - 160}
+                  width={pw}
+                  height={320}
+                  rx={24}
+                />
+              </clipPath>
+            </defs>
+            <g clipPath="url(#boat-panel)">
+              {wake(boatX + 120, W.y, "#d8f0ff")}
+              <path
+                d={`M${boatX + 60} ${W.y - 22} L${boatX + 190} ${W.y - 22} L${boatX + 220} ${W.y} L${boatX + 190} ${W.y + 22} L${boatX + 60} ${W.y + 22} Z`}
+                fill="#f4f0e8"
+              />
+            </g>
+            <g clipPath="url(#star-panel)">
+              {wake(starX + 120, S.y, "#ff9b84")}
+              <circle cx={starX + 140} cy={S.y} r={22} fill="#e6f0ff" />
+            </g>
           </svg>
           <Tag
             x={boatX}
-            y={W.y + 180}
+            y={W.y + 172}
             text="boat · water"
             color={DIM}
-            size={24}
+            size={22}
           />
           <Tag
             x={starX}
-            y={S.y + 180}
+            y={S.y + 172}
             text="Siwarha · atmosphere"
             color={DIM}
-            size={24}
+            size={22}
           />
         </>
       );
@@ -1528,11 +1456,11 @@ const SHOTS: Shot[] = [
     render: (t, len, L) => {
       const ph = (t / len) * 2 * Math.PI;
       const ox = CX + v(L, 0, -300);
-      const oy = CY - v(L, 120, 0);
+      const oy = CY - v(L, 90, 0);
       const r = 90;
-      const cx = CX + v(L, -330, 120);
+      const w = v(L, 640, 620);
+      const cx = v(L, CX - w / 2, CX + 120);
       const cy = CY + v(L, 330, 60);
-      const w = v(L, 660, 620);
       const pts = Array.from(
         { length: 120 },
         (_, i) =>
@@ -1580,7 +1508,7 @@ const SHOTS: Shot[] = [
           <Slam
             t={t - 4}
             x={CX}
-            y={v(L, -60, 60)}
+            y={v(L, 30, 60)}
             size={44}
             color={GOLD}
             sub="schematic"
@@ -1591,10 +1519,9 @@ const SHOTS: Shot[] = [
       );
     },
   },
-  // 24. The real image: ESO's VLT, the companion under the crosshair. Released July 2026.
+  // 24. The real image: ESO's VLT, the companion under the crosshair and Betelgeuse's removed disc both in view.
   {
     at: F.july,
-    flash: true,
     render: (t, len, L) => {
       const k = ease(ramp(t, 0, len));
       return (
@@ -1604,36 +1531,37 @@ const SHOTS: Shot[] = [
             L={L}
             iw={COMP.iw}
             ih={COMP.ih}
-            fx={lerp(COMP.iw / 2, COMP.cross[0], k)}
-            fy={lerp(COMP.ih / 2, COMP.cross[1], k)}
-            span={lerp(560, 330, k)}
+            fx={COMP.mid[0]}
+            fy={COMP.mid[1]}
+            ty={v(L, 440, 470)}
+            s={v(L, lerp(1.48, 1.55, k), lerp(1.08, 1.16, k))}
           />
           <Tag
             x={CX}
-            y={v(L, -110, 30)}
-            text={"ESO Very Large Telescope · released July 2026"}
+            y={TOP(L)}
+            text={"ESO Very Large Telescope\nreleased July 2026"}
             color={GOLD}
             size={24}
           />
           <Tag
             x={CX}
-            y={v(L, -60, 70)}
-            text={"circle: Betelgeuse, removed · crosshair: its companion"}
-            color={DIM}
+            y={v(L, 110, 140)}
+            text={"circle: Betelgeuse, removed\ncrosshair: its companion"}
+            color={INK}
             size={20}
             o={ramp(t, 10, 20)}
           />
           <Slam
             t={t - (F.three - F.july)}
             x={CX}
-            y={v(L, 90, 150)}
+            y={v(L, 790, 810)}
             size={v(L, 72, 80)}
             color={GOLD}
             sub="the mass of the Sun · most likely Siwarha"
           >
             ~3×
           </Slam>
-          <Credit L={L} text={ESO_CREDIT + " (cropped)"} />
+          <Credit L={L} text={ESO_CREDIT} />
         </>
       );
     },
@@ -1641,28 +1569,17 @@ const SHOTS: Shot[] = [
   // 25. "Will it explode? One day, yes." The 3D star and the imagined flash, labelled.
   {
     at: F.soWill,
-    flash: true,
     render: (t, len, L) => {
       const k = F.yes - F.soWill;
+      const y = v(L, MID, 540);
       return (
         <>
           <Clip name="hero" L={L} len={len} from={60} />
-          <Boom x={CX} y={CY + 150} t={t - k + 6} />
-          <Slam
-            t={t - k + 2}
-            x={CX}
-            y={CY + 150}
-            size={v(L, 130, 150)}
-            color={GOLD}
-          >
+          <Boom x={CX} y={y} t={t - k + 6} />
+          <Slam t={t - k + 2} x={CX} y={y} size={v(L, 110, 150)} color={GOLD}>
             One day
           </Slam>
-          <Tag
-            x={CX}
-            y={v(L, -110, 30)}
-            text="supernova · imagined"
-            size={24}
-          />
+          <Tag x={CX} y={TOP(L)} text="supernova · imagined" size={24} />
         </>
       );
     },
@@ -1683,18 +1600,18 @@ const SHOTS: Shot[] = [
             t={20}
             x={CX}
             y={CY - 40}
-            size={v(L, 130, 150)}
+            size={v(L, 110, 150)}
             color={GOLD}
-            sub="one detailed study · lead author, ANU 2020"
+            sub={"one detailed study\nlead author, ANU 2020"}
           >
             {k > 0 ? `~${n.toLocaleString("en-US")}` : "When?"}
           </Slam>
           <Tag
             x={CX}
-            y={CY + 120}
+            y={CY + 150}
             text="years away"
             color={INK}
-            size={40}
+            size={36}
             o={k > 0 ? 1 : 0}
           />
         </>
@@ -1706,6 +1623,12 @@ const SHOTS: Shot[] = [
     at: F.when,
     render: (t, len, L) => {
       const k = ease(ramp(t, 0, len));
+      const earth = {
+        x: CX + v(L, 30, 300),
+        y: CY + v(L, 170, 40),
+        r: lerp(220, 190, k),
+      };
+      const bet = { x: CX - v(L, 230, 520) - 40 * k, y: CY - v(L, 280, 120) };
       return (
         <>
           <Fill c="#03040a" />
@@ -1727,42 +1650,26 @@ const SHOTS: Shot[] = [
                 <stop offset="1" stopColor="#0b2346" />
               </radialGradient>
             </defs>
-            <circle
-              cx={CX + v(L, 0, 300)}
-              cy={CY + v(L, 150, 40)}
-              r={lerp(240, 200, k)}
-              fill="url(#earth)"
-            />
-            <circle
-              cx={CX - v(L, 250, 520) - 80 * k}
-              cy={CY - v(L, 300, 120)}
-              r={10}
-              fill="#ffb36b"
-            />
+            <circle cx={earth.x} cy={earth.y} r={earth.r} fill="url(#earth)" />
+            <circle cx={bet.x} cy={bet.y} r={10} fill="#ffb36b" />
             <line
-              x1={CX - v(L, 230, 500) - 80 * k}
-              y1={CY - v(L, 290, 110)}
-              x2={CX + v(L, -60, 140)}
-              y2={CY + v(L, -60, 20)}
+              x1={bet.x + 14}
+              y1={bet.y + 12}
+              x2={earth.x - earth.r * 0.6}
+              y2={earth.y - earth.r * 0.7}
               stroke={DIM}
               strokeWidth={3}
               strokeDasharray="8 10"
             />
           </svg>
           <Tag
-            x={CX - v(L, 250, 520) - 80 * k}
-            y={CY - v(L, 270, 90)}
+            x={bet.x}
+            y={bet.y + 22}
             text="Betelgeuse"
             color="#ffb36b"
-            size={24}
+            size={22}
           />
-          <Slam
-            t={t - 20}
-            x={CX}
-            y={v(L, 800, 830)}
-            size={v(L, 62, 70)}
-            color={GREEN}
-          >
+          <Slam t={t - 20} x={CX} y={BOT(L)} size={v(L, 52, 70)} color={GREEN}>
             Too far to harm us
           </Slam>
         </>
@@ -1782,20 +1689,21 @@ const SHOTS: Shot[] = [
             iw={SKY.iw}
             ih={SKY.ih}
             fx={SKY.bx}
-            fy={lerp(640, SKY.by, dive)} // low enough that the photo fills the frame until the dive
-            span={lerp(700, 120, dive * dive)}
+            fy={SKY.by}
+            ty={lerp(v(L, 200, 300), v(L, MID, 540), dive)}
+            s={lerp(2.0, 14, dive * dive)}
           />
           <Slam
             t={t - (F.november - F.scopes)}
             x={CX}
-            y={v(L, 560, 560)}
-            size={v(L, 68, 96)}
+            y={v(L, 600, 560)}
+            size={v(L, 64, 96)}
             color={GOLD}
-            sub="Siwarha's next good view · through telescopes"
+            sub={"Siwarha's next good view\nthrough telescopes"}
           >
             November 2027
           </Slam>
-          <Credit L={L} text="ESO/N. Risinger (skysurvey.org)" />
+          <Credit L={L} text={SKY_CREDIT} />
           <Fill c="#ff9a4a" o={dive * dive} />
         </>
       );
@@ -1803,21 +1711,51 @@ const SHOTS: Shot[] = [
   },
 ];
 
+const XF = 6; // frames of dissolve between shots
+
+// One shot on its own timeline (so the clips inside play from their first frame), with the camera moves.
+const ShotView: React.FC<{ i: number; f: number; L: Layout; o?: number }> = ({
+  i,
+  f,
+  L,
+  o = 1,
+}) => {
+  const shot = SHOTS[i];
+  const t = f - shot.at;
+  const len = (SHOTS[i + 1]?.at ?? F.end) - shot.at;
+  // A gentle push on every cut and a slow creep after, small enough never to crop the safe zone.
+  const punch = t < 8 ? lerp(1.04, 1, ease(t / 8)) : 1;
+  const creep = 1 + 0.025 * Math.min(1, t / len);
+  return (
+    <Sequence from={shot.at} layout="none">
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
+          width: 1920,
+          height: 1080,
+          opacity: o,
+          scale: String(punch * creep),
+          transformOrigin: `${CX}px ${v(L, MID, 540)}px`,
+        }}
+      >
+        {shot.render(t, len, L)}
+      </div>
+    </Sequence>
+  );
+};
+
 const Scene: React.FC<{ L: Layout }> = ({ L }) => {
   const f = useCurrentFrame();
+  CX = v(L, 918, 960);
   const i = Math.max(
     0,
     SHOTS.findIndex(
       (s, j) => f >= s.at && (j === SHOTS.length - 1 || f < SHOTS[j + 1].at),
     ),
   );
-  const shot = SHOTS[i];
-  const t = f - shot.at;
-  const len = (SHOTS[i + 1]?.at ?? F.end) - shot.at;
-  // Every cut lands on a punch-in, then a slow push, capped so long shots never crop their labels.
-  const punch = t < 7 ? lerp(1.12, 1, ease(t / 7)) : 1;
-  const creep = 1 + 0.05 * Math.min(1, t / len);
-  const flash = shot.flash ? Math.max(0, 1 - t / 5) : 0;
+  const t = f - SHOTS[i].at;
   return (
     <>
       <div
@@ -1830,35 +1768,22 @@ const Scene: React.FC<{ L: Layout }> = ({ L }) => {
           background: "#04030a",
         }}
       />
-      {/* The shot's own timeline starts at its cut, so the clips inside play from their first frame. */}
-      <Sequence from={shot.at} layout="none">
-        <div
-          style={{
-            position: "absolute",
-            left: 0,
-            top: 0,
-            width: 1920,
-            height: 1080,
-            scale: String(punch * creep),
-            transformOrigin: `${CX}px ${CY}px`,
-          }}
-        >
-          {shot.render(t, len, L)}
-        </div>
-      </Sequence>
-      {flash > 0 ? <Fill c="#fff" o={flash * 0.85} /> : null}
+      <ShotView i={i} f={f} L={L} />
+      {/* A short dissolve out of the previous shot: no hard flash, no jump in brightness. */}
+      {i > 0 && t < XF ? (
+        <ShotView i={i - 1} f={f} L={L} o={1 - ease(t / XF)} />
+      ) : null}
       <div
         style={{
           position: "absolute",
-          ...(L.vertical ? { left: 1395, top: -196 } : { left: 1900, top: 16 }),
-          translate: "-100% 0",
-          textAlign: "right",
+          left: v(L, 565, 20),
+          top: v(L, 955, 1050),
           fontFamily: SERIF,
           fontStyle: "italic",
-          fontSize: 20,
+          fontSize: 18,
           color: DIM,
           opacity: 0.75,
-          whiteSpace: "pre",
+          whiteSpace: "nowrap",
         }}
       >
         Illustration + ESO images

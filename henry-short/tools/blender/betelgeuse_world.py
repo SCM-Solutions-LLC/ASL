@@ -348,8 +348,8 @@ elif args.clip == "burst":
     # Close on the southeast limb: hot gas bursts out, drifts, cools from gold to dark.
     star(1.0, atmos=0.8)
     cam.data.lens = 35
-    key_cam(cam, 1, (-0.55, -2.1, -0.9), (-0.62, 0, -0.58))
-    key_cam(cam, LEN, (-0.75, -2.3, -1.05), (-0.75, 0, -0.75))
+    key_cam(cam, 1, (-0.3, -3.2, -0.5), (-0.8, -0.35, -0.85))  # the plume centred, the limb upper right
+    key_cam(cam, LEN, (-0.4, -3.4, -0.65), (-1.1, -0.65, -1.2))
     origin = Vector((-0.62, -0.35, -0.7)).normalized() * 1.0
     mat = puff_material()
     for i in range(160):
@@ -389,7 +389,7 @@ elif args.clip == "orbit":
     halo = sphere("siwarha-glow", 0.16, (1.9, 0, 0), glow_material("comp-glow", color=(0.6, 0.75, 1.0), strength=6.0, falloff=2.0), segs=24)
     wake_mat = glow_material("wake", color=(0.85, 0.16, 0.04), strength=1.1, falloff=2.0)
     N = 40
-    wake = [sphere(f"wake{i}", 0.06 + i * 0.01, (0, 0, 0), wake_mat, segs=16) for i in range(N)]
+    wake = [sphere(f"wake{i}", 0.04 + i * 0.0055, (0, 0, 0), wake_mat, segs=16) for i in range(N)]
     for f in range(1, LEN + 1, 2):
         th = math.radians(200 - 0.45 * f)  # clockwise seen from above
         pos = (1.9 * math.cos(th), 1.9 * math.sin(th), 0)
@@ -401,8 +401,8 @@ elif args.clip == "orbit":
             rr = 1.9 + i * 0.018
             w.location = (rr * math.cos(a), rr * math.sin(a), 0)
             w.keyframe_insert("location", frame=f)
-    key_cam(cam, 1, (0.0, -3.6, 5.6), (0, 0, 0))
-    key_cam(cam, LEN, (0.4, -3.2, 5.0), (0, 0, 0))
+    key_cam(cam, 1, (0.0, -4.4, 7.0), (0, 0, 0))  # far enough that the whole orbit and wake stay in a 9:16 frame
+    key_cam(cam, LEN, (0.3, -4.0, 6.4), (0, 0, 0))
 
 # ---------------------------------------------------------------- render
 scene.render.engine = "CYCLES"
