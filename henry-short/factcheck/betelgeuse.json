@@ -1,118 +1,118 @@
 {
  "script": "script/betelgeuse.txt",
- "sha256": "ec41c61c652f14a99bb58f58c9c8674e787fff7afe9b64d9a62840482fddf7ea",
- "checked": "2026-11-25",
+ "sha256": "2761ad57a9d0da0d722afbac12b12e47955fe2b3525c5915dfd1ace2c92f6cce",
+ "checked": "2026-11-27",
  "claims": [
   {
    "n": 1,
    "claim": "In late 2019, one of the brightest stars in the night sky began to fade.",
    "where": "spoken",
    "verdict": "confirmed",
-   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/ (Firecrawl scrape, 2026-11-25); https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/ (Firecrawl scrape, 2026-11-25)",
-   "note": "NASA20: the great dimming 'started in October 2019'. NASA25: 'the 10th brightest star in our night sky'. 2019 is when the fading was seen, the usual convention; line 10 then explains the light delay."
+   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/ (Firecrawl, 2026-11-27); https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/ (Firecrawl, 2026-11-27); https://www.nature.com/articles/s41586-021-03546-8 abstract (doi:10.1038/s41586-021-03546-8)",
+   "note": "NASA20: the great dimming 'started in October 2019'. NASA25: 'the 10th brightest star in our night sky'. M21 abstract: dimming 'From November 2019 to March 2020'. Late 2019 holds on either start date."
   },
   {
    "n": 2,
-   "claim": "Hook as heard by a viewer who swipes at second two (A4): 'In late 2019, one of the brightest stars in the night sky began to fade.'",
+   "claim": "Hook as kept by a viewer who swipes at second two (A4): a very bright star began to fade in late 2019.",
    "where": "spoken",
    "verdict": "confirmed",
-   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/ (Firecrawl scrape, 2026-11-25)",
-   "note": "The swiper leaves believing a very bright star was seen to dim from late 2019. True as observed (NASA20). Nothing about explosion or cause is implied yet. Line 10's 'did not really happen in 2019' refines the date frame; it does not make the hook false."
+   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/ (Firecrawl, 2026-11-27)",
+   "note": "True as observed: the star in our sky faded from late 2019 (NASA20). No explosion, cause or size is implied by then. Line 7's 'did not really happen in 2019' dates the event at the star; it does not make the observed fading in our sky false."
   },
   {
    "n": 3,
    "claim": "By February, it had lost more than two-thirds of its light.",
    "where": "spoken",
    "verdict": "confirmed",
-   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/ (Firecrawl scrape, 2026-11-25)",
-   "note": "NASA20: 'By mid-February 2020, the monster star had lost more than two-thirds of its brilliance.' Light = visible brightness."
+   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/ (Firecrawl, 2026-11-27)",
+   "note": "NASA20 verbatim: 'By mid-February 2020, the monster star had lost more than two-thirds of its brilliance.' M21 abstract puts the minimum at 7-13 February 2020."
   },
   {
    "n": 4,
    "claim": "People wondered if Betelgeuse was about to explode.",
    "where": "spoken",
    "verdict": "confirmed",
-   "source_checked": "https://www.anu.edu.au/news/all-news/supergiant-betelgeuse-smaller-closer-than-first-thought (Firecrawl scrape, 2026-11-25); https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/ (Firecrawl scrape, 2026-11-25); https://www.eso.org/public/news/eso2611/ (Firecrawl scrape, 2026-11-25)",
-   "note": "ANU: 'prompted speculation it could be about to explode'. NASA20: 'Some astronomers think the sudden dimming may be a pre-supernova event.' ESO26: 'led some to speculate it could be about to explode'."
+   "source_checked": "https://www.anu.edu.au/news/all-news/supergiant-betelgeuse-smaller-closer-than-first-thought (Firecrawl, 2026-11-27); https://www.eso.org/public/news/eso2611/ (Firecrawl, 2026-11-27); https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/",
+   "note": "ANU: 'This prompted speculation it could be about to explode.' ESO26: 'the dimming led some to speculate it could be about to explode'. NASA20: 'Some astronomers think the sudden dimming may be a pre-supernova event.'"
   },
   {
    "n": 5,
    "claim": "It wasn't.",
    "where": "spoken",
    "verdict": "confirmed",
-   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/ (Firecrawl scrape, 2026-11-25); https://www.anu.edu.au/news/all-news/supergiant-betelgeuse-smaller-closer-than-first-thought (Firecrawl scrape, 2026-11-25); https://arxiv.org/abs/2006.09837 and full text https://arxiv.org/pdf/2006.09837v5 (Joyce et al. 2020, ApJ 902:63, doi:10.3847/1538-4357/abb8db); https://www.eso.org/public/news/eso2611/ (Firecrawl scrape, 2026-11-25)",
-   "note": "It has not exploded; the dimming is explained by dust (NASA20; ESO26: 'obscured by a cloud of dust'). ANU: 'nowhere near exploding'. J20 abstract: 'definitively in the core helium-burning phase'."
+   "source_checked": "https://www.eso.org/public/news/eso2109/ (Firecrawl, 2026-11-27); https://www.anu.edu.au/news/all-news/supergiant-betelgeuse-smaller-closer-than-first-thought; https://arxiv.org/abs/2006.09837 (Joyce et al. 2020, ApJ 902:63, doi:10.3847/1538-4357/abb8db)",
+   "note": "ESO (M21 release): the Great Dimming 'was not an early sign that the star was heading towards its dramatic fate'. ANU: 'nowhere near exploding'. J20 abstract: 'definitively in the core helium-burning phase'."
   },
   {
    "n": 6,
    "claim": "Betelgeuse is a red supergiant so big that more than four hundred million Suns could fit inside.",
    "where": "spoken",
    "verdict": "confirmed",
-   "source_checked": "https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/ (Firecrawl scrape, 2026-11-25); https://arxiv.org/abs/2006.09837 and full text https://arxiv.org/pdf/2006.09837v5 (Joyce et al. 2020, ApJ 902:63, doi:10.3847/1538-4357/abb8db)",
-   "note": "NASA26 verbatim: 'so large that more than 400 million Suns could fit inside.' J20 radius 764 (+116/-62) R_sun gives about 4.5x10^8. Consistent."
+   "source_checked": "https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/ (Firecrawl, 2026-11-27); https://arxiv.org/abs/2006.09837",
+   "note": "NASA26 verbatim: 'a red supergiant star so large that more than 400 million Suns could fit inside.' J20 radius 764 (+116/-62) R_sun gives ~4.5x10^8 by volume. Consistent."
   },
   {
    "n": 7,
    "claim": "Hubble saw a huge burst of hot gas leave its surface.",
    "where": "spoken",
    "verdict": "confirmed",
-   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/ (Firecrawl scrape, 2026-11-25)",
-   "note": "NASA20: 'an immense amount of hot material ejected into space'; Dupree: 'With Hubble, we see the material as it left the star's visible surface'. Superhot plasma = hot gas."
+   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/ (Firecrawl, 2026-11-27)",
+   "note": "NASA20: 'an immense amount of hot material ejected into space'; 'superhot plasma unleashed'; Dupree: 'With Hubble, we see the material as it left the star's visible surface'."
   },
   {
    "n": 8,
    "claim": "Out in space, it most likely cooled into a cloud of dust that blocked part of the star.",
    "where": "spoken",
    "verdict": "confirmed",
-   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/ (Firecrawl scrape, 2026-11-25); https://www.eso.org/public/news/eso2611/ (Firecrawl scrape, 2026-11-25)",
-   "note": "NASA20: 'most likely caused by' ejected material 'forming a dust cloud'; it 'cooled down enough to form dust'; the cloud 'blocked light from about a quarter of the star's surface'. 'Most likely' and 'part' match."
+   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/; https://www.nature.com/articles/s41586-021-03546-8 abstract; https://www.eso.org/public/news/eso2109/",
+   "note": "NASA20: 'most likely caused by' ejected material 'forming a dust cloud'; 'At that distance, the material cooled down enough to form dust'; cloud 'blocked light from about a quarter of the star's surface'. M21 adds a cool photospheric patch; ESO2109: 'partially concealed by a cloud of dust'. 'Most likely' and 'part' keep it within both."
   },
   {
    "n": 9,
    "claim": "By April 2020, it was back to normal.",
    "where": "spoken",
    "verdict": "confirmed",
-   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/ (Firecrawl scrape, 2026-11-25)",
-   "note": "NASA20: 'By April 2020, the star returned to normal brightness.'"
+   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/; https://www.eso.org/public/news/eso2109/",
+   "note": "NASA20: 'By April 2020, the star returned to normal brightness.' ESO2109: 'By April 2020, the star had returned to its normal brightness.'"
   },
   {
    "n": 10,
    "claim": "And that dimming did not really happen in 2019. Betelgeuse is so far away that its light takes hundreds of years to reach us.",
    "where": "spoken",
    "verdict": "confirmed",
-   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/ (Firecrawl scrape, 2026-11-25); https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/ (Firecrawl scrape, 2026-11-25); https://www.anu.edu.au/news/all-news/supergiant-betelgeuse-smaller-closer-than-first-thought (Firecrawl scrape, 2026-11-25); https://arxiv.org/abs/2006.09837 and full text https://arxiv.org/pdf/2006.09837v5 (Joyce et al. 2020, ApJ 902:63, doi:10.3847/1538-4357/abb8db)",
-   "note": "Distances: 530 ly (ANU), 168 pc = 548 ly (J20), roughly 650 ly (NASA26), about 725 ly (NASA20: 'the dimming would have happened around the year 1300'). All give hundreds of years."
+   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/; https://www.anu.edu.au/news/all-news/supergiant-betelgeuse-smaller-closer-than-first-thought; https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/; https://arxiv.org/abs/2006.09837",
+   "note": "NASA20: 'about 725 light-years away, which means the dimming would have happened around the year 1300. But its light is just reaching Earth now.' ANU 530 ly; J20 168 (+27/-15) pc; NASA26 650 ly; M21 724 ly. All several hundred years; no number spoken."
   },
   {
    "n": 11,
    "claim": "But the star had a second mystery: a slow brightness cycle, about six years long, that puzzled astronomers.",
    "where": "spoken",
    "verdict": "confirmed",
-   "source_checked": "https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/ (Firecrawl scrape, 2026-11-25); https://www.eso.org/public/archives/releases/sciencepapers/eso2611/eso2611a.pdf (Montarges et al. 2026, A&A 711 L12, 2026A&A...711L..12M, accepted manuscript pp.1-6, Firecrawl PDF parse)",
-   "note": "NASA26: the 'long, 2,100-day secondary period' was 'especially puzzling'; 'every six years, or about 2,100 days'. M26: LSP of 2200 d (6.0 yr), its nature 'a matter of debate'."
+   "source_checked": "https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/ (Firecrawl, 2026-11-27)",
+   "note": "NASA26: periods 'especially puzzling for scientists: a short 400-day cycle ... and the long, 2,100-day secondary period'; 'every six years, or about 2,100 days'. 2,100 d = 5.75 yr."
   },
   {
    "n": 12,
    "claim": "For about a century, some suspected a hidden companion star.",
    "where": "spoken",
    "verdict": "confirmed",
-   "source_checked": "https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/ (Firecrawl scrape, 2026-11-25); https://www.eso.org/public/news/eso2611/ (Firecrawl scrape, 2026-11-25); https://www.eso.org/public/archives/releases/sciencepapers/eso2611/eso2611a.pdf (Montarges et al. 2026, A&A 711 L12, 2026A&A...711L..12M, accepted manuscript pp.1-6, Firecrawl PDF parse)",
-   "note": "NASA25: 'A century-old hypothesis'. ESO26: looked for the companion 'for about a century'. M26: reported as a binary 'several times in the 20th century'."
+   "source_checked": "https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/; https://www.eso.org/public/news/eso2611/",
+   "note": "NASA25: 'A century-old hypothesis'. ESO26: 'Astronomers have looked for the potential companion ... for about a century'."
   },
   {
    "n": 13,
    "claim": "In 2024, a team led by a NASA scientist caught a likely glimpse of a faint star, right where it was predicted, hugging the edge of the giant.",
    "where": "spoken",
    "verdict": "confirmed",
-   "source_checked": "https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/ (Firecrawl scrape, 2026-11-25); https://arxiv.org/abs/2507.15749 (Howell et al. 2025 abstract, ApJL 988:L47, doi:10.3847/2041-8213/adeaaf); https://www.eso.org/public/archives/releases/sciencepapers/eso2611/eso2611a.pdf (Montarges et al. 2026, A&A 711 L12, 2026A&A...711L..12M, accepted manuscript pp.1-6, Firecrawl PDF parse)",
-   "note": "Date is the observation, not publication: H25 'the probable detection of a companion in 2024'; M26 Fig. 1 dates it December 9, 2024 (paper out July 2025). Led by Howell, NASA Ames (NASA25). 'Right where it was predicted', 'very close to the outer edge' (NASA25). 'Likely' matches 'probable'; H25 says only 1.5 sigma."
+   "source_checked": "https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/; Howell et al. 2025, ApJL 988:L47, doi:10.3847/2041-8213/adeaaf, abstract on iopscience.iop.org/article/10.3847/2041-8213/adeaaf and arXiv:2507.15749 (read via search excerpts, 2026-11-27); https://www.eso.org/public/news/eso2611/",
+   "note": "NASA25: team 'led by a scientist at NASA's Ames Research Center'; 'detected the very faint companion star right where it was predicted to be, orbiting very close to the outer edge of Betelgeuse'. Howell abstract: Gemini North observations 'in 2020 and 2024', 'the probable detection of a companion in 2024', 'only a 1.5σ detection'. ESO26: 'possible direct detection'. 'Likely glimpse' matches 'probable'."
   },
   {
    "n": 14,
    "claim": "They named it Siwarha, which means her bracelet.",
    "where": "spoken",
    "verdict": "confirmed",
-   "source_checked": "https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/ (Firecrawl scrape, 2026-11-25)",
+   "source_checked": "https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/",
    "note": "NASA25: 'Howell's team named the orbiting companion \"Siwarha,\" meaning \"her bracelet.\"'"
   },
   {
@@ -120,15 +120,15 @@
    "claim": "In 2026, astronomers using Hubble and telescopes on the ground reported its wake.",
    "where": "spoken",
    "verdict": "confirmed",
-   "source_checked": "https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/ (Firecrawl scrape, 2026-11-25)",
-   "note": "NASA26 (5 Jan 2026): 'Using new observations from NASA's Hubble Space Telescope and ground-based observatories'; results presented at AAS 247. Data span 'nearly eight years', so 'reported' (not 'found') is the right verb for 2026."
+   "source_checked": "https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/ (dated Jan 05, 2026)",
+   "note": "NASA26: 'Using new observations from NASA's Hubble Space Telescope and ground-based observatories'; 'The team detected Siwarha's wake'; presented at AAS 247 on 5 Jan 2026. 'Reported' (not 'found') fits: the data span nearly eight years."
   },
   {
    "n": 16,
    "claim": "Siwarha orbits so close that it plows through Betelgeuse's outer atmosphere, like a boat through water.",
    "where": "spoken",
    "verdict": "confirmed",
-   "source_checked": "https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/ (Firecrawl scrape, 2026-11-25)",
+   "source_checked": "https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/",
    "note": "NASA26: 'as it plows through the outer atmosphere of Betelgeuse'; 'so close to Betelgeuse that it is passing through the extended outer atmosphere'; Dupree: 'It's a bit like a boat moving through water.'"
   },
   {
@@ -136,64 +136,328 @@
    "claim": "That may finally explain the six-year cycle.",
    "where": "spoken",
    "verdict": "confirmed",
-   "source_checked": "https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/ (Firecrawl scrape, 2026-11-25); https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/ (Firecrawl scrape, 2026-11-25); https://www.eso.org/public/archives/releases/sciencepapers/eso2611/eso2611a.pdf (Montarges et al. 2026, A&A 711 L12, 2026A&A...711L..12M, accepted manuscript pp.1-6, Firecrawl PDF parse)",
-   "note": "NASA26: LSP 'best explained by the presence of a low-mass companion'; 'resolves one of the biggest mysteries'. M26: period constraints 'in line with the hypothesis that the LSP variability may be linked to orbital motion'. 'May' keeps it hedged."
+   "source_checked": "https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/; https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/",
+   "note": "NASA26: long secondary period 'best explained by the presence of a low-mass companion'; wake appears 'every six years, or about 2,100 days, confirming theoretical models'; 'resolves one of the biggest mysteries'. 'May' is narrower than the source."
   },
   {
    "n": 18,
-   "claim": "And in July 2026, Europe's Very Large Telescope released the clearest image yet of what is most likely Siwarha",
+   "claim": "And in July 2026, Europe's Very Large Telescope released the clearest image yet of what is most likely Siwarha: a star about three times the mass of the Sun.",
    "where": "spoken",
    "verdict": "confirmed",
-   "source_checked": "https://www.eso.org/public/news/eso2611/ (Firecrawl scrape, 2026-11-25); https://www.eso.org/public/archives/releases/sciencepapers/eso2611/eso2611a.pdf (Montarges et al. 2026, A&A 711 L12, 2026A&A...711L..12M, accepted manuscript pp.1-6, Firecrawl PDF parse)",
-   "note": "ESO26 dated 28 July 2026, paper 'published today': 'clearest image ever of what likely is Betelgeuse B'. Images taken 3 and 6 Dec 2024 (M26 Table A.1), so 'released' is right for July 2026. M26: same source as Howell's ('We thus confirm their analysis and refer to this secondary source as Betelgeuse B') and still a 'candidate', so 'most likely Siwarha' holds. ESO = European Southern Observatory; the VLT is its telescope."
+   "source_checked": "https://www.eso.org/public/news/eso2611/ (28 July 2026); https://www.eso.org/public/images/eso2611b/; https://www.eso.org/public/archives/releases/sciencepapers/eso2611/eso2611a.pdf (Montargès et al. 2026, 2026A&A...711L..12M, abstract read)",
+   "note": "ESO26: 'Using ... ESO's VLT ... obtained the clearest image ever of what likely is Betelgeuse B'; 'around two to three times the mass of the Sun'. Paper abstract: detected 6 Dec 2024; 'Assuming the two stars are coeval, the companion is a 2.6 to 3.1 M young main-sequence star.' Betelgeuse B = Siwarha: Howell 52 mas, PA 115°; Montargès 52.32 mas, PA 117.12°; ESO cites Howell's Gemini detection. 'Released' (not 'took') is right for July 2026."
   },
   {
    "n": 19,
-   "claim": "...a star about three times the mass of the Sun.",
-   "where": "spoken",
-   "verdict": "confirmed",
-   "source_checked": "https://www.eso.org/public/archives/releases/sciencepapers/eso2611/eso2611a.pdf (Montarges et al. 2026, A&A 711 L12, 2026A&A...711L..12M, accepted manuscript pp.1-6, Firecrawl PDF parse); https://www.eso.org/public/news/eso2611/ (Firecrawl scrape, 2026-11-25)",
-   "note": "M26 abstract: 'Assuming the two stars are coeval, the companion is a 2.6 to 3.1 M_sun young main-sequence star'; Sec 4.3: 'best matched by a 2.6-3.1 M_sun star', range 'probably broader' from dust extinction. 2.6-3.1 rounds to about 3. ESO26 'around two to three times' is a looser rounding of the same range. 'About three' fits both. The previous 'two to three' failure is fixed."
-  },
-  {
-   "n": 20,
    "claim": "So will Betelgeuse explode? One day, yes.",
    "where": "spoken",
    "verdict": "confirmed",
-   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/ (Firecrawl scrape, 2026-11-25); https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/ (Firecrawl scrape, 2026-11-25); https://www.eso.org/public/news/eso2611/ (Firecrawl scrape, 2026-11-25)",
-   "note": "NASA20: 'destined to end its life in a supernova blast'. NASA26: stars like this 'eventually explode as supernovae'. ESO26: 'expected to die in a supernova explosion'."
+   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/; https://www.eso.org/public/news/eso2611/",
+   "note": "NASA20: 'destined to end its life in a supernova blast'. ESO26: 'expected to die in a supernova explosion'."
   },
   {
-   "n": 21,
+   "n": 20,
    "claim": "But one detailed study puts that around a hundred thousand years away.",
    "where": "spoken",
    "verdict": "confirmed",
-   "source_checked": "https://www.anu.edu.au/news/all-news/supergiant-betelgeuse-smaller-closer-than-first-thought (Firecrawl scrape, 2026-11-25); https://arxiv.org/abs/2006.09837 and full text https://arxiv.org/pdf/2006.09837v5 (Joyce et al. 2020, ApJ 902:63, doi:10.3847/1538-4357/abb8db)",
-   "note": "ANU (release on J20): 'It may be another 100,000 years until ... according to a new study'; lead author Joyce: 'around 100,000 years before an explosion happens.' The J20 paper itself gives no such number (full text searched); it says core helium burning. So the figure is the study team's, via its release. Advisory, not a fail: SOURCES item 19 and the on-screen 'Joyce et al. 2020' tag should say the figure is from the ANU release. Saio et al. 2023 disagreement is recorded, so 'one detailed study' is the right hedge."
+   "source_checked": "https://www.anu.edu.au/news/all-news/supergiant-betelgeuse-smaller-closer-than-first-thought; https://arxiv.org/abs/2006.09837",
+   "note": "ANU, lead author Joyce: 'We could be looking at around 100,000 years before an explosion happens.' The figure comes from the ANU release, not the J20 abstract; the abstract's core-helium-burning result supports it. 'One detailed study' keeps it to J20; SOURCES records the contrary Saio et al. 2023 reading."
   },
   {
-   "n": 22,
+   "n": 21,
    "claim": "And when it does, it will be too far away to harm us.",
    "where": "spoken",
    "verdict": "confirmed",
-   "source_checked": "https://www.anu.edu.au/news/all-news/supergiant-betelgeuse-smaller-closer-than-first-thought (Firecrawl scrape, 2026-11-25)",
+   "source_checked": "https://www.anu.edu.au/news/all-news/supergiant-betelgeuse-smaller-closer-than-first-thought",
    "note": "ANU: 'Betelgeuse is still too far from Earth for the eventual explosion to have significant impact here.'"
   },
   {
-   "n": 23,
+   "n": 22,
    "claim": "Telescopes get their next good look at Siwarha in November 2027.",
    "where": "spoken",
    "verdict": "confirmed",
-   "source_checked": "https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/ (Firecrawl scrape, 2026-11-25); https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/ (Firecrawl scrape, 2026-11-25); https://www.eso.org/public/news/eso2611/ (Firecrawl scrape, 2026-11-25)",
-   "note": "NASA25: 'will again return to its greatest separation from Betelgeuse in November 2027, a time when it will be easiest to detect.' NASA26: 'next emergence in 2027'. ESO26 (July 2026): observe it 'in one year on the other side of the star'. Consistent."
+   "source_checked": "https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/; https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/",
+   "note": "NASA25: 'will again return to its greatest separation from Betelgeuse in November 2027, a time when it will be easiest to detect.' NASA26: 'its next emergence in 2027'."
+  },
+  {
+   "n": 23,
+   "claim": "What will they find?",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "none needed (question, no claim)",
+   "note": "Closing question; asserts nothing."
   },
   {
    "n": 24,
-   "claim": "On-screen labels: 'BRIGHTNESS · OCT 2019 → FEB 2020'; 'of its light, gone'; 'Suns could fit inside'; 'The Sun to scale'; 'Hubble · Sept–Nov 2019'; 'Dust cloud blocked ~¼ of the star'; '~1300–1500'; 'estimates: 530 to 725 light-years'; '~6 years'; 'suspected for about a century'; 'Gemini North telescope · 2024'; 'a likely glimpse'; 'hugging the edge of the giant'; 'Hubble + ground telescopes · reported 2026'; 'inside the giant's outer atmosphere'; 'one detailed study (Joyce et al. 2020)'; 'Siwarha's next good view · through telescopes'; 'November 2027'",
-   "where": "on-screen: src/shorts/betelgeuse/index.tsx",
+   "claim": "\"2019\" (hook title)",
+   "where": "on-screen: hook",
    "verdict": "confirmed",
-   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/ (Firecrawl scrape, 2026-11-25); https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/ (Firecrawl scrape, 2026-11-25); https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/ (Firecrawl scrape, 2026-11-25); https://www.anu.edu.au/news/all-news/supergiant-betelgeuse-smaller-closer-than-first-thought (Firecrawl scrape, 2026-11-25); https://arxiv.org/abs/2006.09837 and full text https://arxiv.org/pdf/2006.09837v5 (Joyce et al. 2020, ApJ 902:63, doi:10.3847/1538-4357/abb8db); https://arxiv.org/abs/2507.15749 (Howell et al. 2025 abstract, ApJL 988:L47, doi:10.3847/2041-8213/adeaaf)",
-   "note": "Each matches the sources above. '~1300–1500' = 2019 minus 725 to 530 ly. 'Sept–Nov 2019' and '~¼' from NASA20. Brightness curves and wake are labelled 'schematic'. No on-screen label exists for the July 2026 ESO line or the mass. The Joyce tag carries the claim 21 advisory."
+   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/",
+   "note": "Fading seen from October 2019 (NASA20)."
+  },
+  {
+   "n": 25,
+   "claim": "\"Betelgeuse · in Orion\" over ESO eso2109g with Betelgeuse circled",
+   "where": "on-screen: sky shot",
+   "verdict": "confirmed",
+   "source_checked": "https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/; https://www.eso.org/public/news/eso2109/",
+   "note": "NASA26: 'in the constellation Orion'. ESO2109 lists eso2109g as the wide-field view of Betelgeuse's sky region."
+  },
+  {
+   "n": 26,
+   "claim": "\"VLT image · Jan 2019\" / \"VLT image · Dec 2019\" (eso2003c)",
+   "where": "on-screen: before/after",
+   "verdict": "confirmed",
+   "source_checked": "https://www.eso.org/public/images/eso2003c/ (Firecrawl, 2026-11-27)",
+   "note": "ESO caption: observations 'taken with the SPHERE instrument on ESO's Very Large Telescope in January and December 2019'."
+  },
+  {
+   "n": 27,
+   "claim": "\"⅔ · of its light, gone\"",
+   "where": "on-screen: lost",
+   "verdict": "confirmed",
+   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/",
+   "note": "NASA20: 'more than two-thirds of its brilliance'. Showing ⅔ without 'more than' understates; no overstatement."
+  },
+  {
+   "n": 28,
+   "claim": "\"BRIGHTNESS · OCT 2019 → FEB 2020\", meter falling to 30%",
+   "where": "on-screen: meter",
+   "verdict": "confirmed",
+   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/; https://www.nature.com/articles/s41586-021-03546-8 abstract",
+   "note": "NASA20: started October 2019, lost more than two-thirds by mid-February 2020, so under 33% remained; 30% is inside that. M21 minimum 7-13 Feb 2020."
+  },
+  {
+   "n": 29,
+   "claim": "\"what people imagined\"; \"Supernova?\" then struck out",
+   "where": "on-screen: speculation",
+   "verdict": "confirmed",
+   "source_checked": "https://www.anu.edu.au/news/all-news/supergiant-betelgeuse-smaller-closer-than-first-thought; https://www.eso.org/public/news/eso2109/",
+   "note": "Speculation shown as imagined, then struck: ANU speculation; ESO2109 'not an early sign' of supernova."
+  },
+  {
+   "n": 30,
+   "claim": "\"The Sun\" then \"Sun and Betelgeuse · drawn to scale\"; ring labelled \"the Sun\" then \"the Sun · too small to see\"",
+   "where": "on-screen: scale shot",
+   "verdict": "confirmed",
+   "source_checked": "https://www.anu.edu.au/news/all-news/supergiant-betelgeuse-smaller-closer-than-first-thought; https://arxiv.org/abs/2006.09837; tools/blender/betelgeuse_world.py (R = 750) and src/shorts/betelgeuse/index.tsx (label switches when the Sun's radius is under 1.5 px)",
+   "note": "Render draws the Sun at 1/750 of Betelgeuse's radius. ANU: 'a radius 750 times the radius of the sun'; J20: 764 (+116/-62). It is to scale for the smaller (J20) size; NASA20's 'past the orbit of Jupiter' would be larger still, so the Sun would be even smaller."
+  },
+  {
+   "n": 31,
+   "claim": "\"400,000,000+ · Suns could fit inside\"",
+   "where": "on-screen: scale shot",
+   "verdict": "confirmed",
+   "source_checked": "https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/",
+   "note": "NASA26: 'more than 400 million Suns could fit inside'."
+  },
+  {
+   "n": 32,
+   "claim": "\"Hubble · Sept–Nov 2019\"",
+   "where": "on-screen: burst",
+   "verdict": "confirmed",
+   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/",
+   "note": "NASA20: 'Hubble captured signs of dense, heated material moving through the star's atmosphere in September, October, and November 2019'."
+  },
+  {
+   "n": 33,
+   "claim": "\"Hot gas\"; \"Dust\"",
+   "where": "on-screen: burst/dust",
+   "verdict": "confirmed",
+   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/",
+   "note": "NASA20: superhot plasma passed outward, 'where it cooled and formed dust grains'."
+  },
+  {
+   "n": 34,
+   "claim": "\"Dust cloud · blocked ~¼ of the star\"; \"BRIGHTNESS\" meter at 30%",
+   "where": "on-screen: dust",
+   "verdict": "confirmed",
+   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/",
+   "note": "NASA20: 'blocked light from about a quarter of the star's surface'. Meter as in claim 28."
+  },
+  {
+   "n": 35,
+   "claim": "Month labels on ESO eso2109a panels: \"Jan 2019\", \"Dec 2019\", \"Jan 2020\", \"Mar 2020\"; then 3D star \"Apr 2020 · back to normal\"",
+   "where": "on-screen: recovery",
+   "verdict": "confirmed",
+   "source_checked": "https://www.eso.org/public/news/eso2109/ (Firecrawl, 2026-11-27); src/shorts/betelgeuse/index.tsx shot 10",
+   "note": "ESO2109 lists the panels as January 2019, December 2019, January 2020, March 2020, and says 'By April 2020, the star had returned to its normal brightness.' The April label sits on the 3D star with the ESO credit removed, not on a photo."
+  },
+  {
+   "n": 36,
+   "claim": "\"2019\" struck out; \"when we saw it dim\" → \"rewinding to when it really happened\" → \"~1300–1500 · when it really happened: its light took centuries to reach us\"",
+   "where": "on-screen: rewind",
+   "verdict": "confirmed",
+   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/; https://www.anu.edu.au/news/all-news/supergiant-betelgeuse-smaller-closer-than-first-thought",
+   "note": "NASA20: 725 ly, 'around the year 1300'. ANU: 530 ly, so 2019 - 530 ≈ 1489. The range spans the cited distance estimates. The 1500 end is arithmetic, not quoted; SOURCES claim 9 holds both inputs."
+  },
+  {
+   "n": 37,
+   "claim": "\"following its light · toward Earth\"",
+   "where": "on-screen: light travel",
+   "verdict": "confirmed",
+   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/",
+   "note": "Describes the animation; NASA20: 'its light is just reaching Earth now'."
+  },
+  {
+   "n": 38,
+   "claim": "\"Hundreds of years · estimates: 530 to 725 light-years\"",
+   "where": "on-screen: distance",
+   "verdict": "confirmed",
+   "source_checked": "https://www.anu.edu.au/news/all-news/supergiant-betelgeuse-smaller-closer-than-first-thought; https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/; https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/",
+   "note": "ANU 'a mere 530 light years'; NASA20 'about 725 light-years'; NASA26 650 and M21 724 fall inside."
+  },
+  {
+   "n": 39,
+   "claim": "\"Mystery #2 · the star had a second one\"; \"brightness · schematic\", \"~6 years\"",
+   "where": "on-screen: light curve",
+   "verdict": "confirmed",
+   "source_checked": "https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/",
+   "note": "NASA26: 2,100-day secondary period, 'every six years'. The curve is labelled schematic (A6)."
+  },
+  {
+   "n": 40,
+   "claim": "\"A hidden companion? · suspected for about a century\"",
+   "where": "on-screen: companion",
+   "verdict": "confirmed",
+   "source_checked": "https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/; https://www.eso.org/public/news/eso2611/",
+   "note": "As claim 12."
+  },
+  {
+   "n": 41,
+   "claim": "\"Gemini North telescope · 2024 · illustration\" (3D star in an eyepiece)",
+   "where": "on-screen: eyepiece",
+   "verdict": "confirmed",
+   "source_checked": "Howell et al. 2025 abstract, doi:10.3847/2041-8213/adeaaf (via search excerpt of iopscience page); https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/",
+   "note": "Howell: Gemini North speckle observations in 2024 gave the probable detection. Shot is the 3D star and says 'illustration', so it is not passed off as the real image."
+  },
+  {
+   "n": 42,
+   "claim": "\"A faint star? · a likely glimpse\"; \"hugging the edge · of the giant\"",
+   "where": "on-screen: companion",
+   "verdict": "confirmed",
+   "source_checked": "https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/; Howell et al. 2025 abstract",
+   "note": "NASA25: 'very faint companion', 'orbiting very close to the outer edge of Betelgeuse'. Howell: 'probable detection', ~6 magnitudes fainter."
+  },
+  {
+   "n": 43,
+   "claim": "\"Siwarha\", \"“her bracelet”\"",
+   "where": "on-screen: name",
+   "verdict": "confirmed",
+   "source_checked": "https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/",
+   "note": "As claim 14."
+  },
+  {
+   "n": 44,
+   "claim": "\"Reported 2026 · Hubble + ground telescopes\"; \"Its wake · a trail of dense gas · behind it\"",
+   "where": "on-screen: wake",
+   "verdict": "confirmed",
+   "source_checked": "https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/",
+   "note": "NASA26 (5 Jan 2026): Hubble and ground-based observatories; 'reveals a trail of dense gas'; the wake is generated by and trails the companion (NASA26 artist's-concept caption)."
+  },
+  {
+   "n": 45,
+   "claim": "\"inside the giant's · outer atmosphere\", \"Siwarha\"",
+   "where": "on-screen: orbit",
+   "verdict": "confirmed",
+   "source_checked": "https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/",
+   "note": "NASA26: 'passing through the extended outer atmosphere of the supergiant'."
+  },
+  {
+   "n": 46,
+   "claim": "\"a ship · water\" / \"Siwarha · gas\" (real ship-wake photo beside the 3D wake)",
+   "where": "on-screen: boat analogy",
+   "verdict": "confirmed",
+   "source_checked": "https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/",
+   "note": "Dupree's comparison: 'like a boat moving through water'. Shape analogy only; 'ship' vs 'boat' changes nothing."
+  },
+  {
+   "n": 47,
+   "claim": "\"One lap ≈ one cycle? · schematic\"",
+   "where": "on-screen: orbit",
+   "verdict": "confirmed",
+   "source_checked": "https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/; https://www.eso.org/public/archives/releases/sciencepapers/eso2611/eso2611a.pdf",
+   "note": "NASA26: the wake appears each time the companion crosses in front, 'every six years, or about 2,100 days'. Montargès 2026: orbital period at least ~5.5-5.9 yr. Question mark and 'schematic' keep it hedged."
+  },
+  {
+   "n": 48,
+   "claim": "\"Real photo · taken Dec 2024\" / \"released July 2026 · ESO's “Very Large Telescope” (that is its real name)\" (on ESO eso2611b)",
+   "where": "on-screen: ESO companion image",
+   "verdict": "confirmed",
+   "source_checked": "https://www.eso.org/public/images/eso2611b/ (Firecrawl, 2026-11-27); https://www.eso.org/public/news/eso2611/ (28 July 2026); https://www.eso.org/public/archives/releases/sciencepapers/eso2611/eso2611a.pdf; label read in src/shorts/betelgeuse/index.tsx lines 1493 and 1500",
+   "note": "Re-checked after the label change (was 'Real photo · July 2026', verdict fix). ESO caption: 'The image was taken with the SPHERE instrument in December 2024'; paper: data of 3 and 6 December 2024. ESO26 release dated 28 July 2026. ESO26: 'the European Southern Observatory's Very Large Telescope (ESO's VLT)'. The label now separates when it was taken from when it was released."
+  },
+  {
+   "n": 49,
+   "claim": "\"from ESO's “Very Large Telescope” · (that is its real name)\"",
+   "where": "on-screen: ESO companion image",
+   "verdict": "confirmed",
+   "source_checked": "https://www.eso.org/public/news/eso2611/",
+   "note": "ESO26: 'the European Southern Observatory's Very Large Telescope (ESO's VLT)'."
+  },
+  {
+   "n": 50,
+   "claim": "On eso2611b: \"Betelgeuse's size · (its light removed)\" at ESO's circle; \"Siwarha · (most likely)\" at ESO's crosshair",
+   "where": "on-screen: ESO companion image",
+   "verdict": "confirmed",
+   "source_checked": "https://www.eso.org/public/images/eso2611b/",
+   "note": "ESO caption: 'The circle indicates the size of Betelgeuse, which has been removed. The bright source to the left, marked with a crosshair, is consistent with being Betelgeuse B.' Siwarha = Betelgeuse B as in claim 18."
+  },
+  {
+   "n": 51,
+   "claim": "\"~3× · the Sun's mass\"",
+   "where": "on-screen: ESO companion image",
+   "verdict": "confirmed",
+   "source_checked": "https://www.eso.org/public/archives/releases/sciencepapers/eso2611/eso2611a.pdf; https://www.eso.org/public/news/eso2611/",
+   "note": "Paper: 2.6 to 3.1 solar masses, assuming coeval stars. ESO: 'around two to three times'. ~3× fits both."
+  },
+  {
+   "n": 52,
+   "claim": "\"supernova · imagined\", \"One day\"",
+   "where": "on-screen: future",
+   "verdict": "confirmed",
+   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/",
+   "note": "Labelled imagined (A6). NASA20: 'destined to end its life in a supernova blast'."
+  },
+  {
+   "n": 53,
+   "claim": "\"When?\" then counter to \"~100,000 · one detailed study · lead author, ANU 2020\", \"years away\"",
+   "where": "on-screen: timeline",
+   "verdict": "confirmed",
+   "source_checked": "https://www.anu.edu.au/news/all-news/supergiant-betelgeuse-smaller-closer-than-first-thought (15/16 Oct 2020); https://arxiv.org/abs/2006.09837",
+   "note": "ANU: 'The study, led by Dr Meridith Joyce from The Australian National University'; 'around 100,000 years before an explosion happens'. J20 published 2020 (ApJ 902:63)."
+  },
+  {
+   "n": 54,
+   "claim": "\"Betelgeuse\", \"Too far to harm us\"",
+   "where": "on-screen: Earth safe",
+   "verdict": "confirmed",
+   "source_checked": "https://www.anu.edu.au/news/all-news/supergiant-betelgeuse-smaller-closer-than-first-thought",
+   "note": "As claim 21."
+  },
+  {
+   "n": 55,
+   "claim": "\"Earth: NASA / Apollo 17\" (Blue Marble AS17-148-22727)",
+   "where": "on-screen: credit",
+   "verdict": "confirmed",
+   "source_checked": "https://svs.gsfc.nasa.gov/30613/ 'The Blue Marble From Apollo 17', linking eol.jsc.nasa.gov AS17-148-22727 (search excerpt, 2026-11-27); public/SOURCES.json entry for public/img/betelgeuse-earth.jpg",
+   "note": "NASA SVS identifies AS17-148-22727 as the Blue Marble from Apollo 17 (7 Dec 1972). Credit matches."
+  },
+  {
+   "n": 56,
+   "claim": "\"November 2027 · Siwarha's next good view · through telescopes\"",
+   "where": "on-screen: next look",
+   "verdict": "confirmed",
+   "source_checked": "https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/",
+   "note": "As claim 22."
+  },
+  {
+   "n": 57,
+   "claim": "\"What will they find?\"",
+   "where": "on-screen: end",
+   "verdict": "confirmed",
+   "source_checked": "none needed (question, no claim)",
+   "note": "Question only."
   }
  ]
 }

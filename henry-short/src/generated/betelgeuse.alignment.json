@@ -2,7 +2,7 @@
  "generated_by": "tools/tts.py --voice af_heart --speed 1.1 --seed 0 --trim 0.18",
  "script": "script/betelgeuse.txt",
  "audio": "public/vo/betelgeuse.wav",
- "sha256": "064378755400487d2a03df0f93c0c0e860eee98bded7b2f3b36069cb31450b55",
+ "sha256": "2f001f05a3e4a0525fc8a6f75a6833b4c9d17af0b372a38583c2cbd7fb48b4a3",
  "words": [
   {
    "text": "In",
@@ -1433,6 +1433,26 @@
    "text": "2027.",
    "start": 99.912,
    "end": 100.266
+  },
+  {
+   "text": "What",
+   "start": 100.606,
+   "end": 100.879
+  },
+  {
+   "text": "will",
+   "start": 100.879,
+   "end": 101.151
+  },
+  {
+   "text": "they",
+   "start": 101.151,
+   "end": 101.423
+  },
+  {
+   "text": "find?",
+   "start": 101.423,
+   "end": 101.696
   }
  ]
 }

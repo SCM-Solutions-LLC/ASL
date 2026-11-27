@@ -1,4 +1,4 @@
-# betelgeuse — A6 check of everything on screen (VO Kokoro 1.1×, trimmed gaps, ~100.6 s; 28 shots)
+# betelgeuse — A6 check of everything on screen (VO Kokoro 1.1×, trimmed gaps, ~102 s; 28 shots)
 
 Each on-screen string or picture, and the SOURCES item in `script/betelgeuse.txt` it rests on. Spoken
 claims: `factcheck/betelgeuse.json` (A7, 24/24, including the ESO line). Pictures are of three kinds:
@@ -23,10 +23,10 @@ from ESO's caption, never relabelled.
 | 5 No | "Supernova?" struck out | 4 | OK |
 | 6 Scale | 3D pull-back from the Sun to Betelgeuse, the Sun at 1/750 of its radius just off its limb; a ring tracks the Sun, "the Sun", then "the Sun · too small to see" once it is under a pixel; "The Sun" → "Sun and Betelgeuse · drawn to scale"; "400,000,000+ · Suns could fit inside" | 5 (NASA26; J20 750 solar radii) | OK. The ring is a marker, not the Sun's size |
 | 7 Outburst | 3D close-up of the southeast limb, glowing gas bursting out; "Hubble · Sept–Nov 2019"; "Hot gas" | 6 | OK. Sizes illustrative |
-| 8 Cooling | The same gas drifting and darkening; "Dust" | 7 | OK |
+| 8 Cooling | The same take as shot 7, carried on: the gas drifting and darkening; "Dust" | 7 | OK |
 | 9 Blocked | 3D dust in front of the southern part; "Dust cloud · blocked ~¼ of the star"; meter low | 7 | OK |
 | 10 Recovery | ESO VLT images eso2109a one by one, "Jan 2019", "Dec 2019", "Jan 2020", "Mar 2020" (ESO's caption); then the 3D star, "Apr 2020 · back to normal"; credit "ESO/M. Montargès et al. (cropped, edges faded)" | 2, 8 | OK. Months as ESO dates them; April has no image, so the 3D star stands in, labelled by month only |
-| 11 Rewind | "2019" struck out, a counter rewinding, ending "~1300–1500 · when that light left the star" | 9 (2019 − 725 ly ≈ 1294; 2019 − 530 to 548 ly ≈ 1470–1490) | OK. The range covers every estimate |
+| 11 Rewind | "2019" struck out, "when we saw it dim", a counter rewinding, "rewinding to when it really happened", ending "~1300–1500 · when it really happened: its light took centuries to reach us" | 9 (2019 − 725 ly ≈ 1294; 2019 − 530 to 548 ly ≈ 1470–1490) | OK. The range covers every estimate; "centuries" is the spoken "hundreds of years" |
 | 12 Light | 3D: flying back from the star through streaking stars, "following its light · toward Earth", "Hundreds of years · estimates: 530 to 725 light-years" | 9 | OK. Not to scale; the stars are illustrative |
 | 13 Card | "Mystery #2" | 10 | OK |
 | 14 Cycle | Drawn curve under the 3D star, which brightens and dims with the pen; "~6 years", "brightness · schematic" | 10 | OK. Schematic, labelled |
@@ -35,13 +35,13 @@ from ESO's caption, never relabelled.
 | 17 Glimpse | The same view, a blinking dot at the star's edge, "A faint star? · a likely glimpse" | 12 | OK |
 | 18 Edge | 3D orbit clip, "hugging the edge of the giant" | 12 | OK. Orbit schematic |
 | 19 Name | "Siwarha", "“her bracelet”" over the 3D orbit | 13 | OK |
-| 20 Wake | 3D companion with a trailing wake; "Hubble + ground telescopes · reported 2026"; "Its wake" | 14 | OK |
+| 20 Wake | 3D companion with a trailing wake; "Reported 2026 · Hubble + ground telescopes"; "Its wake · a trail of dense gas behind it" | 14 (NASA26 "a trail of dense gas") | OK |
 | 21 Inside | 3D: riding beside the companion inside the glowing outer atmosphere, its wake behind; "inside the giant's outer atmosphere", "Siwarha" | 15 | OK. Schematic, as the orbit clip |
 | 22 Boat | Real photo of a ship's V-shaped wake (CC0, "Photo: Rhetos (CC0)") over the 3D companion and its wake; "a ship · water", "Siwarha · gas" | 15 (Dupree's comparison) | OK. A comparison of shape only |
 | 23 Lap | The 3D star, small, with a drawn orbit and curve, "One lap ≈ one cycle? · schematic" | 16 | OK |
-| 24 ESO | ESO VLT image eso2611b, zooming to the crosshair; "ESO Very Large Telescope · released July 2026"; "circle: Betelgeuse, removed · crosshair: its companion" (ESO's caption); "~3× · the mass of the Sun · most likely Siwarha"; credit "ESO/M. Montargès et al. (cropped, edges faded)" | 17 (paper 2.6–3.1; ESO "around two to three") | OK. Taken Dec 2024, released July 2026, as labelled |
+| 24 ESO | ESO VLT image eso2611b, a slow push in; "Real photo · taken Dec 2024", "released July 2026 · ESO's “Very Large Telescope” (that is its real name)"; at ESO's circle "Betelgeuse's size (its light removed)", at ESO's crosshair "Siwarha (most likely)" (ESO's caption); "~3× · the Sun's mass"; credit "ESO/M. Montargès et al. (cropped, edges faded)" | 17 (paper 2.6–3.1; ESO "around two to three") | OK. Taken Dec 2024, released July 2026, as labelled |
 | 25 One day | 3D star, the imagined explosion, "One day", "supernova · imagined" | 18 | OK |
 | 26 When | "When?", then a quick counter roll to "~100,000 · one detailed study · lead author, ANU 2020 · years away" | 19 (the figure is the lead author's, in the ANU release) | OK. Attributed to the release, not the paper |
 | 27 Safe | Real Earth (NASA Apollo 17 photo, "Earth: NASA / Apollo 17"), Betelgeuse a glowing point far off, "Too far to harm us" | 20 | OK. Not to scale |
-| 28 Close | The ESO sky photo again, "November 2027 · Siwarha's next good view · through telescopes", a zoom toward Betelgeuse into an orange flash that loops to shot 1; credit "ESO/N. Risinger (skysurvey.org)" | 21 | OK |
+| 28 Close | The ESO sky photo again, "November 2027 · Siwarha's next good view · through telescopes", then "What will they find?" (spoken too), a quick zoom toward Betelgeuse into an orange fill that loops to shot 1; credit "ESO/N. Risinger (skysurvey.org)" | 21, 22 (a question, no claim) | OK |
 | Cover | "BETELGEUSE · ABOUT TO EXPLODE?" | As above | OK under E2 |

@@ -78,6 +78,7 @@ const F = {
   harm: at("harm"),
   scopes: at("telescopes", 1),
   november: at("november"),
+  find: at("what", 1), // "What will they find?" (the first "what" is in the ESO line)
   end: edit.duration,
 };
 
@@ -138,8 +139,17 @@ const Clip: React.FC<{
   len: number;
   from?: number;
   filter?: string;
-}> = ({ name, L, len, from = 0, filter = "saturate(1.12) contrast(1.06)" }) => {
-  const rate = Math.min(1, (CLIP_LEN[name] - from - 2) / Math.max(1, len)); // stretch, never run past the end
+  rate?: number;
+}> = ({
+  name,
+  L,
+  len,
+  from = 0,
+  filter = "saturate(1.12) contrast(1.06)",
+  rate: fixed,
+}) => {
+  const rate =
+    fixed ?? Math.min(1, (CLIP_LEN[name] - from - 2) / Math.max(1, len)); // stretch, never run past the end
   const src = staticFile(`3d/betelgeuse-${name}.mp4`);
   const B = L.vertical
     ? { x: 517.4 - 60, y: -209.9 - 30, w: 1005.2, h: 1633.8 }
@@ -488,8 +498,10 @@ const COMP = {
   src: "img/betelgeuse-eso2611b.jpg",
   iw: 1009,
   ih: 1006,
-  mid: [407, 500],
-}; // between crosshair and circle
+  mid: [407, 500], // between crosshair and circle
+  cross: [252, 624], // ESO's crosshair (the companion)
+  circle: [486, 504, 116], // ESO's circle: centre and radius (Betelgeuse's size)
+};
 const ESO_CREDIT = "ESO/M. Montargès et al. (cropped, edges faded)";
 const SKY_CREDIT = "ESO/N. Risinger (skysurvey.org)";
 
@@ -568,7 +580,15 @@ const Eyepiece: React.FC<{
 type Shot = {
   at: number;
   render: (t: number, len: number, L: Layout) => React.ReactNode;
+  /** No push on the cut and no creep: for a pair of shots that play one clip straight through. */
+  steady?: boolean;
 };
+
+// Shots 7 and 8 play the burst clip as one take, so the cut between them never jumps or stutters.
+const BURST_RATE = Math.min(
+  1,
+  (CLIP_LEN.burst - 2) / Math.max(1, F.blocked - F.hubble),
+);
 
 const SHOTS: Shot[] = [
   // 1. Hook, mid-action: skimming the boiling surface (3D).
@@ -712,7 +732,9 @@ const SHOTS: Shot[] = [
         <Tag
           x={CX}
           y={TOP(L)}
-          text={t < len * 0.3 ? "The Sun" : "Sun and Betelgeuse\ndrawn to scale"}
+          text={
+            t < len * 0.3 ? "The Sun" : "Sun and Betelgeuse\ndrawn to scale"
+          }
           color={GOLD}
           size={26}
         />
@@ -732,9 +754,10 @@ const SHOTS: Shot[] = [
   // 7. Hubble sees hot gas burst off the limb (3D).
   {
     at: F.hubble,
+    steady: true,
     render: (t, len, L) => (
       <>
-        <Clip name="burst" L={L} len={len} />
+        <Clip name="burst" L={L} len={len} rate={BURST_RATE} />
         <Tag
           x={CX}
           y={TOP(L)}
@@ -754,12 +777,19 @@ const SHOTS: Shot[] = [
       </>
     ),
   },
-  // 8. Out in space it cools and darkens into dust (3D, later in the same clip, slowed).
+  // 8. Out in space it cools and darkens into dust: the same take as shot 7, carried on.
   {
     at: F.out,
+    steady: true,
     render: (t, len, L) => (
       <>
-        <Clip name="burst" L={L} len={len} from={60} />
+        <Clip
+          name="burst"
+          L={L}
+          len={len}
+          from={Math.round((F.out - F.hubble) * BURST_RATE)}
+          rate={BURST_RATE}
+        />
         <Slam t={t - (F.dust - F.out)} x={CX} y={BOT(L)} size={100} color={INK}>
           Dust
         </Slam>
@@ -875,7 +905,13 @@ const SHOTS: Shot[] = [
           <Tag
             x={CX}
             y={CY + 50}
-            text={done ? "when that light\nleft the star" : "rewinding"}
+            text={
+              done
+                ? "when it really happened:\nits light took centuries\nto reach us"
+                : k > 0.02
+                  ? "rewinding to when\nit really happened"
+                  : "when we saw it dim"
+            }
             color={DIM}
             size={26}
           />
@@ -1016,7 +1052,12 @@ const SHOTS: Shot[] = [
               strokeDasharray={5000}
               strokeDashoffset={5000 * (1 - pen)}
             />
-            <circle cx={x0 + w * pen} cy={y0 + wave(pen)} r={12} fill="#fff2d6" />
+            <circle
+              cx={x0 + w * pen}
+              cy={y0 + wave(pen)}
+              r={12}
+              fill="#fff2d6"
+            />
             <line
               x1={x0 + per * 0.6}
               y1={y0 + 110}
@@ -1215,6 +1256,7 @@ const SHOTS: Shot[] = [
           y={BOT(L)}
           size={86}
           color="#ff9b84"
+          sub={"a trail of dense gas\nbehind it"}
         >
           Its wake
         </Slam>
@@ -1256,7 +1298,8 @@ const SHOTS: Shot[] = [
         height: ph,
         borderRadius: 28,
         overflow: "hidden",
-        boxShadow: "0 12px 40px rgba(0,0,0,0.7), 0 0 0 2px rgba(255,255,255,0.08)",
+        boxShadow:
+          "0 12px 40px rgba(0,0,0,0.7), 0 0 0 2px rgba(255,255,255,0.08)",
       });
       const drift = 1 + 0.05 * ease(ramp(t, 0, len));
       return (
@@ -1343,9 +1386,7 @@ const SHOTS: Shot[] = [
           `${i ? "L" : "M"}${(cx + (w * i) / 119).toFixed(1)},${curve(i / 119).toFixed(1)}`,
       ).join(" ");
       const glow = (c: string) => `drop-shadow(0 0 10px ${c})`;
-      const dot = (
-        <circle cx={comp.x} cy={comp.y} r={10} fill="#e6f0ff" />
-      );
+      const dot = <circle cx={comp.x} cy={comp.y} r={10} fill="#e6f0ff" />;
       return (
         <>
           <Fill c="#04030a" />
@@ -1449,25 +1490,55 @@ const SHOTS: Shot[] = [
           <Tag
             x={CX}
             y={TOP(L)}
-            text={"ESO Very Large Telescope\nreleased July 2026"}
+            text="Real photo · taken Dec 2024"
             color={GOLD}
-            size={24}
+            size={30}
           />
           <Tag
             x={CX}
-            y={v(L, 110, 140)}
-            text={"circle: Betelgeuse, removed\ncrosshair: its companion"}
+            y={TOP(L) + 46}
+            text={
+              "released July 2026 · ESO's “Very Large\nTelescope” (that is its real name)"
+            }
             color={INK}
             size={20}
-            o={ramp(t, 10, 20)}
           />
+          {(() => {
+            const sc = v(L, lerp(1.48, 1.55, k), lerp(1.08, 1.16, k));
+            const at = (ix: number, iy: number) => ({
+              x: CX + (ix - COMP.mid[0]) * sc,
+              y: v(L, 440, 470) + (iy - COMP.mid[1]) * sc,
+            });
+            const cross = at(COMP.cross[0], COMP.cross[1]);
+            const circ = at(COMP.circle[0], COMP.circle[1]);
+            return (
+              <>
+                <Tag
+                  x={circ.x}
+                  y={circ.y - COMP.circle[2] * sc - 70}
+                  text={"Betelgeuse's size\n(its light removed)"}
+                  color={INK}
+                  size={22}
+                  o={ramp(t, 8, 16)}
+                />
+                <Tag
+                  x={cross.x}
+                  y={cross.y + 150}
+                  text={"Siwarha\n(most likely)"}
+                  color={BLUE}
+                  size={26}
+                  o={ramp(t, 18, 26)}
+                />
+              </>
+            );
+          })()}
           <Slam
             t={t - (F.three - F.july)}
-            x={CX}
+            x={CX + v(L, 150, 200)}
             y={v(L, 790, 810)}
             size={v(L, 72, 80)}
             color={GOLD}
-            sub="the mass of the Sun · most likely Siwarha"
+            sub="the Sun's mass"
           >
             ~3×
           </Slam>
@@ -1554,7 +1625,8 @@ const SHOTS: Shot[] = [
               width: r * 2.12,
               height: r * 2.12,
               rotate: `${-8 * k}deg`,
-              maskImage: "radial-gradient(circle, #000 46.5%, transparent 47.5%)",
+              maskImage:
+                "radial-gradient(circle, #000 46.5%, transparent 47.5%)",
             }}
           />
           <svg
@@ -1609,7 +1681,7 @@ const SHOTS: Shot[] = [
   {
     at: F.scopes,
     render: (t, len, L) => {
-      const dive = ease(ramp(t, len - 24, len));
+      const dive = ease(ramp(t, len - 16, len)); // short, so the closing question stays readable
       return (
         <>
           <Photo
@@ -1622,16 +1694,28 @@ const SHOTS: Shot[] = [
             ty={lerp(v(L, 200, 300), v(L, MID, 540), dive)}
             s={lerp(2.0, 14, dive * dive)}
           />
-          <Slam
-            t={t - (F.november - F.scopes)}
-            x={CX}
-            y={v(L, 600, 560)}
-            size={v(L, 64, 96)}
-            color={GOLD}
-            sub={"Siwarha's next good view\nthrough telescopes"}
-          >
-            November 2027
-          </Slam>
+          {t < F.find - F.scopes ? (
+            <Slam
+              t={t - (F.november - F.scopes)}
+              x={CX}
+              y={v(L, 600, 560)}
+              size={v(L, 64, 96)}
+              color={GOLD}
+              sub={"Siwarha's next good view\nthrough telescopes"}
+            >
+              November 2027
+            </Slam>
+          ) : (
+            <Slam
+              t={t - (F.find - F.scopes)}
+              x={CX}
+              y={v(L, 560, 540)}
+              size={v(L, 84, 110)}
+              color={INK}
+            >
+              {"What will\nthey find?"}
+            </Slam>
+          )}
           <Credit L={L} text={SKY_CREDIT} />
           <Fill c="#ff9a4a" o={dive * dive} />
         </>
@@ -1653,8 +1737,8 @@ const ShotView: React.FC<{ i: number; f: number; L: Layout; o?: number }> = ({
   const t = f - shot.at;
   const len = (SHOTS[i + 1]?.at ?? F.end) - shot.at;
   // A gentle push on every cut and a slow creep after, small enough never to crop the safe zone.
-  const punch = t < 8 ? lerp(1.04, 1, ease(t / 8)) : 1;
-  const creep = 1 + 0.025 * Math.min(1, t / len);
+  const punch = !shot.steady && t < 8 ? lerp(1.04, 1, ease(t / 8)) : 1;
+  const creep = shot.steady ? 1 : 1 + 0.025 * Math.min(1, t / len);
   return (
     <Sequence from={shot.at} layout="none">
       <div
