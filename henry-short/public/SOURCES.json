@@ -383,5 +383,17 @@
   "licence": "own-work",
   "ship": true,
   "note": "For the cover (thumb-betelgeuse). Same script and licence as public/3d/betelgeuse-*.mp4."
+ },
+ "public/img/betelgeuse-ship-wake.jpg": {
+  "source": "\"Luftaufnahme Nordrhein-Westfalen (F 223) mit Kielwasser\", aerial photograph by Rhetos (Wikimedia Commons, own work), 1 August 2020 — https://commons.wikimedia.org/wiki/File:Luftaufnahme_Nordrhein-Westfalen_(F_223)_mit_Kielwasser.jpg",
+  "licence": "cc0-1.0",
+  "ship": true,
+  "note": "CC0 per the Commons file page (read 2026-11-26); no credit required, shown anyway as \"Photo: Rhetos (CC0)\". Downloaded as Commons' 1920 px rendition, resized to 1200 px wide and turned 90° clockwise so the ship heads right."
+ },
+ "public/img/betelgeuse-earth.jpg": {
+  "source": "\"The Blue Marble\" (remastered), NASA photograph AS17-148-22727, Apollo 17 crew, 7 December 1972 — https://commons.wikimedia.org/wiki/File:The_Blue_Marble_(remastered).jpg",
+  "licence": "public-domain",
+  "ship": true,
+  "note": "NASA photograph, public domain in the US (Commons, read 2026-11-26). Shown with \"NASA / Apollo 17\". Downloaded as Commons' 1920 px rendition and resized to 1200 px."
  }
 }

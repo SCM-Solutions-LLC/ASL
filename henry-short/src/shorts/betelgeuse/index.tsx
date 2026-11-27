@@ -10,6 +10,7 @@ import { makeEdit } from "../../edit";
 import { SANS, SERIF } from "../../fonts";
 import type { Layout } from "../../layout";
 import alignment from "../../generated/betelgeuse.alignment.json";
+import SUN_TRACK from "./sun-track.json";
 import { Starfield } from "../../scenes/space";
 import type { Short } from "../types";
 import { ease, ramp } from "../altar-stone/shots";
@@ -19,9 +20,9 @@ import { ease, ramp } from "../altar-stone/shots";
 // photos (public/img/betelgeuse-eso*.jpg, CC BY 4.0, credit burned in while each shows); text and
 // diagram beats are drawn. It opens on the surface and the last shot dives back toward it, so it loops.
 //
-// Layout: in 9:16 everything that matters sits in the Shorts safe zone, clear of YouTube's top bar,
-// right-hand buttons and bottom title (output x 48-930, y 200-1440; stage x 557-1280, y -46-970), so the
-// visual centre is x 918, not 960. Words are sized to fit that width.
+// Layout: in 9:16 everything sits on the frame's centre line and inside the band every feed shows,
+// clear of YouTube's top bar, right-hand buttons and bottom title: output x 150-930 (symmetric about
+// the centre), y 200-1440; stage x 640-1280, y -46-970. Words are sized to fit that width.
 //
 // VO: Kokoro (`npm run tts -- betelgeuse --speed 1.1 --trim 0.18`) from script/betelgeuse.txt,
 // fact-checked in factcheck/betelgeuse.json. On-screen claims: review/betelgeuse.a6.md. Rules from the
@@ -89,105 +90,13 @@ const GREEN = "#8fe0a0";
 const SHADOW = "0 3px 14px rgba(0,0,0,0.95), 0 0 30px rgba(0,0,0,0.75)";
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const rnd = (i: number, k = 1) => {
-  const s = Math.sin(i * 127.1 * k + k * 3.7) * 43758.5453;
-  return s - Math.floor(s);
-};
 const v = (L: Layout, a: number, b: number) => (L.vertical ? a : b);
-// The visual centre: set per frame by Scene, so 9:16 is centred in the safe zone (x 918), 16:9 at 960.
-let CX = 960;
+// The visual centre: the frame's own centre in both formats (off-centre reads as a mistake).
+const CX = 960;
 const CY = 400;
 const MID = 577; // the vertical middle of the 9:16 frame, where the 3D clips put their subject
 const TOP = (L: Layout) => v(L, 10, 40); // the first line of text, under YouTube's top bar
 const BOT = (L: Layout) => v(L, 820, 830); // the last big word, above YouTube's bottom title
-
-// ---------------------------------------------------------------- the 2D star (shot 23 uses it)
-
-const CELLS = Array.from({ length: 16 }, (_, i) => ({
-  x: rnd(i, 1),
-  y: rnd(i, 2),
-  s: 0.16 + 0.16 * rnd(i, 3),
-}));
-
-export const Betelgeuse: React.FC<{
-  x: number;
-  y: number;
-  r: number;
-  dark: number;
-  dust: number;
-  f: number;
-  aura: number;
-}> = ({ x, y, r, dark, dust, f, aura }) => (
-  <>
-    <div
-      style={{
-        position: "absolute",
-        left: x - r * 2.8,
-        top: y - r * 2.8,
-        width: r * 5.6,
-        height: r * 5.6,
-        borderRadius: "50%",
-        background: `radial-gradient(circle, rgba(255,120,60,${0.22 * aura}) 30%, rgba(255,90,40,${0.08 * aura}) 55%, transparent 72%)`,
-      }}
-    />
-    <div
-      style={{
-        position: "absolute",
-        left: x - r * 1.5,
-        top: y - r * 1.5,
-        width: r * 3,
-        height: r * 3,
-        borderRadius: "50%",
-        background: `radial-gradient(circle, rgba(255,150,80,${0.35 * (1 - dark)}) 30%, transparent 68%)`,
-      }}
-    />
-    <div
-      style={{
-        position: "absolute",
-        left: x - r,
-        top: y - r,
-        width: 2 * r,
-        height: 2 * r,
-        borderRadius: "50%",
-        overflow: "hidden",
-        background:
-          "radial-gradient(circle at 42% 40%, #ffd9a0 0%, #ff9a4a 40%, #d2461f 78%, #6a1a0a 100%)",
-      }}
-    >
-      {CELLS.map((c, i) => (
-        <div
-          key={i}
-          style={{
-            position: "absolute",
-            left: (c.x + 0.03 * Math.sin(f / 30 + i)) * 2 * r - c.s * r,
-            top: (c.y + 0.02 * Math.cos(f / 37 + i)) * 2 * r - c.s * r,
-            width: c.s * 2 * r,
-            height: c.s * 2 * r,
-            borderRadius: "50%",
-            background:
-              i % 3
-                ? "radial-gradient(circle, rgba(255,230,170,0.38), transparent 70%)"
-                : "radial-gradient(circle, rgba(120,30,10,0.4), transparent 70%)",
-          }}
-        />
-      ))}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background: `radial-gradient(ellipse 85% 60% at 40% 92%, rgba(25,10,6,${0.92 * dust}) 0%, rgba(25,10,6,${0.6 * dust}) 45%, transparent 75%)`,
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background: `rgba(0,0,0,${dark})`,
-        }}
-      />
-    </div>
-  </>
-);
 
 // ---------------------------------------------------------------- shared pieces
 
@@ -219,6 +128,9 @@ const CLIP_LEN: Record<string, number> = {
   burst: 150,
   scale: 180,
   orbit: 210,
+  nova: 150,
+  chase: 150,
+  away: 150,
 };
 const Clip: React.FC<{
   name: string;
@@ -230,7 +142,7 @@ const Clip: React.FC<{
   const rate = Math.min(1, (CLIP_LEN[name] - from - 2) / Math.max(1, len)); // stretch, never run past the end
   const src = staticFile(`3d/betelgeuse-${name}.mp4`);
   const B = L.vertical
-    ? { x: 517.4 - 60 + (CX - 960), y: -209.9 - 30, w: 1005.2, h: 1633.8 }
+    ? { x: 517.4 - 60, y: -209.9 - 30, w: 1005.2, h: 1633.8 }
     : { x: 960 - 303.75, y: 0, w: 607.5, h: 1080 };
   return (
     <>
@@ -270,6 +182,83 @@ const Clip: React.FC<{
   );
 };
 
+// A supernova as people imagined it (3D, always labelled "imagined"): the star, then the flash on
+// frame `at` of the shot, a shell of hot gas blowing outward.
+const NOVA_FLASH = 36; // the flash frame inside the nova clip (T0 in tools/blender/betelgeuse_world.py)
+const Nova: React.FC<{ L: Layout; at: number }> = ({ L, at }) => {
+  const start = at - NOVA_FLASH;
+  return (
+    <>
+      {start > 0 ? (
+        <Sequence durationInFrames={start} layout="none">
+          <Clip name="hero" L={L} len={CLIP_LEN.hero} />
+        </Sequence>
+      ) : null}
+      <Sequence from={Math.max(0, start)} layout="none">
+        <Clip
+          name="nova"
+          L={L}
+          from={Math.max(0, -start)}
+          len={CLIP_LEN.nova - Math.max(0, -start) - 2}
+        />
+      </Sequence>
+    </>
+  );
+};
+
+// The Sun's place on screen in the scale clip, from `--track` (x, y as fractions of the 720x1280
+// render, radius as a fraction of its height), mapped the way Clip's 9:16 box covers the frame.
+const SunMark: React.FC<{ t: number; len: number }> = ({ t, len }) => {
+  const rate = Math.min(1, (CLIP_LEN.scale - 2) / Math.max(1, len));
+  const [px, py, pr] =
+    SUN_TRACK[Math.min(SUN_TRACK.length - 1, Math.floor(t * rate))];
+  const H = 1005.2 / 0.5625; // the clip's displayed height; it is cropped top and bottom
+  const x = 457.4 + px * 1005.2;
+  const y = -239.9 - (H - 1633.8) / 2 + py * H;
+  const r = pr * H;
+  const o = 1 - ramp(r, 40, 80); // the ring comes in once the Sun stops filling the view
+  if (o <= 0) return null;
+  const ring = Math.max(r + 16, 30);
+  return (
+    <>
+      <div
+        style={{
+          position: "absolute",
+          left: x - ring,
+          top: y - ring,
+          width: 2 * ring,
+          height: 2 * ring,
+          borderRadius: "50%",
+          border: `4px solid ${GOLD}`,
+          boxShadow:
+            "0 0 18px rgba(241,199,79,0.8), inset 0 0 12px rgba(241,199,79,0.5)",
+          opacity: o,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: x + ring + 18,
+          top: y,
+          translate: "0 -50%",
+          fontFamily: SANS,
+          fontWeight: 700,
+          fontSize: 26,
+          lineHeight: 1.25,
+          letterSpacing: "0.1em",
+          textTransform: "uppercase",
+          color: GOLD,
+          opacity: o,
+          textShadow: SHADOW,
+          whiteSpace: "pre",
+        }}
+      >
+        {r < 1.5 ? "the Sun\ntoo small\nto see" : "the Sun"}
+      </div>
+    </>
+  );
+};
+
 // A real photo: image pixel (fx, fy) lands at (CX, ty), at s stage px per image px. Black around it.
 const Photo: React.FC<{
   src: string;
@@ -280,7 +269,9 @@ const Photo: React.FC<{
   fy: number;
   ty: number;
   s: number;
-}> = ({ src, L, iw, ih, fx, fy, ty, s }) => {
+  /** Show only a soft disc this many image px around (fx, fy): keeps a panel's frame and label out. */
+  round?: number;
+}> = ({ src, L, iw, ih, fx, fy, ty, s, round }) => {
   const R = FRAME(L);
   return (
     <div
@@ -303,8 +294,9 @@ const Photo: React.FC<{
           width: iw * s,
           height: ih * s,
           // A picture shorter than the 9:16 frame fades into the black instead of ending on a hard line.
-          maskImage:
-            "linear-gradient(transparent, #000 6%, #000 94%, transparent)",
+          maskImage: round
+            ? `radial-gradient(circle ${round * s}px at ${fx * s}px ${fy * s}px, #000 55%, transparent)`
+            : "linear-gradient(transparent, #000 6%, #000 94%, transparent)",
         }}
       />
     </div>
@@ -377,11 +369,12 @@ const Slam: React.FC<{
       {sub ? (
         <div
           style={{
-            fontFamily: SERIF,
-            fontStyle: "italic",
-            fontSize: Math.max(22, size * 0.32),
-            color: DIM,
-            marginTop: 10,
+            fontFamily: SANS,
+            fontWeight: 600,
+            fontSize: Math.max(30, size * 0.36),
+            lineHeight: 1.2,
+            color: "#e6dccd",
+            marginTop: 12,
             textShadow: SHADOW,
           }}
         >
@@ -422,48 +415,6 @@ const Tag: React.FC<{
     >
       {text}
     </div>
-  );
-
-// A supernova as people imagined it: a white flash and expanding rings. Always labelled "imagined".
-const Boom: React.FC<{ x: number; y: number; t: number }> = ({ x, y, t }) =>
-  t < 0 ? null : (
-    <>
-      <svg
-        width={1920}
-        height={1080}
-        style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}
-      >
-        {[0, 7, 14].map((d) => {
-          const k = Math.max(0, t - d);
-          return k > 0 ? (
-            <circle
-              key={d}
-              cx={x}
-              cy={y}
-              r={60 + k * 30}
-              fill="none"
-              stroke={d ? "#ffd27a" : "#fff"}
-              strokeWidth={Math.max(2, 24 - k)}
-              opacity={Math.max(0, 1 - k / 26)}
-            />
-          ) : null;
-        })}
-      </svg>
-      <div
-        style={{
-          position: "absolute",
-          left: x - 600,
-          top: y - 600,
-          width: 1200,
-          height: 1200,
-          borderRadius: "50%",
-          background:
-            "radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(255,220,150,0.5) 25%, transparent 60%)",
-          opacity: Math.max(0, 1 - t / 18),
-          scale: String(0.4 + t / 16),
-        }}
-      />
-    </>
   );
 
 const Meter: React.FC<{
@@ -520,14 +471,18 @@ const BEFORE = {
   src: "img/betelgeuse-eso2003c.jpg",
   iw: 1640,
   ih: 820,
-  jan: [374, 368],
-  dec: [1099, 368],
-}; // panel centres
+  jan: [410, 392],
+  dec: [1225, 386],
+  r: 260,
+}; // the star in each panel; r keeps ESO's frames and date labels out
 const EPOCHS = {
   src: "img/betelgeuse-eso2109a.jpg",
   iw: 1866,
   ih: 878,
   months: ["Jan 2019", "Dec 2019", "Jan 2020", "Mar 2020"],
+  stars: [228, 705, 1172, 1632], // the star's x in each panel
+  sy: 355,
+  r: 200,
 };
 const COMP = {
   src: "img/betelgeuse-eso2611b.jpg",
@@ -537,6 +492,76 @@ const COMP = {
 }; // between crosshair and circle
 const ESO_CREDIT = "ESO/M. Montargès et al. (cropped, edges faded)";
 const SKY_CREDIT = "ESO/N. Risinger (skysurvey.org)";
+
+// A telescope's view: the 3D star, blurred and shimmering as through air, in a round eyepiece.
+const EYE = { y: 560, r: 340 };
+const Eyepiece: React.FC<{
+  L: Layout;
+  t: number;
+  len: number;
+  z: number;
+  blur: number;
+}> = ({ L, t, len, z, blur }) => (
+  <>
+    <Fill c="#000" />
+    <div
+      style={{
+        position: "absolute",
+        left: 0,
+        top: 0,
+        width: 1920,
+        height: 1080,
+        clipPath: `circle(${EYE.r}px at ${CX}px ${EYE.y}px)`,
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
+          width: 1920,
+          height: 1080,
+          scale: String(z),
+          transformOrigin: `${CX}px ${MID}px`,
+          translate: `${(3 * Math.sin(t / 2.3)).toFixed(2)}px ${(EYE.y - MID + 3 * Math.cos(t / 1.7)).toFixed(2)}px`,
+          maskImage: `radial-gradient(circle 480px at ${CX}px ${MID}px, #000 72%, transparent)`,
+        }}
+      >
+        <Clip
+          name="hero"
+          L={L}
+          len={len}
+          filter={`blur(${blur}px) brightness(1.1) saturate(1.15)`}
+        />
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          left: CX - EYE.r,
+          top: EYE.y - EYE.r,
+          width: 2 * EYE.r,
+          height: 2 * EYE.r,
+          borderRadius: "50%",
+          background:
+            "radial-gradient(circle, transparent 55%, rgba(0,0,0,0.9) 100%)",
+        }}
+      />
+    </div>
+    <div
+      style={{
+        position: "absolute",
+        left: CX - EYE.r - 14,
+        top: EYE.y - EYE.r - 14,
+        width: 2 * EYE.r + 28,
+        height: 2 * EYE.r + 28,
+        borderRadius: "50%",
+        border: "14px solid #1d1d23",
+        boxShadow:
+          "0 0 0 2px #3a3a44, inset 0 0 0 2px #0a0a0e, 0 0 60px rgba(0,0,0,0.9)",
+      }}
+    />
+  </>
+);
 
 // ---------------------------------------------------------------- the shots
 
@@ -600,8 +625,9 @@ const SHOTS: Shot[] = [
             ih={BEFORE.ih}
             fx={fx}
             fy={fy}
-            ty={v(L, 400, 420)}
-            s={lerp(1.02, 1.08, t / len)}
+            ty={v(L, 450, 430)}
+            s={lerp(1.36, 1.44, t / len)}
+            round={BEFORE.r}
           />
           <Tag
             x={CX}
@@ -640,8 +666,7 @@ const SHOTS: Shot[] = [
       const y = v(L, MID, 540);
       return (
         <>
-          <Clip name="hero" L={L} len={len} />
-          <Boom x={CX} y={y} t={t - k} />
+          <Nova L={L} at={k} />
           <Slam t={t - k - 4} x={CX} y={y} size={v(L, 84, 140)} color={GOLD}>
             Supernova?
           </Slam>
@@ -683,10 +708,11 @@ const SHOTS: Shot[] = [
     render: (t, len, L) => (
       <>
         <Clip name="scale" L={L} len={len} />
+        <SunMark t={t} len={len} />
         <Tag
           x={CX}
           y={TOP(L)}
-          text={t < len * 0.35 ? "The Sun" : "the Sun · drawn to scale"}
+          text={t < len * 0.3 ? "The Sun" : "Sun and Betelgeuse\ndrawn to scale"}
           color={GOLD}
           size={26}
         />
@@ -695,7 +721,7 @@ const SHOTS: Shot[] = [
           x={CX}
           y={BOT(L)}
           size={v(L, 64, 72)}
-          color={GOLD}
+          color={INK}
           sub="Suns could fit inside"
         >
           400,000,000+
@@ -768,7 +794,6 @@ const SHOTS: Shot[] = [
     at: F.april,
     render: (t, len, L) => {
       const i = Math.min(4, Math.floor(ramp(t, 0, len) * 5));
-      const pw = EPOCHS.iw / 4;
       return (
         <>
           <Photo
@@ -776,10 +801,11 @@ const SHOTS: Shot[] = [
             L={L}
             iw={EPOCHS.iw}
             ih={EPOCHS.ih}
-            fx={pw * Math.min(i, 3) + pw / 2}
-            fy={EPOCHS.ih / 2}
-            ty={v(L, 430, 460)}
-            s={v(L, 1.45, 1.2)}
+            fx={EPOCHS.stars[Math.min(i, 3)]}
+            fy={EPOCHS.sy}
+            ty={v(L, 470, 460)}
+            s={v(L, 1.9, 1.6)}
+            round={EPOCHS.r}
           />
           {/* April: the 3D star fades up over the March image instead of cutting in. */}
           {i === 4 ? (
@@ -830,6 +856,12 @@ const SHOTS: Shot[] = [
       return (
         <>
           <Fill c="#0a0612" />
+          <Clip
+            name="hero"
+            L={L}
+            len={len}
+            filter="blur(10px) brightness(0.32)"
+          />
           <Starfield drift={0.1} />
           <Slam
             t={20}
@@ -873,88 +905,31 @@ const SHOTS: Shot[] = [
       );
     },
   },
-  // 12. Tracking a pulse of light from Betelgeuse to Earth, the stars streaming past.
+  // 12. Following its light: flying back from the star through streaking stars (3D).
   {
     at: F.far,
-    render: (t, len, L) => {
-      const k = ramp(t, 0, len);
-      return (
-        <>
-          <Fill c="#03040a" />
-          <svg
-            width={1920}
-            height={1080}
-            style={{
-              position: "absolute",
-              left: 0,
-              top: 0,
-              overflow: "visible",
-            }}
-          >
-            {Array.from({ length: 90 }, (_, i) => {
-              const y = -200 + 1200 * rnd(i, 11);
-              const x =
-                ((((2400 * rnd(i, 12) - t * (8 + 14 * rnd(i, 13))) % 2400) +
-                  2400) %
-                  2400) -
-                240;
-              return (
-                <line
-                  key={i}
-                  x1={x}
-                  y1={y}
-                  x2={x + 40 + 60 * rnd(i, 14)}
-                  y2={y}
-                  stroke="#cdd6ff"
-                  strokeWidth={2}
-                  opacity={0.5}
-                />
-              );
-            })}
-            <circle cx={CX} cy={CY} r={70} fill={GOLD} opacity={0.18} />
-            <circle cx={CX} cy={CY} r={22} fill="#fff6c8" />
-            <line
-              x1={CX - 500}
-              y1={CY}
-              x2={CX - 30}
-              y2={CY}
-              stroke={GOLD}
-              strokeWidth={6}
-              opacity={0.5}
-            />
-            <circle
-              cx={lerp(CX - 280, CX - 1400, k)}
-              cy={CY}
-              r={50}
-              fill="#ff9a4a"
-            />
-            <circle
-              cx={lerp(CX + 1500, CX + 240, ease(ramp(t, len * 0.55, len)))}
-              cy={CY}
-              r={42}
-              fill="#5aa2ff"
-            />
-          </svg>
-          <Tag
-            x={CX}
-            y={CY + 80}
-            text="a pulse of its light"
-            color={GOLD}
-            size={24}
-          />
-          <Slam
-            t={t - (F.hundreds - F.far)}
-            x={CX}
-            y={BOT(L)}
-            size={v(L, 52, 72)}
-            color={INK}
-            sub="estimates: 530 to 725 light-years"
-          >
-            Hundreds of years
-          </Slam>
-        </>
-      );
-    },
+    render: (t, len, L) => (
+      <>
+        <Clip name="away" L={L} len={len} />
+        <Tag
+          x={CX}
+          y={TOP(L)}
+          text={"following its light\ntoward Earth"}
+          color={GOLD}
+          size={26}
+        />
+        <Slam
+          t={t - (F.hundreds - F.far)}
+          x={CX}
+          y={BOT(L)}
+          size={v(L, 52, 72)}
+          color={INK}
+          sub="estimates: 530 to 725 light-years"
+        >
+          Hundreds of years
+        </Slam>
+      </>
+    ),
   },
   // 13. Pattern interrupt: mystery #2.
   {
@@ -962,6 +937,12 @@ const SHOTS: Shot[] = [
     render: (t, len, L) => (
       <>
         <Fill c="#0b0714" />
+        <Clip
+          name="orbit"
+          L={L}
+          len={len}
+          filter="blur(8px) brightness(0.35)"
+        />
         <Slam
           t={t}
           x={CX}
@@ -975,27 +956,46 @@ const SHOTS: Shot[] = [
       </>
     ),
   },
-  // 14. The slow cycle, drawn across the safe width as the camera creeps in.
+  // 14. The slow cycle: a glowing curve drawn under the 3D star, which brightens and dims with the pen.
   {
     at: F.slow,
     render: (t, len, L) => {
-      const w = v(L, 680, 1400);
+      const w = v(L, 640, 1200);
       const x0 = CX - w / 2;
+      const y0 = v(L, 790, 860);
+      const wave = (u: number) =>
+        70 * Math.sin(u * 2 * Math.PI * 2.5) +
+        12 * Math.sin(u * 2 * Math.PI * 22);
       const path = Array.from({ length: 160 }, (_, i) => {
-        const x = x0 + (w * i) / 159;
-        const y =
-          CY +
-          60 +
-          80 * Math.sin((i / 159) * 2 * Math.PI * 2.5) +
-          14 * Math.sin((i / 159) * 2 * Math.PI * 22);
-        return `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`;
+        const u = i / 159;
+        return `${i ? "L" : "M"}${(x0 + w * u).toFixed(1)},${(y0 + wave(u)).toFixed(1)}`;
       }).join(" ");
+      const pen = ease(ramp(t, 0, len * 0.7));
       const per = w / 2.5;
       const o = ramp(t, F.six - F.slow - 4, F.six - F.slow + 6);
+      const glow = "drop-shadow(0 0 10px rgba(255,170,90,0.9))";
       return (
         <>
-          <Fill c="#06050c" />
-          <Starfield drift={0.02} />
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              width: 1920,
+              height: 1080,
+              scale: String(v(L, 0.72, 0.6)),
+              transformOrigin: `${CX}px ${MID}px`,
+              translate: `0 ${v(L, 400, 380) - MID}px`,
+              maskImage: `radial-gradient(circle 560px at ${CX}px ${MID}px, #000 70%, transparent)`,
+            }}
+          >
+            <Clip
+              name="hero"
+              L={L}
+              len={len}
+              filter={`brightness(${(0.7 - (0.25 * wave(pen)) / 82).toFixed(3)}) saturate(1.1)`}
+            />
+          </div>
           <svg
             width={1920}
             height={1080}
@@ -1004,6 +1004,7 @@ const SHOTS: Shot[] = [
               left: 0,
               top: 0,
               overflow: "visible",
+              filter: glow,
             }}
           >
             <path
@@ -1011,25 +1012,28 @@ const SHOTS: Shot[] = [
               fill="none"
               stroke="#ffb36b"
               strokeWidth={7}
+              strokeLinecap="round"
               strokeDasharray={5000}
-              strokeDashoffset={5000 * (1 - ease(ramp(t, 0, len * 0.7)))}
+              strokeDashoffset={5000 * (1 - pen)}
             />
+            <circle cx={x0 + w * pen} cy={y0 + wave(pen)} r={12} fill="#fff2d6" />
             <line
               x1={x0 + per * 0.6}
-              y1={CY + 210}
+              y1={y0 + 110}
               x2={x0 + per * 1.6}
-              y2={CY + 210}
+              y2={y0 + 110}
               stroke={GOLD}
               strokeWidth={6}
+              strokeLinecap="round"
               opacity={o}
             />
           </svg>
           <Tag
             x={x0 + per * 1.1}
-            y={CY + 226}
+            y={y0 + 124}
             text="~6 years"
             color={GOLD}
-            size={32}
+            size={30}
             o={o}
           />
           <Tag
@@ -1076,112 +1080,37 @@ const SHOTS: Shot[] = [
       </>
     ),
   },
-  // 16. Through the telescope: a blurred star in the eyepiece, Gemini North, 2024 (drawn).
+  // 16. Through the telescope: the star in the eyepiece, Gemini North, 2024 (illustration).
   {
     at: F.y2024,
-    render: (t, len, L) => {
-      const z = lerp(1, 1.35, ease(ramp(t, 0, len)));
-      const R = 310;
-      return (
-        <>
-          <Fill c="#000" />
-          <div
-            style={{
-              position: "absolute",
-              left: CX - R,
-              top: CY - R,
-              width: 2 * R,
-              height: 2 * R,
-              borderRadius: "50%",
-              overflow: "hidden",
-              background: "#05040a",
-              boxShadow: "0 0 0 10px #1c1c22, 0 0 80px rgba(0,0,0,0.9)",
-            }}
-          >
-            <div
-              style={{
-                position: "absolute",
-                left: R - 130 * z,
-                top: R - 130 * z,
-                width: 260 * z,
-                height: 260 * z,
-                borderRadius: "50%",
-                background:
-                  "radial-gradient(circle, #ffe2b0 0%, #ff9a4a 35%, rgba(210,70,31,0.5) 60%, transparent 75%)",
-                filter: "blur(6px)",
-              }}
-            />
-            {Array.from({ length: 40 }, (_, i) => (
-              <div
-                key={i}
-                style={{
-                  position: "absolute",
-                  left: R + (rnd(i, 21) - 0.5) * 250 * z,
-                  top: R + (rnd(i, 22) - 0.5) * 250 * z,
-                  width: 6,
-                  height: 6,
-                  borderRadius: "50%",
-                  background: "#ffd9a0",
-                  opacity: 0.3 * rnd(i + Math.floor(t / 3), 23),
-                }}
-              />
-            ))}
-          </div>
-          <Tag
-            x={CX}
-            y={TOP(L)}
-            text={"Gemini North telescope\n2024"}
-            color={GOLD}
-            size={26}
-          />
-          <Tag
-            x={CX}
-            y={CY + R + 30}
-            text="illustration"
-            color={DIM}
-            size={20}
-          />
-        </>
-      );
-    },
+    render: (t, len, L) => (
+      <>
+        <Eyepiece
+          L={L}
+          t={t}
+          len={len}
+          z={lerp(0.42, 0.55, ease(ramp(t, 0, len)))}
+          blur={9}
+        />
+        <Tag
+          x={CX}
+          y={TOP(L)}
+          text={"Gemini North telescope · 2024\nillustration"}
+          color={GOLD}
+          size={26}
+        />
+      </>
+    ),
   },
-  // 17. Zoom in: a faint dot at the edge, blinking, "likely".
+  // 17. Closer: a faint dot at the edge, blinking, "likely".
   {
     at: F.glimpse,
     render: (t, len, L) => {
       const blink = 0.55 + 0.45 * Math.sin(t / 3);
-      const R = 330;
-      const dot = { x: CX - 105, y: CY + 200 };
+      const dot = { x: CX - 122, y: EYE.y + 158 };
       return (
         <>
-          <Fill c="#000" />
-          <div
-            style={{
-              position: "absolute",
-              left: CX - R,
-              top: CY - R,
-              width: 2 * R,
-              height: 2 * R,
-              borderRadius: "50%",
-              overflow: "hidden",
-              background: "#05040a",
-              boxShadow: "0 0 0 10px #1c1c22",
-            }}
-          >
-            <div
-              style={{
-                position: "absolute",
-                left: R - 210,
-                top: R - 210,
-                width: 420,
-                height: 420,
-                borderRadius: "50%",
-                background:
-                  "radial-gradient(circle, #ffe2b0 0%, #ff9a4a 35%, rgba(210,70,31,0.5) 60%, transparent 75%)",
-                filter: "blur(5px)",
-              }}
-            />
-          </div>
+          <Eyepiece L={L} t={t} len={len} z={0.55} blur={7} />
           <svg
             width={1920}
             height={1080}
@@ -1190,19 +1119,20 @@ const SHOTS: Shot[] = [
               left: 0,
               top: 0,
               overflow: "visible",
+              filter: "drop-shadow(0 0 8px rgba(156,199,255,0.9))",
             }}
           >
             <circle
               cx={dot.x}
               cy={dot.y}
-              r={9}
-              fill="#dfeaff"
+              r={8}
+              fill="#e6f0ff"
               opacity={blink}
             />
             <circle
               cx={dot.x}
               cy={dot.y}
-              r={32 + 4 * Math.sin(t / 4)}
+              r={30 + 4 * Math.sin(t / 4)}
               fill="none"
               stroke={BLUE}
               strokeWidth={4}
@@ -1212,7 +1142,7 @@ const SHOTS: Shot[] = [
           <Slam
             t={t - 8}
             x={CX}
-            y={v(L, 820, 830)}
+            y={v(L, 95, 110)}
             size={54}
             color={BLUE}
             sub="a likely glimpse"
@@ -1291,41 +1221,12 @@ const SHOTS: Shot[] = [
       </>
     ),
   },
-  // 21. Riding along: the companion ploughing through glowing layers of atmosphere (drawn).
+  // 21. Riding along: the companion ploughing through the giant's glowing outer atmosphere (3D).
   {
     at: F.orbits,
     render: (t, len, L) => (
       <>
-        <Fill c="linear-gradient(160deg, #2a0d08 0%, #5a1a0c 45%, #1a0605 100%)" />
-        <svg
-          width={1920}
-          height={1080}
-          style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}
-        >
-          {Array.from({ length: 6 }, (_, j) => (
-            <path
-              key={j}
-              d={`M-600 ${150 + j * 150} C 400 ${60 + j * 150 + 30 * Math.sin(t / 20 + j)}, 1500 ${230 + j * 150}, 2600 ${120 + j * 150}`}
-              fill="none"
-              stroke="#ff8a50"
-              strokeWidth={60 - j * 6}
-              opacity={0.08 + 0.03 * j}
-              transform={`translate(${-((t * (6 + j * 2)) % 400)} 0)`}
-            />
-          ))}
-          {Array.from({ length: 16 }, (_, i) => (
-            <circle
-              key={i}
-              cx={CX - 50 - i * 26}
-              cy={CY + Math.sin(i / 3) * (6 + i * 3)}
-              r={12 + i * 4}
-              fill="#2a0905"
-              opacity={0.6 * (1 - i / 16)}
-            />
-          ))}
-          <circle cx={CX} cy={CY} r={66} fill={BLUE} opacity={0.25} />
-          <circle cx={CX} cy={CY} r={28} fill="#e6f0ff" />
-        </svg>
+        <Clip name="chase" L={L} len={len} />
         <Tag
           x={CX}
           y={TOP(L)}
@@ -1333,144 +1234,122 @@ const SHOTS: Shot[] = [
           color={INK}
           size={26}
         />
-        <Tag x={CX} y={CY + 90} text="Siwarha" color={BLUE} size={30} />
+        <Tag x={CX} y={BOT(L)} text="Siwarha" color={BLUE} size={34} />
       </>
     ),
   },
-  // 22. Like a boat through water: the same V-shaped wake, side by side.
+  // 22. Like a boat through water: a real ship's wake (photo) over Siwarha's (3D).
   {
     at: F.like,
     render: (t, len, L) => {
-      const half = v(L, 0, 1);
-      const W = { y: half ? CY : CY - 220 };
-      const S = { y: half ? CY : CY + 220 };
-      const pw = 600;
-      const boatX = half ? CX - 420 : CX;
-      const starX = half ? CX + 420 : CX;
-      const wake = (x: number, y: number, c: string) => (
-        <g>
-          {Array.from({ length: 6 }, (_, i) => {
-            const d = ((t * 3 + i * 28) % 160) + 20;
-            return (
-              <path
-                key={i}
-                d={`M${x - d * 1.4} ${y - d * 0.6} L${x - 30} ${y} L${x - d * 1.4} ${y + d * 0.6}`}
-                fill="none"
-                stroke={c}
-                strokeWidth={5}
-                opacity={Math.max(0, 1 - d / 180)}
-              />
-            );
-          })}
-        </g>
-      );
+      const pw = v(L, 840, 820);
+      const ph = v(L, 470, 560);
+      const top = v(L, 30, 240);
+      const bot = v(L, 540, 240);
+      const px = v(L, CX, CX - 440);
+      const qx = v(L, CX, CX + 440);
+      const panel = (x: number, y: number): React.CSSProperties => ({
+        position: "absolute",
+        left: x - pw / 2,
+        top: y - ph / 2,
+        width: pw,
+        height: ph,
+        borderRadius: 28,
+        overflow: "hidden",
+        boxShadow: "0 12px 40px rgba(0,0,0,0.7), 0 0 0 2px rgba(255,255,255,0.08)",
+      });
+      const drift = 1 + 0.05 * ease(ramp(t, 0, len));
       return (
         <>
           <Fill c="#04030a" />
-          <div
-            style={{
-              position: "absolute",
-              left: boatX - pw / 2,
-              top: W.y - 160,
-              width: pw,
-              height: 320,
-              borderRadius: 24,
-              background: "linear-gradient(#1d4f7a, #0d2d4d)",
-            }}
+          <div style={panel(px, top + ph / 2)}>
+            <Img
+              src={staticFile("img/betelgeuse-ship-wake.jpg")}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: "85% 50%",
+                scale: String(drift),
+              }}
+            />
+          </div>
+          <div style={panel(qx, bot + ph / 2)}>
+            <OffthreadVideo
+              muted
+              src={staticFile("3d/betelgeuse-chase.mp4")}
+              startFrom={40}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                scale: String(drift),
+              }}
+            />
+          </div>
+          <Tag
+            x={px}
+            y={top + 18}
+            text="a ship · water"
+            color={INK}
+            size={26}
+          />
+          <Tag
+            x={qx}
+            y={bot + 18}
+            text="Siwarha · gas"
+            color={BLUE}
+            size={26}
           />
           <div
             style={{
               position: "absolute",
-              left: starX - pw / 2,
-              top: S.y - 160,
-              width: pw,
-              height: 320,
-              borderRadius: 24,
-              background:
-                "radial-gradient(circle at 70% 50%, #6a2410, #2a0a06)",
-            }}
-          />
-          <svg
-            width={1920}
-            height={1080}
-            style={{
-              position: "absolute",
-              left: 0,
-              top: 0,
-              overflow: "visible",
+              left: px + pw / 2 - 16,
+              top: top + ph - 36,
+              translate: "-100% 0",
+              fontFamily: SERIF,
+              fontStyle: "italic",
+              fontSize: 18,
+              color: "#e8e0d4",
+              textShadow: SHADOW,
             }}
           >
-            <defs>
-              <clipPath id="boat-panel">
-                <rect
-                  x={boatX - pw / 2}
-                  y={W.y - 160}
-                  width={pw}
-                  height={320}
-                  rx={24}
-                />
-              </clipPath>
-              <clipPath id="star-panel">
-                <rect
-                  x={starX - pw / 2}
-                  y={S.y - 160}
-                  width={pw}
-                  height={320}
-                  rx={24}
-                />
-              </clipPath>
-            </defs>
-            <g clipPath="url(#boat-panel)">
-              {wake(boatX + 120, W.y, "#d8f0ff")}
-              <path
-                d={`M${boatX + 60} ${W.y - 22} L${boatX + 190} ${W.y - 22} L${boatX + 220} ${W.y} L${boatX + 190} ${W.y + 22} L${boatX + 60} ${W.y + 22} Z`}
-                fill="#f4f0e8"
-              />
-            </g>
-            <g clipPath="url(#star-panel)">
-              {wake(starX + 120, S.y, "#ff9b84")}
-              <circle cx={starX + 140} cy={S.y} r={22} fill="#e6f0ff" />
-            </g>
-          </svg>
-          <Tag
-            x={boatX}
-            y={W.y + 172}
-            text="boat · water"
-            color={DIM}
-            size={22}
-          />
-          <Tag
-            x={starX}
-            y={S.y + 172}
-            text="Siwarha · atmosphere"
-            color={DIM}
-            size={22}
-          />
+            Photo: Rhetos (CC0)
+          </div>
         </>
       );
     },
   },
-  // 23. Orbit and cycle together: one lap, one dip.
+  // 23. Orbit and cycle together: one lap, one dip. The 3D star, the orbit and the curve are schematic.
   {
     at: F.finally,
     render: (t, len, L) => {
       const ph = (t / len) * 2 * Math.PI;
-      const ox = CX + v(L, 0, -300);
-      const oy = CY - v(L, 90, 0);
-      const r = 90;
-      const w = v(L, 640, 620);
-      const cx = v(L, CX - w / 2, CX + 120);
-      const cy = CY + v(L, 330, 60);
+      const oy = v(L, 330, 400);
+      const S = v(L, 0.42, 0.5);
+      const ro = 330 * S * 1.9; // the orbit: 1.9 star radii, as in the 3D clip
+      const comp = {
+        x: CX + ro * Math.sin(ph),
+        y: oy - 0.32 * ro * Math.cos(ph),
+        front: Math.cos(ph) < 0,
+      };
+      const w = v(L, 640, 900);
+      const cx = CX - w / 2;
+      const cy = v(L, 760, 860);
+      const curve = (u: number) => cy - 50 * Math.cos(u * 2 * Math.PI);
       const pts = Array.from(
         { length: 120 },
         (_, i) =>
-          `${i ? "L" : "M"}${(cx + (w * i) / 119).toFixed(1)},${(cy - 50 * Math.cos((i / 119) * 2 * Math.PI)).toFixed(1)}`,
+          `${i ? "L" : "M"}${(cx + (w * i) / 119).toFixed(1)},${curve(i / 119).toFixed(1)}`,
       ).join(" ");
+      const glow = (c: string) => `drop-shadow(0 0 10px ${c})`;
+      const dot = (
+        <circle cx={comp.x} cy={comp.y} r={10} fill="#e6f0ff" />
+      );
       return (
         <>
           <Fill c="#04030a" />
           <Starfield drift={0.03} />
-          <Betelgeuse x={ox} y={oy} r={r} dark={0} dust={0} f={t} aura={1} />
           <svg
             width={1920}
             height={1080}
@@ -1479,28 +1358,59 @@ const SHOTS: Shot[] = [
               left: 0,
               top: 0,
               overflow: "visible",
+              filter: glow("rgba(156,199,255,0.9)"),
             }}
           >
-            <circle
-              cx={ox}
+            <ellipse
+              cx={CX}
               cy={oy}
-              r={r * 1.9}
+              rx={ro}
+              ry={0.32 * ro}
               fill="none"
               stroke={BLUE}
-              strokeWidth={2}
-              strokeDasharray="6 10"
-              opacity={0.5}
+              strokeWidth={3}
+              strokeDasharray="8 12"
+              opacity={0.6}
             />
-            <circle
-              cx={ox + r * 1.9 * Math.cos(ph - Math.PI / 2)}
-              cy={oy + r * 1.9 * Math.sin(ph - Math.PI / 2)}
-              r={8}
-              fill="#e6f0ff"
+            {comp.front ? null : dot}
+          </svg>
+          <div
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              width: 1920,
+              height: 1080,
+              scale: String(S),
+              transformOrigin: `${CX}px ${MID}px`,
+              translate: `0 ${oy - MID}px`,
+              maskImage: `radial-gradient(circle 520px at ${CX}px ${MID}px, #000 70%, transparent)`,
+            }}
+          >
+            <Clip name="hero" L={L} len={len} />
+          </div>
+          <svg
+            width={1920}
+            height={1080}
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              overflow: "visible",
+              filter: glow("rgba(255,170,90,0.9)"),
+            }}
+          >
+            {comp.front ? dot : null}
+            <path
+              d={pts}
+              fill="none"
+              stroke="#ffb36b"
+              strokeWidth={6}
+              strokeLinecap="round"
             />
-            <path d={pts} fill="none" stroke="#ffb36b" strokeWidth={6} />
             <circle
               cx={cx + (w * ph) / (2 * Math.PI)}
-              cy={cy - 50 * Math.cos(ph)}
+              cy={curve(ph / (2 * Math.PI))}
               r={12}
               fill={GOLD}
             />
@@ -1508,7 +1418,7 @@ const SHOTS: Shot[] = [
           <Slam
             t={t - 4}
             x={CX}
-            y={v(L, 30, 60)}
+            y={v(L, 40, 60)}
             size={44}
             color={GOLD}
             sub="schematic"
@@ -1574,8 +1484,7 @@ const SHOTS: Shot[] = [
       const y = v(L, MID, 540);
       return (
         <>
-          <Clip name="hero" L={L} len={len} from={60} />
-          <Boom x={CX} y={y} t={t - k + 6} />
+          <Nova L={L} at={k - 6} />
           <Slam t={t - k + 2} x={CX} y={y} size={v(L, 110, 150)} color={GOLD}>
             One day
           </Slam>
@@ -1595,6 +1504,12 @@ const SHOTS: Shot[] = [
       return (
         <>
           <Fill c="#08060e" />
+          <Clip
+            name="hero"
+            L={L}
+            len={len}
+            filter="blur(12px) brightness(0.3)"
+          />
           <Starfield drift={0.05} />
           <Slam
             t={20}
@@ -1618,21 +1533,30 @@ const SHOTS: Shot[] = [
       );
     },
   },
-  // 27. Earth, safe: too far away to harm us.
+  // 27. Earth, safe: too far away to harm us. The real Earth (NASA, Apollo 17); Betelgeuse a point.
   {
     at: F.when,
     render: (t, len, L) => {
       const k = ease(ramp(t, 0, len));
-      const earth = {
-        x: CX + v(L, 30, 300),
-        y: CY + v(L, 170, 40),
-        r: lerp(220, 190, k),
-      };
-      const bet = { x: CX - v(L, 230, 520) - 40 * k, y: CY - v(L, 280, 120) };
+      const r = lerp(v(L, 300, 260), v(L, 270, 235), k);
+      const earth = { x: CX + v(L, 60, 300), y: v(L, 520, 560) };
+      const bet = { x: CX - v(L, 250, 520), y: v(L, 110, 160) };
       return (
         <>
           <Fill c="#03040a" />
           <Starfield drift={0.03} />
+          <Img
+            src={staticFile("img/betelgeuse-earth.jpg")}
+            style={{
+              position: "absolute",
+              left: earth.x - r * 1.06,
+              top: earth.y - r * 1.06,
+              width: r * 2.12,
+              height: r * 2.12,
+              rotate: `${-8 * k}deg`,
+              maskImage: "radial-gradient(circle, #000 46.5%, transparent 47.5%)",
+            }}
+          />
           <svg
             width={1920}
             height={1080}
@@ -1643,35 +1567,40 @@ const SHOTS: Shot[] = [
               overflow: "visible",
             }}
           >
-            <defs>
-              <radialGradient id="earth" cx="40%" cy="38%" r="62%">
-                <stop offset="0" stopColor="#9fd3ff" />
-                <stop offset="0.5" stopColor="#2f73c9" />
-                <stop offset="1" stopColor="#0b2346" />
-              </radialGradient>
-            </defs>
-            <circle cx={earth.x} cy={earth.y} r={earth.r} fill="url(#earth)" />
-            <circle cx={bet.x} cy={bet.y} r={10} fill="#ffb36b" />
             <line
-              x1={bet.x + 14}
-              y1={bet.y + 12}
-              x2={earth.x - earth.r * 0.6}
-              y2={earth.y - earth.r * 0.7}
+              x1={bet.x + 20}
+              y1={bet.y + 20}
+              x2={earth.x - r * 0.62}
+              y2={earth.y - r * 0.68}
               stroke={DIM}
               strokeWidth={3}
-              strokeDasharray="8 10"
+              strokeDasharray="8 12"
+              opacity={0.7}
             />
           </svg>
+          <div
+            style={{
+              position: "absolute",
+              left: bet.x - 40,
+              top: bet.y - 40,
+              width: 80,
+              height: 80,
+              borderRadius: "50%",
+              background:
+                "radial-gradient(circle, #fff2d6 0%, #ffb36b 18%, rgba(255,120,60,0.35) 40%, transparent 70%)",
+            }}
+          />
           <Tag
             x={bet.x}
-            y={bet.y + 22}
+            y={bet.y + 40}
             text="Betelgeuse"
             color="#ffb36b"
-            size={22}
+            size={24}
           />
           <Slam t={t - 20} x={CX} y={BOT(L)} size={v(L, 52, 70)} color={GREEN}>
             Too far to harm us
           </Slam>
+          <Credit L={L} text="Earth: NASA / Apollo 17" />
         </>
       );
     },
@@ -1748,7 +1677,6 @@ const ShotView: React.FC<{ i: number; f: number; L: Layout; o?: number }> = ({
 
 const Scene: React.FC<{ L: Layout }> = ({ L }) => {
   const f = useCurrentFrame();
-  CX = v(L, 918, 960);
   const i = Math.max(
     0,
     SHOTS.findIndex(
@@ -1773,11 +1701,23 @@ const Scene: React.FC<{ L: Layout }> = ({ L }) => {
       {i > 0 && t < XF ? (
         <ShotView i={i - 1} f={f} L={L} o={1 - ease(t / XF)} />
       ) : null}
+      {/* A soft vignette over every shot, as a lens gives: pulls the eye to the middle. */}
       <div
         style={{
           position: "absolute",
-          left: v(L, 565, 20),
-          top: v(L, 955, 1050),
+          left: -700,
+          top: -800,
+          width: 3320,
+          height: 2800,
+          background: `radial-gradient(ellipse 800px 1300px at ${CX}px ${v(L, MID, 540)}px, transparent 65%, rgba(0,0,0,0.3) 100%)`,
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: CX,
+          translate: "-50% 0",
+          top: v(L, 958, 1050),
           fontFamily: SERIF,
           fontStyle: "italic",
           fontSize: 18,

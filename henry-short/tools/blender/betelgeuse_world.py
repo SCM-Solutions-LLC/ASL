@@ -4,7 +4,8 @@ Each clip stands alone and is not tied to the voice-over, so a script edit does 
 Not part of `npm run setup`: run it with an installed Blender 5.3.
   blender -b --factory-startup --python tools/blender/betelgeuse_world.py -- --clip hero --out /tmp/b/hero
   ffmpeg -framerate 30 -i /tmp/b/hero/%04d.png -c:v libx264 -crf 18 -pix_fmt yuv420p public/3d/betelgeuse-hero.mp4
-Clips: surface, hero, dusty, burst, scale, orbit. --only N renders one still (frame N) to check a look.
+Clips: surface, hero, dusty, burst, scale, orbit, nova, chase, away. --only N renders one still (frame N)
+to check a look. --track FILE (scale only) writes where the Sun is on screen each frame, and renders nothing.
 
 Everything is procedural (own work): no downloaded models or textures. What it may show is set by
 script/betelgeuse.txt SOURCES and review/betelgeuse.a6.md (A6):
@@ -12,8 +13,10 @@ script/betelgeuse.txt SOURCES and review/betelgeuse.a6.md (A6):
   hemisphere"); the convection pattern is illustrative.
 - burst: hot material leaves the southeast limb and cools from gold to dark (NASA20); sizes illustrative.
 - scale: the Sun is drawn at 1/750 of Betelgeuse's radius (J20) and the camera pulls back between them.
-- orbit: the companion's orbit is schematic, inside the glowing outer atmosphere (NASA26), with a
+- orbit, chase: the companion's orbit is schematic, inside the glowing outer atmosphere (NASA26), with a
   trailing wake; the companion is drawn far larger than it would be, so it can be seen.
+- nova: an imagined supernova (the short labels it so); nothing about it is measured.
+- away: flying back from the star through a field of stars, for the light's long trip to Earth.
 """
 import argparse
 import math
@@ -24,16 +27,17 @@ import bpy
 from mathutils import Vector
 
 p = argparse.ArgumentParser()
-p.add_argument("--clip", required=True, choices=["surface", "hero", "dusty", "burst", "scale", "orbit"])
+p.add_argument("--clip", required=True, choices=["surface", "hero", "dusty", "burst", "scale", "orbit", "nova", "chase", "away"])
 p.add_argument("--out", required=True)
 p.add_argument("--width", type=int, default=1080)
 p.add_argument("--samples", type=int, default=24)
 p.add_argument("--only", type=int, nargs="*", help="render just these frames (stills for checking)")
 p.add_argument("--cpu", action="store_true")
+p.add_argument("--track", help="scale: write the Sun's screen position per frame to this JSON file, render nothing")
 args = p.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else None)
 
 FPS = 30
-LEN = {"surface": 150, "hero": 240, "dusty": 150, "burst": 150, "scale": 180, "orbit": 210}[args.clip]
+LEN = {"surface": 150, "hero": 240, "dusty": 150, "burst": 150, "scale": 180, "orbit": 210, "nova": 150, "chase": 150, "away": 150}[args.clip]
 rng = random.Random(7)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -53,7 +57,7 @@ def node(nt, kind, loc=(0, 0), **inputs):
 # ---------------------------------------------------------------- materials
 
 
-def star_material(name, w_speed=0.004, scale=1.7):
+def star_material(name, w_speed=0.004, scale=1.7, hot=False):
     """Emission surface: boiling convection cells (4D noise animated through W) over a granulation
     layer, coloured dark red to yellow-white, with limb darkening toward the edge."""
     m = bpy.data.materials.new(name)
@@ -84,9 +88,15 @@ def star_material(name, w_speed=0.004, scale=1.7):
     nt.links.new(sm.outputs[0], mix.inputs[2])
     ramp = node(nt, "ShaderNodeValToRGB", (-180, 0))
     els = ramp.color_ramp.elements
-    els[0].position, els[0].color = 0.3, (0.1, 0.008, 0.0, 1)
-    els[1].position, els[1].color = 0.78, (1.0, 0.68, 0.28, 1)
-    for pos, col in ((0.46, (0.62, 0.09, 0.005, 1)), (0.6, (1.0, 0.32, 0.03, 1))):
+    # hot: the Sun, yellow-white; otherwise the red supergiant.
+    pal = (
+        [(0.3, (0.55, 0.22, 0.02, 1)), (0.78, (1.0, 0.95, 0.78, 1)), (0.46, (0.95, 0.5, 0.08, 1)), (0.6, (1.0, 0.78, 0.3, 1))]
+        if hot
+        else [(0.3, (0.1, 0.008, 0.0, 1)), (0.78, (1.0, 0.68, 0.28, 1)), (0.46, (0.62, 0.09, 0.005, 1)), (0.6, (1.0, 0.32, 0.03, 1))]
+    )
+    els[0].position, els[0].color = pal[0]
+    els[1].position, els[1].color = pal[1]
+    for pos, col in pal[2:]:
         e = els.new(pos)
         e.color = col
     nt.links.new(mix.outputs[0], ramp.inputs["Fac"])
@@ -225,6 +235,61 @@ def flat_emission(name, color, strength=1.0, alpha=1.0, use_object_color=False):
         nt.links.new(mx.outputs[0], out.inputs["Surface"])
     else:
         nt.links.new(em.outputs[0], out.inputs["Surface"])
+    return m
+
+
+def nova_material(name, shell=True):
+    """Emission-only volume in the object's colour (alpha = strength). shell: a thin filamentary
+    shell near the surface, from noise. Otherwise a soft glow brightest at the centre (the flash)."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = node(nt, "ShaderNodeOutputMaterial", (900, 0))
+    tc = node(nt, "ShaderNodeTexCoord", (-900, 0))
+    oi = node(nt, "ShaderNodeObjectInfo", (-900, -300))
+    grad = node(nt, "ShaderNodeTexGradient", (-680, 0))
+    grad.gradient_type = "SPHERICAL"
+    nt.links.new(tc.outputs["Object"], grad.inputs["Vector"])
+    if shell:
+        # 1 at a tenth of the radius in from the surface, 0 by 0.09 either side of it.
+        d = node(nt, "ShaderNodeMath", (-480, 0))
+        d.operation = "SUBTRACT"
+        d.inputs[1].default_value = 0.1
+        nt.links.new(grad.outputs["Fac"], d.inputs[0])
+        ab = node(nt, "ShaderNodeMath", (-340, 0))
+        ab.operation = "ABSOLUTE"
+        nt.links.new(d.outputs[0], ab.inputs[0])
+        shape = node(nt, "ShaderNodeMapRange", (-200, 0))
+        shape.inputs["From Min"].default_value = 0.0
+        shape.inputs["From Max"].default_value = 0.09
+        shape.inputs["To Min"].default_value = 1.0
+        shape.inputs["To Max"].default_value = 0.0
+        nt.links.new(ab.outputs[0], shape.inputs["Value"])
+        noise = node(nt, "ShaderNodeTexNoise", (-480, -220), Scale=3.5, Detail=12.0, Roughness=0.72)
+        nt.links.new(tc.outputs["Object"], noise.inputs["Vector"])
+        mask = node(nt, "ShaderNodeMapRange", (-200, -220))
+        mask.inputs["From Min"].default_value = 0.55
+        mask.inputs["From Max"].default_value = 0.75
+        nt.links.new(noise.outputs["Fac"], mask.inputs["Value"])
+        both = node(nt, "ShaderNodeMath", (0, 0))
+        both.operation = "MULTIPLY"
+        nt.links.new(shape.outputs["Result"], both.inputs[0])
+        nt.links.new(mask.outputs["Result"], both.inputs[1])
+        level = both
+    else:
+        level = node(nt, "ShaderNodeMath", (-480, 0))
+        level.operation = "POWER"
+        level.inputs[1].default_value = 2.5
+        nt.links.new(grad.outputs["Fac"], level.inputs[0])
+    k = node(nt, "ShaderNodeMath", (200, 0))
+    k.operation = "MULTIPLY"
+    nt.links.new(level.outputs[0], k.inputs[0])
+    nt.links.new(oi.outputs["Alpha"], k.inputs[1])
+    vol = node(nt, "ShaderNodeVolumePrincipled", (450, 0), Density=0.0)
+    nt.links.new(oi.outputs["Color"], vol.inputs["Emission Color"])
+    nt.links.new(k.outputs[0], vol.inputs["Emission Strength"])
+    nt.links.new(vol.outputs[0], out.inputs["Volume"])
     return m
 
 
@@ -367,21 +432,39 @@ elif args.clip == "burst":
             b.keyframe_insert("color", frame=f)
 
 elif args.clip == "scale":
-    # From the Sun filling the frame out to Betelgeuse, the Sun at 1/750 of its radius.
+    # The Sun holds one spot on screen while the camera pulls back from it, until Betelgeuse fills the
+    # frame below it. The Sun is at 1/750 of Betelgeuse's radius, just off its limb. Remotion marks it
+    # from --track once it is too small to see.
     R = 750.0
-    star(R, atmos=0.0)
-    sun_mat = flat_emission("sun", (1.0, 0.72, 0.22), strength=1.25)  # brighter blows out to white in Standard view
-    sun = sphere("sun", 1.0, (R + 3.0, 0, 0), sun_mat)
-    sun_pos = Vector(sun.location)
-    for f in range(1, LEN + 1, 2):
+    cam.data.lens = 24
+    star_sun = sphere("sun", 1.0, (0, 0, 0), star_material("sun", w_speed=0.01, scale=5.0, hot=True))
+    star(R, loc=(0, 0, -1.15 * R), atmos=0.0)
+    for f in range(1, LEN + 1):
         t = (f - 1) / (LEN - 1)
-        e = ease(min(1.0, max(0.0, (t - 0.05) / 0.85)))
-        dist = math.exp(lerp(math.log(4.2), math.log(2.9 * R), e))
-        target = sun_pos.lerp(Vector((0, 0, 0)), ease(min(1.0, max(0.0, (t - 0.4) / 0.55))))
-        key_cam(cam, f, tuple(target + Vector((0, -dist, dist * 0.05))), tuple(target))
+        e = ease(min(1.0, max(0.0, (t - 0.06) / 0.8)))
+        dist = math.exp(lerp(math.log(4.5), math.log(2.8 * R), e))
+        up = math.radians(lerp(0, 18, ease(min(1.0, max(0.0, (t - 0.12) / 0.6)))))
+        key_cam(cam, f, (0, -dist, 0), (0, 0, -dist * math.tan(up)))
+    if args.track:
+        import json
+        from bpy_extras.object_utils import world_to_camera_view
 
-elif args.clip == "orbit":
-    # Seen from above at a slant: the companion circling inside the outer atmosphere, a wake behind it.
+        scene.render.resolution_x, scene.render.resolution_y = 720, 1280
+        half = math.atan(18.0 / cam.data.lens)  # sensor fit: the 36 mm sensor spans the long (vertical) side
+        rows = []
+        for f in range(1, LEN + 1):
+            scene.frame_set(f)
+            p = world_to_camera_view(scene, cam, Vector((0, 0, 0)))
+            d = (cam.matrix_world.translation - Vector((0, 0, 0))).length
+            r = math.tan(math.asin(1.0 / d)) / math.tan(half) / 2  # Sun radius as a fraction of frame height
+            rows.append([round(p.x, 5), round(1 - p.y, 5), round(r, 6)])
+        with open(args.track, "w") as fh:
+            json.dump(rows, fh)
+        sys.exit(0)
+
+elif args.clip in ("orbit", "chase"):
+    # orbit: seen from above at a slant, the companion circling inside the outer atmosphere, a wake
+    # behind it. chase: the same, the camera riding just behind the companion.
     star(1.0, atmos=1.3)
     comp_mat = flat_emission("comp", (0.75, 0.85, 1.0), strength=12.0)
     cam.data.lens = 28
@@ -401,8 +484,71 @@ elif args.clip == "orbit":
             rr = 1.9 + i * 0.018
             w.location = (rr * math.cos(a), rr * math.sin(a), 0)
             w.keyframe_insert("location", frame=f)
-    key_cam(cam, 1, (0.0, -4.4, 7.0), (0, 0, 0))  # far enough that the whole orbit and wake stay in a 9:16 frame
-    key_cam(cam, LEN, (0.3, -4.0, 6.4), (0, 0, 0))
+        if args.clip == "chase":
+            # Just ahead of the companion and outside its path, looking back at it: the star behind it,
+            # the wake trailing off.
+            ahead = th - math.radians(24)
+            frm = (2.5 * math.cos(ahead), 2.5 * math.sin(ahead), 0.3)
+            to = (1.82 * math.cos(th), 1.82 * math.sin(th), -0.03)  # the companion near the frame centre
+            key_cam(cam, f, frm, to)
+    if args.clip == "orbit":
+        key_cam(cam, 1, (0.0, -4.4, 7.0), (0, 0, 0))  # far enough that the whole orbit and wake stay in a 9:16 frame
+        key_cam(cam, LEN, (0.3, -4.0, 6.4), (0, 0, 0))
+    else:
+        cam.data.lens = 22
+
+elif args.clip == "nova":
+    # Imagined: the star flares, then a shell of hot gas blows outward and the core blazes white.
+    star(1.0, atmos=1.0)
+    key_cam(cam, 1, (0, -7.0, 0.2), (0, 0, 0))
+    key_cam(cam, LEN, (0, -9.5, 0.3), (0, 0, 0))
+    T0 = 36
+    core = sphere("flash", 1.0, (0, 0, 0), nova_material("flash", shell=False), segs=48)
+    shells = [sphere(f"shell{i}", 1.0, (0, 0, 0), nova_material(f"shell{i}"), segs=48) for i in range(2)]
+    for o, (f, sc, col) in [
+        (core, x)
+        for x in [
+            (1, 1.5, (1.0, 0.9, 0.7, 0.0)),
+            (T0, 1.5, (1.0, 0.9, 0.7, 0.0)),
+            (T0 + 6, 2.2, (0.85, 0.92, 1.0, 2.6)),
+            (T0 + 30, 2.0, (1.0, 0.8, 0.55, 0.9)),
+            (LEN, 1.8, (1.0, 0.6, 0.3, 0.4)),
+        ]
+    ]:
+        o.scale = (sc, sc, sc)
+        o.color = col
+        o.keyframe_insert("scale", frame=f)
+        o.keyframe_insert("color", frame=f)
+    for i, sh in enumerate(shells):
+        sh.rotation_euler = (rng.uniform(0, 6), rng.uniform(0, 6), rng.uniform(0, 6))
+        t1 = T0 + 3 + 5 * i
+        for f, sc, col in [
+            (1, 1.0, (0.8, 0.9, 1.0, 0.0)),
+            (t1, 1.0, (0.8, 0.9, 1.0, 0.0)),
+            (t1 + 10, 1.5 + 0.2 * i, (0.75, 0.88, 1.0, 3.5)),
+            (t1 + 45, 2.4 + 0.3 * i, (1.0, 0.62, 0.32, 1.8)),
+            (LEN, 3.0 + 0.4 * i, (0.95, 0.38, 0.15, 0.8)),
+        ]:
+            sh.scale = (sc, sc, sc)
+            sh.color = col
+            sh.keyframe_insert("scale", frame=f)
+            sh.keyframe_insert("color", frame=f)
+
+elif args.clip == "away":
+    # Flying back from the star, faster and faster, through stars that streak past: the light's trip.
+    star(1.0, atmos=1.0)
+    star_mat = flat_emission("starlet", (0.9, 0.93, 1.0), strength=3.0)
+    for i in range(1400):
+        y = -math.exp(rng.uniform(math.log(6), math.log(5000)))
+        rr = abs(y) * rng.uniform(0.08, 0.7)
+        a = rng.uniform(0, 2 * math.pi)
+        sphere(f"s{i}", abs(y) * rng.uniform(0.0004, 0.0012), (rr * math.cos(a), y, rr * math.sin(a)), star_mat, segs=8)
+    for f in range(1, LEN + 1, 2):
+        t = (f - 1) / (LEN - 1)
+        d = math.exp(lerp(math.log(4.0), math.log(6000.0), t ** 1.6))
+        key_cam(cam, f, (0, -d, 0.02 * d), (0, 0, 0))
+    scene.render.use_motion_blur = True
+    scene.render.motion_blur_shutter = 0.6
 
 # ---------------------------------------------------------------- render
 scene.render.engine = "CYCLES"
