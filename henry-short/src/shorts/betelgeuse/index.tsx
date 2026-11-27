@@ -126,7 +126,7 @@ const CLIP_LEN: Record<string, number> = {
   surface: 150,
   hero: 240,
   dusty: 150,
-  burst: 150,
+  burst: 210, // long enough that shots 7 and 8 play it at full speed: no repeated frames
   scale: 180,
   orbit: 210,
   nova: 150,
@@ -880,7 +880,7 @@ const SHOTS: Shot[] = [
   {
     at: F.dimming,
     render: (t, len, L) => {
-      const k = ease(ramp(t, 8, len - 6));
+      const k = ease(ramp(t, 8, Math.max(20, len * 0.5))); // done by mid-shot, so the answer stays up to be read
       const year = Math.round(lerp(2019, 1400, k));
       const done = k > 0.98;
       return (
@@ -1242,7 +1242,7 @@ const SHOTS: Shot[] = [
     at: F.y2026,
     render: (t, len, L) => (
       <>
-        <Clip name="orbit" L={L} len={len} from={90} />
+        <Clip name="orbit" L={L} len={len} from={50} />
         <Tag
           x={CX}
           y={TOP(L)}

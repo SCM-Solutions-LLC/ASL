@@ -37,7 +37,7 @@ p.add_argument("--track", help="scale: write the Sun's screen position per frame
 args = p.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else None)
 
 FPS = 30
-LEN = {"surface": 150, "hero": 240, "dusty": 150, "burst": 150, "scale": 180, "orbit": 210, "nova": 150, "chase": 150, "away": 150}[args.clip]
+LEN = {"surface": 150, "hero": 240, "dusty": 150, "burst": 210, "scale": 180, "orbit": 210, "nova": 150, "chase": 150, "away": 150}[args.clip]
 rng = random.Random(7)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -421,11 +421,11 @@ elif args.clip == "burst":
         b = sphere(f"blob{i}", rng.uniform(0.03, 0.09), tuple(origin), mat, segs=16)
         direction = (origin + Vector((rng.gauss(0, 0.35), rng.gauss(-0.2, 0.35), rng.gauss(0, 0.35)))).normalized()
         speed = rng.uniform(0.25, 0.75)
-        t0 = rng.randint(1, 50)
+        t0 = rng.randint(1, 90)  # launches spread out, so the gas keeps coming for most of the clip
         for f in (1, t0, LEN):
             k = max(0, f - t0) / FPS
             b.location = origin + direction * speed * k
-            heat = max(0.0, 1.0 - k / 2.6)
+            heat = max(0.0, 1.0 - k / 3.4)
             # Object colour drives the emission colour; its alpha drives the strength (0 before launch).
             b.color = (1.0, lerp(0.25, 0.7, heat), lerp(0.05, 0.3, heat), lerp(0.0, 9.0, heat) if f >= t0 else 9.0)
             b.keyframe_insert("location", frame=f)
