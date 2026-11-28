@@ -10,10 +10,16 @@ import { makeEdit } from "../../edit";
 import { SANS, SERIF } from "../../fonts";
 import type { Layout } from "../../layout";
 import alignment from "../../generated/betelgeuse.alignment.json";
-import SUN_TRACK from "./sun-track.json";
 import { Starfield } from "../../scenes/space";
 import type { Short } from "../types";
 import { ease, ramp } from "../altar-stone/shots";
+import {
+  ThreeBurst,
+  ThreeOrbit,
+  ThreeScale,
+  ThreeStar,
+  sunOnScreen,
+} from "./three";
 
 // Betelgeuse: 28 shots joined by short dissolves, each moving all the time. The star is 3D
 // (tools/blender/betelgeuse_world.py → public/3d/betelgeuse-*.mp4); the proof moments are real ESO VLT
@@ -201,7 +207,8 @@ const Nova: React.FC<{ L: Layout; at: number }> = ({ L, at }) => {
     <>
       {start > 0 ? (
         <Sequence durationInFrames={start} layout="none">
-          <Clip name="hero" L={L} len={CLIP_LEN.hero} />
+          {/* fill 0.72 matches the star's size in the nova clip's first frame */}
+          <ThreeStar L={L} t={0} fill={0.72} box={FRAME(L)} />
         </Sequence>
       ) : null}
       <Sequence from={Math.max(0, start)} layout="none">
@@ -216,16 +223,9 @@ const Nova: React.FC<{ L: Layout; at: number }> = ({ L, at }) => {
   );
 };
 
-// The Sun's place on screen in the scale clip, from `--track` (x, y as fractions of the 720x1280
-// render, radius as a fraction of its height), mapped the way Clip's 9:16 box covers the frame.
-const SunMark: React.FC<{ t: number; len: number }> = ({ t, len }) => {
-  const rate = Math.min(1, (CLIP_LEN.scale - 2) / Math.max(1, len));
-  const [px, py, pr] =
-    SUN_TRACK[Math.min(SUN_TRACK.length - 1, Math.floor(t * rate))];
-  const H = 1005.2 / 0.5625; // the clip's displayed height; it is cropped top and bottom
-  const x = 457.4 + px * 1005.2;
-  const y = -239.9 - (H - 1633.8) / 2 + py * H;
-  const r = pr * H;
+// A ring on the Sun in the scale shot, placed from the same camera the 3D scene uses.
+const SunMark: React.FC<{ k: number; L: Layout }> = ({ k, L }) => {
+  const { x, y, r } = sunOnScreen(k, FRAME(L));
   const o = 1 - ramp(r, 40, 80); // the ring comes in once the Sun stops filling the view
   if (o <= 0) return null;
   const ring = Math.max(r + 16, 30);
@@ -584,19 +584,18 @@ type Shot = {
   steady?: boolean;
 };
 
-// Shots 7 and 8 play the burst clip as one take, so the cut between them never jumps or stutters.
-const BURST_RATE = Math.min(
-  1,
-  (CLIP_LEN.burst - 2) / Math.max(1, F.blocked - F.hubble),
-);
-
 const SHOTS: Shot[] = [
   // 1. Hook, mid-action: skimming the boiling surface (3D).
   {
     at: 0,
     render: (t, len, L) => (
       <>
-        <Clip name="surface" L={L} len={len} />
+        <ThreeStar
+          L={L}
+          t={t}
+          box={FRAME(L)}
+          fill={lerp(0.62, 0.8, ease(ramp(t, 0, len)))}
+        />
         <Slam t={t - 14} x={CX} y={v(L, 130, 140)} size={110} color={GOLD}>
           2019
         </Slam>
@@ -727,8 +726,13 @@ const SHOTS: Shot[] = [
     at: F.size,
     render: (t, len, L) => (
       <>
-        <Clip name="scale" L={L} len={len} />
-        <SunMark t={t} len={len} />
+        <ThreeScale
+          L={L}
+          t={t}
+          k={ramp(t, len * 0.06, len * 0.86)}
+          box={FRAME(L)}
+        />
+        <SunMark k={ramp(t, len * 0.06, len * 0.86)} L={L} />
         <Tag
           x={CX}
           y={TOP(L)}
@@ -757,7 +761,7 @@ const SHOTS: Shot[] = [
     steady: true,
     render: (t, len, L) => (
       <>
-        <Clip name="burst" L={L} len={len} rate={BURST_RATE} />
+        <ThreeBurst L={L} t={t} box={FRAME(L)} />
         <Tag
           x={CX}
           y={TOP(L)}
@@ -783,13 +787,7 @@ const SHOTS: Shot[] = [
     steady: true,
     render: (t, len, L) => (
       <>
-        <Clip
-          name="burst"
-          L={L}
-          len={len}
-          from={Math.round((F.out - F.hubble) * BURST_RATE)}
-          rate={BURST_RATE}
-        />
+        <ThreeBurst L={L} t={t + (F.out - F.hubble)} box={FRAME(L)} />
         <Slam t={t - (F.dust - F.out)} x={CX} y={BOT(L)} size={100} color={INK}>
           Dust
         </Slam>
@@ -801,7 +799,7 @@ const SHOTS: Shot[] = [
     at: F.blocked,
     render: (t, len, L) => (
       <>
-        <Clip name="dusty" L={L} len={len} />
+        <ThreeStar L={L} t={t} fill={0.78} box={FRAME(L)} dust={1} />
         <Tag
           x={CX}
           y={v(L, 690, 680)}
@@ -848,7 +846,7 @@ const SHOTS: Shot[] = [
                 ),
               }}
             >
-              <Clip name="hero" L={L} len={len} from={120} />
+              <ThreeStar L={L} t={t + 120} fill={0.72} box={FRAME(L)} />
             </div>
           ) : null}
           <Slam
@@ -973,12 +971,9 @@ const SHOTS: Shot[] = [
     render: (t, len, L) => (
       <>
         <Fill c="#0b0714" />
-        <Clip
-          name="orbit"
-          L={L}
-          len={len}
-          filter="blur(8px) brightness(0.35)"
-        />
+        <div style={{ filter: "blur(8px) brightness(0.35)" }}>
+          <ThreeOrbit L={L} t={t} box={FRAME(L)} />
+        </div>
         <Slam
           t={t}
           x={CX}
@@ -1025,12 +1020,13 @@ const SHOTS: Shot[] = [
               maskImage: `radial-gradient(circle 560px at ${CX}px ${MID}px, #000 70%, transparent)`,
             }}
           >
-            <Clip
-              name="hero"
-              L={L}
-              len={len}
-              filter={`brightness(${(0.7 - (0.25 * wave(pen)) / 82).toFixed(3)}) saturate(1.1)`}
-            />
+            <div
+              style={{
+                filter: `brightness(${(0.85 - (0.3 * wave(pen)) / 82).toFixed(3)})`,
+              }}
+            >
+              <ThreeStar L={L} t={t} fill={0.75} box={FRAME(L)} />
+            </div>
           </div>
           <svg
             width={1920}
@@ -1093,12 +1089,9 @@ const SHOTS: Shot[] = [
     at: F.century,
     render: (t, len, L) => (
       <>
-        <Clip
-          name="hero"
-          L={L}
-          len={len}
-          filter="sepia(0.9) contrast(1.1) brightness(0.85)"
-        />
+        <div style={{ filter: "sepia(0.9) contrast(1.1) brightness(0.85)" }}>
+          <ThreeStar L={L} t={t} fill={0.72} box={FRAME(L)} />
+        </div>
         <Slam
           t={t - 6}
           x={CX + v(L, 260, 360)}
@@ -1199,7 +1192,7 @@ const SHOTS: Shot[] = [
     at: F.hugging,
     render: (t, len, L) => (
       <>
-        <Clip name="orbit" L={L} len={len} />
+        <ThreeOrbit L={L} t={t} box={FRAME(L)} />
         <Tag
           x={CX}
           y={v(L, 830, 820)}
@@ -1215,13 +1208,9 @@ const SHOTS: Shot[] = [
     at: F.named,
     render: (t, len, L) => (
       <>
-        <Clip
-          name="orbit"
-          L={L}
-          len={len}
-          from={50}
-          filter="saturate(1.1) brightness(0.55)"
-        />
+        <div style={{ filter: "brightness(0.55)" }}>
+          <ThreeOrbit L={L} t={t + (F.named - F.hugging)} box={FRAME(L)} />
+        </div>
         <Slam t={t - 6} x={CX} y={300} size={v(L, 110, 150)} color={BLUE}>
           Siwarha
         </Slam>
@@ -1242,7 +1231,7 @@ const SHOTS: Shot[] = [
     at: F.y2026,
     render: (t, len, L) => (
       <>
-        <Clip name="orbit" L={L} len={len} from={50} />
+        <ThreeOrbit L={L} t={t + (F.y2026 - F.hugging)} box={FRAME(L)} />
         <Tag
           x={CX}
           y={TOP(L)}
@@ -1268,7 +1257,12 @@ const SHOTS: Shot[] = [
     at: F.orbits,
     render: (t, len, L) => (
       <>
-        <Clip name="chase" L={L} len={len} />
+        <ThreeOrbit
+          L={L}
+          t={t + (F.orbits - F.hugging)}
+          box={FRAME(L)}
+          view="low"
+        />
         <Tag
           x={CX}
           y={TOP(L)}
@@ -1318,16 +1312,12 @@ const SHOTS: Shot[] = [
             />
           </div>
           <div style={panel(qx, bot + ph / 2)}>
-            <OffthreadVideo
-              muted
-              src={staticFile("3d/betelgeuse-chase.mp4")}
-              startFrom={40}
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                scale: String(drift),
-              }}
+            <ThreeOrbit
+              L={L}
+              t={t + (F.like - F.hugging)}
+              box={{ x: 0, y: 0, w: pw, h: ph }}
+              view="low"
+              fill={0.82}
             />
           </div>
           <Tag
