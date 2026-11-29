@@ -687,11 +687,19 @@ export const companionOnScreen = (
   const w = Math.ceil(box.w);
   const h = Math.ceil(box.h);
   const th = (angle * Math.PI) / 180;
-  const dir = new THREE.Vector3(0, view === "above" ? 0.8 : 0.16, 1).normalize();
+  const dir = new THREE.Vector3(
+    0,
+    view === "above" ? 0.8 : 0.16,
+    1,
+  ).normalize();
   const cam = new THREE.PerspectiveCamera(40, w / h, 0.01, 1e5);
   cam.position.copy(dir.multiplyScalar(fitDistance(2.45, fill, w / h, 40)));
   cam.lookAt(0, 0, 0);
   cam.updateMatrixWorld();
-  const p = new THREE.Vector3(1.9 * Math.cos(th), 0, 1.9 * Math.sin(th)).project(cam);
+  const p = new THREE.Vector3(
+    1.9 * Math.cos(th),
+    0,
+    1.9 * Math.sin(th),
+  ).project(cam);
   return { x: box.x + ((p.x + 1) / 2) * w, y: box.y + ((1 - p.y) / 2) * h };
 };
