@@ -317,27 +317,27 @@
   },
   {
    "n": 40,
-   "claim": "\"A hidden companion? · suspected for about a century\"",
-   "where": "on-screen: companion",
+   "claim": "\"A hidden companion? · suspected for about a century\" and a \"?\" (shot 15, 3D star with a faint unconfirmed glow on a dashed orbit)",
+   "where": "on-screen: old suspicion (shot 15)",
    "verdict": "confirmed",
    "source_checked": "https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/; https://www.eso.org/public/news/eso2611/",
-   "note": "As claim 12."
+   "note": "As claim 12: NASA25 'A century-old hypothesis'; ESO26 looked for 'for about a century'. The '?' and the dashed orbit mark it as unconfirmed, so no extra claim. Re-checked 2026-11-28; text unchanged."
   },
   {
    "n": 41,
-   "claim": "\"Gemini North telescope · 2024 · illustration\" (3D star in an eyepiece)",
-   "where": "on-screen: eyepiece",
+   "claim": "On NOIRLab noirlab2523c: \"Real image · Gemini North telescope · 9 Dec 2024\"; a ring on the blue star labelled \"Siwarha\"; \"Betelgeuse\" on the orange star; \"A faint star? · a likely glimpse\"; credit \"International Gemini Observatory/NOIRLab/NSF/AURA/M. Zamani (cropped)\"",
+   "where": "on-screen: Gemini image (shot 16)",
    "verdict": "confirmed",
-   "source_checked": "Howell et al. 2025 abstract, doi:10.3847/2041-8213/adeaaf (via search excerpt of iopscience page); https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/",
-   "note": "Howell: Gemini North speckle observations in 2024 gave the probable detection. Shot is the 3D star and says 'illustration', so it is not passed off as the real image."
+   "source_checked": "https://noirlab.edu/public/images/noirlab2523c/ and https://noirlab.edu/public/images/noirlab2523a/ (Firecrawl, 2026-11-28); Howell et al. 2025, ApJL 988:L47, doi:10.3847/2041-8213/adeaaf, full text https://arxiv.org/html/2507.15749v1 (Firecrawl, 2026-11-28); https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/",
+   "note": "Date: Howell full text, 'Our second observation of Betelgeuse occurred on UT 2024 December 09', with 'Alopeke on the 8.1-meter Gemini North telescope. NASA25's image file is c-betelgeuse-20241209-466. Blue star: NOIRLab caption, 'The companion star appears blue here'. Credit: NOIRLab gives 'International Gemini Observatory/NOIRLab/NSF/AURA' and 'Image Processing: M. Zamani (NSF NOIRLab)'. The on-screen line matches and says 'cropped'. 'Real image' fits: it is an observation, processed from speckle data. 'Siwarha' is NASA25's name for this object. 'A faint star? · a likely glimpse' fits Howell's 'probable detection' (1.5σ), about 6 mag fainter. NOIRLab says 'discovered', which is stronger; the label keeps to the narrower paper. I did not read the 'Dec 9th, 2024' text burned into noirlab2523a myself; the paper gives the date. Replaces the old eyepiece 'illustration' entry."
   },
   {
    "n": 42,
-   "claim": "\"A faint star? · a likely glimpse\"; \"hugging the edge · of the giant\"",
-   "where": "on-screen: companion",
+   "claim": "\"hugging the edge · of the giant\"",
+   "where": "on-screen: companion (shot 17)",
    "verdict": "confirmed",
-   "source_checked": "https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/; Howell et al. 2025 abstract",
-   "note": "NASA25: 'very faint companion', 'orbiting very close to the outer edge of Betelgeuse'. Howell: 'probable detection', ~6 magnitudes fainter."
+   "source_checked": "https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/",
+   "note": "NASA25: 'orbiting very close to the outer edge of Betelgeuse'. 'A faint star? · a likely glimpse' moved to claim 41, the shot it now appears in."
   },
   {
    "n": 43,
@@ -389,27 +389,27 @@
   },
   {
    "n": 49,
-   "claim": "\"from ESO's “Very Large Telescope” · (that is its real name)\"",
-   "where": "on-screen: ESO companion image",
+   "claim": "On eso2611b, zoomed to ESO's crosshair: \"Betelgeuse ↗ (the circle: its light removed)\", arrow pointing toward ESO's circle at the edge of the frame",
+   "where": "on-screen: ESO companion image (shot 24)",
    "verdict": "confirmed",
-   "source_checked": "https://www.eso.org/public/news/eso2611/",
-   "note": "ESO26: 'the European Southern Observatory's Very Large Telescope (ESO's VLT)'."
+   "source_checked": "https://www.eso.org/public/images/eso2611b/ (Firecrawl, 2026-11-27)",
+   "note": "ESO caption: 'The circle indicates the size of Betelgeuse, which has been removed.' The arrow points at the circle, not at a visible star, and the label says its light is removed. Replaces the old 'Betelgeuse's size · (its light removed)' label and the old separate VLT-name entry; that line is now part of claim 48."
   },
   {
    "n": 50,
-   "claim": "On eso2611b: \"Betelgeuse's size · (its light removed)\" at ESO's circle; \"Siwarha · (most likely)\" at ESO's crosshair",
-   "where": "on-screen: ESO companion image",
+   "claim": "On eso2611b: \"Siwarha (most likely)\" by ESO's crosshair",
+   "where": "on-screen: ESO companion image (shot 24)",
    "verdict": "confirmed",
-   "source_checked": "https://www.eso.org/public/images/eso2611b/",
-   "note": "ESO caption: 'The circle indicates the size of Betelgeuse, which has been removed. The bright source to the left, marked with a crosshair, is consistent with being Betelgeuse B.' Siwarha = Betelgeuse B as in claim 18."
+   "source_checked": "https://www.eso.org/public/images/eso2611b/; https://www.eso.org/public/news/eso2611/; Howell et al. 2025 full text (arXiv:2507.15749v1)",
+   "note": "ESO caption: 'The bright source to the left, marked with a crosshair, is consistent with being Betelgeuse B.' ESO26: 'what likely is Betelgeuse B'. Siwarha = Betelgeuse B, as in claim 18. 'Most likely' keeps ESO's hedge."
   },
   {
    "n": 51,
-   "claim": "\"~3× · the Sun's mass\"",
-   "where": "on-screen: ESO companion image",
+   "claim": "\"~3× · the Sun's mass\" (eso2611b shot)",
+   "where": "on-screen: ESO companion image (shot 24)",
    "verdict": "confirmed",
    "source_checked": "https://www.eso.org/public/archives/releases/sciencepapers/eso2611/eso2611a.pdf; https://www.eso.org/public/news/eso2611/",
-   "note": "Paper: 2.6 to 3.1 solar masses, assuming coeval stars. ESO: 'around two to three times'. ~3× fits both."
+   "note": "Paper: '2.6 to 3.1 M young main-sequence star', assuming the two stars formed together. ESO: 'around two to three times'. ~3× fits both. Re-checked 2026-11-28; text unchanged."
   },
   {
    "n": 52,
@@ -445,11 +445,11 @@
   },
   {
    "n": 56,
-   "claim": "\"November 2027 · Siwarha's next good view · through telescopes\"",
-   "where": "on-screen: next look",
+   "claim": "\"November 2027 · Siwarha at its farthest from the giant: easiest to spot\"",
+   "where": "on-screen: final shot (shot 28)",
    "verdict": "confirmed",
-   "source_checked": "https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/",
-   "note": "As claim 22."
+   "source_checked": "https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/ (Firecrawl, 2026-11-27); Howell et al. 2025 full text (arXiv:2507.15749v1)",
+   "note": "NASA25: 'The companion star will again return to its greatest separation from Betelgeuse in November 2027, a time when it will be easiest to detect.' 'Farthest from the giant' follows NASA's 'greatest separation', which is as seen from Earth (Howell: 'greatest elongation'). The shot shows this as seen from Earth. Replaces the old 'Siwarha's next good view · through telescopes' sub."
   },
   {
    "n": 57,

@@ -560,10 +560,14 @@ export const ThreeOrbit: React.FC<{
   box: Box;
   view?: "above" | "low";
   fill?: number;
-}> = ({ L, t, box, view = "above", fill = 0.84 }) => {
-  const th = ((200 - 0.45 * t) * Math.PI) / 180;
+  /** Only suspected: the companion a faint, pulsing glow, no wake. */
+  ghost?: boolean;
+  /** Fix the companion's place on its orbit (degrees) instead of moving it with t. */
+  angle?: number;
+}> = ({ L, t, box, view = "above", fill = 0.84, ghost = false, angle }) => {
+  const th = ((angle ?? 200 - 0.45 * t) * Math.PI) / 180;
   const comp: V3 = [1.9 * Math.cos(th), 0, 1.9 * Math.sin(th)];
-  const wake: Pt[] = Array.from({ length: 56 }, (_, i) => {
+  const wake: Pt[] = Array.from({ length: ghost ? 0 : 56 }, (_, i) => {
     const a = th + ((4 + i * 3.2) * Math.PI) / 180;
     const r = 1.9 + i * 0.012;
     return {
@@ -594,17 +598,78 @@ export const ThreeOrbit: React.FC<{
             </lineLoop>
             <Star t={t} r={1} dim={1} />
             <Particles pts={wake} additive />
-            <mesh position={comp} scale={0.055}>
-              <sphereGeometry args={[1, 24, 16]} />
-              <meshBasicMaterial color="#eef4ff" />
-            </mesh>
+            {ghost ? null : (
+              <mesh position={comp} scale={0.055}>
+                <sphereGeometry args={[1, 24, 16]} />
+                <meshBasicMaterial color="#eef4ff" />
+              </mesh>
+            )}
             <Glow
               r={0.055}
               at={comp}
               color={[0.55, 0.72, 1.0]}
-              strength={1.1}
-              spread={4.5}
+              strength={ghost ? 0.35 + 0.25 * Math.sin(t / 6) : 1.1}
+              spread={ghost ? 6 : 4.5}
             />
+          </>
+        );
+      }}
+    </Canvas3>
+  );
+};
+
+// A supernova as people imagined it (always labelled so on screen): the star blazes white, then a
+// shell of hot gas blows outward, cooling from blue-white to orange. Nothing in it is measured.
+// `t` counts frames from the flash (negative before it). The camera backs off as the shell grows,
+// so the whole of it stays in the frame.
+const SHELL = (() => {
+  const rnd = seeded(41);
+  const g = () => rnd() + rnd() + rnd() - 1.5;
+  return Array.from({ length: 2400 }, () => {
+    const d = new THREE.Vector3(g(), g(), g()).normalize();
+    return { d, w: rnd() ** 2.2, lag: rnd() * 0.18, s: 0.05 + 0.07 * rnd() };
+  });
+})();
+
+export const ThreeNova: React.FC<{ L: Layout; t: number; box: Box }> = ({
+  L,
+  t,
+  box,
+}) => {
+  const s = Math.max(0, t) / 30;
+  // Rises over 8 frames rather than in one, so the screen never jumps from dark to white.
+  const flash = t < 0 ? 0 : Math.min(1, t / 8) * Math.exp(-s * 2.2);
+  const r = 1 + 2.4 * (1 - Math.exp(-s * 0.9));
+  const heat = Math.exp(-s * 0.8);
+  const shell: Pt[] = SHELL.map((q) => {
+    const p = q.d.clone().multiplyScalar(r * (1 - q.lag));
+    return {
+      p: [p.x, p.y, p.z],
+      c: [1.0, 0.45 + 0.5 * heat, 0.15 + 0.85 * heat],
+      a: t < 0 ? 0 : q.w * 0.5 * (0.35 + 0.65 * heat) * Math.min(1, s * 5),
+      s: q.s * (1 + s * 0.35),
+    };
+  });
+  return (
+    <Canvas3 L={L} box={box}>
+      {(aspect) => {
+        const d = Math.max(
+          fitDistance(1, 0.62, aspect),
+          fitDistance(r * 1.12, 0.95, aspect),
+        );
+        return (
+          <>
+            <Rig pos={[0, 0, d]} look={[0, 0, 0]} fov={FOV} />
+            <Sky />
+            <Glow r={1} color={STAR_GLOW} strength={0.55 + 0.6 * flash} />
+            <Glow
+              r={1}
+              color={[0.85, 0.9, 1.0]}
+              strength={1.3 * flash}
+              spread={5}
+            />
+            <Star t={t} r={1} dim={1 + 1.6 * flash} />
+            <Particles pts={shell} additive />
           </>
         );
       }}

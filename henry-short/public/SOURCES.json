@@ -395,5 +395,11 @@
   "licence": "public-domain",
   "ship": true,
   "note": "NASA photograph, public domain in the US (Commons, read 2026-11-26). Shown with \"NASA / Apollo 17\". Downloaded as Commons' 1920 px rendition and resized to 1200 px."
+ },
+ "public/img/betelgeuse-noirlab2523c.jpg": {
+  "source": "\"Betelgeuse and Its Stellar Companion (non-annotated)\", NOIRLab image noirlab2523c (Gemini North/'Alopeke speckle observation, 466 nm; observed 9 Dec 2024 per the annotated version noirlab2523a; released 21 July 2025 with noirlab2523) — https://noirlab.edu/public/images/noirlab2523c/",
+  "licence": "cc-by-4.0",
+  "ship": true,
+  "note": "NOIRLab images are CC BY 4.0 unless noted (noirlab.edu/public/copyright/, read 2026-11-28); the image page lists Type: Observation. Credit shown on screen while it shows: \"International Gemini Observatory/NOIRLab/NSF/AURA/M. Zamani (cropped)\". Fetched from storage.noirlab.edu/media/archives/images/large/ on 2026-11-28."
  }
 }

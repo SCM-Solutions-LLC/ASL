@@ -15,6 +15,7 @@ import type { Short } from "../types";
 import { ease, ramp } from "../altar-stone/shots";
 import {
   ThreeBurst,
+  ThreeNova,
   ThreeOrbit,
   ThreeScale,
   ThreeStar,
@@ -194,31 +195,6 @@ const Clip: React.FC<{
           filter,
         }}
       />
-    </>
-  );
-};
-
-// A supernova as people imagined it (3D, always labelled "imagined"): the star, then the flash on
-// frame `at` of the shot, a shell of hot gas blowing outward.
-const NOVA_FLASH = 36; // the flash frame inside the nova clip (T0 in tools/blender/betelgeuse_world.py)
-const Nova: React.FC<{ L: Layout; at: number }> = ({ L, at }) => {
-  const start = at - NOVA_FLASH;
-  return (
-    <>
-      {start > 0 ? (
-        <Sequence durationInFrames={start} layout="none">
-          {/* fill 0.72 matches the star's size in the nova clip's first frame */}
-          <ThreeStar L={L} t={0} fill={0.72} box={FRAME(L)} />
-        </Sequence>
-      ) : null}
-      <Sequence from={Math.max(0, start)} layout="none">
-        <Clip
-          name="nova"
-          L={L}
-          from={Math.max(0, -start)}
-          len={CLIP_LEN.nova - Math.max(0, -start) - 2}
-        />
-      </Sequence>
     </>
   );
 };
@@ -499,81 +475,22 @@ const COMP = {
   iw: 1009,
   ih: 1006,
   mid: [407, 500], // between crosshair and circle
-  cross: [252, 624], // ESO's crosshair (the companion)
+  cross: [290, 621], // ESO's crosshair (the companion), measured at 3x zoom
   circle: [486, 504, 116], // ESO's circle: centre and radius (Betelgeuse's size)
 };
+// The real 2024 glimpse: Gemini North/'Alopeke, 9 Dec 2024 (NOIRLab noirlab2523c, CC BY 4.0).
+const GEM = {
+  src: "img/betelgeuse-noirlab2523c.jpg",
+  iw: 1080,
+  ih: 1080,
+  bet: [536, 540], // Betelgeuse (orange)
+  comp: [428, 594], // the companion (blue)
+  mid: [482, 567],
+};
+const GEM_CREDIT =
+  "International Gemini Observatory/NOIRLab/NSF/AURA/M. Zamani (cropped)";
 const ESO_CREDIT = "ESO/M. Montargès et al. (cropped, edges faded)";
 const SKY_CREDIT = "ESO/N. Risinger (skysurvey.org)";
-
-// A telescope's view: the 3D star, blurred and shimmering as through air, in a round eyepiece.
-const EYE = { y: 560, r: 340 };
-const Eyepiece: React.FC<{
-  L: Layout;
-  t: number;
-  len: number;
-  z: number;
-  blur: number;
-}> = ({ L, t, len, z, blur }) => (
-  <>
-    <Fill c="#000" />
-    <div
-      style={{
-        position: "absolute",
-        left: 0,
-        top: 0,
-        width: 1920,
-        height: 1080,
-        clipPath: `circle(${EYE.r}px at ${CX}px ${EYE.y}px)`,
-      }}
-    >
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          top: 0,
-          width: 1920,
-          height: 1080,
-          scale: String(z),
-          transformOrigin: `${CX}px ${MID}px`,
-          translate: `${(3 * Math.sin(t / 2.3)).toFixed(2)}px ${(EYE.y - MID + 3 * Math.cos(t / 1.7)).toFixed(2)}px`,
-          maskImage: `radial-gradient(circle 480px at ${CX}px ${MID}px, #000 72%, transparent)`,
-        }}
-      >
-        <Clip
-          name="hero"
-          L={L}
-          len={len}
-          filter={`blur(${blur}px) brightness(1.1) saturate(1.15)`}
-        />
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          left: CX - EYE.r,
-          top: EYE.y - EYE.r,
-          width: 2 * EYE.r,
-          height: 2 * EYE.r,
-          borderRadius: "50%",
-          background:
-            "radial-gradient(circle, transparent 55%, rgba(0,0,0,0.9) 100%)",
-        }}
-      />
-    </div>
-    <div
-      style={{
-        position: "absolute",
-        left: CX - EYE.r - 14,
-        top: EYE.y - EYE.r - 14,
-        width: 2 * EYE.r + 28,
-        height: 2 * EYE.r + 28,
-        borderRadius: "50%",
-        border: "14px solid #1d1d23",
-        boxShadow:
-          "0 0 0 2px #3a3a44, inset 0 0 0 2px #0a0a0e, 0 0 60px rgba(0,0,0,0.9)",
-      }}
-    />
-  </>
-);
 
 // ---------------------------------------------------------------- the shots
 
@@ -685,7 +602,7 @@ const SHOTS: Shot[] = [
       const y = v(L, MID, 540);
       return (
         <>
-          <Nova L={L} at={k} />
+          <ThreeNova L={L} t={t - k} box={FRAME(L)} />
           <Slam t={t - k - 4} x={CX} y={y} size={v(L, 84, 140)} color={GOLD}>
             Supernova?
           </Slam>
@@ -1084,21 +1001,13 @@ const SHOTS: Shot[] = [
       );
     },
   },
-  // 15. Old suspicion, in sepia: the 3D star and a question mark beside it.
+  // 15. Old suspicion: the 3D star, a faint unconfirmed glow on a dashed orbit, and a "?".
   {
     at: F.century,
     render: (t, len, L) => (
       <>
-        <div style={{ filter: "sepia(0.9) contrast(1.1) brightness(0.85)" }}>
-          <ThreeStar L={L} t={t} fill={0.72} box={FRAME(L)} />
-        </div>
-        <Slam
-          t={t - 6}
-          x={CX + v(L, 260, 360)}
-          y={v(L, 200, 220)}
-          size={140}
-          color={INK}
-        >
+        <ThreeOrbit L={L} t={t} box={FRAME(L)} ghost />
+        <Slam t={t - 6} x={CX} y={v(L, 160, 200)} size={120} color={INK}>
           ?
         </Slam>
         <Slam
@@ -1114,65 +1023,84 @@ const SHOTS: Shot[] = [
       </>
     ),
   },
-  // 16. Through the telescope: the star in the eyepiece, Gemini North, 2024 (illustration).
+  // 16. The real 2024 image: Gemini North, 9 Dec 2024 (NOIRLab), pushing in on the pair.
   {
     at: F.y2024,
     render: (t, len, L) => (
       <>
-        <Eyepiece
+        <Photo
+          src={GEM.src}
           L={L}
-          t={t}
-          len={len}
-          z={lerp(0.42, 0.55, ease(ramp(t, 0, len)))}
-          blur={9}
+          iw={GEM.iw}
+          ih={GEM.ih}
+          fx={GEM.mid[0]}
+          fy={GEM.mid[1]}
+          ty={520}
+          s={lerp(v(L, 0.85, 1.0), v(L, 2.4, 2.0), ease(ramp(t, 0, len)))}
         />
         <Tag
           x={CX}
           y={TOP(L)}
-          text={"Gemini North telescope · 2024\nillustration"}
+          text={"Real image · Gemini North telescope\n9 Dec 2024"}
           color={GOLD}
           size={26}
         />
+        <Credit L={L} text={GEM_CREDIT} />
       </>
     ),
   },
-  // 17. Closer: a faint dot at the edge, blinking, "likely".
+  // 17. The same image, close: the faint blue star beside the giant, "likely".
   {
     at: F.glimpse,
     render: (t, len, L) => {
-      const blink = 0.55 + 0.45 * Math.sin(t / 3);
-      const dot = { x: CX - 122, y: EYE.y + 158 };
+      const sc = lerp(v(L, 2.4, 2.0), v(L, 2.6, 2.2), ease(ramp(t, 0, len)));
+      const at = (p: number[]) => ({
+        x: CX + (p[0] - GEM.mid[0]) * sc,
+        y: 520 + (p[1] - GEM.mid[1]) * sc,
+      });
+      const b = at(GEM.bet);
+      const c = at(GEM.comp);
       return (
         <>
-          <Eyepiece L={L} t={t} len={len} z={0.55} blur={7} />
-          <svg
-            width={1920}
-            height={1080}
+          <Photo
+            src={GEM.src}
+            L={L}
+            iw={GEM.iw}
+            ih={GEM.ih}
+            fx={GEM.mid[0]}
+            fy={GEM.mid[1]}
+            ty={520}
+            s={sc}
+          />
+          <div
             style={{
               position: "absolute",
-              left: 0,
-              top: 0,
-              overflow: "visible",
-              filter: "drop-shadow(0 0 8px rgba(156,199,255,0.9))",
+              left: c.x - 48,
+              top: c.y - 48,
+              width: 96,
+              height: 96,
+              borderRadius: "50%",
+              border: `4px solid ${BLUE}`,
+              boxShadow: "0 0 16px rgba(156,199,255,0.8)",
+              opacity: ramp(t, 4, 10),
             }}
-          >
-            <circle
-              cx={dot.x}
-              cy={dot.y}
-              r={8}
-              fill="#e6f0ff"
-              opacity={blink}
-            />
-            <circle
-              cx={dot.x}
-              cy={dot.y}
-              r={30 + 4 * Math.sin(t / 4)}
-              fill="none"
-              stroke={BLUE}
-              strokeWidth={4}
-              opacity={ramp(t, 4, 10)}
-            />
-          </svg>
+          />
+          <Tag
+            x={c.x}
+            y={c.y + 62}
+            text="Siwarha"
+            color={BLUE}
+            size={28}
+            o={ramp(t, 6, 12)}
+          />
+          <Tag
+            x={b.x + 30}
+            y={b.y - 120}
+            text="Betelgeuse"
+            color="#ffb36b"
+            size={28}
+            o={ramp(t, 6, 12)}
+          />
           <Slam
             t={t - 8}
             x={CX}
@@ -1183,6 +1111,7 @@ const SHOTS: Shot[] = [
           >
             A faint star?
           </Slam>
+          <Credit L={L} text={GEM_CREDIT} />
         </>
       );
     },
@@ -1460,11 +1389,13 @@ const SHOTS: Shot[] = [
       );
     },
   },
-  // 24. The real image: ESO's VLT, the companion under the crosshair and Betelgeuse's removed disc both in view.
+  // 24. The real image (ESO VLT, taken Dec 2024, released July 2026), zoomed to the companion under
+  // ESO's crosshair. Betelgeuse itself, its light removed, is ESO's circle at the upper right edge.
   {
     at: F.july,
     render: (t, len, L) => {
       const k = ease(ramp(t, 0, len));
+      const ty = 520;
       return (
         <>
           <Photo
@@ -1472,10 +1403,10 @@ const SHOTS: Shot[] = [
             L={L}
             iw={COMP.iw}
             ih={COMP.ih}
-            fx={COMP.mid[0]}
-            fy={COMP.mid[1]}
-            ty={v(L, 440, 470)}
-            s={v(L, lerp(1.48, 1.55, k), lerp(1.08, 1.16, k))}
+            fx={COMP.cross[0]}
+            fy={COMP.cross[1]}
+            ty={ty}
+            s={v(L, lerp(2.9, 3.3, k), lerp(2.2, 2.5, k))}
           />
           <Tag
             x={CX}
@@ -1493,39 +1424,27 @@ const SHOTS: Shot[] = [
             color={INK}
             size={20}
           />
-          {(() => {
-            const sc = v(L, lerp(1.48, 1.55, k), lerp(1.08, 1.16, k));
-            const at = (ix: number, iy: number) => ({
-              x: CX + (ix - COMP.mid[0]) * sc,
-              y: v(L, 440, 470) + (iy - COMP.mid[1]) * sc,
-            });
-            const cross = at(COMP.cross[0], COMP.cross[1]);
-            const circ = at(COMP.circle[0], COMP.circle[1]);
-            return (
-              <>
-                <Tag
-                  x={circ.x}
-                  y={circ.y - COMP.circle[2] * sc - 70}
-                  text={"Betelgeuse's size\n(its light removed)"}
-                  color={INK}
-                  size={22}
-                  o={ramp(t, 8, 16)}
-                />
-                <Tag
-                  x={cross.x}
-                  y={cross.y + 150}
-                  text={"Siwarha\n(most likely)"}
-                  color={BLUE}
-                  size={26}
-                  o={ramp(t, 18, 26)}
-                />
-              </>
-            );
-          })()}
+          {/* Both sit beside the crosshair's lower arm (x CX), clear of it and of each other. */}
+          <Tag
+            x={CX - v(L, 205, 280)}
+            y={ty + 150}
+            text={"Siwarha\n(most likely)"}
+            color={BLUE}
+            size={30}
+            o={ramp(t, 6, 14)}
+          />
+          <Tag
+            x={CX + v(L, 235, 360)}
+            y={ty - v(L, 330, 300)}
+            text={"Betelgeuse ↗\n(the circle: its\nlight removed)"}
+            color={INK}
+            size={20}
+            o={ramp(t, 16, 24)}
+          />
           <Slam
             t={t - (F.three - F.july)}
-            x={CX + v(L, 150, 200)}
-            y={v(L, 790, 810)}
+            x={CX + v(L, 205, 280)}
+            y={ty + 180}
             size={v(L, 72, 80)}
             color={GOLD}
             sub="the Sun's mass"
@@ -1545,7 +1464,7 @@ const SHOTS: Shot[] = [
       const y = v(L, MID, 540);
       return (
         <>
-          <Nova L={L} at={k - 6} />
+          <ThreeNova L={L} t={t - k + 6} box={FRAME(L)} />
           <Slam t={t - k + 2} x={CX} y={y} size={v(L, 110, 150)} color={GOLD}>
             One day
           </Slam>
@@ -1667,50 +1586,43 @@ const SHOTS: Shot[] = [
       );
     },
   },
-  // 28. The real sky again; November 2027; then a dive toward the star, to loop into shot 1.
+  // 28. November 2027: Siwarha swings out to its farthest from the giant as seen from Earth (3D),
+  // easiest to spot (NASA25); then the closing question.
   {
     at: F.scopes,
-    render: (t, len, L) => {
-      const dive = ease(ramp(t, len - 16, len)); // short, so the closing question stays readable
-      return (
-        <>
-          <Photo
-            src={SKY.src}
-            L={L}
-            iw={SKY.iw}
-            ih={SKY.ih}
-            fx={SKY.bx}
-            fy={SKY.by}
-            ty={lerp(v(L, 200, 300), v(L, MID, 540), dive)}
-            s={lerp(2.0, 14, dive * dive)}
-          />
-          {t < F.find - F.scopes ? (
-            <Slam
-              t={t - (F.november - F.scopes)}
-              x={CX}
-              y={v(L, 600, 560)}
-              size={v(L, 64, 96)}
-              color={GOLD}
-              sub={"Siwarha's next good view\nthrough telescopes"}
-            >
-              November 2027
-            </Slam>
-          ) : (
-            <Slam
-              t={t - (F.find - F.scopes)}
-              x={CX}
-              y={v(L, 560, 540)}
-              size={v(L, 84, 110)}
-              color={INK}
-            >
-              {"What will\nthey find?"}
-            </Slam>
-          )}
-          <Credit L={L} text={SKY_CREDIT} />
-          <Fill c="#ff9a4a" o={dive * dive} />
-        </>
-      );
-    },
+    render: (t, len, L) => (
+      <>
+        <ThreeOrbit
+          L={L}
+          t={t}
+          box={FRAME(L)}
+          view="low"
+          angle={lerp(240, 180, ease(ramp(t, 0, len * 0.6)))}
+        />
+        {t < F.find - F.scopes ? (
+          <Slam
+            t={t - (F.november - F.scopes)}
+            x={CX}
+            y={v(L, 170, 160)}
+            size={v(L, 64, 96)}
+            color={GOLD}
+            sub={"Siwarha at its farthest\nfrom the giant: easiest to spot"}
+          >
+            November 2027
+          </Slam>
+        ) : (
+          <Slam
+            t={t - (F.find - F.scopes)}
+            x={CX}
+            y={v(L, 170, 160)}
+            size={v(L, 84, 110)}
+            color={INK}
+          >
+            {"What will\nthey find?"}
+          </Slam>
+        )}
+      </>
+    ),
   },
 ];
 
