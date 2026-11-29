@@ -445,14 +445,30 @@ const Meter: React.FC<{
   </div>
 );
 
-// ESO images: sizes and where things sit in them (image pixels).
-const SKY = {
-  src: "img/betelgeuse-eso2109g.jpg",
-  iw: 2600,
-  ih: 1300,
-  bx: 1105,
-  by: 245,
-}; // Betelgeuse, circled
+// Orion as a star chart, from catalogue positions (J2000 RA in hours, Dec in degrees) and V magnitudes.
+const ORION = [
+  { n: "Betelgeuse", ra: 5.919, dec: 7.41, m: 0.5 },
+  { n: "Rigel", ra: 5.242, dec: -8.2, m: 0.13 },
+  { n: "Bellatrix", ra: 5.419, dec: 6.35, m: 1.64 },
+  { n: "Saiph", ra: 5.796, dec: -9.67, m: 2.06 },
+  { n: "Alnitak", ra: 5.679, dec: -1.94, m: 1.77 },
+  { n: "Alnilam", ra: 5.604, dec: -1.2, m: 1.69 },
+  { n: "Mintaka", ra: 5.533, dec: -0.3, m: 2.23 },
+  { n: "Meissa", ra: 5.585, dec: 9.93, m: 3.39 },
+];
+const ORION_LINES = [
+  [0, 2],
+  [0, 4],
+  [2, 6],
+  [4, 5],
+  [5, 6],
+  [4, 3],
+  [6, 1],
+  [0, 7],
+  [2, 7],
+];
+
+// VLT images of the star itself: sizes and where things sit in them (image pixels).
 const BEFORE = {
   src: "img/betelgeuse-eso2003c.jpg",
   iw: 1640,
@@ -470,14 +486,6 @@ const EPOCHS = {
   sy: 355,
   r: 200,
 };
-const COMP = {
-  src: "img/betelgeuse-eso2611b.jpg",
-  iw: 1009,
-  ih: 1006,
-  mid: [407, 500], // between crosshair and circle
-  cross: [290, 621], // ESO's crosshair (the companion), measured at 3x zoom
-  circle: [486, 504, 116], // ESO's circle: centre and radius (Betelgeuse's size)
-};
 // The real 2024 glimpse: Gemini North/'Alopeke, 9 Dec 2024 (NOIRLab noirlab2523c, CC BY 4.0).
 const GEM = {
   src: "img/betelgeuse-noirlab2523c.jpg",
@@ -490,7 +498,6 @@ const GEM = {
 const GEM_CREDIT =
   "International Gemini Observatory/NOIRLab/NSF/AURA/M. Zamani (cropped)";
 const ESO_CREDIT = "ESO/M. Montargès et al. (cropped, edges faded)";
-const SKY_CREDIT = "ESO/N. Risinger (skysurvey.org)";
 
 // ---------------------------------------------------------------- the shots
 
@@ -519,31 +526,95 @@ const SHOTS: Shot[] = [
       </>
     ),
   },
-  // 2. The real sky: Orion, Betelgeuse circled (ESO photo), pushing in.
+  // 2. Where it is: Orion as a star chart (catalogue positions), Betelgeuse ringed, a slow push in.
   {
     at: F.night,
-    render: (t, len, L) => (
-      <>
-        <Photo
-          src={SKY.src}
-          L={L}
-          iw={SKY.iw}
-          ih={SKY.ih}
-          fx={SKY.bx}
-          fy={SKY.by}
-          ty={v(L, 200, 300)}
-          s={lerp(1.6, 2.0, ease(t / len))}
-        />
-        <Tag
-          x={CX}
-          y={TOP(L)}
-          text="Betelgeuse · in Orion"
-          color="#ffb36b"
-          size={26}
-        />
-        <Credit L={L} text={SKY_CREDIT} />
-      </>
-    ),
+    render: (t, len, L) => {
+      const z = lerp(1, 1.12, ease(ramp(t, 0, len)));
+      const k = v(L, 45, 40) * z; // stage px per degree
+      const at = (ra: number, dec: number) => ({
+        x: CX - (ra - 5.6) * 15 * Math.cos((dec * Math.PI) / 180) * k,
+        y: v(L, 560, 520) - dec * k, // low enough that Betelgeuse clears the title
+      });
+      const pts = ORION.map((o) => ({ ...o, ...at(o.ra, o.dec) }));
+      const b = pts[0];
+      const pulse = 0.5 + 0.5 * Math.sin(t / 6);
+      return (
+        <>
+          <Fill c="#03040a" />
+          <Starfield drift={0.03} />
+          <svg
+            width={1920}
+            height={1080}
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              overflow: "visible",
+            }}
+          >
+            {ORION_LINES.map(([a, c], i) => (
+              <line
+                key={i}
+                x1={pts[a].x}
+                y1={pts[a].y}
+                x2={pts[c].x}
+                y2={pts[c].y}
+                stroke="#9cc7ff"
+                strokeWidth={2}
+                opacity={0.28 * ramp(t, 4, 16)}
+              />
+            ))}
+          </svg>
+          {pts.map((o, i) => {
+            const r = Math.max(3, 11 - 2.6 * o.m);
+            const c = i === 0 ? "255,150,80" : "210,225,255";
+            return (
+              <div
+                key={o.n}
+                style={{
+                  position: "absolute",
+                  left: o.x - r * 4,
+                  top: o.y - r * 4,
+                  width: r * 8,
+                  height: r * 8,
+                  borderRadius: "50%",
+                  background: `radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(${c},0.95) 12%, rgba(${c},0.25) 30%, transparent 60%)`,
+                }}
+              />
+            );
+          })}
+          <div
+            style={{
+              position: "absolute",
+              left: b.x - 46,
+              top: b.y - 46,
+              width: 92,
+              height: 92,
+              borderRadius: "50%",
+              border: `4px solid ${GOLD}`,
+              boxShadow: `0 0 ${10 + 14 * pulse}px rgba(241,199,79,0.8)`,
+              opacity: ramp(t, 8, 16),
+            }}
+          />
+          <Tag
+            x={b.x}
+            y={b.y + 56}
+            text="Betelgeuse"
+            color="#ffb36b"
+            size={28}
+            o={ramp(t, 10, 18)}
+          />
+          <Tag
+            x={CX}
+            y={TOP(L)}
+            text={"The constellation Orion\nstar chart"}
+            color={DIM}
+            size={24}
+          />
+        </>
+      );
+    },
   },
   // 3. The real thing: VLT images of the star in Jan 2019, then Dec 2019. "⅔" slams in.
   {
@@ -716,19 +787,25 @@ const SHOTS: Shot[] = [
     at: F.blocked,
     render: (t, len, L) => (
       <>
-        <ThreeStar L={L} t={t} fill={0.78} box={FRAME(L)} dust={1} />
+        <ThreeStar
+          L={L}
+          t={t}
+          fill={0.78}
+          box={FRAME(L)}
+          dust={ease(ramp(t, 0, len * 0.6))}
+        />
         <Tag
           x={CX}
-          y={v(L, 690, 680)}
+          y={TOP(L)}
           text={"Dust cloud\nblocked ~¼ of the star"}
           color={INK}
           size={26}
         />
         <Meter
           x={CX}
-          y={v(L, 800, 820)}
+          y={v(L, 100, 120)}
           w={v(L, 640, 560)}
-          v={0.3}
+          v={lerp(1, 0.3, ease(ramp(t, 0, len * 0.6)))} // the dust most likely caused the whole dimming (NASA20)
           label="BRIGHTNESS"
         />
       </>
@@ -791,67 +868,119 @@ const SHOTS: Shot[] = [
       );
     },
   },
-  // 11. Pattern interrupt: "2019" crossed out, years rewinding to when the light left.
+  // 11. When it really happened: a timeline from the star (~1300-1500) down to Earth (2019), a pulse of
+  // its light travelling between them for 530 to 725 years.
   {
     at: F.dimming,
     render: (t, len, L) => {
-      const k = ease(ramp(t, 8, Math.max(20, len * 0.5))); // done by mid-shot, so the answer stays up to be read
-      const year = Math.round(lerp(2019, 1400, k));
-      const done = k > 0.98;
+      const x = CX - v(L, 230, 400);
+      const y0 = v(L, 190, 240);
+      const y1 = v(L, 790, 800);
+      const k = ease(ramp(t, 8, len * 0.8));
+      const py = lerp(y0, y1, k);
+      const label = (
+        y: number,
+        big: string,
+        small: string,
+        color: string,
+        o = 1,
+      ) => (
+        <div
+          style={{
+            position: "absolute",
+            left: x + 60,
+            top: y,
+            translate: "0 -50%",
+            opacity: o,
+            textShadow: SHADOW,
+            whiteSpace: "pre",
+          }}
+        >
+          <div
+            style={{
+              fontFamily: SANS,
+              fontWeight: 900,
+              fontSize: 64,
+              lineHeight: 1,
+              color,
+            }}
+          >
+            {big}
+          </div>
+          <div
+            style={{
+              fontFamily: SANS,
+              fontWeight: 600,
+              fontSize: 30,
+              lineHeight: 1.2,
+              color: "#e6dccd",
+              marginTop: 8,
+            }}
+          >
+            {small}
+          </div>
+        </div>
+      );
       return (
         <>
-          <Fill c="#0a0612" />
-          <Clip
-            name="hero"
-            L={L}
-            len={len}
-            filter="blur(10px) brightness(0.32)"
-          />
-          <Starfield drift={0.1} />
-          <Slam
-            t={20}
-            x={CX}
-            y={CY - 80}
-            size={done ? v(L, 92, 140) : v(L, 150, 160)}
-            color={k > 0.02 ? GOLD : INK}
+          <Fill c="#05040b" />
+          <Starfield drift={0.05} />
+          <svg
+            width={1920}
+            height={1080}
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              overflow: "visible",
+            }}
           >
-            {done ? "~1300–1500" : String(year)}
-          </Slam>
-          <Tag
-            x={CX}
-            y={CY + 50}
-            text={
-              done
-                ? "when it really happened:\nits light took centuries\nto reach us"
-                : k > 0.02
-                  ? "rewinding to when\nit really happened"
-                  : "when we saw it dim"
-            }
-            color={DIM}
-            size={26}
-          />
-          {t < 8 ? (
-            <svg
-              width={1920}
-              height={1080}
-              style={{
-                position: "absolute",
-                left: 0,
-                top: 0,
-                overflow: "visible",
-              }}
-            >
-              <line
-                x1={CX - 220}
-                y1={CY - 60}
-                x2={CX - 220 + 440 * ease(ramp(t, 0, 5))}
-                y2={CY - 110}
-                stroke={RED}
-                strokeWidth={18}
-                strokeLinecap="round"
-              />
-            </svg>
-          ) : null}
+            <line
+              x1={x}
+              y1={y0}
+              x2={x}
+              y2={y1}
+              stroke="#5a4a3a"
+              strokeWidth={6}
+              strokeDasharray="4 14"
+              strokeLinecap="round"
+            />
+            <line
+              x1={x}
+              y1={y0}
+              x2={x}
+              y2={py}
+              stroke={GOLD}
+              strokeWidth={6}
+              strokeLinecap="round"
+              style={{ filter: "drop-shadow(0 0 8px rgba(241,199,79,0.9))" }}
+            />
+            <circle cx={x} cy={y0} r={26} fill="#ff9a4a" />
+            <circle cx={x} cy={y1} r={22} fill="#5aa2ff" />
+            <circle
+              cx={x}
+              cy={py}
+              r={12}
+              fill="#fff6d6"
+              opacity={k > 0 && k < 1 ? 1 : 0}
+              style={{ filter: "drop-shadow(0 0 12px #fff)" }}
+            />
+          </svg>
+          {label(y0, "~1300–1500", "it dimmed\n(at the star)", GOLD)}
+          {label(
+            y1,
+            "2019",
+            "we saw it dim\n(on Earth)",
+            INK,
+            ramp(t, len * 0.8 - 6, len * 0.8 + 4),
+          )}
+          {label(
+            (y0 + y1) / 2,
+            "",
+            "its light took\n530 to 725 years\nto get here",
+            INK,
+            ramp(t, 10, 20),
+          )}
         </>
       );
     },
@@ -1389,72 +1518,49 @@ const SHOTS: Shot[] = [
       );
     },
   },
-  // 24. The real image (ESO VLT, taken Dec 2024, released July 2026), zoomed to the companion under
-  // ESO's crosshair. Betelgeuse itself, its light removed, is ESO's circle at the upper right edge.
+  // 24. ESO's July 2026 image, told without it (it is unreadable at phone size): the 3D star and the
+  // companion (illustration), about three times the Sun's mass.
   {
     at: F.july,
-    render: (t, len, L) => {
-      const k = ease(ramp(t, 0, len));
-      const ty = 520;
-      return (
-        <>
-          <Photo
-            src={COMP.src}
-            L={L}
-            iw={COMP.iw}
-            ih={COMP.ih}
-            fx={COMP.cross[0]}
-            fy={COMP.cross[1]}
-            ty={ty}
-            s={v(L, lerp(2.9, 3.3, k), lerp(2.2, 2.5, k))}
-          />
-          <Tag
-            x={CX}
-            y={TOP(L)}
-            text="Real photo · taken Dec 2024"
-            color={GOLD}
-            size={30}
-          />
-          <Tag
-            x={CX}
-            y={TOP(L) + 46}
-            text={
-              "released July 2026 · ESO's “Very Large\nTelescope” (that is its real name)"
-            }
-            color={INK}
-            size={20}
-          />
-          {/* Both sit beside the crosshair's lower arm (x CX), clear of it and of each other. */}
-          <Tag
-            x={CX - v(L, 205, 280)}
-            y={ty + 150}
-            text={"Siwarha\n(most likely)"}
-            color={BLUE}
-            size={30}
-            o={ramp(t, 6, 14)}
-          />
-          <Tag
-            x={CX + v(L, 235, 360)}
-            y={ty - v(L, 330, 300)}
-            text={"Betelgeuse ↗\n(the circle: its\nlight removed)"}
-            color={INK}
-            size={20}
-            o={ramp(t, 16, 24)}
-          />
-          <Slam
-            t={t - (F.three - F.july)}
-            x={CX + v(L, 205, 280)}
-            y={ty + 180}
-            size={v(L, 72, 80)}
-            color={GOLD}
-            sub="the Sun's mass"
-          >
-            ~3×
-          </Slam>
-          <Credit L={L} text={ESO_CREDIT} />
-        </>
-      );
-    },
+    render: (t, len, L) => (
+      <>
+        <ThreeOrbit L={L} t={t + 40} box={FRAME(L)} view="low" fill={0.9} />
+        <Tag
+          x={CX}
+          y={TOP(L)}
+          text={
+            "ESO's “Very Large Telescope” · released July 2026\n(that is its real name)"
+          }
+          color={GOLD}
+          size={24}
+        />
+        <Tag
+          x={CX}
+          y={TOP(L) + 78}
+          text={"clearest image yet of\nSiwarha (most likely)"}
+          color={INK}
+          size={24}
+          o={ramp(t, 6, 14)}
+        />
+        <Slam
+          t={t - (F.three - F.july)}
+          x={CX}
+          y={BOT(L)}
+          size={v(L, 72, 80)}
+          color={GOLD}
+          sub="the Sun's mass"
+        >
+          ~3×
+        </Slam>
+        <Tag
+          x={CX}
+          y={v(L, 905, 1000)}
+          text="illustration"
+          color={DIM}
+          size={20}
+        />
+      </>
+    ),
   },
   // 25. "Will it explode? One day, yes." The 3D star and the imagined flash, labelled.
   {

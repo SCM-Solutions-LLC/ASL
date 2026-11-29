@@ -360,18 +360,6 @@
   "ship": true,
   "note": "Panels used one at a time (cropped), each labelled with its month from ESO's caption. Credit shown on screen: \"ESO/M. Montargès et al.\". ESO images are CC BY 4.0 (eso.org/public/outreach/copyright/, read 2026-11-25): the full credit must be clearly visible, burned into the video while the image shows, and modifications must be indicated. Fetched from cdn.eso.org/images/large/ on 2026-11-25."
  },
- "public/img/betelgeuse-eso2611b.jpg": {
-  "source": "\"VLT image of Betelgeuse's companion\", ESO image eso2611b (VLT/SPHERE, December 2024; released 28 July 2026 with eso2611) — https://www.eso.org/public/images/eso2611b/",
-  "licence": "cc-by-4.0",
-  "ship": true,
-  "note": "ESO's caption: the circle shows Betelgeuse's size (the star removed); the crosshair marks the source consistent with Betelgeuse B. Credit shown on screen: \"ESO/M. Montargès et al.\". ESO images are CC BY 4.0 (eso.org/public/outreach/copyright/, read 2026-11-25): the full credit must be clearly visible, burned into the video while the image shows, and modifications must be indicated. Fetched from cdn.eso.org/images/large/ on 2026-11-25."
- },
- "public/img/betelgeuse-eso2109g.jpg": {
-  "source": "\"Wide-field view of the region of the sky where Betelgeuse is located\", ESO image eso2109g (Orion, with ESO's constellation lines and Betelgeuse circled) — https://www.eso.org/public/images/eso2109g/",
-  "licence": "cc-by-4.0",
-  "ship": true,
-  "note": "Resized from 5000x2500 to 2600 px wide, cropped on screen. Credit shown on screen: \"ESO/N. Risinger (skysurvey.org)\". ESO images are CC BY 4.0 (eso.org/public/outreach/copyright/, read 2026-11-25): the full credit must be clearly visible, burned into the video while the image shows, and modifications must be indicated. Fetched from cdn.eso.org/images/large/ on 2026-11-25."
- },
  "public/3d/betelgeuse-*.mp4": {
   "source": "Own work: rendered with Blender 5.3 (Cycles, Metal GPU) by tools/blender/betelgeuse_world.py (clips surface, hero, dusty, burst, scale, orbit). Everything is procedural: shaders built in the script, no downloaded models, textures or HDRIs.",
   "licence": "own-work",

@@ -382,7 +382,7 @@ export const ThreeStar: React.FC<{
 // The dust cloud: in front of the lower (southern) part of the disc, a little to the left (southeast).
 const DUST = (() => {
   const rnd = seeded(23);
-  return Array.from({ length: 260 }, () => {
+  return Array.from({ length: 420 }, () => {
     const a = rnd() * Math.PI * 2;
     const r = Math.sqrt(rnd());
     return {
@@ -391,7 +391,7 @@ const DUST = (() => {
         -0.55 + 0.32 * r * Math.sin(a),
         1.05,
       ] as V3,
-      a: 0.42 * (1 - r * 0.6),
+      a: 0.6 * (1 - r * 0.55),
       s: 0.25 + 0.3 * rnd(),
       k: rnd() * 6,
     };

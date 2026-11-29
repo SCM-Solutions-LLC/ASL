@@ -197,11 +197,11 @@
   },
   {
    "n": 25,
-   "claim": "\"Betelgeuse · in Orion\" over ESO eso2109g with Betelgeuse circled",
-   "where": "on-screen: sky shot",
+   "claim": "Star chart of Orion from catalogue J2000 positions and V magnitudes (Betelgeuse 5.919h +7.41° V0.5; Rigel 5.242h −8.20° V0.13; Bellatrix 5.419h +6.35° V1.64; Saiph 5.796h −9.67° V2.06; Alnitak 5.679h −1.94° V1.77; Alnilam 5.604h −1.20° V1.69; Mintaka 5.533h −0.30° V2.23; Meissa 5.585h +9.93° V3.39), labelled \"The constellation Orion · star chart\" and \"Betelgeuse\" (ringed)",
+   "where": "on-screen: star chart (shot 2)",
    "verdict": "confirmed",
-   "source_checked": "https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/; https://www.eso.org/public/news/eso2109/",
-   "note": "NASA26: 'in the constellation Orion'. ESO2109 lists eso2109g as the wide-field view of Betelgeuse's sky region."
+   "source_checked": "NASA HEASARC Yale Bright Star Catalogue 5th rev. (table bsc5p, J2000), TAP query https://heasarc.gsfc.nasa.gov/xamin/vo/tap/sync for HR 1713, 1790, 1852, 1879, 1903, 1948, 2004, 2061 (2026-11-28); CDS SIMBAD/VizieR were down (404); https://science.nasa.gov/missions/hubble/nasa-hubble-helps-detect-wake-of-betelgeuses-elusive-companion-star/ ('in the constellation Orion')",
+   "note": "BSC5 J2000 (RA/15, Dec): HR2061 5.920h +7.41 V0.50; HR1713 5.242h −8.20 V0.12; HR1790 5.419h +6.35 V1.64; HR2004 5.796h −9.67 V2.06; HR1948 5.679h −1.94; HR1903 5.604h −1.20 V1.70; HR1852 5.533h −0.30 V2.23; HR1879 5.586h +9.93. Positions match to 0.001h (0.015°) and 0.01°, far finer than the chart can show. V differs by ≤0.01 except for two doubles. BSC lists the primaries alone: ζ Ori A 2.05, λ Ori A 3.54. The chart uses the combined light of the pair, 1.77 and 3.39 (λ Ori A 3.54 plus B 5.61 gives 3.39). That is what the eye sees as one dot, so it is right for a chart. Betelgeuse is variable; 0.50 is the catalogue value. Replaces the old ESO eso2109g photo entry."
   },
   {
    "n": 26,
@@ -269,14 +269,22 @@
   },
   {
    "n": 34,
-   "claim": "\"Dust cloud · blocked ~¼ of the star\"; \"BRIGHTNESS\" meter at 30%",
-   "where": "on-screen: dust",
+   "claim": "\"Dust cloud · blocked ~¼ of the star\" over dust spreading across the lower (southern) part of the 3D star",
+   "where": "on-screen: dust (shot 9)",
    "verdict": "confirmed",
-   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/",
-   "note": "NASA20: 'blocked light from about a quarter of the star's surface'. Meter as in claim 28."
+   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/; https://www.nature.com/articles/s41586-021-03546-8 abstract; https://www.eso.org/public/news/eso2109/",
+   "note": "NASA20: the dust cloud 'blocked light from about a quarter of the star's surface'; 'the south part of Betelgeuse dimmed conspicuously'. M21: 'the southern hemisphere of Betelgeuse was ten times darker than usual'."
   },
   {
    "n": 35,
+   "claim": "\"BRIGHTNESS\" meter falling from 100% to 30% while the dust spreads (shot 9)",
+   "where": "on-screen: dust meter (shot 9)",
+   "verdict": "confirmed",
+   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/; https://www.nature.com/articles/s41586-021-03546-8 abstract; src/shorts/betelgeuse/index.tsx (shot 3 meter 1.0 → 0.3; shot 9 meter 0.6 → 0.3)",
+   "note": "Re-checked 2026-11-28 after the fix (was 60% → 30%). Code line 808 now runs 1 → 0.3, the same as shot 3. NASA20: the dimming 'was most likely caused by' the dust cloud, from normal in October 2019 to 'more than two-thirds' lost by mid-February 2020. So 100% → 30% as the dust spreads fits, and 30% is inside 'more than two-thirds' lost. M21 also credits a cool patch; the VO's 'most likely' carries that hedge. Note: the code comment on line 808 says 'the dust did the whole dimming', which is firmer than NASA20's 'most likely'. It is a comment only, not on screen."
+  },
+  {
+   "n": 36,
    "claim": "Month labels on ESO eso2109a panels: \"Jan 2019\", \"Dec 2019\", \"Jan 2020\", \"Mar 2020\"; then 3D star \"Apr 2020 · back to normal\"",
    "where": "on-screen: recovery",
    "verdict": "confirmed",
@@ -284,15 +292,15 @@
    "note": "ESO2109 lists the panels as January 2019, December 2019, January 2020, March 2020, and says 'By April 2020, the star had returned to its normal brightness.' The April label sits on the 3D star with the ESO credit removed, not on a photo."
   },
   {
-   "n": 36,
-   "claim": "\"2019\" struck out; \"when we saw it dim\" → \"rewinding to when it really happened\" → \"~1300–1500 · when it really happened: its light took centuries to reach us\"",
-   "where": "on-screen: rewind",
+   "n": 37,
+   "claim": "Timeline: \"~1300–1500 · it dimmed (at the star)\"; \"its light took 530 to 725 years to get here\"; \"2019 · we saw it dim (on Earth)\"",
+   "where": "on-screen: timeline (shot 11)",
    "verdict": "confirmed",
-   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/; https://www.anu.edu.au/news/all-news/supergiant-betelgeuse-smaller-closer-than-first-thought",
-   "note": "NASA20: 725 ly, 'around the year 1300'. ANU: 530 ly, so 2019 - 530 ≈ 1489. The range spans the cited distance estimates. The 1500 end is arithmetic, not quoted; SOURCES claim 9 holds both inputs."
+   "source_checked": "https://science.nasa.gov/missions/hubble/hubble-finds-that-betelgeuses-mysterious-dimming-is-due-to-a-traumatic-outburst/; https://www.anu.edu.au/news/all-news/supergiant-betelgeuse-smaller-closer-than-first-thought; https://www.nature.com/articles/s41586-021-03546-8 abstract",
+   "note": "NASA20: 'about 725 light-years away, which means the dimming would have happened around the year 1300. But its light is just reaching Earth now'; dimming seen from October 2019. ANU: 530 ly, so 2019 − 530 ≈ 1489. A distance in light-years is the light's travel time in years, so 530 to 725 years follows. The 1500 end is arithmetic from the cited distances. Replaces the old year-counter entry."
   },
   {
-   "n": 37,
+   "n": 38,
    "claim": "\"following its light · toward Earth\"",
    "where": "on-screen: light travel",
    "verdict": "confirmed",
@@ -300,7 +308,7 @@
    "note": "Describes the animation; NASA20: 'its light is just reaching Earth now'."
   },
   {
-   "n": 38,
+   "n": 39,
    "claim": "\"Hundreds of years · estimates: 530 to 725 light-years\"",
    "where": "on-screen: distance",
    "verdict": "confirmed",
@@ -308,7 +316,7 @@
    "note": "ANU 'a mere 530 light years'; NASA20 'about 725 light-years'; NASA26 650 and M21 724 fall inside."
   },
   {
-   "n": 39,
+   "n": 40,
    "claim": "\"Mystery #2 · the star had a second one\"; \"brightness · schematic\", \"~6 years\"",
    "where": "on-screen: light curve",
    "verdict": "confirmed",
@@ -316,7 +324,7 @@
    "note": "NASA26: 2,100-day secondary period, 'every six years'. The curve is labelled schematic (A6)."
   },
   {
-   "n": 40,
+   "n": 41,
    "claim": "\"A hidden companion? · suspected for about a century\" and a \"?\" (shot 15, 3D star with a faint unconfirmed glow on a dashed orbit)",
    "where": "on-screen: old suspicion (shot 15)",
    "verdict": "confirmed",
@@ -324,7 +332,7 @@
    "note": "As claim 12: NASA25 'A century-old hypothesis'; ESO26 looked for 'for about a century'. The '?' and the dashed orbit mark it as unconfirmed, so no extra claim. Re-checked 2026-11-28; text unchanged."
   },
   {
-   "n": 41,
+   "n": 42,
    "claim": "On NOIRLab noirlab2523c: \"Real image · Gemini North telescope · 9 Dec 2024\"; a ring on the blue star labelled \"Siwarha\"; \"Betelgeuse\" on the orange star; \"A faint star? · a likely glimpse\"; credit \"International Gemini Observatory/NOIRLab/NSF/AURA/M. Zamani (cropped)\"",
    "where": "on-screen: Gemini image (shot 16)",
    "verdict": "confirmed",
@@ -332,15 +340,15 @@
    "note": "Date: Howell full text, 'Our second observation of Betelgeuse occurred on UT 2024 December 09', with 'Alopeke on the 8.1-meter Gemini North telescope. NASA25's image file is c-betelgeuse-20241209-466. Blue star: NOIRLab caption, 'The companion star appears blue here'. Credit: NOIRLab gives 'International Gemini Observatory/NOIRLab/NSF/AURA' and 'Image Processing: M. Zamani (NSF NOIRLab)'. The on-screen line matches and says 'cropped'. 'Real image' fits: it is an observation, processed from speckle data. 'Siwarha' is NASA25's name for this object. 'A faint star? · a likely glimpse' fits Howell's 'probable detection' (1.5σ), about 6 mag fainter. NOIRLab says 'discovered', which is stronger; the label keeps to the narrower paper. I did not read the 'Dec 9th, 2024' text burned into noirlab2523a myself; the paper gives the date. Replaces the old eyepiece 'illustration' entry."
   },
   {
-   "n": 42,
+   "n": 43,
    "claim": "\"hugging the edge · of the giant\"",
    "where": "on-screen: companion (shot 17)",
    "verdict": "confirmed",
    "source_checked": "https://www.nasa.gov/science-research/astrophysics/nasa-scientist-finds-predicted-companion-star-to-betelgeuse/",
-   "note": "NASA25: 'orbiting very close to the outer edge of Betelgeuse'. 'A faint star? · a likely glimpse' moved to claim 41, the shot it now appears in."
+   "note": "NASA25: 'orbiting very close to the outer edge of Betelgeuse'. 'A faint star? · a likely glimpse' moved to claim 42 (the Gemini image), the shot it now appears in."
   },
   {
-   "n": 43,
+   "n": 44,
    "claim": "\"Siwarha\", \"“her bracelet”\"",
    "where": "on-screen: name",
    "verdict": "confirmed",
@@ -348,7 +356,7 @@
    "note": "As claim 14."
   },
   {
-   "n": 44,
+   "n": 45,
    "claim": "\"Reported 2026 · Hubble + ground telescopes\"; \"Its wake · a trail of dense gas · behind it\"",
    "where": "on-screen: wake",
    "verdict": "confirmed",
@@ -356,7 +364,7 @@
    "note": "NASA26 (5 Jan 2026): Hubble and ground-based observatories; 'reveals a trail of dense gas'; the wake is generated by and trails the companion (NASA26 artist's-concept caption)."
   },
   {
-   "n": 45,
+   "n": 46,
    "claim": "\"inside the giant's · outer atmosphere\", \"Siwarha\"",
    "where": "on-screen: orbit",
    "verdict": "confirmed",
@@ -364,7 +372,7 @@
    "note": "NASA26: 'passing through the extended outer atmosphere of the supergiant'."
   },
   {
-   "n": 46,
+   "n": 47,
    "claim": "\"a ship · water\" / \"Siwarha · gas\" (real ship-wake photo beside the 3D wake)",
    "where": "on-screen: boat analogy",
    "verdict": "confirmed",
@@ -372,7 +380,7 @@
    "note": "Dupree's comparison: 'like a boat moving through water'. Shape analogy only; 'ship' vs 'boat' changes nothing."
   },
   {
-   "n": 47,
+   "n": 48,
    "claim": "\"One lap ≈ one cycle? · schematic\"",
    "where": "on-screen: orbit",
    "verdict": "confirmed",
@@ -380,36 +388,28 @@
    "note": "NASA26: the wake appears each time the companion crosses in front, 'every six years, or about 2,100 days'. Montargès 2026: orbital period at least ~5.5-5.9 yr. Question mark and 'schematic' keep it hedged."
   },
   {
-   "n": 48,
-   "claim": "\"Real photo · taken Dec 2024\" / \"released July 2026 · ESO's “Very Large Telescope” (that is its real name)\" (on ESO eso2611b)",
-   "where": "on-screen: ESO companion image",
-   "verdict": "confirmed",
-   "source_checked": "https://www.eso.org/public/images/eso2611b/ (Firecrawl, 2026-11-27); https://www.eso.org/public/news/eso2611/ (28 July 2026); https://www.eso.org/public/archives/releases/sciencepapers/eso2611/eso2611a.pdf; label read in src/shorts/betelgeuse/index.tsx lines 1493 and 1500",
-   "note": "Re-checked after the label change (was 'Real photo · July 2026', verdict fix). ESO caption: 'The image was taken with the SPHERE instrument in December 2024'; paper: data of 3 and 6 December 2024. ESO26 release dated 28 July 2026. ESO26: 'the European Southern Observatory's Very Large Telescope (ESO's VLT)'. The label now separates when it was taken from when it was released."
-  },
-  {
    "n": 49,
-   "claim": "On eso2611b, zoomed to ESO's crosshair: \"Betelgeuse ↗ (the circle: its light removed)\", arrow pointing toward ESO's circle at the edge of the frame",
-   "where": "on-screen: ESO companion image (shot 24)",
+   "claim": "\"ESO's “Very Large Telescope” · released July 2026 (that is its real name)\", over a 3D scene labelled \"illustration\"",
+   "where": "on-screen: ESO beat (shot 24)",
    "verdict": "confirmed",
-   "source_checked": "https://www.eso.org/public/images/eso2611b/ (Firecrawl, 2026-11-27)",
-   "note": "ESO caption: 'The circle indicates the size of Betelgeuse, which has been removed.' The arrow points at the circle, not at a visible star, and the label says its light is removed. Replaces the old 'Betelgeuse's size · (its light removed)' label and the old separate VLT-name entry; that line is now part of claim 48."
+   "source_checked": "https://www.eso.org/public/news/eso2611/ (28 July 2026); https://www.eso.org/public/images/eso2611b/",
+   "note": "ESO26 is dated 28 July 2026: 'the European Southern Observatory's Very Large Telescope (ESO's VLT)'. The image was taken in December 2024 (eso2611b caption), so July 2026 is the release date. The label now says 'released July 2026' (code line 1532, re-checked 2026-11-28). That matches the VO's 'released' and leaves no reading of it as the date the image was taken. The 3D scene is labelled 'illustration' (A6). Replaces the old 'Real photo · taken Dec 2024' entry."
   },
   {
    "n": 50,
-   "claim": "On eso2611b: \"Siwarha (most likely)\" by ESO's crosshair",
-   "where": "on-screen: ESO companion image (shot 24)",
+   "claim": "\"clearest image yet of Siwarha (most likely)\"",
+   "where": "on-screen: ESO beat (shot 24)",
    "verdict": "confirmed",
-   "source_checked": "https://www.eso.org/public/images/eso2611b/; https://www.eso.org/public/news/eso2611/; Howell et al. 2025 full text (arXiv:2507.15749v1)",
-   "note": "ESO caption: 'The bright source to the left, marked with a crosshair, is consistent with being Betelgeuse B.' ESO26: 'what likely is Betelgeuse B'. Siwarha = Betelgeuse B, as in claim 18. 'Most likely' keeps ESO's hedge."
+   "source_checked": "https://www.eso.org/public/news/eso2611/; https://www.eso.org/public/archives/releases/sciencepapers/eso2611/eso2611a.pdf",
+   "note": "ESO26: 'the clearest image ever of what likely is Betelgeuse B'; 'this is the strongest evidence for, and clearest image yet of, Betelgeuse B'. Siwarha = Betelgeuse B, as in claim 18. Replaces the old 'Betelgeuse ↗ (the circle…)' entry; the ESO image is no longer shown."
   },
   {
    "n": 51,
-   "claim": "\"~3× · the Sun's mass\" (eso2611b shot)",
-   "where": "on-screen: ESO companion image (shot 24)",
+   "claim": "\"~3× · the Sun's mass\" (shot 24, over the illustration)",
+   "where": "on-screen: ESO beat (shot 24)",
    "verdict": "confirmed",
    "source_checked": "https://www.eso.org/public/archives/releases/sciencepapers/eso2611/eso2611a.pdf; https://www.eso.org/public/news/eso2611/",
-   "note": "Paper: '2.6 to 3.1 M young main-sequence star', assuming the two stars formed together. ESO: 'around two to three times'. ~3× fits both. Re-checked 2026-11-28; text unchanged."
+   "note": "Paper: '2.6 to 3.1 M young main-sequence star', assuming the two stars formed together. ESO: 'around two to three times the mass of the Sun'. ~3× fits both."
   },
   {
    "n": 52,
