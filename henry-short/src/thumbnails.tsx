@@ -1,7 +1,9 @@
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { CAPTION } from "./fonts";
+import { useLayout } from "./layout";
 import { GRS, Planet } from "./shorts/great-red-spot/planet";
+import { ThreeOrbit, companionOnScreen } from "./shorts/betelgeuse/three";
 
 // Custom 9:16 thumbnails for the uploaded shorts, rendered with `npx remotion still thumb-<slug> --scale=2`
 // (2160x3840, YouTube's recommended Shorts size). Every picture is one the short already ships and
@@ -281,30 +283,48 @@ const CleopatraPyramid: React.FC = () => {
   );
 };
 
-// Betelgeuse: a still of the short's own 3D star (public/img/betelgeuse-thumb-3d.jpg, own work), low in
-// the frame under the headline. The question the short answers (no: one detailed study puts it
-// ~100,000 years away), not a claim that it will.
-const BetelgeuseCover: React.FC = () => (
-  <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
-    <Img
-      src={staticFile("img/betelgeuse-thumb-3d.jpg")}
-      style={{
-        position: "absolute",
-        left: -90,
-        top: 260,
-        width: 1260,
-        height: 2240,
-      }}
-    />
-    <div style={{ ...word(64, "#ffb36b"), top: 300, letterSpacing: "0.1em" }}>
-      BETELGEUSE
-    </div>
-    <div style={{ ...word(150), top: 385, whiteSpace: "nowrap" }}>ABOUT TO</div>
-    <div style={{ ...word(170, GOLD), top: 535, whiteSpace: "nowrap" }}>
-      EXPLODE?
-    </div>
-  </AbsoluteFill>
-);
+// Betelgeuse: the short's own 3D scene (three.js, as in its orbit shots), the companion ringed: the
+// twist the title names ("hiding a companion star"). Words in the middle band every feed shows.
+const BETEL_ANGLE = 160; // the companion front-left of the star, clear of it
+const BetelgeuseCover: React.FC = () => {
+  const L = useLayout();
+  const box = { x: 0, y: 0, w: 1080, h: 1920 };
+  const c = companionOnScreen(BETEL_ANGLE, box, "low", 1.0);
+  return (
+    <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
+      <ThreeOrbit
+        L={L}
+        t={60}
+        box={box}
+        view="low"
+        angle={BETEL_ANGLE}
+        fill={1.0}
+      />
+      <div
+        style={{
+          position: "absolute",
+          left: c.x - 70,
+          top: c.y - 70,
+          width: 140,
+          height: 140,
+          borderRadius: "50%",
+          border: `9px solid ${GOLD}`,
+          boxSizing: "border-box",
+          boxShadow: "0 0 30px rgba(241,199,79,0.9)",
+        }}
+      />
+      <div style={{ ...word(64, "#ffb36b"), top: 300, letterSpacing: "0.1em" }}>
+        BETELGEUSE
+      </div>
+      <div style={{ ...word(150), top: 385, whiteSpace: "nowrap" }}>
+        IT&apos;S NOT
+      </div>
+      <div style={{ ...word(200, GOLD), top: 535, whiteSpace: "nowrap" }}>
+        ALONE
+      </div>
+    </AbsoluteFill>
+  );
+};
 
 export const THUMBS = [
   { id: "thumb-altar-stone", component: AltarStone },
