@@ -4,6 +4,7 @@ import { Scene } from "./Scene";
 import { SHEET, Sheet } from "./chars/kit/Sheet";
 import { STYLES } from "./chars/kit/styles";
 import { SHORTS } from "./shorts";
+import { OloCover } from "./shorts/olo/cover";
 import type { Short } from "./shorts/types";
 
 // 9:16 is what gets posted; 16:9 is the same staged scene framed wider, for the monthly long-form.
@@ -47,6 +48,8 @@ export const RemotionRoot: React.FC = () => (
         defaultProps={{ styleId: s.id }}
       />
     ))}
+    {/* Post cover for the olo short (publish/olo.json). */}
+    <Composition id="olo-Cover" component={OloCover} durationInFrames={1} fps={30} width={1080} height={1920} />
     {ENTRIES.map((e) => (
       <Composition
         key={e.id}

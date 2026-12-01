@@ -293,5 +293,47 @@
   "licence": "cc0-1.0",
   "ship": true,
   "note": "The Open Goldberg Variations recording was released CC0 by the performer. Bed for the cell-count card deck, chosen by ear from two candidates. First 45 s, levelled to -26 LUFS and re-encoded by tools/music.sh (`npm run music`) from Commons' Ogg rendition. Licence read on the file's page on 2026-11-10."
+ },
+ "public/fonts/InstrumentSerif-Regular.ttf": {
+  "source": "Instrument Serif Regular, from github.com/google/fonts ofl/instrumentserif (unmodified), copyright 2022 The Instrument Serif Project Authors",
+  "licence": "ofl-1.1",
+  "ship": true,
+  "note": "Title face for the olo documentary look. Licence text: LICENSE-InstrumentSerif.txt (the OFL.txt from the same folder)."
+ },
+ "public/fonts/InstrumentSerif-Italic.ttf": {
+  "source": "Instrument Serif Italic, from github.com/google/fonts ofl/instrumentserif (unmodified), copyright 2022 The Instrument Serif Project Authors",
+  "licence": "ofl-1.1",
+  "ship": true,
+  "note": "Title face for the olo documentary look. Licence text: LICENSE-InstrumentSerif.txt (the OFL.txt from the same folder)."
+ },
+ "public/fonts/IBMPlexSans-Variable.ttf": {
+  "source": "IBM Plex Sans (variable wdth/wght), from github.com/google/fonts ofl/ibmplexsans/IBMPlexSans[wdth,wght].ttf (unmodified, renamed only for the brackets), copyright 2017 IBM Corp.",
+  "licence": "ofl-1.1",
+  "ship": true,
+  "note": "Label and data faces for the olo documentary look. Licence text: LICENSE-IBMPlex.txt. Reserved Font Name 'Plex' applies only to modified versions; these are unmodified."
+ },
+ "public/fonts/IBMPlexMono-Regular.ttf": {
+  "source": "IBM Plex Mono Regular, from github.com/google/fonts ofl/ibmplexmono (unmodified, renamed only for the brackets), copyright 2017 IBM Corp.",
+  "licence": "ofl-1.1",
+  "ship": true,
+  "note": "Label and data faces for the olo documentary look. Licence text: LICENSE-IBMPlex.txt. Reserved Font Name 'Plex' applies only to modified versions; these are unmodified."
+ },
+ "public/fonts/IBMPlexMono-Medium.ttf": {
+  "source": "IBM Plex Mono Medium, from github.com/google/fonts ofl/ibmplexmono (unmodified, renamed only for the brackets), copyright 2017 IBM Corp.",
+  "licence": "ofl-1.1",
+  "ship": true,
+  "note": "Label and data faces for the olo documentary look. Licence text: LICENSE-IBMPlex.txt. Reserved Font Name 'Plex' applies only to modified versions; these are unmodified."
+ },
+ "public/fonts/LICENSE-InstrumentSerif.txt": {
+  "source": "OFL.txt from github.com/google/fonts ofl/instrumentserif",
+  "licence": "ofl-1.1",
+  "ship": true,
+  "note": "Licence text for the Instrument Serif files."
+ },
+ "public/fonts/LICENSE-IBMPlex.txt": {
+  "source": "OFL.txt from github.com/google/fonts ofl/ibmplexmono (same text as ofl/ibmplexsans)",
+  "licence": "ofl-1.1",
+  "ship": true,
+  "note": "Licence text for the IBM Plex files."
  }
 }

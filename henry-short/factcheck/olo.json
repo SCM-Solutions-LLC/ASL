@@ -1,0 +1,359 @@
+{
+  "script": "script/olo.txt",
+  "sha256": "f1d677aeb90d31eebbcce5ad571285dfa1dd8d64d8124983ef3005b6b72418b9",
+  "checked": "2026-11-30",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "There's a colour your eyes can see, but you'll never see it in everyday life. Not in nature, not on a screen.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052)",
+      "note": "Hook (A4). Subjects saw olo ('Subjects report that olo in our prototype system appears blue-green of unprecedented saturation'). Nature: 'In normal color vision, any light that stimulates an M cone cell must also stimulate its neighboring L and/or S cones', so pure-M olo is 'beyond the natural human gamut'. Screen: Discussion, 'All color reproduction technology today, including RGB displays ... is based on spectral metamerism' and olo 'cannot be produced by conventional metamerism'. A viewer who swipes at second two leaves with a true belief; no 'only five people' claim. Close call: subjects saw the prototype's partial olo, not the 'ideal' pure-M version, and all five had normal colour vision, so 'your eyes' assumes a typical trichromat viewer."
+    },
+    {
+      "n": 2,
+      "claim": "There's a colour / your eyes can see · You'll never see it / in everyday life. · There's a colour your eyes can see, but you'll never see it in everyday life",
+      "where": "on-screen: hook cards / caption",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052)",
+      "note": "Same support as claim 1; the on-screen text is the spoken line, shortened."
+    },
+    {
+      "n": 3,
+      "claim": "A 2025 study made it with a laser.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052)",
+      "note": "Published 18 Apr 2025, Sci Adv 11(16) eadu1052 (received 30 Oct 2024, so experiments predate 2025; 'a 2025 study' dates the publication, as SOURCES says). Stimulus: '543-nm stimulating laser'. 'Made it' = produced the percept."
+    },
+    {
+      "n": 4,
+      "claim": "Made with a laser · FONG ET AL. · SCIENCE ADVANCES · 2025",
+      "where": "on-screen: hook beam",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052)",
+      "note": "Citation, year and laser match the paper."
+    },
+    {
+      "n": 5,
+      "claim": "The retina at the back of your eye holds nearly five million light-sensing cells called cones.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Curcio et al. 1990 J Comp Neurol abstract, PubMed 2324310 (doi:10.1002/cne.902920402); NEI research news, 17 Dec 2025, https://www.nei.nih.gov/research-and-training/research-news/nei-scientists-use-retinal-connectomics-study-color-vision-circuitry-relevant-mood-myopia",
+      "note": "Curcio: 'The average human retina contains 4.6 million cones (4.08-5.29 million).' NEI: S-cones are photoreceptors 'within the light-sensitive retinal tissue at the back of the eye'; 'Photoreceptors (cones and rods) in the retina convert light into electrical signals'. StatPearls' abstract (PubMed 29261952) says 'about 6 million'; the script takes the primary measurement (A3), as SOURCES records. Close call: 'nearly five million' for 4.6 M is at the edge of A3 rounding; the on-screen 4,600,000 makes the figure exact."
+    },
+    {
+      "n": 6,
+      "claim": "4,600,000 · ON AVERAGE · cones · LIGHT-SENSING CELLS · PER RETINA",
+      "where": "on-screen: cone counter",
+      "verdict": "confirmed",
+      "source_checked": "Curcio et al. 1990 J Comp Neurol abstract, PubMed 2324310 (doi:10.1002/cne.902920402)",
+      "note": "Exact per-retina average from Curcio."
+    },
+    {
+      "n": 7,
+      "claim": "They're how you see colour, and they come in three kinds.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "NEI research news, 17 Dec 2025, https://www.nei.nih.gov/research-and-training/research-news/nei-scientists-use-retinal-connectomics-study-color-vision-circuitry-relevant-mood-myopia; Bowmaker & Dartnall 1980 J Physiol abstract, PubMed 7359434 (doi:10.1113/jphysiol.1980.sp013097); Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052)",
+      "note": "NEI: 'Cones enable color vision, which in humans involves three cone types'. Bowmaker & Dartnall: 'Three classes of cones were identified.' Fong works with L, M, S throughout. StatPearls full text (NCBI Bookshelf NBK470227) returned a reCAPTCHA page and was not read; not needed."
+    },
+    {
+      "n": 8,
+      "claim": "Three kinds / of cone · LONG · MEDIUM · SHORT · CONE SENSITIVITY · SCHEMATIC · short wavelengths · long wavelengths · S/M/L dots at about 425/534/560 nm",
+      "where": "on-screen: cone curves",
+      "verdict": "confirmed",
+      "source_checked": "Bowmaker & Dartnall 1980 J Physiol abstract, PubMed 7359434 (doi:10.1113/jphysiol.1980.sp013097)",
+      "note": "Measured peaks 420.3±4.7, 533.8±3.7, 562.8±4.7 nm. Dots fall within error; 425 sits exactly on the S edge (420.3+4.7). Labelled schematic (A6). StatPearls' peak ranges cited in SOURCES not read (captcha)."
+    },
+    {
+      "n": 9,
+      "claim": "Their ranges overlap, so in everyday seeing, any light that triggers the middle kind also triggers at least one of the others.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052)",
+      "note": "Introduction: 'In normal color vision, any light that stimulates an M cone cell must also stimulate its neighboring L and/or S cones, because the M cone spectral response function lies between that of the L and S cones and overlaps completely with them.'"
+    },
+    {
+      "n": 10,
+      "claim": "Their ranges / overlap · Natural light that hits M also hits L or S",
+      "where": "on-screen: overlap beat",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052)",
+      "note": "Same passage; 'L or S' read as inclusive or, matching 'L and/or S'."
+    },
+    {
+      "n": 11,
+      "claim": "Scientists mapped the cones in a tiny patch of each volunteer's eye.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052)",
+      "note": "'We create a 1.8° square retina map for the subject ... with metadata for the location of each cone and its spectral type'; per-subject L:M:S ratios reported for all five subjects."
+    },
+    {
+      "n": 12,
+      "claim": "Map one / patch · CLASSIFYING CONES · ONE PATCH · L 60 · M 32 · S 8 (% · ONE VOLUNTEER)",
+      "where": "on-screen: map beat",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052)",
+      "note": "Human subjects: '[10001R, 40, M, 60:32:8, 1.6′]'. Exact."
+    },
+    {
+      "n": 13,
+      "claim": "Then they aimed a green laser at the middle cones, and only those.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052); Berkeley News, Kara Manke, 22 Apr 2025, https://news.berkeley.edu/2025/04/22/scientists-trick-the-eye-into-seeing-new-color-olo/",
+      "note": "Fong: 'our attempt at stimulating only M cones'; 'a 543-nm stimulating laser that ordinarily looks green'. 'Aimed' states intent, not that only M cones fired (two-thirds leak shown on screen)."
+    },
+    {
+      "n": 14,
+      "claim": "Aimed at / M cones · 543 NM LASER · AIMED CELL BY CELL · COLOURS LABEL CONE TYPES · NOT OLO",
+      "where": "on-screen: laser beat",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052)",
+      "note": "'deliver pulses of visible-wavelength laser light dynamically targeted at each cone cell'. Labels are honest about colour coding."
+    },
+    {
+      "n": 15,
+      "claim": "About two-thirds of the light the cones caught went to neighbours · MODEL ESTIMATE · STILL PAST NORMAL COLOUR",
+      "where": "on-screen: leak label",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052)",
+      "note": "'a best fit of the model ... suggests that, of the light captured by cones, one-third is confined to the target cell and two-thirds is captured by neighboring cones. Despite this unintended light leak, this level of accuracy succeeds in displaying color beyond the natural human gamut'."
+    },
+    {
+      "n": 16,
+      "claim": "Volunteers saw a blue-green so saturated that it sat outside normal human colour vision.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052); Berkeley News, Kara Manke, 22 Apr 2025, https://news.berkeley.edu/2025/04/22/scientists-trick-the-eye-into-seeing-new-color-olo/",
+      "note": "Fong: 'Subjects report that olo ... appears blue-green of unprecedented saturation'; 'color matching confirms ... a color that lies beyond the natural human gamut'. Release: 'Five human subjects got the chance to see the color olo'."
+    },
+    {
+      "n": 17,
+      "claim": "A blue-green, / too saturated · Outside normal colour vision · Can't be shown on any screen · COLOURS NORMAL VISION REACHES · SCHEMATIC",
+      "where": "on-screen: gamut beat",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052)",
+      "note": "Same passages as claims 1 and 16; Discussion on RGB displays for 'any screen'. Diagram labelled schematic."
+    },
+    {
+      "n": 18,
+      "claim": "The team named it olo.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052)",
+      "note": "'We name this new color \"olo,\" with the ideal version of olo defined as pure M activation.'"
+    },
+    {
+      "n": 19,
+      "claim": "The volunteers' own words for it: teal, blue-greenish, green, a little blue.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052)",
+      "note": "'Color names volunteered for olo include \"teal,\" \"green,\" \"blue-greenish,\" and \"green, a little blue.\"' Every spoken word is in the list; heard as either 'green, a little blue' or 'green' plus fragment, both are attested. Standalone 'green' dropped; no change of meaning."
+    },
+    {
+      "n": 20,
+      "claim": "teal / blue-greenish / green, a little blue · IN THE VOLUNTEERS' WORDS · FONG ET AL., SCIENCE ADVANCES, 2025",
+      "where": "on-screen: quote card",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052)",
+      "note": "Verbatim and attributed (A5)."
+    },
+    {
+      "n": 21,
+      "claim": "Austin Roorda, one of the scientists behind it, said it was like a profoundly saturated teal, and that the most saturated natural colour was just pale by comparison.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Berkeley News, Kara Manke, 22 Apr 2025, https://news.berkeley.edu/2025/04/22/scientists-trick-the-eye-into-seeing-new-color-olo/; Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052)",
+      "note": "Release: '\"It was like a profoundly saturated teal … the most saturated natural color was just pale by comparison,\" said Austin Roorda ... one of the creators of Oz.' Roorda is a Fong 2025 co-author. Indirect speech keeps 'like'; faithful."
+    },
+    {
+      "n": 22,
+      "claim": "It was like a profoundly saturated teal … the most saturated natural color was just pale by comparison. · AUSTIN ROORDA · UC BERKELEY · CO-CREATOR OF THE METHOD",
+      "where": "on-screen: quote card",
+      "verdict": "confirmed",
+      "source_checked": "Berkeley News, Kara Manke, 22 Apr 2025, https://news.berkeley.edu/2025/04/22/scientists-trick-the-eye-into-seeing-new-color-olo/",
+      "note": "Verbatim; the ellipsis is in the release. 'Co-creator of the method' = 'one of the creators of Oz'."
+    },
+    {
+      "n": 23,
+      "claim": "A team member who saw it later, Hannah Doyle, called it very striking.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Berkeley News, Kara Manke, 22 Apr 2025, https://news.berkeley.edu/2025/04/22/scientists-trick-the-eye-into-seeing-new-color-olo/; Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052)",
+      "note": "Release: '\"I wasn't a subject for this paper, but I've seen olo since, and it's very striking.\"' Doyle is co-lead author of Fong 2025 (equal-contribution author; release: 'co-lead author')."
+    },
+    {
+      "n": 24,
+      "claim": "I've seen olo since, and it's very striking. · HANNAH DOYLE · TEAM MEMBER · SAW IT AFTER THE STUDY",
+      "where": "on-screen: quote card",
+      "verdict": "confirmed",
+      "source_checked": "Berkeley News, Kara Manke, 22 Apr 2025, https://news.berkeley.edu/2025/04/22/scientists-trick-the-eye-into-seeing-new-color-olo/",
+      "note": "Verbatim excerpt of the release quote. Close call: the card starts mid-sentence (drops 'I wasn't a subject for this paper, but') with no leading ellipsis; the words shown are exact and the dropped clause is carried by 'SAW IT AFTER THE STUDY', so meaning is unchanged."
+    },
+    {
+      "n": 25,
+      "claim": "To match it to the purest teal light there is, volunteers had to wash olo out with white.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052)",
+      "note": "Fig. 3C: 'all subjects found it necessary to desaturate olo with projector white in order to match the (near) monochromatic colors shown, which lie on the boundary of the natural human gamut. These matching monochromatic wavelengths, from 501 to 512 nm, are the most saturated teal hues for normal color vision under the test subjects' viewing conditions.' Close call: 'purest ... there is' drops '(near)' and the viewing-conditions qualifier; acceptable because monochromatic light is the gamut boundary."
+    },
+    {
+      "n": 26,
+      "claim": "Match it to / real light · PUREST TEAL LIGHT · 501–512 nm · + WHITE = MATCH · olo",
+      "where": "on-screen: range card",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052)",
+      "note": "Same Fig. 3C passage; range exact."
+    },
+    {
+      "n": 27,
+      "claim": "Aim the laser slightly off target, and the colour falls back toward the laser's ordinary green.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052); Berkeley News, Kara Manke, 22 Apr 2025, https://news.berkeley.edu/2025/04/22/scientists-trick-the-eye-into-seeing-new-color-olo/",
+      "note": "Fong: targets 'randomly jittered by two intercone spacings'; 'the jitter control condition causes the color to \"collapse\" toward the stimulation wavelength'; 543 nm 'ordinarily looks green'. Release: 'ever-so-slightly off target'; participants 'started seeing the regular green of the laser'."
+    },
+    {
+      "n": 28,
+      "claim": "Off / target · DOSES LAND ON NEIGHBOURS · L + M ANSWER · BACK TOWARD THE LASER'S OWN GREEN",
+      "where": "on-screen: jitter beat",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052)",
+      "note": "Jitter makes each microdose land 'on a random neighboring cell'; 543 nm 'is near the peak of L and M, and only minimally activates S'."
+    },
+    {
+      "n": 29,
+      "claim": "Other animals see colour differently.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Stoddard et al. 2020 PNAS full text, https://pmc.ncbi.nlm.nih.gov/articles/PMC7334476/ (doi:10.1073/pnas.1919377117); Thoen et al. 2014 Science abstract, PubMed 24458639 (doi:10.1126/science.1245824)",
+      "note": "Stoddard: 'Birds have four color cone types (compared to three in humans)'; Thoen title: 'A different form of color vision in mantis shrimp'. Framing only."
+    },
+    {
+      "n": 30,
+      "claim": "Birds have a fourth kind of cone, sensitive to violet or ultraviolet light.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Stoddard et al. 2020 PNAS full text, https://pmc.ncbi.nlm.nih.gov/articles/PMC7334476/ (doi:10.1073/pnas.1919377117)",
+      "note": "Fig. 1: 'Birds typically possess four color cone types ... UV/violet (UVS/VS)'; Intro: 'Birds, by contrast, possess a fourth color cone type'. Minor: the paper says 'typically' / 'Diurnal birds typically'; the generic plural is fair."
+    },
+    {
+      "n": 31,
+      "claim": "Other / eyes · You · 3 cones · Birds · 4 cones · UV/VIOLET (dot near 395 nm) · ULTRAVIOLET (hatched band) · WAVELENGTH → · COLOURS APPROXIMATE · NONE IS OLO · SCHEMATIC",
+      "where": "on-screen: animals spectrum",
+      "verdict": "confirmed",
+      "source_checked": "Stoddard et al. 2020 PNAS full text, https://pmc.ncbi.nlm.nih.gov/articles/PMC7334476/ (doi:10.1073/pnas.1919377117); NEI research news, 17 Dec 2025, https://www.nei.nih.gov/research-and-training/research-news/nei-scientists-use-retinal-connectomics-study-color-vision-circuitry-relevant-mood-myopia",
+      "note": "Cone counts match (NEI: three in humans; Stoddard: four in birds). Stoddard: 'Both the UVS and VS cone types are broadly sensitive to UV wavelengths (<400 nm)', so a dot at the UV/violet boundary fits. Labelled approximate and schematic; the hatched band claims nothing about human sight."
+    },
+    {
+      "n": 32,
+      "claim": "In a 2020 field study, wild hummingbirds told apart mixes of ultraviolet and green.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Stoddard et al. 2020 PNAS full text, https://pmc.ncbi.nlm.nih.gov/articles/PMC7334476/ (doi:10.1073/pnas.1919377117)",
+      "note": "'We found that broad-tailed hummingbirds can discriminate nonspectral colors'; 'UV+green (with 33% UV) can be distinguished from another UV+green color (with 59% UV)'; 'For simplicity, we refer to colors that would stimulate the UVS or VS cones as \"ultraviolet.\"' Close call: the field work ran 'during three field seasons (June 2016, 2017, and 2018)'; the paper was published June 2020. 'A 2020 field study' dates the publication, the same convention SOURCES accepts for 'a 2025 study', but a viewer may hear 2020 as when the birds were tested. Safer: 'In a field study published in 2020'."
+    },
+    {
+      "n": 33,
+      "claim": "33% UV + GREEN ≠ 59% UV + GREEN · + GREEN · WILD HUMMINGBIRDS TOLD THEM APART · STODDARD ET AL., PNAS, 2020",
+      "where": "on-screen: hummingbird chips",
+      "verdict": "confirmed",
+      "source_checked": "Stoddard et al. 2020 PNAS full text, https://pmc.ncbi.nlm.nih.gov/articles/PMC7334476/ (doi:10.1073/pnas.1919377117)",
+      "note": "Percentages and citation exact."
+    },
+    {
+      "n": 34,
+      "claim": "Some mantis shrimp have twelve kinds of light receptor, yet in tests they were surprisingly bad at telling colours apart.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Thoen et al. 2014 Science abstract, PubMed 24458639 (doi:10.1126/science.1245824)",
+      "note": "Abstract: 'some of which have 12 different photoreceptor types'; 'Behavioral wavelength discrimination tests (Δλ functions) in stomatopods revealed a surprisingly poor performance'. 'Telling colours apart' = wavelength discrimination."
+    },
+    {
+      "n": 35,
+      "claim": "Some mantis shrimp · 12 (12 chips across 300-720 nm) · But surprisingly bad / at telling colours apart · THOEN ET AL., SCIENCE, 2014",
+      "where": "on-screen: mantis shrimp",
+      "verdict": "confirmed",
+      "source_checked": "Thoen et al. 2014 Science abstract, PubMed 24458639 (doi:10.1126/science.1245824)",
+      "note": "Abstract: 12 types 'ranging from deep ultraviolet to far red (300 to 720 nanometers)'."
+    },
+    {
+      "n": 36,
+      "claim": "As for olo's team, they've since used the method to mimic cone loss in healthy eyes,",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Doyle et al. 2026 eLife 15:RP111289 full text, Europe PMC REST fullTextXML PMC13719164; PubMed 42954352 (doi:10.7554/eLife.111289)",
+      "note": "Doyle, Fong, Ng & Roorda (all Fong 2025 authors): 'We reprogram this system to emulate cone loss in healthy eyes by withholding stimulation from a subset of randomly selected cones'; 'These experiments mark the first usage of the Oz system for emulating cone loss.' Published 29 Oct 2026."
+    },
+    {
+      "n": 37,
+      "claim": "and they want to test whether it could give a red-green colour-blind person full colour vision, or let someone see as if they had a fourth kind of cone.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052); Berkeley News, Kara Manke, 22 Apr 2025, https://news.berkeley.edu/2025/04/22/scientists-trick-the-eye-into-seeing-new-color-olo/",
+      "note": "Fong Discussion: Oz 'can flexibly probe neural plasticity to boosting color dimensionality in humans, such as attempting to elicit full trichromatic color vision in a red-green colorblind person, or eliciting tetrachromacy in a human trichromat.' Release: 'They are also exploring whether Oz could help people with color blindness ... or ... see in tetrachromatic color, as if they had four sets of cone cells.' 'Want to test whether' ≈ 'exploring whether'; stays an aim (A3)."
+    },
+    {
+      "n": 38,
+      "claim": "What's / next · Mimic cone loss · DONE · ELIFE, 2026 · Full colour for red-green / colour-blindness? · PLANNED · A TEST THEY WANT TO TRY · A fourth kind of cone? · PLANNED · AS IF WITH FOUR CONE TYPES · ONE DONE · TWO PLANNED",
+      "where": "on-screen: future beat",
+      "verdict": "confirmed",
+      "source_checked": "Doyle et al. 2026 eLife 15:RP111289 full text, Europe PMC REST fullTextXML PMC13719164; PubMed 42954352 (doi:10.7554/eLife.111289); Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052); Berkeley News, Kara Manke, 22 Apr 2025, https://news.berkeley.edu/2025/04/22/scientists-trick-the-eye-into-seeing-new-color-olo/",
+      "note": "Done item matches eLife 2026. Close call: 'PLANNED' is slightly firmer than the paper's 'can ... probe' and the release's 'exploring whether'; the question marks keep both open. No later paper on either aim was searched for in this pass."
+    },
+    {
+      "n": 39,
+      "claim": "For now, it only works on a patch less than one degree wide, while you stare at a single spot.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052); Doyle et al. 2026 eLife 15:RP111289 full text, Europe PMC REST fullTextXML PMC13719164; PubMed 42954352 (doi:10.7554/eLife.111289)",
+      "note": "Fong Discussion: 'our experiments are limited to a 0.9° square field of view centered at 4° eccentricity, which requires gaze fixation.' eLife 2026 still scans 'over a 0.9°-field', so 'for now' holds. 'Wide' = side of the square."
+    },
+    {
+      "n": 40,
+      "claim": "FOR NOW · 0.9° · YOUR VIEW · ONE TINY PATCH · EYES FIXED ON ONE SPOT",
+      "where": "on-screen: limit beat",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052)",
+      "note": "0.9° square field; gaze fixation required."
+    },
+    {
+      "n": 41,
+      "claim": "So the teal on your screen is not olo. It's only a stand-in.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052)",
+      "note": "Follows from the Discussion: displays use spectral metamerism, and olo 'cannot be produced by conventional metamerism'. 'Stand-in' claims no closeness."
+    },
+    {
+      "n": 42,
+      "claim": "THE TEAL ON YOUR SCREEN · Not olo. · Only a stand-in. · colour wheel COLOURS YOU NORMALLY SEE · SCHEMATIC · SCREEN APPROXIMATION · NONE IS OLO · hollow olo ring past the rim, BEYOND THE EDGE · NO SCREEN CAN SHOW IT",
+      "where": "on-screen: opening/close wheel",
+      "verdict": "confirmed",
+      "source_checked": "Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052)",
+      "note": "Labelled schematic. Unfilled ring beyond the rim in the blue-green direction is consistent with 'beyond the natural human gamut' and with matching requiring added white (moves toward the centre)."
+    },
+    {
+      "n": 43,
+      "claim": "Where colour starts · SCHEMATIC · NOT TO SCALE · Retina · BACK OF THE EYE",
+      "where": "on-screen: eye cross-section",
+      "verdict": "confirmed",
+      "source_checked": "NEI research news, 17 Dec 2025, https://www.nei.nih.gov/research-and-training/research-news/nei-scientists-use-retinal-connectomics-study-color-vision-circuitry-relevant-mood-myopia",
+      "note": "Retina 'at the back of the eye'; 'Cones enable color vision'. Labelled schematic, not to scale (A6)."
+    },
+    {
+      "n": 44,
+      "claim": "What other colours do you think we're missing? Tell me in the comments. · What other colours / are we missing? · TELL ME IN THE COMMENTS",
+      "where": "spoken + on-screen: CTA",
+      "verdict": "confirmed",
+      "source_checked": "Stoddard et al. 2020 PNAS full text, https://pmc.ncbi.nlm.nih.gov/articles/PMC7334476/ (doi:10.1073/pnas.1919377117); Fong et al. 2025 Sci Adv full text, Europe PMC REST fullTextXML PMC12007580 (doi:10.1126/sciadv.adu1052)",
+      "note": "A question, not an assertion. Its premise (colours humans miss exist) is supported: Stoddard finds 'many colors that would be perceived as nonspectral by birds but not by humans'; 'other' fits olo as a colour missing from everyday seeing, consistent with the hook."
+    }
+  ]
+}
