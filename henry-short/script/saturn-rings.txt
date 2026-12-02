@@ -1,0 +1,117 @@
+Saturn's rings shouldn't look this clean.
+They're more than ninety-five percent water ice, and dust from space keeps falling on them.
+Dust should darken ice over time.
+So either the rings are young, or something keeps them clean.
+Cassini measured how much dust falls in.
+From that, one team put the rings at no more than a few hundred million years old.
+Maybe younger than the dinosaurs.
+But a later simulation found the dust hits so fast it turns to vapour, and almost none of it sticks.
+If that's right, the rings could be as old as the solar system. Four and a half billion years.
+Same clean ice. Nobody knows yet which story is true.
+
+---
+SOURCES (for approval — every claim in the script, with the number behind it)
+
+1. "Saturn's rings shouldn't look this clean."
+   The hook. Both studies below start from the same observation: the rings are
+   nearly pure ice (claim 3) although they are continuously bombarded by dust that
+   should darken them (claim 4). Kempf et al. 2023 (claim 5): the rings "are mostly
+   water-ice but are polluted by non-icy material with a volume fraction ranging
+   from ~0.1 to 2%". Hyodo et al. 2025 (claim 7): the rings "look clean and young
+   based on today's low non-icy content" and "the Cassini observation indicated that
+   the ring particles appear to be relatively clean". "Shouldn't" is relative to that
+   expectation, which the next lines state. A4: a viewer who swipes after the first
+   line leaves with "the rings are cleaner than expected", which both papers say.
+
+2. "Same clean ice. Nobody knows yet which story is true."
+   Kempf et al. 2023 (claim 5), abstract: "There is ongoing debate as to whether
+   Saturn's main rings are relatively young or ancient". Hyodo et al. 2025 (claim 7)
+   then argue the young estimates rest on an accretion efficiency that their
+   simulations do not support. Ricerchi & Crida, "Saturn's rings age I.:
+   Reconsideration of the exposure age", Icarus 452 (2026),
+   doi:10.1016/j.icarus.2026.117029, arXiv:2603.04102, abstract:
+   "As long as the latter parameters are not known, the exposure age argument in
+   favour of young rings is completely undercut." No source found as of 2026-11-20
+   that settles the question; A3: the script claims only that it is open.
+
+3. "They're more than ninety-five percent water ice, and dust from space keeps
+   falling on them."
+   Kempf et al. 2023 (claim 5), Introduction: the rings' "nearly pristine water-ice
+   composition (>95% by mass)". The abstract gives the non-icy volume fraction as
+   "~0.1 to 2%". Dust: Kempf et al. 2023 (claim 5), abstract: "Continuous
+   bombardment by micrometeoroids exogenic to the Saturnian system is a source of
+   this non-icy material."
+
+4. "Dust should darken ice over time. So either the rings are young, or something
+   keeps them clean."
+   Hyodo et al. 2025 (claim 7), abstract: the young ages rest on "the hypothesis
+   that non-icy micrometeoroid bombardment acts to darken the rings over time and
+   the Cassini observation indicated that the ring particles appear to be relatively
+   clean." Kempf et al. 2023 (claim 5): "Continuous bombardment by micrometeoroids
+   exogenic to the Saturnian system is a source of this non-icy material."
+   "Should" is deliberate: it is the premise of the young-ring argument, which the
+   rest of the script goes on to question. The two branches are the two readings
+   below: young (claim 5) or "pollution resistance" (claim 7), Hyodo et al.'s own
+   term for the impact process removing the dust ("the impact process itself
+   effectively cleans the material of the incoming impactor"). Ricerchi & Crida 2026
+   (claim 2) add a second cleaning route, space weathering, as a possibility.
+
+5. "Cassini measured how much dust falls in. From that, one team put the rings at no
+   more than a few hundred million years old."
+   Kempf, S. et al., "Micrometeoroid infall onto Saturn's rings constrains their age
+   to no more than a few hundred million years", Science Advances 9(19), eadf8537
+   (2023), doi:10.1126/sciadv.adf8537. Read at PMC10181170 on 2026-11-20. Abstract:
+   "Here we report the final measurements by Cassini's Cosmic Dust Analyzer of the
+   micrometeoroid flux into the Saturnian system ... from which we infer a ring
+   exposure time ≲100 to 400 million years". Summary line: "The age of Saturn's
+   main rings of < 100-400 Myr has been inferred". The script's wording is the
+   paper's own title: "no more than a few hundred million years". The range is the
+   spread of their flux estimates, not a lower bound. The bound also
+   assumes rings that began as pure ice and an accretion efficiency of η ≈ 10%
+   (Hyodo et al. 2025, claim 7, abstract: "η ≳ 10%"), which is the assumption the
+   later simulation disputes.
+
+6. "Maybe younger than the dinosaurs."
+   Kempf's bound is "< 100-400 Myr" (claim 5): an age below about 230 Myr is allowed
+   by it, an age above is allowed too, so "maybe" is the most the script can say.
+   Age of the earliest dinosaurs:
+   Martinez, R.N. et al., "A basal dinosaur from the dawn of the dinosaur era in
+   southwestern Pangaea", Science 331, 206-210 (2011), doi:10.1126/science.1198467.
+   Abstract (read on PubMed 21233386, 2026-11-20): "Some 230 million years ago in the
+   Late Triassic (mid Carnian), the earliest dinosaurs were the dominant terrestrial
+   carnivores and small herbivores in southwestern Pangaea." Earlier dinosaur or
+   near-dinosaur records are debated; no claim in the script depends on the exact
+   figure beyond its sitting inside Kempf's 100-400 Myr. The figure is shown on
+   screen, not spoken.
+
+7. "But a later simulation found the dust hits so fast it turns to vapour, and
+   almost none of it sticks."
+   Hyodo, R., Genda, H. & Madeira, G., "Pollution resistance of Saturn's ring
+   particles during micrometeoroid impact", Nature Geoscience 18, 2025 (online
+   16 Dec 2024), doi:10.1038/s41561-024-01598-9. Read at PMC11732747 on 2026-11-20.
+   Fig. 1: impacts "occur at impact velocities of ~30 km s–1". Abstract: "the
+   complete vaporization and expansion of non-icy impactor material on energetic
+   collision with a ring particle leads to the formation of charged nanoparticles
+   and ions that are subsequently removed from the rings"; "This pollution
+   resistance mechanism implies a low accretion efficiency (η ≲ 1%)", against the
+   "η ≳ 10%" the young estimates assume. "Almost none of it sticks" = ≲1% accreted.
+   "Later" = after Kempf et al. 2023. The paper's own caveat ("our models that assume
+   no porosity, strength or ring particle granularity") is why the next line is
+   conditional.
+
+8. "If that's right, the rings could be as old as the solar system. Four and a half
+   billion years."
+   Hyodo et al. 2025 (claim 7): "our results of η ≲ 1% suggest that Saturn's rings
+   could be as old as the age of the solar system, even though they look clean and
+   young based on today's low non-icy content". Age of the solar system: Connelly,
+   J.N. et al., "The absolute chronology and thermal processing of solids in the
+   solar protoplanetary disk", Science 338, 651-655 (2012),
+   doi:10.1126/science.1226919: oldest solids (CAIs) 4567.30 ± 0.16 Myr. "Four and a
+   half billion years" is that, rounded, and is the age of the solar system, which
+   the sentence names first; it is not a measured age of the rings.
+
+9. Spoken by the channel owner in their own recorded voice (GUARDRAILS D3), not synthesised.
+
+10. Not spoken: the visuals.
+   Being rebuilt (Cassini photos plus AI B-roll under GUARDRAILS D4). Described here,
+   and checked in a separate pass, once they exist.

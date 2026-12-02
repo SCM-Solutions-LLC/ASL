@@ -134,3 +134,25 @@ What is still true and worth keeping:
 `elevenlabs.io`, `help.elevenlabs.io` and `api.elevenlabs.io` are now on the environment's
 Allowed domains, so these terms can be re-checked directly from a cloud session. Worth
 re-reading before any pricing or licensing decision, since both move.
+
+## Cloning the owner's voice (MiniMax via Muapi) — UNCLEAR, waiting on Muapi
+
+Checked 2026-11-20. The owner wants to clone their own voice with Minimax Voice Clone (Muapi
+endpoint `minimax-voice-clone`, then `minimax-speech-2.6-hd`) for future shorts.
+
+- **MiniMax's own terms allow it.** [MiniMax API terms](https://platform.minimax.io/protocol/terms-of-service)
+  (effective 2026-03-30): the user keeps ownership of output, no non-commercial limit, and no
+  clause against cloning a voice the user is authorised to use. Speech 2.6 and the clone are GA,
+  not beta.
+- **The reseller chain is the problem.** The same terms forbid users to "independently sublicense,
+  resell, or distribute any or all services outside of any integrated applications". Muapi sells
+  raw API access and publishes no MiniMax licence, so whether Muapi's customers are covered is
+  unknown. Same shape as Kling in `docs/video-licensing.md`.
+- **Disclosure if it is ever used.** YouTube does not require it: its list of uses that need no
+  disclosure includes "Cloning one's own voice to create voice overs or dubs"
+  (support.google.com/youtube/answer/14328491). TikTok and Instagram do require their AI labels
+  for realistic synthetic audio, with no own-voice exemption.
+
+**Decision (owner, 2026-11-20): ask Muapi first.** Nothing is cloned until Muapi confirms in
+writing that it is an authorised MiniMax reseller; that reply is then quoted here. Until then the
+owner records each voice-over (GUARDRAILS D3). Full research notes were kept outside the repo.

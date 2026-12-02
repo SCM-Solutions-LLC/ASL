@@ -67,20 +67,27 @@ every short teaches one true thing a viewer did not know, and survives a pedant 
   must pass. Only own work, public domain, CC0/CC-BY (credited) or permissive-licence tools.
 - **D2** — Licences are checked **before** generating anything with a tool (see
   `docs/vo-licensing.md`): no free-tier or non-commercial generators.
-- **D3** — VO is Kokoro from the pinned environment (`npm run setup`). No cloned or imitated real
-  voices.
+- **D3** — VO is the channel owner's own recorded voice, or Kokoro from the pinned environment
+  (`npm run setup`). No cloned, imitated or synthesised versions of any real person's voice,
+  the owner's included.
+- **D4** — AI video B-roll (`npm run broll`) only from a model cleared in `docs/video-licensing.md`,
+  and only where motion teaches something a still cannot. It is realistic synthetic media, so it
+  carries an on-screen "AI illustration" tag and every platform's AI label (E3). Never a real
+  identifiable person (C4), and never a specific real event shown as if it were footage (A5, A6).
 
 ## E. Platform and metadata
 
 - **E1** — Not made for kids (`selfDeclaredMadeForKids: false`): the audience is 13+.
 - **E2** — Title, description, thumbnail and hashtags describe what the short actually shows and
-  claims. No bait the short does not pay off; no "comment X" engagement bait.
+  claims. No bait the short does not pay off.
 - **E3** — Altered/synthetic disclosure: required when content is realistic enough to be mistaken
   for a real person, place or event. Illustrated animation with a stock synthetic narrator is not
   that, but re-check YouTube's current rule at upload time and disclose when in doubt.
 - **E4** — Description carries a short source list (the SOURCES block, condensed).
-- **E5** — Format: 9:16, burned-in captions, under 60 s unless the topic needs more (hard limit
-  3 min), and the hook lands in the first sentence.
+- **E5** — Format: 9:16, and the hook lands in the first sentence. Length is whatever the topic
+  needs (YouTube treats anything over 3 min as a regular video, not a Short). Burned-in captions
+  are optional, per short (`captions: false` turns them off); without them, on-screen labels must
+  carry the story for viewers watching muted.
 
 ## F. Approval and publishing
 

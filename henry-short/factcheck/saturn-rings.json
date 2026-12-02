@@ -1,0 +1,127 @@
+{
+  "script": "script/saturn-rings.txt",
+  "sha256": "c1c3b416e47089ba52e938c535d9eb3fbd3d5c4fc6db226d8ad2eafa2e9fb469",
+  "checked": "2026-11-20",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "Saturn's rings shouldn't look this clean.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Kempf et al. 2023, Sci. Adv. 9:eadf8537, full text via Europe PMC XML (PMC10181170); Hyodo, Genda & Madeira 2025, Nat. Geosci. 18:44, full text via Europe PMC XML (PMC11732747)",
+      "note": "A4 passes. A viewer who swipes here takes away 'the rings are cleaner than expected for the dust hitting them'. Both papers say this. Kempf intro: micrometeoroids 'gradually darken initially bright icy rings over time'. Hyodo: the rings 'look clean and young'. The hook does not assert the popular-but-contested 'the rings are young'. 'Shouldn't' is the standard expectation if dust sticks; the script then questions it. 'This clean' points at a visual that has not been judged yet."
+    },
+    {
+      "n": 2,
+      "claim": "They're more than ninety-five percent water ice",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Kempf et al. 2023, Sci. Adv. 9:eadf8537, full text via Europe PMC XML (PMC10181170)",
+      "note": "Kempf Introduction: 'nearly pristine water-ice composition (>95% by mass)'. The abstract gives the non-icy volume fraction as ~0.1 to 2%. The wording matches."
+    },
+    {
+      "n": 3,
+      "claim": "and dust from space keeps falling on them.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Kempf et al. 2023, Sci. Adv. 9:eadf8537, full text via Europe PMC XML (PMC10181170)",
+      "note": "Kempf abstract: 'Continuous bombardment by micrometeoroids exogenic to the Saturnian system'. These are dust-sized grains measured by the Cosmic Dust Analyzer. 'From space' = exogenic. Matches."
+    },
+    {
+      "n": 4,
+      "claim": "Dust should darken ice over time.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Kempf et al. 2023, Sci. Adv. 9:eadf8537, full text via Europe PMC XML (PMC10181170); Hyodo, Genda & Madeira 2025, Nat. Geosci. 18:44, full text via Europe PMC XML (PMC11732747)",
+      "note": "Kempf intro states this darkening as the premise. Hyodo abstract calls it 'the hypothesis that non-icy micrometeoroid bombardment acts to darken the rings over time'. 'Should' marks it as an expectation, which is fair."
+    },
+    {
+      "n": 5,
+      "claim": "So either the rings are young, or something keeps them clean.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Hyodo, Genda & Madeira 2025, Nat. Geosci. 18:44, full text via Europe PMC XML (PMC11732747); Ricerchi & Crida, arXiv:2603.04102 abstract; Crossref record for doi:10.1016/j.icarus.2026.117029 (Icarus 452); Kempf et al. 2023, Sci. Adv. 9:eadf8537, full text via Europe PMC XML (PMC10181170)",
+      "note": "Logically exhaustive: clean rings have either had little exposure (young) or have stayed clean while exposed. 'Something' is vague enough to cover every alternative in the sources. That includes Hyodo's impact cleaning ('the impact process itself effectively cleans the material of the incoming impactor'). It also includes Ricerchi & Crida's space weathering and their 5x weaker gravitational focusing (less dust delivered). Kempf's intermittent or porous flux is covered too. This is not a false dichotomy."
+    },
+    {
+      "n": 6,
+      "claim": "Cassini measured how much dust falls in.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Kempf et al. 2023, Sci. Adv. 9:eadf8537, full text via Europe PMC XML (PMC10181170)",
+      "note": "Kempf abstract: 'final measurements by Cassini's Cosmic Dust Analyzer of the micrometeoroid flux into the Saturnian system'. Measured flux 6.9e-17 to 2.7e-16 kg m^-2 s^-1. The flux onto the rings themselves uses a modelled focusing factor (f_g = 30), which Ricerchi & Crida dispute. 'Falls in' (into the system) is accurate."
+    },
+    {
+      "n": 7,
+      "claim": "From that, one team put the rings at no more than a few hundred million years old.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Kempf et al. 2023, Sci. Adv. 9:eadf8537, full text via Europe PMC XML (PMC10181170)",
+      "note": "The paper's own title: 'constrains their age to no more than a few hundred million years'. Abstract: 'ring exposure time <~100 to 400 million years'. 'One team' attributes it correctly. The bound rests on three assumptions: a pure-ice start, eta = 10% and a constant flux. The next lines put those assumptions in question, so the line is not overstated."
+    },
+    {
+      "n": 8,
+      "claim": "Maybe younger than the dinosaurs.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Kempf et al. 2023, Sci. Adv. 9:eadf8537, full text via Europe PMC XML (PMC10181170); Martinez et al. 2011, Science 331:206, abstract via PubMed efetch (PMID 21233386)",
+      "note": "Martinez: earliest dinosaurs 'Some 230 million years ago'. Kempf's upper bound is 100-400 Myr, and their nominal estimate is ~100 Ma (Eq. 2). Any age under ~230 Myr fits, so the rings may be younger than the dinosaurs as a group. 'Maybe' is honest, even conservative. It does not overclaim."
+    },
+    {
+      "n": 9,
+      "claim": "But a later simulation",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Hyodo, Genda & Madeira 2025, Nat. Geosci. 18:44, full text via Europe PMC XML (PMC11732747); Kempf et al. 2023, Sci. Adv. 9:eadf8537, full text via Europe PMC XML (PMC10181170)",
+      "note": "Kempf was published 12 May 2023. Hyodo was published online 16 Dec 2024, so 'later' is correct. Hyodo used numerical simulations (SPH impact, condensation, electrodynamics). The singular 'a simulation' is a fair simplification."
+    },
+    {
+      "n": 10,
+      "claim": "found the dust hits so fast it turns to vapour,",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Hyodo, Genda & Madeira 2025, Nat. Geosci. 18:44, full text via Europe PMC XML (PMC11732747)",
+      "note": "Fig. 1: impacts 'at impact velocities of ~30 km s-1'. Abstract: 'We found that the complete vaporization ... of non-icy impactor material on energetic collision'. 'Found' is the paper's own verb, and speed causing vaporization is the paper's mechanism. Matches."
+    },
+    {
+      "n": 11,
+      "claim": "and almost none of it sticks.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Hyodo, Genda & Madeira 2025, Nat. Geosci. 18:44, full text via Europe PMC XML (PMC11732747)",
+      "note": "Abstract: the vapour forms charged nanoparticles and ions that 'are subsequently removed from the rings'. The 'pollution resistance mechanism implies a low accretion efficiency (eta <~ 1%)'. '<~1% accreted' = 'almost none sticks'. The paper hedges this ('we suggest'; the models assume no porosity, while ring particles are ~90% porous). The next line's 'If that's right' carries that hedge, so it is acceptable."
+    },
+    {
+      "n": 12,
+      "claim": "If that's right, the rings could be as old as the solar system.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Hyodo, Genda & Madeira 2025, Nat. Geosci. 18:44, full text via Europe PMC XML (PMC11732747)",
+      "note": "Near-verbatim: 'our results of eta <~ 1% suggest that Saturn's rings could be as old as the age of the solar system'. The script keeps both the condition and the 'could'."
+    },
+    {
+      "n": 13,
+      "claim": "Four and a half billion years.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Connelly et al. 2012, Science 338:651, abstract via PubMed efetch (PMID 23118187)",
+      "note": "CAIs: 4567.30 +/- 0.16 Myr, so 'four and a half billion' is an acceptable rounding (A3). The fragment sits right after 'could be as old as the solar system' and restates the solar system's age. Heard in context, it is a possible ring age under 'could', not a measured one. It does not claim the rings were dated at 4.5 Gyr."
+    },
+    {
+      "n": 14,
+      "claim": "Same clean ice.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Hyodo, Genda & Madeira 2025, Nat. Geosci. 18:44, full text via Europe PMC XML (PMC11732747); Ricerchi & Crida, arXiv:2603.04102 abstract; Crossref record for doi:10.1016/j.icarus.2026.117029 (Icarus 452)",
+      "note": "Both readings fit the same observed low non-icy content. Hyodo: old rings that still 'look clean and young based on today's low non-icy content'. Ricerchi & Crida: the dust fraction converges to a value 'close to the observed one'. Matches."
+    },
+    {
+      "n": 15,
+      "claim": "Nobody knows yet which story is true.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Kempf et al. 2023, Sci. Adv. 9:eadf8537, full text via Europe PMC XML (PMC10181170); Ricerchi & Crida, arXiv:2603.04102 abstract; Crossref record for doi:10.1016/j.icarus.2026.117029 (Icarus 452); web search 2026-11-20 for post-Hyodo replies (none found)",
+      "note": "Kempf abstract: 'There is ongoing debate as to whether Saturn's main rings are relatively young or ancient'. Ricerchi & Crida (Icarus 2026): 'neither the age nor the initial composition of the rings can be derived', and the exposure-age argument is 'completely undercut' while the impact parameters are unknown. No settling result was found. Other young-ring arguments exist (ring mass, ring rain) but are not in the script and do not settle the question either. 'Nobody knows yet' = 'not settled', which is fair."
+    }
+  ]
+}

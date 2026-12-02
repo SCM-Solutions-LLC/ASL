@@ -34,7 +34,10 @@ npm run sheet -- <slug>                   # render a short end to end; contact s
 npm run tts -- <slug>                     # speak a script with Kokoro and write its word timings
 npm run tts -- --self-test                # check the timing/WAV code with no model downloaded
 npm run align -- <vo-slug>                # word timings for a VO recorded elsewhere
-npm run kit -- <slug>                     # render the 9:16 MP4 and the post text — see docs/publishing.md
+npm run kit -- <slug>                     # render the 9:16 MP4, the post text and the approval line — see docs/publishing.md
+npm run claims                            # every hook already used, for GUARDRAILS B1
+npm run broll -- --models                 # AI B-roll through Muapi: paid, licence-gated — see docs/video-licensing.md
+npm test                                  # unit tests for the upload and B-roll gates
 python3 tools/cut.py                      # re-cut the portraits in kit_src/ into public/kit/pd/ (needs opencv-python-headless)
 ```
 

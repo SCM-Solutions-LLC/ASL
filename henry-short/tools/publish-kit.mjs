@@ -7,6 +7,7 @@
 // licence cannot be published, and a caption over a platform's limit is truncated by the platform
 // mid-word — all three are cheaper to catch here than after the upload. See docs/publishing.md.
 import { execFileSync } from "node:child_process";
+import { sha256 } from "./upload.mjs";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 
 const args = process.argv.slice(2);
@@ -26,6 +27,11 @@ if (!entry) fail(`no short at ${dir}`);
 // A drafted short has estimated timings and no audio. It previews; it does not ship.
 const source = readdirSync(dir).map((f) => readFileSync(`${dir}/${f}`, "utf8")).join("\n");
 if (source.includes("makeDraftEdit")) fail(`${slug} is still drafted (makeDraftEdit). Record it: npm run tts -- ${slug}`);
+
+// AI B-roll (tools/broll.mjs) is realistic synthetic video: it is tagged on screen (GUARDRAILS D4) and
+// every platform's AI label goes on (E3). The voice is synthetic either way, so TikTok's is always on.
+const synthetic = /["'`]broll\//.test(source);
+if (synthetic && !source.includes("AI illustration")) fail(`${slug} uses broll/ clips but never shows "AI illustration" on screen (D4)`);
 
 const metaPath = `publish/${slug}.json`;
 if (!existsSync(metaPath)) fail(`${metaPath} is missing — the post text is written and reviewed with the short, not at upload time`);
@@ -76,12 +82,35 @@ if (!audio) fail(`${mp4} has no audio track`);
 // both take longer, so it is the binding limit for a file posted to all three.
 if (seconds < 3 || seconds > 180) fail(`${mp4} runs ${seconds.toFixed(1)}s; a Short on all three platforms is 3–180s`);
 
+// GUARDRAILS F1: approval names this exact file and this exact text. tools/approved.mjs re-hashes both
+// before every platform step, so a re-render or an edited caption voids it.
+const approval = `Approve ${slug} mp4 ${sha256(readFileSync(mp4)).slice(0, 12)} meta ${sha256(readFileSync(metaPath)).slice(0, 12)} as private`;
+const labels = synthetic
+  ? `- TikTok: turn on "AI-generated content".
+- YouTube: in Studio, set "Altered or synthetic content" to Yes before it leaves private.
+- Instagram: turn on the "AI info" label. If the upload path cannot set it, post this one by hand in the app.`
+  : `- TikTok: turn on "AI-generated content" (synthetic voice).
+- YouTube and Instagram: not required for drawn animation with a stock synthetic narrator (E3); re-check at upload.`;
+
 writeFileSync(
   `${out}/post.md`,
   `# ${meta.title}
 
 File: \`${mp4}\` — ${seconds.toFixed(1)}s, ${video.width}x${video.height}, ${(Number(probe.format.size) / 1e6).toFixed(1)} MB
 Script and sources: \`script/${meta.script ?? slug}.txt\`
+AI B-roll: ${synthetic ? "yes" : "no"}
+
+## To approve
+
+Reply with this line, unchanged, to send the TikTok draft and the private YouTube upload:
+
+    ${approval}
+
+Instagram publishes immediately, so it waits for a separate "go instagram ${slug}" after you have seen the other two.
+
+## AI labels
+
+${labels}
 
 ## TikTok (${text.tiktok.length}/${LIMITS.tiktok})
 
