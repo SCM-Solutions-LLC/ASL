@@ -3,13 +3,14 @@
 Not approved, not uploaded. Nothing in this branch posts anywhere (GUARDRAILS F1).
 
 - **Short:** `voyager-light-day`, composition `voyager-light-day-Space` (9:16). A 16:9 cut `voyager-light-day-SpaceWide` also exists.
-- **Length:** about 83 s (82.2 s of voice + outro). Under the 3-minute limit (E5). No burned-in captions (E5).
+- **Length:** about 84 s (82.95 s of voice + outro). Under the 3-minute limit (E5). No burned-in captions (E5).
 - **Voice:** Kokoro `af_heart`, `npm run tts -- voyager-light-day --speed 1.08 --trim 0.2` (D3).
 - **Music:** `space` bed (CC0, already in the repo), looped under the read.
 - **Sources:** every spoken line is sourced to NASA's own Voyager pages, read 2026-12-03 (`script/voyager-light-day.txt`, SOURCES block).
 - **Revision 2 (Dec 3, after Saawan's review):** new hook, new opening, richer motion throughout. The 1976 test photo is gone.
 - **Revision 3 (Dec 3, Saawan's second note):** real Voyager images and the transmission quote. A real photo of the Voyager 1 launch (1977), Suzanne Dodd's exact words about waiting two days for a reply (read out and shown word by word beside a NASA photo of her), and a closing shot on NASA's artist's concept of Voyager in deep space.
-- **Fact-check (A7):** 53 of 53 claims confirmed (`factcheck/voyager-light-day.json`, 8th independent pass, against script sha256 9a05de21…76e7). Pass 7 caught one wrong photo credit: the launch photo is NASA/JPL-Caltech/KSC. Pass 5 caught a wrong km digit (now the exact 25,902,068,371). Dodd's quote matches NASA's page word for word. `npm run lint` and `npm run publishable` pass.
+- **Revision 4 (Dec 3, Saawan's third note):** the hook is now a question with a held-back answer. "If you sent Voyager 1 a message right now, guess when it would actually get it. This time tomorrow." The headline reads "Message sent. / Arrives when?" while the clock runs, and switches to "Arrives tomorrow." when the answer lands at about 5 s.
+- **Fact-check (A7):** 52 of 52 claims confirmed (`factcheck/voyager-light-day.json`, 9th independent pass, against script sha256 ede5bc11…7e6). Pass 7 caught one wrong photo credit: the launch photo is NASA/JPL-Caltech/KSC. Pass 5 caught a wrong km digit (now the exact 25,902,068,371). Dodd's quote matches NASA's page word for word. `npm run lint` and `npm run publishable` pass.
 
 ## Title
 
@@ -19,7 +20,7 @@ Voyager 1 Is Now One Light-Day From Earth
 
 The idea: the whole short measures distance in light-travel time.
 
-1. Hook, spoken: "If you sent a message to Voyager 1 right now, it wouldn't get there until this time tomorrow." On screen, a message card reads "Hello, Voyager 1", "Sent: today 9:00 AM". A clock runs 00:00:00 to 24:00:00 while a yellow pulse flies from Earth to Voyager, then the card flips to "Arrives: tomorrow 9:00 AM". "24 HOURS" tag. It's labelled as an illustration, and 9:00 AM is an example time.
+1. Hook, spoken: "If you sent Voyager 1 a message right now, guess when it would actually get it. This time tomorrow." Headline "Message sent. / Arrives when?", then "Arrives tomorrow." On screen, a message card reads "Hello, Voyager 1", "Sent: today 9:00 AM". A clock runs 00:00:00 to 24:00:00 while a yellow pulse flies from Earth to Voyager, then the card flips to "Arrives: tomorrow 9:00 AM". "24 HOURS" tag. It's labelled as an illustration, and 9:00 AM is an example time.
 2. Camera pulls back from Earth to reveal Voyager. A km counter rolls up to 25,902,068,371. Tags: "18 NOV 2026" and "25.9 BILLION KM".
 3. A light-time ladder drawn to scale in light-travel time. A pulse climbs with a running light-time clock, past the Moon (1.3 s), the Sun (8 min 20 s) and Neptune (4 h 10 min) to Voyager 1 (24 h). Neptune's distance then stacks 2×, 3×, 4×, 5× up the axis: "ALMOST 6×".
 4. Real photo of the Voyager 1 launch (NASA PIA21747, 5 Sep 1977), with the label "Voyager 1 launch / Cape Canaveral, 5 Sep 1977" and a "LAUNCHED 1977" tag. Then a 1977 to 2026 timeline, with stars streaking past and a year counter: "61,000 KM/H", "49 YEARS".

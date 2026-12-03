@@ -913,7 +913,8 @@ const Ui: React.FC = () => (
     <Shot a={F.forty - X} b={F.long - X}><Gliese /></Shot>
     <Shot a={F.long - X} b={F.end + 30}><Closing /></Shot>
 
-    <HeadlineBox line1="Message sent." line2="Arrives tomorrow." from={0} to={F.on - X} />
+    <HeadlineBox line1="Message sent." line2="Arrives when?" from={0} to={F.tomorrow} />
+    <HeadlineBox line1="Message sent." line2="Arrives tomorrow." from={F.tomorrow} to={F.on - X} />
     <HeadlineBox line1="One light-day" line2="from Earth" from={F.on - X} to={F.launched - X} />
     <HeadlineBox line1="49 years" line2="to get here" from={F.launched - X} to={F.so - X} />
     <HeadlineBox line1="Hello?" line2="Wait 2 days." from={F.so - X} to={F.y1990 - X} />
