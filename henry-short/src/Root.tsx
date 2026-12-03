@@ -6,6 +6,7 @@ import { STYLES } from "./chars/kit/styles";
 import { SHORTS } from "./shorts";
 import type { Short } from "./shorts/types";
 import { THUMBS } from "./thumbnails";
+import { BRAND_STILLS } from "./brand/preview";
 
 // 9:16 is what gets posted; 16:9 is the same staged scene framed wider, for the monthly long-form.
 const FORMATS = [
@@ -50,6 +51,10 @@ export const RemotionRoot: React.FC = () => (
     ))}
     {THUMBS.map((t) => (
       <Still key={t.id} id={t.id} component={t.component} width={1080} height={1920} />
+    ))}
+    {/* The Huhnestly brand furniture on one frame per format: src/brand, docs/brand.md. */}
+    {BRAND_STILLS.map((b) => (
+      <Still key={b.id} id={b.id} component={b.component} width={b.width} height={b.height} />
     ))}
     {ENTRIES.map((e) => (
       <Composition
