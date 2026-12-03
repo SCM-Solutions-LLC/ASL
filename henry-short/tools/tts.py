@@ -149,7 +149,7 @@ QWEN_REF = Path("public/vo/voice/huhnestly-narrator.wav")
 QWEN_REF_TEXT = Path("public/vo/voice/huhnestly-narrator.txt")
 
 
-def synthesise_qwen3(lines, seed):
+def synthesise_qwen3(lines, seed, tempo=1.0):
     """Clone the channel voice with Qwen3-TTS Base, one sentence at a time (so boundaries stay measured).
     Runs on CPU in the cloud: slow (minutes per short) but needs no GPU."""
     os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
@@ -175,6 +175,10 @@ def synthesise_qwen3(lines, seed):
         if sr != SR:
             import librosa
             audio = librosa.resample(audio, orig_sr=sr, target_sr=SR).astype(np.float32)
+        if tempo != 1.0:
+            # The reference take reads slowly (~115 wpm); stretch without changing pitch.
+            import librosa
+            audio = librosa.effects.time_stretch(audio, rate=tempo).astype(np.float32)
         if not audio.size:
             sys.exit(f"Qwen3-TTS returned no audio for: {line[:60]!r}")
         chunks.append((line, audio))
@@ -223,6 +227,8 @@ def main():
     p.add_argument("slug", nargs="?", help="the short's slug, e.g. scale-of-the-sun")
     p.add_argument("--engine", choices=["kokoro", "qwen3"], default="kokoro",
                    help="kokoro (default) or qwen3: the channel voice cloned from public/vo/voice/")
+    p.add_argument("--tempo", type=float, default=1.0,
+                   help="qwen3 only: pitch-preserving speed-up, e.g. 1.25 (aim for ~150-165 words a minute)")
     p.add_argument("--voice", default="af_heart", help="Kokoro voice id (default: af_heart)")
     p.add_argument("--speed", type=float, default=1.0)
     p.add_argument("--seed", type=int, default=0, help="pins Kokoro's sampling so a re-run is identical")
@@ -239,7 +245,7 @@ def main():
     if not script.exists():
         sys.exit(f"{script} does not exist. Write the script first.")
     lines = sentences(read_script(script))
-    chunks = synthesise_qwen3(lines, args.seed) if args.engine == "qwen3" else synthesise(lines, args.voice, args.speed, args.seed)
+    chunks = synthesise_qwen3(lines, args.seed, args.tempo) if args.engine == "qwen3" else synthesise(lines, args.voice, args.speed, args.seed)
     audio, words = assemble(chunks, args.trim)
     write_wav(audio_path, audio)
 
@@ -247,7 +253,7 @@ def main():
     out.write_text(
         json.dumps(
             {
-                "generated_by": (f"tools/tts.py --engine qwen3 --seed {args.seed}" if args.engine == "qwen3"
+                "generated_by": (f"tools/tts.py --engine qwen3 --seed {args.seed} --tempo {args.tempo}" if args.engine == "qwen3"
                                  else f"tools/tts.py --voice {args.voice} --speed {args.speed} --seed {args.seed}")
                 + (f" --trim {args.trim}" if args.trim is not None else ""),
                 "script": str(script),
