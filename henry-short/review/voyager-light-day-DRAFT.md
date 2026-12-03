@@ -3,14 +3,15 @@
 Not approved, not uploaded. Nothing in this branch posts anywhere (GUARDRAILS F1).
 
 - **Short:** `voyager-light-day`, composition `voyager-light-day-Space` (9:16). A 16:9 cut `voyager-light-day-SpaceWide` also exists.
-- **Length:** about 104 s (102.8 s of voice + outro). Under the 3-minute limit (E5). No burned-in captions (E5).
-- **Voice:** Kokoro `af_heart`, `npm run tts -- voyager-light-day --speed 1.08 --trim 0.2` (D3).
+- **Length:** about 112 s (111.4 s of voice + outro). Under the 3-minute limit (E5). No burned-in captions (E5).
+- **Voice:** Qwen3-TTS VoiceDesign (Apache-2.0), run locally in VoiceStudio on Saawan's Mac: a designed voice ("warm, curious American female science narrator"), seed 1, Saawan's pick A1. Long pauses capped and sped up x1.1 with pitch kept; word times from local Whisper mapped onto the script (D2, D3).
 - **Music:** `space` bed (CC0, already in the repo), looped under the read.
 - **Sources:** every spoken line is sourced to NASA's own Voyager pages, read 2026-12-03 (`script/voyager-light-day.txt`, SOURCES block).
 - **Revision 2 (Dec 3, after Saawan's review):** new hook, new opening, richer motion throughout. The 1976 test photo is gone.
 - **Revision 3 (Dec 3, Saawan's second note):** real Voyager images and the transmission quote. A real photo of the Voyager 1 launch (1977), Suzanne Dodd's exact words about waiting two days for a reply (read out and shown word by word beside a NASA photo of her), and a closing shot on NASA's artist's concept of Voyager in deep space.
 - **Revision 4 (Dec 3, Saawan's third note):** the hook is now a question with a held-back answer. "If you sent Voyager 1 a message right now, guess when it would actually get it. This time tomorrow." The headline reads "Message sent. / Arrives when?" while the clock runs, and switches to "Arrives tomorrow." when the answer lands at about 5 s.
 - **Revision 5 (Dec 3, Saawan's fourth note):** the answer is held back until about 21 s. The hook asks "how long would it take to get there? Minutes? Hours?", the Moon/Sun/Neptune ladder builds, and "Your message wouldn't arrive until this time tomorrow" lands as the pulse tops out. New dated line "As of December 2026, it's more than one light-day away" (headline "One light-day+ / as of Dec 2026"). The Pale Blue Dot now credits Carl Sagan's idea and shows his words, verbatim: "Look again at that dot. That's here. That's home. That's us." The short ends on a question to viewers: "If you could send Voyager 1 one last message, what would you say?", with a yellow question card.
+- **Revision 6 (Dec 3, voice):** Kokoro replaced by the Qwen3 voice Saawan picked, for natural question intonation. Visuals re-timed to the new read.
 - **Fact-check (A7):** 47 of 47 claims confirmed (`factcheck/voyager-light-day.json`, 10th independent pass, against script sha256 d44c50fb…2bf). Sagan's quote is checked against NASA quoting his book (the book itself could not be opened from here). One stale note: SOURCES item 1 says the answer lands "about 15 s in"; the recording puts it at 21.5 s. Left as is so the fact-check stays valid. Earlier passes caught a wrong launch-photo credit (pass 7) and a wrong km digit (pass 5). `npm run lint` and `npm run publishable` pass.
 
 ## Title
@@ -86,12 +87,14 @@ No engagement bait (E2). Every caption fact is in the script and the fact-check.
 
 ## Needs Saawan
 
+- **Listen for:** how "Gliese 445" is pronounced, and the very end of "what would you say?" (the model stops right on the last word; I added a short fade and silence after it).
+
 1. **Watch the render** (link in the PR). Nothing was approved; F1 approval goes on that exact MP4's hash.
 2. **The script is dated "As of December 2026".** If it goes up later, update that line. The trip grows about 30 minutes a year; "this time tomorrow" holds until about mid-2027.
 3. **Re-check "Only two are still on" on the day you upload.** NASA's instrument table was last updated Apr 17, 2026. If NASA turns another one off, that line and the "2 of 10" panel are wrong.
 4. **First Huhnestly-brand short built in code.** Check that the look (photo + leader labels, white headline box, yellow tags, Night diagrams) matches what you approved on Dec 2. It uses the repo's Inter Black. Inter Tight would need its font file added (docs/brand.md).
-5. **Music bed loops.** The `space` bed is 45 s and the short is about 104 s, so it loops twice under the voice. Swap it for a longer CC0 track if the loop is audible.
+5. **Music bed loops.** The `space` bed is 45 s and the short is about 104 s, so it loops under the voice. Swap it for a longer CC0 track if the loop is audible.
 6. **One source quirk, now noted in SOURCES.** NASA's FAQ still calls Pluto the most distant planet, while the script follows NASA's newer light-day page.
 7. **No placeholder cards.** All four images are public-domain NASA images, declared in `public/SOURCES.json`. The unused 1976 photo has been removed.
 8. **A real person on screen.** Suzanne Dodd is a living public figure. She appears only beside her own words, quoted exactly as NASA prints them, and the narrator reads them as a quote. Check that you're comfortable with this; the fallback is the same quote card without her photo.
-9. **Length went up 20 s** (84 s to 104 s) with the held-back answer, the Sagan line and the ending question. If retention dips, the first cut to try is the Gliese 445 line.
+9. **Length went up to about 112 s** (84 s in v4) with the held-back answer, the Sagan line and the ending question. If retention dips, the first cut to try is the Gliese 445 line.

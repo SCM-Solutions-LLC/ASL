@@ -134,3 +134,11 @@ What is still true and worth keeping:
 `elevenlabs.io`, `help.elevenlabs.io` and `api.elevenlabs.io` are now on the environment's
 Allowed domains, so these terms can be re-checked directly from a cloud session. Worth
 re-reading before any pricing or licensing decision, since both move.
+
+## Qwen3-TTS via VoiceStudio (added 2026-12-03)
+
+Qwen3-TTS-12Hz-1.7B-VoiceDesign (and the mlx-community 4-bit conversion) is Apache-2.0 per its
+Hugging Face model card, so output is fine for commercial use. It runs locally on the Mac in
+VoiceStudio. VoiceStudio's default engine, OmniVoice, is CC-BY-NC: never use it. Always pass the
+model explicitly and check the active engine before generating. A designed voice (from a text
+description) is allowed; cloning or imitating a real person's voice is not (D3).
