@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLOR } from "../../brand/tokens";
 import { HeadlineBox, HighlightTag, Leader, SmallPrint } from "../../brand/ui";
 import { makeEdit } from "../../edit";
@@ -8,26 +8,27 @@ import alignment from "../../generated/voyager-light-day.alignment.json";
 import { ramp, ease } from "../altar-stone/shots";
 import type { Short } from "../types";
 
-// Voyager 1 at one light-day (crossed 18 Nov 2026). The first Huhnestly-brand short built on
-// src/brand: real NASA photos with leader labels where a camera can show it (a Voyager in testing,
-// 1976; the Pale Blue Dot, 1990), flat diagrams on Night for every number. Its own idea (B3): the
-// distance is measured in light-travel time throughout, and the big diagram is drawn to scale in
-// that unit, so the Moon and the Sun sit within a few pixels of Earth and Neptune a sixth of the way up.
+// Voyager 1 at one light-day (crossed 18 Nov 2026), in the Huhnestly brand (src/brand). The idea (B3):
+// distance measured in light-travel time throughout. The hook is a message you could send right now
+// and a clock that runs a full 24 hours before it arrives; the same message-and-clock comes back for
+// the two-day round trip. The one real photo is the Pale Blue Dot (1990); everything else is a
+// diagram on Night, with parallax stars and camera moves so nothing sits still.
 //
 // VO: Kokoro (`npm run tts -- voyager-light-day`) from script/voyager-light-day.txt, fact-checked in
 // factcheck/voyager-light-day.json. Everything is drawn in `ui` (output px), so both formats share the
-// geometry through `P`. No burned-in captions (GUARDRAILS E5). On-screen rules from the SOURCES
-// block (A6): the 1976 photo is "a Voyager spacecraft", not named Voyager 1; the ladder and the
-// nearest-star bar are to scale and say so; the other diagrams say "not to scale".
+// geometry through `useP`. No burned-in captions (GUARDRAILS E5). On-screen rules from the SOURCES
+// block (A6): the opener is an illustration with an example time; the ladder and the nearest-star bar
+// are to scale and say so; the other diagrams say "not to scale".
 const edit = makeEdit({ alignment });
 const at = edit.at;
 
 const F = {
+  tomorrow: at("tomorrow"),
   on: at("on"),
   november: at("november"),
   distance: at("distance"),
   billion: at("billion"),
-  signal: at("signal", 1),
+  signal: at("signal"),
   moon: at("moon"),
   sun: at("sun"),
   neptune: at("neptune"),
@@ -40,6 +41,7 @@ const F = {
   send: at("send"),
   home: at("home"),
   wait: at("wait"),
+  two: at("two"),
   reply: at("reply"),
   y1990: at("1990"),
   photo: at("photo"),
@@ -52,84 +54,212 @@ const F = {
   nearest: at("nearest"),
   lightYears: at("light-years"),
   forty: at("forty"),
+  point: at("point"),
   gliese: at("gliese"),
-  long: at("long"),
+  quiet: at("quiet"),
   end: edit.duration,
 };
 
-const X = 8; // crossfade between shots, frames
+const X = 8; // shot transition, frames
 
-// Geometry from fractions of the frame, so 9:16 and 16:9 share every layout.
 const useP = () => {
-  const { width: W, height: H } = useVideoConfig();
-  const v = H > W;
-  return { W, H, v, x: (f: number) => f * W, y: (f: number) => f * H };
+  const { width: W, height: H, fps } = useVideoConfig();
+  return { W, H, v: H > W, fps };
 };
 
-// A shot: fades in over X frames at `a` (none on frame 0) and out over X frames at `b`.
+// A spring from 0 to 1 starting at frame `a` (0 before it).
+const useSpring = (a: number, damping = 13, mass = 0.8) => {
+  const f = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  return f < a ? 0 : spring({ frame: f - a, fps, config: { damping, mass } });
+};
+
+const inOut = (t: number) => Easing.inOut(Easing.cubic)(Math.max(0, Math.min(1, t)));
+
+// A shot settles in from a slight zoom as it arrives and keeps pushing as the next one comes over it.
 const Shot: React.FC<{ a: number; b: number; children: React.ReactNode }> = ({ a, b, children }) => {
   const f = useCurrentFrame();
   if (f < a || f > b + X) return null;
-  const o = (a <= 0 ? 1 : ramp(f, a, a + X)) * (1 - ramp(f, b, b + X));
-  return <AbsoluteFill style={{ opacity: o }}>{children}</AbsoluteFill>;
+  const i = a <= 0 ? 1 : ease(ramp(f, a, a + X));
+  const o = ease(ramp(f, b, b + X));
+  const s = (1.06 - 0.06 * i) * (1 + 0.08 * o);
+  return <AbsoluteFill style={{ opacity: i * (1 - o), scale: `${s}` }}>{children}</AbsoluteFill>;
 };
 
-const Night: React.FC = () => <AbsoluteFill style={{ background: COLOR.night }} />;
+// A slow camera move over a whole shot: a push from `z0` to `z1` about (ox, oy).
+const Cam: React.FC<{ a: number; b: number; z0?: number; z1?: number; ox?: string; oy?: string; children: React.ReactNode }> = ({
+  a,
+  b,
+  z0 = 1,
+  z1 = 1.08,
+  ox = "50%",
+  oy = "50%",
+  children,
+}) => {
+  const f = useCurrentFrame();
+  const t = ramp(f, a, b);
+  return <AbsoluteFill style={{ transformOrigin: `${ox} ${oy}`, scale: `${z0 + (z1 - z0) * t}` }}>{children}</AbsoluteFill>;
+};
 
-// Fixed stars, so every render draws the same sky.
-const STARS = Array.from({ length: 160 }, (_, i) => {
-  const s = (i * 9301 + 49297) % 233280;
-  return { x: (s % 1000) / 1000, y: ((s * 7) % 1000) / 1000, r: 0.8 + (s % 3) * 0.6, o: 0.25 + ((s >> 3) % 5) / 10 };
-});
-const Stars: React.FC<{ drift?: number }> = ({ drift = 0 }) => {
+// Night, with a faint glow so the black has depth.
+const Night: React.FC = () => (
+  <AbsoluteFill
+    style={{
+      background: `radial-gradient(ellipse 70% 50% at 75% 25%, rgba(70,95,160,0.28), transparent 70%), radial-gradient(ellipse 60% 45% at 15% 85%, rgba(95,70,140,0.22), transparent 70%), ${COLOR.night}`,
+    }}
+  />
+);
+
+// Three layers of fixed stars. Nearer layers move faster (parallax) and twinkle; `streak` stretches
+// them into lines along the motion, for speed.
+const LAYERS = [0.25, 0.6, 1.2].map((depth, l) =>
+  Array.from({ length: [110, 55, 22][l] }, (_, i) => {
+    const s = ((i + 1) * 9301 + (l + 1) * 49297) % 233280;
+    return { x: (s % 1000) / 1000, y: ((s * 7) % 1000) / 1000, r: (0.7 + (s % 3) * 0.45) * (0.8 + depth), o: 0.25 + ((s >> 3) % 6) / 10, ph: s % 97, depth };
+  }),
+);
+const Stars: React.FC<{ vx?: number; vy?: number; streak?: number }> = ({ vx = -0.4, vy = 0, streak = 0 }) => {
+  const f = useCurrentFrame();
   const { W, H } = useP();
+  const wrap = (a: number, m: number) => ((a % m) + m) % m;
   return (
     <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
-      {STARS.map((s, i) => (
-        <circle key={i} cx={((s.x * W + drift * (0.3 + s.r)) % W + W) % W} cy={s.y * H} r={s.r} fill="#fff" opacity={s.o} />
-      ))}
+      {LAYERS.flat().map((s, i) => {
+        const x = wrap(s.x * W + f * vx * s.depth * 2, W);
+        const y = wrap(s.y * H + f * vy * s.depth * 2, H);
+        const o = s.o * (0.75 + 0.25 * Math.sin(f * 0.12 + s.ph));
+        if (streak > 0) {
+          const len = streak * s.depth * 40;
+          return <line key={i} x1={x} y1={y} x2={x + len} y2={y} stroke="#fff" strokeWidth={s.r} strokeLinecap="round" opacity={o} />;
+        }
+        return <circle key={i} cx={x} cy={y} r={s.r} fill="#fff" opacity={o} />;
+      })}
     </svg>
   );
 };
 
 // Voyager as a line drawing: dish, bus, magnetometer boom. A symbol, never a picture of the craft.
-const Probe: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`} stroke="#fff" strokeWidth={4 / s} fill="none" strokeLinecap="round">
-    <path d="M -34 -6 Q 0 -30 34 -6" />
-    <line x1={0} y1={-16} x2={0} y2={10} />
-    <rect x={-12} y={10} width={24} height={14} />
-    <line x1={12} y1={18} x2={70} y2={40} />
-    <line x1={-12} y1={18} x2={-44} y2={34} />
+const Probe: React.FC<{ x: number; y: number; s?: number; glow?: number }> = ({ x, y, s = 1, glow = 0.5 }) => {
+  const f = useCurrentFrame();
+  const rot = Math.sin(f / 40) * 4;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+      <circle r={70} fill="url(#probeGlow)" opacity={Math.min(1, glow)} />
+      <g stroke="#fff" strokeWidth={4 / s + 1} fill="none" strokeLinecap="round">
+        <path d="M -34 -6 Q 0 -30 34 -6" />
+        <line x1={0} y1={-16} x2={0} y2={10} />
+        <rect x={-12} y={10} width={24} height={14} />
+        <line x1={12} y1={18} x2={70} y2={40} />
+        <line x1={-12} y1={18} x2={-44} y2={34} />
+      </g>
+    </g>
+  );
+};
+
+// Shared gradients: Earth, its atmosphere, the probe's glow, the pulse, a star.
+const Defs: React.FC = () => (
+  <defs>
+    <radialGradient id="earthBody" cx="35%" cy="32%" r="75%">
+      <stop offset="0" stopColor="#8cc6ff" />
+      <stop offset="0.45" stopColor="#2f6fb3" />
+      <stop offset="1" stopColor="#081a36" />
+    </radialGradient>
+    <radialGradient id="earthAir">
+      <stop offset="0.78" stopColor="#6db4ff" stopOpacity="0.45" />
+      <stop offset="1" stopColor="#6db4ff" stopOpacity="0" />
+    </radialGradient>
+    <radialGradient id="probeGlow">
+      <stop offset="0" stopColor="#ffffff" stopOpacity="0.35" />
+      <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
+    </radialGradient>
+    <radialGradient id="pulseGlow">
+      <stop offset="0" stopColor={COLOR.highlight} stopOpacity="0.9" />
+      <stop offset="1" stopColor={COLOR.highlight} stopOpacity="0" />
+    </radialGradient>
+    <radialGradient id="starGlow">
+      <stop offset="0" stopColor="#ffd2a6" stopOpacity="0.8" />
+      <stop offset="1" stopColor="#ffb27a" stopOpacity="0" />
+    </radialGradient>
+  </defs>
+);
+
+const Earth: React.FC<{ x: number; y: number; r: number }> = ({ x, y, r }) => (
+  <g>
+    <circle cx={x} cy={y} r={r * 1.22} fill="url(#earthAir)" />
+    <circle cx={x} cy={y} r={r} fill="url(#earthBody)" />
+    <path
+      d={`M ${x - r * 0.6} ${y - r * 0.2} q ${r * 0.3} ${-r * 0.25} ${r * 0.6} ${-r * 0.05} t ${r * 0.5} ${r * 0.1} M ${x - r * 0.4} ${y + r * 0.3} q ${r * 0.35} ${-r * 0.15} ${r * 0.8} ${r * 0.02}`}
+      stroke="#ffffff"
+      strokeOpacity={0.35}
+      strokeWidth={Math.max(2, r * 0.06)}
+      fill="none"
+      strokeLinecap="round"
+    />
   </g>
 );
 
-const EarthDot: React.FC<{ x: number; y: number; r: number }> = ({ x, y, r }) => (
-  <circle cx={x} cy={y} r={r} fill="#2f6fb3" stroke="#fff" strokeWidth={3} />
-);
+// A pulse of light: a yellow dot with a glow and a fading trail behind it along `path(t)`.
+const Pulse: React.FC<{ t: number; path: (t: number) => [number, number]; r: number; trail?: number }> = ({ t, path, r, trail = 0.12 }) => {
+  if (t <= 0) return null;
+  const n = 14;
+  const pts = Array.from({ length: n + 1 }, (_, i) => path(Math.max(0, t - trail * (1 - i / n))));
+  const [x, y] = path(t);
+  return (
+    <g>
+      {pts.slice(1).map((p, i) => (
+        <line key={i} x1={pts[i][0]} y1={pts[i][1]} x2={p[0]} y2={p[1]} stroke={COLOR.highlight} strokeWidth={r * 1.2 * (i / n)} strokeLinecap="round" opacity={(i / n) * 0.9} />
+      ))}
+      <circle cx={x} cy={y} r={r * 4} fill="url(#pulseGlow)" />
+      <circle cx={x} cy={y} r={r} fill={COLOR.highlight} stroke={COLOR.ink} strokeWidth={2} />
+    </g>
+  );
+};
 
-const Txt: React.FC<{ x: number; y: number; size: number; children: React.ReactNode; align?: "left" | "right" | "center"; o?: number; color?: string }> = ({
-  x,
-  y,
-  size,
-  children,
-  align = "left",
-  o = 1,
-  color = COLOR.white,
-}) => (
+// An expanding ring, for an arrival.
+const Ring: React.FC<{ x: number; y: number; a: number; r: number; color?: string }> = ({ x, y, a, r, color = COLOR.highlight }) => {
+  const f = useCurrentFrame();
+  const t = ramp(f, a, a + 22);
+  if (t <= 0 || t >= 1) return null;
+  return <circle cx={x} cy={y} r={r * (0.3 + t)} fill="none" stroke={color} strokeWidth={6 * (1 - t) + 1} opacity={1 - t} />;
+};
+
+const Svg: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { W, H } = useP();
+  return (
+    <svg width={W} height={H} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
+      <Defs />
+      {children}
+    </svg>
+  );
+};
+
+const Txt: React.FC<{
+  x: number;
+  y: number;
+  size: number;
+  children: React.ReactNode;
+  align?: "left" | "right" | "center";
+  o?: number;
+  color?: string;
+  dx?: number;
+  upper?: boolean;
+}> = ({ x, y, size, children, align = "left", o = 1, color = COLOR.white, dx = 0, upper = true }) => (
   <div
     style={{
       position: "absolute",
       top: y,
       ...(align === "right" ? { right: x } : { left: x }),
-      translate: align === "center" ? "-50% 0" : undefined,
+      translate: `${align === "center" ? "-50%" : "0px"} 0`,
+      transform: `translateX(${dx}px)`,
       fontFamily: CAPTION,
       fontWeight: 900,
       fontSize: size,
       lineHeight: 1.1,
       color,
       opacity: o,
-      textTransform: "uppercase",
+      textTransform: upper ? "uppercase" : "none",
       whiteSpace: "nowrap",
+      fontVariantNumeric: "tabular-nums",
       textShadow: `0 2px 10px ${COLOR.labelShadow}`,
     }}
   >
@@ -137,51 +267,135 @@ const Txt: React.FC<{ x: number; y: number; size: number; children: React.ReactN
   </div>
 );
 
-// ---------------------------------------------------------------- 1. the hook, on a real photo
+const pad = (n: number) => String(Math.floor(n)).padStart(2, "0");
+const clock = (seconds: number) => `${pad(seconds / 3600)}:${pad((seconds % 3600) / 60)}:${pad(seconds % 60)}`;
 
-const PhotoTesting: React.FC = () => {
+// ---------------------------------------------------------------- 1. the hook: a message, a 24-hour clock
+
+const Hook: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
-  // The image is 1770×1800; cover the frame and creep in slowly.
-  const z = 1 + 0.06 * ease(ramp(f, 0, F.on));
-  const scale = Math.max(W / 1770, H / 1800) * z;
-  const w = 1770 * scale;
-  const h = 1800 * scale;
-  const left = (W - w) * (v ? 0.18 : 0.5);
-  const top = (H - h) / 2;
-  // The instruments at the end of the science boom, right of centre in the photo.
-  const ix = left + 0.55 * w;
-  const iy = top + 0.42 * h;
+  const go = 10; // the message leaves
+  const p = inOut(ramp(f, go, F.tomorrow));
+  const arrived = f >= F.tomorrow;
+  const bounce = useSpring(go, 9);
+  const [ex, ey, er] = v ? [W * 0.08, H * 0.94, W * 0.42] : [W * 0.06, H * 1.0, H * 0.42];
+  const [vx, vy] = v ? [W * 0.8, H * 0.27] : [W * 0.86, H * 0.3];
+  const sx = ex + er * 0.7;
+  const sy = ey - er * 0.72;
+  const cx = (sx + vx) / 2 + (v ? 160 : 0);
+  const cy = Math.min(sy, vy) - (v ? 40 : 120);
+  const path = (t: number): [number, number] => [
+    (1 - t) ** 2 * sx + 2 * (1 - t) * t * cx + t ** 2 * vx,
+    (1 - t) ** 2 * sy + 2 * (1 - t) * t * cy + t ** 2 * vy,
+  ];
+  const d = `M ${sx} ${sy} Q ${cx} ${cy} ${vx} ${vy}`;
+  const cardW = v ? W * 0.82 : W * 0.4;
+  const cardX = v ? (W - cardW) / 2 : W * 0.3;
+  const cardY = v ? H * 0.37 : H * 0.36;
+  const big = v ? 128 : 96;
+  const sm = v ? 34 : 26;
+  const flash = arrived ? 1 - ramp(f, F.tomorrow, F.tomorrow + 12) : 0;
+  const nudge = Math.sin(Math.PI * Math.min(1, bounce)) * (1 - ramp(f, go, go + 20));
   return (
     <>
-      <Img src={staticFile("img/voyager-testing-1976.jpg")} style={{ position: "absolute", left, top, width: w, height: h }} />
-      <AbsoluteFill style={{ background: "linear-gradient(rgba(0,0,0,0.15), transparent 30%, transparent 60%, rgba(0,0,0,0.55))" }} />
-      <Leader from={8} x1={ix} y1={iy} x2={ix - 40} y2={iy + H * (v ? 0.12 : 0.2)} label="A Voyager spacecraft" sub="in testing, 18 Nov 1976" />
-      <HighlightTag from={at("full")} x={v ? W * 0.5 : W * 0.45} y={v ? H * 0.31 : H * 0.12} text="24 HOURS" />
+      <Night />
+      <Cam a={0} b={F.on} z0={1} z1={1.07} ox="70%" oy="40%">
+        <Stars vx={-0.25} vy={0.15} />
+        <Svg>
+          <path d={d} stroke="#fff" strokeOpacity={0.35} strokeWidth={3} strokeDasharray="10 14" fill="none" />
+          <Earth x={ex} y={ey} r={er} />
+          <Probe x={vx} y={vy} s={v ? 1.15 : 0.95} glow={0.5 + flash} />
+          <Ring x={vx} y={vy} a={F.tomorrow} r={v ? 160 : 120} />
+          <Pulse t={f >= go ? Math.max(0.01, p) : 0} path={path} r={v ? 11 : 9} trail={0.1} />
+        </Svg>
+        <Txt x={vx} y={vy + (v ? 64 : 52)} size={sm} align="center">Voyager 1</Txt>
+      </Cam>
+      <div
+        style={{
+          position: "absolute",
+          left: cardX,
+          top: cardY,
+          width: cardW,
+          padding: v ? "36px 40px" : "26px 30px",
+          boxSizing: "border-box",
+          background: "rgba(15,20,32,0.82)",
+          border: "2px solid rgba(255,255,255,0.22)",
+          borderRadius: v ? 36 : 28,
+          boxShadow: "0 20px 60px rgba(0,0,0,0.5)",
+          fontFamily: CAPTION,
+          fontWeight: 900,
+          color: COLOR.white,
+        }}
+      >
+        <div style={{ display: "flex", justifyContent: "flex-end" }}>
+          <div
+            style={{
+              background: COLOR.highlight,
+              color: COLOR.ink,
+              fontSize: v ? 56 : 42,
+              padding: v ? "18px 30px" : "12px 22px",
+              borderRadius: v ? "34px 34px 8px 34px" : "26px 26px 6px 26px",
+              scale: `${1 + 0.08 * nudge}`,
+              transformOrigin: "100% 100%",
+            }}
+          >
+            Hello, Voyager 1
+          </div>
+        </div>
+        <div style={{ textAlign: "right", fontSize: sm, opacity: 0.75, marginTop: 10 }}>Sent: today 9:00 AM</div>
+        <div style={{ fontSize: big, lineHeight: 1, marginTop: v ? 28 : 18, fontVariantNumeric: "tabular-nums", letterSpacing: "-0.02em", color: arrived ? COLOR.highlight : COLOR.white }}>
+          {clock(86400 * p)}
+        </div>
+        <div style={{ height: v ? 14 : 10, background: "rgba(255,255,255,0.18)", borderRadius: 8, marginTop: v ? 22 : 14, overflow: "hidden" }}>
+          <div style={{ width: `${p * 100}%`, height: "100%", background: COLOR.highlight }} />
+        </div>
+        <div style={{ fontSize: sm, marginTop: 14, opacity: arrived ? 1 : 0.75, color: arrived ? COLOR.highlight : COLOR.white }}>
+          {arrived ? "Arrives: tomorrow 9:00 AM" : f >= go ? "In transit…" : "Sending…"}
+        </div>
+      </div>
+      <HighlightTag from={F.tomorrow} x={W * 0.5} y={v ? H * 0.78 : H * 0.86} text="24 HOURS" />
+      <SmallPrint text="Illustration, not to scale" />
     </>
   );
 };
 
-// ---------------------------------------------------------------- 2. one light-day, not to scale
+// ---------------------------------------------------------------- 2. one light-day: pull back from Earth
 
 const LightDay: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
-  const [ex, ey, vx, vy] = v ? [W * 0.2, H * 0.68, W * 0.78, H * 0.36] : [W * 0.18, H * 0.68, W * 0.8, H * 0.38];
-  const draw = ease(ramp(f, F.on, F.on + 30));
+  const [ex, ey, vx, vy] = v ? [W * 0.2, H * 0.66, W * 0.78, H * 0.36] : [W * 0.16, H * 0.66, W * 0.8, H * 0.4];
+  const a = F.on - X;
+  // Start tight on Earth, pull back as Voyager comes into view and the line to it draws.
+  const z = interpolate(f, [a, F.on + 40], [2.6, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) });
+  const draw = inOut(ramp(f, F.on + 6, F.distance));
+  const n = inOut(ramp(f, F.distance, F.billion + 6));
+  const km = Math.round(25902068371 * n).toLocaleString("en-US");
+  const path = (t: number): [number, number] => [ex + (vx - ex) * t, ey + (vy - ey) * t];
+  const pulseT = (((f - F.distance) / 45) % 1 + 1) % 1;
+  const seen = ramp(f, F.on + 22, F.on + 36);
   return (
     <>
       <Night />
-      <Stars drift={-f * 0.2} />
-      <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
-        <line x1={ex} y1={ey} x2={ex + (vx - ex) * draw} y2={ey + (vy - ey) * draw} stroke="#fff" strokeWidth={4} strokeDasharray="12 16" />
-        <EarthDot x={ex} y={ey} r={v ? 46 : 38} />
-        <Probe x={vx} y={vy} s={v ? 1.4 : 1.1} />
-      </svg>
-      <Txt x={ex - 60} y={ey + 64} size={v ? 40 : 32}>Earth</Txt>
-      <Txt x={vx - 90} y={vy + 70} size={v ? 40 : 32}>Voyager 1</Txt>
-      <HighlightTag from={F.november} x={v ? W * 0.5 : W * 0.5} y={v ? H * 0.28 : H * 0.24} text="18 NOV 2026" />
-      <HighlightTag from={F.billion} x={(ex + vx) / 2} y={(ey + vy) / 2 + (v ? 120 : 80)} text="25.9 BILLION KM" />
+      <Stars vx={-0.15} />
+      <AbsoluteFill style={{ transformOrigin: `${ex}px ${ey}px`, scale: `${z}` }}>
+        <Svg>
+          <line x1={ex} y1={ey} x2={ex + (vx - ex) * draw} y2={ey + (vy - ey) * draw} stroke="#fff" strokeWidth={4} strokeDasharray="12 16" strokeDashoffset={-f * 2} />
+          {f >= F.distance ? <Pulse t={Math.max(0.01, pulseT)} path={path} r={v ? 9 : 7} trail={0.15} /> : null}
+          <Earth x={ex} y={ey} r={v ? 56 : 44} />
+          <g opacity={seen}>
+            <Probe x={vx} y={vy} s={v ? 1.4 : 1.1} />
+          </g>
+        </Svg>
+        <Txt x={ex} y={ey + (v ? 80 : 64)} size={v ? 40 : 32} align="center">Earth</Txt>
+        <Txt x={vx} y={vy + (v ? 80 : 64)} size={v ? 40 : 32} align="center" o={seen}>Voyager 1</Txt>
+      </AbsoluteFill>
+      <Txt x={W * 0.5} y={v ? H * 0.76 : H * 0.78} size={v ? 64 : 52} align="center" o={ramp(f, F.distance, F.distance + 6)}>
+        {km} km
+      </Txt>
+      <HighlightTag from={F.november} x={W * 0.5} y={v ? H * 0.26 : H * 0.24} text="18 NOV 2026" />
+      <HighlightTag from={F.billion} x={W * 0.5} y={v ? H * 0.84 : H * 0.9} text="25.9 BILLION KM" />
       <SmallPrint text="not to scale" />
     </>
   );
@@ -199,63 +413,81 @@ const LADDER = [
 
 const Ladder: React.FC = () => {
   const f = useCurrentFrame();
-  const { W, H, v } = useP();
+  const { W, H, v, fps } = useP();
   const ax = v ? W * 0.3 : W * 0.5;
   const y0 = v ? H * 0.8 : H * 0.86; // Earth
   const y1 = v ? H * 0.24 : H * 0.2; // one light-day
   const yOf = (t: number) => y0 - (t / 1440) * (y0 - y1);
-  // A pulse climbs the axis: on the Moon/Sun at their words, Neptune at its word, the top at "Voyager".
-  const p = f < F.neptune ? ease(ramp(f, F.signal, F.neptune)) * (250 / 1440) : (250 + ease(ramp(f, F.neptune, F.voyager)) * 1190) / 1440;
-  const py = y0 - p * (y0 - y1);
+  // The pulse climbs: past the Moon and Sun almost at once, Neptune at its word, the top at "Voyager".
+  const p = f < F.neptune ? inOut(ramp(f, F.signal, F.neptune)) * (250 / 1440) : (250 + inOut(ramp(f, F.neptune, F.voyager)) * 1190) / 1440;
+  const path = (t: number): [number, number] => [ax, y0 - t * (y0 - y1)];
   const lab = v ? 40 : 30;
   const sub = v ? 32 : 24;
-  // Moon and Sun share the bottom pixel row at this scale, so their labels fan out to the left.
   const spots = [
     { lx: ax - (v ? 40 : 60), ly: y0 + (v ? 40 : 30), side: "left" },
     { lx: ax - (v ? 40 : 60), ly: y0 - (v ? 70 : 55), side: "left" },
     { lx: ax + (v ? 50 : 60), ly: yOf(250), side: "right" },
     { lx: ax + (v ? 50 : 60), ly: y1, side: "right" },
   ];
+  const pop = (a: number) => (f < a ? 0 : spring({ frame: f - a, fps, config: { damping: 11, mass: 0.6 } }));
+  const py = path(p)[1];
+  const copies = [2, 3, 4, 5];
   return (
     <>
       <Night />
-      <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
-        <line x1={ax} y1={y0} x2={ax} y2={y1} stroke="#fff" strokeWidth={4} opacity={0.6} />
-        <line x1={ax} y1={y0} x2={ax} y2={py} stroke={COLOR.highlight} strokeWidth={6} />
+      <Cam a={F.signal - X} b={F.launched} z0={1} z1={1.06} oy="60%">
+        <Stars vx={0} vy={0.35} />
+        <Svg>
+          <line x1={ax} y1={y0} x2={ax} y2={y1} stroke="#fff" strokeWidth={4} opacity={0.35} />
+          <line x1={ax} y1={y0} x2={ax} y2={py} stroke={COLOR.highlight} strokeWidth={6} />
+          {/* "Almost six times": Neptune's distance stacked up the axis, one copy at a time. */}
+          {copies.map((k, i) => (
+            <line key={k} x1={ax - 22} y1={yOf(250 * k)} x2={ax + 22} y2={yOf(250 * k)} stroke={COLOR.highlight} strokeWidth={4} opacity={ramp(f, F.six + i * 4, F.six + i * 4 + 4)} />
+          ))}
+          {LADDER.map((r, i) => {
+            const s = spots[i];
+            const k = pop(r.at);
+            const kk = Math.min(1, k);
+            return (
+              <g key={r.name} opacity={Math.min(1, k * 2)}>
+                <line x1={ax - 16 * k} y1={yOf(r.t)} x2={ax + 16 * k} y2={yOf(r.t)} stroke="#fff" strokeWidth={4} />
+                <line x1={ax} y1={yOf(r.t)} x2={ax + (s.lx - ax) * kk} y2={yOf(r.t) + (s.ly - yOf(r.t)) * kk} stroke="#fff" strokeWidth={2} opacity={0.7} />
+              </g>
+            );
+          })}
+          <Earth x={ax} y={y0} r={v ? 20 : 15} />
+          <Ring x={ax} y={y1} a={F.voyager} r={v ? 90 : 70} />
+          {f >= F.signal ? <Pulse t={Math.max(0.002, p)} path={path} r={v ? 12 : 9} trail={0.08} /> : null}
+        </Svg>
         {LADDER.map((r, i) => {
-          const o = ramp(f, r.at, r.at + 6);
           const s = spots[i];
-          return (
-            <g key={r.name} opacity={o}>
-              <line x1={ax - 14} y1={yOf(r.t)} x2={ax + 14} y2={yOf(r.t)} stroke="#fff" strokeWidth={4} />
-              <line x1={ax} y1={yOf(r.t)} x2={s.lx} y2={s.ly} stroke="#fff" strokeWidth={2} opacity={0.7} />
-            </g>
+          const k = pop(r.at);
+          const o = Math.min(1, k * 1.5);
+          const slide = (1 - Math.min(1, k)) * (s.side === "left" ? 30 : -30);
+          return s.side === "left" ? (
+            <div key={r.name}>
+              <Txt x={W - s.lx + 12} y={s.ly - lab * 0.6} size={lab} align="right" o={o} dx={slide}>{r.name}</Txt>
+              <Txt x={W - s.lx + 12} y={s.ly + lab * 0.55} size={sub} align="right" o={o} dx={slide} color={COLOR.highlight}>{r.txt}</Txt>
+            </div>
+          ) : (
+            <div key={r.name}>
+              <Txt x={s.lx + 12} y={s.ly - lab * 0.6} size={lab} o={o} dx={slide}>{r.name}</Txt>
+              <Txt x={s.lx + 12} y={s.ly + lab * 0.55} size={sub} o={o} dx={slide} color={COLOR.highlight}>{r.txt}</Txt>
+            </div>
           );
         })}
-        <EarthDot x={ax} y={y0} r={v ? 18 : 14} />
-        <circle cx={ax} cy={py} r={v ? 12 : 9} fill={COLOR.highlight} stroke={COLOR.ink} strokeWidth={3} opacity={f >= F.signal ? 1 : 0} />
-      </svg>
-      {LADDER.map((r, i) => {
-        const s = spots[i];
-        const o = ramp(f, r.at, r.at + 6);
-        return (
-          <div key={r.name}>
-            {s.side === "left" ? (
-              <>
-                <Txt x={W - s.lx + 12} y={s.ly - lab * 0.6} size={lab} align="right" o={o}>{r.name}</Txt>
-                <Txt x={W - s.lx + 12} y={s.ly + lab * 0.55} size={sub} align="right" o={o} color={COLOR.highlight}>{r.txt}</Txt>
-              </>
-            ) : (
-              <>
-                <Txt x={s.lx + 12} y={s.ly - lab * 0.6} size={lab} o={o}>{r.name}</Txt>
-                <Txt x={s.lx + 12} y={s.ly + lab * 0.55} size={sub} o={o} color={COLOR.highlight}>{r.txt}</Txt>
-              </>
-            )}
-          </div>
-        );
-      })}
-      <Txt x={ax + (v ? 30 : 30)} y={y0 - lab * 0.5} size={sub}>Earth</Txt>
-      <HighlightTag from={F.six} x={v ? W * 0.66 : W * 0.72} y={(yOf(250) + y1) / 2} text="ALMOST 6×" />
+        {copies.map((k, i) => (
+          <Txt key={k} x={W - ax + 34} y={yOf(250 * k) - sub * 0.6} size={sub} align="right" o={ramp(f, F.six + i * 4, F.six + i * 4 + 4)} color={COLOR.highlight}>
+            {k}×
+          </Txt>
+        ))}
+        <Txt x={ax + 30} y={y0 - lab * 0.5} size={sub}>Earth</Txt>
+        {/* The light-time readout rides beside the pulse until it reaches the top. */}
+        <Txt x={W - ax + 40} y={py - (v ? 26 : 20)} size={v ? 44 : 34} align="right" o={f < F.voyager ? ramp(y0 - py, v ? 200 : 150, v ? 240 : 180) : 0}>
+          {clock(p * 86400)}
+        </Txt>
+      </Cam>
+      <HighlightTag from={F.six} x={v ? W * 0.68 : W * 0.72} y={(yOf(250) + y1) / 2} text="ALMOST 6×" />
       <SmallPrint text="to scale in light-travel time" />
     </>
   );
@@ -269,55 +501,107 @@ const Years: React.FC = () => {
   const x0 = v ? W * 0.12 : W * 0.15;
   const x1 = v ? W * 0.82 : W * 0.85;
   const y = v ? H * 0.52 : H * 0.55;
-  const t = ease(ramp(f, F.launched, F.years + 20));
+  const t = inOut(ramp(f, F.launched, F.years + 20));
+  const speed = Math.sin(Math.PI * t); // fastest mid-move, for the star streaks
   const xp = x0 + (x1 - x0) * t;
   const year = Math.round(1977 + 49 * t);
+  const counterPop = useSpring(F.years, 8);
+  const bump = 1 + 0.25 * Math.sin(Math.PI * Math.min(1, counterPop)) * (1 - ramp(f, F.years, F.years + 20));
   return (
     <>
       <Night />
-      <Stars drift={-f * 0.6} />
-      <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
-        <line x1={x0} y1={y} x2={x1} y2={y} stroke="#fff" strokeWidth={4} opacity={0.4} />
+      <Stars vx={-1.2 - 6 * speed} streak={0.3 + 2.5 * speed} />
+      <Svg>
+        <line x1={x0} y1={y} x2={x1} y2={y} stroke="#fff" strokeWidth={4} opacity={0.3} />
         <line x1={x0} y1={y} x2={xp} y2={y} stroke={COLOR.highlight} strokeWidth={8} />
-        <Probe x={xp} y={y - (v ? 70 : 60)} s={v ? 1.1 : 0.9} />
-      </svg>
-      <Txt x={x0} y={y + 30} size={v ? 40 : 32}>1977</Txt>
-      <Txt x={W - x1} y={y + 30} size={v ? 40 : 32} align="right" o={ramp(f, F.years, F.years + 8)}>2026</Txt>
-      <Txt x={xp} y={y - (v ? 210 : 170)} size={v ? 60 : 48} align="center" color={COLOR.white}>{year}</Txt>
-      <HighlightTag from={F.launched} x={v ? W * 0.3 : W * 0.25} y={v ? H * 0.36 : H * 0.3} text="LAUNCHED 1977" />
-      <HighlightTag from={F.sixtyOne} x={v ? W * 0.5 : W * 0.5} y={v ? H * 0.66 : H * 0.75} text="61,000 KM/H" />
+        {Array.from({ length: 50 }, (_, i) => {
+          const tx = x0 + ((x1 - x0) * i) / 49;
+          const long = i % 10 === 0;
+          return <line key={i} x1={tx} y1={y - (long ? 18 : 8)} x2={tx} y2={y + (long ? 18 : 8)} stroke="#fff" strokeWidth={2} opacity={tx <= xp ? 0.9 : 0.3} />;
+        })}
+        <Probe x={xp} y={y - (v ? 80 : 66)} s={v ? 1.2 : 1} glow={0.4 + 0.4 * speed} />
+      </Svg>
+      <Txt x={x0} y={y + 34} size={v ? 40 : 32}>1977</Txt>
+      <Txt x={W - x1} y={y + 34} size={v ? 40 : 32} align="right" o={ramp(f, F.years, F.years + 8)}>2026</Txt>
+      <div style={{ position: "absolute", left: xp, top: y - (v ? 250 : 200), scale: `${bump}` }}>
+        <Txt x={0} y={0} size={v ? 72 : 56} align="center" color={t >= 1 ? COLOR.highlight : COLOR.white}>{year}</Txt>
+      </div>
+      <HighlightTag from={F.launched} x={v ? W * 0.3 : W * 0.25} y={v ? H * 0.33 : H * 0.28} text="LAUNCHED 1977" />
+      <HighlightTag from={F.sixtyOne} x={W * 0.5} y={v ? H * 0.66 : H * 0.75} text="61,000 KM/H" />
       <HighlightTag from={F.years} x={v ? W * 0.62 : W * 0.75} y={v ? H * 0.75 : H * 0.3} text="49 YEARS" />
+      <SmallPrint text="not to scale" />
     </>
   );
 };
 
 // ---------------------------------------------------------------- 5. hello, wait two days
 
+const Bubble: React.FC<{ k: number; mine: boolean; text: string; meta: string; size: number }> = ({ k, mine, text, meta, size }) => (
+  <div style={{ display: "flex", flexDirection: "column", alignItems: mine ? "flex-end" : "flex-start", opacity: Math.min(1, k * 2), scale: `${0.6 + 0.4 * k}`, transformOrigin: mine ? "100% 100%" : "0% 100%" }}>
+    <div
+      style={{
+        background: mine ? COLOR.highlight : COLOR.white,
+        color: COLOR.ink,
+        fontFamily: CAPTION,
+        fontWeight: 900,
+        fontSize: size,
+        padding: `${size * 0.32}px ${size * 0.55}px`,
+        borderRadius: mine ? `${size * 0.6}px ${size * 0.6}px ${size * 0.15}px ${size * 0.6}px` : `${size * 0.6}px ${size * 0.6}px ${size * 0.6}px ${size * 0.15}px`,
+      }}
+    >
+      {text}
+    </div>
+    <div style={{ fontFamily: CAPTION, fontWeight: 900, fontSize: size * 0.55, color: COLOR.white, opacity: 0.75, marginTop: 8 }}>{meta}</div>
+  </div>
+);
+
 const Hello: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
-  const [ex, vx] = v ? [W * 0.18, W * 0.8] : [W * 0.2, W * 0.8];
-  const yOut = v ? H * 0.45 : H * 0.42;
-  const yBack = v ? H * 0.6 : H * 0.64;
-  const out = ease(ramp(f, F.send, F.home + 10));
-  const back = ease(ramp(f, F.wait, F.reply + 6));
-  const sz = v ? 34 : 28;
+  const out = inOut(ramp(f, F.send, F.home + 10));
+  const back = inOut(ramp(f, F.wait, F.reply + 4));
+  const sent = useSpring(Math.min(F.send, F.so + 6), 10);
+  const got = useSpring(F.reply, 10);
+  const [ex, vx] = v ? [W * 0.16, W * 0.84] : [W * 0.3, W * 0.7];
+  const ty = v ? H * 0.5 : H * 0.52;
+  const pathOut = (t: number): [number, number] => [ex + (vx - ex) * t, ty - 22];
+  const pathBack = (t: number): [number, number] => [vx - (vx - ex) * t, ty + 22];
+  const side = v ? W * 0.08 : W * 0.28;
+  const bsz = v ? 52 : 38;
+  const typing = f > F.home + 10 && f < F.reply;
   return (
     <>
       <Night />
-      <Stars />
-      <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
-        <EarthDot x={ex} y={(yOut + yBack) / 2} r={v ? 46 : 38} />
-        <Probe x={vx} y={(yOut + yBack) / 2} s={v ? 1.3 : 1.1} />
-        <line x1={ex + 60} y1={yOut} x2={ex + 60 + (vx - ex - 130) * out} y2={yOut} stroke={COLOR.highlight} strokeWidth={6} />
-        {out > 0 ? <circle cx={ex + 60 + (vx - ex - 130) * out} cy={yOut} r={10} fill={COLOR.highlight} /> : null}
-        <line x1={vx - 70} y1={yBack} x2={vx - 70 - (vx - ex - 130) * back} y2={yBack} stroke="#fff" strokeWidth={6} />
-        {back > 0 ? <circle cx={vx - 70 - (vx - ex - 130) * back} cy={yBack} r={10} fill="#fff" /> : null}
-      </svg>
-      <Txt x={(ex + vx) / 2} y={yOut - sz * 1.8} size={sz} align="center" o={ramp(f, F.send, F.send + 6)}>Message out · 1 day</Txt>
-      <Txt x={(ex + vx) / 2} y={yBack + sz * 0.8} size={sz} align="center" o={ramp(f, F.wait, F.wait + 6)}>Reply back · 1 day</Txt>
-      <HighlightTag from={at("two")} x={W * 0.5} y={v ? H * 0.74 : H * 0.84} text="2 DAYS" />
-      <SmallPrint text="not to scale" />
+      <Stars vx={-0.2} />
+      <Svg>
+        <line x1={ex} y1={ty - 22} x2={vx} y2={ty - 22} stroke="#fff" strokeOpacity={0.25} strokeWidth={3} strokeDasharray="8 12" />
+        <line x1={ex} y1={ty + 22} x2={vx} y2={ty + 22} stroke="#fff" strokeOpacity={0.25} strokeWidth={3} strokeDasharray="8 12" />
+        <Earth x={ex} y={ty} r={v ? 44 : 36} />
+        <Probe x={vx} y={ty} s={v ? 1.1 : 0.9} />
+        {f >= F.send && out < 1 ? <Pulse t={Math.max(0.01, out)} path={pathOut} r={v ? 10 : 8} trail={0.18} /> : null}
+        <Ring x={vx} y={ty} a={F.home + 10} r={v ? 110 : 90} />
+        {f >= F.wait && back < 1 ? <Pulse t={Math.max(0.01, back)} path={pathBack} r={v ? 10 : 8} trail={0.18} /> : null}
+        <Ring x={ex} y={ty} a={F.reply + 4} r={v ? 110 : 90} color="#fff" />
+      </Svg>
+      <div style={{ position: "absolute", right: side, top: v ? H * 0.27 : H * 0.22 }}>
+        <Bubble k={sent} mine text="Hello, Voyager 1" meta="Sent: day 0" size={bsz} />
+      </div>
+      <Txt x={W * 0.5} y={ty + (v ? 70 : 56)} size={v ? 96 : 72} align="center" o={ramp(f, F.send, F.send + 6)} color={back >= 1 ? COLOR.highlight : COLOR.white}>
+        {clock(86400 * (out + back))}
+      </Txt>
+      <div style={{ position: "absolute", left: side, top: v ? H * 0.64 : H * 0.7 }}>
+        {typing ? (
+          <div style={{ display: "flex", gap: 12, padding: "18px 26px", background: "rgba(255,255,255,0.18)", borderRadius: 30 }}>
+            {[0, 1, 2].map((i) => (
+              <div key={i} style={{ width: 18, height: 18, borderRadius: 9, background: COLOR.white, opacity: 0.35 + 0.65 * Math.max(0, Math.sin((f - i * 4) / 4)) }} />
+            ))}
+          </div>
+        ) : (
+          <Bubble k={got} mine={false} text="Reply" meta="Received: day 2" size={bsz} />
+        )}
+      </div>
+      <HighlightTag from={F.two} x={W * 0.5} y={v ? H * 0.8 : H * 0.88} text="2 DAYS" />
+      <SmallPrint text="Illustration, not to scale" />
     </>
   );
 };
@@ -327,9 +611,8 @@ const Hello: React.FC = () => {
 const PaleBlueDot: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
-  // 2400×2375; Earth is at (0.5942, 0.5196) of the image. Cover, centred on Earth, creeping in.
-  const z = 1 + 0.08 * ease(ramp(f, F.y1990, F.power));
-  // Earth sits at x = gx; the image must still cover the frame on both sides of it.
+  // 2400×2375; Earth is at (0.5942, 0.5196) of the image. Cover, centred on Earth, pushing in on it.
+  const z = 1 + 0.3 * inOut(ramp(f, F.y1990 - X, F.power));
   const gx = W * (v ? 0.3 : 0.45);
   const w0 = Math.max(W, (H * 2400) / 2375, (W - gx) / (1 - 0.5942), gx / 0.5942);
   const w = w0 * z;
@@ -341,6 +624,10 @@ const PaleBlueDot: React.FC = () => {
   return (
     <>
       <Img src={staticFile("img/voyager-pale-blue-dot.jpg")} style={{ position: "absolute", left, top, width: w, height: h }} />
+      <Svg>
+        <Ring x={ex} y={ey} a={F.photo - 6} r={v ? 90 : 70} color="#fff" />
+        <Ring x={ex} y={ey} a={F.photo + 6} r={v ? 90 : 70} color="#fff" />
+      </Svg>
       <Leader from={F.photo} x1={ex} y1={ey} x2={v ? ex + 90 : ex + 160} y2={v ? ey - 240 : ey - 180} label="Earth" sub="from Voyager 1, 14 Feb 1990" />
       <HighlightTag from={F.quarter} x={W * 0.5} y={v ? H * 0.7 : H * 0.8} text="6 BILLION KM FROM THE SUN" />
       <SmallPrint text="Pale Blue Dot Revisited (2020). NASA/JPL-Caltech" />
@@ -365,70 +652,138 @@ const INSTRUMENTS = [
 
 const Instruments: React.FC = () => {
   const f = useCurrentFrame();
-  const { W, H, v } = useP();
+  const { W, H, v, fps } = useP();
   const x0 = v ? W * 0.1 : W * 0.3;
   const wRow = v ? W * 0.8 : W * 0.4;
   const y0 = v ? H * 0.27 : H * 0.22;
   const rh = v ? 86 : 64;
   const sz = v ? 36 : 28;
+  const enter = F.power - X;
+  const glow = f >= F.only ? 0.5 + 0.5 * Math.sin((f - F.only) / 5) : 0;
   return (
     <>
       <Night />
-      {INSTRUMENTS.map((ins, i) => {
-        // The eight that are off go dark one after another from "switched".
-        const offAt = F.switched + i * 3;
-        const dark = ins.on ? 0 : ramp(f, offAt, offAt + 6);
-        const y = y0 + i * rh;
-        return (
-          <div key={ins.name} style={{ position: "absolute", left: x0, top: y, width: wRow, height: rh - 14, display: "flex", alignItems: "center", justifyContent: "space-between", border: "2px solid rgba(255,255,255,0.35)", padding: "0 22px", boxSizing: "border-box", opacity: 1 - 0.55 * dark }}>
-            <span style={{ fontFamily: CAPTION, fontWeight: 900, fontSize: sz, color: COLOR.white, textTransform: "uppercase" }}>{ins.name}</span>
-            <span
+      <Stars vx={-0.1} />
+      <Cam a={enter} b={F.took} z0={1} z1={1.05}>
+        {INSTRUMENTS.map((ins, i) => {
+          const k = f < enter + i * 2 ? 0 : spring({ frame: f - enter - i * 2, fps, config: { damping: 14, mass: 0.6 } });
+          // The eight that are off switch off one after another from "switched", each with a flicker first.
+          const offAt = F.switched + (i - 2) * 4;
+          const sw = ins.on ? 0 : ramp(f, offAt, offAt + 5);
+          const flicker = !ins.on && f >= offAt - 4 && f < offAt ? (f % 2 ? 0.4 : 1) : 1;
+          const onNow = ins.on || sw < 0.5;
+          const lit = ins.on && glow > 0;
+          return (
+            <div
+              key={ins.name}
               style={{
-                fontFamily: CAPTION,
-                fontWeight: 900,
-                fontSize: sz * 0.85,
-                padding: "2px 14px",
-                background: ins.on ? COLOR.highlight : dark > 0.5 ? "transparent" : COLOR.highlight,
-                color: ins.on || dark <= 0.5 ? COLOR.ink : COLOR.white,
+                position: "absolute",
+                left: x0,
+                top: y0 + i * rh,
+                width: wRow,
+                height: rh - 14,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                border: `2px solid ${lit ? `rgba(249,210,60,${0.4 + 0.6 * glow})` : "rgba(255,255,255,0.3)"}`,
+                boxShadow: lit ? `0 0 ${24 * glow}px rgba(249,210,60,0.6)` : "none",
+                background: "rgba(255,255,255,0.04)",
+                borderRadius: 14,
+                padding: "0 22px",
+                boxSizing: "border-box",
+                opacity: Math.min(1, k) * (1 - 0.55 * sw) * flicker,
+                transform: `translateX(${(1 - k) * -80}px)`,
               }}
             >
-              {ins.on || dark <= 0.5 ? "ON" : "OFF"}
-            </span>
-          </div>
-        );
-      })}
+              <span style={{ fontFamily: CAPTION, fontWeight: 900, fontSize: sz, color: COLOR.white, textTransform: "uppercase" }}>{ins.name}</span>
+              <span style={{ display: "flex", alignItems: "center", gap: 14 }}>
+                <span style={{ fontFamily: CAPTION, fontWeight: 900, fontSize: sz * 0.7, color: onNow ? COLOR.highlight : "rgba(255,255,255,0.6)" }}>{onNow ? "ON" : "OFF"}</span>
+                <span style={{ position: "relative", width: sz * 2, height: sz * 1.05, borderRadius: sz, background: onNow ? COLOR.highlight : "rgba(255,255,255,0.22)" }}>
+                  <span
+                    style={{
+                      position: "absolute",
+                      top: sz * 0.12,
+                      left: sz * 0.12 + (1 - sw) * sz * 0.95,
+                      width: sz * 0.8,
+                      height: sz * 0.8,
+                      borderRadius: sz,
+                      background: onNow ? COLOR.ink : COLOR.white,
+                    }}
+                  />
+                </span>
+              </span>
+            </div>
+          );
+        })}
+      </Cam>
       <HighlightTag from={F.watts} x={W * 0.5} y={y0 + 10 * rh + (v ? 70 : 50)} text="−4 W A YEAR" />
     </>
   );
 };
 
-// ---------------------------------------------------------------- 8. nearest star, to scale
+// ---------------------------------------------------------------- 8. nearest star: pull back from one light-day
 
 const NearestStar: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
-  // One bar, about 4.24 light-years (about 1,550 light-days). Voyager's light-day is 1/1549 of it.
-  const x0 = v ? W * 0.14 : W * 0.1;
-  const x1 = v ? W * 0.86 : W * 0.9;
+  // One bar: about 4.24 light-years, about 1,550 light-days. The shot opens zoomed in so the light-day
+  // is a fat yellow block, then zooms out (exponentially, so it reads as a steady pull-back) until the
+  // whole bar fits; only then is it labelled "to scale".
+  const x0 = v ? W * 0.12 : W * 0.1;
+  const L = (v ? W * 0.86 : W * 0.9) - x0;
   const y = v ? H * 0.5 : H * 0.55;
-  const grow = ease(ramp(f, F.nearest, F.lightYears + 10));
-  const len = (x1 - x0) * grow;
-  const dayPx = (x1 - x0) / 1549; // true width: under a pixel. The leader dot points to it.
+  const DAYS = 1549;
+  const Z0 = DAYS * (v ? 0.5 : 0.35); // the light-day starts as half (or a third) of the bar's width
+  const t = inOut(ramp(f, F.nearest, F.lightYears + 6));
+  const Z = Math.exp(Math.log(Z0) * (1 - t));
+  const sx = (days: number) => x0 + (days / DAYS) * L * Z;
+  const dayW = Math.max(1.5, sx(1) - x0);
+  const full = t >= 0.999;
   const sz = v ? 36 : 30;
+  const ticks = [
+    { d: 10, txt: "10 light-days" },
+    { d: 100, txt: "100 light-days" },
+    { d: 365.25, txt: "1 light-year" },
+    { d: 730.5, txt: "2" },
+    { d: 1095.75, txt: "3" },
+    { d: 1461, txt: "4" },
+  ];
+  const room = (i: number) => {
+    const tx = sx(ticks[i].d);
+    const prev = i ? sx(ticks[i - 1].d) : x0;
+    return Math.min(1, Math.max(0, (tx - prev - (i > 2 ? 40 : 170)) / 60));
+  };
+  const named = full ? ramp(f, F.lightYears + 6, F.lightYears + 14) : 0;
   return (
     <>
       <Night />
-      <Stars />
-      <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
-        <rect x={x0} y={y - 10} width={len} height={20} fill="#fff" opacity={0.85} />
-        <rect x={x0} y={y - 40} width={dayPx} height={80} fill={COLOR.highlight} />
-        <circle cx={x0 + len} cy={y} r={grow > 0.98 ? 16 : 0} fill="#ffd9a0" />
-      </svg>
-      <Leader from={F.took} x1={x0 + 1} y1={y - 40} x2={x0 + (v ? 60 : 80)} y2={y - (v ? 200 : 160)} label="1 light-day" sub="Voyager 1, 49 years" />
-      <Txt x={W - x1} y={y + 40} size={sz} align="right" o={ramp(f, F.lightYears, F.lightYears + 8)}>Proxima Centauri</Txt>
-      <Txt x={W - x1} y={y + 40 + sz * 1.2} size={sz} align="right" o={ramp(f, F.lightYears, F.lightYears + 8)} color={COLOR.highlight}>4.24 light-years</Txt>
-      <HighlightTag from={F.lightYears + 10} x={W * 0.5} y={v ? H * 0.68 : H * 0.8} text="≈ 1,550 LIGHT-DAYS" />
-      <SmallPrint text="to scale" from={F.lightYears + 10} />
+      <Stars vx={-0.6 - 3 * Math.sin(Math.PI * t)} />
+      <Svg>
+        <rect x={x0} y={y - 10} width={Math.min(W * 2, L * Z)} height={20} fill="#fff" opacity={0.85} />
+        <rect x={x0} y={y - 40} width={Math.min(W * 2, dayW)} height={80} fill={COLOR.highlight} />
+        {ticks.map((k, i) =>
+          sx(k.d) > W + 10 ? null : (
+            <line key={k.d} x1={sx(k.d)} y1={y - 26} x2={sx(k.d)} y2={y + 26} stroke="#fff" strokeWidth={3} opacity={Math.max(0.2, room(i))} />
+          ),
+        )}
+        <circle cx={x0 + L} cy={y} r={60 * named} fill="url(#starGlow)" />
+        <circle cx={x0 + L} cy={y} r={18 * named} fill="#ffe2c2" />
+      </Svg>
+      {ticks.map((k, i) => {
+        const tx = sx(k.d);
+        if (tx > W - 40 || room(i) <= 0) return null;
+        return (
+          <Txt key={k.d} x={tx} y={y + 40} size={sz * 0.7} align="center" o={room(i) * 0.85}>
+            {k.txt}
+          </Txt>
+        );
+      })}
+      <Txt x={x0} y={y - (v ? 160 : 130)} size={v ? 44 : 34}>1 light-day</Txt>
+      <Txt x={x0} y={y - (v ? 108 : 90)} size={v ? 32 : 26} upper={false} o={0.9}>Voyager 1, 49 years</Txt>
+      <Txt x={W - (x0 + L)} y={y + (v ? 110 : 90)} size={sz} align="right" o={named}>Proxima Centauri</Txt>
+      <Txt x={W - (x0 + L)} y={y + (v ? 110 : 90) + sz * 1.2} size={sz} align="right" o={named} color={COLOR.highlight}>4.24 light-years</Txt>
+      <HighlightTag from={F.lightYears + 10} x={W * 0.5} y={v ? H * 0.7 : H * 0.82} text="≈ 1,550 LIGHT-DAYS" />
+      <SmallPrint text="to scale" from={F.lightYears + 8} />
     </>
   );
 };
@@ -438,22 +793,35 @@ const NearestStar: React.FC = () => {
 const Gliese: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
-  const t = ease(ramp(f, F.forty, F.end));
-  const px = (v ? W * 0.2 : W * 0.2) + t * (v ? W * 0.25 : W * 0.25);
-  const py = v ? H * 0.62 - t * H * 0.08 : H * 0.62 - t * H * 0.1;
+  const t = ramp(f, F.forty - X, F.end);
+  const px = W * 0.22 + t * W * 0.22;
+  const py = H * 0.64 - t * H * 0.1;
+  const s = (v ? 1.3 : 1.05) * (1 - 0.35 * t);
   const [sx, sy] = v ? [W * 0.74, H * 0.36] : [W * 0.74, H * 0.32];
+  const tw = 1 + 0.12 * Math.sin(f / 6);
+  const ray = (v ? 70 : 55) * tw;
+  // Radio rings leave the probe every 30 frames until it "goes quiet".
+  const rings = Array.from({ length: 14 }, (_, i) => F.forty - X + i * 30).filter((a) => a < F.quiet);
   return (
     <>
       <Night />
-      <Stars drift={-f * 0.3} />
-      <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
-        <circle cx={sx} cy={sy} r={v ? 18 : 14} fill="#ffb27a" />
-        <circle cx={sx} cy={sy} r={v ? 40 : 32} fill="#ffb27a" opacity={0.18} />
-        <Probe x={px} y={py} s={v ? 1.2 : 1} />
-      </svg>
-      <Txt x={sx} y={sy + (v ? 50 : 40)} size={v ? 40 : 32} align="center" o={ramp(f, F.gliese, F.gliese + 8)}>Gliese 445</Txt>
-      <HighlightTag from={at("point")} x={W * 0.5} y={sy + (v ? 150 : 120)} text="~1.7 LIGHT-YEARS AT CLOSEST" />
-      <HighlightTag from={F.forty} x={W * 0.5} y={v ? H * 0.74 : H * 0.84} text="IN ~40,000 YEARS" />
+      <Stars vx={-0.5} vy={0.12} />
+      <Svg>
+        <circle cx={sx} cy={sy} r={(v ? 120 : 95) * tw} fill="url(#starGlow)" />
+        {[0, 45, 90, 135].map((a) => {
+          const c = Math.cos((a * Math.PI) / 180) * ray;
+          const sn = Math.sin((a * Math.PI) / 180) * ray;
+          return <line key={a} x1={sx - c} y1={sy - sn} x2={sx + c} y2={sy + sn} stroke="#ffd2a6" strokeWidth={a % 90 ? 1.5 : 3} opacity={0.6} />;
+        })}
+        <circle cx={sx} cy={sy} r={v ? 18 : 14} fill="#ffe2c2" />
+        {rings.map((a) => (
+          <Ring key={a} x={px} y={py} a={a} r={v ? 120 : 95} color="#fff" />
+        ))}
+        <Probe x={px} y={py} s={s} glow={0.3 + 0.4 * (1 - ramp(f, F.quiet, F.quiet + 20))} />
+      </Svg>
+      <Txt x={sx} y={sy + (v ? 60 : 48)} size={v ? 40 : 32} align="center" o={ramp(f, F.gliese, F.gliese + 8)}>Gliese 445</Txt>
+      <HighlightTag from={F.point} x={W * 0.5} y={sy + (v ? 170 : 130)} text="~1.7 LIGHT-YEARS AT CLOSEST" />
+      <HighlightTag from={F.forty} x={W * 0.5} y={v ? H * 0.76 : H * 0.84} text="IN ~40,000 YEARS" />
       <SmallPrint text="Diagram, not to scale" />
     </>
   );
@@ -463,7 +831,7 @@ const Gliese: React.FC = () => {
 
 const Ui: React.FC = () => (
   <AbsoluteFill>
-    <Shot a={0} b={F.on - X}><PhotoTesting /></Shot>
+    <Shot a={0} b={F.on - X}><Hook /></Shot>
     <Shot a={F.on - X} b={F.signal - X}><LightDay /></Shot>
     <Shot a={F.signal - X} b={F.launched - X}><Ladder /></Shot>
     <Shot a={F.launched - X} b={F.so - X}><Years /></Shot>
@@ -473,8 +841,7 @@ const Ui: React.FC = () => (
     <Shot a={F.took - X} b={F.forty - X}><NearestStar /></Shot>
     <Shot a={F.forty - X} b={F.end + 30}><Gliese /></Shot>
 
-    <SmallPrint text="Photo: NASA/JPL-Caltech (PIA21733)" from={0} to={F.on - X} />
-    <HeadlineBox line1="A signal takes" line2="a full day." from={0} to={F.on - X} />
+    <HeadlineBox line1="Message sent." line2="Arrives tomorrow." from={0} to={F.on - X} />
     <HeadlineBox line1="One light-day" line2="from Earth" from={F.on - X} to={F.launched - X} />
     <HeadlineBox line1="49 years" line2="to get here" from={F.launched - X} to={F.so - X} />
     <HeadlineBox line1="Hello?" line2="Wait 2 days." from={F.so - X} to={F.y1990 - X} />
@@ -493,9 +860,14 @@ export const voyagerLightDay: Short = {
   ui: () => <Ui />,
   music: "space",
   sfx: [
+    { at: 10, name: "whoosh", volume: 0.2 },
+    { at: F.tomorrow, name: "sparkle", volume: 0.25 },
+    { at: F.on - X, name: "whoosh", volume: 0.12 },
     { at: F.billion, name: "pop", volume: 0.25 },
     { at: F.voyager, name: "sparkle", volume: 0.2 },
+    { at: F.send, name: "whoosh", volume: 0.15 },
     { at: F.reply, name: "tap", volume: 0.3 },
     { at: F.switched, name: "flick", volume: 0.25 },
+    { at: F.nearest, name: "whoosh", volume: 0.15 },
   ],
 };

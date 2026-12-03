@@ -7,7 +7,8 @@ Not approved, not uploaded. Nothing in this branch posts anywhere (GUARDRAILS F1
 - **Voice:** Kokoro `af_heart`, `npm run tts -- voyager-light-day --speed 1.08 --trim 0.2` (D3).
 - **Music:** `space` bed (CC0, already in the repo), looped under the read.
 - **Sources:** every spoken line is sourced to NASA's own Voyager pages, read 2026-12-03 (`script/voyager-light-day.txt`, SOURCES block).
-- **Fact-check (A7):** 32 of 32 claims confirmed (`factcheck/voyager-light-day.json`, 4th independent pass, against script sha256 6488fc55…0656). Earlier passes made these changes: "nearest star" became "nearest star beyond the Sun", "about" was restored on 1.7 light-years, the Gliese tag now reads "~1.7 light-years at closest", the bar tag reads "≈ 1,550 light-days", the headline reads "Nearest other star", and the photo label reads "A Voyager spacecraft". `npm run lint` and `npm run publishable` pass.
+- **Revision 2 (Dec 3, after Saawan's review):** new hook, new opening, richer motion throughout. The 1976 test photo is gone.
+- **Fact-check (A7):** 27 of 27 claims confirmed (`factcheck/voyager-light-day.json`, 6th independent pass, against script sha256 a647b2b9…af1c). Pass 5 caught one error: the km counter used NASA's 25,902,068,356, which comes from a miles conversion. It now shows the exact 25,902,068,371. `npm run lint` and `npm run publishable` pass.
 
 ## Title
 
@@ -17,17 +18,17 @@ Voyager 1 Is Now One Light-Day From Earth
 
 The idea: the whole short measures distance in light-travel time.
 
-1. Hook on a real NASA photo of a Voyager in testing (PIA21733, 18 Nov 1976), with the label "A Voyager spacecraft". NASA doesn't say which one, so it isn't called Voyager 1. "24 HOURS" tag.
-2. Earth to Voyager diagram: "18 NOV 2026", "25.9 BILLION KM" (marked not to scale).
-3. A light-time ladder drawn to scale in light-travel time. A yellow pulse climbs past the Moon (1.3 s), the Sun (8 min 20 s) and Neptune (4 h 10 min) to Voyager 1 (24 h). "ALMOST 6×".
-4. 1977 to 2026 timeline: "61,000 KM/H", "49 YEARS".
-5. Message out, one day; reply back, one day: "2 DAYS".
+1. Hook, spoken: "If you sent a message to Voyager 1 right now, it wouldn't get there until this time tomorrow." On screen, a message card reads "Hello, Voyager 1", "Sent: today 9:00 AM". A clock runs 00:00:00 to 24:00:00 while a yellow pulse flies from Earth to Voyager, then the card flips to "Arrives: tomorrow 9:00 AM". "24 HOURS" tag. It's labelled as an illustration, and 9:00 AM is an example time.
+2. Camera pulls back from Earth to reveal Voyager. A km counter rolls up to 25,902,068,371. Tags: "18 NOV 2026" and "25.9 BILLION KM".
+3. A light-time ladder drawn to scale in light-travel time. A pulse climbs with a running light-time clock, past the Moon (1.3 s), the Sun (8 min 20 s) and Neptune (4 h 10 min) to Voyager 1 (24 h). Neptune's distance then stacks 2×, 3×, 4×, 5× up the axis: "ALMOST 6×".
+4. 1977 to 2026 timeline, with stars streaking past and a year counter: "61,000 KM/H", "49 YEARS".
+5. A chat thread echoes the hook. The message goes out, a typing indicator runs, and a "Reply" arrives on day 2 while a clock runs to 48:00:00: "2 DAYS".
 6. The real Pale Blue Dot (NASA's 2020 reprocessing), with a leader on Earth and "6 BILLION KM FROM THE SUN".
-7. Instrument panel: 8 of 10 go dark, the magnetometer and plasma wave stay on. "−4 W A YEAR".
-8. Nearest other star bar, to scale: one light-day is about 1/1550 of the way to Proxima Centauri.
-9. Gliese 445: "~1.7 LIGHT-YEARS AT CLOSEST", "IN ~40,000 YEARS". Headline "Still going."
+7. Instrument panel: rows slide in, then 8 toggle switches flick off one by one, leaving the magnetometer and plasma wave glowing. "−4 W A YEAR".
+8. Nearest other star: the shot opens zoomed in on one light-day as a big yellow block, then pulls back about 1,500× past tick marks (10 and 100 light-days, then 1 to 4 light-years) to reveal Proxima Centauri. It's labelled "to scale" only once the whole bar is in view.
+9. Gliese 445, with radio rings pulsing from Voyager that stop when the line says "goes quiet". Tags: "~1.7 LIGHT-YEARS AT CLOSEST", "IN ~40,000 YEARS". Headline "Still going."
 
-There's no 3D scene. The two moments a camera can show are real photos, and every number is a flat diagram, which fits the brand split.
+There's no 3D scene. The Pale Blue Dot is the one real photo. Everything else is a diagram on Night, with parallax stars, camera pushes, springs and counters.
 
 ## Captions
 
@@ -55,7 +56,7 @@ Sources (all NASA, read Dec 3, 2026):
 - Voyager FAQ (power falls 4 W a year): science.nasa.gov/mission/voyager/frequently-asked-questions/
 - Voyager 1's Pale Blue Dot (1990 photo, 6 billion km): science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/
 
-Photos: NASA/JPL-Caltech (PIA21733; PIA23645 Pale Blue Dot Revisited). Synthetic narration.
+Photo: NASA/JPL-Caltech (PIA23645 Pale Blue Dot Revisited). Synthetic narration.
 
 #voyager1 #nasa #space #shorts
 ```
@@ -81,9 +82,9 @@ No engagement bait (E2). Every caption fact is in the script and the fact-check.
 ## Needs Saawan
 
 1. **Watch the render** (link in the PR). Nothing was approved; F1 approval goes on that exact MP4's hash.
-2. **The hook only works in December.** "As of last month" is true for a post on Dec 4 to Dec 31, 2026. If it slips to January, change it to "In November 2026" and re-record.
+2. **The hook is no longer tied to December.** The distance stays above one light-day through the spring 2027 dip, which both fact-check passes modelled independently. The card's "exactly 24 hours" rounds the real trip of about 24 h 2 min; re-check it if the short goes out after 2027.
 3. **Re-check "Only two are still on" on the day you upload.** NASA's instrument table was last updated Apr 17, 2026. If NASA turns another one off, that line and the "2 of 10" panel are wrong.
 4. **First Huhnestly-brand short built in code.** Check that the look (photo + leader labels, white headline box, yellow tags, Night diagrams) matches what you approved on Dec 2. It uses the repo's Inter Black. Inter Tight would need its font file added (docs/brand.md).
 5. **Music bed loops.** The `space` bed is 45 s and the short is about 79 s, so it loops once under the voice. Swap it for a longer CC0 track if the loop is audible.
-6. **One source quirk, not in the video.** NASA's Voyager FAQ still calls Pluto "the most distant planet". The script follows NASA's newer light-day page ("Neptune, the most distant planet"). The fact-checker suggested noting this in the SOURCES block. It isn't added yet, because adding it means one more fact-check pass.
-7. **No placeholder cards.** Both photos are public-domain NASA images, downloaded and declared in `public/SOURCES.json`.
+6. **One source quirk, now noted in SOURCES.** NASA's FAQ still calls Pluto the most distant planet, while the script follows NASA's newer light-day page.
+7. **No placeholder cards.** The Pale Blue Dot is public domain. The unused 1976 photo is still in the repo and declared in `public/SOURCES.json`.
