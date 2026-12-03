@@ -1,0 +1,188 @@
+As of last month, a radio signal from Earth takes a full day to reach Voyager 1.
+On November eighteenth, it became the first thing humans have ever built to get one light-day away.
+That is the distance light travels in twenty-four hours: nearly twenty-six billion kilometres.
+A signal reaches the Moon in just over a second.
+The Sun, in about eight minutes.
+Neptune, the farthest planet, in about four hours.
+Voyager 1 is almost six times farther away than Neptune.
+It launched in 1977. Even at about sixty-one thousand kilometres an hour, it took forty-nine years to get here.
+So talking to it is slow. Its project manager puts it this way: you send your message, you go home, and you wait two days for a reply.
+In 1990, it turned around and took this photo of Earth. Back then, it was less than a quarter as far away as it is now.
+Its power drops by about four watts every year, so most of its instruments have been switched off. Only two are still on.
+One light-day took forty-nine years. The nearest star beyond the Sun is more than four light-years away.
+In about forty thousand years, Voyager 1 will drift within about one point seven light-years of a star called Gliese 445.
+Long after it goes quiet, it will still be on its way.
+
+---
+SOURCES (for approval — every claim in the script, with the number behind it)
+
+Sources, read on 2026-12-03 by direct fetch (curl) of NASA's pages:
+- WHERE: NASA Science, "Where Are Voyager 1 and 2 Now?" (page last updated
+  24 Nov 2026), science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/
+  — includes the instrument status table (updated 17 Apr 2026).
+- LD: NASA Science, "What Is a Light-Day?" (page last updated 24 Nov 2026),
+  science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/
+- FAQ: NASA Science, Voyager "Frequently Asked Questions",
+  science.nasa.gov/mission/voyager/frequently-asked-questions/
+- FAST: NASA Science, Voyager "Fast Facts", science.nasa.gov/mission/voyager/fast-facts/
+- PBD: NASA Science, "Voyager 1's Pale Blue Dot",
+  science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/ ; and the NASA Image
+  Library record PIA23645 "Pale Blue Dot Revisited" (images-api.nasa.gov).
+- PIA21733: NASA Image Library record, "Voyager: Vibration Acoustics and Pyro Shock
+  Testing" (on screen only, not spoken; see item 16).
+
+1. "As of last month, a radio signal from Earth takes a full day to reach Voyager 1."
+   The hook (A4). LD: "Light (and radio waves) are very fast, but Voyager 1 is very
+   far away — which is why a radio signal takes an entire day to reach the spacecraft
+   now." The day was crossed on 18 Nov 2026 (item 2), so "as of last month" is true
+   for a post in December 2026 only. TIME-BOUND: if the short goes out in January
+   2027 or later, change "last month" to "November 2026" and re-record.
+   "Full day" = one light-day of distance = 24 hours one way (LD: "the distance that
+   light will travel in 24 hours"); it grows a little every day as Voyager recedes,
+   so from 18 Nov it is a day or slightly more. It does not grow every day: Earth's
+   orbit swings the Earth-Voyager distance by up to about 1.6 AU over a year, and from
+   about January to May 2027 Earth moves toward Voyager faster than Voyager recedes
+   (3.6 AU/yr, FAST), so the distance shrinks for a while. Rough estimate (Voyager 1
+   about 35 degrees above the ecliptic, Sun-Voyager conjunction in early December):
+   the dip bottoms out about 0.15 AU (about 20 light-minutes) above the 18 Nov
+   distance, so it stays over one light-day. That estimate is the author's
+   arithmetic, not a NASA figure; it only matters for a post after December 2026.
+
+2. "On November eighteenth, it became the first thing humans have ever built to get
+   one light-day away."
+   WHERE: "On Wednesday, Nov. 18, 2026, at 2:16:07 a.m. PST, NASA's Voyager 1
+   spacecraft will be 16.094 billion miles (25.902 billion kilometers) away from
+   Earth — or, the distance light travels in 24 hours, also known as one light-day.
+   Voyager 1 will be the first human-made object to reach this distance from Earth".
+   LD: "a point that Voyager 1 reached on Wednesday, Nov. 18, 2026, at 5:16:07 a.m.
+   EST"; "has crossed a mile marker reached by no other human-made object".
+   (10:16 UTC on 18 Nov, so the date is the same in every time zone from UTC-10 to
+   UTC+13.) FAST: Voyager 1 has been "the most distant human-made object in space"
+   since 17 Feb 1998, so no other object can have got there first.
+
+3. "That is the distance light travels in twenty-four hours: nearly twenty-six
+   billion kilometres."
+   LD: "A light-day is the distance that light will travel in 24 hours, or
+   16,094,799,096 miles (25,902,068,356 kilometers)." Check: c = 299,792.458 km/s
+   (exact, SI definition) x 86,400 s = 25,902,068,371 km. "Nearly twenty-six billion"
+   for 25.9 billion.
+
+4. "A signal reaches the Moon in just over a second."
+   LD: the Moon is "238,855 miles (384,400 kilometers) from Earth, on average ...
+   light can traverse that distance in 1.3 seconds." LD on radio: "This is true for
+   any type of electromagnetic radiation, including visible light, microwaves, radio
+   waves". 1.3 s = "just over a second".
+
+5. "The Sun, in about eight minutes."
+   LD: "Sunlight takes about eight minutes and 20 seconds to travel the 93 million
+   miles from the Sun to Earth (about 150 million kilometers)". "About eight minutes"
+   rounds 8 min 20 s (the same rounding age-of-sunlight uses).
+
+6. "Neptune, the farthest planet, in about four hours."
+   LD: "Neptune, the most distant planet in our solar system, with an average
+   distance from Earth of about 2.8 billion miles (4.5 billion kilometers), is four
+   light-hours and 10 light-minutes away." "About four hours" for 4 h 10 min
+   (average; it varies by about ±8 minutes over the year).
+
+7. "Voyager 1 is almost six times farther away than Neptune."
+   Derived: 25.9 billion km / 4.5 billion km = 5.76; equivalently 24 h / 4 h 10 min
+   = 5.76. "Almost six times" (narrower than "six times").
+
+8. "It launched in 1977."
+   FAST: "Voyager 1 launched on Sept. 5 from Cape Canaveral" (year 1977, same item);
+   LD: "its launch on Sept. 5, 1977".
+
+9. "Even at about sixty-one thousand kilometres an hour, it took forty-nine years to
+   get here."
+   LD: "the spacecraft, in flight since 1977, is cruising at nearly 38,000 mph
+   (61,000 kph)"; "When Voyager 1 made its mark Nov. 18, the spacecraft had taken 49
+   years, two months, and 11 days to travel one light-day beyond Earth". NASA says
+   "nearly" 61,000 km/h; "about" covers it. (FAST gives 3.6 AU/yr = 61,400 km/h, a
+   consistent check; the FAQ's 3.5 AU/yr = 59,700 km/h is a little lower, and "about
+   61,000" stays inside the spread.) NASA's "two months, and 11 days" does not match
+   5 Sep to 18 Nov (2 months 13 days); that does not affect "49 years". The speed is the current cruise speed, not the average over 49
+   years; the line says "even at", not "at an average of".
+
+10. "So talking to it is slow. Its project manager puts it this way: you send your
+    message, you go home, and you wait two days for a reply."
+    WHERE quotes Suzanne Dodd, Voyager project manager at JPL: "If you want to say
+    'hello' to Voyager, you send your message and then you go home and you wait two
+    days before you finally get a response." The script paraphrases ("puts it this
+    way"), it does not present the words as a verbatim quote, and keeps her three
+    steps and the two days. Two days = one light-day out + one back (items 1-2).
+
+11. "In 1990, it turned around and took this photo of Earth."
+    PBD: "The Pale Blue Dot is a photograph of Earth taken on Feb. 14, 1990, by NASA's
+    Voyager 1 spacecraft"; "mission managers commanded it to look back toward home for
+    a final time". "Turned around" = looked back toward home. The picture shown is
+    NASA's 2020 reprocessing "Pale Blue Dot Revisited" (PIA23645) of that 1990 image;
+    the credit line on screen says so.
+
+12. "Back then, it was less than a quarter as far away as it is now."
+    PBD: taken "at a distance of 3.7 billion miles (6 billion kilometers) from the
+    Sun". Now (item 2) 25.9 billion km from Earth, which is 25.9 ± 0.15 billion km
+    from the Sun. 6 / 25.75 = 0.233; 6 / 26.05 = 0.230. "Less than a quarter" holds
+    either way. (NASA gives the 1990 distance from the Sun; Earth was about 1 AU from
+    the Sun, so the 1990 distance from Earth was 6 ± 0.15 billion km: still under a
+    quarter, at most 6.15 / 25.75 = 0.239.)
+
+13. "Its power drops by about four watts every year, so most of its instruments have
+    been switched off."
+    FAQ: "The radioisotope thermoelectric generator (RTG) on each spacecraft puts out
+    4 watts less each year. Because of this diminishing electrical power, the Voyager
+    team has had to prioritize which instruments to keep on and which to turn off."
+    WHERE instrument table: of Voyager 1's ten instruments, eight are off. Six are
+    "Off to save power" (CRS, LECP, ISS cameras, IRIS, PRA, UVS) and two are "Off
+    because of degraded performance" (PLS 2007, PPS 1980). So "most ... switched off"
+    is exact; the line does not say all were switched off for power.
+
+14. "Only two are still on."
+    WHERE instrument table (updated 17 Apr 2026), Voyager 1 column: Magnetometer
+    (MAG) "On"; Plasma Wave Subsystem (PWS) "On"; all eight others off. NASA's page
+    was last updated 24 Nov 2026 with no later change to that table.
+    RE-CHECK at upload time: if NASA turns off another instrument, this line is
+    wrong.
+
+15. "One light-day took forty-nine years. The nearest star beyond the Sun is more
+    than four light-years away."
+    49 years: item 9. LD: "The closest neighboring solar system to our own, the star
+    Proxima Centauri and its one or more planets, is about 4.24 light-years away".
+    LD itself calls the Sun "our nearest star", so the line says "beyond the Sun"
+    (first A7 pass flagged the unqualified "nearest star"). The script does not say
+    Voyager is heading there (item 16 says where it is going).
+
+16. "In about forty thousand years, Voyager 1 will drift within about one point
+    seven light-years of a star called Gliese 445."
+    LD: "Voyager 1 is headed in the direction of a star more than 17 light-years away
+    from Earth called AC +79 3888, also known as Gliese 445 ... Voyager 1 is expected
+    to pass within about 1.7 light-years of it — in 40,000 years." NASA says "about
+    1.7". The FAQ dates the pass to "40,272 AD (more than 38,200 years from now)";
+    "about forty thousand" covers both NASA figures. The script keeps "about" on both
+    numbers (first A7 pass flagged it missing
+    on the distance). "Drift" = coast
+    unpowered, which is what it does now.
+
+17. "Long after it goes quiet, it will still be on its way."
+    FAQ: power falls 4 W a year (item 13); "The two Voyager spacecraft could remain in
+    the range of the Deep Space Network through about 2036, depending on how much power
+    the spacecraft still have to transmit a signal back to Earth." The 40,000-year
+    projection (item 16) is far beyond that. "Goes quiet" is the plain word for no
+    longer transmitting; no date is given for it.
+
+On screen only (A6):
+- PIA21733 photo, caption from NASA's record: "An engineer works on vibration acoustics
+  and pyro shock testing for one of NASA's Voyager spacecraft on November 18, 1976.
+  Several of the spacecraft's science instruments are visible at left." NASA does not
+  say which Voyager, so the label says "A Voyager spacecraft" / "in testing, 18 Nov
+  1976", not "Voyager 1". The person is a 1976 NASA/JPL engineer, unnamed by NASA; shown as in
+  the public-domain record, not identified (C4).
+- Light-time ladder: Moon 1.3 s, Sun 8 min 20 s, Neptune 4 h 10 min, Voyager 1 24 h
+  (items 4-6, 2), drawn to scale in light-travel time on a linear axis, and labelled
+  so on screen.
+- Instrument panel: names and on/off states from the WHERE table (items 13-14).
+- Nearest-star bar: 1 light-day against about 4.24 light-years, about 1,550
+  light-days (4.24 x 365.25 = 1,548.7; LD's own 40.15 trillion km / 25.902 billion km
+  = 1,550), so the tag says "≈ 1,550" (third A7 pass flagged "= 1,549" as
+  over-precise). To scale, labelled so once the bar is full length. The light-day mark is drawn at
+  its true width (1/1549 of the bar, under a pixel), with a yellow leader dot
+  pointing to it; the 80 px height is only to make that line findable.
