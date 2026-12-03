@@ -67,8 +67,9 @@ every short teaches one true thing a viewer did not know, and survives a pedant 
   must pass. Only own work, public domain, CC0/CC-BY (credited) or permissive-licence tools.
 - **D2** — Licences are checked **before** generating anything with a tool (see
   `docs/vo-licensing.md`): no free-tier or non-commercial generators.
-- **D3** — VO is Kokoro from the pinned environment (`npm run setup`). No cloned or imitated real
-  voices.
+- **D3** — VO is the channel voice: Qwen3-TTS Base (Apache-2.0) cloning the invented reference take
+  in `public/vo/voice/` (`npm run tts:qwen`, owner's choice 2026-12-03), with Kokoro from the pinned
+  environment (`npm run tts`) as the fallback. No cloned or imitated real voices.
 
 ## E. Platform and metadata
 
