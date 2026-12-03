@@ -24,7 +24,7 @@ const at = edit.at;
 
 const F = {
   tomorrow: at("tomorrow"),
-  on: at("on"),
+  as: at("as"),
   november: at("november"),
   distance: at("distance"),
   billion: at("billion"),
@@ -45,7 +45,7 @@ const F = {
   qStart: at("if", 1),
   response: at("response"),
   even: at("even"),
-  long: at("long"),
+  long: at("long", 1),
   y1990: at("1990"),
   photo: at("photo"),
   quarter: at("quarter"),
@@ -60,6 +60,8 @@ const F = {
   point: at("point"),
   gliese: at("gliese"),
   quiet: at("quiet"),
+  look: at("look"),
+  lastQ: at("if", 2),
   end: edit.duration,
 };
 
@@ -303,7 +305,7 @@ const Hook: React.FC = () => {
   return (
     <>
       <Night />
-      <Cam a={0} b={F.on} z0={1} z1={1.07} ox="70%" oy="40%">
+      <Cam a={0} b={F.signal} z0={1} z1={1.07} ox="70%" oy="40%">
         <Stars vx={-0.25} vy={0.15} />
         <Svg>
           <path d={d} stroke="#fff" strokeOpacity={0.35} strokeWidth={3} strokeDasharray="10 14" fill="none" />
@@ -369,15 +371,15 @@ const LightDay: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
   const [ex, ey, vx, vy] = v ? [W * 0.2, H * 0.66, W * 0.78, H * 0.36] : [W * 0.16, H * 0.66, W * 0.8, H * 0.4];
-  const a = F.on - X;
+  const a = F.as - X;
   // Start tight on Earth, pull back as Voyager comes into view and the line to it draws.
-  const z = interpolate(f, [a, F.on + 40], [2.6, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) });
-  const draw = inOut(ramp(f, F.on + 6, F.distance));
+  const z = interpolate(f, [a, F.as + 40], [2.6, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) });
+  const draw = inOut(ramp(f, F.as + 6, F.distance));
   const n = inOut(ramp(f, F.distance, F.billion + 6));
   const km = Math.round(25902068371 * n).toLocaleString("en-US");
   const path = (t: number): [number, number] => [ex + (vx - ex) * t, ey + (vy - ey) * t];
   const pulseT = (((f - F.distance) / 45) % 1 + 1) % 1;
-  const seen = ramp(f, F.on + 22, F.on + 36);
+  const seen = ramp(f, F.as + 22, F.as + 36);
   return (
     <>
       <Night />
@@ -411,7 +413,7 @@ const LADDER = [
   { name: "Moon", t: 1.3 / 60, txt: "1.3 s", at: F.moon },
   { name: "Sun", t: 8 + 20 / 60, txt: "8 min 20 s", at: F.sun },
   { name: "Neptune", t: 250, txt: "4 h 10 min", at: F.neptune },
-  { name: "Voyager 1", t: 1440, txt: "24 h", at: F.voyager },
+  { name: "Voyager 1", t: 1440, txt: "24 h", at: F.tomorrow },
 ];
 
 const Ladder: React.FC = () => {
@@ -422,7 +424,7 @@ const Ladder: React.FC = () => {
   const y1 = v ? H * 0.24 : H * 0.2; // one light-day
   const yOf = (t: number) => y0 - (t / 1440) * (y0 - y1);
   // The pulse climbs: past the Moon and Sun almost at once, Neptune at its word, the top at "Voyager".
-  const p = f < F.neptune ? inOut(ramp(f, F.signal, F.neptune)) * (250 / 1440) : (250 + inOut(ramp(f, F.neptune, F.voyager)) * 1190) / 1440;
+  const p = f < F.neptune ? inOut(ramp(f, F.signal, F.neptune)) * (250 / 1440) : (250 + inOut(ramp(f, F.neptune, F.tomorrow)) * 1190) / 1440;
   const path = (t: number): [number, number] => [ax, y0 - t * (y0 - y1)];
   const lab = v ? 40 : 30;
   const sub = v ? 32 : 24;
@@ -438,7 +440,7 @@ const Ladder: React.FC = () => {
   return (
     <>
       <Night />
-      <Cam a={F.signal - X} b={F.launched} z0={1} z1={1.06} oy="60%">
+      <Cam a={F.signal - X} b={F.as} z0={1} z1={1.06} oy="60%">
         <Stars vx={0} vy={0.35} />
         <Svg>
           <line x1={ax} y1={y0} x2={ax} y2={y1} stroke="#fff" strokeWidth={4} opacity={0.35} />
@@ -459,7 +461,7 @@ const Ladder: React.FC = () => {
             );
           })}
           <Earth x={ax} y={y0} r={v ? 20 : 15} />
-          <Ring x={ax} y={y1} a={F.voyager} r={v ? 90 : 70} />
+          <Ring x={ax} y={y1} a={F.tomorrow} r={v ? 90 : 70} />
           {f >= F.signal ? <Pulse t={Math.max(0.002, p)} path={path} r={v ? 12 : 9} trail={0.08} /> : null}
         </Svg>
         {LADDER.map((r, i) => {
@@ -486,7 +488,7 @@ const Ladder: React.FC = () => {
         ))}
         <Txt x={ax + 30} y={y0 - lab * 0.5} size={sub}>Earth</Txt>
         {/* The light-time readout rides beside the pulse until it reaches the top. */}
-        <Txt x={W - ax + 40} y={py - (v ? 26 : 20)} size={v ? 44 : 34} align="right" o={f < F.voyager ? ramp(y0 - py, v ? 200 : 150, v ? 240 : 180) : 0}>
+        <Txt x={W - ax + 40} y={py - (v ? 26 : 20)} size={v ? 44 : 34} align="right" o={f < F.tomorrow ? ramp(y0 - py, v ? 200 : 150, v ? 240 : 180) : 0}>
           {clock(p * 86400)}
         </Txt>
       </Cam>
@@ -665,9 +667,52 @@ const PaleBlueDot: React.FC = () => {
         <Ring x={ex} y={ey} a={F.photo + 6} r={v ? 90 : 70} color="#fff" />
       </Svg>
       <Leader from={F.photo} x1={ex} y1={ey} x2={v ? ex + 90 : ex + 160} y2={v ? ey - 240 : ey - 180} label="Earth" sub="from Voyager 1, 14 Feb 1990" />
-      <HighlightTag from={F.quarter} x={W * 0.5} y={v ? H * 0.7 : H * 0.8} text="6 BILLION KM FROM THE SUN" />
+      <HighlightTag from={F.quarter} to={F.look - 4} x={W * 0.5} y={v ? H * 0.7 : H * 0.8} text="6 BILLION KM FROM THE SUN" />
+      <SaganWords />
       <SmallPrint text="Pale Blue Dot Revisited (2020). NASA/JPL-Caltech" />
     </>
+  );
+};
+
+const SAGAN = ["Look again at that dot.", "That's here.", "That's home.", "That's us."];
+
+const SaganWords: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, v } = useP();
+  const o = ramp(f, F.look - 4, F.look + 4);
+  const ws = edit.words.filter((w) => w.start >= F.look && w.start < F.power);
+  // Each sentence lights up as it is read: line k starts at the first word of that sentence.
+  const starts = [0, 5, 7, 9].map((i) => ws[i]?.start ?? F.look);
+  const size = v ? 58 : 44;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: v ? W * 0.08 : W * 0.55,
+        right: v ? W * 0.08 : W * 0.06,
+        top: v ? H * 0.69 : H * 0.5,
+        padding: v ? "30px 36px" : "22px 28px",
+        background: "rgba(15,20,32,0.78)",
+        border: "2px solid rgba(255,255,255,0.22)",
+        borderRadius: v ? 30 : 24,
+        fontFamily: CAPTION,
+        fontWeight: 900,
+        color: COLOR.white,
+        opacity: o,
+        translate: `0 ${(1 - o) * 30}px`,
+      }}
+    >
+      <div style={{ fontSize: size, lineHeight: 1.15 }}>
+        {SAGAN.map((t, k) => (
+          <span key={k} style={{ opacity: f >= starts[k] ? 1 : 0.3, color: k === 3 && f >= starts[k] ? COLOR.highlight : COLOR.white }}>
+            {k === 0 ? "\u201c" : ""}
+            {t}
+            {k === 3 ? "\u201d" : " "}
+          </span>
+        ))}
+      </div>
+      <div style={{ fontSize: v ? 30 : 24, opacity: 0.75, marginTop: 16 }}>Carl Sagan, Pale Blue Dot (1994)</div>
+    </div>
   );
 };
 
@@ -892,8 +937,40 @@ const Closing: React.FC = () => {
       >
         <Img src={staticFile("img/voyager-deep-space-concept.jpg")} style={{ width: "100%", height: "100%" }} />
       </div>
+      <AskCard />
       <SmallPrint text="Artist's concept. NASA/JPL-Caltech (PIA21839)" />
     </>
+  );
+};
+
+const AskCard: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, v } = useP();
+  const k = useSpring(F.lastQ, 12);
+  if (f < F.lastQ) return null;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: v ? W * 0.08 : W * 0.25,
+        right: v ? W * 0.08 : W * 0.25,
+        top: v ? H * 0.72 : H * 0.7,
+        padding: v ? "30px 36px" : "22px 28px",
+        background: COLOR.highlight,
+        color: COLOR.ink,
+        borderRadius: v ? "34px 34px 34px 8px" : "26px 26px 26px 6px",
+        fontFamily: CAPTION,
+        fontWeight: 900,
+        fontSize: v ? 60 : 46,
+        lineHeight: 1.1,
+        textAlign: "center",
+        scale: `${0.85 + 0.15 * Math.min(1, k)}`,
+        opacity: Math.min(1, k * 1.5),
+        boxShadow: "0 20px 60px rgba(0,0,0,0.5)",
+      }}
+    >
+      Your last message to Voyager 1?
+    </div>
   );
 };
 
@@ -901,9 +978,9 @@ const Closing: React.FC = () => {
 
 const Ui: React.FC = () => (
   <AbsoluteFill>
-    <Shot a={0} b={F.on - X}><Hook /></Shot>
-    <Shot a={F.on - X} b={F.signal - X}><LightDay /></Shot>
-    <Shot a={F.signal - X} b={F.launched - X}><Ladder /></Shot>
+    <Shot a={0} b={F.signal - X}><Hook /></Shot>
+    <Shot a={F.signal - X} b={F.as - X}><Ladder /></Shot>
+    <Shot a={F.as - X} b={F.launched - X}><LightDay /></Shot>
     <Shot a={F.launched - X} b={F.even - X}><Launch /></Shot>
     <Shot a={F.even - X} b={F.so - X}><Years /></Shot>
     <Shot a={F.so - X} b={F.y1990 - X}><Quote /></Shot>
@@ -914,8 +991,8 @@ const Ui: React.FC = () => (
     <Shot a={F.long - X} b={F.end + 30}><Closing /></Shot>
 
     <HeadlineBox line1="Message sent." line2="Arrives when?" from={0} to={F.tomorrow} />
-    <HeadlineBox line1="Message sent." line2="Arrives tomorrow." from={F.tomorrow} to={F.on - X} />
-    <HeadlineBox line1="One light-day" line2="from Earth" from={F.on - X} to={F.launched - X} />
+    <HeadlineBox line1="Message sent." line2="Arrives tomorrow." from={F.tomorrow} to={F.as - X} />
+    <HeadlineBox line1="One light-day+" line2="as of Dec 2026" from={F.as - X} to={F.launched - X} />
     <HeadlineBox line1="49 years" line2="to get here" from={F.launched - X} to={F.so - X} />
     <HeadlineBox line1="Hello?" line2="Wait 2 days." from={F.so - X} to={F.y1990 - X} />
     <HeadlineBox line1="Earth," line2="from Voyager 1" from={F.y1990 - X} to={F.power - X} />
@@ -935,9 +1012,9 @@ export const voyagerLightDay: Short = {
   sfx: [
     { at: 10, name: "whoosh", volume: 0.2 },
     { at: F.tomorrow, name: "sparkle", volume: 0.25 },
-    { at: F.on - X, name: "whoosh", volume: 0.12 },
+    { at: F.as - X, name: "whoosh", volume: 0.12 },
     { at: F.billion, name: "pop", volume: 0.25 },
-    { at: F.voyager, name: "sparkle", volume: 0.2 },
+    { at: F.lastQ, name: "pop", volume: 0.2 },
     { at: F.send, name: "whoosh", volume: 0.15 },
     { at: F.launched, name: "rumble", volume: 0.2 },
     { at: F.switched, name: "flick", volume: 0.25 },

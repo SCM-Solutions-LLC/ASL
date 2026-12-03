@@ -1,18 +1,18 @@
-If you sent Voyager 1 a message right now, guess when it would actually get it. This time tomorrow.
-On November eighteenth, it became the first thing humans have ever built to get one light-day away.
-That is the distance light travels in twenty-four hours: nearly twenty-six billion kilometres.
+If you sent Voyager 1 a message right now, how long would it take to get there? Minutes? Hours?
 A signal reaches the Moon in just over a second.
 The Sun, in about eight minutes.
 Neptune, the farthest planet, in about four hours.
-Voyager 1 is almost six times farther away than Neptune.
+But Voyager 1 is almost six times farther away than Neptune. Your message wouldn't arrive until this time tomorrow.
+As of December 2026, it's more than one light-day away. On November eighteenth, it became the first thing humans have ever built to get that far.
+That is the distance light travels in twenty-four hours: nearly twenty-six billion kilometres.
 It launched in 1977. Even at about sixty-one thousand kilometres an hour, it took forty-nine years to get here.
 So talking to it is slow. As Voyager's project manager, Suzanne Dodd, puts it: "If you want to say hello to Voyager, you send your message and then you go home and you wait two days before you finally get a response."
-In 1990, it turned around and took this photo of Earth. Back then, it was less than a quarter as far away as it is now.
+In 1990, it turned around and took this photo of Earth, from less than a quarter as far away as it is now. It was Carl Sagan's idea, and it inspired his famous words: "Look again at that dot. That's here. That's home. That's us."
 Its power drops by about four watts every year, so most of its instruments have been switched off. Only two are still on.
 One light-day took forty-nine years. The nearest star beyond the Sun is more than four light-years away.
 In about forty thousand years, Voyager 1 will drift within about one point seven light-years of a star called Gliese 445.
 Long after it goes quiet, it will still be on its way.
-
+If you could send Voyager 1 one last message, what would you say?
 ---
 SOURCES (for approval — every claim in the script, with the number behind it)
 
@@ -29,16 +29,17 @@ Sources, read on 2026-12-03 by direct fetch (curl) of NASA's pages:
   science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/ ; and the NASA Image
   Library record PIA23645 "Pale Blue Dot Revisited" (images-api.nasa.gov).
 
-1. "If you sent Voyager 1 a message right now, guess when it would actually get it.
-   This time tomorrow."
-   The hook (A4). "A message" means a radio signal, the only way to send one (LD: "a
+1. "If you sent Voyager 1 a message right now, how long would it take to get there?
+   Minutes? Hours?" ... "Your message wouldn't arrive until this time tomorrow."
+   The hook (A4) is a question; the hook line itself asserts nothing. It is answered
+   in line 5 (about 15 s in), after the Moon/Sun/Neptune ladder. "Minutes? Hours?" are
+   guesses put to the viewer, not claims; the true answer (24 hours or a little more)
+   is longer than either suggests. "A message" means a radio signal, the only way to send one (LD: "a
    radio signal takes an entire day to reach the spacecraft now"; LD on radio: light,
    microwaves and radio waves all travel at the speed of light). Voyager 1 passed one
    light-day from Earth on 18 Nov 2026 (item 2), so from then a signal takes 24 hours
    or a little more one way: it arrives at this time tomorrow or just after, never
-   sooner. "This time tomorrow" says exactly that. The question ("guess when") is
-   answered about three seconds in, so a viewer who swipes at second two has been told
-   nothing false (A4).
+   sooner. "This time tomorrow" says exactly that.
    Not time-bound like the old "as of last month" hook: the distance does not shrink
    back below one light-day. Earth's orbit swings the Earth-Voyager distance by up to
    about 1.6 AU over a year, and from about January to May 2027 Earth moves toward
@@ -48,8 +49,11 @@ Sources, read on 2026-12-03 by direct fetch (curl) of NASA's pages:
    light-minutes) above the 18 Nov distance, so it stays over one light-day. That
    estimate is the author's arithmetic, not a NASA figure.
 
-2. "On November eighteenth, it became the first thing humans have ever built to get
-   one light-day away."
+2. "As of December 2026, it's more than one light-day away. On November eighteenth, it
+   became the first thing humans have ever built to get that far."
+   "As of December 2026": the distance keeps growing (FAST, 3.6 AU/yr), so the claim is
+   dated. After 18 Nov it is more than one light-day; through December the yearly dip
+   (item 1) has not begun, and even at its bottom it stays above one light-day.
    WHERE: "On Wednesday, Nov. 18, 2026, at 2:16:07 a.m. PST, NASA's Voyager 1
    spacecraft will be 16.094 billion miles (25.902 billion kilometers) away from
    Earth — or, the distance light travels in 24 hours, also known as one light-day.
@@ -87,7 +91,7 @@ Sources, read on 2026-12-03 by direct fetch (curl) of NASA's pages:
    Neptune) is the most distant planet", wording from before the IAU's 2006 planet
    definition. The script follows LD, NASA's newer page, and the current definition.
 
-7. "Voyager 1 is almost six times farther away than Neptune."
+7. "But Voyager 1 is almost six times farther away than Neptune."
    Derived: 25.9 billion km / 4.5 billion km = 5.76; equivalently 24 h / 4 h 10 min
    = 5.76. "Almost six times" (narrower than "six times").
 
@@ -119,20 +123,31 @@ Sources, read on 2026-12-03 by direct fetch (curl) of NASA's pages:
     1-2). The voice is the channel's synthetic narrator reading her words as a quote
     ("as ... puts it"), not an imitation of her voice (C4, E3).
 
-11. "In 1990, it turned around and took this photo of Earth."
+11. "In 1990, it turned around and took this photo of Earth, from less than a quarter
+    as far away as it is now." (Distance: item 12.)
     PBD: "The Pale Blue Dot is a photograph of Earth taken on Feb. 14, 1990, by NASA's
     Voyager 1 spacecraft"; "mission managers commanded it to look back toward home for
     a final time". "Turned around" = looked back toward home. The picture shown is
     NASA's 2020 reprocessing "Pale Blue Dot Revisited" (PIA23645) of that 1990 image;
     the credit line on screen says so.
 
-12. "Back then, it was less than a quarter as far away as it is now."
+12. "...from less than a quarter as far away as it is now."
     PBD: taken "at a distance of 3.7 billion miles (6 billion kilometers) from the
     Sun". Now (item 2) 25.9 billion km from Earth, which is 25.9 ± 0.15 billion km
     from the Sun. 6 / 25.75 = 0.233; 6 / 26.05 = 0.230. "Less than a quarter" holds
     either way. (NASA gives the 1990 distance from the Sun; Earth was about 1 AU from
     the Sun, so the 1990 distance from Earth was 6 ± 0.15 billion km: still under a
     quarter, at most 6.15 / 25.75 = 0.239.)
+
+12a. "It was Carl Sagan's idea, and it inspired his famous words: "Look again at that
+    dot. That's here. That's home. That's us.""
+    PBD ("Sagan's Dream Shot"): Sagan, a member of the Voyager Imaging Team, "had the
+    original idea in 1981 to use the cameras on one of the two Voyager spacecraft to
+    image Earth." PBD: "The image inspired the title of scientist Carl Sagan's book,
+    "Pale Blue Dot: A Vision of the Human Future in Space," in which he wrote: "Look
+    again at that dot. That's here. That's home. That's us."" Verbatim (A5), 12 words,
+    attributed by name; a short quotation for commentary. The book is Sagan, Pale Blue
+    Dot (Random House, 1994).
 
 13. "Its power drops by about four watts every year, so most of its instruments have
     been switched off."
@@ -177,10 +192,16 @@ Sources, read on 2026-12-03 by direct fetch (curl) of NASA's pages:
     projection (item 16) is far beyond that. "Goes quiet" is the plain word for no
     longer transmitting; no date is given for it.
 
+18. "If you could send Voyager 1 one last message, what would you say?"
+    An open question to the viewer, no factual claim. Not "comment X" bait (E2): it
+    asks for an opinion and promises nothing the short does not deliver.
+
 On screen only (A6):
 - Opening (illustration, labelled so): a chat-style message bubble "Hello, Voyager 1"
-  marked "Sent: today 9:00 AM", then "Arrives: tomorrow 9:00 AM" while a clock runs
-  from 00:00:00 to 24:00:00. The 9:00 AM is an example time, not a real event; the
+  marked "Sent: today 9:00 AM", with a running clock and "In transit…"; headline
+  "Message sent. / Arrives when?". The answer is held back: the card never shows
+  arrival. At "tomorrow" (line 5, ladder shot) the headline becomes "Arrives
+  tomorrow." and the ladder's top reads "24 h". The 9:00 AM is an example time, not a real event; the
   24-hour gap is item 1. A yellow pulse leaves Earth for a Voyager line symbol (not a
   picture of the craft). The small print says "Illustration, not to scale".
 - Quote shot: NASA's 2017 photo of Suzanne Dodd speaking at the Voyager 40th
@@ -194,6 +215,10 @@ On screen only (A6):
   gives it, NASA/JPL-Caltech/KSC.
   (Launch Complex 41 is at Cape Canaveral, next to Kennedy Space Center; FAST says
   "launched on Sept. 5 from Cape Canaveral".)
+- Pale Blue Dot shot: Sagan's words shown as text, verbatim (item 12a), credited
+  "Carl Sagan, Pale Blue Dot (1994)".
+- Ending question card: "Your last message to Voyager 1?" (item 18), over the closing image.
+- Light-day headline: "One light-day+ / as of Dec 2026" (item 2).
 - Closing image: NASA PIA21839 "Voyager in Deep Space (Artist Concept)", 2017, on the
   last line, labelled "Artist's concept. NASA/JPL-Caltech (PIA21839)" on screen.
 - Light-day shot: a counter rolls up to "25,902,068,371 km", one light-day by the SI
@@ -204,7 +229,7 @@ On screen only (A6):
 - Light-time ladder: Moon 1.3 s, Sun 8 min 20 s, Neptune 4 h 10 min, Voyager 1 24 h
   (items 4-6, 2), drawn to scale in light-travel time on a linear axis, and labelled
   so on screen A clock beside the climbing pulse reads the light-travel time
-  at the pulse's height (0 to 24:00:00). At "almost six times", Neptune's distance is
+  at the pulse's height (0 to 24:00:00); it reaches the top on "tomorrow". At "almost six times", Neptune's distance is
   marked 2x, 3x, 4x and 5x up the axis; the top (24 h) sits at 5.76x (item 7).
 - Instrument panel: names and on/off states from the WHERE table (items 13-14).
 - Nearest-star bar: 1 light-day against about 4.24 light-years, about 1,550
