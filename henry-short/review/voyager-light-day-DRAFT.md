@@ -3,12 +3,13 @@
 Not approved, not uploaded. Nothing in this branch posts anywhere (GUARDRAILS F1).
 
 - **Short:** `voyager-light-day`, composition `voyager-light-day-Space` (9:16). A 16:9 cut `voyager-light-day-SpaceWide` also exists.
-- **Length:** about 79 s (77.7 s of voice + outro). Under the 3-minute limit (E5). No burned-in captions (E5).
+- **Length:** about 83 s (82.2 s of voice + outro). Under the 3-minute limit (E5). No burned-in captions (E5).
 - **Voice:** Kokoro `af_heart`, `npm run tts -- voyager-light-day --speed 1.08 --trim 0.2` (D3).
 - **Music:** `space` bed (CC0, already in the repo), looped under the read.
 - **Sources:** every spoken line is sourced to NASA's own Voyager pages, read 2026-12-03 (`script/voyager-light-day.txt`, SOURCES block).
 - **Revision 2 (Dec 3, after Saawan's review):** new hook, new opening, richer motion throughout. The 1976 test photo is gone.
-- **Fact-check (A7):** 27 of 27 claims confirmed (`factcheck/voyager-light-day.json`, 6th independent pass, against script sha256 a647b2b9…af1c). Pass 5 caught one error: the km counter used NASA's 25,902,068,356, which comes from a miles conversion. It now shows the exact 25,902,068,371. `npm run lint` and `npm run publishable` pass.
+- **Revision 3 (Dec 3, Saawan's second note):** real Voyager images and the transmission quote. A real photo of the Voyager 1 launch (1977), Suzanne Dodd's exact words about waiting two days for a reply (read out and shown word by word beside a NASA photo of her), and a closing shot on NASA's artist's concept of Voyager in deep space.
+- **Fact-check (A7):** 53 of 53 claims confirmed (`factcheck/voyager-light-day.json`, 8th independent pass, against script sha256 9a05de21…76e7). Pass 7 caught one wrong photo credit: the launch photo is NASA/JPL-Caltech/KSC. Pass 5 caught a wrong km digit (now the exact 25,902,068,371). Dodd's quote matches NASA's page word for word. `npm run lint` and `npm run publishable` pass.
 
 ## Title
 
@@ -21,14 +22,15 @@ The idea: the whole short measures distance in light-travel time.
 1. Hook, spoken: "If you sent a message to Voyager 1 right now, it wouldn't get there until this time tomorrow." On screen, a message card reads "Hello, Voyager 1", "Sent: today 9:00 AM". A clock runs 00:00:00 to 24:00:00 while a yellow pulse flies from Earth to Voyager, then the card flips to "Arrives: tomorrow 9:00 AM". "24 HOURS" tag. It's labelled as an illustration, and 9:00 AM is an example time.
 2. Camera pulls back from Earth to reveal Voyager. A km counter rolls up to 25,902,068,371. Tags: "18 NOV 2026" and "25.9 BILLION KM".
 3. A light-time ladder drawn to scale in light-travel time. A pulse climbs with a running light-time clock, past the Moon (1.3 s), the Sun (8 min 20 s) and Neptune (4 h 10 min) to Voyager 1 (24 h). Neptune's distance then stacks 2×, 3×, 4×, 5× up the axis: "ALMOST 6×".
-4. 1977 to 2026 timeline, with stars streaking past and a year counter: "61,000 KM/H", "49 YEARS".
-5. A chat thread echoes the hook. The message goes out, a typing indicator runs, and a "Reply" arrives on day 2 while a clock runs to 48:00:00: "2 DAYS".
+4. Real photo of the Voyager 1 launch (NASA PIA21747, 5 Sep 1977), with the label "Voyager 1 launch / Cape Canaveral, 5 Sep 1977" and a "LAUNCHED 1977" tag. Then a 1977 to 2026 timeline, with stars streaking past and a year counter: "61,000 KM/H", "49 YEARS".
+5. The quote. NASA's 2017 photo of project manager Suzanne Dodd, with a name plate. Her words, verbatim from NASA's Voyager page, light up as they're read: "If you want to say hello to Voyager, you send your message and then you go home and you wait two days before you finally get a response." "two days" is highlighted, plus a "2 DAYS" tag.
 6. The real Pale Blue Dot (NASA's 2020 reprocessing), with a leader on Earth and "6 BILLION KM FROM THE SUN".
 7. Instrument panel: rows slide in, then 8 toggle switches flick off one by one, leaving the magnetometer and plasma wave glowing. "−4 W A YEAR".
 8. Nearest other star: the shot opens zoomed in on one light-day as a big yellow block, then pulls back about 1,500× past tick marks (10 and 100 light-days, then 1 to 4 light-years) to reveal Proxima Centauri. It's labelled "to scale" only once the whole bar is in view.
 9. Gliese 445, with radio rings pulsing from Voyager that stop when the line says "goes quiet". Tags: "~1.7 LIGHT-YEARS AT CLOSEST", "IN ~40,000 YEARS". Headline "Still going."
+10. Last line ("Long after it goes quiet…"): NASA's artist's concept of Voyager in deep space (PIA21839), slow push-in, labelled "Artist's concept".
 
-There's no 3D scene. The Pale Blue Dot is the one real photo. Everything else is a diagram on Night, with parallax stars, camera pushes, springs and counters.
+There are three real photos (the launch, Suzanne Dodd, the Pale Blue Dot) and one labelled NASA artist's concept. Everything else is a diagram on Night, with parallax stars, camera pushes, springs and counters.
 
 ## Captions
 
@@ -56,7 +58,7 @@ Sources (all NASA, read Dec 3, 2026):
 - Voyager FAQ (power falls 4 W a year): science.nasa.gov/mission/voyager/frequently-asked-questions/
 - Voyager 1's Pale Blue Dot (1990 photo, 6 billion km): science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/
 
-Photo: NASA/JPL-Caltech (PIA23645 Pale Blue Dot Revisited). Synthetic narration.
+Photos: NASA/JPL-Caltech (PIA21747 Voyager 1 launch; PIA23645 Pale Blue Dot Revisited; PIA21839 artist's concept), NASA/Aubrey Gemignani (Suzanne Dodd, 2017). Quote: Suzanne Dodd, Voyager project manager, via NASA. Synthetic narration.
 
 #voyager1 #nasa #space #shorts
 ```
@@ -85,6 +87,7 @@ No engagement bait (E2). Every caption fact is in the script and the fact-check.
 2. **The hook is no longer tied to December.** The distance stays above one light-day through the spring 2027 dip, which both fact-check passes modelled independently. The card's "exactly 24 hours" rounds the real trip of about 24 h 2 min; re-check it if the short goes out after 2027.
 3. **Re-check "Only two are still on" on the day you upload.** NASA's instrument table was last updated Apr 17, 2026. If NASA turns another one off, that line and the "2 of 10" panel are wrong.
 4. **First Huhnestly-brand short built in code.** Check that the look (photo + leader labels, white headline box, yellow tags, Night diagrams) matches what you approved on Dec 2. It uses the repo's Inter Black. Inter Tight would need its font file added (docs/brand.md).
-5. **Music bed loops.** The `space` bed is 45 s and the short is about 79 s, so it loops once under the voice. Swap it for a longer CC0 track if the loop is audible.
+5. **Music bed loops.** The `space` bed is 45 s and the short is about 83 s, so it loops once under the voice. Swap it for a longer CC0 track if the loop is audible.
 6. **One source quirk, now noted in SOURCES.** NASA's FAQ still calls Pluto the most distant planet, while the script follows NASA's newer light-day page.
-7. **No placeholder cards.** The Pale Blue Dot is public domain. The unused 1976 photo is still in the repo and declared in `public/SOURCES.json`.
+7. **No placeholder cards.** All four images are public-domain NASA images, declared in `public/SOURCES.json`. The unused 1976 photo has been removed.
+8. **A real person on screen.** Suzanne Dodd is a living public figure. She appears only beside her own words, quoted exactly as NASA prints them, and the narrator reads them as a quote. Check that you're comfortable with this; the fallback is the same quote card without her photo.

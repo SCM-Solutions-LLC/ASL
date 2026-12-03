@@ -6,7 +6,7 @@ The Sun, in about eight minutes.
 Neptune, the farthest planet, in about four hours.
 Voyager 1 is almost six times farther away than Neptune.
 It launched in 1977. Even at about sixty-one thousand kilometres an hour, it took forty-nine years to get here.
-So talking to it is slow. Its project manager puts it this way: you send your message, you go home, and you wait two days for a reply.
+So talking to it is slow. As Voyager's project manager, Suzanne Dodd, puts it: "If you want to say hello to Voyager, you send your message and then you go home and you wait two days before you finally get a response."
 In 1990, it turned around and took this photo of Earth. Back then, it was less than a quarter as far away as it is now.
 Its power drops by about four watts every year, so most of its instruments have been switched off. Only two are still on.
 One light-day took forty-nine years. The nearest star beyond the Sun is more than four light-years away.
@@ -42,7 +42,7 @@ Sources, read on 2026-12-03 by direct fetch (curl) of NASA's pages:
    about 1.6 AU over a year, and from about January to May 2027 Earth moves toward
    Voyager faster than Voyager recedes (3.6 AU/yr, FAST), so the distance shrinks for
    a while. Rough estimate (Voyager 1 about 35 degrees above the ecliptic, Sun-Voyager
-   conjunction in early December): the dip bottoms out about 0.15 AU (about 20
+   conjunction in early December): the dip bottoms out about 0.15 AU (about 1.25
    light-minutes) above the 18 Nov distance, so it stays over one light-day. That
    estimate is the author's arithmetic, not a NASA figure.
 
@@ -104,13 +104,18 @@ Sources, read on 2026-12-03 by direct fetch (curl) of NASA's pages:
    5 Sep to 18 Nov (2 months 13 days); that does not affect "49 years". The speed is the current cruise speed, not the average over 49
    years; the line says "even at", not "at an average of".
 
-10. "So talking to it is slow. Its project manager puts it this way: you send your
-    message, you go home, and you wait two days for a reply."
-    WHERE quotes Suzanne Dodd, Voyager project manager at JPL: "If you want to say
+10. "So talking to it is slow. As Voyager's project manager, Suzanne Dodd, puts it: "If
+    you want to say hello to Voyager, you send your message and then you go home and
+    you wait two days before you finally get a response.""
+    Verbatim quote (A5). WHERE, quote block re-read 2026-12-03: "If you want to say
     'hello' to Voyager, you send your message and then you go home and you wait two
-    days before you finally get a response." The script paraphrases ("puts it this
-    way"), it does not present the words as a verbatim quote, and keeps her three
-    steps and the two days. Two days = one light-day out + one back (items 1-2).
+    days before you finally get a response." Attributed there to "Suzanne Dodd, Voyager
+    project manager at JPL". The script keeps every word in order; only the inner
+    quotation marks around 'hello' are dropped, since they cannot be heard. NASA's
+    2017 photo caption (NHQ201709050011) names her "Suzy Dodd, Voyager project manager,
+    NASA's Jet Propulsion Laboratory". Two days = one light-day out + one back (items
+    1-2). The voice is the channel's synthetic narrator reading her words as a quote
+    ("as ... puts it"), not an imitation of her voice (C4, E3).
 
 11. "In 1990, it turned around and took this photo of Earth."
     PBD: "The Pale Blue Dot is a photograph of Earth taken on Feb. 14, 1990, by NASA's
@@ -176,11 +181,19 @@ On screen only (A6):
   from 00:00:00 to 24:00:00. The 9:00 AM is an example time, not a real event; the
   24-hour gap is item 1. A yellow pulse leaves Earth for a Voyager line symbol (not a
   picture of the craft). The small print says "Illustration, not to scale".
-- Message-and-reply shot: the same bubble goes out (1 day) and a reply comes back
-  (1 day), "2 days" in total (item 10): "Sent: day 0", "Received: day 2", and a clock
-  running from 00:00:00 to 48:00:00 as a pulse goes out and another comes back. The
-  reply bubble carries no words, only "Reply", so nothing is put in the spacecraft's or
-  the team's mouth.
+- Quote shot: NASA's 2017 photo of Suzanne Dodd speaking at the Voyager 40th
+  anniversary event (NHQ201709050011, credit NASA/Aubrey Gemignani), labelled "Suzanne
+  Dodd" / "Voyager project manager, NASA JPL (2017)", beside her quote as text, word for
+  word as WHERE prints it (item 10), lighting up as it is read. "2 DAYS" tag. The photo
+  is shown only with her own verified words (C4).
+- Launch photo: NASA PIA21747 "Voyager 1 Launch", whose caption says it shows Voyager 1
+  launching atop its Titan/Centaur-6 from Kennedy Space Center on 5 Sep 1977 (item 8).
+  Labelled "Voyager 1 launch" / "Cape Canaveral, 5 Sep 1977"; credit as NASA's record
+  gives it, NASA/JPL-Caltech/KSC.
+  (Launch Complex 41 is at Cape Canaveral, next to Kennedy Space Center; FAST says
+  "launched on Sept. 5 from Cape Canaveral".)
+- Closing image: NASA PIA21839 "Voyager in Deep Space (Artist Concept)", 2017, on the
+  last line, labelled "Artist's concept. NASA/JPL-Caltech (PIA21839)" on screen.
 - Light-day shot: a counter rolls up to "25,902,068,371 km", one light-day by the SI
   definition (299,792.458 km/s x 86,400 s, exact; item 3), alongside the "25.9 BILLION
   KM" tag. LD prints 25,902,068,356 km, which comes from converting its miles figure

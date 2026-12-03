@@ -2,7 +2,7 @@
  "generated_by": "tools/tts.py --voice af_heart --speed 1.08 --seed 0 --trim 0.2",
  "script": "script/voyager-light-day.txt",
  "audio": "public/vo/voyager-light-day.wav",
- "sha256": "f7dd509e19bdf9994226c5a97378f5046a2e381d521971c630eed099519f5063",
+ "sha256": "f67c9f9d30df84f4a067b7bd6607395b8cfe44b1f52e642f06f24e1c260f837f",
  "words": [
   {
    "text": "If",
@@ -540,609 +540,679 @@
    "end": 38.041
   },
   {
-   "text": "Its",
+   "text": "As",
    "start": 38.401,
-   "end": 38.66
+   "end": 38.651
+  },
+  {
+   "text": "Voyager's",
+   "start": 38.651,
+   "end": 39.087
   },
   {
    "text": "project",
-   "start": 38.66,
-   "end": 39.019
+   "start": 39.087,
+   "end": 39.47
   },
   {
-   "text": "manager",
-   "start": 39.019,
-   "end": 39.378
+   "text": "manager,",
+   "start": 39.47,
+   "end": 39.853
+  },
+  {
+   "text": "Suzanne",
+   "start": 39.853,
+   "end": 40.236
+  },
+  {
+   "text": "Dodd,",
+   "start": 40.236,
+   "end": 40.539
   },
   {
    "text": "puts",
-   "start": 39.378,
-   "end": 39.662
+   "start": 40.539,
+   "end": 40.842
   },
   {
-   "text": "it",
-   "start": 39.662,
-   "end": 39.896
+   "text": "it:",
+   "start": 40.842,
+   "end": 41.091
   },
   {
-   "text": "this",
-   "start": 39.896,
-   "end": 40.18
-  },
-  {
-   "text": "way:",
-   "start": 40.18,
-   "end": 40.439
+   "text": "\"If",
+   "start": 41.091,
+   "end": 41.341
   },
   {
    "text": "you",
-   "start": 40.439,
-   "end": 40.698
+   "start": 41.341,
+   "end": 41.617
+  },
+  {
+   "text": "want",
+   "start": 41.617,
+   "end": 41.92
+  },
+  {
+   "text": "to",
+   "start": 41.92,
+   "end": 42.17
+  },
+  {
+   "text": "say",
+   "start": 42.17,
+   "end": 42.446
+  },
+  {
+   "text": "hello",
+   "start": 42.446,
+   "end": 42.775
+  },
+  {
+   "text": "to",
+   "start": 42.775,
+   "end": 43.025
+  },
+  {
+   "text": "Voyager,",
+   "start": 43.025,
+   "end": 43.408
+  },
+  {
+   "text": "you",
+   "start": 43.408,
+   "end": 43.684
   },
   {
    "text": "send",
-   "start": 40.698,
-   "end": 40.982
+   "start": 43.684,
+   "end": 43.987
   },
   {
    "text": "your",
-   "start": 40.982,
-   "end": 41.266
+   "start": 43.987,
+   "end": 44.29
   },
   {
-   "text": "message,",
-   "start": 41.266,
-   "end": 41.626
+   "text": "message",
+   "start": 44.29,
+   "end": 44.673
+  },
+  {
+   "text": "and",
+   "start": 44.673,
+   "end": 44.949
+  },
+  {
+   "text": "then",
+   "start": 44.949,
+   "end": 45.252
   },
   {
    "text": "you",
-   "start": 41.626,
-   "end": 41.885
+   "start": 45.252,
+   "end": 45.528
   },
   {
    "text": "go",
-   "start": 41.885,
-   "end": 42.119
+   "start": 45.528,
+   "end": 45.778
   },
   {
-   "text": "home,",
-   "start": 42.119,
-   "end": 42.403
+   "text": "home",
+   "start": 45.778,
+   "end": 46.081
   },
   {
    "text": "and",
-   "start": 42.403,
-   "end": 42.662
+   "start": 46.081,
+   "end": 46.357
   },
   {
    "text": "you",
-   "start": 42.662,
-   "end": 42.921
+   "start": 46.357,
+   "end": 46.633
   },
   {
    "text": "wait",
-   "start": 42.921,
-   "end": 43.205
+   "start": 46.633,
+   "end": 46.936
   },
   {
    "text": "two",
-   "start": 43.205,
-   "end": 43.464
+   "start": 46.936,
+   "end": 47.212
   },
   {
    "text": "days",
-   "start": 43.464,
-   "end": 43.748
+   "start": 47.212,
+   "end": 47.515
   },
   {
-   "text": "for",
-   "start": 43.748,
-   "end": 44.007
+   "text": "before",
+   "start": 47.515,
+   "end": 47.872
+  },
+  {
+   "text": "you",
+   "start": 47.872,
+   "end": 48.148
+  },
+  {
+   "text": "finally",
+   "start": 48.148,
+   "end": 48.531
+  },
+  {
+   "text": "get",
+   "start": 48.531,
+   "end": 48.807
   },
   {
    "text": "a",
-   "start": 44.007,
-   "end": 44.216
+   "start": 48.807,
+   "end": 49.03
   },
   {
-   "text": "reply.",
-   "start": 44.216,
-   "end": 44.525
+   "text": "response.\"",
+   "start": 49.03,
+   "end": 49.44
   },
   {
    "text": "In",
-   "start": 44.885,
-   "end": 45.143
+   "start": 49.44,
+   "end": 49.689
   },
   {
    "text": "1990,",
-   "start": 45.143,
-   "end": 45.458
+   "start": 49.689,
+   "end": 49.992
   },
   {
    "text": "it",
-   "start": 45.458,
-   "end": 45.716
+   "start": 49.992,
+   "end": 50.242
   },
   {
    "text": "turned",
-   "start": 45.716,
-   "end": 46.086
+   "start": 50.242,
+   "end": 50.598
   },
   {
    "text": "around",
-   "start": 46.086,
-   "end": 46.456
+   "start": 50.598,
+   "end": 50.954
   },
   {
    "text": "and",
-   "start": 46.456,
-   "end": 46.742
+   "start": 50.954,
+   "end": 51.23
   },
   {
    "text": "took",
-   "start": 46.742,
-   "end": 47.056
+   "start": 51.23,
+   "end": 51.533
   },
   {
    "text": "this",
-   "start": 47.056,
-   "end": 47.37
+   "start": 51.533,
+   "end": 51.836
   },
   {
    "text": "photo",
-   "start": 47.37,
-   "end": 47.712
+   "start": 51.836,
+   "end": 52.166
   },
   {
    "text": "of",
-   "start": 47.712,
-   "end": 47.971
+   "start": 52.166,
+   "end": 52.415
   },
   {
    "text": "Earth.",
-   "start": 47.971,
-   "end": 48.313
+   "start": 52.415,
+   "end": 52.745
   },
   {
    "text": "Back",
-   "start": 48.673,
-   "end": 48.92
+   "start": 53.105,
+   "end": 53.352
   },
   {
    "text": "then,",
-   "start": 48.92,
-   "end": 49.167
+   "start": 53.352,
+   "end": 53.599
   },
   {
    "text": "it",
-   "start": 49.167,
-   "end": 49.37
+   "start": 53.599,
+   "end": 53.803
   },
   {
    "text": "was",
-   "start": 49.37,
-   "end": 49.596
+   "start": 53.803,
+   "end": 54.028
   },
   {
    "text": "less",
-   "start": 49.596,
-   "end": 49.843
+   "start": 54.028,
+   "end": 54.275
   },
   {
    "text": "than",
-   "start": 49.843,
-   "end": 50.09
+   "start": 54.275,
+   "end": 54.522
   },
   {
    "text": "a",
-   "start": 50.09,
-   "end": 50.271
+   "start": 54.522,
+   "end": 54.704
   },
   {
    "text": "quarter",
-   "start": 50.271,
-   "end": 50.584
+   "start": 54.704,
+   "end": 55.016
   },
   {
    "text": "as",
-   "start": 50.584,
-   "end": 50.787
+   "start": 55.016,
+   "end": 55.22
   },
   {
    "text": "far",
-   "start": 50.787,
-   "end": 51.012
+   "start": 55.22,
+   "end": 55.445
   },
   {
    "text": "away",
-   "start": 51.012,
-   "end": 51.259
+   "start": 55.445,
+   "end": 55.692
   },
   {
    "text": "as",
-   "start": 51.259,
-   "end": 51.463
+   "start": 55.692,
+   "end": 55.896
   },
   {
    "text": "it",
-   "start": 51.463,
-   "end": 51.666
+   "start": 55.896,
+   "end": 56.099
   },
   {
    "text": "is",
-   "start": 51.666,
-   "end": 51.87
+   "start": 56.099,
+   "end": 56.303
   },
   {
    "text": "now.",
-   "start": 51.87,
-   "end": 52.095
+   "start": 56.303,
+   "end": 56.528
   },
   {
    "text": "Its",
-   "start": 52.455,
-   "end": 52.7
+   "start": 56.888,
+   "end": 57.134
   },
   {
    "text": "power",
-   "start": 52.7,
-   "end": 52.993
+   "start": 57.134,
+   "end": 57.426
   },
   {
    "text": "drops",
-   "start": 52.993,
-   "end": 53.286
+   "start": 57.426,
+   "end": 57.719
   },
   {
    "text": "by",
-   "start": 53.286,
-   "end": 53.507
+   "start": 57.719,
+   "end": 57.941
   },
   {
    "text": "about",
-   "start": 53.507,
-   "end": 53.8
+   "start": 57.941,
+   "end": 58.233
   },
   {
    "text": "four",
-   "start": 53.8,
-   "end": 54.069
+   "start": 58.233,
+   "end": 58.502
   },
   {
    "text": "watts",
-   "start": 54.069,
-   "end": 54.362
+   "start": 58.502,
+   "end": 58.795
   },
   {
    "text": "every",
-   "start": 54.362,
-   "end": 54.654
+   "start": 58.795,
+   "end": 59.088
   },
   {
    "text": "year,",
-   "start": 54.654,
-   "end": 54.923
+   "start": 59.088,
+   "end": 59.357
   },
   {
    "text": "so",
-   "start": 54.923,
-   "end": 55.145
+   "start": 59.357,
+   "end": 59.578
   },
   {
    "text": "most",
-   "start": 55.145,
-   "end": 55.414
+   "start": 59.578,
+   "end": 59.847
   },
   {
    "text": "of",
-   "start": 55.414,
-   "end": 55.635
+   "start": 59.847,
+   "end": 60.069
   },
   {
    "text": "its",
-   "start": 55.635,
-   "end": 55.881
+   "start": 60.069,
+   "end": 60.314
   },
   {
    "text": "instruments",
-   "start": 55.881,
-   "end": 56.29
+   "start": 60.314,
+   "end": 60.723
   },
   {
    "text": "have",
-   "start": 56.29,
-   "end": 56.559
+   "start": 60.723,
+   "end": 60.992
   },
   {
    "text": "been",
-   "start": 56.559,
-   "end": 56.828
+   "start": 60.992,
+   "end": 61.261
   },
   {
    "text": "switched",
-   "start": 56.828,
-   "end": 57.192
+   "start": 61.261,
+   "end": 61.625
   },
   {
    "text": "off.",
-   "start": 57.192,
-   "end": 57.437
+   "start": 61.625,
+   "end": 61.87
   },
   {
    "text": "Only",
-   "start": 57.797,
-   "end": 58.093
+   "start": 62.23,
+   "end": 62.526
   },
   {
    "text": "two",
-   "start": 58.093,
-   "end": 58.363
+   "start": 62.526,
+   "end": 62.796
   },
   {
    "text": "are",
-   "start": 58.363,
-   "end": 58.633
+   "start": 62.796,
+   "end": 63.066
   },
   {
    "text": "still",
-   "start": 58.633,
-   "end": 58.955
+   "start": 63.066,
+   "end": 63.388
   },
   {
    "text": "on.",
-   "start": 58.955,
-   "end": 59.199
+   "start": 63.388,
+   "end": 63.632
   },
   {
    "text": "One",
-   "start": 59.559,
-   "end": 59.87
+   "start": 63.992,
+   "end": 64.304
   },
   {
    "text": "light-day",
-   "start": 59.87,
-   "end": 60.332
+   "start": 64.304,
+   "end": 64.766
   },
   {
    "text": "took",
-   "start": 60.332,
-   "end": 60.674
+   "start": 64.766,
+   "end": 65.107
   },
   {
    "text": "forty-nine",
-   "start": 60.674,
-   "end": 61.166
+   "start": 65.107,
+   "end": 65.6
   },
   {
    "text": "years.",
-   "start": 61.166,
-   "end": 61.538
+   "start": 65.6,
+   "end": 65.972
   },
   {
    "text": "The",
-   "start": 61.898,
-   "end": 62.16
+   "start": 66.332,
+   "end": 66.593
   },
   {
    "text": "nearest",
-   "start": 62.16,
-   "end": 62.522
+   "start": 66.593,
+   "end": 66.956
   },
   {
    "text": "star",
-   "start": 62.522,
-   "end": 62.809
+   "start": 66.956,
+   "end": 67.243
   },
   {
    "text": "beyond",
-   "start": 62.809,
-   "end": 63.147
+   "start": 67.243,
+   "end": 67.58
   },
   {
    "text": "the",
-   "start": 63.147,
-   "end": 63.408
+   "start": 67.58,
+   "end": 67.842
   },
   {
    "text": "Sun",
-   "start": 63.408,
-   "end": 63.67
+   "start": 67.842,
+   "end": 68.103
   },
   {
    "text": "is",
-   "start": 63.67,
-   "end": 63.906
+   "start": 68.103,
+   "end": 68.34
   },
   {
    "text": "more",
-   "start": 63.906,
-   "end": 64.193
+   "start": 68.34,
+   "end": 68.627
   },
   {
    "text": "than",
-   "start": 64.193,
-   "end": 64.48
+   "start": 68.627,
+   "end": 68.913
   },
   {
    "text": "four",
-   "start": 64.48,
-   "end": 64.767
+   "start": 68.913,
+   "end": 69.2
   },
   {
    "text": "light-years",
-   "start": 64.767,
-   "end": 65.203
+   "start": 69.2,
+   "end": 69.636
   },
   {
    "text": "away.",
-   "start": 65.203,
-   "end": 65.49
+   "start": 69.636,
+   "end": 69.923
   },
   {
    "text": "In",
-   "start": 65.85,
-   "end": 66.153
+   "start": 70.283,
+   "end": 70.586
   },
   {
    "text": "about",
-   "start": 66.153,
-   "end": 66.553
+   "start": 70.586,
+   "end": 70.987
   },
   {
    "text": "forty",
-   "start": 66.553,
-   "end": 66.954
+   "start": 70.987,
+   "end": 71.387
   },
   {
    "text": "thousand",
-   "start": 66.954,
-   "end": 67.451
+   "start": 71.387,
+   "end": 71.885
   },
   {
    "text": "years,",
-   "start": 67.451,
-   "end": 67.852
+   "start": 71.885,
+   "end": 72.285
   },
   {
    "text": "Voyager",
-   "start": 67.852,
-   "end": 68.317
+   "start": 72.285,
+   "end": 72.75
   },
   {
    "text": "1",
-   "start": 68.317,
-   "end": 68.587
+   "start": 72.75,
+   "end": 73.021
   },
   {
    "text": "will",
-   "start": 68.587,
-   "end": 68.955
+   "start": 73.021,
+   "end": 73.389
   },
   {
    "text": "drift",
-   "start": 68.955,
-   "end": 69.355
+   "start": 73.389,
+   "end": 73.789
   },
   {
    "text": "within",
-   "start": 69.355,
-   "end": 69.788
+   "start": 73.789,
+   "end": 74.222
   },
   {
    "text": "about",
-   "start": 69.788,
-   "end": 70.189
+   "start": 74.222,
+   "end": 74.622
   },
   {
    "text": "one",
-   "start": 70.189,
-   "end": 70.524
+   "start": 74.622,
+   "end": 74.957
   },
   {
    "text": "point",
-   "start": 70.524,
-   "end": 70.924
+   "start": 74.957,
+   "end": 75.358
   },
   {
    "text": "seven",
-   "start": 70.924,
-   "end": 71.325
+   "start": 75.358,
+   "end": 75.758
   },
   {
    "text": "light-years",
-   "start": 71.325,
-   "end": 71.884
+   "start": 75.758,
+   "end": 76.317
   },
   {
    "text": "of",
-   "start": 71.884,
-   "end": 72.187
+   "start": 76.317,
+   "end": 76.62
   },
   {
    "text": "a",
-   "start": 72.187,
-   "end": 72.458
+   "start": 76.62,
+   "end": 76.891
   },
   {
    "text": "star",
-   "start": 72.458,
-   "end": 72.825
+   "start": 76.891,
+   "end": 77.259
   },
   {
    "text": "called",
-   "start": 72.825,
-   "end": 73.258
+   "start": 77.259,
+   "end": 77.692
   },
   {
    "text": "Gliese",
-   "start": 73.258,
-   "end": 73.691
+   "start": 77.692,
+   "end": 78.124
   },
   {
    "text": "445.",
-   "start": 73.691,
-   "end": 74.026
+   "start": 78.124,
+   "end": 78.46
   },
   {
    "text": "Long",
-   "start": 74.386,
-   "end": 74.647
+   "start": 78.82,
+   "end": 79.08
   },
   {
    "text": "after",
-   "start": 74.647,
-   "end": 74.931
+   "start": 79.08,
+   "end": 79.364
   },
   {
    "text": "it",
-   "start": 74.931,
-   "end": 75.145
+   "start": 79.364,
+   "end": 79.579
   },
   {
    "text": "goes",
-   "start": 75.145,
-   "end": 75.406
+   "start": 79.579,
+   "end": 79.839
   },
   {
    "text": "quiet,",
-   "start": 75.406,
-   "end": 75.689
+   "start": 79.839,
+   "end": 80.123
   },
   {
    "text": "it",
-   "start": 75.689,
-   "end": 75.904
+   "start": 80.123,
+   "end": 80.337
   },
   {
    "text": "will",
-   "start": 75.904,
-   "end": 76.164
+   "start": 80.337,
+   "end": 80.598
   },
   {
    "text": "still",
-   "start": 76.164,
-   "end": 76.448
+   "start": 80.598,
+   "end": 80.881
   },
   {
    "text": "be",
-   "start": 76.448,
-   "end": 76.663
+   "start": 80.881,
+   "end": 81.096
   },
   {
    "text": "on",
-   "start": 76.663,
-   "end": 76.877
+   "start": 81.096,
+   "end": 81.311
   },
   {
    "text": "its",
-   "start": 76.877,
-   "end": 77.115
+   "start": 81.311,
+   "end": 81.548
   },
   {
    "text": "way.",
-   "start": 77.115,
-   "end": 77.352
+   "start": 81.548,
+   "end": 81.786
   }
  ]
 }

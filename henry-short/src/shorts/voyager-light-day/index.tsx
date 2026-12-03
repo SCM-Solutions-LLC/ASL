@@ -42,7 +42,10 @@ const F = {
   home: at("home"),
   wait: at("wait"),
   two: at("two"),
-  reply: at("reply"),
+  qStart: at("if", 1),
+  response: at("response"),
+  even: at("even"),
+  long: at("long"),
   y1990: at("1990"),
   photo: at("photo"),
   quarter: at("quarter"),
@@ -493,6 +496,32 @@ const Ladder: React.FC = () => {
   );
 };
 
+// ---------------------------------------------------------------- 4a. the launch, a real photo
+
+const Launch: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, v } = useP();
+  // PIA21747, 1833×2304: Voyager 1 on its Titan/Centaur, 5 Sep 1977. Cover the frame, push in on the rocket.
+  const z = 1 + 0.1 * ramp(f, F.launched - X, F.even);
+  const s0 = Math.max(W / 1833, H / 2304) * z;
+  const w = 1833 * s0;
+  const h = 2304 * s0;
+  const rx = 0.47; // the rocket's x in the image
+  const left = Math.min(0, Math.max(W - w, W * (v ? 0.66 : 0.5) - rx * w));
+  const top = v ? (H - h) * 0.35 : -0.06 * h;
+  const bx = left + rx * w;
+  const by = top + 0.3 * h;
+  return (
+    <>
+      <Img src={staticFile("img/voyager1-launch-1977.jpg")} style={{ position: "absolute", left, top, width: w, height: h }} />
+      <AbsoluteFill style={{ background: "linear-gradient(rgba(0,0,0,0.25), transparent 30%, transparent 70%, rgba(0,0,0,0.45))" }} />
+      <Leader from={F.launched + 4} x1={bx - (v ? 10 : 8)} y1={by} x2={bx - (v ? 120 : 200)} y2={by + (v ? 200 : 140)} label="Voyager 1 launch" sub="Cape Canaveral, 5 Sep 1977" />
+      <HighlightTag from={F.launched} x={W * 0.5} y={v ? H * 0.72 : H * 0.84} text="LAUNCHED 1977" />
+      <SmallPrint text="Photo: NASA/JPL-Caltech/KSC (PIA21747)" />
+    </>
+  );
+};
+
 // ---------------------------------------------------------------- 4. 49 years
 
 const Years: React.FC = () => {
@@ -526,7 +555,6 @@ const Years: React.FC = () => {
       <div style={{ position: "absolute", left: xp, top: y - (v ? 250 : 200), scale: `${bump}` }}>
         <Txt x={0} y={0} size={v ? 72 : 56} align="center" color={t >= 1 ? COLOR.highlight : COLOR.white}>{year}</Txt>
       </div>
-      <HighlightTag from={F.launched} x={v ? W * 0.3 : W * 0.25} y={v ? H * 0.33 : H * 0.28} text="LAUNCHED 1977" />
       <HighlightTag from={F.sixtyOne} x={W * 0.5} y={v ? H * 0.66 : H * 0.75} text="61,000 KM/H" />
       <HighlightTag from={F.years} x={v ? W * 0.62 : W * 0.75} y={v ? H * 0.75 : H * 0.3} text="49 YEARS" />
       <SmallPrint text="not to scale" />
@@ -534,74 +562,82 @@ const Years: React.FC = () => {
   );
 };
 
-// ---------------------------------------------------------------- 5. hello, wait two days
+// ---------------------------------------------------------------- 5. the project manager's words
 
-const Bubble: React.FC<{ k: number; mine: boolean; text: string; meta: string; size: number }> = ({ k, mine, text, meta, size }) => (
-  <div style={{ display: "flex", flexDirection: "column", alignItems: mine ? "flex-end" : "flex-start", opacity: Math.min(1, k * 2), scale: `${0.6 + 0.4 * k}`, transformOrigin: mine ? "100% 100%" : "0% 100%" }}>
-    <div
-      style={{
-        background: mine ? COLOR.highlight : COLOR.white,
-        color: COLOR.ink,
-        fontFamily: CAPTION,
-        fontWeight: 900,
-        fontSize: size,
-        padding: `${size * 0.32}px ${size * 0.55}px`,
-        borderRadius: mine ? `${size * 0.6}px ${size * 0.6}px ${size * 0.15}px ${size * 0.6}px` : `${size * 0.6}px ${size * 0.6}px ${size * 0.6}px ${size * 0.15}px`,
-      }}
-    >
-      {text}
-    </div>
-    <div style={{ fontFamily: CAPTION, fontWeight: 900, fontSize: size * 0.55, color: COLOR.white, opacity: 0.75, marginTop: 8 }}>{meta}</div>
-  </div>
-);
+// The quote, word for word as NASA prints it (script item 10), lit word by word as it is read.
+const qFrom = edit.words.findIndex((w) => w.start === F.qStart);
+const qTo = edit.words.findIndex((w) => w.start === F.response);
+const QUOTE = edit.words.slice(qFrom, qTo + 1).map((w, i, all) => ({
+  text: w.text.replace(/^["“]/, "").replace(/["”]$/, ""),
+  start: w.start,
+  key: /^(two|days)$/i.test(w.text.replace(/[^a-z]/gi, "")) && i > 0 && i < all.length,
+}));
 
-const Hello: React.FC = () => {
+const Quote: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
-  const out = inOut(ramp(f, F.send, F.home + 10));
-  const back = inOut(ramp(f, F.wait, F.reply + 4));
-  const sent = useSpring(Math.min(F.send, F.so + 6), 10);
-  const got = useSpring(F.reply, 10);
-  const [ex, vx] = v ? [W * 0.16, W * 0.84] : [W * 0.3, W * 0.7];
-  const ty = v ? H * 0.5 : H * 0.52;
-  const pathOut = (t: number): [number, number] => [ex + (vx - ex) * t, ty - 22];
-  const pathBack = (t: number): [number, number] => [vx - (vx - ex) * t, ty + 22];
-  const side = v ? W * 0.08 : W * 0.28;
-  const bsz = v ? 52 : 38;
-  const typing = f > F.home + 10 && f < F.reply;
+  // Photo 1920×1481, Suzanne Dodd at about (0.84, 0.25). Anchored right, pushing in slowly.
+  const z = 1 + 0.08 * ramp(f, F.so - X, F.y1990);
+  const w = (v ? 1500 : 1400) * z;
+  const h = (w * 1481) / 1920;
+  const left = W - w + (v ? 0 : 0);
+  const top = v ? 260 - (h - 1157) * 0.3 : -(h - H) * 0.3;
+  const sz = v ? 50 : 40;
+  const cardX = v ? 56 : 64;
+  const cardY = v ? 940 : 260;
+  const cardW = v ? W - 112 : W * 0.44;
+  const plate = ramp(f, F.so, F.so + 10);
   return (
     <>
       <Night />
-      <Stars vx={-0.2} />
-      <Svg>
-        <line x1={ex} y1={ty - 22} x2={vx} y2={ty - 22} stroke="#fff" strokeOpacity={0.25} strokeWidth={3} strokeDasharray="8 12" />
-        <line x1={ex} y1={ty + 22} x2={vx} y2={ty + 22} stroke="#fff" strokeOpacity={0.25} strokeWidth={3} strokeDasharray="8 12" />
-        <Earth x={ex} y={ty} r={v ? 44 : 36} />
-        <Probe x={vx} y={ty} s={v ? 1.1 : 0.9} />
-        {f >= F.send && out < 1 ? <Pulse t={Math.max(0.01, out)} path={pathOut} r={v ? 10 : 8} trail={0.18} /> : null}
-        <Ring x={vx} y={ty} a={F.home + 10} r={v ? 110 : 90} />
-        {f >= F.wait && back < 1 ? <Pulse t={Math.max(0.01, back)} path={pathBack} r={v ? 10 : 8} trail={0.18} /> : null}
-        <Ring x={ex} y={ty} a={F.reply + 4} r={v ? 110 : 90} color="#fff" />
-      </Svg>
-      <div style={{ position: "absolute", right: side, top: v ? H * 0.27 : H * 0.22 }}>
-        <Bubble k={sent} mine text="Hello, Voyager 1" meta="Sent: day 0" size={bsz} />
+      <Img src={staticFile("img/suzanne-dodd-2017.jpg")} style={{ position: "absolute", left, top, width: w, height: h }} />
+      <AbsoluteFill
+        style={{
+          background: v
+            ? `linear-gradient(to bottom, rgba(15,20,32,0) 0px, rgba(15,20,32,0) 680px, ${COLOR.night} 930px)`
+            : `linear-gradient(to right, ${COLOR.night} 0px, ${COLOR.night} 540px, rgba(15,20,32,0.6) 760px, rgba(15,20,32,0) 1000px)`,
+        }}
+      />
+      <div style={{ position: "absolute", left: cardX, top: v ? 800 : cardY + 360, opacity: plate, transform: `translateY(${(1 - plate) * 16}px)` }}>
+        <div style={{ fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 44 : 34, color: COLOR.white, textTransform: "uppercase", textShadow: `0 2px 10px ${COLOR.labelShadow}` }}>Suzanne Dodd</div>
+        <div style={{ fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 30 : 24, color: COLOR.highlight, textShadow: `0 2px 10px ${COLOR.labelShadow}` }}>Voyager project manager, NASA JPL (2017)</div>
       </div>
-      <Txt x={W * 0.5} y={ty + (v ? 70 : 56)} size={v ? 96 : 72} align="center" o={ramp(f, F.send, F.send + 6)} color={back >= 1 ? COLOR.highlight : COLOR.white}>
-        {clock(86400 * (out + back))}
-      </Txt>
-      <div style={{ position: "absolute", left: side, top: v ? H * 0.64 : H * 0.7 }}>
-        {typing ? (
-          <div style={{ display: "flex", gap: 12, padding: "18px 26px", background: "rgba(255,255,255,0.18)", borderRadius: 30 }}>
-            {[0, 1, 2].map((i) => (
-              <div key={i} style={{ width: 18, height: 18, borderRadius: 9, background: COLOR.white, opacity: 0.35 + 0.65 * Math.max(0, Math.sin((f - i * 4) / 4)) }} />
-            ))}
-          </div>
-        ) : (
-          <Bubble k={got} mine={false} text="Reply" meta="Received: day 2" size={bsz} />
-        )}
+      <div
+        style={{
+          position: "absolute",
+          left: cardX,
+          top: cardY,
+          width: cardW,
+          fontFamily: CAPTION,
+          fontWeight: 900,
+          fontSize: sz,
+          lineHeight: 1.22,
+          color: COLOR.white,
+          letterSpacing: "-0.01em",
+        }}
+      >
+        <span style={{ color: COLOR.highlight, fontSize: sz * 1.6, lineHeight: 0, marginRight: 6, verticalAlign: "-0.25em" }}>“</span>
+        {QUOTE.map((q, i) => {
+          const on = ramp(f, q.start - 2, q.start + 3);
+          return (
+            <span key={i}>
+              <span
+                style={{
+                  opacity: 0.3 + 0.7 * on,
+                  color: q.key && on > 0.5 ? COLOR.ink : COLOR.white,
+                  background: q.key && on > 0.5 ? COLOR.highlight : "transparent",
+                  padding: q.key && on > 0.5 ? "0 6px" : 0,
+                }}
+              >
+                {q.text}
+              </span>{" "}
+            </span>
+          );
+        })}
+        <span style={{ color: COLOR.highlight, fontSize: sz * 1.6, lineHeight: 0, verticalAlign: "-0.55em" }}>”</span>
       </div>
-      <HighlightTag from={F.two} x={W * 0.5} y={v ? H * 0.8 : H * 0.88} text="2 DAYS" />
-      <SmallPrint text="Illustration, not to scale" />
+      <HighlightTag from={F.two} x={v ? W * 0.5 : cardX + cardW / 2} y={v ? H * 0.72 : H * 0.84} text="2 DAYS" />
+      <SmallPrint text="Photo: NASA/Aubrey Gemignani" />
     </>
   );
 };
@@ -827,6 +863,40 @@ const Gliese: React.FC = () => {
   );
 };
 
+// ---------------------------------------------------------------- 10. Voyager, still going (NASA artist's concept)
+
+const Closing: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, v } = useP();
+  // PIA21839, 1280×720: the craft at about (0.73, 0.5), the distant Sun at the far left.
+  const z = 1 + 0.15 * ramp(f, F.long - X, F.end + 30);
+  const w = (v ? W * 1.3 : W) * z;
+  const h = (w * 720) / 1280;
+  const cx = v ? W * 0.6 : W * 0.62;
+  const left = Math.min(0, Math.max(W - w, cx - 0.73 * w));
+  const top = H * (v ? 0.5 : 0.5) - 0.5 * h;
+  return (
+    <>
+      <Night />
+      <Stars vx={-0.15} />
+      <div
+        style={{
+          position: "absolute",
+          left,
+          top,
+          width: w,
+          height: h,
+          WebkitMaskImage: v ? "linear-gradient(to bottom, transparent, black 18%, black 82%, transparent)" : undefined,
+          maskImage: v ? "linear-gradient(to bottom, transparent, black 18%, black 82%, transparent)" : undefined,
+        }}
+      >
+        <Img src={staticFile("img/voyager-deep-space-concept.jpg")} style={{ width: "100%", height: "100%" }} />
+      </div>
+      <SmallPrint text="Artist's concept. NASA/JPL-Caltech (PIA21839)" />
+    </>
+  );
+};
+
 // ---------------------------------------------------------------- the frame
 
 const Ui: React.FC = () => (
@@ -834,12 +904,14 @@ const Ui: React.FC = () => (
     <Shot a={0} b={F.on - X}><Hook /></Shot>
     <Shot a={F.on - X} b={F.signal - X}><LightDay /></Shot>
     <Shot a={F.signal - X} b={F.launched - X}><Ladder /></Shot>
-    <Shot a={F.launched - X} b={F.so - X}><Years /></Shot>
-    <Shot a={F.so - X} b={F.y1990 - X}><Hello /></Shot>
+    <Shot a={F.launched - X} b={F.even - X}><Launch /></Shot>
+    <Shot a={F.even - X} b={F.so - X}><Years /></Shot>
+    <Shot a={F.so - X} b={F.y1990 - X}><Quote /></Shot>
     <Shot a={F.y1990 - X} b={F.power - X}><PaleBlueDot /></Shot>
     <Shot a={F.power - X} b={F.took - X}><Instruments /></Shot>
     <Shot a={F.took - X} b={F.forty - X}><NearestStar /></Shot>
-    <Shot a={F.forty - X} b={F.end + 30}><Gliese /></Shot>
+    <Shot a={F.forty - X} b={F.long - X}><Gliese /></Shot>
+    <Shot a={F.long - X} b={F.end + 30}><Closing /></Shot>
 
     <HeadlineBox line1="Message sent." line2="Arrives tomorrow." from={0} to={F.on - X} />
     <HeadlineBox line1="One light-day" line2="from Earth" from={F.on - X} to={F.launched - X} />
@@ -866,7 +938,7 @@ export const voyagerLightDay: Short = {
     { at: F.billion, name: "pop", volume: 0.25 },
     { at: F.voyager, name: "sparkle", volume: 0.2 },
     { at: F.send, name: "whoosh", volume: 0.15 },
-    { at: F.reply, name: "tap", volume: 0.3 },
+    { at: F.launched, name: "rumble", volume: 0.2 },
     { at: F.switched, name: "flick", volume: 0.25 },
     { at: F.nearest, name: "whoosh", volume: 0.15 },
   ],
