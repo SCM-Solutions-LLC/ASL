@@ -316,7 +316,7 @@ const Hello: React.FC = () => {
       </svg>
       <Txt x={(ex + vx) / 2} y={yOut - sz * 1.8} size={sz} align="center" o={ramp(f, F.send, F.send + 6)}>Message out · 1 day</Txt>
       <Txt x={(ex + vx) / 2} y={yBack + sz * 0.8} size={sz} align="center" o={ramp(f, F.wait, F.wait + 6)}>Reply back · 1 day</Txt>
-      <HighlightTag from={F.reply} x={W * 0.5} y={v ? H * 0.74 : H * 0.84} text="2 DAYS" />
+      <HighlightTag from={at("two")} x={W * 0.5} y={v ? H * 0.74 : H * 0.84} text="2 DAYS" />
       <SmallPrint text="not to scale" />
     </>
   );
@@ -329,10 +329,12 @@ const PaleBlueDot: React.FC = () => {
   const { W, H, v } = useP();
   // 2400×2375; Earth is at (0.5942, 0.5196) of the image. Cover, centred on Earth, creeping in.
   const z = 1 + 0.08 * ease(ramp(f, F.y1990, F.power));
-  const scale = Math.max(W / 2400, H / 2375) * z;
-  const w = 2400 * scale;
-  const h = 2375 * scale;
-  const left = W * (v ? 0.3 : 0.45) - 0.5942 * w;
+  // Earth sits at x = gx; the image must still cover the frame on both sides of it.
+  const gx = W * (v ? 0.3 : 0.45);
+  const w0 = Math.max(W, (H * 2400) / 2375, (W - gx) / (1 - 0.5942), gx / 0.5942);
+  const w = w0 * z;
+  const h = (w * 2375) / 2400;
+  const left = gx - 0.5942 * w;
   const top = H * 0.52 - 0.5196 * h;
   const ex = left + 0.5942 * w;
   const ey = top + 0.5196 * h;
