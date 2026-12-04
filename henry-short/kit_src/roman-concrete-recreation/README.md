@@ -91,3 +91,27 @@ Keep everything exactly the same except: replace the metal tube scaffold tower o
 - Not fixed: the steel tube scaffold tower right of centre is unchanged; the smaller steel frame behind the lower right ladder is still there; both ladders still look like grey metal.
 - Regression: the whole image picked up heavy over-sharpening and blotchy dark speckle texture, worst on the dome and the concrete band near the oculus. Composition, workers and light are otherwise unchanged.
 - Verdict: worse than v2. Keep `v2-planA-7.jpg` as the better candidate.
+
+## v4: patch edits on v2 (2026-12-04)
+
+`v4-patched-7.jpg`. `v2-planA-7.jpg` with three small regions AI-edited and blended back in; everything outside the patches is unchanged v2.
+
+| Field | Value |
+|---|---|
+| Model | `Qwen/Qwen-Image-Edit-2511` (Apache-2.0) |
+| Tool | mflux 0.24.0, 8-bit (`-q 8`), 30 steps, guidance 4.0, seed 7 |
+| Base | `v2-planA-7.jpg` (from the CC0 Szilas photo, see v2) |
+| Method | Crop patch, Lanczos upscale to short side 768 px, edit, Lanczos downscale back, paste with a ~20 px feathered (Gaussian) mask |
+| Output | JPEG quality 90, 1088 x 1360 |
+
+| Patch | Box in v2 (x0, y0, x1, y1) | Edit size | Prompt |
+|---|---|---|---|
+| Tower | 640, 360, 1000, 860 | 768 x 1072 | `Replace the metal tube scaffold tower with a tower of rough wooden beams lashed with rope, same size and position. Keep the coffered concrete dome, light and everything else exactly the same. No metal.` |
+| Left ladder | 30, 920, 230, 1350 | 768 x 1648 | `Replace the metal ladder with a rough wooden ladder, and any metal frame with wooden beams. Keep everything else the same.` |
+| Right ladder | 690, 970, 910, 1350 | 768 x 1328 | same as left ladder |
+
+### Result
+
+- Fixed: the steel scaffold tower is now a rope-lashed timber tower; both ladders are rough wooden ladders; the steel frame behind the right ladder inside the patch is now timber.
+- Still modern: a thin grey steel frame survives just right of the right-ladder patch (about x 890-930, y 1085-1300, behind the right-hand worker). The white pail at bottom left (from v2) is unchanged, as it was outside the patches.
+- Seams: none visible at full size. The new tower's wood is slightly greyer than the orange platform timber, which reads as weathered wood rather than a mismatch.
