@@ -61,3 +61,33 @@ Turn this photo into a photorealistic reconstruction of the same dome under cons
 - Anachronisms: one scaffold tower right of centre is a modern steel tube frame, and both tall ladders look like metal; a small white pail at bottom left looks modern.
 - Simplification: the timber is drawn as flat ring platforms, not the arched centering that would have carried the dome; the finished lower coffers sitting above the scaffold are plausible but the build order is not shown accurately.
 - People: no badly warped figures at this size; faces are small and generic.
+
+## v3: cleanup edit pass on v2 (2026-12-04)
+
+`v3-cleanup-7.jpg`. Second AI edit, run on `v2-planA-7.jpg`, to remove modern objects.
+
+| Field | Value |
+|---|---|
+| Model | `Qwen/Qwen-Image-Edit-2511` (Apache-2.0) |
+| Tool | mflux 0.24.0 (`mflux-generate-qwen-edit --model qwen-image-edit-2511`) |
+| Quantisation | 8-bit (`-q 8`) |
+| Steps | 30 |
+| Guidance | 4.0 |
+| Size | 1088 x 1360 |
+| Seed | 7 |
+| Input | `v2-planA-7.jpg` (itself derived from the CC0 Szilas photo, see v2) |
+| Output | PNG converted to JPEG quality 90 |
+| Generation time | ~1997 s |
+
+### Prompt
+
+```
+Keep everything exactly the same except: replace the metal tube scaffold tower on the right with a tower made of rough wooden beams lashed with rope; replace both metal ladders with rough wooden ladders; replace the white plastic bucket at bottom left with a woven basket. No metal or plastic anywhere. Keep the dome, coffers, oculus, light, workers and composition unchanged.
+```
+
+### Result
+
+- Fixed: the white pail at bottom left is now a woven basket.
+- Not fixed: the steel tube scaffold tower right of centre is unchanged; the smaller steel frame behind the lower right ladder is still there; both ladders still look like grey metal.
+- Regression: the whole image picked up heavy over-sharpening and blotchy dark speckle texture, worst on the dome and the concrete band near the oculus. Composition, workers and light are otherwise unchanged.
+- Verdict: worse than v2. Keep `v2-planA-7.jpg` as the better candidate.
