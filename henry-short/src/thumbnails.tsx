@@ -328,7 +328,7 @@ const BetelgeuseCover: React.FC = () => {
 
 
 // Voyager: NASA's artist's concept of the craft in deep space (PIA21839, which the short ends on),
-// with the record the title names. "1 light-day" and "first" are both in the script (items 2, 3).
+// with the hook's question; the answer is held back for the short itself (script line 1).
 const VOYAGER_IMG = { w: 1280, h: 720, craftX: 0.66 }; // craft's x as a fraction of the image width
 const VoyagerCover: React.FC = () => {
   const h = 1920;
@@ -342,14 +342,10 @@ const VoyagerCover: React.FC = () => {
       <AbsoluteFill
         style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.1) 45%, rgba(0,0,0,0.1) 70%, rgba(0,0,0,0.7) 100%)" }}
       />
-      <div style={{ ...word(72, "#cfe3ff"), top: 300, letterSpacing: "0.1em" }}>VOYAGER 1</div>
-      <div style={{ ...word(150, GOLD), top: 395, whiteSpace: "nowrap" }}>1 LIGHT-DAY</div>
-      <div style={{ ...word(110), top: 560, whiteSpace: "nowrap" }}>AWAY</div>
-      <div style={{ ...word(64), top: 1420, lineHeight: 1.15 }}>
-        A MESSAGE NOW
-        <br />
-        TAKES 24 HOURS
-      </div>
+      <div style={{ ...word(72, "#cfe3ff"), top: 300, letterSpacing: "0.1em" }}>MESSAGE TO VOYAGER 1</div>
+      <div style={{ ...word(150, GOLD), top: 395, whiteSpace: "nowrap" }}>HOW LONG</div>
+      <div style={{ ...word(110), top: 560, whiteSpace: "nowrap" }}>TO ARRIVE?</div>
+      <div style={{ ...word(80), top: 1440, whiteSpace: "nowrap" }}>MINUTES? HOURS?</div>
       <div style={{ ...word(34, "#bbb"), top: 1580, letterSpacing: "0.06em", textTransform: "none" }}>
         Artist&apos;s concept: NASA/JPL-Caltech
       </div>
