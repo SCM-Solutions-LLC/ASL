@@ -1,0 +1,295 @@
+{
+  "script": "script/moai-walk.txt",
+  "sha256": "d3ae5fe392890559661950957ac645939ac7000b47bec97e0954fce74f154436",
+  "checked": "2026-12-04",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "Why are these by the road?",
+      "where": "on-screen: slide 1 headline",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) 1.1; rendered slide out-carousel/moai-walk/01.png",
+      "note": "A question; its premise (statues lie by the road) is LH25 1.1: 62 statues 'documented along ancient transport roads'; 'each statue lies adjacent to road alignments that radiate from Rano Raraku'."
+    },
+    {
+      "n": 2,
+      "claim": "Dozens of statues lie beside Easter Island's old roads from the quarry.",
+      "where": "on-screen: slide 1 body",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) abstract, 1.1, Fig. 12 caption; Zenodo record 10.5281/zenodo.17329904 v2 (record page via Firecrawl: Figure 2 correction note and corrected caption)",
+      "note": "LH25: 62 road statues 'abandoned where they fell at various points of their journey from the Rano Raraku quarry'; Fig. 12 and Zenodo data: 84 road moai. 'Dozens' covers both. 'Old roads' = 'ancient transport roads'."
+    },
+    {
+      "n": 3,
+      "claim": "Some archaeologists think they were dropped on the way.",
+      "where": "on-screen: slide 1 body",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) 1.1, 1.3, 2.5",
+      "note": "LH25 reads them as transport failures ('abandoned where they fell'); 2.5 names critics who read them as deliberate placements, so 'some archaeologists think' is the right hedge. 'Dropped' is a fair plain-English rendering of 'fell' during transport."
+    },
+    {
+      "n": 4,
+      "claim": "Their shape may give away how they travelled.",
+      "where": "on-screen: slide 1 body",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) 1.1",
+      "note": "Framing line, hedged with 'may'. LH25 1.1 argues road-moai morphology (wide base, forward lean) is 'purposeful engineering for transport'."
+    },
+    {
+      "n": 5,
+      "claim": "Swipe-away impression of slide 1: dozens of statues lie along Easter Island's old quarry roads, and whether they fell in transit is an opinion held by some archaeologists, linked to their shape.",
+      "where": "on-screen: slide 1 as a whole (A4)",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) 1.1, 2.5; rendered slide out-carousel/moai-walk/01.png",
+      "note": "Nothing false is left behind: the count is right, the transport-failure reading is attributed rather than stated as fact, and no transport method is asserted on slide 1."
+    },
+    {
+      "n": 6,
+      "claim": "Picture: a row of fallen statues lying along a path through grass; small print '3D illustration · positions illustrative'.",
+      "where": "on-screen: slide 1 picture and small print",
+      "verdict": "confirmed",
+      "source_checked": "rendered slide out-carousel/moai-walk/01.png; LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) Fig. 12 caption",
+      "note": "The render puts the statues in one tight row, which LH25 does not describe (they are scattered along several roads, concentrated near the quarry); the small print 'positions illustrative' and '3D illustration' discloses this. Not misleading."
+    },
+    {
+      "n": 7,
+      "claim": "So how did they move?",
+      "where": "on-screen: slide 2 headline",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md)",
+      "note": "A question; its premise that the statues were moved from the quarry is uncontested in LH25 and by the critics it cites."
+    },
+    {
+      "n": 8,
+      "claim": "Rapa Nui oral tradition says the statues walked.",
+      "where": "on-screen: slide 2 body",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) 1.5.1 (line 618), 1.6.2 (line 706), 2.4 (line 811), and the walking-song passage after Fig. 1",
+      "note": "LH25: 'oral traditions describe the moai as \"walking\" rather than being dragged or pushed (Métraux, 1940, p. 304)'; also the moai walking song about Tu'u Ko Iho who 'knew how to make the statues walk'. Métraux 1940 was not read (A2); the claim rests on LH25's report, which the slide's small print discloses. The slide claims only that the tradition says they walked, which is what LH25 reports."
+    },
+    {
+      "n": 9,
+      "claim": "Oral tradition as reported by Lipo & Hunt 2025, citing Métraux 1940",
+      "where": "on-screen: slide 2 small print",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) reference list (Métraux, A., 1940, Ethnology of Easter Island, Bishop Museum Bulletin 160)",
+      "note": "Accurate description of the chain of sources; A2 reliance on a secondary report is disclosed on screen."
+    },
+    {
+      "n": 10,
+      "claim": "Picture: an upright statue on a road with rope crews either side; small print '3D illustration, simplified: no lean'.",
+      "where": "on-screen: slide 2 picture and small print",
+      "verdict": "confirmed",
+      "source_checked": "rendered slide out-carousel/moai-walk/02.png; LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) Fig. 1, Fig. 9",
+      "note": "LH25 says the forward lean is crucial (Fig. 9 caption); the upright render is disclosed as 'simplified: no lean'. Image is dark and the method is explained on slides 3 and 4. Not misleading."
+    },
+    {
+      "n": 11,
+      "claim": "Made to lean?",
+      "where": "on-screen: slide 3 headline",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) 1.1",
+      "note": "A question matching LH25's argument that the forward lean is 'carefully engineered' / 'not incidental'. Does not overstate the body."
+    },
+    {
+      "n": 12,
+      "claim": "On average, the road statues have bases almost as wide as their shoulders",
+      "where": "on-screen: slide 3 body",
+      "verdict": "confirmed",
+      "source_checked": "Zenodo record 10.5281/zenodo.17329904 v2 (record page via Firecrawl: Figure 2 correction note and corrected caption); LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) 1.1",
+      "note": "Zenodo corrected Fig. 2: road moai shoulder/base ratio 1.025 ± 0.155 (n = 47), i.e. base ≈ 0.98 of shoulder width; LH25 1.1: ratio 'approaching 1.0, meaning the base width nearly equals the shoulder width'. 'On average' is right for a mean. The published Fig. 2 is wrong; the slide follows the authors' correction."
+    },
+    {
+      "n": 13,
+      "claim": "and they lean forward.",
+      "where": "on-screen: slide 3 body",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) 1.1, 1.4",
+      "note": "LH25: road moai 'exhibit a pronounced and consistent forward lean, typically ranging from 6° to 15° from vertical'. No angle on screen, so the 5–15° / 6–15° variation inside LH25 does not matter."
+    },
+    {
+      "n": 14,
+      "claim": "Diagram: road outline labelled 'LEANS forward' and 'WIDE BASE ≈ shoulder width' vs platform outline upright with narrower base; labels 'ON THE ROAD' / 'ON A PLATFORM'; small print 'NOT TO SCALE'.",
+      "where": "on-screen: slide 3 diagram, labels and small print",
+      "verdict": "confirmed",
+      "source_checked": "rendered slide out-carousel/moai-walk/03.png; Zenodo record 10.5281/zenodo.17329904 v2 (record page via Firecrawl: Figure 2 correction note and corrected caption); LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) 1.1, 2.4",
+      "note": "Labels match the sources (≈ is fair for 1.025; platform base narrower, ratio 1.132; ahu moai 'stand vertically upright'). Deliberately non-to-scale and marked so (A6). The tilt drawn is exaggerated, which 'not to scale' covers."
+    },
+    {
+      "n": 15,
+      "claim": "Lean it, rock it, and it steps.",
+      "where": "on-screen: slide 4 headline",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) Fig. 1 caption, 1.1, 1.4",
+      "note": "Fig. 1: 'alternating lateral rope pulls while maintaining a forward lean of 5-15 degrees from vertical'; 1.1: 'Each lateral rocking motion thus produces a forward \"step\"'. Headline is supported by the body and source. Note: in LH25 the lean is carved into the statue rather than applied by the crew; 'lean it' is acceptable shorthand."
+    },
+    {
+      "n": 16,
+      "claim": "Rocked side to side with ropes, a statue like that steps forward.",
+      "where": "on-screen: slide 4 body",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) 1.1, 1.4, 2.4",
+      "note": "LH25 1.1 and 2.4: 'Each lateral rocking motion thus produces a forward \"step\"'; 'a statue like that' ties it to the wide-base, leaning form of slide 3, as LH25 does (ahu-shaped statues only twist). The rear restraining rope is omitted from the sentence but disclosed in the small print."
+    },
+    {
+      "n": 17,
+      "claim": "Picture: upright statue with ropes to each side and rope-pulling figures, labels 'SIDE ROPES' and 'CREWS'; small print '3D illustration · simplified: no rear rope or lean'.",
+      "where": "on-screen: slide 4 picture, labels and small print",
+      "verdict": "confirmed",
+      "source_checked": "rendered slide out-carousel/moai-walk/04.png (face crop checked against slide 6); LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) 1.4, Fig. 8, Fig. 9",
+      "note": "LH25 uses one rope each side plus a rear rope (4 + 4 + 10 people) and a forward lean; both omissions are disclosed. Labels say nothing numeric. The face shows only brow-shadow, not the distinct eye hollows labelled on slide 6, so it does not contradict 'none of the road statues have them'. Suggestion only: the crew size drawn on one side (~10) is not LH25's 4 per side rope; harmless since no number is shown."
+    },
+    {
+      "n": 18,
+      "claim": "The test: 40 minutes.",
+      "where": "on-screen: slide 5 headline",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) abstract, 1.4, 1.6.4",
+      "note": "LH25: '100 meters in 40 minutes'. Headline is backed by the body line '100 m in 40 minutes'."
+    },
+    {
+      "n": 19,
+      "claim": "18 people on the ropes",
+      "where": "on-screen: slide 5 stat",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) 1.4, abstract, 1.6.4",
+      "note": "LH25 1.4: 'minimum crew of 18 individuals, four on each lateral rope and ten on the rear rope'; abstract 'a team of 18 people'. All 18 are on ropes."
+    },
+    {
+      "n": 20,
+      "claim": "4.35 t scaled-down copy / a scaled-down copy weighing 4.35 tonnes",
+      "where": "on-screen: slide 5 stat and body",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) abstract, 1.4",
+      "note": "LH25: 'precisely-scaled 4.35 metric ton replica'; 1.4: 'Our concrete replica, scaled for practical experimentation, weighed 4.35 metric tons and retained the same proportions'. LH25 never says 'scaled-down' in so many words, but 'scaled for practical experimentation' with the same proportions of a 7.35 m × 2.83 m tuff statue can only mean reduced; 't' = metric tonnes."
+    },
+    {
+      "n": 21,
+      "claim": "100 m in 40 minutes / walked ... a hundred metres in forty minutes (eighteen people, in a test)",
+      "where": "on-screen: slide 5 stat and body",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) abstract, 1.4, 1.6.4",
+      "note": "LH25 1.4: 'sustained forward movement of 100 meters in just 40 minutes' in 'one continuous effort'; 1.6.4: '18 people were able to walk our replica moai a distance of 100 meters in 40 minutes'. 'Walked' is LH25's own word."
+    },
+    {
+      "n": 22,
+      "claim": "The original statue it copies is 7.35 metres tall.",
+      "where": "on-screen: slide 5 body",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) 1.4, Fig. 4 caption",
+      "note": "LH25 1.4: replica 'based on road moai 12-220-01 ... The original statue stands 7.35 m tall and 2.83 m wide'; Fig. 4 caption also gives 7.35 m. 'Is ... tall' (length of the statue) is correct for a statue that now lies on the road."
+    },
+    {
+      "n": 23,
+      "claim": "Lipo + Hunt, J. Archaeol. Sci. 2025",
+      "where": "on-screen: slide 5 small print",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) title page",
+      "note": "Correct citation of the source of the slide's figures (J. Archaeol. Sci. 183, 106383, 2025)."
+    },
+    {
+      "n": 24,
+      "claim": "On the platform, a different shape.",
+      "where": "on-screen: slide 6 headline",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) 1.1, 2.4; Zenodo record 10.5281/zenodo.17329904 v2 (record page via Firecrawl: Figure 2 correction note and corrected caption)",
+      "note": "Supported: ahu moai have narrower bases relative to shoulders and stand upright. 'Different' rather than 'new' avoids asserting the reshaping, which slide 7 attributes."
+    },
+    {
+      "n": 25,
+      "claim": "The statues on the platforms were made to stand straight",
+      "where": "on-screen: slide 6 body",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) 1.1, 2.4",
+      "note": "LH25 2.4: ahu moai 'stand vertically upright (bases flattened) with their center of mass positioned stably over their base'; 'later modified to stand erect on ceremonial platforms'. 'Made to' is compatible with both carving and LH25's reshaping reading."
+    },
+    {
+      "n": 26,
+      "claim": "and on average their bases are narrower than their shoulders.",
+      "where": "on-screen: slide 6 body",
+      "verdict": "confirmed",
+      "source_checked": "Zenodo record 10.5281/zenodo.17329904 v2 (record page via Firecrawl: Figure 2 correction note and corrected caption); LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) 1.1",
+      "note": "Zenodo corrected Fig. 2: ahu moai 'narrower bases ... mean ratio = 1.132 ± 0.216, n = 76' (shoulder/base); difference significant, p = 0.002. LH25 1.1: platform ratios 'consistently exceeding 1.0'. Follows the corrected figure, not the erroneous published Fig. 2."
+    },
+    {
+      "n": 27,
+      "claim": "Eye sockets were carved only once a statue stood on its platform.",
+      "where": "on-screen: slide 6 body",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) 1.1 (lines 281–291)",
+      "note": "LH25: 'Ethnographic accounts and archaeological evidence confirm that eyes were carved only as a final step after the statue's successful erection on the platform.' The slide matches the source. LH25 gives no citation for this sentence, so it rests on the authors' statement; suggestion only: attribution ('reportedly' or 'according to Lipo & Hunt') would be more careful but is not required for accuracy against the cited source."
+    },
+    {
+      "n": 28,
+      "claim": "None of the road statues have them.",
+      "where": "on-screen: slide 6 body",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) 1.1; Zenodo record 10.5281/zenodo.17329904 v2 (record page via Firecrawl: Figure 2 correction note and corrected caption)",
+      "note": "LH25: road moai 'uniformly lack carved eye sockets'; 'The complete absence of eye sockets on all 62 documented road moai'. Note: LH25's Fig. 12/Zenodo count 84 road moai while the eye-socket statement is made for the 62 analysed; 'uniformly lack' is LH25's general claim, so the slide follows the source."
+    },
+    {
+      "n": 29,
+      "claim": "Picture: upright statue with distinct eye hollows, label 'EYE SOCKETS carved last'; small print '3D illustration · shape simplified'.",
+      "where": "on-screen: slide 6 picture, label and small print",
+      "verdict": "confirmed",
+      "source_checked": "rendered slide out-carousel/moai-walk/06.png (face crop); LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) 1.1",
+      "note": "'Carved last' matches 'carved only as a final step'. The straight-sided model does not show the narrower base, disclosed as 'shape simplified'. Suggestion only: the label's dot sits on the brow just above the hollows; moving it onto a socket would be cleaner."
+    },
+    {
+      "n": 30,
+      "claim": "Not everyone agrees.",
+      "where": "on-screen: slide 7 headline",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) 1, 2.1–2.5",
+      "note": "LH25 itself answers named critics; the headline is supported by the body."
+    },
+    {
+      "n": 31,
+      "claim": "Two archaeologists argue the shape built for walking was carved away at the end of the journey.",
+      "where": "on-screen: slide 7 body",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) 1.1, 2.4",
+      "note": "LH25 2.4: 'Once the statues reached their destinations, these transport features were carved away to create stable, upright monuments'; 1.1: base reduced 'after transport'. Correctly attributed to the two authors as an argument; LH25's physical evidence for trimming is a personal communication (S. Rapu, 2011)."
+    },
+    {
+      "n": 32,
+      "claim": "Other scholars reject the walking idea.",
+      "where": "on-screen: slide 7 body",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) 1 (Introduction, line ~107), 2.1–2.5",
+      "note": "LH25: some scholars 'reject the walking hypothesis'; 2.1–2.5 respond to named critics (e.g. Diamond 2011 'rejects vertical transport'). Critics' own works were not read (A2); the slide states only that they reject it, which LH25 reports. Not disclosed on screen, but the claim is minimal and recorded in SOURCES."
+    },
+    {
+      "n": 33,
+      "claim": "Some think many road statues were set up along the roads on purpose.",
+      "where": "on-screen: slide 7 body",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) 2.5, 2.5.x (lines 875–880, 1112–1126)",
+      "note": "LH25 2.5: Richards et al. (2011), Seager Thomas et al. (2023), Cauwe and De Dapper argue the statues 'were deliberately positioned along ceremonial paths' and cite possible platforms beneath some ('permanent installation'); they 'speculate that the moai stood for perhaps centuries before being carefully laid down'. 'Set up ... on purpose' is faithful; 'many', not 'all', is appropriately narrow. Known only as reported by LH25 (A2), recorded in SOURCES."
+    },
+    {
+      "n": 34,
+      "claim": "Picture: fallen statues in a row along a path; small print '3D illustration · positions illustrative'.",
+      "where": "on-screen: slide 7 picture and small print",
+      "verdict": "confirmed",
+      "source_checked": "rendered slide out-carousel/moai-walk/07.png",
+      "note": "Same render as slide 1; row arrangement disclosed as illustrative. Not misleading."
+    },
+    {
+      "n": 35,
+      "claim": "If the statues could walk, why were dozens left lying by the road?",
+      "where": "on-screen: slide 8 headline",
+      "verdict": "confirmed",
+      "source_checked": "LH25 author PDF (/tmp/claude-0/lh25-binghamton.md) 1.1, 2.5",
+      "note": "An open question, not a claim; 'dozens' as slide 1 (62/84). 'Left lying' is neutral between the two readings (fell in transit vs. set up and later laid down/fallen)."
+    },
+    {
+      "n": 36,
+      "claim": "Picture: upright statue on a road with rope crews; small print '3D illustration · simplified: no lean'.",
+      "where": "on-screen: slide 8 picture and small print",
+      "verdict": "confirmed",
+      "source_checked": "rendered slide out-carousel/moai-walk/08.png",
+      "note": "Reuse of slide 2 render, darkened under the question box; lean omission disclosed. Not misleading."
+    }
+  ]
+}

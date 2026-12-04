@@ -9,7 +9,9 @@ Draft only. Nothing has been posted or approved.
 
 ## Fact-check
 
-FACTCHECK_RESULT
+Independent pass (GUARDRAILS A7, fresh agent each round), `factcheck/moai-walk.json`: **36 of 36 claims confirmed**, 0 fix, 0 unverified, against the script as committed.
+It took four rounds. Earlier rounds made these changes: hook headline is a question, not "they never made it"; "dropped on the way" is attributed to "some archaeologists" on slide 1; the reshaping idea is attributed on slide 7 and slide 6's headline only says "a different shape"; "is 7.35 m tall" (the original lies on the road); "other scholars reject the walking idea"; small print on every render that simplifies (no rear rope, no lean, positions illustrative, shape simplified).
+Checker's optional notes: slide 6's eye-socket sentence is the authors' own statement with no citation in the paper (could add "reportedly"); the "eye sockets" dot sits just above the hollow.
 
 ## Needs Saawan
 
@@ -51,4 +53,4 @@ Sources: Lipo & Hunt, "The walking moai hypothesis", Journal of Archaeological S
 
 ## Images
 
-All own work (Blender render, Poly Haven CC0 textures), declared in `public/SOURCES.json`. `npm run lint` and `npm run publishable` results are in the PR.
+All own work (Blender render, Poly Haven CC0 textures), declared in `public/SOURCES.json`. `npm run lint` and `npm run publishable` both pass.
