@@ -328,7 +328,7 @@ const BetelgeuseCover: React.FC = () => {
 
 
 // Voyager: NASA's artist's concept of the craft in deep space (PIA21839, which the short ends on),
-// with an open-loop hook (a text that hasn't arrived); the answer is held back for the short itself.
+// with an open-loop hook (a command that hasn't arrived); the answer is held back for the short itself.
 const VOYAGER_IMG = { w: 1280, h: 720, craftX: 0.66 }; // craft's x as a fraction of the image width
 const VoyagerCover: React.FC = () => {
   const h = 1920;
@@ -342,11 +342,13 @@ const VoyagerCover: React.FC = () => {
       <AbsoluteFill
         style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.1) 45%, rgba(0,0,0,0.1) 70%, rgba(0,0,0,0.7) 100%)" }}
       />
-      <div style={{ ...word(112, GOLD), top: 300, whiteSpace: "nowrap" }}>TEXT VOYAGER 1</div>
-      <div style={{ ...word(80), top: 430, whiteSpace: "nowrap" }}>RIGHT NOW…</div>
-      {/* Phone-style message bubble: the hook's image (a text that hasn't landed yet). */}
-      <div style={{ position: "absolute", right: 70, top: 600, background: "#2f7bf6", color: "#fff", fontFamily: CAPTION, fontWeight: 800, fontSize: 64, padding: "26px 44px", borderRadius: "48px 48px 12px 48px", boxShadow: "0 12px 40px rgba(0,0,0,0.6)" }}>Hi Voyager! 👋</div>
-      <div style={{ position: "absolute", right: 80, top: 730, color: "#cfe3ff", fontFamily: CAPTION, fontWeight: 700, fontSize: 40, textShadow: SHADOW }}>Sending… ⏳</div>
+      <div style={{ ...word(100, GOLD), top: 300, whiteSpace: "nowrap" }}>NASA RADIOS</div>
+      <div style={{ ...word(100, GOLD), top: 405, whiteSpace: "nowrap" }}>VOYAGER 1…</div>
+      {/* Mission-control style status panel: the hook's image (a command that hasn't landed yet). */}
+      <div style={{ position: "absolute", right: 60, top: 560, background: "rgba(5,15,10,0.85)", border: "3px solid #3ddc84", borderRadius: 18, padding: "22px 34px", fontFamily: "monospace", fontWeight: 700, fontSize: 46, lineHeight: 1.35, color: "#3ddc84", boxShadow: "0 12px 40px rgba(0,0,0,0.6)" }}>
+        <div>&gt; COMMAND SENT ✓</div>
+        <div>&gt; ARRIVAL: ??:??:??</div>
+      </div>
       <div style={{ ...word(96), top: 1300, whiteSpace: "nowrap" }}>IT WON&apos;T ARRIVE</div>
       <div style={{ ...word(120, GOLD), top: 1410, whiteSpace: "nowrap" }}>UNTIL ______</div>
       <div style={{ ...word(34, "#bbb"), top: 1580, letterSpacing: "0.06em", textTransform: "none" }}>
