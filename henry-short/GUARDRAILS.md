@@ -67,9 +67,12 @@ every short teaches one true thing a viewer did not know, and survives a pedant 
   must pass. Only own work, public domain, CC0/CC-BY (credited) or permissive-licence tools.
 - **D2** — Licences are checked **before** generating anything with a tool (see
   `docs/vo-licensing.md`): no free-tier or non-commercial generators.
-- **D3** — VO is the channel voice: Qwen3-TTS Base (Apache-2.0) cloning the invented reference take
-  in `public/vo/voice/` (`npm run tts:qwen`, owner's choice 2026-12-03), with Kokoro from the pinned
-  environment (`npm run tts`) as the fallback. No cloned or imitated real voices.
+- **D3** — VO is the channel voice: Qwen3-TTS-12Hz-1.7B-Base (Apache-2.0) cloning the invented
+  reference take in `public/vo/voice/` (`npm run tts:qwen`, owner's choice 2026-12-03), run in the
+  cloud or locally (e.g. through VoiceStudio) with the model named explicitly. Always clone from the
+  reference take; description-only voice design drifts between takes. Kokoro from the pinned
+  environment (`npm run tts`) is the fallback. Never OmniVoice (CC-BY-NC). No cloned or imitated
+  real voices.
 
 ## E. Platform and metadata
 
@@ -94,3 +97,19 @@ every short teaches one true thing a viewer did not know, and survives a pedant 
   printed.
 - **F4** — Stop and ask instead of proceeding when: a claim cannot be sourced to A2's standard,
   sources conflict beyond what A3 can carry, a topic touches C1–C6, or a licence is unclear.
+
+## G. Storytelling (owner's rules, 2026-12-03)
+
+- **G1 — The hook holds back its answer.** The first sentence opens a question; the payoff comes
+  later in the short, never at the end of the hook. The opening image is readable at a glance: one
+  clear subject. (A4 still applies: holding back is not misleading.)
+- **G2 — Every video ends on an open question.** The last line asks one genuine, topic-specific
+  question a viewer would want to answer in the comments. The same question goes in each platform's
+  caption. It is a real question, not "comment below" or other engagement bait (E2).
+- **G3 — Facts that change are dated.** A figure that keeps moving (a distance, a count, a record)
+  is said with its date, e.g. "as of December 2026".
+- **G4 — Famous things get their famous context.** When a well-known image, quote or moment comes
+  up, say why it is famous (the Pale Blue Dot photo is the source of Carl Sagan's "pale blue dot"
+  passage). Quoted wording follows A5.
+- **G5 — Motion is rich, not simple.** Real images wherever one exists, with layered parallax, slow
+  camera moves and labels that draw on; no static cards or plain fades carrying a beat.
