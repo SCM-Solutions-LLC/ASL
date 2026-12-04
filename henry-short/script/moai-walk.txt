@@ -135,16 +135,29 @@ Lipo & Hunt, Zenodo v2, 7 Oct 2025, doi:10.5281/zenodo.17329904 ("LH25-Z").
     walking reading says they fell in transit, the critics say they were
     placed. "Dozens" as entry 1.
 
-Pictures (A6): slides 1, 2, 6, 7 and 8 use frames of the channel's own 3D render
-(public/img/moai-walk/render-*.jpg, cut from public/3d/moai-world.mp4 on
-branch claude/moai-3d), and slide 4 uses public/img/moai-thumb-rope.jpg; each
-is marked "3D illustration". Slides 1 and 7 show fallen statues in a row,
+Pictures (A6): slide 1 is a real photo, "Fallen Moai - Easter Island" by
+TravelingOtter (30 Dec 2010, CC BY 2.0, Wikimedia Commons), shown whole
+over a blurred fill. Its Commons page does not say where on the island the
+statue lies, so the slide does not call it a road statue: its small print
+says "A fallen moai, site not recorded", and its headline ("Why are so
+many lying down?") does not point at it as a road statue: road statues are
+named only in the body text. Slide 6 is a real photo, "Easter
+Island, Ahu Tongariki" by Arian Zwegers (29 Nov 2011, CC BY 2.0, Wikimedia
+Commons), cropped; its small print names the platform (the Commons file is in
+the Ahu Tongariki category, with coordinates). Its statues were restored
+in modern times; no date is given on the slide. The "eye sockets" dot sits on an empty socket of
+the third statue. Slides 2, 7 and 8 use frames of the channel's own 3D
+render (public/img/moai-walk/render-*.jpg, cut from public/3d/moai-world.mp4
+on branch claude/moai-3d), and slide 4 uses public/img/moai-thumb-rope.jpg;
+each is marked "3D illustration". Slide 7 shows fallen statues in a row,
 which LH25 does not describe (Fig. 12: scattered along several roads), so
-their small print adds "positions illustrative". Slide 4's render is upright
+its small print adds "positions illustrative". Slide 4's render is upright
 with side ropes only, so its small print adds "simplified: no rear rope or
-lean" (LH25 1.4: 10 of the 18 on the rear rope; Fig. 9:
-the lean is crucial). Slides 2 and 8 reuse an upright render, so they add "simplified: no lean";
-slide 4's headline is "Lean it, rock it, and it steps"; slide 6's statue is
-the same straight-sided model, so it adds "shape simplified". Slide 6's headline says "a different shape", not "a
-new shape": reshaping is attributed on slide 7. The
-statues in them are procedural models, not portraits of particular moai.
+lean" (LH25 1.4: 10 of the 18 on the rear rope; Fig. 9: the lean is
+crucial). Slides 2 and 8 reuse an upright render, so they add "simplified:
+no lean"; slide 4's headline is "Lean it, rock it, and it steps". Slide 6's
+headline says "a different shape", not "a new shape": reshaping is
+attributed on slide 7. The rendered statues are procedural models, not
+portraits of particular moai. Photo credits are on screen and in
+public/SOURCES.json; originals and LICENCES.md are in
+kit_src/moai-walk-photos/.

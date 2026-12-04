@@ -5,20 +5,17 @@ Draft only. Nothing has been posted or approved.
 - **Format:** 8 slides, 1080x1350 (4:5), no voice-over. PNGs in `henry-short/out-carousel/moai-walk/01.png` … `08.png`.
 - **Where:** Instagram carousel, TikTok photo post, Facebook (per the calendar). YouTube is not in the plan for this slot.
 - **Source script:** `script/moai-walk.txt` (on-slide text + SOURCES block). Slides: `src/carousel/moai-walk.tsx`, rendered with `npx remotion still moai-walk-<n>`.
-- **Structure:** 1 hook question on the fallen road statues (answer held back) · 2 oral tradition: "walked" · 3 diagram: road vs platform shape · 4 rope rocking (3D still) · 5 the test in numbers · 6 platform shape and eye sockets · 7 the dispute · 8 open question.
+- **Structure:** 1 hook question on fallen statues, real photo (answer held back) · 2 oral tradition: "walked" · 3 diagram: road vs platform shape · 4 rope rocking (3D still) · 5 the test in numbers · 6 platform shape and eye sockets · 7 the dispute · 8 open question.
 
 ## Fact-check
 
-Independent pass (GUARDRAILS A7, fresh agent each round), `factcheck/moai-walk.json`: **36 of 36 claims confirmed**, 0 fix, 0 unverified, against the script as committed.
+Independent pass (GUARDRAILS A7, fresh agent each round), `factcheck/moai-walk.json`: **33 of 33 claims confirmed**, 0 fix, 0 unverified, against the script as committed (re-run after the photo swap).
 It took four rounds. Earlier rounds made these changes: hook headline is a question, not "they never made it"; "dropped on the way" is attributed to "some archaeologists" on slide 1; the reshaping idea is attributed on slide 7 and slide 6's headline only says "a different shape"; "is 7.35 m tall" (the original lies on the road); "other scholars reject the walking idea"; small print on every render that simplifies (no rear rope, no lean, positions illustrative, shape simplified).
 Checker's optional notes: slide 6's eye-socket sentence is the authors' own statement with no citation in the paper (could add "reportedly"); the "eye sockets" dot sits just above the hollow.
 
 ## Needs Saawan
 
-1. **No real photos yet.** Every picture is a frame of the channel's own Blender render (marked "3D illustration"). Wikimedia refused all downloads from the cloud runner (HTTP 429), so no licensed photo could be fetched. The brand wants real photos first, so consider swapping:
-   - Slide 1: a real photo of a road moai lying beside the road, or the quarry heads. Candidate: Wikimedia Commons `File:Moai_Rano_raraku.jpg` (public domain, Aurbina 2004). Avoid CC BY-SA files (not allowed by D1).
-   - Slide 6: a real platform row, e.g. Ahu Tongariki, CC BY or public domain only.
-   - Ahu Ko Te Riku "eyes" photos show modern restored eyes and the ones found were CC BY-SA, so they were not used.
+1. **Real photos now on slides 1 and 6** (fetched on the Mac; Wikimedia blocks the cloud runner). Slide 1: "Fallen Moai - Easter Island" by TravelingOtter, CC BY 2.0, shown whole. Its Commons page gives no location, so it is captioned "a fallen moai, site not recorded", and the hook headline changed to "Why are so many lying down?" so it does not call the pictured statue a road statue. No PD/CC0/CC BY photo of a moai beside a road exists on Commons; the close ones are CC BY-SA. Slide 6: Ahu Tongariki by Arian Zwegers, CC BY 2.0, with the eye-socket dot on a real empty socket. I wanted to add "re-erected in the 1990s" as context, but couldn't reach a primary source from here, so the slide only names the platform. Slides 2, 4, 7 and 8 are still the 3D render. Originals and LICENCES.md: `kit_src/moai-walk-photos/`.
 2. **Oral tradition (slide 2)** is cited only as Lipo & Hunt report it from Métraux 1940; Métraux itself was not read. The small print says so.
 3. **Slide 4 picture** shows the side ropes and crews but not the rear restraining rope or the forward lean. The labels are true; a re-render showing the rear rope would be better.
 4. **Format reuse (B1/B3):** the carousel reuses the moai-reshaped claims on purpose (the calendar's format test). Slides, structure and question are new.
@@ -53,4 +50,4 @@ Sources: Lipo & Hunt, "The walking moai hypothesis", Journal of Archaeological S
 
 ## Images
 
-All own work (Blender render, Poly Haven CC0 textures), declared in `public/SOURCES.json`. `npm run lint` and `npm run publishable` both pass.
+Slides 1 and 6: real photos, CC BY 2.0, credited on screen. The rest: own work (Blender render, Poly Haven CC0 textures). All declared in `public/SOURCES.json`. `npm run lint` and `npm run publishable` both pass.

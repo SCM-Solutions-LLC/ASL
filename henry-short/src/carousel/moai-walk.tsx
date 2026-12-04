@@ -23,6 +23,15 @@ const Photo: React.FC<{ src: string; pos?: string; dim?: number }> = ({ src, pos
   </>
 );
 
+// A landscape photo shown whole: a blurred, darkened fill behind, the full frame in a band.
+const PhotoBand: React.FC<{ src: string; top: number }> = ({ src, top }) => (
+  <>
+    <Img src={staticFile(src)} style={{ position: "absolute", inset: -60, width: "calc(100% + 120px)", height: "calc(100% + 120px)", objectFit: "cover", filter: "blur(28px) brightness(0.55)" }} />
+    <Img src={staticFile(src)} style={{ position: "absolute", left: 0, top, width: "100%", height: "auto" }} />
+    <AbsoluteFill style={{ background: "linear-gradient(transparent 55%, rgba(0,0,0,0.8) 85%)" }} />
+  </>
+);
+
 const Headline: React.FC<{ a: string; b?: string; y?: number }> = ({ a, b, y = 72 }) => (
   <div
     style={{
@@ -74,12 +83,12 @@ const Body: React.FC<{ text: string; bottom?: number; size?: number }> = ({ text
   </div>
 );
 
-const Small: React.FC<{ text: string }> = ({ text }) => (
+const Small: React.FC<{ text: string; left?: number }> = ({ text, left = 56 }) => (
   <div
     style={{
       position: "absolute",
       right: 56,
-      left: 56,
+      left,
       bottom: 56,
       textAlign: "right",
       fontFamily: MARKER,
@@ -116,11 +125,11 @@ const Frame: React.FC<{ n: number; children: React.ReactNode; bg?: string }> = (
 // 1. The hook: the fallen road statues. The answer (walking) is held back to slides 2-4.
 const S1: React.FC = () => (
   <Frame n={1}>
-    <Photo src="img/moai-walk/render-62.jpg" pos="50% 62%" />
-    <Headline a="Why are these" b="by the road?" />
+    <PhotoBand src="img/moai-walk/photo-fallen.jpg" top={250} />
+    <Headline a="Why are so many" b="lying down?" />
     <Body text="Dozens of statues lie beside Easter Island's old roads from the quarry. Some archaeologists think they were dropped on the way. Their *shape* may give away how they travelled." bottom={150} size={46} />
     <Swipe />
-    <Small text="3D illustration · positions illustrative" />
+    <Small left={260} text="A fallen moai, site not recorded · Photo: TravelingOtter, CC BY 2.0" />
   </Frame>
 );
 
@@ -203,15 +212,15 @@ const S5: React.FC = () => (
 // 6. What changed on arrival.
 const S6: React.FC = () => (
   <Frame n={6}>
-    <Photo src="img/moai-walk/render-45.jpg" pos="50% 30%" />
+    <Photo src="img/moai-walk/photo-tongariki.jpg" pos="8% 50%" />
     <Headline a="On the platform," b="a different shape." />
-    <Leader from={-30} x1={540} y1={520} x2={700} y2={430} label="Eye sockets" sub="carved last" />
+    <Leader from={-30} x1={518} y1={405} x2={640} y2={365} label="Eye sockets" sub="carved last" />
     <Body
       text="The statues on the platforms were made to stand straight, and on average their bases are narrower than their shoulders. Eye sockets were carved only once a statue stood on its platform. *None* of the road statues have them."
       bottom={130}
       size={42}
     />
-    <Small text="3D illustration · shape simplified" />
+    <Small text="Ahu Tongariki · Photo: Arian Zwegers, CC BY 2.0 (cropped)" />
   </Frame>
 );
 

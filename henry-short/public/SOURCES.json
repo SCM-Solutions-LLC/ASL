@@ -395,5 +395,17 @@
   "licence": "own-work",
   "ship": true,
   "note": "1080x1920 stills for the moai-walk carousel (src/carousel/moai-walk.tsx), each marked '3D illustration' on its slide. Procedural statues, not portraits of particular moai."
+ },
+ "public/img/moai-walk/photo-fallen.jpg": {
+  "source": "\"Fallen Moai - Easter Island\" by TravelingOtter, taken 30 Dec 2010, Flickr 5955841177 via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Fallen_Moai_-_Easter_Island_(5955841177).jpg (licence read from the Commons page and its extmetadata, 2026-12-04; Flickr licence review 22 Sep 2013). Original 3888x2592 in kit_src/moai-walk-photos/road-1.jpg, SHA-1 985147f8f14235f4a4d72f4cca3524c1d3415a19.",
+  "licence": "cc-by-2.0",
+  "ship": true,
+  "note": "Downscaled to 3000x2000. Slide 1 of the moai-walk carousel. Shown whole (not cropped). Credit shown on screen: \"Photo: TravelingOtter, CC BY 2.0\". The Commons page does not say where on the island it lies, so the slide does not call it a road statue."
+ },
+ "public/img/moai-walk/photo-tongariki.jpg": {
+  "source": "\"Easter Island, Ahu Tongariki\" by Arian Zwegers, taken 29 Nov 2011, Flickr 6691281879 via Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Easter_Island,_Ahu_Tongariki_(6691281879).jpg (licence read from Commons extmetadata). Original 4272x2848 in kit_src/moai-walk-photos/platform-1.jpg.",
+  "licence": "cc-by-2.0",
+  "ship": true,
+  "note": "Downscaled to 3000x2000 and cropped by the slide. Slide 6 of the moai-walk carousel. Credit shown on screen: \"Photo: Arian Zwegers, CC BY 2.0 (cropped)\"."
  }
 }
