@@ -36,6 +36,18 @@
   "ship": true,
   "note": "Apache-2.0 model run on our own machine: no per-character cost and no terms page that can change under a published video. The exact entry for six-wives.wav above overrides this one until that file is replaced."
  },
+ "public/vo/voice/huhnestly-narrator.wav": {
+  "source": "Generated with Qwen3-TTS-12Hz-1.7B-VoiceDesign (Apache-2.0) in VoiceStudio on the owner's Mac from a text description of a voice (take A1, chosen by the owner 2026-12-03)",
+  "licence": "apache-2.0",
+  "ship": true,
+  "note": "Reference take, not itself published: tools/tts.py --engine qwen3 clones this invented voice so every VO sounds the same. It is no real person's voice (GUARDRAILS D3)."
+ },
+ "public/vo/voice/huhnestly-narrator.txt": {
+  "source": "The exact words spoken in huhnestly-narrator.wav",
+  "licence": "own-work",
+  "ship": true,
+  "note": "Qwen3-TTS needs the reference transcript to clone the voice."
+ },
  "public/fonts/*": {
   "source": "Copied unmodified from the Debian fonts-liberation (Liberation 2.1) and fonts-inter (Inter 4.0) packages, with each package's copyright file as LICENSE-*.txt beside them",
   "licence": "ofl-1.1",
