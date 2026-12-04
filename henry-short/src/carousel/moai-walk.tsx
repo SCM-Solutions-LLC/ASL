@@ -64,7 +64,7 @@ const Body: React.FC<{ text: string; bottom?: number; size?: number }> = ({ text
   >
     {text.split(/(\*[^*]+\*)/).map((part, i) =>
       part.startsWith("*") ? (
-        <span key={i} style={{ background: COLOR.highlight, color: COLOR.ink, padding: "0 10px", textShadow: "none" }}>
+        <span key={i} style={{ background: COLOR.highlight, color: COLOR.ink, padding: "0 10px", textShadow: "none", whiteSpace: "nowrap" }}>
           {part.slice(1, -1)}
         </span>
       ) : (
@@ -118,9 +118,9 @@ const S1: React.FC = () => (
   <Frame n={1}>
     <Photo src="img/moai-walk/render-62.jpg" pos="50% 62%" />
     <Headline a="Why are these" b="by the road?" />
-    <Body text="Dozens of statues lie beside Easter Island's old roads, apparently dropped on the way from the quarry. Their *shape* may give away how they travelled." bottom={150} size={46} />
+    <Body text="Dozens of statues lie beside Easter Island's old roads from the quarry. Some archaeologists think they were dropped on the way. Their *shape* may give away how they travelled." bottom={150} size={46} />
     <Swipe />
-    <Small text="3D illustration" />
+    <Small text="3D illustration · positions illustrative" />
   </Frame>
 );
 
@@ -135,7 +135,7 @@ const S2: React.FC = () => (
         <span style={{ background: COLOR.highlight, color: COLOR.ink, fontSize: 168, letterSpacing: "-0.03em", padding: "0 24px", textShadow: "none" }}>walked.</span>
       </div>
     </div>
-    <Small text="Oral tradition as reported by Lipo & Hunt 2025, citing Métraux 1940 · 3D illustration" />
+    <Small text="Oral tradition as reported by Lipo & Hunt 2025, citing Métraux 1940 · 3D illustration, simplified: no lean" />
   </Frame>
 );
 
@@ -154,7 +154,7 @@ const Statue: React.FC<{ x: number; y: number; base: number; shoulder: number; l
 // 3. Built to lean: road statue against platform statue, flat diagram.
 const S3: React.FC = () => (
   <Frame n={3} bg={COLOR.night}>
-    <Headline a="Built" b="to lean." />
+    <Headline a="Made" b="to lean?" />
     <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
       <line x1={80} y1={930} x2={1000} y2={930} stroke={COLOR.white} strokeWidth={3} opacity={0.5} />
       <Statue x={220} y={930} base={190} shoulder={196} lean={10} h={500} />
@@ -173,11 +173,11 @@ const S3: React.FC = () => (
 const S4: React.FC = () => (
   <Frame n={4}>
     <Photo src="img/moai-thumb-rope.jpg" pos="40% 42%" />
-    <Headline a="Rock it, and" b="it steps." />
+    <Headline a="Lean it, rock it," b="and it steps." />
     <Leader from={-30} x1={110} y1={640} x2={140} y2={860} label="Side ropes" />
     <Leader from={-30} x1={760} y1={905} x2={800} y2={1010} label="Crews" />
     <Body text="Rocked side to side with ropes, a statue like that *steps forward*." bottom={130} size={50} />
-    <Small text="3D illustration" />
+    <Small text="3D illustration · simplified: no rear rope or lean" />
   </Frame>
 );
 
@@ -195,7 +195,7 @@ const S5: React.FC = () => (
     <Stat y={340} big="18" small="people on the ropes" />
     <Stat y={540} big="4.35 t" small="scaled-down copy" />
     <Stat y={740} big="100 m" small="in 40 minutes" lit />
-    <Body text="In a test, eighteen people walked a scaled-down copy weighing 4.35 tonnes a hundred metres in forty minutes. The original statue it copies stands *7.35 metres* tall." bottom={130} size={40} />
+    <Body text="In a test, eighteen people walked a scaled-down copy weighing 4.35 tonnes a hundred metres in forty minutes. The original statue it copies is *7.35 metres* tall." bottom={130} size={40} />
     <Small text="Lipo & Hunt, J. Archaeol. Sci. 2025" />
   </Frame>
 );
@@ -204,14 +204,14 @@ const S5: React.FC = () => (
 const S6: React.FC = () => (
   <Frame n={6}>
     <Photo src="img/moai-walk/render-45.jpg" pos="50% 30%" />
-    <Headline a="Then the shape" b="changed." />
+    <Headline a="On the platform," b="a different shape." />
     <Leader from={-30} x1={540} y1={520} x2={700} y2={430} label="Eye sockets" sub="carved last" />
     <Body
-      text="The statues on the platforms stand straight, and on average their bases are narrower than their shoulders. Eye sockets were carved only once a statue stood on its platform. *None* of the road statues have them."
+      text="The statues on the platforms were made to stand straight, and on average their bases are narrower than their shoulders. Eye sockets were carved only once a statue stood on its platform. *None* of the road statues have them."
       bottom={130}
       size={42}
     />
-    <Small text="3D illustration" />
+    <Small text="3D illustration · shape simplified" />
   </Frame>
 );
 
@@ -220,8 +220,8 @@ const S7: React.FC = () => (
   <Frame n={7}>
     <Photo src="img/moai-walk/render-62.jpg" pos="50% 35%" dim={0.25} />
     <Headline a="Not everyone" b="agrees." />
-    <Body text="Two archaeologists argue the shape built for walking was carved away at the end of the journey. Other archaeologists reject this. Some think many road statues were set up along the roads *on purpose*." bottom={130} size={46} />
-    <Small text="3D illustration" />
+    <Body text="Two archaeologists argue the shape built for walking was carved away at the end of the journey. Other scholars reject the walking idea. Some think many road statues were set up along the roads *on purpose*." bottom={130} size={46} />
+    <Small text="3D illustration · positions illustrative" />
   </Frame>
 );
 
@@ -248,7 +248,7 @@ const S8: React.FC = () => (
       If the statues could <span style={{ background: COLOR.highlight, padding: "0 10px" }}>walk</span>,{" "}
       <span style={{ color: COLOR.red }}>why were dozens left lying by the road?</span>
     </div>
-    <Small text="3D illustration" />
+    <Small text="3D illustration · simplified: no lean" />
   </Frame>
 );
 

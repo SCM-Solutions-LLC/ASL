@@ -1,14 +1,14 @@
-Dozens of statues lie beside Easter Island's old roads, apparently dropped on the way from the quarry.
+Dozens of statues lie beside Easter Island's old roads from the quarry. Some archaeologists think they were dropped on the way.
 Their shape may give away how they travelled.
 Rapa Nui oral tradition says the statues walked.
 On average, the road statues have bases almost as wide as their shoulders, and they lean forward.
 Rocked side to side with ropes, a statue like that steps forward.
 In a test, eighteen people walked a scaled-down copy weighing 4.35 tonnes a hundred metres in forty minutes.
-The original statue it copies stands 7.35 metres tall.
-The statues on the platforms stand straight, and on average their bases are narrower than their shoulders.
+The original statue it copies is 7.35 metres tall.
+The statues on the platforms were made to stand straight, and on average their bases are narrower than their shoulders.
 Eye sockets were carved only once a statue stood on its platform. None of the road statues have them.
 Two archaeologists argue the shape built for walking was carved away at the end of the journey.
-Other archaeologists reject this. Some think many road statues were set up along the roads on purpose.
+Other scholars reject the walking idea. Some think many road statues were set up along the roads on purpose.
 If the statues could walk, why were dozens left lying by the road?
 ---
 SOURCES (for approval — every claim on the slides, with the number behind it)
@@ -36,13 +36,13 @@ Journal of Archaeological Science 183, 106383 (2025),
 doi:10.1016/j.jas.2025.106383. Called "LH25" below. Corrected data deposit:
 Lipo & Hunt, Zenodo v2, 7 Oct 2025, doi:10.5281/zenodo.17329904 ("LH25-Z").
 
-1. Slide 1: "Dozens of statues lie beside Easter Island's old roads,
-   apparently dropped on the way from the quarry."
+1. Slide 1: "Dozens of statues lie beside Easter Island's old roads from the
+   quarry. Some archaeologists think they were dropped on the way."
    LH25 abstract and 1.1: "62 statues documented along ancient transport
    roads, abandoned where they fell at various points of their journey from
    the Rano Raraku quarry". The Fig. 12 caption says "84 road moai"; "dozens"
-   covers both (A3). "Apparently dropped" keeps the transport-failure reading
-   hedged, since it is the disputed point (entry 11).
+   covers both (A3). "Some archaeologists think" attributes the transport-failure
+   reading on slide 1 itself, since it is the disputed point (entry 11).
 
 2. Slide 1: "Their shape may give away how they travelled."
    A framing line, not a fact: LH25 1.1 argues road-moai form (base width,
@@ -86,13 +86,14 @@ Lipo & Hunt, Zenodo v2, 7 Oct 2025, doi:10.5281/zenodo.17329904 ("LH25-Z").
    ten on the rear rope". No year given (the text does not tie the 100 m run
    to one dated trial).
 
-7. Slide 5: "The original statue it copies stands 7.35 metres tall."
+7. Slide 5: "The original statue it copies is 7.35 metres tall."
    LH25 1.4: "The original statue stands 7.35 m tall and 2.83 m wide. Our
    concrete replica, scaled for practical experimentation, weighed 4.35
    metric tons". The original is road moai 12-220-01 (LH25 Fig. 4 caption).
    No weight is given for the original, because LH25 gives none for it.
+   "Is", not "stands": it is a road statue, which lies where it fell.
 
-8. Slide 6: "The statues on the platforms stand straight, and on average
+8. Slide 6: "The statues on the platforms were made to stand straight, and on average
    their bases are narrower than their shoulders."
    LH25-Z: "ahu moai have been reshaped with narrower bases, resulting in
    broader shoulders relative to base width (mean ratio = 1.132 ± 0.216, n =
@@ -117,8 +118,8 @@ Lipo & Hunt, Zenodo v2, 7 Oct 2025, doi:10.5281/zenodo.17329904 ("LH25-Z").
     direct physical evidence LH25 gives for trimming is a personal
     communication (S. Rapu, 2011).
 
-11. Slide 7: "Other archaeologists reject this. Some think many road statues
-    were set up along the roads on purpose."
+11. Slide 7: "Other scholars reject the walking idea. Some think many road
+    statues were set up along the roads on purpose."
     LH25 1 (Introduction): "some scholars continue to reject the walking
     hypothesis"; 2.1 to 2.5 answer named critics.
     LH25 2.5: Richards et al. (2011), Seager Thomas et al. (2023) and Cauwe
@@ -137,5 +138,13 @@ Lipo & Hunt, Zenodo v2, 7 Oct 2025, doi:10.5281/zenodo.17329904 ("LH25-Z").
 Pictures (A6): slides 1, 2, 6, 7 and 8 use frames of the channel's own 3D render
 (public/img/moai-walk/render-*.jpg, cut from public/3d/moai-world.mp4 on
 branch claude/moai-3d), and slide 4 uses public/img/moai-thumb-rope.jpg; each
-is marked "3D illustration". The
+is marked "3D illustration". Slides 1 and 7 show fallen statues in a row,
+which LH25 does not describe (Fig. 12: scattered along several roads), so
+their small print adds "positions illustrative". Slide 4's render is upright
+with side ropes only, so its small print adds "simplified: no rear rope or
+lean" (LH25 1.4: 10 of the 18 on the rear rope; Fig. 9:
+the lean is crucial). Slides 2 and 8 reuse an upright render, so they add "simplified: no lean";
+slide 4's headline is "Lean it, rock it, and it steps"; slide 6's statue is
+the same straight-sided model, so it adds "shape simplified". Slide 6's headline says "a different shape", not "a
+new shape": reshaping is attributed on slide 7. The
 statues in them are procedural models, not portraits of particular moai.
