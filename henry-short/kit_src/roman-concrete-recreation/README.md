@@ -29,3 +29,35 @@ Why not FLUX.1-schnell: `black-forest-labs/FLUX.1-schnell` is gated on Hugging F
 ```
 Photorealistic cinematic historical reconstruction of the Pantheon in ancient Rome around 125 AD, its giant concrete dome half built. Wide view from high on the wooden scaffolding across the unfinished dome: rings of grey Roman concrete with stepped square coffers rising in layers, a huge timber framework of wooden centering filling the inside, many small Roman workers in tunics carrying baskets of mortar up ladders and spreading concrete, a wooden treadwheel crane with ropes. The round opening at the top not yet closed. Rome's terracotta rooftops behind in hazy golden late-afternoon light, warm dust in the air, long shadows. Epic scale, documentary realism, natural colours, 35mm film photograph, no text.
 ```
+
+## v2: Plan A, image edit from a real photo (2026-12-04)
+
+`v2-planA-7.jpg`. AI edit of a real photograph (not a photograph itself).
+
+| Field | Value |
+|---|---|
+| Model | `Qwen/Qwen-Image-Edit-2511` (Hugging Face) |
+| Licence | Apache-2.0 (commercial use of outputs allowed) |
+| Tool | mflux 0.24.0 (`mflux-generate-qwen-edit --model qwen-image-edit-2511`) |
+| Quantisation | 8-bit (`-q 8`) |
+| Steps | 30 |
+| Guidance | 4.0 |
+| Size | 1088 x 1360 (4:5) |
+| Seed | 7 |
+| Output | PNG converted to JPEG quality 90 |
+| Generation time | ~2690 s including first-time weight download; peak MLX memory 39.9 GB |
+| Input photo | `henry-short/public/img/roman-concrete/dome-ceiling.jpg`: Pantheon coffered ceiling with oculus, by Szilas, CC0 (public domain dedication). Downscaled to 906 x 1360, then centre-cropped to 906 x 1132 (4:5) before editing. |
+
+### Prompt
+
+```
+Turn this photo into a photorealistic reconstruction of the same dome under construction in ancient Rome around 125 AD. Keep the exact coffer pattern, the oculus and the camera angle. Fill the space under the dome with a huge timber framework of wooden centering, scaffolding towers and ladders. Add small Roman workers in tunics on the wooden platforms carrying baskets of mortar. Make the upper part of the dome near the oculus unfinished, with rough grey wet concrete and wooden formwork, and blue sky visible through the open oculus. Warm daylight streaming down through the oculus, dust in the air, documentary realism, natural colours, no text.
+```
+
+### Accuracy check against the real Pantheon
+
+- Correct: coffers are on the inside of the dome, five rings of stepped square coffers, open oculus with sky, view from the floor looking up.
+- Reads as under construction: rough grey concrete band and timber formwork near the oculus, timber platforms and ladders below.
+- Anachronisms: one scaffold tower right of centre is a modern steel tube frame, and both tall ladders look like metal; a small white pail at bottom left looks modern.
+- Simplification: the timber is drawn as flat ring platforms, not the arched centering that would have carried the dome; the finished lower coffers sitting above the scaffold are plausible but the build order is not shown accurately.
+- People: no badly warped figures at this size; faces are small and generic.
