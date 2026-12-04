@@ -425,5 +425,35 @@
   "licence": "public-domain",
   "ship": true,
   "note": "NASA imagery is not copyrighted (NASA media usage guidelines); credited on screen. NASA's caption: Suzy Dodd, Voyager project manager, JPL, speaking at the 40th anniversary event. Shown only beside her own verbatim quote from NASA's Voyager page (GUARDRAILS C4). 'large' rendition, 1920x1481. Fetched 2026-12-03."
+ },
+ "public/img/roman-concrete/dome-oculus.jpg": {
+  "source": "Oculus, Dome, Pantheon (31565206097).jpg by Sonse (2018-11-16 11:23), Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Oculus,_Dome,_Pantheon_(31565206097).jpg. Licence read from the file's Commons metadata on 2026-12-03 (LICENCES.md). Original 3024×4032 in kit_src/roman-concrete-photos/pantheon-dome-1.jpg, SHA-1 8b9791acaa7a2345d6011024f86045185492892c.",
+  "licence": "cc-by-2.0",
+  "ship": true,
+  "note": "Downscaled (long side 2700 px) and cropped by the slide. Slide 1 of the roman-concrete carousel (src/carousel/roman-concrete.tsx). Credit shown on screen: \"Photo: Sonse, CC BY 2.0\"."
+ },
+ "public/img/roman-concrete/dome-ceiling.jpg": {
+  "source": "Pantheon, Rome, ceiling, 2013-03-07.jpg by Szilas (2013-03-07), Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Pantheon,_Rome,_ceiling,_2013-03-07.jpg. Licence read from the file's Commons metadata on 2026-12-03 (LICENCES.md). Original 3168×4752 in kit_src/roman-concrete-photos/pantheon-dome-2.jpg, SHA-1 f82b9122cfe3c14e2d129eb35b2587d8f01c7eb5.",
+  "licence": "cc0",
+  "ship": true,
+  "note": "Downscaled (long side 2700 px) and cropped by the slide. Slide 8 of the roman-concrete carousel (src/carousel/roman-concrete.tsx). Credit shown on screen: \"Photo: Szilas, CC0\"."
+ },
+ "public/img/roman-concrete/pantheon-piazza.jpg": {
+  "source": "Pantheon, Roma, LZ, IT.jpg by Warren LeMay (2019-05-19 12:43:29), Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Pantheon,_Roma,_LZ,_IT.jpg. Licence read from the file's Commons metadata on 2026-12-03 (LICENCES.md). Original 4032×3024 in kit_src/roman-concrete-photos/pantheon-front-2.jpg, SHA-1 85a60f39d01192946b16b7bd2d7f95d380208132.",
+  "licence": "cc0",
+  "ship": true,
+  "note": "Downscaled (long side 2700 px) and cropped by the slide. Slide 7 of the roman-concrete carousel (src/carousel/roman-concrete.tsx). Credit shown on screen: \"Photo: Warren LeMay, CC0\"."
+ },
+ "public/img/roman-concrete/pompeii-forum.jpg": {
+  "source": "Pompeii Ruins Forum (City Business Center) & Mt. Vesuvius (48440863097).jpg by Gary Todd from Xinzheng, China (2019-08-02 15:54), Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Pompeii_Ruins_Forum_(City_Business_Center)_%26_Mt._Vesuvius_(48440863097).jpg. Licence read from the file's Commons metadata on 2026-12-03 (LICENCES.md). Original 6000×4000 in kit_src/roman-concrete-photos/pompeii-1.jpg, SHA-1 160234c4c6b5674d572877892893ce3f5d9bb4fd.",
+  "licence": "public-domain",
+  "ship": true,
+  "note": "Downscaled (long side 2700 px) and cropped by the slide. Slide 4 of the roman-concrete carousel (src/carousel/roman-concrete.tsx). Credit shown on screen: \"Photo: Gary Todd, public domain\"."
+ },
+ "public/img/roman-concrete/roman-concrete-piece.jpg": {
+  "source": "Roman concrete.jpg by Tiia Monto (2026-08-06 13:57:27), Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Roman_concrete.jpg. Licence read from the file's Commons metadata on 2026-12-03 (LICENCES.md). Original 3838×3024 in kit_src/roman-concrete-photos/clasts-1.jpg, SHA-1 ccb4027e8fd7df60229d2faf62bc10867def6250.",
+  "licence": "cc-by-4.0",
+  "ship": true,
+  "note": "Downscaled (long side 2700 px) and cropped by the slide. Slide 2 of the roman-concrete carousel (src/carousel/roman-concrete.tsx). Credit shown on screen: \"Photo: Tiia Monto, CC BY 4.0\"."
  }
 }
