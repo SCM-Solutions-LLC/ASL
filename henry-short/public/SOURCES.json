@@ -383,5 +383,35 @@
   "licence": "cc-by-4.0",
   "ship": true,
   "note": "NOIRLab images are CC BY 4.0 unless noted (noirlab.edu/public/copyright/, read 2026-11-28); the image page lists Type: Observation. Credit shown on screen while it shows: \"International Gemini Observatory/NOIRLab/NSF/AURA/M. Zamani (cropped)\". Fetched from storage.noirlab.edu/media/archives/images/large/ on 2026-11-28."
+ },
+ "public/vo/voyager-light-day.wav": {
+  "source": "Generated locally with VoiceStudio 0.5.8 (mlx-audio), model mlx-community/Qwen3-TTS-12Hz-1.7B-Base-8bit, voice cloned from the synthetic A1 take (Qwen3-TTS-12Hz-1.7B-VoiceDesign-4bit, described voice, seed 1), seed 1, one request per line",
+  "licence": "apache-2.0",
+  "ship": true,
+  "note": "Read of script/voyager-light-day.txt. Qwen3-TTS (Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) is Apache-2.0 per its model card, checked 2026-12-03. The cloned reference is itself synthetic (designed from a text description), not a real person. Lines joined with 0.42 s gaps; no tempo change."
+ },
+ "public/img/voyager-pale-blue-dot.jpg": {
+  "source": "NASA/JPL-Caltech, PIA23645 \"Pale Blue Dot Revisited\" (2020 reprocessing of Voyager 1 image, 14 Feb 1990), https://science.nasa.gov/wp-content/uploads/2024/04/pale-blue-dot-revised.jpg",
+  "licence": "public-domain",
+  "ship": true,
+  "note": "NASA imagery is not copyrighted (NASA media usage guidelines); credited on screen. Downsized to 2400x2375. Fetched 2026-12-03."
+ },
+ "public/img/voyager1-launch-1977.jpg": {
+  "source": "NASA/JPL-Caltech/KSC, PIA21747 \"Voyager 1 Launch\" (5 Sep 1977), https://images.nasa.gov/details/PIA21747",
+  "licence": "public-domain",
+  "ship": true,
+  "note": "NASA imagery is not copyrighted (NASA media usage guidelines); credited on screen. NASA's caption: Voyager 1 atop its Titan/Centaur-6 launch vehicle, Kennedy Space Center, 5 Sep 1977. Original 1833x2304. Fetched 2026-12-03."
+ },
+ "public/img/voyager-deep-space-concept.jpg": {
+  "source": "NASA/JPL-Caltech, PIA21839 \"Voyager in Deep Space (Artist Concept)\" (2017), https://images.nasa.gov/details/PIA21839",
+  "licence": "public-domain",
+  "ship": true,
+  "note": "NASA imagery is not copyrighted (NASA media usage guidelines). An artist's concept, labelled \"Artist's concept\" on screen. Original 1280x720. Fetched 2026-12-03."
+ },
+ "public/img/suzanne-dodd-2017.jpg": {
+  "source": "NASA/Aubrey Gemignani, NHQ201709050011 \"Voyager 40th Anniversary at Air and Space Museum\" (5 Sep 2017), https://images.nasa.gov/details/NHQ201709050011",
+  "licence": "public-domain",
+  "ship": true,
+  "note": "NASA imagery is not copyrighted (NASA media usage guidelines); credited on screen. NASA's caption: Suzy Dodd, Voyager project manager, JPL, speaking at the 40th anniversary event. Shown only beside her own verbatim quote from NASA's Voyager page (GUARDRAILS C4). 'large' rendition, 1920x1481. Fetched 2026-12-03."
  }
 }

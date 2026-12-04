@@ -17,8 +17,9 @@ import { altarStone } from "./altar-stone";
 import { greatRedSpot } from "./great-red-spot";
 import { cleopatraPyramid } from "./cleopatra-pyramid";
 import { betelgeuse } from "./betelgeuse";
+import { voyagerLightDay } from "./voyager-light-day";
 import type { Short } from "./types";
 
 // Every short in the channel. Listing one here registers its compositions — one per look, per
 // format. `npm run new-short <slug>` scaffolds the files.
-export const SHORTS: Short[] = [anneOfCleves, catherineOfAragon, scaleOfTheSun, ageOfSunlight, deepestHole, cellCount, cleopatraTimeline, cleopatraCutout, ageOfSunlightCutout, deepestHoleCutout, deepestHoleCalm, deepestHoleLong, ageOfSunlightLong, cellCountCutout, cellCountLong, altarStone, greatRedSpot, cleopatraPyramid, betelgeuse];
+export const SHORTS: Short[] = [anneOfCleves, catherineOfAragon, scaleOfTheSun, ageOfSunlight, deepestHole, cellCount, cleopatraTimeline, cleopatraCutout, ageOfSunlightCutout, deepestHoleCutout, deepestHoleCalm, deepestHoleLong, ageOfSunlightLong, cellCountCutout, cellCountLong, altarStone, greatRedSpot, cleopatraPyramid, betelgeuse, voyagerLightDay];
