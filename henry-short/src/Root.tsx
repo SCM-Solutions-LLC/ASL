@@ -7,6 +7,7 @@ import { SHORTS } from "./shorts";
 import type { Short } from "./shorts/types";
 import { THUMBS } from "./thumbnails";
 import { BRAND_STILLS } from "./brand/preview";
+import { MOAI_WALK_SLIDES } from "./carousel/moai-walk";
 
 // 9:16 is what gets posted; 16:9 is the same staged scene framed wider, for the monthly long-form.
 const FORMATS = [
@@ -55,6 +56,10 @@ export const RemotionRoot: React.FC = () => (
     {/* The Huhnestly brand furniture on one frame per format: src/brand, docs/brand.md. */}
     {BRAND_STILLS.map((b) => (
       <Still key={b.id} id={b.id} component={b.component} width={b.width} height={b.height} />
+    ))}
+    {/* Carousels: 1080x1350 stills, one per slide (src/carousel). */}
+    {MOAI_WALK_SLIDES.map((s) => (
+      <Still key={s.id} id={s.id} component={s.component} width={s.width} height={s.height} />
     ))}
     {ENTRIES.map((e) => (
       <Composition
