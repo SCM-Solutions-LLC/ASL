@@ -461,5 +461,41 @@
     "licence": "own-work",
     "ship": true,
     "note": "Slide 1 of the roman-concrete carousel. Speculative reconstruction (artist's impression), labelled on screen as an AI recreation. Construction details (timber platforms, scaffold, workers) are illustrative, not from a source."
+  },
+  "public/img/dancing-plague/hondius-bridge.jpg": {
+    "source": "Hendrick Hondius, 1642, after Pieter Bruegel (Rijksmuseum). Wikimedia Commons; page URL, author and licence in kit_src/dancing-plague-photos/LICENCES.md (read 2026-12-05). Original kit_src/dancing-plague-photos/hondius-bridge.jpg SHA-1 b62b6920d1a29446c59b467de5892d97a7c56b43; downscaled copy SHA-1 ed7bc67d9ac4cd01df73abbe43012d8f7112b983.",
+    "licence": "cc0",
+    "ship": true,
+    "note": "Dancing plague carousel, slide for 'hook'. Downscaled to long side 2700 px."
+  },
+  "public/img/dancing-plague/strasbourg-1572.jpg": {
+    "source": "Braun & Hogenberg plan of Strasbourg, 1572 (BnF). Wikimedia Commons; page URL, author and licence in kit_src/dancing-plague-photos/LICENCES.md (read 2026-12-05). Original kit_src/dancing-plague-photos/strasbourg-1572.jpg SHA-1 1a2dc0f1b9293db33bfa39742355ee5e965d6ae4; downscaled copy SHA-1 b4c03005194e76e32ccaa3533574b6efabca34e0.",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Dancing plague carousel, slide for 'start'. Downscaled to long side 2700 px."
+  },
+  "public/img/dancing-plague/hondius-epileptics.jpg": {
+    "source": "Hendrick Hondius, 1642, after Pieter Bruegel (Rijksmuseum). Wikimedia Commons; page URL, author and licence in kit_src/dancing-plague-photos/LICENCES.md (read 2026-12-05). Original kit_src/dancing-plague-photos/hondius-epileptics.jpg SHA-1 469ed23690f5920cd8c04058ce65fe5f64c61ab3; downscaled copy SHA-1 dc818b921d00a6545ae4ea60354220ca636dcc1b.",
+    "licence": "cc0",
+    "ship": true,
+    "note": "Dancing plague carousel, slide for 'spread'. Downscaled to long side 2700 px."
+  },
+  "public/img/dancing-plague/hondius-bagpipers.jpg": {
+    "source": "Hendrick Hondius, 1642, after Pieter Bruegel (Rijksmuseum). Wikimedia Commons; page URL, author and licence in kit_src/dancing-plague-photos/LICENCES.md (read 2026-12-05). Original kit_src/dancing-plague-photos/hondius-bagpipers.jpg SHA-1 9f1c26bcd82c99df5a04085818789cbdb9df398c; downscaled copy SHA-1 e1729a6a1d13010ea1cc2a3eff39736663f4a669.",
+    "licence": "cc0",
+    "ship": true,
+    "note": "Dancing plague carousel, slide for 'cure'. Downscaled to long side 2700 px."
+  },
+  "public/img/dancing-plague/saint-vitus-1.jpg": {
+    "source": "Master of Messkirch, about 1535 to 1540 (Kunsthalle Karlsruhe). Wikimedia Commons; page URL, author and licence in kit_src/dancing-plague-photos/LICENCES.md (read 2026-12-05). Original kit_src/dancing-plague-photos/saint-vitus-1.jpg SHA-1 6edc1c05a463fb52b9ce7bf1987f835c481fcadc; downscaled copy SHA-1 f79a0db9c69ee4dc2272dba99d18af64964ae574.",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Dancing plague carousel, slide for 'end'. Downscaled to long side 2700 px."
+  },
+  "public/img/dancing-plague/churchyard-dance.jpg": {
+    "source": "German engraving, about 1600. Wikimedia Commons; page URL, author and licence in kit_src/dancing-plague-photos/LICENCES.md (read 2026-12-05). Original kit_src/dancing-plague-photos/churchyard-dance.jpg SHA-1 9f01a7c0f2115050df2da4faa3addc87526d177a; downscaled copy SHA-1 b754ffc207428f98dffe2a14b455731f3dbbec1f.",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Dancing plague carousel, slide for 'why'. Downscaled to long side 2700 px."
   }
 }

@@ -15,12 +15,12 @@ const TOTAL = 6;
 
 // Images (public/img/dancing-plague/). Null until fetched: the slide falls back to a dark card.
 const IMG: Record<string, string | null> = {
-  hook: null,
-  start: null,
-  spread: null,
-  cure: null,
-  end: null,
-  why: null,
+  hook: "img/dancing-plague/hondius-bridge.jpg",
+  start: "img/dancing-plague/strasbourg-1572.jpg",
+  spread: "img/dancing-plague/hondius-epileptics.jpg",
+  cure: "img/dancing-plague/hondius-bagpipers.jpg",
+  end: "img/dancing-plague/saint-vitus-1.jpg",
+  why: "img/dancing-plague/churchyard-dance.jpg",
 };
 
 const Photo: React.FC<{ src: string; pos?: string; dim?: number }> = ({ src, pos = "50% 50%", dim = 0 }) => (
@@ -133,12 +133,12 @@ const Frame: React.FC<{ n: number; children: React.ReactNode; bg?: string }> = (
 
 
 const CREDIT: Record<string, string> = {
-  hook: "Image coming",
-  start: "Image coming",
-  spread: "Image coming",
-  cure: "Image coming",
-  end: "Image coming",
-  why: "Image coming",
+  hook: "Dancers at Molenbeek, 1564 (a later outbreak) · Hondius after Bruegel, 1642 · CC0",
+  start: "Strasbourg, 1572 · Braun & Hogenberg · public domain",
+  spread: "Molenbeek dancers held by helpers · Hondius after Bruegel, 1642 · CC0",
+  cure: "Bagpipers for the dancers, Molenbeek · Hondius after Bruegel, 1642 · CC0",
+  end: "Saint Vitus · Master of Messkirch, about 1535 · public domain",
+  why: "Dancing among the graves · German engraving, about 1600 · public domain",
 };
 
 // A landscape artwork is shown whole in a band (`band` = top offset); otherwise it fills the slide.
@@ -163,7 +163,7 @@ const S1: React.FC = () => (
 // 2. One woman.
 const S2: React.FC = () => (
   <Frame n={2}>
-    <Bg k="start" />
+    <Bg k="start" band={300} />
     <Headline a="It started with" b="one woman." />
     <Body text="Strasbourg, July 1518. A woman started dancing in the street outside her home. She kept going for *days*." bottom={150} size={46} />
     <Small text={CREDIT.start} />
@@ -183,7 +183,7 @@ const S3: React.FC = () => (
 // 4. The cure.
 const S4: React.FC = () => (
   <Frame n={4}>
-    <Bg k="cure" />
+    <Bg k="cure" band={260} />
     <Headline a="The cure made" b="it worse." />
     <Body text="Doctors blamed ‘overheated blood’. The city built stages, paid musicians and brought in *healthy* dancers to keep them going. More people joined." bottom={150} size={46} />
     <Small text={CREDIT.cure} />
@@ -193,7 +193,7 @@ const S4: React.FC = () => (
 // 5. How it ended, and the death-toll caveat.
 const S5: React.FC = () => (
   <Frame n={5}>
-    <Bg k="end" />
+    <Bg k="end" pos="50% 12%" />
     <Headline a="Then came" b="the ban." />
     <Body text="The city banned almost all music and dancing. The worst cases went to a saint's shrine in red shoes. By September it had faded. Later chronicles claim *deaths*; the city's own 1518 records mention none." bottom={150} size={40} />
     <Small text={CREDIT.end} />
@@ -203,7 +203,7 @@ const S5: React.FC = () => (
 // 6. The best explanation, then the open question.
 const S6: React.FC = () => (
   <Frame n={6}>
-    <Bg k="why" dim={0.55} />
+    <Bg k="why" dim={0.5} />
     <Headline a="The leading" b="theory?" />
     <Body text="A historian argues it was mass hysteria, brought on by famine, disease and fear of an *angry saint*." bottom={700} size={44} />
     <div
