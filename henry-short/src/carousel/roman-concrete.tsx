@@ -189,11 +189,11 @@ const Panel: React.FC<{ x: number; step: 1 | 2 | 3 }> = ({ x, step }) => {
 // 1. The hook: a dome with no steel. The answer is held back to slides 3-5.
 const S1: React.FC = () => (
   <Frame n={1}>
-    <Photo src="img/roman-concrete/dome-oculus.jpg" pos="50% 50%" />
-    <Headline a="1,900 years." b="No steel inside." />
+    <Photo src="img/roman-concrete/dome-construction-recreation.jpg" pos="50% 50%" />
+    <Headline a="1,900 years." b="No steel inside." y={420} />
     <Body text="The Pantheon's huge concrete dome was built under the emperor Hadrian, about 1,900 years ago, with no steel inside. What *holds* Roman concrete together?" bottom={150} size={46} />
     <Swipe />
-    <Small left={260} text="The Pantheon, Rome · Photo: Sonse, CC BY 2.0" />
+    <Small left={260} text="Artist's impression (AI): the Pantheon dome being built, about 125 AD" />
   </Frame>
 );
 
