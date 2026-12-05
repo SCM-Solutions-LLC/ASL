@@ -1,11 +1,14 @@
-# DRAFT: How Roman concrete heals itself (carousel, Sat 2026-12-05)
+# DRAFT: Pompeii's unfinished building site (Roman concrete carousel, Sat 2026-12-05)
 
-Draft only. Nothing has been posted or approved. Replaces the moai carousel (no second post on a subject already posted).
+Draft only. Nothing has been posted or approved. Rebuilt 2026-12-05 after Saawan said the 8-slide self-healing version wasn't interesting enough; Saawan picked rebuilding it around the Pompeii building site.
 
-- **Format:** 8 slides, 1080x1350 (4:5), no voice-over. PNGs in `henry-short/out-carousel/roman-concrete/01.png` … `08.png`.
-- **Where:** Instagram carousel, TikTok photo post, Facebook.
-- **Source script:** `script/roman-concrete.txt` (slide text + SOURCES block). Slides: `src/carousel/roman-concrete.tsx`, rendered with `npx remotion still roman-concrete-<n>`.
-- **Structure:** 1 hook: a 1,900-year-old dome with no steel (answer held back) · 2 the clue: white lime lumps, once blamed on poor mixing · 3 diagram: book recipe vs hot mixing · 4 Pompeii building site caught mid-job in 79 AD · 5 diagram: how a crack fills · 6 the lab test in numbers · 7 not the whole story · 8 open question.
+- **Format:** 6 slides, 1080x1350 (4:5), no voice-over. PNGs in `henry-short/out-carousel/roman-concrete/01.png` … `06.png`.
+- **Structure:** 1 hook: a house abandoned mid-rebuild, one pile goes against the famous recipe (answer held back) · 2 what the 2023 dig found (shovel imprint, half-built wall) · 3 Vitruvius' recipe: soak the lime first · 4 the pile: quicklime mixed dry (hot mixing) · 5 why it matters: cracks heal, lab test · 6 open question + the Pantheon.
+- **Images:** slide 1 AI recreation (Qwen-Image-Edit-2511, Apache-2.0) of a photo by RealCarlo, CC BY 2.0, labelled on screen; slide 2 Black Room fresco from the same block (Chappsnet, CC BY-SA 4.0), marked as not the building site; slide 3 Vitruvius engraving (public domain, imagined likeness); slide 6 Pantheon ceiling (Szilas, CC0).
+
+**Fact-check status: the rebuilt text has NOT had an independent fact-check pass yet.** The claim map is at the top of the SOURCES block in `script/roman-concrete.txt`. The round below was for the 8-slide version.
+
+**Slide 1 image flaws:** grey bands in the wall look like modern cement, the spade looks metal and modern, the tuff blocks are too bright, and the "half-built" wall reads as finished. The heaps, blocks and amphorae are illustrative, not the site's real layout.
 
 ## Fact-check
 
@@ -18,7 +21,7 @@ Independent pass (GUARDRAILS A7, fresh agent each round), `factcheck/roman-concr
 3. **Pantheon date is "about 1,900 years".** The only authoritative source reachable was Platner & Ashby (1929: Hadrian's rebuild "after 126"); newer brick-stamp dating says a few years earlier. No exact year is on the slide.
 4. **Sources are partly non-commercial.** Seymour 2023 is CC BY-NC and the 2025 paper is CC BY-NC-ND. The slides only state facts from them (no figures or text copied), which is fine; just don't reuse their figures.
 
-5. **Slide 1 is now an AI recreation (artist's impression), not a photo.** Made by editing a real CC0 interior photo, so the dome, coffers and oculus match the real building. The timber platforms, scaffold and workers are illustrative: the exact scaffolding used for the dome isn't recorded, and many engineers think a timber framework (centering) held up the dome while it set, which the image doesn't show. Labelled on screen as "Artist's impression (AI)".
+5. **Slide 1 is now an AI recreation (artist's impression), not a photo.** Made by editing a real CC0 interior photo, so the dome, coffers and oculus match the real building. The timber centering (the wooden frame under the upper dome), platforms, scaffold and workers are illustrative: how the dome was actually supported isn't recorded, and historians still debate full versus partial centering. The image shows one plausible version, with no vertical props drawn. Labelled on screen as "Artist's impression (AI)".
 
 ## Captions
 
