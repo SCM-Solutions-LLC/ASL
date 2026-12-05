@@ -115,3 +115,31 @@ Keep everything exactly the same except: replace the metal tube scaffold tower o
 - Fixed: the steel scaffold tower is now a rope-lashed timber tower; both ladders are rough wooden ladders; the steel frame behind the right ladder inside the patch is now timber.
 - Still modern: a thin grey steel frame survives just right of the right-ladder patch (about x 890-930, y 1085-1300, behind the right-hand worker). The white pail at bottom left (from v2) is unchanged, as it was outside the patches.
 - Seams: none visible at full size. The new tower's wood is slightly greyer than the orange platform timber, which reads as weathered wood rather than a mismatch.
+
+## v5: timber centering patch on v4 (2026-12-05)
+
+`v5-centering-7.jpg`. `v4-patched-7.jpg` with the unfinished upper dome AI-edited to show timber centering; everything outside the patch is unchanged v4.
+
+| Field | Value |
+|---|---|
+| Model | `Qwen/Qwen-Image-Edit-2511` (Apache-2.0) |
+| Tool | mflux 0.24.0, 8-bit (`-q 8`), 30 steps, guidance 4.0, seed 7 |
+| Base | `v4-patched-7.jpg` |
+| Patch box in v4 (x0, y0, x1, y1) | 144, 0, 956, 428 |
+| Method | Crop, Lanczos upscale to 1456 x 768, edit, Lanczos downscale back, paste with a ~20 px feathered (Gaussian) mask; the top edge is the image border, so it is not feathered |
+| Output | JPEG quality 90, 1088 x 1360 |
+| Generation time | ~1218 s |
+
+### Prompt
+
+```
+Under the unfinished upper part of the concrete dome, add a dense curved timber framework of wooden centering: radiating curved wooden ribs following the curve of the dome, with wooden boards (formwork) on top of them holding up the wet concrete, supported by vertical wooden props. Rough, weathered timber, Roman construction. Keep the coffers, the open oculus with blue sky, the light and everything else the same. No metal.
+```
+
+### Result
+
+- Done: the grey unfinished band is now a ring of radiating curved timber ribs with boards behind them, closing in on the oculus; oculus and sky kept; no metal.
+- Not done: no vertical props are visible; the ribs look like they hang from the dome rather than stand on supports.
+- Changed in passing: the two orange timber ledges at the edge of the band (from v2) are gone, replaced by the new centering; the coffer rows next to the band were slightly redrawn but keep the same pattern.
+- Seams: none visible at full size.
+- Accuracy: timber centering under a Roman concrete dome is plausible, but how the Pantheon dome was actually supported is not recorded and historians disagree (full centering vs. partial or stepped formwork). The rib-and-board layout here is an illustration, not evidence.
