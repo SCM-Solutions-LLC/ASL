@@ -204,20 +204,23 @@ const S1: React.FC = () => (
 // 2. What the dig found.
 const S2: React.FC = () => (
   <Frame n={2}>
-    <PhotoBand src="img/roman-concrete/pompeii-forum.jpg" top={290} />
+    <PhotoBand src="img/roman-concrete/ix10-black-room.jpg" top={300} />
     <Headline a="Frozen" b="mid-shovel." />
     <Body text="Dug up in 2023: a half-built wall, stacked stone blocks, roof tiles sorted for reuse, and a heap of dry mix with a *shovel's imprint* in it. The house was still being fixed after an earthquake 17 years earlier." bottom={150} size={40} />
-    <Small text="Pompeii's Forum and Vesuvius, not the house itself · Photo: Gary Todd, public domain" />
+    <Small text="A painted room in the same city block, not the building site · Photo: Chappsnet, CC BY-SA 4.0" />
   </Frame>
 );
 
 // 3. The book recipe. Flat diagram.
 const S3: React.FC = () => (
   <Frame n={3} bg={COLOR.night}>
+    <Img src={staticFile("img/roman-concrete/vitruvius-portrait.jpg")} style={{ position: "absolute", right: 0, top: 0, height: "100%", width: "62%", objectFit: "cover", objectPosition: "50% 30%", opacity: 0.55 }} />
+    <AbsoluteFill style={{ background: `linear-gradient(90deg, ${COLOR.night} 38%, rgba(15,20,32,0.2) 75%, rgba(15,20,32,0.6))` }} />
+    <AbsoluteFill style={{ background: `linear-gradient(transparent 55%, ${COLOR.night} 85%)` }} />
     <Headline a="The book says:" b="soak it first." />
-    <Row y={400} label="THE BOOK RECIPE (VITRUVIUS)" chips={["Lime + water", "Slaked lime", "+ volcanic ash"]} lit />
+    <Row y={430} label="THE BOOK RECIPE (VITRUVIUS)" chips={["Lime + water", "Slaked lime", "+ volcanic ash"]} lit />
     <Body text="Vitruvius, a Roman engineer whose handbook survives, says to soak the lime in water first, then mix it with *volcanic ash*." bottom={150} size={46} />
-    <Small text="simplified" />
+    <Small text="Diagram simplified · Vitruvius: imagined likeness, 19th-century engraving, public domain" />
   </Frame>
 );
 

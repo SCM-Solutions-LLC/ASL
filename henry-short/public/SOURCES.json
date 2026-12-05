@@ -461,5 +461,17 @@
     "licence": "own-work",
     "ship": true,
     "note": "Slide 1 of the roman-concrete carousel. Speculative reconstruction (artist's impression), labelled on screen as an AI recreation. Construction details (timber centering, platforms, scaffold, workers) are illustrative, not from a source."
+  },
+  "public/img/roman-concrete/vitruvius-portrait.jpg": {
+    "source": "Vitruvio Pollione portrait.jpg, engraving by Jacopo Bernardi after Vincenzo Raggio (19th century), Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Vitruvio_Pollione_portrait.jpg. Licence read from Commons metadata 2026-12-05 (kit_src/roman-concrete-pompeii/LICENCES.md). Original SHA-1 41170d5231001e9477db4692537e6ccfb7f3d777; downscaled copy SHA-1 f9645c784c71e92a940e74245c045b4dd549e30f.",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Slide 3 of the roman-concrete carousel. Imagined likeness (no real portrait of Vitruvius exists); the slide says so."
+  },
+  "public/img/roman-concrete/ix10-black-room.jpg": {
+    "source": "Fresco depicting the meeting of Helen and Alexandros (Paris), Black Room, Pompeii.jpg by Chappsnet (2024-05-02), Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Fresco_depicting_the_meeting_of_Helen_and_Alexandros_(Paris),_Black_Room,_Pompeii.jpg. Licence read from Commons metadata 2026-12-05 (kit_src/roman-concrete-pompeii/LICENCES.md). Original SHA-1 ded5554a32d8e02223ef348440e0dbcb718668bd; downscaled copy SHA-1 42d48eea602491b744e6744716efd04cc40b4f67.",
+    "licence": "cc-by-sa-4.0",
+    "ship": true,
+    "note": "Slide 2 of the roman-concrete carousel: a room in the same block (Regio IX insula 10), not the building site. Credit on screen: \"Photo: Chappsnet, CC BY-SA 4.0\". Shown unaltered apart from scaling and cropping."
   }
 }
