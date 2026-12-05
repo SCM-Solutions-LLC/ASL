@@ -135,8 +135,8 @@ const Frame: React.FC<{ n: number; children: React.ReactNode; bg?: string }> = (
 const CREDIT: Record<string, string> = {
   hook: "Dancers at Molenbeek, 1564 (a later outbreak) · Hondius after Bruegel, 1642 · CC0",
   start: "Strasbourg, 1572 · Braun & Hogenberg · public domain",
-  spread: "Molenbeek dancers held by helpers · Hondius after Bruegel, 1642 · CC0",
-  cure: "Bagpipers for the dancers, Molenbeek · Hondius after Bruegel, 1642 · CC0",
+  spread: "Molenbeek, 1564 (a later outbreak), dancers held by helpers · Hondius after Bruegel, 1642 · CC0",
+  cure: "Bagpipers at Molenbeek, 1564 (a later outbreak) · Hondius after Bruegel, 1642 · CC0",
   end: "Saint Vitus · Master of Messkirch, about 1535 · public domain",
   why: "Dancing among the graves · German engraving, about 1600 · public domain",
 };
@@ -175,7 +175,7 @@ const S3: React.FC = () => (
   <Frame n={3}>
     <Bg k="spread" />
     <Headline a="Then it" b="spread." />
-    <Body text="Within days, more than 30 people had joined her. One family chronicle says it reached *400*. Accounts describe feet bleeding into shoes." bottom={150} size={46} />
+    <Body text="Within days, more than 30 people had joined in. One family chronicle says it reached *400*." bottom={150} size={46} />
     <Small text={CREDIT.spread} />
   </Frame>
 );
@@ -195,7 +195,7 @@ const S5: React.FC = () => (
   <Frame n={5}>
     <Bg k="end" pos="50% 12%" />
     <Headline a="Then came" b="the ban." />
-    <Body text="The city banned almost all music and dancing. The worst cases went to a saint's shrine in red shoes. By September it had faded. Later chronicles claim *deaths*; the city's own 1518 records mention none." bottom={150} size={40} />
+    <Body text="The city banned almost all music and dancing. The worst cases were taken to a saint's shrine and given red shoes. By September it had faded. Later chronicles claim *deaths*; the city's own 1518 records mention none." bottom={150} size={40} />
     <Small text={CREDIT.end} />
   </Frame>
 );
