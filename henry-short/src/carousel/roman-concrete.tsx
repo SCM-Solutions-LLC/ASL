@@ -14,9 +14,9 @@ const W = 1080;
 const H = 1350;
 const TOTAL = 6;
 
-// Slide 1 picture. Swapped for the AI recreation of the site once it is made (kit_src/roman-concrete-pompeii/).
-const SITE_IMG = "img/roman-concrete/pompeii-forum.jpg";
-const SITE_CREDIT = "Pompeii's Forum and Vesuvius, not the house itself · Photo: Gary Todd, public domain";
+// Slide 1 picture: AI recreation of a building site (kit_src/roman-concrete-pompeii/README.md).
+const SITE_IMG = "img/roman-concrete/pompeii-site-recreation.jpg";
+const SITE_CREDIT = "Artist's impression (AI) of a Pompeii building site, 79 AD · from a photo by RealCarlo, CC BY 2.0";
 
 const Photo: React.FC<{ src: string; pos?: string; dim?: number }> = ({ src, pos = "50% 50%", dim = 0 }) => (
   <>
@@ -193,9 +193,10 @@ const Panel: React.FC<{ x: number; step: 1 | 2 | 3 }> = ({ x, step }) => {
 // 1. The hook: a building site abandoned mid-job. What the pile shows is held back to slide 4.
 const S1: React.FC = () => (
   <Frame n={1}>
-    <Photo src={SITE_IMG} pos="50% 50%" />
-    <Headline a="Abandoned" b="mid-job." y={420} />
-    <Body text="In 79 AD, Vesuvius buried a Pompeii house halfway through a rebuild. The builders' piles are still there, and one of them goes against the *famous* Roman recipe." bottom={150} size={46} />
+    <Img src={staticFile(SITE_IMG)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+    <AbsoluteFill style={{ background: "linear-gradient(rgba(0,0,0,0.55) 10%, rgba(0,0,0,0.4) 38%, transparent 52%, transparent 86%, rgba(0,0,0,0.6))" }} />
+    <Headline a="Abandoned" b="mid-job." y={72} />
+    <Body text="In 79 AD, Vesuvius buried a Pompeii house halfway through a rebuild. The builders' piles are still there, and one of them goes against the *famous* Roman recipe." bottom={790} size={42} />
     <Swipe />
     <Small left={260} text={SITE_CREDIT} />
   </Frame>

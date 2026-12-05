@@ -473,5 +473,11 @@
     "licence": "cc-by-sa-4.0",
     "ship": true,
     "note": "Slide 2 of the roman-concrete carousel: a room in the same block (Regio IX insula 10), not the building site. Credit on screen: \"Photo: Chappsnet, CC BY-SA 4.0\". Shown unaltered apart from scaling and cropping."
+  },
+  "public/img/roman-concrete/pompeii-site-recreation.jpg": {
+    "source": "AI recreation made for this channel: Qwen/Qwen-Image-Edit-2511 (Apache-2.0) run locally via mflux 0.24.0, editing kit_src/roman-concrete-pompeii/base-1.jpg (Pompeii; via di Mercurio with Mount Vesuvius, by RealCarlo, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Pompeii;_via_di_Mercurio_with_Mount_Vesuvius_(7495177630).jpg). Settings and prompt in kit_src/roman-concrete-pompeii/README.md. SHA-1 5e6b6dc73cff90f24f0322de2f437ebe9ffb4355.",
+    "licence": "cc-by-2.0",
+    "ship": true,
+    "note": "Slide 1 of the roman-concrete carousel. Adaptation of a CC BY 2.0 photo: credit \"RealCarlo, CC BY 2.0\" and the AI label are on screen. Speculative: heaps, blocks, amphorae and boards are illustrative, not the excavated site's layout."
   }
 }
