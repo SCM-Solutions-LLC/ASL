@@ -457,9 +457,9 @@
     "note": "Downscaled (long side 2700 px) and cropped by the slide. Slide 2 of the roman-concrete carousel (src/carousel/roman-concrete.tsx). Credit shown on screen: \"Photo: Tiia Monto, CC BY 4.0\"."
   },
   "public/img/roman-concrete/dome-construction-recreation.jpg": {
-    "source": "AI recreation made for this channel: Qwen/Qwen-Image-Edit-2511 (Apache-2.0) run locally via mflux 0.24.0, editing the CC0 photo public/img/roman-concrete/dome-ceiling.jpg (Szilas, Wikimedia Commons), then patch edits replacing a metal scaffold tower and ladders with timber. Full settings, seeds and prompts in kit_src/roman-concrete-recreation/README.md (v2 + v4). SHA-1 587509878d6c44938ceade25eeb8dc8c76a45337.",
+    "source": "AI recreation made for this channel: Qwen/Qwen-Image-Edit-2511 (Apache-2.0) run locally via mflux 0.24.0, editing the CC0 photo public/img/roman-concrete/dome-ceiling.jpg (Szilas, Wikimedia Commons), then patch edits replacing a metal scaffold tower and ladders with timber, then a patch edit adding timber centering under the upper dome. Full settings, seeds and prompts in kit_src/roman-concrete-recreation/README.md (v2 + v4 + v5). SHA-1 9840e134c13045dd4e7d3e6f0e79163666bd0012.",
     "licence": "own-work",
     "ship": true,
-    "note": "Slide 1 of the roman-concrete carousel. Speculative reconstruction (artist's impression), labelled on screen as an AI recreation. Construction details (timber platforms, scaffold, workers) are illustrative, not from a source."
+    "note": "Slide 1 of the roman-concrete carousel. Speculative reconstruction (artist's impression), labelled on screen as an AI recreation. Construction details (timber centering, platforms, scaffold, workers) are illustrative, not from a source."
   }
 }

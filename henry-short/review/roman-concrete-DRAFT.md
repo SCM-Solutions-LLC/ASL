@@ -18,7 +18,7 @@ Independent pass (GUARDRAILS A7, fresh agent each round), `factcheck/roman-concr
 3. **Pantheon date is "about 1,900 years".** The only authoritative source reachable was Platner & Ashby (1929: Hadrian's rebuild "after 126"); newer brick-stamp dating says a few years earlier. No exact year is on the slide.
 4. **Sources are partly non-commercial.** Seymour 2023 is CC BY-NC and the 2025 paper is CC BY-NC-ND. The slides only state facts from them (no figures or text copied), which is fine; just don't reuse their figures.
 
-5. **Slide 1 is now an AI recreation (artist's impression), not a photo.** Made by editing a real CC0 interior photo, so the dome, coffers and oculus match the real building. The timber platforms, scaffold and workers are illustrative: the exact scaffolding used for the dome isn't recorded, and many engineers think a timber framework (centering) held up the dome while it set, which the image doesn't show. Labelled on screen as "Artist's impression (AI)".
+5. **Slide 1 is now an AI recreation (artist's impression), not a photo.** Made by editing a real CC0 interior photo, so the dome, coffers and oculus match the real building. The timber centering (the wooden frame under the upper dome), platforms, scaffold and workers are illustrative: how the dome was actually supported isn't recorded, and historians still debate full versus partial centering. The image shows one plausible version, with no vertical props drawn. Labelled on screen as "Artist's impression (AI)".
 
 ## Captions
 
