@@ -1,0 +1,161 @@
+The Pantheon's huge concrete dome was built under the emperor Hadrian, about 1,900 years ago, with no steel inside. What holds Roman concrete together?
+Roman concrete is dotted with small white lumps of lime. Researchers long put them down to things like poor mixing or badly burnt lime.
+A 2023 study argues the lumps are a sign of hot mixing: quicklime mixed straight in with volcanic ash, a reaction that can pass 200 °C in hot spots.
+In 79 AD, Vesuvius buried a building site in Pompeii in the middle of the job. Its dry piles of raw material show quicklime already mixed with volcanic ash, before any water was added.
+The researchers propose that when water gets into a crack, it dissolves lime from the lumps, which re-forms as calcium carbonate and fills the crack.
+In a lab test, water was run through a crack about half a millimetre wide in a modern concrete made with quicklime, Roman-style. Within weeks, the crack filled with new mineral and the flow stopped. A sample made without lime lumps kept letting water through.
+The lumps are not the whole answer: leftover volcanic ash keeps reacting too. And the best-known Roman recipe, by Vitruvius, slakes the lime with water first, so not every builder worked the same way.
+Which building from today will still be standing in 2,000 years?
+---
+SOURCES (for approval — every claim on the slides, with the source behind it)
+
+FORMAT: Carousel for Sat 2026-12-05 (Instagram carousel, TikTok photo post,
+Facebook), 8 slides at 1080x1350, no voice-over. Slug roman-concrete, stills
+roman-concrete-1 ... roman-concrete-8 in src/carousel/roman-concrete.tsx.
+The lines above are the slide body text in order, one line per slide.
+B1: no earlier Huhnestly script covers Roman concrete (read script/*.txt).
+Replaces the moai carousel (Saawan, 2026-12-03: no second post on a subject
+already posted). Source texts are in kit_src/roman-concrete-sources/.
+
+Primary sources:
+- "S23": Seymour, Maragh, Sabatini, Di Tommaso, Weaver, Masic, "Hot mixing:
+  Mechanistic insights into the durability of ancient Roman concrete",
+  Science Advances 9(1), eadd1602, 6 Jan 2023, doi:10.1126/sciadv.add1602.
+  Read in full from the PMC copy (PMC9821858), saved as
+  kit_src/roman-concrete-sources/seymour-2023.md. Licence CC BY-NC (text
+  quoted here for research only; no figure is used on the slides).
+- "V25": Vaserman et al. (last author Masic), "An unfinished Pompeian
+  construction site reveals ancient Roman building technology", Nature
+  Communications, published 9 Dec 2025, article s41467-025-66634-7. Read in
+  full, saved as kit_src/roman-concrete-sources/masic-2025-ncomms.md.
+  Licence CC BY-NC-ND 4.0, so none of its figures is used on the slides.
+- "PA29": Platner & Ashby, A Topographical Dictionary of Ancient Rome
+  (Oxford UP, 1929), entry "Pantheon", University of Chicago (penelope)
+  edition, saved as kit_src/roman-concrete-sources/pantheon.md.
+
+1. Slide 1: "The Pantheon's huge concrete dome was built under the emperor
+   Hadrian, about 1,900 years ago, with no steel inside."
+   PA29: "The restoration by Hadrian carried out after 126 ... was in fact an
+   entirely new construction, for even the foundations of the existing
+   building date from that time"; the drum is "brick-faced concrete, in which
+   numerous brickstamps of the time of Hadrian" appear. Hadrian's building is
+   the one standing. After 126 gives under 1,900 years; later brick-stamp
+   studies put it a few years earlier. "About 1,900 years" covers both, and
+   no exact year is given on the slide (A3). V25 Introduction: "the Pantheon,
+   with its vast, unreinforced concrete dome". "No steel inside" =
+   unreinforced. "Huge" for "vast". Sources differ on the upper dome's
+   make-up: PA29 calls its construction "somewhat uncertain ... probably of
+   horizontal courses of bricks"; V25 (2025, the newer, peer-reviewed
+   source) calls it a "vast, unreinforced concrete dome". The slide follows
+   V25 (A3). The question "What holds Roman concrete
+   together?" is the hook; the answer is held back to slides 3 to 5.
+
+2. Slide 2: "Roman concrete is dotted with small white lumps of lime.
+   Researchers long put them down to things like poor mixing or badly burnt
+   lime."
+   S23 Introduction: "aggregate-scale relict lime clasts, also referred to as
+   remnant lime or lime lumps, are a ubiquitous and conspicuous feature of
+   both architectural and maritime Roman concretes. The presence of these
+   distinctive bright white features has been previously attributed to
+   several scenarios including incomplete or over-burning during the
+   calcining of lime ..., carbonation before concrete preparation ...,
+   incomplete dissolution during setting ..., or insufficient mixing of the
+   mortar". "Badly burnt" = incomplete or over-burning; "things like" marks
+   the list as partial.
+
+3. Slide 3: "A 2023 study argues the lumps are a sign of hot mixing:
+   quicklime mixed straight in with volcanic ash, a reaction that can pass
+   200 °C in hot spots."
+   S23 Abstract: "provide evidence that the Romans employed hot mixing, using
+   quicklime in conjunction with, or instead of, slaked lime, to create an
+   environment where high surface area aggregate-scale lime clasts are
+   retained within the mortar matrix." V25 Introduction: "the 'hot mixing'
+   theory posits that quicklime was mixed directly with pozzolanic materials
+   and water, initiating an exothermic reaction that significantly increased
+   the temperature of the mortar mixture, sometimes exceeding 200 °C in
+   localized 'hot spots'" (citing S23). Pozzolanic material = volcanic ash
+   here (V25: "dry pozzolan"; S23 Discussion: "volcanic ash"). "Argues" keeps
+   it the study's reading. The diagram contrasts this with Vitruvius' order
+   (entry 7).
+
+4. Slide 4: "In 79 AD, Vesuvius buried a building site in Pompeii in the
+   middle of the job. Its dry piles of raw material show quicklime already
+   mixed with volcanic ash, before any water was added."
+   V25 Abstract: "Recent excavations at Pompeii's Regio IX have uncovered an
+   intact ancient construction site ... at the time of the eruption of Mount
+   Vesuvius in 79 CE. Microstructural and chemical analysis of materials
+   collected from previously constructed walls, walls under construction,
+   and adjacent dry, raw material piles show unequivocally how quicklime was
+   pre-mixed with dry pozzolan before adding water". Fig. 1 caption: Domus IX
+   10, 1, "piles of dry pre-mixed materials". "In the middle of the job" =
+   walls under construction. The slide's photo is the Forum of Pompeii with
+   Vesuvius, not the site itself, and its small print says so.
+
+5. Slide 5: "The researchers propose that when water gets into a crack, it
+   dissolves lime from the lumps, which re-forms as calcium carbonate and
+   fills the crack."
+   S23 Discussion: the lime clasts "could thus serve as a source of calcium
+   for ... a pore- and crack-filling 'self-healing' mechanism ... Over time,
+   as cracks and pores form, the intrusion of water causes the dissolution of
+   calcium-based phases in the relict lime clasts ... Another possible
+   pathway is the recrystallization of CaCO3 phases within the pore/crack
+   space." V25 Abstract: "calcium ions originating from the dissolution of
+   lime clasts diffuse and remineralize, producing ... various polymorphs of
+   calcium carbonate (including calcite and aragonite)". "Propose" because
+   S23 frames it as likely ("could"). The 3-step diagram is schematic and
+   says "not to scale".
+
+6. Slide 6: "In a lab test, water was run through a crack about half a
+   millimetre wide in a modern concrete made with quicklime, Roman-style. Within weeks, the crack filled with
+   new mineral and the flow stopped. A sample made without lime lumps kept
+   letting water through."
+   S23 Fig. 5 caption: "the Roman-inspired hot-mixed concrete samples were
+   mechanically fractured and then re-mated (with a gap of 0.5 ± 0.1 mm) ...
+   water flow through the sample over the course of 30 days was documented
+   ... Compared to the lime clast-free control (orange line), after 30 days,
+   water flow through the lime clast-containing sample (blue line) ceased
+   ..., and examination of the cracked surface revealed that it had been
+   completely filled with a newly precipitated mineral phase ..., which was
+   identified as calcite". Results: flow rates "reduced over the course of 1
+   to 3 weeks depending on the crack geometry, to almost zero when the crack
+   was eventually sealed". The test material was not ancient concrete: S23
+   Materials and methods describe a modern mortar (Portland cement, fly ash,
+   sand, water) with quicklime added, which the paper calls
+   "Roman-inspired hot-mixed concrete"; hence "a modern concrete made with
+   quicklime, Roman-style". "Within weeks" covers 1 to 3 weeks; the stat
+   reads "1–3 weeks". The control's line in Fig. 5C keeps flowing (the
+   caption's comparison); MIT News (6 Jan 2023, secondary, not cited on the
+   slide) says the quicklime-free sample "never healed".
+
+7. Slide 7: "The lumps are not the whole answer: leftover volcanic ash keeps
+   reacting too. And the best-known Roman recipe, by Vitruvius, slakes the
+   lime with water first, so not every builder worked the same way."
+   S23 Discussion: "excess pozzolanic material, such as volcanic ash that did
+   not react during the initial setting and curing, ... can now dissolve and
+   react with Ca-rich fluids originating from the lime clasts to form C-A-S-H
+   phases". V25 Introduction: "According to Vitruvius, the production of
+   Roman concrete began with the preparation of lime, which required heating
+   high-purity limestone in kilns to produce quicklime (CaO), which was mixed
+   with water to create slaked lime"; "Although Vitruvius provides detailed
+   descriptions of concrete production, these may only reflect the practices
+   of the late Republic, and should not be assumed to be exhaustive or
+   temporally universal"; hot mixing "and the historical usage of quicklime
+   depart from Vitruvius' descriptions and suggest alternative or
+   complementary methods may have been in use in 79 CE". "Not every builder
+   worked the same way" is the narrow reading of "alternative or
+   complementary methods".
+
+8. Slide 8: "Which building from today will still be standing in 2,000
+   years?" An open question, not a claim.
+
+Pictures (A6), all real photos from Wikimedia Commons, credited on screen
+and declared in public/SOURCES.json (originals and LICENCES.md in
+kit_src/roman-concrete-photos/): slide 1 the Pantheon dome from below
+(Sonse, CC BY 2.0); slide 2 a museum piece of Roman concrete (Tiia Monto,
+CC BY 4.0), with no label pointing at a lump; its small print says the lime
+lumps are not visible in this photo (the pale round pieces are pebbles), and
+the headline asks a question instead of naming the lumps; slide 4 the Forum of Pompeii with Vesuvius
+(Gary Todd, public domain), marked as not the construction site; slide 7
+the Pantheon from the piazza (Warren LeMay, CC0); slide 8 the dome again
+(Szilas, CC0). Slides 3, 5 and 6 are flat diagrams; slide 5 says "not to
+scale".

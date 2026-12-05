@@ -1,0 +1,271 @@
+{
+  "script": "script/roman-concrete.txt",
+  "sha256": "2eb835b6553063c978a4ac0a4f1c6f0415b21ffbf18afeea85fa57765ba6003e",
+  "checked": "2026-12-04",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "The Pantheon's dome was built under the emperor Hadrian",
+      "where": "on-screen: slide 1 body",
+      "verdict": "confirmed",
+      "source_checked": "Platner & Ashby 1929, 'Pantheon' (kit_src/roman-concrete-sources/pantheon.md)",
+      "note": "PA29: Hadrian's restoration 'carried out after 126 ... was in fact an entirely new construction, for even the foundations of the existing building date from that time'; drum has 'numerous brickstamps of the time of Hadrian'. Antoninus Pius' work 'may refer only to the completion of Hadrian's building', so 'built under Hadrian' holds."
+    },
+    {
+      "n": 2,
+      "claim": "About 1,900 years ago (headline '1,900 years.')",
+      "where": "on-screen: slide 1 body and headline",
+      "verdict": "confirmed",
+      "source_checked": "Platner & Ashby 1929, 'Pantheon' (kit_src/roman-concrete-sources/pantheon.md)",
+      "note": "After 126 AD gives just under 1,900 years from 2026; earlier Hadrianic brick-stamp dates give slightly over. 'About' covers both; the headline is the same rounded age."
+    },
+    {
+      "n": 3,
+      "claim": "The dome is a huge concrete dome",
+      "where": "on-screen: slide 1 body",
+      "verdict": "confirmed",
+      "source_checked": "Vaserman et al. 2025, Nat. Commun. 16, 10847 (kit_src/roman-concrete-sources/masic-2025-ncomms.md); Platner & Ashby 1929, 'Pantheon' (kit_src/roman-concrete-sources/pantheon.md)",
+      "note": "V25 Introduction: 'the Pantheon, with its vast, unreinforced concrete dome'. Disagreement: PA29 (1929) says the upper portion's construction is 'somewhat uncertain ... probably of horizontal courses of bricks' (walls are brick-faced concrete, pumice in the core). The script follows the newer peer-reviewed source and records the disagreement in SOURCES entry 1, as A3 asks. 'Huge' = 'vast'."
+    },
+    {
+      "n": 4,
+      "claim": "No steel inside the dome (headline 'No steel inside.')",
+      "where": "on-screen: slide 1 headline and body",
+      "verdict": "confirmed",
+      "source_checked": "Vaserman et al. 2025, Nat. Commun. 16, 10847 (kit_src/roman-concrete-sources/masic-2025-ncomms.md)",
+      "note": "'unreinforced concrete dome' = no steel reinforcement."
+    },
+    {
+      "n": 5,
+      "claim": "Hook as left with a viewer who swipes at 2 s: the Pantheon's dome is about 1,900 years old, has no steel, and Roman concrete is unusually durable",
+      "where": "on-screen: slide 1 headline + dome photo + question (A4)",
+      "verdict": "confirmed",
+      "source_checked": "Vaserman et al. 2025, Nat. Commun. 16, 10847 (kit_src/roman-concrete-sources/masic-2025-ncomms.md); Platner & Ashby 1929, 'Pantheon' (kit_src/roman-concrete-sources/pantheon.md)",
+      "note": "True as stated; nothing false is left with an early swiper. 'What holds Roman concrete together?' is a question, not a claim. Minor framing note (not a fix): the carousel's answer is about durability/crack healing rather than the binder itself (the binder is the lime-pozzolan reaction product, which slide 7 touches); 'What makes Roman concrete last?' would match the answer more exactly."
+    },
+    {
+      "n": 6,
+      "claim": "Slide 1 photo is the Pantheon dome; credit 'The Pantheon, Rome · Photo: Sonse, CC BY 2.0'",
+      "where": "on-screen: slide 1 photo and small print (A6)",
+      "verdict": "confirmed",
+      "source_checked": "kit_src/roman-concrete-photos/LICENCES.md + public/SOURCES.json (Commons metadata read 2026-12-03); rendered slide",
+      "note": "Commons file 'Oculus, Dome, Pantheon (31565206097).jpg', author Sonse, CC BY 2.0; rendered image shows the coffered dome and oculus, recognisably the Pantheon."
+    },
+    {
+      "n": 7,
+      "claim": "Roman concrete is dotted with small white lumps of lime",
+      "where": "on-screen: slide 2 body",
+      "verdict": "confirmed",
+      "source_checked": "Seymour et al. 2023, Sci. Adv. 9 eadd1602 (kit_src/roman-concrete-sources/seymour-2023.md, PMC9821858); Vaserman et al. 2025, Nat. Commun. 16, 10847 (kit_src/roman-concrete-sources/masic-2025-ncomms.md)",
+      "note": "S23 Introduction: relict lime clasts ('remnant lime or lime lumps') are 'a ubiquitous and conspicuous feature of both architectural and maritime Roman concretes', 'distinctive bright white features'. V25: lime clasts 'ranging from 0.2 to over 1 mm', supporting 'small'."
+    },
+    {
+      "n": 8,
+      "claim": "Researchers long put them down to things like poor mixing or badly burnt lime",
+      "where": "on-screen: slide 2 body",
+      "verdict": "confirmed",
+      "source_checked": "Seymour et al. 2023, Sci. Adv. 9 eadd1602 (kit_src/roman-concrete-sources/seymour-2023.md, PMC9821858)",
+      "note": "S23: 'previously attributed to several scenarios including incomplete or over-burning during the calcining of lime ..., carbonation before concrete preparation ..., incomplete dissolution during setting ..., or insufficient mixing of the mortar'. 'Badly burnt' = incomplete or over-burning; 'things like' marks the list as partial; 'long' is a mild gloss on 'previously'."
+    },
+    {
+      "n": 9,
+      "claim": "Headline 'What's inside Roman concrete?' over a photo of Roman concrete, with 'white lumps' highlighted in the body",
+      "where": "on-screen: slide 2 headline + photo + small print (A6)",
+      "verdict": "confirmed",
+      "source_checked": "kit_src/roman-concrete-photos/LICENCES.md + public/SOURCES.json (Commons metadata read 2026-12-03); rendered slide",
+      "note": "LICENCES.md: 'No clear white lime clasts' in this photo; the rendered slide shows pale round pebbles. The headline is a question, and the small print says 'its lime lumps aren't visible here', so the photo is not presented as showing the lumps. 'Its lime lumps' is an inference from S23's 'ubiquitous', acceptable."
+    },
+    {
+      "n": 10,
+      "claim": "Slide 2 photo is a piece of Roman concrete; credit 'Photo: Tiia Monto, CC BY 4.0'",
+      "where": "on-screen: slide 2 small print",
+      "verdict": "confirmed",
+      "source_checked": "kit_src/roman-concrete-photos/LICENCES.md + public/SOURCES.json (Commons metadata read 2026-12-03); rendered slide",
+      "note": "Commons file 'Roman concrete.jpg', Tiia Monto, CC BY 4.0, described as a museum piece of Roman concrete. Identity rests on the Commons description (as for all photo captions); nothing in the image contradicts it."
+    },
+    {
+      "n": 11,
+      "claim": "A 2023 study argues the lumps are a sign of hot mixing (headline 'Mixed hot.')",
+      "where": "on-screen: slide 3 body and headline",
+      "verdict": "confirmed",
+      "source_checked": "Seymour et al. 2023, Sci. Adv. 9 eadd1602 (kit_src/roman-concrete-sources/seymour-2023.md, PMC9821858)",
+      "note": "S23 Abstract: evidence 'that the Romans employed hot mixing, using quicklime in conjunction with, or instead of, slaked lime, to create an environment where high surface area aggregate-scale lime clasts are retained'. 'Argues' keeps it the study's reading; 2023 correct (6 Jan 2023)."
+    },
+    {
+      "n": 12,
+      "claim": "Hot mixing = quicklime mixed straight in with volcanic ash",
+      "where": "on-screen: slide 3 body",
+      "verdict": "confirmed",
+      "source_checked": "Seymour et al. 2023, Sci. Adv. 9 eadd1602 (kit_src/roman-concrete-sources/seymour-2023.md, PMC9821858); Vaserman et al. 2025, Nat. Commun. 16, 10847 (kit_src/roman-concrete-sources/masic-2025-ncomms.md)",
+      "note": "S23 Introduction: lime 'hydrated using water (slaking) or added directly (hot mixing) ... then mixed with volcanic ash'. V25: hot mixing 'posits that quicklime was mixed directly with pozzolanic materials and water'."
+    },
+    {
+      "n": 13,
+      "claim": "The reaction can pass 200 °C in hot spots (chip 'Over 200 °C in hot spots')",
+      "where": "on-screen: slide 3 body and diagram chip",
+      "verdict": "confirmed",
+      "source_checked": "Seymour et al. 2023, Sci. Adv. 9 eadd1602 (kit_src/roman-concrete-sources/seymour-2023.md, PMC9821858); Vaserman et al. 2025, Nat. Commun. 16, 10847 (kit_src/roman-concrete-sources/masic-2025-ncomms.md)",
+      "note": "S23 Discussion: rise 'approximately 55° to 60°C over ambient ..., with a presence of hot spots characterized by temperatures exceeding 200°C'. V25: 'sometimes exceeding 200 °C in localized hot spots'. Chip is qualified by 'in hot spots'; slide marked 'simplified'."
+    },
+    {
+      "n": 14,
+      "claim": "Diagram row HOT MIXING: 'Quicklime + dry ash -> + water -> Over 200 °C in hot spots'",
+      "where": "on-screen: slide 3 diagram",
+      "verdict": "confirmed",
+      "source_checked": "Vaserman et al. 2025, Nat. Commun. 16, 10847 (kit_src/roman-concrete-sources/masic-2025-ncomms.md)",
+      "note": "V25 Abstract: quicklime 'pre-mixed with dry pozzolan before adding water'; Fig. 7A 'dry, pre-mixed pile of pozzolan and quicklime', 7C water then added. Order matches."
+    },
+    {
+      "n": 15,
+      "claim": "Diagram row 'THE BOOK RECIPE (VITRUVIUS)': 'Lime + water -> Slaked lime -> + volcanic ash'",
+      "where": "on-screen: slide 3 diagram",
+      "verdict": "confirmed",
+      "source_checked": "Vaserman et al. 2025, Nat. Commun. 16, 10847 (kit_src/roman-concrete-sources/masic-2025-ncomms.md)",
+      "note": "V25 Introduction: per Vitruvius quicklime 'was mixed with water to create slaked lime', which 'served as the primary binder and was combined with pozzolanic components ... (including ... volcanic ash)'. 'Lime + water' for quicklime + water is within the on-screen 'simplified' label."
+    },
+    {
+      "n": 16,
+      "claim": "In 79 AD Vesuvius buried a building site in Pompeii in the middle of the job (headline 'Caught mid-job.')",
+      "where": "on-screen: slide 4 body and headline",
+      "verdict": "confirmed",
+      "source_checked": "Vaserman et al. 2025, Nat. Commun. 16, 10847 (kit_src/roman-concrete-sources/masic-2025-ncomms.md)",
+      "note": "V25 Abstract: Regio IX excavations 'uncovered an intact ancient construction site' active 'at the time of the eruption of Mount Vesuvius in 79 CE'; samples from 'walls under construction'; W1 'a newly constructed wall that was being built in 79 CE'."
+    },
+    {
+      "n": 17,
+      "claim": "Its dry piles of raw material show quicklime already mixed with volcanic ash before any water was added",
+      "where": "on-screen: slide 4 body",
+      "verdict": "confirmed",
+      "source_checked": "Vaserman et al. 2025, Nat. Commun. 16, 10847 (kit_src/roman-concrete-sources/masic-2025-ncomms.md)",
+      "note": "V25 Abstract: 'adjacent dry, raw material piles show unequivocally how quicklime was pre-mixed with dry pozzolan before adding water'; Fig. 1 'piles of dry pre-mixed materials'. The PM pile's aggregate is volcanic (pumices and lithics, V25 Results), so 'volcanic ash' for pozzolan is fair."
+    },
+    {
+      "n": 18,
+      "claim": "Slide 4 photo is Pompeii's Forum and Vesuvius, not the building site; credit 'Photo: Gary Todd, public domain'",
+      "where": "on-screen: slide 4 photo and small print (A6)",
+      "verdict": "confirmed",
+      "source_checked": "kit_src/roman-concrete-photos/LICENCES.md + public/SOURCES.json (Commons metadata read 2026-12-03); rendered slide",
+      "note": "Commons 'Pompeii Ruins Forum (City Business Center) & Mt. Vesuvius (48440863097).jpg', Gary Todd, public domain. The small print stops the photo implying it shows the site."
+    },
+    {
+      "n": 19,
+      "claim": "The researchers propose that water in a crack dissolves lime from the lumps (diagram '1. Water gets in', '2. Lime dissolves')",
+      "where": "on-screen: slide 5 body and diagram",
+      "verdict": "confirmed",
+      "source_checked": "Seymour et al. 2023, Sci. Adv. 9 eadd1602 (kit_src/roman-concrete-sources/seymour-2023.md, PMC9821858)",
+      "note": "S23 Discussion: clasts 'could thus serve as a source of calcium for ... a pore- and crack-filling self-healing mechanism ... as cracks and pores form, the intrusion of water causes the dissolution of calcium-based phases in the relict lime clasts'. Hedged in the source, matched by 'propose'. Headline 'When it cracks.' fine."
+    },
+    {
+      "n": 20,
+      "claim": "...which re-forms as calcium carbonate and fills the crack (diagram '3. Carbonate fills it')",
+      "where": "on-screen: slide 5 body and diagram",
+      "verdict": "confirmed",
+      "source_checked": "Seymour et al. 2023, Sci. Adv. 9 eadd1602 (kit_src/roman-concrete-sources/seymour-2023.md, PMC9821858); Vaserman et al. 2025, Nat. Commun. 16, 10847 (kit_src/roman-concrete-sources/masic-2025-ncomms.md)",
+      "note": "S23: 'recrystallization of CaCO3 phases within the pore/crack space'; clasts 'release Ca2+ into a highly alkaline solution that readily carbonates and seals the crack'. V25: dissolved clast calcium 'recrystallizes in the form of various polymorphs of calcium carbonate within cracks and pores'. S23's C-A-S-H pathway is covered by slide 7."
+    },
+    {
+      "n": 21,
+      "claim": "Slide 5 diagram is schematic",
+      "where": "on-screen: slide 5 small print 'schematic, not to scale' (A6)",
+      "verdict": "confirmed",
+      "source_checked": "GUARDRAILS A6; rendered slide",
+      "note": "Non-to-scale visual says so on screen; panels (lump by the crack shrinks, crack fills pale) match the text."
+    },
+    {
+      "n": 22,
+      "claim": "Lab test: water run through a crack about 0.5 mm wide (stat '0.5 mm')",
+      "where": "on-screen: slide 6 body and stat",
+      "verdict": "confirmed",
+      "source_checked": "Seymour et al. 2023, Sci. Adv. 9 eadd1602 (kit_src/roman-concrete-sources/seymour-2023.md, PMC9821858)",
+      "note": "S23 Fig. 5 caption: samples fractured and re-mated 'with a gap of 0.5 ± 0.1 mm', water flow over 30 days."
+    },
+    {
+      "n": 23,
+      "claim": "The test material was a modern concrete made with quicklime, Roman-style (stat 'crack in a modern test mix')",
+      "where": "on-screen: slide 6 body and stat",
+      "verdict": "confirmed",
+      "source_checked": "Seymour et al. 2023, Sci. Adv. 9 eadd1602 (kit_src/roman-concrete-sources/seymour-2023.md, PMC9821858)",
+      "note": "S23 Methods: Mix 1 = OPC, fly ash, sand and water (1:0.2:2:1) with 7.5-15 mass % quicklime, used for the self-healing tests; the caption calls it 'Roman-inspired hot-mixed concrete'. Wording is accurate and does not suggest ancient concrete was tested."
+    },
+    {
+      "n": 24,
+      "claim": "Within weeks (stat '1–3 wks until the flow stopped') the crack filled with new mineral and the flow stopped (headline 'The test: it sealed.')",
+      "where": "on-screen: slide 6 body, stat and headline",
+      "verdict": "confirmed",
+      "source_checked": "Seymour et al. 2023, Sci. Adv. 9 eadd1602 (kit_src/roman-concrete-sources/seymour-2023.md, PMC9821858)",
+      "note": "S23 Results: flow rates 'reduced over the course of 1 to 3 weeks depending on the crack geometry, to almost zero when the crack was eventually sealed'; caption: crack 'completely filled with a newly precipitated mineral phase', identified as calcite."
+    },
+    {
+      "n": 25,
+      "claim": "A sample made without lime lumps kept letting water through (stat 'No lumps kept leaking')",
+      "where": "on-screen: slide 6 body and stat",
+      "verdict": "confirmed",
+      "source_checked": "Seymour et al. 2023, Sci. Adv. 9 eadd1602 (kit_src/roman-concrete-sources/seymour-2023.md, PMC9821858)",
+      "note": "S23 Fig. 5 caption: 'Compared to the lime clast-free control (orange line), after 30 days, water flow through the lime clast-containing sample (blue line) ceased'; Results: controls were run in the same flow circuit. The contrast states the control did not cease. Fig. 5C image itself could not be viewed (cdn.ncbi.nlm.nih.gov, europepmc.org and science.org blocked from this machine), so this rests on the caption text, which is unambiguous enough."
+    },
+    {
+      "n": 26,
+      "claim": "Small print 'Seymour et al., Science Advances 2023'",
+      "where": "on-screen: slide 6 small print",
+      "verdict": "confirmed",
+      "source_checked": "Seymour et al. 2023, Sci. Adv. 9 eadd1602 (kit_src/roman-concrete-sources/seymour-2023.md, PMC9821858)",
+      "note": "First author Linda M. Seymour; Sci. Adv. 9(1) eadd1602, 6 Jan 2023. Correct."
+    },
+    {
+      "n": 27,
+      "claim": "The lumps are not the whole answer: leftover volcanic ash keeps reacting too (headline 'Not the whole story.')",
+      "where": "on-screen: slide 7 body and headline",
+      "verdict": "confirmed",
+      "source_checked": "Seymour et al. 2023, Sci. Adv. 9 eadd1602 (kit_src/roman-concrete-sources/seymour-2023.md, PMC9821858); Vaserman et al. 2025, Nat. Commun. 16, 10847 (kit_src/roman-concrete-sources/masic-2025-ncomms.md)",
+      "note": "S23: 'excess pozzolanic material, such as volcanic ash that did not react during the initial setting and curing, ... can now dissolve and react' (with Ca from the clasts) to form C-A-S-H. V25 Introduction: 'sustained post-pozzolanic reactivity of volcanic aggregates, which may continue over centuries, has been proposed to significantly contribute to the exceptional durability'; V25 Results: reaction rims 'indicative of active pozzolanic/post-pozzolanic reactions'. Optional: SOURCES entry 7 could add the V25 'post-pozzolanic reactivity' line, which supports 'not the whole answer' more directly than the S23 quote."
+    },
+    {
+      "n": 28,
+      "claim": "The best-known Roman recipe, by Vitruvius, slakes the lime with water first",
+      "where": "on-screen: slide 7 body",
+      "verdict": "confirmed",
+      "source_checked": "Vaserman et al. 2025, Nat. Commun. 16, 10847 (kit_src/roman-concrete-sources/masic-2025-ncomms.md)",
+      "note": "V25: Vitruvius and Pliny are 'the key historical sources'; per Vitruvius quicklime 'was mixed with water to create slaked lime'; hot mixing 'appears to contradict the traditionally accepted interpretations of Vitruvius' writings' (supports 'best-known')."
+    },
+    {
+      "n": 29,
+      "claim": "So not every builder worked the same way",
+      "where": "on-screen: slide 7 body",
+      "verdict": "confirmed",
+      "source_checked": "Vaserman et al. 2025, Nat. Commun. 16, 10847 (kit_src/roman-concrete-sources/masic-2025-ncomms.md)",
+      "note": "V25: Vitruvius' descriptions 'may only reflect the practices of the late Republic, and should not be assumed to be exhaustive or temporally universal'; hot mixing 'depart[s] from Vitruvius' descriptions and suggest[s] alternative or complementary methods may have been in use in 79 CE'. Narrow reading."
+    },
+    {
+      "n": 30,
+      "claim": "Slide 7 photo is the Pantheon; credit 'The Pantheon, Rome · Photo: Warren LeMay, CC0'",
+      "where": "on-screen: slide 7 photo and small print",
+      "verdict": "confirmed",
+      "source_checked": "kit_src/roman-concrete-photos/LICENCES.md + public/SOURCES.json (Commons metadata read 2026-12-03); rendered slide; Platner & Ashby 1929, 'Pantheon' (kit_src/roman-concrete-sources/pantheon.md)",
+      "note": "Commons 'Pantheon, Roma, LZ, IT.jpg', Warren LeMay, CC0. The visible 'M AGRIPPA L F COS TERTIVM FECIT' does not contradict slide 1: PA29 says the inscription 'was probably placed by Hadrian'."
+    },
+    {
+      "n": 31,
+      "claim": "Which building from today will still be standing in 2,000 years?",
+      "where": "on-screen: slide 8",
+      "verdict": "confirmed",
+      "source_checked": "n/a",
+      "note": "Open question, not a factual claim; it does not assert the Pantheon is 2,000 years old."
+    },
+    {
+      "n": 32,
+      "claim": "Slide 8 photo is the Pantheon dome; credit 'The Pantheon, Rome · Photo: Szilas, CC0'",
+      "where": "on-screen: slide 8 photo and small print",
+      "verdict": "confirmed",
+      "source_checked": "kit_src/roman-concrete-photos/LICENCES.md + public/SOURCES.json (Commons metadata read 2026-12-03); rendered slide",
+      "note": "Commons 'Pantheon, Rome, ceiling, 2013-03-07.jpg', Szilas, CC0."
+    },
+    {
+      "n": 33,
+      "claim": "Implied by Pantheon photos on slides 1, 7, 8 framing the lime-lump story: the Pantheon is Roman concrete like that studied",
+      "where": "on-screen: slides 1/7/8 pictures (A6)",
+      "verdict": "confirmed",
+      "source_checked": "Vaserman et al. 2025, Nat. Commun. 16, 10847 (kit_src/roman-concrete-sources/masic-2025-ncomms.md); Seymour et al. 2023, Sci. Adv. 9 eadd1602 (kit_src/roman-concrete-sources/seymour-2023.md, PMC9821858)",
+      "note": "V25 names the Pantheon's dome as Roman concrete. The slides never say the Pantheon was hot-mixed or contains lime clasts (S23 studied Privernum mortars, V25 Pompeii), and slide 7 says builders differed. Acceptable."
+    }
+  ]
+}
