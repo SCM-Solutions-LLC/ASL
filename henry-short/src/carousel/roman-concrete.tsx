@@ -194,9 +194,9 @@ const Panel: React.FC<{ x: number; step: 1 | 2 | 3 }> = ({ x, step }) => {
 const S1: React.FC = () => (
   <Frame n={1}>
     <Img src={staticFile(SITE_IMG)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
-    <AbsoluteFill style={{ background: "linear-gradient(rgba(0,0,0,0.55) 10%, rgba(0,0,0,0.4) 38%, transparent 52%, transparent 86%, rgba(0,0,0,0.6))" }} />
-    <Headline a="Abandoned" b="mid-job." y={72} />
-    <Body text="In 79 AD, Vesuvius buried a Pompeii house halfway through a rebuild. The builders' piles are still there, and one of them goes against the *famous* Roman recipe." bottom={790} size={42} />
+    <AbsoluteFill style={{ background: "linear-gradient(rgba(0,0,0,0.55) 10%, rgba(0,0,0,0.45) 46%, transparent 58%, transparent 86%, rgba(0,0,0,0.6))" }} />
+    <Headline a="A volcano froze a Roman job site." b="One pile broke the rulebook." y={72} />
+    <Body text="Scientists say it shows how Roman concrete was *really* made." bottom={690} size={46} />
     <Swipe />
     <Small left={260} text={SITE_CREDIT} />
   </Frame>
