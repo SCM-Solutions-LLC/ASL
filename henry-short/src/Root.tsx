@@ -51,7 +51,7 @@ export const RemotionRoot: React.FC = () => (
       />
     ))}
     {THUMBS.map((t) => (
-      <Still key={t.id} id={t.id} component={t.component} width={1080} height={1920} />
+      <Still key={t.id} id={t.id} component={t.component} width={t.width ?? 1080} height={t.height ?? 1920} />
     ))}
     {/* The Huhnestly brand furniture on one frame per format: src/brand, docs/brand.md. */}
     {BRAND_STILLS.map((b) => (

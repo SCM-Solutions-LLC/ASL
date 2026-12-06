@@ -358,7 +358,42 @@ const VoyagerCover: React.FC = () => {
   );
 };
 
-export const THUMBS = [
+
+// Tunguska: Kulik's photo of the felled forest (which the short opens on), framed small because the
+// only copy we have is 684 px wide. The hook holds back the answer: it asks where the crater is.
+const TunguskaPhoto: React.FC<{ w: number; h: number; left: number; top: number }> = ({ w, h, left, top }) => (
+  <div style={{ position: "absolute", left, top, width: w, height: h, overflow: "hidden", boxShadow: "0 20px 60px rgba(0,0,0,0.8)", border: "6px solid #f4efe4" }}>
+    <Img src={staticFile("img/tunguska/kulik-felled-trees.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "sepia(0.55) contrast(1.1)" }} />
+  </div>
+);
+const TunguskaCover: React.FC = () => (
+  <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 60% at 50% 50%, #3a2a1c, #0c0a08)", overflow: "hidden" }}>
+    <div style={{ ...word(62, "#e9dcc2"), top: 300, letterSpacing: "0.08em" }}>SIBERIA, 1908</div>
+    <div style={{ ...word(112), top: 380, whiteSpace: "nowrap" }}>MILLIONS OF</div>
+    <div style={{ ...word(112), top: 492, whiteSpace: "nowrap" }}>TREES DOWN</div>
+    <TunguskaPhoto w={1000} h={665} left={40} top={650} />
+    <div style={{ position: "absolute", left: 0, right: 0, top: 1360, display: "flex", justifyContent: "center" }}>
+      <div style={{ background: "#f9d23c", color: "#121212", fontFamily: CAPTION, fontWeight: 900, fontSize: 104, padding: "10px 34px", lineHeight: 1.05, textAlign: "center" }}>
+        WHERE&apos;S THE
+        <br />
+        CRATER?
+      </div>
+    </div>
+    <div style={{ ...word(30, "#bbb"), top: 1610, letterSpacing: "0.04em", textTransform: "none" }}>Photo: Leonid Kulik expedition, 1920s</div>
+  </AbsoluteFill>
+);
+const TunguskaYouTube: React.FC = () => (
+  <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 70% at 30% 50%, #3a2a1c, #0c0a08)", overflow: "hidden" }}>
+    <TunguskaPhoto w={700} h={466} left={30} top={127} />
+    <div style={{ position: "absolute", left: 760, right: 30, top: 120, fontFamily: CAPTION, fontWeight: 900, color: "#fff", textShadow: SHADOW, lineHeight: 1.02 }}>
+      <div style={{ fontSize: 38, color: "#e9dcc2", letterSpacing: "0.06em" }}>SIBERIA, 1908</div>
+      <div style={{ fontSize: 70, marginTop: 14 }}>MILLIONS OF TREES DOWN</div>
+      <div style={{ display: "inline-block", marginTop: 26, background: "#f9d23c", color: "#121212", textShadow: "none", fontSize: 66, padding: "6px 18px" }}>WHERE&apos;S THE CRATER?</div>
+    </div>
+  </AbsoluteFill>
+);
+
+export const THUMBS: { id: string; component: React.FC; width?: number; height?: number }[] = [
   { id: "thumb-altar-stone", component: AltarStone },
   { id: "thumb-deepest-hole-long", component: DeepestHole },
   { id: "thumb-age-of-sunlight-long", component: NeutrinosSun },
@@ -366,4 +401,6 @@ export const THUMBS = [
   { id: "thumb-cleopatra-pyramid", component: CleopatraPyramid },
   { id: "thumb-betelgeuse", component: BetelgeuseCover },
   { id: "thumb-voyager-light-day", component: VoyagerCover },
+  { id: "thumb-tunguska", component: TunguskaCover },
+  { id: "thumb-tunguska-youtube", component: TunguskaYouTube, width: 1280, height: 720 },
 ];
