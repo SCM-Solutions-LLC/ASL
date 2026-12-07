@@ -63,3 +63,13 @@ Did it blow up in mid-air, or skim past Earth and fly away?
 4. **Sources not read directly** (still blocked from the cloud on Dec 7, even after the allow-list update): the published MNRAS page (OUP refuses cloud requests; read the authors' arXiv copy instead), Boslough and Bruno's full text (nature.com needs idp.nature.com for its login cookie), and the Lake Cheko papers by Collins et al. (2008, Wiley) and Rogozin et al. (2017). That is why the lake line only says "Other scientists dispute it".
 5. **Length is 100 s**, longer than most of your shorts. Every beat earns its place, but the Europe-sky line (0:20 to 0:25) is the easiest cut if you want it tighter.
 6. The 16:9 cut (`tunguska-CaseWide`) builds but was not reviewed frame by frame.
+
+## Owner check: eyewitness quote (2026-12-07, 3:47 PM ET)
+Saawan opened the Wayback Machine copy of Science@NASA, "The Tunguska Event--100 Years Later"
+(30 June 2008, ed. Dr. Tony Phillips; web.archive.org capture of 2 Jul 2008) and pasted its text.
+It prints, word for word: "Suddenly in the north sky… the sky was split in two, and high above the
+forest the whole northern part of the sky appeared covered with fire…", the account of "the man
+based at the Vanara trading post", gathered by "Kulik's expeditions". The same page opens with "a
+trading post at Vanavara in Siberia", which supports the card's spelling. The cloud fact-checker
+cannot reach web.archive.org, so factcheck/tunguska.json still lists claims 4-6 as unverified. The
+owner's read is recorded here; the report itself is not edited.
