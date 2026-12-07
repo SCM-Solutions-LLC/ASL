@@ -485,11 +485,5 @@
   "licence": "apache-2.0",
   "ship": true,
   "note": "Read of script/tunguska.txt. Qwen3-TTS Base is Apache-2.0 per its model card; the cloned reference is itself synthetic (designed from a text description), not a real person (GUARDRAILS D3). Time-stretched with librosa (no pitch change)."
- },
- "public/img/tunguska/thumb-3d-burst-*.jpg": {
-  "source": "Frame 60 of this project's own Tunguska short (tunguska-Case / tunguska-CaseWide), rendered with Remotion + three.js",
-  "licence": "own-work",
-  "ship": true,
-  "note": "3D illustration (fireball and flash over the forest), used as the thumbnail and cover background."
  }
 }

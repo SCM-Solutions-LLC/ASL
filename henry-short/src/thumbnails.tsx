@@ -1,9 +1,10 @@
 import React from "react";
-import { AbsoluteFill, Img, staticFile } from "remotion";
+import { AbsoluteFill, Img, getInputProps, staticFile, useVideoConfig } from "remotion";
 import { CAPTION } from "./fonts";
 import { useLayout } from "./layout";
 import { GRS, Planet } from "./shorts/great-red-spot/planet";
 import { ThreeOrbit, companionOnScreen } from "./shorts/betelgeuse/three";
+import { BURST_Y, Diorama, toScreen, type V3 } from "./shorts/tunguska/three";
 
 // Custom 9:16 thumbnails for the uploaded shorts, rendered with `npx remotion still thumb-<slug> --scale=2`
 // (2160x3840, YouTube's recommended Shorts size). Every picture is one the short already ships and
@@ -359,36 +360,48 @@ const VoyagerCover: React.FC = () => {
 };
 
 
-// Tunguska: the short's own 3D opening (the fireball and flash over the forest), as Saawan asked for a
-// dramatic opening picture. The hook holds back the answer and stays literally true: it asks what it
-// was and where the crater is, it does not say an asteroid exploded.
+// Tunguska: one 3D frame made for the thumbnail. Seen from high up so the radial fall of the forest reads
+// at a glance, with the burst still glowing above the centre and the shock front knocking the outer trees
+// down. The hook holds back the answer and stays literally true: it asks where the crater is.
+const TunguskaArt: React.FC<{ pos: V3; look: V3; fov: number; burst?: number }> = ({ pos, look, fov, burst = 1 }) => {
+  const { width: W, height: H } = useVideoConfig();
+  const t = Number((getInputProps() as { t?: number }).t ?? 1.6);
+  const [bx, by] = toScreen(W, H, pos, look, fov, [0, BURST_Y, 0]);
+  const r = Math.min(W, H) * 0.36 * burst;
+  return (
+    <AbsoluteFill style={{ filter: "contrast(1.12) saturate(1.25)" }}>
+      <Diorama W={W} H={H} t={t} lead={2} pos={pos} look={look} fov={fov} />
+      {/* the burst, still glowing over the centre as the shock front spreads out */}
+      <div style={{ position: "absolute", left: bx - r, top: by - r, width: r * 2, height: r * 2, borderRadius: "50%", mixBlendMode: "screen",
+        background: "radial-gradient(circle, rgba(255,255,240,1) 0%, rgba(255,236,170,0.95) 12%, rgba(255,170,60,0.75) 28%, rgba(255,90,20,0.35) 52%, rgba(255,60,0,0) 72%)" }} />
+    </AbsoluteFill>
+  );
+};
 const TunguskaCover: React.FC = () => (
   <AbsoluteFill style={{ background: "#0c0a08", overflow: "hidden" }}>
-    <Img src={staticFile("img/tunguska/thumb-3d-burst-vertical.jpg")} style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover" }} />
-    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0) 32%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.6) 100%)" }} />
-    <div style={{ ...word(64, "#fff3d6"), top: 210, letterSpacing: "0.08em" }}>SIBERIA, 1908</div>
-    <div style={{ ...word(120), top: 290, whiteSpace: "nowrap" }}>MILLIONS OF</div>
-    <div style={{ ...word(120), top: 410, whiteSpace: "nowrap" }}>TREES DOWN</div>
-    <div style={{ position: "absolute", left: 0, right: 0, top: 1400, display: "flex", justifyContent: "center" }}>
+    <TunguskaArt pos={[0, 140, 215]} look={[0, BURST_Y * 0.55, -20]} fov={62} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0) 66%, rgba(0,0,0,0.55) 100%)" }} />
+    <div style={{ ...word(64, "#fff3d6"), top: 300, letterSpacing: "0.08em" }}>SIBERIA, 1908</div>
+    <div style={{ ...word(120), top: 380, whiteSpace: "nowrap" }}>MILLIONS OF</div>
+    <div style={{ ...word(120), top: 500, whiteSpace: "nowrap" }}>TREES DOWN</div>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 1440, display: "flex", justifyContent: "center" }}>
       <div style={{ background: "#f9d23c", color: "#121212", fontFamily: CAPTION, fontWeight: 900, fontSize: 104, padding: "10px 34px", lineHeight: 1.05, textAlign: "center", boxShadow: "0 20px 60px rgba(0,0,0,0.5)" }}>
         WHERE&apos;S THE
         <br />
         CRATER?
       </div>
     </div>
-    <div style={{ ...word(30, "#e6e6e6"), top: 1700, letterSpacing: "0.04em", textTransform: "none" }}>3D illustration</div>
   </AbsoluteFill>
 );
 const TunguskaYouTube: React.FC = () => (
   <AbsoluteFill style={{ background: "#0c0a08", overflow: "hidden" }}>
-    <Img src={staticFile("img/tunguska/thumb-3d-burst-wide.jpg")} style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover" }} />
-    <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(0,0,0,0) 35%, rgba(0,0,0,0.7) 100%)" }} />
-    <div style={{ position: "absolute", left: 660, right: 36, top: 150, fontFamily: CAPTION, fontWeight: 900, color: "#fff", textShadow: SHADOW, lineHeight: 1.02, textAlign: "right" }}>
+    <TunguskaArt pos={[-95, 115, 205]} look={[60, BURST_Y * 0.3, 45]} fov={44} burst={0.8} />
+    <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.72) 100%)" }} />
+    <div style={{ position: "absolute", left: 700, right: 36, top: 150, fontFamily: CAPTION, fontWeight: 900, color: "#fff", textShadow: SHADOW, lineHeight: 1.02, textAlign: "right" }}>
       <div style={{ fontSize: 40, color: "#fff3d6", letterSpacing: "0.06em" }}>SIBERIA, 1908</div>
       <div style={{ fontSize: 78, marginTop: 14 }}>MILLIONS OF TREES DOWN</div>
       <div style={{ display: "inline-block", marginTop: 26, background: "#f9d23c", color: "#121212", textShadow: "none", fontSize: 70, padding: "6px 18px" }}>WHERE&apos;S THE CRATER?</div>
     </div>
-    <div style={{ position: "absolute", left: 24, bottom: 16, fontFamily: CAPTION, fontWeight: 700, fontSize: 22, color: "#eee", textShadow: SHADOW }}>3D illustration</div>
   </AbsoluteFill>
 );
 

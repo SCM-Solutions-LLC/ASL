@@ -11,9 +11,9 @@ Status: **draft, not approved, nothing uploaded.** Made by the scheduled draft r
 
 ## Thumbnail / cover (rule f: asks, does not answer)
 
-Rebuilt Dec 7 on the short's own 3D opening (fireball and flash over the forest), labelled "3D illustration".
-- 9:16 cover (TikTok, Instagram, Facebook): `out-thumb/tunguska/tunguska-cover-v2-1080x1920.png`, "SIBERIA, 1908 / MILLIONS OF TREES DOWN", yellow block "WHERE'S THE CRATER?".
-- YouTube 16:9 thumbnail: `out-thumb/tunguska/tunguska-youtube-v2-1280x720.jpg` (JPG, 168 KB).
+Rebuilt Dec 7 (v3, after Saawan found v2 hard to read): a 3D view from above of the flattened forest with the burst glowing over the centre; no "3D illustration" label (Saawan: obvious).
+- 9:16 cover (TikTok, Instagram, Facebook): `out-thumb/tunguska/tunguska-cover-v3-1080x1920.png`, "SIBERIA, 1908 / MILLIONS OF TREES DOWN", yellow block "WHERE'S THE CRATER?".
+- YouTube 16:9 thumbnail: `out-thumb/tunguska/tunguska-youtube-v3-1280x720.jpg` (JPG, 226 KB).
 - YouTube subtitles: `out-thumb/tunguska/tunguska-v9.srt` (from the v9 word timings).
 
 ## Captions, ready to paste
