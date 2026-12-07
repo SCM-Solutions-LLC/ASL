@@ -10,7 +10,7 @@ import type { Short } from "../types";
 import { Earth, projector } from "./earth";
 import { BURST_Y, Diorama, LAKE, LAKE_LEVEL, fireballAt, fragmentAt, toScreen, type V3 } from "./three";
 
-// Tunguska, 1908: the explosion that left no crater. The idea (B3) is a case file told as two
+// Tunguska, 1908: the blast that left no crater. The idea (B3) is a case file told as two
 // suspects. The evidence comes first, in Kulik's own 1920s photographs (the felled forest, the
 // "telegraph pole" trees at the centre) and in diagrams of what they imply; then the standard
 // airburst, the disputed Lake Cheko crater, and the 2020 "skimmer" model, which is drawn over a real
@@ -902,7 +902,7 @@ const Ui: React.FC = () => (
 
 export const tunguska: Short = {
   slug: "tunguska",
-  title: "Tunguska: the explosion that left no crater",
+  title: "Tunguska: the blast that left no crater",
   edit,
   looks: [{ id: "Case", Set: () => null, cast: () => [] }],
   ui: () => <Ui />,

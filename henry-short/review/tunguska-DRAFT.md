@@ -1,4 +1,4 @@
-# DRAFT — Tunguska: the explosion that left no crater (post Mon 7 Dec 2026)
+# DRAFT — Tunguska: the blast that left no crater (post Mon 7 Dec 2026)
 
 Status: **draft, not approved, nothing uploaded.** Made by the scheduled draft run on 5 Dec 2026 (ET).
 
