@@ -151,7 +151,7 @@ export const HighlightTag: React.FC<{ from: number; to?: number; x: number; y: n
   );
 };
 
-/** Credit, "not to scale" or "3D illustration": bottom right, above the captions. Never left out (A6, D1). */
+/** Credit for a photo, map or CC BY asset: bottom right, above the captions. Never left out where a licence needs it (D1). No "3D illustration" / "not to scale" labels (owner, 2026-12-07). */
 export const SmallPrint: React.FC<{ text: string; from?: number; to?: number }> = ({ text, from = 0, to = Infinity }) => {
   const s = brand(useLayout()).smallPrint;
   const o = useWindow(from, to, MOTION.labelFade);

@@ -31,7 +31,7 @@ which is close; switching to it means adding the font file and its licence to `p
 | Headline box | `HeadlineBox` | Top left at x 56, y 96 (64, 56). 84 px (64 px), padding 26/40. Line 1 ink, line 2 red, two lines at most. On screen at full size on frame 0. |
 | Label | `Leader` | Yellow dot 14 px (11) on the subject, white 6 px (4) line, label 44 px caps (34) with a 36 px sub-line (28). |
 | Tag | `HighlightTag` | Ink on yellow, 56 px (44), centred on its point. |
-| Small print | `SmallPrint` | Permanent Marker 36 px (28), bottom right, 640 px (150) from the bottom, above the caption zone. Credit, "not to scale" or "3D illustration": required wherever A6 or a CC BY licence needs it. |
+| Small print | `SmallPrint` | Permanent Marker 36 px (28), bottom right, 640 px (150) from the bottom, above the caption zone. Credits only (photo, map, CC BY). No "not to scale" or "3D illustration" labels on screen (owner, 2026-12-07); note those in SOURCES and the post description. |
 | Captions | `BrandCaptions` | Only when a short sets `captions: true` (off by default, E5). 68 px (54), white caps, key words ink on yellow. |
 
 Keep text inside the middle 4:5 band (y 285 to 1635) on anything that might become a thumbnail.
@@ -52,8 +52,8 @@ moves the beats with it.
 
 - About 60% real photos with labels: NASA, ESA, museums, Wikimedia Commons, each declared in
   `public/SOURCES.json` and credited on screen.
-- About 25% 3D scenes, only where no camera can show it (the past, a reconstruction). Marked
-  "3D illustration".
+- About 25% 3D scenes, only where no camera can show it (the past, a reconstruction). Not labelled
+  on screen; the post description says they are 3D illustrations.
 - About 15% flat diagrams on Night or white, thin white lines, yellow for the one thing that matters.
 
 The furniture is shared; the picture, structure and choreography stay unique to each short (B3).
