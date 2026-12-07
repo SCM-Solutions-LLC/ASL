@@ -11,8 +11,10 @@ Status: **draft, not approved, nothing uploaded.** Made by the scheduled draft r
 
 ## Thumbnail / cover (rule f: asks, does not answer)
 
-- 9:16 cover (TikTok, Instagram, Facebook): `out-thumb/tunguska/tunguska-cover-1080x1920.png` — "SIBERIA, 1908 / MILLIONS OF TREES DOWN" over Kulik's felled-forest photo, yellow block "WHERE'S THE CRATER?".
-- YouTube 16:9 thumbnail: `out-thumb/tunguska/tunguska-youtube-1280x720.jpg` (JPG, under 2 MB) — same words, photo left.
+Rebuilt Dec 7 on the short's own 3D opening (fireball and flash over the forest), labelled "3D illustration".
+- 9:16 cover (TikTok, Instagram, Facebook): `out-thumb/tunguska/tunguska-cover-v2-1080x1920.png`, "SIBERIA, 1908 / MILLIONS OF TREES DOWN", yellow block "WHERE'S THE CRATER?".
+- YouTube 16:9 thumbnail: `out-thumb/tunguska/tunguska-youtube-v2-1280x720.jpg` (JPG, 168 KB).
+- YouTube subtitles: `out-thumb/tunguska/tunguska-v9.srt` (from the v9 word timings).
 
 ## Captions, ready to paste
 
@@ -35,10 +37,10 @@ Did it blow up in mid-air, or skim past Earth and fly away?
 
 Sources:
 - NASA History, "115 Years Ago: The Tunguska Asteroid Impact Event" (J. Uri, 2023)
+- Science@NASA, "The Tunguska Event--100 Years Later" (30 June 2008): the trading-post eyewitness account
 - Khrennikov et al., "On the possibility of through passage of asteroid bodies across the Earth's atmosphere", MNRAS 493, 1344 (2020), arXiv:2009.14234
 - Foschini et al., "The atmospheric fragmentation of the 1908 Tunguska Cosmic Body", arXiv:1810.07427 (Lake Cheko)
-- Krinov, Giant Meteorites (1966), and Vasilyev (1998), as quoted in Ol'khovatov, arXiv:2505.05484
-Photos: Leonid Kulik expedition, 1920s (public domain, via NASA); Earth: NASA / Apollo 17.
+Photo: Wikimedia Commons, attributed to the Kulik expedition, 1929. Earth: NASA / Apollo 17. Everything else is 3D illustration, not to scale.
 
 #tunguska #science #shorts
 
