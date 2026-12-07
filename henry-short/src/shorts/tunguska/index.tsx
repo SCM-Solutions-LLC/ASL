@@ -18,7 +18,8 @@ import { BURST_Y, Diorama, LAKE, LAKE_LEVEL, fireballAt, fragmentAt, toScreen, t
 //
 // VO: Qwen3-TTS channel voice (`npm run tts:qwen -- tunguska`) from script/tunguska.txt, fact-checked
 // in factcheck/tunguska.json. No burned-in captions (E5). On-screen rules from the SOURCES block (A6):
-// the globe, the area shape, the lake map and the skim are simplified and say so; photos are credited.
+// photos and maps are credited on screen. No on-screen "3D illustration" / "not to scale" labels (owner, 2026-12-07);
+// the scale notes live in SOURCES and the post description instead.
 // The VO holds 2.4 s of silence after "an orbit around the Sun." so the orbit diagram can be read
 // (inserted into the generated WAV; see generated_by in the alignment).
 const edit = makeEdit({ alignment, outro: 110 }); // ~3.7 s held on the end card after the last word
@@ -244,7 +245,7 @@ const VTOP = 0.53; // 9:16: the print's centre
 const box = (W: number, H: number, v: boolean, aspect: number, fill: number) =>
   (v ? [W, H * 0.64] : [W * fill * 0.62, (W * fill * 0.62) / aspect]) as [number, number];
 
-// Credits and "not to scale": bottom left in 9:16 (clear of the diagrams, above the platform's own
+// Credits: bottom left in 9:16 (clear of the diagrams, above the platform's own
 // caption area), the brand position in 16:9. Never left out (A6, D1).
 const Fine: React.FC<{ text: string }> = ({ text }) => {
   const { v } = useP();
@@ -280,7 +281,6 @@ const Hook3D: React.FC = () => {
         <Diorama W={W} H={H} t={t} lead={LEAD} pos={pos} look={look} fov={54 - 12 * up} />
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "#fff6dc", opacity: flash }} />
-      <Fine text="3D illustration, not to scale" />
     </>
   );
 };
@@ -331,7 +331,6 @@ const Witness: React.FC = () => {
         </div>
         <div style={{ fontFamily: CAPTION, fontWeight: 600, fontSize: v ? 24 : 19, color: "#555" }}>Quoted by NASA, 2008</div>
       </div>
-      <Fine text="3D illustration, not to scale" />
     </>
   );
 };
@@ -387,7 +386,7 @@ const Globe: React.FC = () => {
       </Txt>
       <Leader from={F.early + 44} x1={pin[0]} y1={pin[1]} x2={pin[0] + (v ? -60 : 220)} y2={pin[1] + (v ? 420 : -120)} label="Tunguska, Siberia" sub="30 June 1908, ~7:15 a.m. local time" />
       <AbsoluteFill style={{ background: "#fffbe8", opacity: flash }} />
-      <Fine text="Illustration. Map: Natural Earth, today's borders" />
+      <Fine text="Map: Natural Earth, today's borders" />
     </>
   );
 };
@@ -411,7 +410,6 @@ const Area: React.FC = () => {
       <Txt x={W * 0.5} y={H * (v ? 0.72 : 0.84) + (v ? 50 : 40)} size={v ? 38 : 30} align="center" o={ramp(f, F.thousand + 6, F.thousand + 14)}>
         Area where trees fell
       </Txt>
-      <Fine text="3D illustration. Shape simplified" />
     </>
   );
 };
@@ -464,7 +462,7 @@ const Glow: React.FC = () => {
         </Txt>
       ) : null}
       <Leader from={F.europe - 4} x1={eu[0]} y1={eu[1]} x2={eu[0] + (v ? 150 : 260)} y2={eu[1] + (v ? 430 : 260)} label="Sky glowed over Europe" />
-      <Fine text="Illustration. Map: Natural Earth, today's borders" />
+      <Fine text="Map: Natural Earth, today's borders" />
     </>
   );
 };
@@ -535,7 +533,6 @@ const Standing: React.FC = () => {
       <Diorama W={W} H={H} t={AFTER} fireball={false} pos={pos} look={look} fov={fov} />
       <Leader from={F.centre} x1={px} y1={py} x2={px + (v ? 140 : 260)} y2={py - (v ? 300 : 200)} label="Epicentre" sub="Trees left standing" />
       <HighlightTag from={F.telegraph} x={W * 0.5} y={H * (v ? 0.8 : 0.86)} text="LIKE TELEGRAPH POLES" />
-      <Fine text="3D illustration, not to scale" />
     </>
   );
 };
@@ -569,7 +566,6 @@ const Airburst: React.FC = () => {
       </Txt>
       <Leader from={F.air + 6} to={F.nasa} x1={bx} y1={by} x2={bx + (v ? 150 : 260)} y2={by - (v ? 210 : 130)} label="Airburst" />
       <Leader from={F.nasa + 10} x1={tx} y1={ty} x2={tx + (v ? 150 : 300)} y2={ty + (v ? 190 : 110)} label="Trees left standing" />
-      <Fine text="3D illustration, not to scale" />
     </>
   );
 };
@@ -612,7 +608,6 @@ const Lake: React.FC = () => {
       <HighlightTag from={F.proposed} x={W * 0.5} y={H * (v ? 0.84 : 0.9)} text="ONE PROPOSAL" to={F.crater3 + 30} />
       <HighlightTag from={F.crater3 + 30} x={W * 0.5} y={H * (v ? 0.84 : 0.9)} text="CRATER?" to={F.dispute} />
       <HighlightTag from={F.dispute} x={W * 0.5} y={H * (v ? 0.84 : 0.9)} text="DISPUTED" />
-      <Fine text="3D illustration of one proposal, not to scale" />
     </>
   );
 };
@@ -691,7 +686,7 @@ const Skim: React.FC = () => {
         <HighlightTag from={F.flew} to={F.orbit - 4} x={W * 0.6} y={H * (v ? 0.3 : 0.28)} text="BACK OUT TO SPACE" />
       </AbsoluteFill>
       <Orbit o={out} />
-      <Fine text="3D illustration, not to scale. Earth: NASA / Apollo 17" />
+      <Fine text="Earth: NASA / Apollo 17" />
     </>
   );
 };
@@ -862,7 +857,6 @@ const Ask: React.FC = () => {
           Airburst or skimmer?
         </div>
       ) : null}
-      <Fine text="3D illustration, not to scale" />
     </>
   );
 };
