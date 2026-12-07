@@ -8,7 +8,7 @@ import alignment from "../../generated/tunguska.alignment.json";
 import { ramp, ease } from "../altar-stone/shots";
 import type { Short } from "../types";
 import { Earth, projector } from "./earth";
-import { BURST_Y, Diorama, LAKE, fireballAt, toScreen, type V3 } from "./three";
+import { BURST_Y, Diorama, LAKE, LAKE_LEVEL, fireballAt, fragmentAt, toScreen, type V3 } from "./three";
 
 // Tunguska, 1908: the explosion that left no crater. The idea (B3) is a case file told as two
 // suspects. The evidence comes first, in Kulik's own 1920s photographs (the felled forest, the
@@ -23,26 +23,25 @@ const edit = makeEdit({ alignment });
 const at = edit.at;
 
 const F = {
-  threw: at("threw"),
-  burst3d: at("threw") - 5,
+  burst3d: at("flattened") + 2,
   early: at("early"),
   fireball: at("fireball"),
   flash: at("flash"),
-  blast: at("blast", 1),
+  blast: at("blast", 0),
   thousand: at("thousand"),
   afterwards: at("afterwards"),
   europe: at("europe"),
   scientist: at("scientist"),
   y1927: at("1927"),
   kulik: at("kulik"),
-  found: at("found", 1),
-  piece: at("piece", 1),
+  found: at("found", 0),
+  piece: at("piece", 0),
   but: at("but"),
   centre: at("centre"),
   standing: at("standing"),
   telegraph: at("telegraph"),
   clues: at("clues"),
-  air: at("air", 1),
+  air: at("air", 0),
   ten: at("ten", 0),
   nasa: at("nasa's", 0),
   exploded: at("exploded"),
@@ -67,7 +66,7 @@ const F = {
   fragment: at("fragment"),
   proposal: at("proposal"),
   remains: at("remains"),
-  which: at("which"),
+  which: at("so", 0),
   end: edit.duration,
 };
 
@@ -250,7 +249,7 @@ const Fine: React.FC<{ text: string }> = ({ text }) => {
 
 // ---------------------------------------------------------------- 1. Hook: the felled forest
 
-const FELLED = "img/tunguska/kulik-felled-trees.jpg"; // 684×455
+const FELLED = "img/tunguska/kulik-forest-1929-commons.jpg"; // 1920×1304
 
 // 3D opening: the fireball comes in over the taiga from the south-east, bursts above it, and the
 // shock front lays the forest flat, pointing away from the centre. An illustration, not to scale.
@@ -449,17 +448,17 @@ const Kulik: React.FC = () => {
     ) : null;
   return (
     <>
-      <Photo src={FELLED} aspect={684 / 455} a={F.scientist - X} b={F.but} z0={1.25} z1={1.05} x0={0.3} x1={0.45} y0={0.6} y1={0.5} top={0.58} fill={1} shade={0.65} />
+      <Photo src={FELLED} aspect={1920 / 1304} a={F.scientist - X} b={F.but} z0={1.25} z1={1.05} x0={0.3} x1={0.45} y0={0.6} y1={0.5} top={0.58} fill={1} shade={0.65} />
       <HighlightTag from={F.y1927} x={W * 0.5} y={H * (v ? 0.2 : 0.3)} text="1927" />
       <Txt x={W * 0.5} y={H * (v ? 0.2 : 0.3) + (v ? 55 : 45)} size={v ? 44 : 34} align="center" o={ramp(f, F.kulik, F.kulik + 8)}>
         Leonid Kulik
       </Txt>
       <Txt x={W * 0.5} y={H * (v ? 0.2 : 0.3) + (v ? 108 : 86)} size={v ? 34 : 26} align="center" o={ramp(f, F.kulik + 4, F.kulik + 12)}>
-        First expedition to reach the site
+        First scientific expedition to reach the site
       </Txt>
       {stamp(k1, H * (v ? 0.45 : 0.56), "No crater")}
       {stamp(k2, H * (v ? 0.55 : 0.72), "No fragments")}
-      <Fine text="Photo: Leonid Kulik expedition, 1920s (via NASA)" />
+      <Fine text="Photo: Wikimedia Commons, attributed to the Kulik expedition, 1929" />
     </>
   );
 };
@@ -523,25 +522,41 @@ const Airburst: React.FC = () => {
 
 const Lake: React.FC = () => {
   const f = useCurrentFrame();
-  const { W, H, v } = useP();
-  const k = inOut(ramp(f, F.lake - X, F.then));
-  const pos: V3 = [16 - 6 * k, 66 - 8 * k, 70 - 10 * k];
-  const look: V3 = [-4, 0, -17];
+  const { W, H, v, fps } = useP();
+  // Wide first (centre, lake and the 9 km between), then down to the lake as the piece comes in.
+  const f0 = F.proposed - 12;
+  const f1 = F.crater3 + 4;
+  const fly = Easing.in(Easing.quad)(ramp(f, f0, f1));
+  const st = f >= f1 ? (f - f1) / fps : 0;
+  const dive = inOut(ramp(f, f0 - 34, f0 + 2));
+  const back = inOut(ramp(f, F.dispute - 6, F.dispute + 40));
+  const wide: V3 = [26, 58, 42];
+  // Beyond the lake, looking back the way the piece comes in (from the south-east).
+  const close: V3 = [LAKE[0] - 22, LAKE_LEVEL + 9, LAKE[2] - 20];
+  const pos = mix3(mix3(wide, close, dive), [LAKE[0] - 30, LAKE_LEVEL + 20, LAKE[2] - 28], back);
+  const base = mix3(mix3([-3, 2, -16], [LAKE[0], LAKE_LEVEL + 3, LAKE[2]], dive), [LAKE[0], LAKE_LEVEL + 2, LAKE[2]], back);
+  // While the piece is in the air, tilt toward it so it is seen coming in.
+  const look = f > f0 && f < f1 ? mix3(base, fragmentAt(fly), 0.62 * (1 - fly * fly) * dive) : base;
   const fov = v ? 46 : 32;
-  const S = (p: V3) => toScreen(W, H, pos, look, fov, p);
+  const S = (q: V3) => toScreen(W, H, pos, look, fov, q);
   const [cx, cy] = S([0, 8, 0]);
-  const [lx, ly] = S([LAKE[0], 4, LAKE[2]]);
-  // The proposal: a piece breaks off over the centre and comes down where the lake is.
-  const fly = Easing.in(Easing.quad)(ramp(f, F.proposed, F.crater3));
+  const [lx, ly] = S([LAKE[0], LAKE_LEVEL + 1, LAKE[2]]);
+  const mid = S([LAKE[0] / 2, 6, LAKE[2] / 2]);
+  const early = 1 - ramp(f, f0 - 40, f0 - 30);
+  const shake = st > 0 ? Math.max(0, 1 - st / 0.6) : 0;
   return (
     <>
-      <Diorama W={W} H={H} t={AFTER} fireball={false} pos={pos} look={look} fov={fov} lake toLake={ramp(f, F.lake + 6, F.lake + 26)} fragment={f >= F.proposed ? fly : 0} splash={ramp(f, F.crater3, F.crater3 + 24)} />
-      <Txt x={cx + 40} y={cy - 10} size={v ? 38 : 30} o={ramp(f, F.lake - X, F.lake + 6)}>Epicentre</Txt>
-      <Txt x={(cx + lx) / 2 + 34} y={(cy + ly) / 2 - 20} size={v ? 38 : 30} o={ramp(f, F.lake + 20, F.lake + 30)}>~9 km</Txt>
-      <Leader from={F.lake} x1={lx} y1={ly} x2={lx + (v ? 150 : 240)} y2={ly - (v ? 190 : 110)} label="Lake Cheko" />
-      <HighlightTag from={F.crater3} x={W * 0.5} y={H * (v ? 0.84 : 0.9)} text="CRATER?" to={F.dispute} />
+      <AbsoluteFill style={{ translate: `${Math.sin(f * 2.7) * 9 * shake}px ${Math.cos(f * 3.3) * 6 * shake}px` }}>
+        <Diorama W={W} H={H} t={AFTER} fireball={false} pos={pos} look={look} fov={fov} lake toLake={ramp(f, F.lake + 6, F.lake + 26) * early} fragment={fly} splash={st} />
+      </AbsoluteFill>
+      <Txt x={cx + 40} y={cy - 10} size={v ? 38 : 30} o={ramp(f, F.lake - X, F.lake + 6) * early}>Epicentre</Txt>
+      <Txt x={mid[0] + 34} y={mid[1] - 20} size={v ? 38 : 30} o={ramp(f, F.lake + 20, F.lake + 30) * early}>~9 km</Txt>
+      <Leader from={F.lake} to={f0} x1={lx} y1={ly} x2={lx + (v ? 150 : 240)} y2={ly - (v ? 190 : 110)} label="Lake Cheko" />
+      <Leader from={F.crater3 + 30} x1={lx} y1={ly} x2={lx + (v ? 150 : 240)} y2={ly - (v ? 230 : 130)} label="Lake Cheko" sub="Proposed impact crater" />
+      <HighlightTag from={F.proposed} x={W * 0.5} y={H * (v ? 0.84 : 0.9)} text="ONE PROPOSAL" to={F.crater3 + 30} />
+      <HighlightTag from={F.crater3 + 30} x={W * 0.5} y={H * (v ? 0.84 : 0.9)} text="CRATER?" to={F.dispute} />
       <HighlightTag from={F.dispute} x={W * 0.5} y={H * (v ? 0.84 : 0.9)} text="DISPUTED" />
-      <Fine text="3D illustration, not to scale" />
+      <Fine text="3D illustration of one proposal, not to scale" />
     </>
   );
 };
@@ -818,7 +833,7 @@ const Ui: React.FC = () => (
     <HeadlineBox line1="Trees down across" line2="2,150 km²" from={F.blast - X} to={F.afterwards - X} />
     <HeadlineBox line1="Afterwards," line2="a glowing sky" from={F.afterwards - X} to={F.scientist - X} />
     <HeadlineBox line1="19 years later" line2="no crater" from={F.scientist - X} to={F.but - X} />
-    <HeadlineBox line1="The clue:" line2="trees left standing" from={F.but - X} to={F.clues - X} />
+    <HeadlineBox line1="At the centre:" line2="trees left standing" from={F.but - X} to={F.clues - X} />
     <HeadlineBox line1="NASA's account:" line2="an airburst" from={F.clues - X} to={F.lake - X} />
     <HeadlineBox line1="A crater" line2="after all?" from={F.lake - X} to={F.then - X} />
     <HeadlineBox line1="Proposed, 2020" line2="Did it ever land?" from={F.then - X} to={F.model - X} />

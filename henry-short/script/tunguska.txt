@@ -1,11 +1,11 @@
-In 1908, a blast in Siberia threw people into the air and flattened millions of trees. No one has ever found a piece of what caused it.
+In 1908, something flattened millions of trees in Siberia, and no one can say for sure what it was.
 Early on the morning of June thirtieth, reindeer herders saw a fireball, then a flash brighter than the Sun.
 The blast knocked down trees across more than two thousand square kilometres.
 Afterwards, the night sky over Europe glowed strangely bright.
 No scientist reached the site until 1927, when the geologist Leonid Kulik finally got there.
 He found no crater, and no piece of whatever did it.
 But at the very centre, the trees were still standing, stripped of their branches like telegraph poles.
-Clues like these convinced scientists that it blew up in the air, probably about ten kilometres up.
+Clues like these convinced scientists that it blew up in the air, perhaps about ten kilometres up.
 That is still NASA's account: an asteroid that exploded before it could hit the ground.
 One small lake nearby has been proposed as a crater from a broken-off piece. Other scientists dispute it.
 Then, in 2020, a team of Russian scientists proposed something stranger.
@@ -15,7 +15,7 @@ They argue its shock wave could have flattened the forest as it passed.
 Then it flew back out into space, into an orbit around the Sun.
 That would explain why nobody has found a crater, or a single fragment.
 It is still only a proposal, and NASA's account remains the airburst.
-So which is easier to believe: a rock that blew itself apart in mid-air, or one that brushed past Earth and flew away?
+So, did it blow up in mid-air, or skim past Earth and fly away?
 ---
 SOURCES (for approval — every claim in the script, with the number behind it)
 
@@ -40,12 +40,10 @@ Sources, read on 2026-12-05 (ET) by direct fetch (curl) unless marked otherwise:
   (public domain; already in the repo as public/img/betelgeuse-earth.jpg). Picture only; no
   spoken claim rests on it.
 
-1. "In 1908, a blast in Siberia threw people into the air and flattened millions of trees."
-   NASA115: "On June 30, 1908, an asteroid plunged into Earth's atmosphere and exploded in
-   the skies over Siberia"; "Those closest to the event reported being blown into the air and
-   knocked unconscious"; later surveys "outlined a butterfly-shaped area of destruction
-   of 830 square miles ... with millions of trees knocked over." "Threw people into the air"
-   is the witnesses' own report, as NASA relays it.
+1. "In 1908, something flattened millions of trees in Siberia, and no one can say for sure
+   what it was."
+   Trees: NASA115, later surveys "outlined a butterfly-shaped area of destruction of 830
+   square miles ... with millions of trees knocked over"; date: NASA115, "On June 30, 1908".
    WHY NOT "80 MILLION TREES" (A4): the calendar hook used the popular "80 million trees".
    Longo (2007), quoted verbatim in OLK, says "Eighty millions trees were flattened", but
    Boslough and Bruno, Scientific Reports 15, 13869 (2025), argue the figure is inflated
@@ -54,16 +52,19 @@ Sources, read on 2026-12-05 (ET) by direct fetch (curl) unless marked otherwise:
    doi:10.1038/s41598-025-98362-9) confirms the citation; its full text is CC BY-NC-ND and
    was not read here, so the "factor of four" wording remains second-hand. Either way the
    exact count is contested, which is why the script uses NASA's "millions".
-   "A blast" is deliberate: the hook holds back what it was (G1).
+   "No one can say for sure what it was" (the owner's hook, 2026-12-07; "for sure" added for
+   A3): no piece of the object has ever been found and tied to the blast (NASA115: Kulik
+   "failed to find physical evidence of the bolide"; later microparticles "could not be
+   conclusively tied to the blast"; KHR: "there are no remnants of this body"), and the
+   question is still argued: KHR (2020) says the event has "over one hundred hypotheses",
+   "3-4 versions" predominant, and itself proposes a body that left the atmosphere again.
+   NASA's leading account (items 9-10) is an inference, not a recovered object, so "no one can
+   say for sure" holds, while "no one knows anything" would overstate it. The script gives
+   NASA's account in full later. "Something" holds back what it was (G1) without assuming an
+   explosion, since one of the two models in the script has none.
 
-2. "No one has ever found a piece of what caused it."
-   NASA115: Kulik "failed to find physical evidence of the bolide"; "A mid-air explosion
-   most likely vaporized the object. Though later expeditions found microparticles
-   indicating an extra-terrestrial origin, these remnants could not be conclusively tied to
-   the blast." KHR: "there are no remnants of this body and craters on the surface of the
-   Earth." "A piece of", not "the cause": the cause is understood (items 9-10); what has
-   never been found is a fragment that can be tied to it. Same claim as items 7 and 17.
-   (Hook chosen by the owner on 2026-12-06; "a piece of" added for A3.)
+2. (Former item 2, "No one has ever found a piece of what caused it", was folded into item 1
+   on 2026-12-07; numbers below are kept so earlier cross-references stay valid.)
 
 3. "Early on the morning of June thirtieth, reindeer herders saw a fireball, then a flash
    brighter than the Sun."
@@ -98,7 +99,8 @@ Sources, read on 2026-12-05 (ET) by direct fetch (curl) unless marked otherwise:
    expedition to the site in 1921, but the area proved so inaccessible that he could not
    reach it. Not until 1927 did Kulik succeed"; "The first scientific expedition did not
    reach the area until 1927". "No scientist", not "nobody": local Evenki people lived
-   in the region (item 3). The on-screen label says "First expedition to reach the site".
+   in the region (item 3). The on-screen label says "First scientific expedition to reach the site" (NASA115: "The first
+   scientific expedition did not reach the area until 1927").
 
 7. "He found no crater, and no piece of whatever did it."
    NASA115: "he failed to find physical evidence of the bolide"; "Though later expeditions
@@ -114,11 +116,11 @@ Sources, read on 2026-12-05 (ET) by direct fetch (curl) unless marked otherwise:
    forest" area 3-5 km across "where almost all dead trees remained standing upright like
    'telegraph poles' with their crowns torn off".
 
-9. "Clues like these convinced scientists that it blew up in the air, probably about ten
+9. "Clues like these convinced scientists that it blew up in the air, perhaps about ten
    kilometres up."
    NASA115: Kulik's expedition "still found ample evidence that eventually led to our
    understanding that an aerial explosion of an asteroid caused the destruction"; "may
-   have exploded at an altitude of about 6 miles" (9.7 km). "Probably about ten
+   have exploded at an altitude of about 6 miles" (9.7 km). "Perhaps about ten
    kilometres" for NASA's "may have ... about 6 miles". The script does not explain the
    physics of why the centre trees stood; it says only that clues like these led to the
    airburst reading, which is what NASA says.
@@ -184,20 +186,33 @@ Sources, read on 2026-12-05 (ET) by direct fetch (curl) unless marked otherwise:
 18. "It is still only a proposal, and NASA's account remains the airburst."
     Item 10. KHR itself lists "over one hundred hypotheses" with "3-4 versions" predominant.
 
-19. "So which is easier to believe: a rock that blew itself apart in mid-air, or one that
-    brushed past Earth and flew away?"
-    The closing open question (G2). Asserts nothing new; "a rock" covers both readings
-    (stony or iron asteroid). Not engagement bait (E2).
+19. "So, did it blow up in mid-air, or skim past Earth and fly away?"
+    The closing open question (G2), naming only the two accounts the script has already
+    sourced (items 9-10 and 12-17). Asserts nothing new. Not engagement bait (E2).
 
 On screen only (A6):
-- Opening and closing shots, and the Kulik shot: Kulik expedition photo of felled trees
-  (NASA115, "Courtesy Leonid Kulik"), credited "Photo: Leonid Kulik expedition, 1920s (via NASA)".
-  Both NASA photos were enlarged 3x by plain resampling (no AI, no retouching).
-- Opening: before the word "blast" the photo is darkened and a drawn fireball crosses the sky
-  and bursts into a white flash; then the photo shows at full brightness. The fireball is an
-  illustration laid over the 1920s aftermath photo, and the small print says so: "Photo:
-  Leonid Kulik expedition, 1920s (via NASA). Fireball: illustration" (NASA115: witnesses
-  "described seeing a fireball trailing smoke, then a flash brighter than the Sun").
+- 3D world (opening, area, standing trees, airburst, Lake Cheko, closing): a low-poly 3D
+  illustration of the taiga, every shot labelled "3D illustration, not to scale" (or "... Shape
+  simplified" / "... of one proposal"). Scale: about 4 units per km, so the burst is drawn ~10 km
+  up (item 9) and the fall zone reaches ~26 km on average; the trees are drawn far too big to
+  see. The fall zone is the schematic butterfly outline (NASA115: "butterfly-shaped area").
+  Trees fall pointing away from the centre (FOS: the epicentre was "calculated by Fast on the
+  basis of fallen trees"); trunks under the burst stay up, stripped, with snapped branch stubs
+  (NASA115: "Near the epicenter, trees remained standing"); the size of that standing patch is
+  illustrative. A dust ring spreads with the shock front and settles; the ground under the
+  fallen trees turns ash-coloured (illustrative). The hills, the river, the clouds and the sun
+  are scenery, not a map: no real river or hill is placed.
+- Opening (3D): the fireball arrives low from the south-east (FOS: azimuth ~135°) trailing
+  smoke (NASA115: "a fireball trailing smoke, then a flash brighter than the Sun"), bursts
+  in the air with a flash, and the shock front lays the forest down. Headline "Siberia, 1908 /
+  What caused this?" (item 1). The opening shows the airburst account as a picture; the words
+  over it say only that it is unsolved, and the skimmer is shown later.
+- Kulik shot: the felled-forest photo from Wikimedia Commons ("Tunguska_Ereignis-1.jpg"),
+  credited "Photo: Wikimedia Commons, attributed to the Kulik expedition, 1929". Commons' only
+  source for that photographer and date is a 2020 news site, so the credit says "attributed";
+  the owner accepted it on 2026-12-07 (public/SOURCES.json). It is the only real photo in the
+  short. NASA115 confirms Kulik's expeditions photographed the felled forest (its own copies,
+  "Courtesy Leonid Kulik", are lower resolution and are kept for the thumbnail).
 - Globe: real country outlines (Natural Earth 1:110m, public domain, via the world-atlas
   package; src/shorts/tunguska/world.json). These are present-day borders, not 1908's, and
   the small print says so: "Illustration. Map: Natural Earth, today's borders". One edit: Crimea
@@ -205,35 +220,41 @@ On screen only (A6):
   highlighted and labelled "Russia"; a pin sits at the Tunguska epicentre, about 60.9 N,
   101.9 E (FOS: 60°53' N, 101°54' E). The fireball is drawn arriving from the south-east
   (FOS: "TCB azimuth of ~135° (Longo et al., 2005)"); its size and path are illustrative.
-- Area: trees drawn falling outward from the centre (FOS: the epicentre was "calculated by
-  Fast on the basis of fallen trees"); "2,150 km²" tag with "Area where trees fell" (item 4), on a schematic butterfly shape
-  labelled "Shape simplified" (NASA115: "butterfly-shaped area").
-- Telegraph-pole trees: Kulik photo (NASA115, undated there), credited "Photo: Leonid Kulik
-  expedition (via NASA)", labelled "Epicentre" / "Trees left standing",
-  tag "LIKE TELEGRAPH POLES" (item 8).
-- Airburst diagram: side view, "Airburst" and an altitude bar "~10 km up" (item 9). Trees
-  directly under the burst stay up, stripped, labelled "Trees left standing"; trees further out
-  fall outward (item 8, NASA115: "Near the epicenter, trees remained standing"). A dashed line
-  continues the path to an empty dashed outline on the ground: the impact that did not happen
-  (item 10). "Diagram, not to scale".
-- Lake Cheko: plan view of the fallen forest (schematic), "Epicentre", "Lake Cheko", dashed line
-  "~9 km", drawn at FOS's azimuth of about 348 degrees. A fragment is animated from above the
-  epicentre to the lake as the proposal is spoken (FOS: "impact crater generated by a major
-  fragment"); tags "CRATER?" then "DISPUTED" (item 11); "Map simplified".
+- Area (3D, from straight above): the forest goes down as the shock front spreads; the
+  butterfly outline is drawn in yellow; "2,150 km²" tag with "Area where trees fell" (item 4);
+  "3D illustration. Shape simplified".
+- Standing trees (3D): a low view of the stripped trunks at the centre, labelled "Epicentre" /
+  "Trees left standing", tag "LIKE TELEGRAPH POLES" (item 8; NASA115 calls the Kulik photo of
+  them telegraph-pole-like trees).
+- Airburst (3D, from the side): the fireball comes in from the south-east, bursts above the
+  forest, "Airburst" label and a white pole "~10 km up" from the ground to the burst point
+  (item 9); "Trees left standing" points at the stripped trunks under the burst (item 8). No
+  crater forms (item 10).
+- Lake Cheko (3D): wide view with "Epicentre", "Lake Cheko" and a dashed line "~9 km" on the
+  ground, at FOS's azimuth of about 348 degrees; then, as the proposal is spoken, a burning
+  fragment comes in from the south-east, high on the incoming path, on its own course aside from
+  the main body, and splashes into the lake (water spray, rings, steam); the label becomes
+  "Lake Cheko / Proposed impact crater". This follows FOS's preferred variant, a fragment that
+  separated before the airburst and "fell aside the main body"; FOS excludes "a single compact
+  asteroid ejecting a metre-sized fragment during, or shortly before, the airburst", so no
+  fragment is drawn leaving the burst point. Tags "ONE
+  PROPOSAL", then "CRATER?", then "DISPUTED" (item 11; FOS: "impact crater generated by a major
+  fragment"). The lake is drawn many times its real size (it is about half a kilometre across)
+  so it can be seen; the path drawn is illustrative. "3D illustration of one proposal, not to scale".
 - Proposal: "Khrennikov et al., MNRAS" over the Blue Marble (BM), credited "Earth: NASA /
   Apollo 17" (item 12).
 - Skim: the Blue Marble as Earth's limb, with an exaggerated atmosphere band labelled
   "Atmosphere"; the path dips
   to "LOWEST POINT: 10–15 KM" (item 14), the body labelled "Iron asteroid", then "BACK OUT TO
   SPACE" (item 16); "3D illustration, not to scale. Earth: NASA / Apollo 17".
-- Headlines, in order: "Siberia, 1908 / What caused this?" (items 1-2); "30 June 1908 /
+- Headlines, in order: "Siberia, 1908 / What caused this?" (item 1); "30 June 1908 /
   Siberia" (item 3); "Trees down across / 2,150 km²" (item 4); "Afterwards, / a glowing sky"
   (item 5); "19 years later / no crater" (NASA115: "Even though 19 years had passed"; 1927 -
-  1908; item 7); "The clue: / trees left standing" (item 8); "NASA's account: / an airburst"
+  1908; item 7); "At the centre: / trees left standing" (item 8); "NASA's account: / an airburst"
   (items 9-10); "A crater / after all?" (item 11, a question); "Proposed, 2020 / Did it ever
   land?" (items 12-13); "The skimmer / a proposed model" (items 14-16); "Two suspects / one
   forest" (items 17-18).
-- Kulik shot: "1927", "Leonid Kulik", "First expedition to reach the site" (item 6); stamps
+- Kulik shot: "1927", "Leonid Kulik", "First scientific expedition to reach the site" (item 6); stamps
   "No crater", "No fragments" (item 7).
 - Globe: pin "Tunguska, Siberia" / "30 June 1908, ~7:15 a.m. local time" (item 3, NASA115
   "about 7:15 am local time").
@@ -243,6 +264,6 @@ On screen only (A6):
 - Suspects: "Airburst / NASA's account" and "Skimmer / Proposed, 2020"; under the skimmer
   "Would explain: no crater, no fragments" (item 17, KHR's claim).
 - Orbit inset: "Orbit around the Sun / in the proposed model" (item 16).
-- Closing card: "Airburst or skimmer?" (item 19).
+- Closing card: "Airburst or skimmer?" (item 19), over a slow 3D orbit of the flattened forest.
 - Thumbnail and cover: "SIBERIA, 1908 / MILLIONS OF TREES DOWN" and "WHERE'S THE CRATER?" over
-  the felled-forest photo (items 1-2; holds back the answer, G1/f).
+  NASA's copy of the Kulik felled-forest photo (items 1 and 7; holds back the answer, G1/f).

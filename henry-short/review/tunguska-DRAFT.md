@@ -3,7 +3,8 @@
 Status: **draft, not approved, nothing uploaded.** Made by the scheduled draft run on 5 Dec 2026 (ET).
 
 - Script: `script/tunguska.txt` (full SOURCES block). Short: `src/shorts/tunguska/index.tsx`, composition `tunguska-Case` (9:16) and `tunguska-CaseWide`.
-- Hook (Saawan's pick, Dec 7): "In 1908, a blast in Siberia threw people into the air and flattened millions of trees. No one has ever found a piece of what caused it." Opening picture: a drawn fireball crosses the darkened 1920s forest photo and bursts into a white flash (small print says the fireball is an illustration).
+- Hook (Saawan, Dec 7 morning: "the real hook is that no one still knows what caused it"): "In 1908, something flattened millions of trees in Siberia, and no one can say for sure what it was." ("for sure" because NASA does have a leading explanation; what nobody has is proof.) Opening picture: 3D illustration of the taiga, the fireball coming in and the forest going down.
+- Ending: "So, did it blow up in mid-air, or skim past Earth and fly away?" (rewritten Dec 7 after Saawan found the old question's intonation awkward: shorter, two plain options. Measured pitch rises on "skim past" and falls on "fly away", the natural shape for an either/or question. A trial "Tell me what you think." after it rose at the end, so it was dropped.)
 - Length: 100.5 s. Voice: Qwen3-TTS channel narrator, cloned from `public/vo/voice/huhnestly-narrator.wav`, `--tempo 1.0` (about 160 words a minute).
 - Structure (B3): a case file with two suspects. Evidence in Kulik's own 1920s photos and diagrams (globe and fireball, the fallen area drawn from above with a shock wave knocking trees outward, a side-view airburst, the Lake Cheko map), then the 2020 "skimmer" drawn over NASA's Blue Marble photo, then both suspects side by side.
 - Fact-check: independent passes, each by a fresh agent (`factcheck/tunguska.json`). Pass 1 flagged two lines as unverified; both were narrowed ("for a few nights" became "Afterwards"; "the lake is older than 1908" became "Other scientists dispute it"). Latest pass (Dec 7, new hook): 41 of 41 claims confirmed, spoken and on screen. `npm run lint` and `npm run publishable` pass.
@@ -15,12 +16,12 @@ Status: **draft, not approved, nothing uploaded.** Made by the scheduled draft r
 
 ## Captions, ready to paste
 
-Closing question (same on every platform, G2): **Which is easier to believe: a rock that blew itself apart in mid-air, or one that brushed past Earth and flew away?**
+Closing question (same on every platform, G2): **Did it blow up in mid-air, or skim past Earth and fly away?**
 
 ### TikTok
-In 1908 a blast in Siberia threw people into the air and flattened millions of trees. No one has ever found a piece of what caused it. 🌲
+In 1908 something flattened millions of trees in Siberia. More than a century later, no one can say for sure what it was. 🌲
 
-Which is easier to believe: a rock that blew itself apart in mid-air, or one that brushed past Earth and flew away?
+Did it blow up in mid-air, or skim past Earth and fly away?
 
 #tunguska #science #history #space #asteroid #mystery #huhnestly
 
@@ -30,7 +31,7 @@ Title: **1908: Something Flattened a Siberian Forest. Where's the Crater?**
 Description:
 In June 1908 a blast over Siberia knocked down trees across about 2,150 km². When the first expedition finally reached the site in 1927, there was no crater and no piece of whatever did it. NASA's account is an asteroid airburst. A 2020 paper proposed something stranger.
 
-Which is easier to believe: a rock that blew itself apart in mid-air, or one that brushed past Earth and flew away?
+Did it blow up in mid-air, or skim past Earth and fly away?
 
 Sources:
 - NASA History, "115 Years Ago: The Tunguska Asteroid Impact Event" (J. Uri, 2023)
@@ -44,14 +45,14 @@ Photos: Leonid Kulik expedition, 1920s (public domain, via NASA); Earth: NASA / 
 ### Instagram
 1908, Siberia: millions of trees down, and no confirmed crater. 🌲 The first expedition took 19 years to get there, and found no crater. So what happened?
 
-Which is easier to believe: a rock that blew itself apart in mid-air, or one that brushed past Earth and flew away?
+Did it blow up in mid-air, or skim past Earth and fly away?
 
 #tunguska #sciencefacts #history #space #asteroid #mystery #huhnestly
 
 ### Facebook
-In 1908, a blast in Siberia threw people into the air and flattened trees across about 2,150 square kilometres of forest. More than a century later, nobody has confirmed a crater, or found a piece of what caused it. NASA's account is an asteroid that exploded in mid-air. A 2020 paper proposed something stranger.
+In 1908, something flattened trees across about 2,150 square kilometres of Siberian forest. More than a century later, no one can say for sure what it was: no confirmed crater, and no piece of it has ever been found. NASA's account is an asteroid that exploded in mid-air. A 2020 paper proposed something stranger.
 
-Which is easier to believe: a rock that blew itself apart in mid-air, or one that brushed past Earth and flew away?
+Did it blow up in mid-air, or skim past Earth and fly away?
 
 ## Needs Saawan
 
