@@ -19,6 +19,8 @@ import { BURST_Y, Diorama, LAKE, LAKE_LEVEL, fireballAt, fragmentAt, toScreen, t
 // VO: Qwen3-TTS channel voice (`npm run tts:qwen -- tunguska`) from script/tunguska.txt, fact-checked
 // in factcheck/tunguska.json. No burned-in captions (E5). On-screen rules from the SOURCES block (A6):
 // the globe, the area shape, the lake map and the skim are simplified and say so; photos are credited.
+// The VO holds 2.4 s of silence after "an orbit around the Sun." so the orbit diagram can be read
+// (inserted into the generated WAV; see generated_by in the alignment).
 const edit = makeEdit({ alignment });
 const at = edit.at;
 
@@ -27,6 +29,8 @@ const F = {
   early: at("early"),
   fireball: at("fireball"),
   flash: at("flash"),
+  witness: at("one", 1),
+  split: at("split"),
   blast: at("blast", 0),
   thousand: at("thousand"),
   afterwards: at("afterwards"),
@@ -276,6 +280,57 @@ const Hook3D: React.FC = () => {
         <Diorama W={W} H={H} t={t} lead={LEAD} pos={pos} look={look} fov={54 - 12 * up} />
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "#fff6dc", opacity: flash }} />
+      <Fine text="3D illustration, not to scale" />
+    </>
+  );
+};
+
+// ---------------------------------------------------------------- 2b. An eyewitness, in NASA's printed words
+
+// Seen from far outside the forest, low on the ground, looking north: the fireball crosses, the sky
+// "splits" and lights up. The quote card carries NASA's printed wording and its credit (SOURCES 3a).
+const Witness: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, v, fps } = useP();
+  const t = -1.4 + (f - F.witness) / fps;
+  const push = inOut(ramp(f, F.witness - X, F.blast));
+  const pos: V3 = [-60 + 20 * push, 9, 300 - 40 * push];
+  const look: V3 = [0, 34 + 10 * push, 0];
+  const shake = t < 0 ? 0 : Math.max(0, 1 - t / 1.2);
+  const flash = interpolate(t, [-0.04, 0.05, 0.6], [0, 0.85, 0], clamp);
+  const glow = interpolate(t, [0, 0.4, 6], [0, 0.55, 0.3], clamp);
+  const k = spring({ frame: f - F.witness - 4, fps, config: { damping: 16 } });
+  const hl = ramp(f, F.split - 2, F.split + 8);
+  return (
+    <>
+      <AbsoluteFill style={{ translate: `${Math.sin(f * 2.1) * 14 * shake}px ${Math.cos(f * 2.9) * 10 * shake}px` }}>
+        <Diorama W={W} H={H} t={t} lead={LEAD} pos={pos} look={look} fov={v ? 62 : 48} />
+      </AbsoluteFill>
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(255,120,40,0.9) 0%, rgba(255,170,70,0.35) 45%, rgba(0,0,0,0) 70%)", opacity: glow, mixBlendMode: "screen" }} />
+      <AbsoluteFill style={{ background: "#fff6dc", opacity: flash }} />
+      <div
+        style={{
+          position: "absolute",
+          left: v ? W * 0.07 : W * 0.2,
+          right: v ? W * 0.07 : W * 0.2,
+          top: v ? H * 0.55 : H * 0.54,
+          background: COLOR.white,
+          padding: v ? "34px 40px 30px" : "24px 30px 22px",
+          boxShadow: "0 20px 60px rgba(0,0,0,0.45)",
+          opacity: Math.min(1, k * 1.4),
+          translate: `0px ${(1 - k) * 40}px`,
+        }}
+      >
+        <div style={{ position: "absolute", left: v ? 22 : 16, top: v ? -58 : -44, fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 150 : 110, color: COLOR.red, lineHeight: 1 }}>“</div>
+        <div style={{ fontFamily: CAPTION, fontWeight: 800, fontSize: v ? 50 : 38, lineHeight: 1.18, color: COLOR.ink, letterSpacing: "-0.01em" }}>
+          …the sky was{" "}
+          <span style={{ background: `linear-gradient(${COLOR.highlight}, ${COLOR.highlight}) left / ${hl * 100}% 100% no-repeat`, padding: "0 4px" }}>split in two</span>, and high above the forest the whole northern part of the sky appeared covered with fire…
+        </div>
+        <div style={{ marginTop: v ? 18 : 12, fontFamily: CAPTION, fontWeight: 700, fontSize: v ? 28 : 22, lineHeight: 1.25, color: COLOR.red }}>
+          Man at the Vanavara trading post, recorded by Kulik’s expeditions
+        </div>
+        <div style={{ fontFamily: CAPTION, fontWeight: 600, fontSize: v ? 24 : 19, color: "#555" }}>Quoted by NASA, 2008</div>
+      </div>
       <Fine text="3D illustration, not to scale" />
     </>
   );
@@ -671,7 +726,7 @@ const Orbit: React.FC<{ o: number }> = ({ o }) => {
         <circle cx={cx + r * Math.cos(ea)} cy={cy + r * Math.sin(ea)} r={14} fill="#4d8fe0" />
         <Rock x={kx} y={ky} s={0.7} rot={f * 2} />
       </Svg>
-      <Leader from={F.orbit + 6} x1={kx} y1={ky} x2={kx + (v ? -80 : 220)} y2={ky - (v ? 260 : 160)} label="Orbit around the Sun" sub="in the proposed model" />
+      <Leader from={F.orbit + 6} x1={kx} y1={ky} x2={W * (v ? 0.6 : 0.7)} y2={cy - r * (v ? 1.25 : 1.05)} label="Orbit around the Sun" sub="in the proposed model" />
     </AbsoluteFill>
   );
 };
@@ -817,7 +872,8 @@ const Ask: React.FC = () => {
 const Ui: React.FC = () => (
   <AbsoluteFill>
     <Shot a={0} b={F.early - X}><Hook3D /></Shot>
-    <Shot a={F.early - X} b={F.blast - X}><Globe /></Shot>
+    <Shot a={F.early - X} b={F.witness - X}><Globe /></Shot>
+    <Shot a={F.witness - X} b={F.blast - X}><Witness /></Shot>
     <Shot a={F.blast - X} b={F.afterwards - X}><Area /></Shot>
     <Shot a={F.afterwards - X} b={F.scientist - X}><Glow /></Shot>
     <Shot a={F.scientist - X} b={F.but - X}><Kulik /></Shot>

@@ -227,15 +227,62 @@ export const BrandCaptions: React.FC<{ words: CutWord[] }> = ({ words }) => {
 };
 
 /**
- * End card asking viewers to follow (owner's request, 2026-12-07). On screen only, never voiced, so the
- * closing question stays the last thing said (G2). Sits in the headline position with the "huh?" badge.
- * Wording is platform-neutral ("Follow") because one file goes to YouTube, TikTok, Instagram and
- * Facebook; YouTube viewers read it as subscribe. Keep `to` at the end of the short: it is the last frame.
+ * End card asking viewers to follow (owner's request, 2026-12-07). Sits in the headline position with
+ * the "huh?" badge, and lists the channel on each platform under it. Wording is platform-neutral
+ * ("Follow") because one file goes to YouTube, TikTok, Instagram and Facebook; YouTube viewers read it
+ * as subscribe. The platform marks are simplified drawings for identification only, not the official
+ * logo files. It stays to the last frame.
  */
-export const FollowCard: React.FC<{ from: number; line1?: string; line2?: string }> = ({
+export const PLATFORMS: { name: "youtube" | "tiktok" | "instagram" | "facebook"; handle: string }[] = [
+  { name: "youtube", handle: "@huhnestly" },
+  { name: "tiktok", handle: "@huhnestly" },
+  { name: "instagram", handle: "@huhnestly_" },
+  { name: "facebook", handle: "Huhnestly" },
+];
+
+const PlatformMark: React.FC<{ name: (typeof PLATFORMS)[number]["name"]; size: number }> = ({ name, size }) => (
+  <svg width={size} height={size} viewBox="0 0 48 48">
+    {name === "youtube" ? (
+      <>
+        <rect x="2" y="9" width="44" height="30" rx="9" fill="#FF0000" />
+        <path d="M20 17 L32 24 L20 31 Z" fill="#fff" />
+      </>
+    ) : name === "tiktok" ? (
+      <>
+        <rect x="2" y="2" width="44" height="44" rx="11" fill="#010101" />
+        <path d="M27 11 h5 c0.6 3.6 3 6 6.5 6.4 v5 c-2.5 0 -4.6 -0.8 -6.5 -2.1 v9.2 a8.5 8.5 0 1 1 -8.5 -8.5 v5.1 a3.4 3.4 0 1 0 3.5 3.4 Z" fill="#25F4EE" transform="translate(-1.2 -0.8)" />
+        <path d="M27 11 h5 c0.6 3.6 3 6 6.5 6.4 v5 c-2.5 0 -4.6 -0.8 -6.5 -2.1 v9.2 a8.5 8.5 0 1 1 -8.5 -8.5 v5.1 a3.4 3.4 0 1 0 3.5 3.4 Z" fill="#FE2C55" transform="translate(1.2 0.8)" />
+        <path d="M27 11 h5 c0.6 3.6 3 6 6.5 6.4 v5 c-2.5 0 -4.6 -0.8 -6.5 -2.1 v9.2 a8.5 8.5 0 1 1 -8.5 -8.5 v5.1 a3.4 3.4 0 1 0 3.5 3.4 Z" fill="#fff" />
+      </>
+    ) : name === "instagram" ? (
+      <>
+        <defs>
+          <linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stopColor="#FEDA75" />
+            <stop offset="0.35" stopColor="#FA7E1E" />
+            <stop offset="0.6" stopColor="#D62976" />
+            <stop offset="1" stopColor="#4F5BD5" />
+          </linearGradient>
+        </defs>
+        <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#igGrad)" />
+        <rect x="11" y="11" width="26" height="26" rx="8" fill="none" stroke="#fff" strokeWidth="3.4" />
+        <circle cx="24" cy="24" r="6.2" fill="none" stroke="#fff" strokeWidth="3.4" />
+        <circle cx="32.3" cy="15.7" r="2" fill="#fff" />
+      </>
+    ) : (
+      <>
+        <circle cx="24" cy="24" r="22" fill="#1877F2" />
+        <path d="M26.5 46 V30 h5 l0.8 -6 h-5.8 v-3.6 c0 -1.7 0.6 -2.9 3 -2.9 h3 v-5.3 c-0.6 -0.1 -2.4 -0.2 -4.4 -0.2 c-4.4 0 -7.4 2.7 -7.4 7.6 V24 h-5 v6 h5 v16 Z" fill="#fff" />
+      </>
+    )}
+  </svg>
+);
+
+export const FollowCard: React.FC<{ from: number; line1?: string; line2?: string; platforms?: typeof PLATFORMS }> = ({
   from,
-  line1 = "Follow for more science and history",
-  line2 = "that makes you go huh?",
+  line1 = "Follow for more",
+  line2 = "science and history",
+  platforms = PLATFORMS,
 }) => {
   const L = useLayout();
   const h = brand(L).headline;
@@ -245,55 +292,69 @@ export const FollowCard: React.FC<{ from: number; line1?: string; line2?: string
   const pop = interpolate(frame, [from + 4, from + 4 + fps * 0.25, from + 4 + fps * 0.45], [0.6, 1.12, 1], clamp);
   if (frame < from) return null;
   const badge = h.fontSize * 1.9;
+  const icon = h.fontSize * 0.95;
   return (
-    <div
-      style={{
-        position: "absolute",
-        left: h.x,
-        top: h.y,
-        display: "flex",
-        alignItems: "center",
-        gap: h.padX * 0.7,
-        opacity: k,
-        translate: `${(1 - k) * -24}px 0px`,
-      }}
-    >
-      <div
-        style={{
-          width: badge,
-          height: badge,
-          borderRadius: "50%",
-          background: COLOR.highlight,
-          color: COLOR.ink,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontFamily: CAPTION,
-          fontWeight: 900,
-          fontSize: h.fontSize * 0.62,
-          letterSpacing: "-0.03em",
-          scale: `${pop}`,
-          boxShadow: "0 10px 30px rgba(0,0,0,0.35)",
-          flexShrink: 0,
-        }}
-      >
-        huh?
+    <div style={{ position: "absolute", left: h.x, top: h.y, opacity: k, translate: `${(1 - k) * -24}px 0px` }}>
+      <div style={{ display: "flex", alignItems: "center", gap: h.padX * 0.7 }}>
+        <div
+          style={{
+            width: badge,
+            height: badge,
+            borderRadius: "50%",
+            background: COLOR.highlight,
+            color: COLOR.ink,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            fontFamily: CAPTION,
+            fontWeight: 900,
+            fontSize: h.fontSize * 0.62,
+            letterSpacing: "-0.03em",
+            scale: `${pop}`,
+            boxShadow: "0 10px 30px rgba(0,0,0,0.35)",
+            flexShrink: 0,
+          }}
+        >
+          huh?
+        </div>
+        <div
+          style={{
+            background: COLOR.white,
+            padding: `${h.padY}px ${h.padX}px`,
+            fontFamily: CAPTION,
+            fontWeight: 900,
+            fontSize: h.fontSize * 0.78,
+            lineHeight: 1.08,
+            letterSpacing: "-0.02em",
+            color: COLOR.ink,
+            maxWidth: h.maxWidth - badge,
+          }}
+        >
+          <div>{line1}</div>
+          <div style={{ color: COLOR.red }}>{line2}</div>
+        </div>
       </div>
       <div
         style={{
-          background: COLOR.white,
+          marginTop: h.padY * 1.4,
+          display: "grid",
+          gridTemplateColumns: "1fr 1fr",
+          columnGap: h.padX,
+          rowGap: h.padY,
+          background: "rgba(18,18,18,0.72)",
           padding: `${h.padY}px ${h.padX}px`,
-          fontFamily: CAPTION,
-          fontWeight: 900,
-          fontSize: h.fontSize * 0.78,
-          lineHeight: 1.08,
-          letterSpacing: "-0.02em",
-          color: COLOR.ink,
-          maxWidth: h.maxWidth - badge,
+          width: "fit-content",
         }}
       >
-        <div>{line1}</div>
-        <div style={{ color: COLOR.red }}>{line2}</div>
+        {platforms.map((p, i) => {
+          const pk = interpolate(frame, [from + 8 + i * 4, from + 16 + i * 4], [0, 1], { ...clamp, easing: out });
+          return (
+            <div key={p.name} style={{ display: "flex", alignItems: "center", gap: h.padX * 0.45, opacity: pk, translate: `0px ${(1 - pk) * 14}px` }}>
+              <PlatformMark name={p.name} size={icon} />
+              <span style={{ fontFamily: CAPTION, fontWeight: 800, fontSize: h.fontSize * 0.5, color: COLOR.white }}>{p.handle}</span>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
