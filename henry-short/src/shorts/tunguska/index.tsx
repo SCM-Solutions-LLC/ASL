@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Easing, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLOR } from "../../brand/tokens";
 import { HeadlineBox, HighlightTag, Leader, SmallPrint } from "../../brand/ui";
 import { makeEdit } from "../../edit";
@@ -8,6 +8,7 @@ import alignment from "../../generated/tunguska.alignment.json";
 import { ramp, ease } from "../altar-stone/shots";
 import type { Short } from "../types";
 import { Earth, projector } from "./earth";
+import { BURST_Y, Diorama, LAKE, fireballAt, toScreen, type V3 } from "./three";
 
 // Tunguska, 1908: the explosion that left no crater. The idea (B3) is a case file told as two
 // suspects. The evidence comes first, in Kulik's own 1920s photographs (the felled forest, the
@@ -22,9 +23,8 @@ const edit = makeEdit({ alignment });
 const at = edit.at;
 
 const F = {
-  hookBlast: at("blast", 0),
   threw: at("threw"),
-  flattened: at("flattened"),
+  burst3d: at("threw") - 5,
   early: at("early"),
   fireball: at("fireball"),
   flash: at("flash"),
@@ -240,18 +240,6 @@ const VTOP = 0.53; // 9:16: the print's centre
 const box = (W: number, H: number, v: boolean, aspect: number, fill: number) =>
   (v ? [W, H * 0.64] : [W * fill * 0.62, (W * fill * 0.62) / aspect]) as [number, number];
 
-// Where a point (u, vv as fractions of the picture) lands on screen at zoom 1 with the picture panned
-// to (px, py), for leader lines.
-const photoPoint = (W: number, H: number, v: boolean, aspect: number, u: number, vv: number, fill = 1, top = 0.5, px = 0.5, py = 0.5) => {
-  const [w, h] = box(W, H, v, aspect, fill);
-  const k = Math.max(w / aspect, h); // cover: the picture's drawn height
-  const iw = k * aspect;
-  const ih = k;
-  const left = W / 2 - w / 2;
-  const tp = H * (v ? VTOP : top) - h / 2;
-  return [left + (w - iw) * px + u * iw, tp + (h - ih) * py + vv * ih] as const;
-};
-
 // Credits and "not to scale": bottom left in 9:16 (clear of the diagrams, above the platform's own
 // caption area), the brand position in 16:9. Never left out (A6, D1).
 const Fine: React.FC<{ text: string }> = ({ text }) => {
@@ -263,55 +251,32 @@ const Fine: React.FC<{ text: string }> = ({ text }) => {
 // ---------------------------------------------------------------- 1. Hook: the felled forest
 
 const FELLED = "img/tunguska/kulik-felled-trees.jpg"; // 684×455
-const STANDING = "img/tunguska/kulik-telegraph-trees.jpg"; // 544×433
 
-const Hook: React.FC = () => {
+// 3D opening: the fireball comes in over the taiga from the south-east, bursts above it, and the
+// shock front lays the forest flat, pointing away from the centre. An illustration, not to scale.
+const mix3 = (a: V3, b: V3, k: number): V3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+const LEAD = 2.0; // seconds of fireball before the burst
+const Hook3D: React.FC = () => {
   const f = useCurrentFrame();
-  const { W, H, v } = useP();
-  // A fireball crosses the dark sky over the forest and bursts on "blast"; the flash fades to show
-  // what it left: the flattened trees, in Kulik's photograph.
-  const boom = F.hookBlast;
-  const t = Easing.in(Easing.quad)(ramp(f, 0, boom));
-  const x = W * (1.05 - 0.6 * t);
-  const y = H * (v ? 0.2 + 0.14 * t : 0.1 + 0.2 * t);
-  const flash = interpolate(f, [boom - 2, boom + 2, boom + 30], [0, 1, 0], clamp);
-  const kick = 1 + 0.2 * (1 - Easing.out(Easing.cubic)(ramp(f, boom, boom + 30)));
-  // A second, smaller jolt on "threw people into the air", then a cut in close on "flattened".
-  const jolt = f < F.threw ? 0 : Math.max(0, 1 - (f - F.threw) / 20) * 0.6;
-  const shake = (f < boom ? 0 : Math.max(0, 1 - (f - boom) / 26)) + jolt;
-  const gust = interpolate(f, [F.threw, F.threw + 4, F.threw + 22], [0, 0.35, 0], clamp);
-  const close = f >= F.flattened;
-  const dark = interpolate(f, [0, boom], [0.72, 0.5], clamp) * (f < boom + 2 ? 1 : 0);
+  const { W, H, fps } = useP();
+  const t = (f - F.burst3d) / fps;
+  const up = inOut((t - 0.25) / 3.0);
+  const down = inOut((t - 3.6) / 4.2);
+  const low: V3 = [-95, 30, 20];
+  const high: V3 = [-175, 150, 120];
+  const near: V3 = [-52, 26, 38];
+  const pos = mix3(mix3(low, high, up), near, down);
+  const fb = fireballAt(Math.min(t, 0), LEAD);
+  const look = mix3(mix3([fb[0] * 0.6, 40, fb[2] * 0.6], [0, 4, 0], up), [0, 7, 0], down);
+  const shake = t < 0 ? 0 : Math.max(0, 1 - t / 1.1);
+  const flash = interpolate(t, [-0.04, 0.03, 0.4], [0, 0.9, 0], clamp);
   return (
     <>
-      <AbsoluteFill style={{ scale: `${kick}`, translate: `${Math.sin(f * 2.3) * 16 * shake}px ${Math.cos(f * 3.1) * 11 * shake}px` }}>
-        {close ? (
-          <Photo src={FELLED} aspect={684 / 455} a={F.flattened} b={F.early} z0={1.5} z1={1.72} x0={0.3} x1={0.55} y0={0.75} y1={0.7} top={0.55} fill={1} />
-        ) : (
-          <Photo src={FELLED} aspect={684 / 455} a={0} b={F.flattened} z0={1.0} z1={1.12} x0={0.5} x1={0.6} top={0.55} fill={1} />
-        )}
+      <AbsoluteFill style={{ translate: `${Math.sin(f * 2.3) * 18 * shake}px ${Math.cos(f * 3.1) * 12 * shake}px`, scale: `${1 + 0.04 * shake}` }}>
+        <Diorama W={W} H={H} t={t} lead={LEAD} pos={pos} look={look} fov={54 - 12 * up} />
       </AbsoluteFill>
-      <AbsoluteFill style={{ background: "#05070d", opacity: dark }} />
-      {f < boom + 2 ? (
-        <Svg>
-          <defs>
-            <radialGradient id="tgHook">
-              <stop offset="0" stopColor="#fffbe8" />
-              <stop offset="0.3" stopColor="#ffd27a" stopOpacity="0.95" />
-              <stop offset="1" stopColor="#ff6a2a" stopOpacity="0" />
-            </radialGradient>
-            <linearGradient id="tgTrail" gradientUnits="userSpaceOnUse" x1={x} y1={y} x2={x + W * 0.5} y2={y - W * 0.12}>
-              <stop offset="0" stopColor="#fff1c4" />
-              <stop offset="0.4" stopColor="#ffb054" stopOpacity="0.6" />
-              <stop offset="1" stopColor="#ff6a2a" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <line x1={x} y1={y} x2={x + W * 0.5} y2={y - W * 0.12} stroke="url(#tgTrail)" strokeWidth={26} strokeLinecap="round" />
-          <circle cx={x} cy={y} r={(v ? 150 : 110) * (0.7 + 0.5 * t)} fill="url(#tgHook)" />
-        </Svg>
-      ) : null}
-      <AbsoluteFill style={{ background: "#fff6dc", opacity: Math.max(flash, gust) }} />
-      <Fine text="Photo: Leonid Kulik expedition, 1920s (via NASA). Fireball: illustration" />
+      <AbsoluteFill style={{ background: "#fff6dc", opacity: flash }} />
+      <Fine text="3D illustration, not to scale" />
     </>
   );
 };
@@ -372,69 +337,26 @@ const Globe: React.FC = () => {
   );
 };
 
-// ---------------------------------------------------------------- 3. The fallen area, from above
+// ---------------------------------------------------------------- 3. The fallen area, from above (3D)
 
-// A butterfly-ish outline about (0,0), unit size; the area where trees fell, simplified.
-const wing = (a: number) => 1 + 0.32 * Math.cos(2 * a - 0.5) + 0.12 * Math.cos(4 * a);
-const TREES = (() => {
-  const out: { x: number; y: number; d: number; a: number }[] = [];
-  for (let i = 0; i < 900; i++) {
-    const a = random(`a${i}`) * Math.PI * 2;
-    const d = Math.sqrt(random(`d${i}`)) * wing(a) * 0.98;
-    out.push({ x: Math.cos(a) * d, y: Math.sin(a) * d, d, a });
-  }
-  return out;
-})();
-
-// The forest from above: green crowns that the shock front turns into pale trunks lying outward.
-const Forest: React.FC<{ s: number; wave: number }> = ({ s, wave }) => (
-  <>
-    {TREES.map((t, i) => {
-      const hit = t.d < wave;
-      const fall = hit && t.d > 0.14 ? ease(ramp(wave, t.d, t.d + 0.12)) : 0;
-      const len = s * 0.075;
-      const x = t.x * s;
-      const y = t.y * s;
-      return fall > 0 ? (
-        <line key={i} x1={x} y1={y} x2={x + Math.cos(t.a) * len * fall} y2={y + Math.sin(t.a) * len * fall} stroke="#e6d3a3" strokeWidth={s * 0.011} strokeLinecap="round" />
-      ) : (
-        <circle key={i} cx={x} cy={y} r={s * 0.016} fill={t.d <= 0.14 && hit ? "#e6d3a3" : "#5fa35a"} />
-      );
-    })}
-  </>
-);
+const AFTER = 30; // seconds after the burst: everything has settled
 
 const Area: React.FC = () => {
   const f = useCurrentFrame();
-  const { W, H, v } = useP();
-  const s = v ? W * 0.3 : H * 0.3;
-  const cx = W * 0.5;
-  const cy = H * (v ? 0.5 : 0.56);
-  const wave = ramp(f, F.blast - 4, F.blast + 46) * 1.5; // the shock front, in shape units
-  const zoom = 1.25 - 0.25 * inOut(ramp(f, F.blast - X, F.blast + 40)); // pull back as the wave spreads
-  const rot = -6 + 10 * ramp(f, F.blast - X, F.afterwards);
-  const outline = Array.from({ length: 181 }, (_, k) => {
-    const a = (k / 180) * Math.PI * 2;
-    return `${k ? "L" : "M"} ${(Math.cos(a) * wing(a) * s).toFixed(1)} ${(Math.sin(a) * wing(a) * s).toFixed(1)}`;
-  }).join(" ");
-  const draw = ramp(f, F.thousand - 10, F.thousand + 20);
+  const { W, H, v, fps } = useP();
+  const t = (f - (F.blast - 4)) / fps;
+  const rise = inOut(ramp(f, F.blast - X, F.blast + 50));
+  // Looking straight down with east at the top, so the long axis of the fall zone runs up the frame.
+  const pos: V3 = [40, (v ? 175 : 160) + 95 * rise, 0];
   return (
     <>
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse 90% 60% at 50% 50%, #22331f, #0b110b 85%)" }} />
-      <Svg>
-        <g transform={`translate(${cx} ${cy}) scale(${zoom}) rotate(${rot})`}>
-          <Forest s={s} wave={wave} />
-          {wave > 0 && wave < 1.5 ? <circle r={wave * s} fill="none" stroke="#ffd27a" strokeWidth={8} opacity={0.8 * (1 - wave / 1.5)} /> : null}
-          <path d={outline} fill={COLOR.highlight} fillOpacity={0.08 * draw} stroke={COLOR.highlight} strokeWidth={7} strokeDasharray="6000" strokeDashoffset={6000 * (1 - draw)} />
-          <circle r={s * 0.03} fill={COLOR.highlight} stroke={COLOR.ink} strokeWidth={3} />
-        </g>
-      </Svg>
-      <Vignette k={0.6} />
-      <HighlightTag from={F.thousand} x={W * 0.5} y={H * (v ? 0.8 : 0.88)} text="2,150 km²" />
-      <Txt x={W * 0.5} y={H * (v ? 0.8 : 0.88) + (v ? 50 : 40)} size={v ? 38 : 30} align="center" o={ramp(f, F.thousand + 6, F.thousand + 14)}>
+      <Diorama W={W} H={H} t={t} fireball={false} fog={false} pos={pos} look={[0, 0, 0]} fov={v ? 40 : 34} outline={ramp(f, F.thousand - 10, F.thousand + 20)} />
+      <Vignette k={0.35} />
+      <HighlightTag from={F.thousand} x={W * 0.5} y={H * (v ? 0.72 : 0.84)} text="2,150 km²" />
+      <Txt x={W * 0.5} y={H * (v ? 0.72 : 0.84) + (v ? 50 : 40)} size={v ? 38 : 30} align="center" o={ramp(f, F.thousand + 6, F.thousand + 14)}>
         Area where trees fell
       </Txt>
-      <Fine text="Shape simplified" />
+      <Fine text="3D illustration. Shape simplified" />
     </>
   );
 };
@@ -542,174 +464,84 @@ const Kulik: React.FC = () => {
   );
 };
 
-// ---------------------------------------------------------------- 6. The clue: trees left standing
+// ---------------------------------------------------------------- 6. The clue: trees left standing (3D)
 
 const Standing: React.FC = () => {
+  const f = useCurrentFrame();
   const { W, H, v } = useP();
-  const asp = 544 / 433;
-  const [px, py] = photoPoint(W, H, v, asp, 0.42, 0.42, 1.0, 0.52, 0.42, 0.42);
+  const k = ramp(f, F.but - X, F.clues);
+  const ang = 2.3 + 0.35 * k;
+  const pos: V3 = [Math.cos(ang) * (50 - 8 * k), 13, Math.sin(ang) * (50 - 8 * k)];
+  const look: V3 = [0, 8, 0];
+  const fov = v ? 46 : 34;
+  const [px, py] = toScreen(W, H, pos, look, fov, [0, 11, 0]);
   return (
     <>
-      <Photo src={STANDING} aspect={asp} a={F.but - X} b={F.clues} z0={1.0} z1={1.05} x0={0.42} x1={0.42} y0={0.42} y1={0.42} top={0.52} fill={1.0} shade={0.6} />
-      <Leader from={F.centre} x1={px} y1={py} x2={px + (v ? 140 : 260)} y2={py - (v ? 260 : 200)} label="Epicentre" sub="Trees left standing" />
+      <Diorama W={W} H={H} t={AFTER} fireball={false} pos={pos} look={look} fov={fov} />
+      <Leader from={F.centre} x1={px} y1={py} x2={px + (v ? 140 : 260)} y2={py - (v ? 300 : 200)} label="Epicentre" sub="Trees left standing" />
       <HighlightTag from={F.telegraph} x={W * 0.5} y={H * (v ? 0.8 : 0.86)} text="LIKE TELEGRAPH POLES" />
-      <Fine text="Photo: Leonid Kulik expedition (via NASA)" />
+      <Fine text="3D illustration, not to scale" />
     </>
   );
 };
 
-// ---------------------------------------------------------------- 7. Airburst, side view
-
-const SIDE = Array.from({ length: 13 }, (_, i) => ({ u: (i + 0.5) / 13 - 0.5, h: 0.85 + random(`h${i}`) * 0.3 }));
+// ---------------------------------------------------------------- 7. Airburst, from the side (3D)
 
 const Airburst: React.FC = () => {
   const f = useCurrentFrame();
-  const { W, H, v } = useP();
-  const ground = H * (v ? 0.8 : 0.84);
-  const bx = W * 0.5;
-  const by = H * (v ? 0.42 : 0.36);
-  const boom = F.air;
-  const drop = ground - by;
-  // The fireball comes down a shallow diagonal and bursts at (bx, by).
-  const tIn = Easing.in(Easing.quad)(ramp(f, F.clues - X, boom));
-  const kx = v ? 0.55 : 0.9; // sideways travel per unit of descent
-  const D = H * 0.4;
-  const fx = bx + kx * D * (1 - tIn);
-  const fy = by - D * (1 - tIn);
-  const span = 70; // frames for the shock front to cross the scene
-  const reach = Math.hypot(W * 0.55, drop);
-  const R = (k: number) => reach * ramp(f, boom + k * 9, boom + k * 9 + span);
-  const glow = interpolate(f, [boom, boom + 5, boom + 50], [0, 1, 0.35], clamp);
-  const flash = interpolate(f, [boom, boom + 3, boom + 16], [0, 0.6, 0], clamp);
-  const miss = ramp(f, F.exploded, F.exploded + 14); // the path it never finished
-  const th0 = v ? 250 : 170;
+  const { W, H, v, fps } = useP();
+  const t = (f - F.air) / fps;
+  const lead = (F.air - (F.clues - X)) / fps;
+  const back = inOut(ramp(f, F.air + 6, F.air + 70));
+  const pos = mix3([-160, 26, 70], [-215, 62, 95], back);
+  const fb = fireballAt(Math.min(t, 0), lead);
+  const look = mix3([fb[0] * 0.35, 30, fb[2] * 0.35], [0, 20, 0], back);
+  const fov = v ? 52 : 36;
+  const S = (p: V3) => toScreen(W, H, pos, look, fov, p);
+  const [bx, by] = S([0, BURST_Y, 0]);
+  const [mx, my] = S([0, BURST_Y / 2, 0]);
+  const [tx, ty] = S([0, 9, 0]);
+  const shake = t < 0 ? 0 : Math.max(0, 1 - t / 0.9);
+  const flash = interpolate(t, [-0.04, 0.05, 0.6], [0, 0.8, 0], clamp);
   return (
     <>
-      <AbsoluteFill style={{ background: `linear-gradient(to bottom, #16233f 0%, #2f4a78 38%, #7d8fb0 ${(ground / H) * 82}%, #e2b995 ${(ground / H) * 100}%)` }} />
-      <Svg>
-        <defs>
-          <radialGradient id="tgBurst">
-            <stop offset="0" stopColor="#fffbe8" />
-            <stop offset="0.3" stopColor="#ffd27a" stopOpacity="0.95" />
-            <stop offset="0.65" stopColor="#ff8a3a" stopOpacity="0.5" />
-            <stop offset="1" stopColor="#ff5a20" stopOpacity="0" />
-          </radialGradient>
-        </defs>
-        <path d={`M 0 ${ground} L 0 ${ground - 70} Q ${W * 0.2} ${ground - 130} ${W * 0.42} ${ground - 60} T ${W * 0.8} ${ground - 90} T ${W} ${ground - 50} L ${W} ${ground} Z`} fill="#24364f" opacity={0.7} />
-        <rect x={0} y={ground} width={W} height={H - ground} fill="#141c14" />
-        {/* shock fronts */}
-        {f >= boom
-          ? [0, 1, 2].map((k) => {
-              const rr = R(k);
-              return rr > 0 && rr < reach ? <circle key={k} cx={bx} cy={by} r={rr} fill="none" stroke="#ffe2a8" strokeWidth={8 - k * 2} opacity={(0.75 - k * 0.2) * (1 - rr / reach)} /> : null;
-            })
-          : null}
-        {/* the path it never finished, and where it would have hit */}
-        <line x1={bx} y1={by} x2={bx - kx * drop * miss} y2={by + drop * miss} stroke="#fff" strokeWidth={4} strokeDasharray="6 14" strokeLinecap="round" opacity={0.7 * miss} />
-        {miss >= 1 ? <ellipse cx={bx - kx * drop} cy={ground} rx={46} ry={12} fill="none" stroke="#fff" strokeWidth={4} strokeDasharray="8 8" opacity={0.8} /> : null}
-        {/* trees: the ones right under the burst stay up, stripped; the rest fall outward */}
-        {SIDE.map((t, i) => {
-          const x = bx + t.u * W * 1.02;
-          const dist = Math.hypot(x - bx, drop);
-          const tHit = boom + (dist / reach) * span;
-          const near = Math.abs(t.u) < 0.13;
-          const fall = !near ? ease(ramp(f, tHit, tHit + 12)) : 0;
-          const ang = Math.sign(t.u) * 80 * fall;
-          const th = th0 * t.h;
-          const bare = f >= tHit;
-          const shake = near && bare ? Math.sin((f - tHit) / 2) * 3 * Math.max(0, 1 - (f - tHit) / 20) : 0;
-          return (
-            <g key={i} transform={`translate(${x} ${ground}) rotate(${ang + shake})`}>
-              <line x1={0} y1={0} x2={0} y2={-th} stroke={bare ? "#d9c8a0" : "#8a7458"} strokeWidth={10} strokeLinecap="round" />
-              {!bare ? (
-                <>
-                  <path d={`M -44 ${-th * 0.3} L 0 ${-th * 0.78} L 44 ${-th * 0.3} Z`} fill="#3f7a3a" />
-                  <path d={`M -34 ${-th * 0.58} L 0 ${-th - 26} L 34 ${-th * 0.58} Z`} fill="#4c8c45" />
-                </>
-              ) : null}
-            </g>
-          );
-        })}
-        {/* fireball and trail, before the burst */}
-        {f < boom ? (
-          <g>
-            <line x1={fx + kx * 300} y1={fy - 300} x2={fx} y2={fy} stroke="#ffb054" strokeWidth={22} strokeLinecap="round" opacity={0.3} />
-            <line x1={fx + kx * 150} y1={fy - 150} x2={fx} y2={fy} stroke="#fff1c4" strokeWidth={10} strokeLinecap="round" opacity={0.85} />
-            <circle cx={fx} cy={fy} r={60} fill="url(#tgBurst)" />
-          </g>
-        ) : (
-          <circle cx={bx} cy={by} r={(v ? 300 : 220) * (0.5 + 0.5 * Math.min(1, (f - boom) / 10))} fill="url(#tgBurst)" opacity={glow} />
-        )}
-        {/* altitude marker */}
-        <g opacity={ramp(f, F.ten - 6, F.ten + 6)}>
-          <line x1={W * 0.14} y1={by} x2={W * 0.14} y2={ground} stroke="#fff" strokeWidth={4} />
-          <line x1={W * 0.11} y1={by} x2={W * 0.17} y2={by} stroke="#fff" strokeWidth={4} />
-          <line x1={W * 0.11} y1={ground} x2={W * 0.17} y2={ground} stroke="#fff" strokeWidth={4} />
-        </g>
-      </Svg>
+      <AbsoluteFill style={{ translate: `${Math.sin(f * 2.3) * 12 * shake}px ${Math.cos(f * 3.1) * 8 * shake}px`, scale: `${1 + 0.03 * shake}` }}>
+        <Diorama W={W} H={H} t={t} lead={lead} pos={pos} look={look} fov={fov} pole={ramp(f, F.ten - 8, F.ten + 6)} />
+      </AbsoluteFill>
       <AbsoluteFill style={{ background: "#fff6dc", opacity: flash }} />
-      <Txt x={W * 0.14 + 22} y={(by + ground) / 2 - 24} size={v ? 44 : 34} o={ramp(f, F.ten - 2, F.ten + 8)}>
+      <Txt x={mx + 26} y={my - 24} size={v ? 44 : 34} o={ramp(f, F.ten - 2, F.ten + 8)}>
         ~10 km up
       </Txt>
       <Leader from={F.air + 6} to={F.nasa} x1={bx} y1={by} x2={bx + (v ? 150 : 260)} y2={by - (v ? 210 : 130)} label="Airburst" />
-      <Leader from={F.nasa + 10} x1={bx} y1={ground - th0 * 0.7} x2={bx + (v ? 120 : 300)} y2={ground + (v ? 150 : 90)} label="Trees left standing" />
-      <Fine text="Diagram, not to scale" />
+      <Leader from={F.nasa + 10} x1={tx} y1={ty} x2={tx + (v ? 150 : 300)} y2={ty + (v ? 190 : 110)} label="Trees left standing" />
+      <Fine text="3D illustration, not to scale" />
     </>
   );
 };
 
-// ---------------------------------------------------------------- 8. Lake Cheko
+// ---------------------------------------------------------------- 8. Lake Cheko (3D)
 
 const Lake: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
-  const cx = W * (v ? 0.56 : 0.54);
-  const cy = H * (v ? 0.62 : 0.68);
-  const km = v ? 52 : 44; // px per km
-  // Azimuth ~348° (clockwise from north), ~9 km.
-  const az = (348 * Math.PI) / 180;
-  const lx = cx + Math.sin(az) * 9 * km;
-  const ly = cy - Math.cos(az) * 9 * km;
-  const z = 1 + 0.08 * inOut(ramp(f, F.lake - X, F.then));
-  const line = ramp(f, F.lake + 6, F.lake + 26);
+  const k = inOut(ramp(f, F.lake - X, F.then));
+  const pos: V3 = [16 - 6 * k, 66 - 8 * k, 70 - 10 * k];
+  const look: V3 = [-4, 0, -17];
+  const fov = v ? 46 : 32;
+  const S = (p: V3) => toScreen(W, H, pos, look, fov, p);
+  const [cx, cy] = S([0, 8, 0]);
+  const [lx, ly] = S([LAKE[0], 4, LAKE[2]]);
   // The proposal: a piece breaks off over the centre and comes down where the lake is.
   const fly = Easing.in(Easing.quad)(ramp(f, F.proposed, F.crater3));
-  const px = cx + (lx - cx) * fly;
-  const py = cy + (ly - cy) * fly;
-  const splash = ramp(f, F.crater3, F.crater3 + 24);
-  const doubt = ramp(f, F.dispute - 4, F.dispute + 8);
-  const s = 26 * km; // the fallen area is far wider than this view
   return (
     <>
-      <AbsoluteFill style={{ background: "radial-gradient(ellipse 90% 60% at 50% 55%, #22331f, #0b110b 85%)" }} />
-      <AbsoluteFill style={{ scale: `${z}`, transformOrigin: `${(cx / W) * 100}% ${(cy / H) * 100}%` }}>
-        <Svg>
-          <g transform={`translate(${cx} ${cy})`} opacity={0.5}>
-            <Forest s={s * 0.42} wave={9} />
-          </g>
-          {/* the lake */}
-          <path d={`M ${lx - 44} ${ly} q 12 -34 48 -28 q 38 8 34 34 q -8 28 -44 26 q -34 -2 -38 -32 Z`} fill="#3d7fc2" stroke="#bfe0ff" strokeWidth={4} />
-          {/* centre of the blast */}
-          <g transform={`translate(${cx} ${cy})`}>
-            <circle r={16} fill={COLOR.highlight} stroke={COLOR.ink} strokeWidth={3} />
-            <circle r={34 + 6 * Math.sin(f / 8)} fill="none" stroke={COLOR.highlight} strokeWidth={3} opacity={0.6} />
-          </g>
-          <line x1={cx} y1={cy} x2={cx + (lx - cx) * line} y2={cy + (ly - cy) * line} stroke="#fff" strokeWidth={4} strokeDasharray="12 10" opacity={0.85 - 0.5 * doubt} />
-          {f >= F.proposed && fly < 1 ? (
-            <g>
-              <line x1={px} y1={py} x2={px - (lx - cx) * 0.12} y2={py - (ly - cy) * 0.12} stroke="#ffd27a" strokeWidth={10} strokeLinecap="round" opacity={0.6} />
-              <circle cx={px} cy={py} r={14} fill="#fff1c4" />
-            </g>
-          ) : null}
-          {splash > 0 && splash < 1 ? <circle cx={lx} cy={ly} r={30 + 90 * splash} fill="none" stroke="#ffd27a" strokeWidth={5} opacity={1 - splash} /> : null}
-        </Svg>
-        <Txt x={cx + 48} y={cy - 18} size={v ? 38 : 30} o={ramp(f, F.lake - X, F.lake + 6)}>Epicentre</Txt>
-        <Txt x={(cx + lx) / 2 + 26} y={(cy + ly) / 2 - 20} size={v ? 38 : 30} o={ramp(f, F.lake + 20, F.lake + 30)}>~9 km</Txt>
-      </AbsoluteFill>
-      <Leader from={F.lake} x1={lx} y1={ly} x2={lx + (v ? 110 : 240)} y2={ly - (v ? 150 : 110)} label="Lake Cheko" />
+      <Diorama W={W} H={H} t={AFTER} fireball={false} pos={pos} look={look} fov={fov} lake toLake={ramp(f, F.lake + 6, F.lake + 26)} fragment={f >= F.proposed ? fly : 0} splash={ramp(f, F.crater3, F.crater3 + 24)} />
+      <Txt x={cx + 40} y={cy - 10} size={v ? 38 : 30} o={ramp(f, F.lake - X, F.lake + 6)}>Epicentre</Txt>
+      <Txt x={(cx + lx) / 2 + 34} y={(cy + ly) / 2 - 20} size={v ? 38 : 30} o={ramp(f, F.lake + 20, F.lake + 30)}>~9 km</Txt>
+      <Leader from={F.lake} x1={lx} y1={ly} x2={lx + (v ? 150 : 240)} y2={ly - (v ? 190 : 110)} label="Lake Cheko" />
       <HighlightTag from={F.crater3} x={W * 0.5} y={H * (v ? 0.84 : 0.9)} text="CRATER?" to={F.dispute} />
       <HighlightTag from={F.dispute} x={W * 0.5} y={H * (v ? 0.84 : 0.9)} text="DISPUTED" />
-      <Fine text="Map simplified" />
+      <Fine text="3D illustration, not to scale" />
     </>
   );
 };
@@ -930,9 +762,11 @@ const Ask: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
   const k = useSpring(F.which, 12);
+  const orbit = ramp(f, F.which - X, F.end + 30);
   return (
     <>
-      <Photo src={FELLED} aspect={684 / 455} a={F.which - X} b={F.end + 30} z0={1.15} z1={1.3} x0={0.6} x1={0.5} top={0.45} fill={1} dim={0.35} />
+      <Diorama W={W} H={H} t={AFTER} fireball={false} pos={[Math.cos(2.4 + 0.45 * orbit) * 150, 85, Math.sin(2.4 + 0.45 * orbit) * 150]} look={[0, 0, 0]} fov={v ? 46 : 34} />
+      <AbsoluteFill style={{ background: "rgba(0,0,0,0.18)" }} />
       {f >= F.which ? (
         <div
           style={{
@@ -957,7 +791,7 @@ const Ask: React.FC = () => {
           Airburst or skimmer?
         </div>
       ) : null}
-      <Fine text="Photo: Leonid Kulik expedition, 1920s (via NASA)" />
+      <Fine text="3D illustration, not to scale" />
     </>
   );
 };
@@ -966,7 +800,7 @@ const Ask: React.FC = () => {
 
 const Ui: React.FC = () => (
   <AbsoluteFill>
-    <Shot a={0} b={F.early - X}><Hook /></Shot>
+    <Shot a={0} b={F.early - X}><Hook3D /></Shot>
     <Shot a={F.early - X} b={F.blast - X}><Globe /></Shot>
     <Shot a={F.blast - X} b={F.afterwards - X}><Area /></Shot>
     <Shot a={F.afterwards - X} b={F.scientist - X}><Glow /></Shot>
@@ -979,7 +813,7 @@ const Ui: React.FC = () => (
     <Shot a={F.explain - X} b={F.which - X}><Suspects /></Shot>
     <Shot a={F.which - X} b={F.end + 30}><Ask /></Shot>
 
-    <HeadlineBox line1="Siberia, 1908" line2="What caused this?" from={F.hookBlast + 10} to={F.early - X} />
+    <HeadlineBox line1="Siberia, 1908" line2="What caused this?" from={F.burst3d + 24} to={F.early - X} />
     <HeadlineBox line1="30 June 1908" line2="Siberia" from={F.early - X} to={F.blast - X} />
     <HeadlineBox line1="Trees down across" line2="2,150 km²" from={F.blast - X} to={F.afterwards - X} />
     <HeadlineBox line1="Afterwards," line2="a glowing sky" from={F.afterwards - X} to={F.scientist - X} />
@@ -1002,7 +836,7 @@ export const tunguska: Short = {
   music: "discovery",
   sfx: [
     { at: 0, name: "whoosh", volume: 0.25 },
-    { at: F.hookBlast, name: "rumble", volume: 0.4 },
+    { at: F.burst3d, name: "rumble", volume: 0.4 },
     { at: F.fireball - 6, name: "whoosh", volume: 0.2 },
     { at: F.flash, name: "rumble", volume: 0.35 },
     { at: F.blast, name: "thud", volume: 0.2 },
