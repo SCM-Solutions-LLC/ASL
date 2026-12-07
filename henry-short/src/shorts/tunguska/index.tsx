@@ -506,7 +506,7 @@ const Standing: React.FC = () => {
       <Photo src={STANDING} aspect={asp} a={F.but - X} b={F.clues} z0={1.0} z1={1.15} x0={0.42} x1={0.42} y0={0.42} y1={0.42} top={0.52} fill={1.0} shade={0.75} />
       <Leader from={F.centre} x1={px} y1={py} x2={px + (v ? 140 : 260)} y2={py - (v ? 260 : 200)} label="Epicentre" sub="Trees left standing" />
       <HighlightTag from={F.telegraph} x={W * 0.5} y={H * (v ? 0.8 : 0.86)} text="LIKE TELEGRAPH POLES" />
-      <SmallPrint text="Photo: Leonid Kulik expedition, 1920s (via NASA)" />
+      <SmallPrint text="Photo: Leonid Kulik expedition (via NASA)" />
     </>
   );
 };

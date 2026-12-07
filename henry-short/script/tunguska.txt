@@ -48,8 +48,13 @@ Sources, read on 2026-12-05 (ET) by direct fetch (curl) unless marked otherwise:
    Longo (2007), quoted verbatim in OLK, says "Eighty millions trees were flattened", but
    Boslough and Bruno, Scientific Reports 15, 13869 (2025), argue the figure is inflated
    (reported in OLK and in search summaries of their GSA 2024 abstract as "probably a
-   factor of four too high", from a pre-aerial-survey estimate of the area; their paper
-   itself could not be fetched from this runner). The script uses NASA's "millions".
+   factor of four too high", from a pre-aerial-survey estimate of the area). Re-checked
+   2026-12-07: Europe PMC (PMID 40263501, PMC12015480, doi:10.1038/s41598-025-98362-9)
+   confirms the citation and that it is a comment ("Misunderstandings about the Tunguska
+   event...") on the Tall el-Hammam airburst paper (Bunch et al. 2021, since retracted);
+   its full text is CC BY-NC-ND and nature.com still could not be read from this runner,
+   so the "factor of four" wording remains second-hand. Either way the exact count is
+   contested, which is why the script uses NASA's "millions".
    "Something" is deliberate: the hook holds back what it was (G1).
 
 2. "So where is the crater?"
@@ -186,7 +191,8 @@ On screen only (A6):
   101°54' E). Graticule only, no coastlines, labelled "Globe simplified".
 - Area: "2,150 km²" tag with "Area where trees fell" (item 4), on a schematic butterfly shape
   labelled "Shape simplified" (NASA115: "butterfly-shaped area").
-- Telegraph-pole trees: Kulik photo (NASA115), labelled "Epicentre" / "Trees left standing",
+- Telegraph-pole trees: Kulik photo (NASA115, undated there), credited "Photo: Leonid Kulik
+  expedition (via NASA)", labelled "Epicentre" / "Trees left standing",
   tag "LIKE TELEGRAPH POLES" (item 8).
 - Airburst diagram: side view, "Airburst" / "~10 km up" (item 9); "Diagram, not to scale".
 - Lake Cheko: plan view, "Lake Cheko" / "~9 km from the centre", drawn at FOS's azimuth of
