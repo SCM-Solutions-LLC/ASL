@@ -7,6 +7,7 @@ import { CAPTION } from "../../fonts";
 import alignment from "../../generated/tunguska.alignment.json";
 import { ramp, ease } from "../altar-stone/shots";
 import type { Short } from "../types";
+import { Earth, projector } from "./earth";
 
 // Tunguska, 1908: the explosion that left no crater. The idea (B3) is a case file told as two
 // suspects. The evidence comes first, in Kulik's own 1920s photographs (the felled forest, the
@@ -22,6 +23,7 @@ const at = edit.at;
 
 const F = {
   early: at("early"),
+  fireball: at("fireball"),
   flash: at("flash"),
   blast: at("blast"),
   thousand: at("thousand"),
@@ -42,6 +44,7 @@ const F = {
   nasa: at("nasa's", 0),
   exploded: at("exploded"),
   lake: at("lake"),
+  proposed: at("proposed", 0),
   crater3: at("crater", 2),
   dispute: at("dispute"),
   then: at("then", 1),
@@ -270,43 +273,26 @@ const Hook: React.FC = () => (
 
 // ---------------------------------------------------------------- 2. 30 June 1908: a globe, a fireball, a flash
 
-// Orthographic projection about (lon0, lat0), radius r, centre (cx, cy). Returns null on the far side.
-const ortho = (lon: number, lat: number, lon0: number, lat0: number, r: number, cx: number, cy: number) => {
-  const d = Math.PI / 180;
-  const cosc = Math.sin(lat0 * d) * Math.sin(lat * d) + Math.cos(lat0 * d) * Math.cos(lat * d) * Math.cos((lon - lon0) * d);
-  if (cosc < 0) return null;
-  const x = r * Math.cos(lat * d) * Math.sin((lon - lon0) * d);
-  const y = r * (Math.cos(lat0 * d) * Math.sin(lat * d) - Math.sin(lat0 * d) * Math.cos(lat * d) * Math.cos((lon - lon0) * d));
-  return [cx + x, cy - y] as const;
-};
-
 const PIN = { lon: 101.9, lat: 60.9 }; // Kulikovskii forestfall centre, 60°53' N, 101°54' E
 
 const Globe: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
-  const r = v ? W * 0.44 : H * 0.36;
+  // Start wide on Europe and Asia, then turn and push in until Russia fills the view.
+  const t = inOut(ramp(f, F.early - X, F.early + 62));
+  const lon = 48 + 50 * t;
+  const lat = 30 + 27 * t;
+  const r = (v ? W * 0.45 : H * 0.36) * (1 + 0.55 * t);
   const cx = W * (v ? 0.5 : 0.58);
-  const cy = H * (v ? 0.52 : 0.55);
-  const lon0 = 70 + 26 * inOut(ramp(f, F.early - X, F.flash));
-  const lat0 = 40 + 14 * inOut(ramp(f, F.early - X, F.flash));
-  const line = (pts: (readonly [number, number] | null)[]) => {
-    let d = "";
-    let pen = false;
-    for (const p of pts) {
-      if (!p) { pen = false; continue; }
-      d += `${pen ? "L" : "M"} ${p[0].toFixed(1)} ${p[1].toFixed(1)} `;
-      pen = true;
-    }
-    return d;
-  };
-  const merid = Array.from({ length: 12 }, (_, i) => line(Array.from({ length: 61 }, (_, k) => ortho(i * 30, -90 + k * 3, lon0, lat0, r, cx, cy))));
-  const paral = [-60, -30, 0, 30, 60].map((la) => line(Array.from({ length: 121 }, (_, k) => ortho(-180 + k * 3, la, lon0, lat0, r, cx, cy))));
-  const pin = ortho(PIN.lon, PIN.lat, lon0, lat0, r, cx, cy) ?? [cx, cy];
-  // The fireball: a streak that falls toward the pin, ending on "flash".
-  const tf = inOut(ramp(f, F.early + 6, F.flash));
-  const sx = pin[0] - W * 0.55 * (1 - tf);
-  const sy = pin[1] - H * 0.32 * (1 - tf);
+  const cy = H * (v ? 0.5 : 0.55);
+  const P = projector(cx, cy, r, lon, lat);
+  const pin = P(PIN.lon, PIN.lat) ?? [cx, cy];
+  const ru = P(70, 61) ?? [cx, cy];
+  const hi = ramp(f, F.early + 20, F.early + 40);
+  // The fireball arrives from the south-east (FOS: trajectory azimuth ~135°), ending on "flash".
+  const tf = Easing.in(Easing.quad)(ramp(f, F.fireball - 6, F.flash));
+  const sx = pin[0] + W * 0.62 * (1 - tf);
+  const sy = pin[1] + W * 0.5 * (1 - tf);
   const flash = interpolate(f, [F.flash, F.flash + 4, F.flash + 26], [0, 1, 0], clamp);
   const ring = ramp(f, F.flash, F.flash + 40);
   return (
@@ -315,34 +301,28 @@ const Globe: React.FC = () => {
       <Stars vx={-0.25} />
       <Svg>
         <defs>
-          <radialGradient id="tgGlobe" cx="40%" cy="35%" r="70%">
-            <stop offset="0" stopColor="#24406e" />
-            <stop offset="1" stopColor="#0a1426" />
-          </radialGradient>
           <radialGradient id="tgFire">
             <stop offset="0" stopColor="#fff6d8" />
             <stop offset="0.35" stopColor="#ffc35a" stopOpacity="0.9" />
             <stop offset="1" stopColor="#ff6a2a" stopOpacity="0" />
           </radialGradient>
         </defs>
-        <circle cx={cx} cy={cy} r={r * 1.04} fill="#4d8fe0" opacity={0.18} />
-        <circle cx={cx} cy={cy} r={r} fill="url(#tgGlobe)" />
-        <g stroke="#9fc2ff" strokeOpacity={0.28} strokeWidth={1.6} fill="none">
-          {merid.map((d, i) => <path key={`m${i}`} d={d} />)}
-          {paral.map((d, i) => <path key={`p${i}`} d={d} />)}
-        </g>
-        {f >= F.early + 6 && f < F.flash + 2 ? (
+        <Earth id="tgA" cx={cx} cy={cy} r={r} lon={lon} lat={lat} hi="Russia" hiO={hi} />
+        {f >= F.fireball - 6 && f < F.flash + 2 ? (
           <g>
-            <line x1={sx - W * 0.18} y1={sy - H * 0.105} x2={sx} y2={sy} stroke="#ffd27a" strokeWidth={10} strokeLinecap="round" opacity={0.35} />
-            <line x1={sx - W * 0.09} y1={sy - H * 0.052} x2={sx} y2={sy} stroke="#fff1c4" strokeWidth={5} strokeLinecap="round" opacity={0.8} />
-            <circle cx={sx} cy={sy} r={34} fill="url(#tgFire)" />
+            <line x1={sx + W * 0.2} y1={sy + W * 0.16} x2={sx} y2={sy} stroke="#ffd27a" strokeWidth={14} strokeLinecap="round" opacity={0.35} />
+            <line x1={sx + W * 0.1} y1={sy + W * 0.08} x2={sx} y2={sy} stroke="#fff1c4" strokeWidth={7} strokeLinecap="round" opacity={0.85} />
+            <circle cx={sx} cy={sy} r={46} fill="url(#tgFire)" />
           </g>
         ) : null}
-        {f >= F.flash ? <circle cx={pin[0]} cy={pin[1]} r={20 + r * 0.5 * ring} fill="none" stroke="#ffd27a" strokeWidth={4} opacity={1 - ring} /> : null}
+        {f >= F.flash ? <circle cx={pin[0]} cy={pin[1]} r={20 + r * 0.4 * ring} fill="none" stroke="#ffd27a" strokeWidth={5} opacity={1 - ring} /> : null}
       </Svg>
-      <Leader from={F.early + 4} x1={pin[0]} y1={pin[1]} x2={pin[0] + (v ? -150 : 220)} y2={pin[1] + (v ? 330 : -120)} label="Tunguska, Siberia" sub="30 June 1908, ~7:15 a.m. local time" />
+      <Txt x={ru[0]} y={ru[1]} size={v ? 54 : 42} align="center" o={0.9 * hi}>
+        Russia
+      </Txt>
+      <Leader from={F.early + 44} x1={pin[0]} y1={pin[1]} x2={pin[0] + (v ? -60 : 220)} y2={pin[1] + (v ? 420 : -120)} label="Tunguska, Siberia" sub="30 June 1908, ~7:15 a.m. local time" />
       <AbsoluteFill style={{ background: "#fffbe8", opacity: flash }} />
-      <SmallPrint text="Globe simplified" />
+      <SmallPrint text="Illustration. Map: Natural Earth, today's borders" />
     </>
   );
 };
@@ -353,7 +333,7 @@ const Globe: React.FC = () => {
 const wing = (a: number) => 1 + 0.32 * Math.cos(2 * a - 0.5) + 0.12 * Math.cos(4 * a);
 const TREES = (() => {
   const out: { x: number; y: number; d: number; a: number }[] = [];
-  for (let i = 0; i < 520; i++) {
+  for (let i = 0; i < 900; i++) {
     const a = random(`a${i}`) * Math.PI * 2;
     const d = Math.sqrt(random(`d${i}`)) * wing(a) * 0.98;
     out.push({ x: Math.cos(a) * d, y: Math.sin(a) * d, d, a });
@@ -361,15 +341,33 @@ const TREES = (() => {
   return out;
 })();
 
+// The forest from above: green crowns that the shock front turns into pale trunks lying outward.
+const Forest: React.FC<{ s: number; wave: number }> = ({ s, wave }) => (
+  <>
+    {TREES.map((t, i) => {
+      const hit = t.d < wave;
+      const fall = hit && t.d > 0.14 ? ease(ramp(wave, t.d, t.d + 0.12)) : 0;
+      const len = s * 0.075;
+      const x = t.x * s;
+      const y = t.y * s;
+      return fall > 0 ? (
+        <line key={i} x1={x} y1={y} x2={x + Math.cos(t.a) * len * fall} y2={y + Math.sin(t.a) * len * fall} stroke="#e6d3a3" strokeWidth={s * 0.011} strokeLinecap="round" />
+      ) : (
+        <circle key={i} cx={x} cy={y} r={s * 0.016} fill={t.d <= 0.14 && hit ? "#e6d3a3" : "#5fa35a"} />
+      );
+    })}
+  </>
+);
+
 const Area: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
-  const s = v ? W * 0.34 : H * 0.36;
+  const s = v ? W * 0.3 : H * 0.3;
   const cx = W * 0.5;
-  const cy = H * (v ? 0.52 : 0.56);
-  const wave = ramp(f, F.blast, F.blast + 50) * 1.45; // the shock front, in shape units
-  const tilt = 52 + 6 * ramp(f, F.blast - X, F.afterwards); // a slow 3D tilt of the ground plane
-  const rot = -8 + 14 * ramp(f, F.blast - X, F.afterwards);
+  const cy = H * (v ? 0.5 : 0.56);
+  const wave = ramp(f, F.blast - 4, F.blast + 46) * 1.5; // the shock front, in shape units
+  const zoom = 1.25 - 0.25 * inOut(ramp(f, F.blast - X, F.blast + 40)); // pull back as the wave spreads
+  const rot = -6 + 10 * ramp(f, F.blast - X, F.afterwards);
   const outline = Array.from({ length: 181 }, (_, k) => {
     const a = (k / 180) * Math.PI * 2;
     return `${k ? "L" : "M"} ${(Math.cos(a) * wing(a) * s).toFixed(1)} ${(Math.sin(a) * wing(a) * s).toFixed(1)}`;
@@ -377,33 +375,18 @@ const Area: React.FC = () => {
   const draw = ramp(f, F.thousand - 10, F.thousand + 20);
   return (
     <>
-      <Night warm />
-      <Stars vx={-0.1} o={0.5} />
-      <div style={{ position: "absolute", inset: 0, perspective: 1600 }}>
-        <div style={{ position: "absolute", inset: 0, transform: `rotateX(${tilt}deg) rotateZ(${rot}deg)`, transformOrigin: `${cx}px ${cy}px` }}>
-          <Svg>
-            <g transform={`translate(${cx} ${cy})`}>
-              <circle r={s * 1.55} fill="#1a2418" opacity={0.6} />
-              {TREES.map((t, i) => {
-                const hit = t.d < wave;
-                const fall = hit && t.d > 0.16 ? ease(ramp(wave, t.d, t.d + 0.12)) : 0;
-                const len = 22;
-                const x = t.x * s;
-                const y = t.y * s;
-                return fall > 0 ? (
-                  <line key={i} x1={x} y1={y} x2={x + Math.cos(t.a) * len * fall} y2={y + Math.sin(t.a) * len * fall} stroke={hit ? "#c9b48a" : "#5e7a52"} strokeWidth={3} strokeLinecap="round" />
-                ) : (
-                  <circle key={i} cx={x} cy={y} r={4} fill={t.d <= 0.16 && hit ? "#c9b48a" : "#5e7a52"} />
-                );
-              })}
-              {wave > 0 && wave < 1.45 ? <circle r={wave * s} fill="none" stroke="#ffd27a" strokeWidth={4} opacity={0.6 * (1 - wave / 1.45)} /> : null}
-              <path d={outline} fill="none" stroke={COLOR.highlight} strokeWidth={5} strokeDasharray="6000" strokeDashoffset={6000 * (1 - draw)} />
-            </g>
-          </Svg>
-        </div>
-      </div>
-      <HighlightTag from={F.thousand} x={W * 0.5} y={H * (v ? 0.76 : 0.86)} text="2,150 km²" />
-      <Txt x={W * 0.5} y={H * (v ? 0.76 : 0.86) + (v ? 50 : 40)} size={v ? 38 : 30} align="center" o={ramp(f, F.thousand + 6, F.thousand + 14)}>
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 90% 60% at 50% 50%, #22331f, #0b110b 85%)" }} />
+      <Svg>
+        <g transform={`translate(${cx} ${cy}) scale(${zoom}) rotate(${rot})`}>
+          <Forest s={s} wave={wave} />
+          {wave > 0 && wave < 1.5 ? <circle r={wave * s} fill="none" stroke="#ffd27a" strokeWidth={8} opacity={0.8 * (1 - wave / 1.5)} /> : null}
+          <path d={outline} fill={COLOR.highlight} fillOpacity={0.08 * draw} stroke={COLOR.highlight} strokeWidth={7} strokeDasharray="6000" strokeDashoffset={6000 * (1 - draw)} />
+          <circle r={s * 0.03} fill={COLOR.highlight} stroke={COLOR.ink} strokeWidth={3} />
+        </g>
+      </Svg>
+      <Vignette k={0.6} />
+      <HighlightTag from={F.thousand} x={W * 0.5} y={H * (v ? 0.8 : 0.88)} text="2,150 km²" />
+      <Txt x={W * 0.5} y={H * (v ? 0.8 : 0.88) + (v ? 50 : 40)} size={v ? 38 : 30} align="center" o={ramp(f, F.thousand + 6, F.thousand + 14)}>
         Area where trees fell
       </Txt>
       <SmallPrint text="Shape simplified" />
@@ -416,31 +399,50 @@ const Area: React.FC = () => {
 const Glow: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
-  const g = ramp(f, F.afterwards, F.europe + 30);
-  const sway = Math.sin(f / 30) * 0.03;
-  // A low skyline of roofs and a church spire, as a silhouette (illustration).
-  const ground = H * (v ? 0.7 : 0.74);
-  const roofs = Array.from({ length: 14 }, (_, i) => {
-    const w = W / 12;
-    const x = (i - 1) * w + ((f * 0.25) % w);
-    const h = 60 + random(`r${i}`) * 90;
-    return `M ${x} ${ground} L ${x} ${ground - h} L ${x + w * 0.5} ${ground - h - 50} L ${x + w} ${ground - h} L ${x + w} ${ground}`;
-  }).join(" ");
+  // The same globe, turning west from Siberia to Europe, at night.
+  const t = inOut(ramp(f, F.afterwards - X, F.europe + 6));
+  const lon = 98 - 68 * t;
+  const lat = 57 - 5 * t;
+  const r = (v ? W * 0.45 : H * 0.36) * (1.55 - 0.25 * t);
+  const cx = W * (v ? 0.5 : 0.58);
+  const cy = H * (v ? 0.5 : 0.55);
+  const P = projector(cx, cy, r, lon, lat);
+  const pin = P(PIN.lon, PIN.lat);
+  const eu = P(12, 51) ?? [cx, cy];
+  const g = ramp(f, F.afterwards + 10, F.europe + 24);
+  const pulse = 1 + 0.06 * Math.sin(f / 9);
   return (
     <>
-      <AbsoluteFill
-        style={{
-          background: `linear-gradient(to top, rgba(255,170,90,${0.15 + 0.55 * g}) 0%, rgba(240,120,150,${0.1 + 0.35 * g}) ${30 + sway * 100}%, rgba(60,80,150,${0.2 + 0.3 * g}) 60%, ${COLOR.night} 100%)`,
-        }}
-      />
-      <Stars vx={-0.15} o={1 - 0.6 * g} />
+      <Night />
+      <Stars vx={0.3} />
       <Svg>
-        <path d={roofs} fill="#07080c" />
-        <rect x={0} y={ground} width={W} height={H - ground} fill="#07080c" />
-        <path d={`M ${W * 0.7} ${ground} L ${W * 0.7} ${ground - 200} L ${W * 0.715} ${ground - 330} L ${W * 0.73} ${ground - 200} L ${W * 0.73} ${ground}`} fill="#07080c" />
+        <defs>
+          <radialGradient id="tgEu">
+            <stop offset="0" stopColor="#fff0b8" stopOpacity="0.95" />
+            <stop offset="0.45" stopColor="#ffb25e" stopOpacity="0.6" />
+            <stop offset="1" stopColor="#ff7a4a" stopOpacity="0" />
+          </radialGradient>
+          <clipPath id="tgEuClip">
+            <circle cx={cx} cy={cy} r={r * 1.03} />
+          </clipPath>
+        </defs>
+        <Earth id="tgB" cx={cx} cy={cy} r={r} lon={lon} lat={lat} night={0.45} />
+        <g clipPath="url(#tgEuClip)" style={{ mixBlendMode: "screen" }}>
+          <circle cx={eu[0]} cy={eu[1]} r={r * 0.42 * pulse} fill="url(#tgEu)" opacity={g} />
+        </g>
+        {pin ? (
+          <g opacity={0.9}>
+            <circle cx={pin[0]} cy={pin[1]} r={12} fill={COLOR.highlight} stroke={COLOR.ink} strokeWidth={3} />
+          </g>
+        ) : null}
       </Svg>
-      <Leader from={F.europe} x1={W * 0.32} y1={ground - (v ? 330 : 240)} x2={W * 0.5} y2={H * (v ? 0.34 : 0.3)} label="Sky glowed over Europe" />
-      <SmallPrint text="Illustration" />
+      {pin ? (
+        <Txt x={pin[0]} y={pin[1] + 22} size={v ? 34 : 28} align="center" o={1 - ramp(f, F.europe - 20, F.europe)}>
+          Tunguska
+        </Txt>
+      ) : null}
+      <Leader from={F.europe - 4} x1={eu[0]} y1={eu[1]} x2={eu[0] + (v ? 40 : 260)} y2={eu[1] + (v ? 640 : 260)} label="Sky glowed over Europe" />
+      <SmallPrint text="Illustration. Map: Natural Earth, today's borders" />
     </>
   );
 };
@@ -513,57 +515,99 @@ const Standing: React.FC = () => {
 
 // ---------------------------------------------------------------- 7. Airburst, side view
 
-const SIDE = Array.from({ length: 18 }, (_, i) => ({ u: (i + 0.5) / 18 - 0.5, h: 0.8 + random(`h${i}`) * 0.4 }));
+const SIDE = Array.from({ length: 13 }, (_, i) => ({ u: (i + 0.5) / 13 - 0.5, h: 0.85 + random(`h${i}`) * 0.3 }));
 
 const Airburst: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
-  const ground = H * (v ? 0.72 : 0.8);
+  const ground = H * (v ? 0.8 : 0.84);
   const bx = W * 0.5;
-  const by = H * (v ? 0.36 : 0.3);
+  const by = H * (v ? 0.42 : 0.36);
   const boom = F.air;
-  const shock = ramp(f, boom, boom + 45);
-  const R = (ground - by) * 2.2 * shock;
-  const pan = 1 + 0.06 * ramp(f, F.clues - X, F.lake);
+  const drop = ground - by;
+  // The fireball comes down a shallow diagonal and bursts at (bx, by).
+  const tIn = Easing.in(Easing.quad)(ramp(f, F.clues - X, boom));
+  const kx = v ? 0.55 : 0.9; // sideways travel per unit of descent
+  const D = H * 0.4;
+  const fx = bx + kx * D * (1 - tIn);
+  const fy = by - D * (1 - tIn);
+  const span = 70; // frames for the shock front to cross the scene
+  const reach = Math.hypot(W * 0.55, drop);
+  const R = (k: number) => reach * ramp(f, boom + k * 9, boom + k * 9 + span);
+  const glow = interpolate(f, [boom, boom + 5, boom + 50], [0, 1, 0.35], clamp);
+  const flash = interpolate(f, [boom, boom + 3, boom + 16], [0, 0.6, 0], clamp);
+  const miss = ramp(f, F.exploded, F.exploded + 14); // the path it never finished
+  const th0 = v ? 250 : 170;
   return (
     <>
-      <Night warm />
+      <AbsoluteFill style={{ background: `linear-gradient(to bottom, ${COLOR.night} 0%, #1b2440 55%, #3a3550 ${(ground / H) * 100}%)` }} />
       <Stars vx={-0.12} o={0.6} />
-      <AbsoluteFill style={{ scale: `${pan}`, transformOrigin: `50% ${(ground / H) * 100}%` }}>
-        <Svg>
-          <defs>
-            <radialGradient id="tgBurst">
-              <stop offset="0" stopColor="#fff8e0" />
-              <stop offset="0.4" stopColor="#ffb54a" stopOpacity="0.85" />
-              <stop offset="1" stopColor="#ff5a20" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-          <rect x={0} y={ground} width={W} height={H - ground} fill="#141a12" />
-          {/* altitude marker */}
-          <line x1={W * 0.12} y1={by} x2={W * 0.12} y2={ground} stroke="#fff" strokeWidth={3} strokeDasharray="10 10" opacity={ramp(f, F.ten - 6, F.ten + 6)} />
-          <line x1={W * 0.1} y1={by} x2={W * 0.14} y2={by} stroke="#fff" strokeWidth={3} opacity={ramp(f, F.ten - 6, F.ten + 6)} />
-          {f >= boom ? <circle cx={bx} cy={by} r={R} fill="none" stroke="#ffd27a" strokeWidth={6} opacity={0.7 * (1 - shock)} /> : null}
-          {f >= boom ? <circle cx={bx} cy={by} r={60 + 160 * Math.min(1, shock * 2)} fill="url(#tgBurst)" opacity={1 - 0.7 * shock} /> : null}
-          {f < boom ? <circle cx={bx - (W * 0.4) * (1 - ramp(f, F.clues - X, boom))} cy={by - H * 0.2 * (1 - ramp(f, F.clues - X, boom))} r={18} fill="#ffcf7a" /> : null}
-          {SIDE.map((t, i) => {
-            const x = bx + t.u * W * 0.98;
-            const dist = Math.hypot(x - bx, ground - by);
-            const reached = R >= dist;
-            const near = Math.abs(t.u) < 0.1;
-            const fall = reached && !near ? ease(ramp(f, boom + (dist / ((ground - by) * 2.2)) * 45, boom + (dist / ((ground - by) * 2.2)) * 45 + 10)) : 0;
-            const ang = Math.sign(t.u) * 88 * fall;
-            const th = (v ? 150 : 110) * t.h;
-            const stripped = reached && near;
-            return (
-              <g key={i} transform={`translate(${x} ${ground}) rotate(${ang})`}>
-                <line x1={0} y1={0} x2={0} y2={-th} stroke="#8a7458" strokeWidth={7} />
-                {!stripped ? <path d={`M ${-26} ${-th * 0.35} L 0 ${-th - 20} L 26 ${-th * 0.35} Z`} fill="#3f6a3a" /> : null}
-              </g>
-            );
-          })}
-        </Svg>
-      </AbsoluteFill>
-      <Leader from={F.air} x1={bx} y1={by} x2={bx + (v ? 140 : 260)} y2={by - (v ? 200 : 120)} label="Airburst" sub="~10 km up" />
+      <Svg>
+        <defs>
+          <radialGradient id="tgBurst">
+            <stop offset="0" stopColor="#fffbe8" />
+            <stop offset="0.3" stopColor="#ffd27a" stopOpacity="0.95" />
+            <stop offset="0.65" stopColor="#ff8a3a" stopOpacity="0.5" />
+            <stop offset="1" stopColor="#ff5a20" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <rect x={0} y={ground} width={W} height={H - ground} fill="#10160f" />
+        {/* shock fronts */}
+        {f >= boom
+          ? [0, 1, 2].map((k) => {
+              const rr = R(k);
+              return rr > 0 && rr < reach ? <circle key={k} cx={bx} cy={by} r={rr} fill="none" stroke="#ffe2a8" strokeWidth={8 - k * 2} opacity={(0.75 - k * 0.2) * (1 - rr / reach)} /> : null;
+            })
+          : null}
+        {/* the path it never finished, and where it would have hit */}
+        <line x1={bx} y1={by} x2={bx - kx * drop * miss} y2={by + drop * miss} stroke="#fff" strokeWidth={4} strokeDasharray="6 14" strokeLinecap="round" opacity={0.7 * miss} />
+        {miss >= 1 ? <ellipse cx={bx - kx * drop} cy={ground} rx={46} ry={12} fill="none" stroke="#fff" strokeWidth={4} strokeDasharray="8 8" opacity={0.8} /> : null}
+        {/* trees: the ones right under the burst stay up, stripped; the rest fall outward */}
+        {SIDE.map((t, i) => {
+          const x = bx + t.u * W * 1.02;
+          const dist = Math.hypot(x - bx, drop);
+          const tHit = boom + (dist / reach) * span;
+          const near = Math.abs(t.u) < 0.13;
+          const fall = !near ? ease(ramp(f, tHit, tHit + 12)) : 0;
+          const ang = Math.sign(t.u) * 80 * fall;
+          const th = th0 * t.h;
+          const bare = f >= tHit;
+          const shake = near && bare ? Math.sin((f - tHit) / 2) * 3 * Math.max(0, 1 - (f - tHit) / 20) : 0;
+          return (
+            <g key={i} transform={`translate(${x} ${ground}) rotate(${ang + shake})`}>
+              <line x1={0} y1={0} x2={0} y2={-th} stroke={bare ? "#d9c8a0" : "#8a7458"} strokeWidth={10} strokeLinecap="round" />
+              {!bare ? (
+                <>
+                  <path d={`M -44 ${-th * 0.3} L 0 ${-th * 0.78} L 44 ${-th * 0.3} Z`} fill="#3f7a3a" />
+                  <path d={`M -34 ${-th * 0.58} L 0 ${-th - 26} L 34 ${-th * 0.58} Z`} fill="#4c8c45" />
+                </>
+              ) : null}
+            </g>
+          );
+        })}
+        {/* fireball and trail, before the burst */}
+        {f < boom ? (
+          <g>
+            <line x1={fx + kx * 300} y1={fy - 300} x2={fx} y2={fy} stroke="#ffb054" strokeWidth={22} strokeLinecap="round" opacity={0.3} />
+            <line x1={fx + kx * 150} y1={fy - 150} x2={fx} y2={fy} stroke="#fff1c4" strokeWidth={10} strokeLinecap="round" opacity={0.85} />
+            <circle cx={fx} cy={fy} r={60} fill="url(#tgBurst)" />
+          </g>
+        ) : (
+          <circle cx={bx} cy={by} r={(v ? 300 : 220) * (0.5 + 0.5 * Math.min(1, (f - boom) / 10))} fill="url(#tgBurst)" opacity={glow} />
+        )}
+        {/* altitude marker */}
+        <g opacity={ramp(f, F.ten - 6, F.ten + 6)}>
+          <line x1={W * 0.14} y1={by} x2={W * 0.14} y2={ground} stroke="#fff" strokeWidth={4} />
+          <line x1={W * 0.11} y1={by} x2={W * 0.17} y2={by} stroke="#fff" strokeWidth={4} />
+          <line x1={W * 0.11} y1={ground} x2={W * 0.17} y2={ground} stroke="#fff" strokeWidth={4} />
+        </g>
+      </Svg>
+      <AbsoluteFill style={{ background: "#fff6dc", opacity: flash }} />
+      <Txt x={W * 0.14 + 22} y={(by + ground) / 2 - 24} size={v ? 44 : 34} o={ramp(f, F.ten - 2, F.ten + 8)}>
+        ~10 km up
+      </Txt>
+      <Leader from={F.air + 6} to={F.nasa} x1={bx} y1={by} x2={bx + (v ? 150 : 260)} y2={by - (v ? 210 : 130)} label="Airburst" />
+      <Leader from={F.nasa + 10} x1={bx} y1={ground - th0 * 0.7} x2={bx + (v ? 120 : 300)} y2={ground + (v ? 150 : 90)} label="Trees left standing" />
       <SmallPrint text="Diagram, not to scale" />
     </>
   );
@@ -574,43 +618,52 @@ const Airburst: React.FC = () => {
 const Lake: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
-  const cx = W * 0.5;
-  const cy = H * (v ? 0.56 : 0.66);
-  const km = v ? 56 : 48; // px per km
+  const cx = W * (v ? 0.56 : 0.54);
+  const cy = H * (v ? 0.62 : 0.68);
+  const km = v ? 52 : 44; // px per km
   // Azimuth ~348° (clockwise from north), ~9 km.
   const az = (348 * Math.PI) / 180;
   const lx = cx + Math.sin(az) * 9 * km;
   const ly = cy - Math.cos(az) * 9 * km;
-  const z = 1 + 0.1 * inOut(ramp(f, F.lake - X, F.then));
-  const scale = ramp(f, F.lake + 10, F.lake + 30);
+  const z = 1 + 0.08 * inOut(ramp(f, F.lake - X, F.then));
+  const line = ramp(f, F.lake + 6, F.lake + 26);
+  // The proposal: a piece breaks off over the centre and comes down where the lake is.
+  const fly = Easing.in(Easing.quad)(ramp(f, F.proposed, F.crater3));
+  const px = cx + (lx - cx) * fly;
+  const py = cy + (ly - cy) * fly;
+  const splash = ramp(f, F.crater3, F.crater3 + 24);
+  const doubt = ramp(f, F.dispute - 4, F.dispute + 8);
+  const s = 26 * km; // the fallen area is far wider than this view
   return (
     <>
-      <Night warm />
-      <AbsoluteFill style={{ scale: `${z}`, transformOrigin: `${(lx / W) * 100}% ${(ly / H) * 100}%` }}>
+      <AbsoluteFill style={{ background: "radial-gradient(ellipse 90% 60% at 50% 55%, #22331f, #0b110b 85%)" }} />
+      <AbsoluteFill style={{ scale: `${z}`, transformOrigin: `${(cx / W) * 100}% ${(cy / H) * 100}%` }}>
         <Svg>
-          <defs>
-            <radialGradient id="tgLand" cx="50%" cy="55%" r="65%">
-              <stop offset="0" stopColor="#24301f" />
-              <stop offset="1" stopColor="#0d120c" />
-            </radialGradient>
-          </defs>
-          <rect width={W} height={H} fill="url(#tgLand)" opacity={0.9} />
-          {Array.from({ length: 7 }, (_, i) => (
-            <circle key={i} cx={cx} cy={cy} r={(i + 1) * km * 2} fill="none" stroke="#fff" strokeOpacity={0.06} strokeWidth={2} />
-          ))}
-          <path d={`M ${lx - 34} ${ly} q 10 -26 38 -22 q 30 6 26 26 q -6 22 -34 20 q -26 -2 -30 -24 Z`} fill="#3d7fc2" stroke="#9fd0ff" strokeWidth={3} />
-          <g transform={`translate(${cx} ${cy})`}>
-            <circle r={14} fill={COLOR.highlight} />
-            <circle r={30} fill="none" stroke={COLOR.highlight} strokeWidth={3} opacity={0.6} />
+          <g transform={`translate(${cx} ${cy})`} opacity={0.5}>
+            <Forest s={s * 0.42} wave={9} />
           </g>
-          {/* scale bar, 9 km, drawn along the line to the lake */}
-          <line x1={cx} y1={cy} x2={cx + (lx - cx) * scale} y2={cy + (ly - cy) * scale} stroke="#fff" strokeWidth={4} strokeDasharray="12 10" />
+          {/* the lake */}
+          <path d={`M ${lx - 44} ${ly} q 12 -34 48 -28 q 38 8 34 34 q -8 28 -44 26 q -34 -2 -38 -32 Z`} fill="#3d7fc2" stroke="#bfe0ff" strokeWidth={4} />
+          {/* centre of the blast */}
+          <g transform={`translate(${cx} ${cy})`}>
+            <circle r={16} fill={COLOR.highlight} stroke={COLOR.ink} strokeWidth={3} />
+            <circle r={34 + 6 * Math.sin(f / 8)} fill="none" stroke={COLOR.highlight} strokeWidth={3} opacity={0.6} />
+          </g>
+          <line x1={cx} y1={cy} x2={cx + (lx - cx) * line} y2={cy + (ly - cy) * line} stroke="#fff" strokeWidth={4} strokeDasharray="12 10" opacity={0.85 - 0.5 * doubt} />
+          {f >= F.proposed && fly < 1 ? (
+            <g>
+              <line x1={px} y1={py} x2={px - (lx - cx) * 0.12} y2={py - (ly - cy) * 0.12} stroke="#ffd27a" strokeWidth={10} strokeLinecap="round" opacity={0.6} />
+              <circle cx={px} cy={py} r={14} fill="#fff1c4" />
+            </g>
+          ) : null}
+          {splash > 0 && splash < 1 ? <circle cx={lx} cy={ly} r={30 + 90 * splash} fill="none" stroke="#ffd27a" strokeWidth={5} opacity={1 - splash} /> : null}
         </Svg>
-        <Txt x={cx + 40} y={cy + 10} size={v ? 36 : 30} o={ramp(f, F.lake - X, F.lake + 6)}>Epicentre</Txt>
+        <Txt x={cx + 48} y={cy - 18} size={v ? 38 : 30} o={ramp(f, F.lake - X, F.lake + 6)}>Epicentre</Txt>
+        <Txt x={(cx + lx) / 2 + 26} y={(cy + ly) / 2 - 20} size={v ? 38 : 30} o={ramp(f, F.lake + 20, F.lake + 30)}>~9 km</Txt>
       </AbsoluteFill>
-      <Leader from={F.lake} x1={lx} y1={ly} x2={lx + (v ? 140 : 260)} y2={ly - (v ? 220 : 140)} label="Lake Cheko" sub="~9 km from the centre" />
-      <HighlightTag from={F.crater3} x={W * 0.5} y={H * (v ? 0.8 : 0.86)} text="CRATER?" to={F.dispute} />
-      <HighlightTag from={F.dispute} x={W * 0.5} y={H * (v ? 0.8 : 0.86)} text="DISPUTED" />
+      <Leader from={F.lake} x1={lx} y1={ly} x2={lx + (v ? 110 : 240)} y2={ly - (v ? 150 : 110)} label="Lake Cheko" />
+      <HighlightTag from={F.crater3} x={W * 0.5} y={H * (v ? 0.84 : 0.9)} text="CRATER?" to={F.dispute} />
+      <HighlightTag from={F.dispute} x={W * 0.5} y={H * (v ? 0.84 : 0.9)} text="DISPUTED" />
       <SmallPrint text="Map simplified" />
     </>
   );
@@ -682,6 +735,9 @@ const Skim: React.FC = () => {
           <Rock x={rx} y={ry} s={v ? 1.5 : 1.2} rot={f * 2} />
           <line x1={W * 0.5} y1={limb} x2={W * 0.5} y2={low} stroke="#fff" strokeWidth={3} opacity={ramp(f, F.dipping, F.dipping + 8)} />
         </Svg>
+        <Txt x={W * 0.05} y={limb - atm - (v ? 50 : 40)} size={v ? 34 : 28} o={0.85 * ramp(f, F.skimmed, F.skimmed + 10)} color="#bcd9ff">
+          Atmosphere
+        </Txt>
         <Leader from={F.iron} to={F.dipping - 4} x1={rx} y1={ry} x2={W * 0.55} y2={H * 0.3} label="Iron asteroid" />
         <HighlightTag from={F.fifteen} to={F.flew} x={W * 0.5} y={H * (v ? 0.3 : 0.28)} text="LOWEST POINT: 10–15 KM" />
         <HighlightTag from={F.flew} to={F.orbit - 4} x={W * 0.6} y={H * (v ? 0.3 : 0.28)} text="BACK OUT TO SPACE" />
@@ -779,7 +835,7 @@ const Suspects: React.FC = () => {
         textAlign: "center",
       }}
     >
-      <svg width={v ? 260 : 220} height={v ? 260 : 220} viewBox="-100 -100 200 200">{icon}</svg>
+      <svg width={v ? 340 : 240} height={v ? 340 : 240} viewBox="-100 -100 200 200" style={{ overflow: "hidden" }}>{icon}</svg>
       <div>
         <div style={{ fontSize: v ? 58 : 46, textTransform: "uppercase" }}>{title}</div>
         <div style={{ fontSize: v ? 34 : 28, opacity: 0.85, marginTop: 8 }}>{sub}</div>
@@ -788,15 +844,23 @@ const Suspects: React.FC = () => {
   );
   const burst = (
     <g>
-      <line x1={-90} y1={70} x2={90} y2={70} stroke="#fff" strokeWidth={4} />
-      <circle cx={0} cy={-30} r={34 + 6 * Math.sin(f / 6)} fill="#ffb54a" opacity={0.9} />
-      <circle cx={0} cy={-30} r={60} fill="none" stroke="#ffd27a" strokeWidth={4} opacity={0.6} />
+      <line x1={-95} y1={80} x2={95} y2={80} stroke="#fff" strokeWidth={4} />
+      {[-70, -8, 8, 70].map((x, i) => (
+        <line key={i} x1={x} y1={80} x2={Math.abs(x) > 20 ? x + Math.sign(x) * 22 : x} y2={Math.abs(x) > 20 ? 72 : 52} stroke="#d9c8a0" strokeWidth={5} strokeLinecap="round" />
+      ))}
+      <circle cx={0} cy={-25} r={30 + 5 * Math.sin(f / 6)} fill="#ffb54a" />
+      {[0, 1].map((i) => {
+        const k = ((f / 40 + i * 0.5) % 1);
+        return <circle key={i} cx={0} cy={-25} r={34 + 60 * k} fill="none" stroke="#ffd27a" strokeWidth={4} opacity={0.8 * (1 - k)} />;
+      })}
     </g>
   );
+  const pk = (f / 70) % 1;
   const pass = (
     <g>
-      <path d="M -95 -70 Q 0 120 95 -70" fill="none" stroke={COLOR.highlight} strokeWidth={5} strokeDasharray="12 10" strokeDashoffset={-f * 1.5} />
-      <line x1={-90} y1={70} x2={90} y2={70} stroke="#fff" strokeWidth={4} />
+      <path d="M -120 150 Q 0 30 120 150" fill="#2b5ea0" stroke="#8cc0ff" strokeWidth={4} />
+      <path d="M -95 -80 Q 0 150 95 -80" fill="none" stroke={COLOR.highlight} strokeWidth={5} strokeDasharray="12 10" />
+      <circle cx={-95 + 190 * pk} cy={-80 + 230 * 2 * pk * (1 - pk)} r={10} fill="#d7d9e0" stroke="#2a2b30" strokeWidth={3} />
     </g>
   );
   return (
