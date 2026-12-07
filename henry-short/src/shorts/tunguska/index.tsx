@@ -21,7 +21,7 @@ import { BURST_Y, Diorama, LAKE, LAKE_LEVEL, fireballAt, fragmentAt, toScreen, t
 // the globe, the area shape, the lake map and the skim are simplified and say so; photos are credited.
 // The VO holds 2.4 s of silence after "an orbit around the Sun." so the orbit diagram can be read
 // (inserted into the generated WAV; see generated_by in the alignment).
-const edit = makeEdit({ alignment });
+const edit = makeEdit({ alignment, outro: 110 }); // ~3.7 s held on the end card after the last word
 const at = edit.at;
 
 const F = {
@@ -71,7 +71,7 @@ const F = {
   proposal: at("proposal"),
   remains: at("remains"),
   which: at("so", 0),
-  follow: at("follow", 0),
+  follow: at("away") + 12, // the card comes up as the closing question ends; nothing is spoken over it
   end: edit.duration,
 };
 

@@ -1,8 +1,8 @@
 {
- "generated_by": "tools/tts.py --engine qwen3 --seed 0 --tempo 1.0 + 2.4s silence inserted after 'orbit around the Sun.' (held beat for a diagram)",
+ "generated_by": "tools/tts.py --engine qwen3 --seed 0 --tempo 1.0 + 2.4s silence inserted after 'orbit around the Sun.' (held beat for a diagram) + final sentence (follow line) trimmed off",
  "script": "script/tunguska.txt",
  "audio": "public/vo/tunguska.wav",
- "sha256": "b178efab905b87f244773cf1bf4de057f9f95091bb2251d7f671cf8fd50aecbd",
+ "sha256": "b74335c86624affe9a63f8f8124b486d720a6f3ef9a333d7e35e0210f2599de0",
  "words": [
   {
    "text": "In",
@@ -1433,36 +1433,6 @@
    "text": "away?",
    "start": 107.123,
    "end": 107.526
-  },
-  {
-   "text": "Follow",
-   "start": 108.0,
-   "end": 108.345
-  },
-  {
-   "text": "for",
-   "start": 108.345,
-   "end": 108.612
-  },
-  {
-   "text": "more",
-   "start": 108.612,
-   "end": 108.905
-  },
-  {
-   "text": "science",
-   "start": 108.905,
-   "end": 109.276
-  },
-  {
-   "text": "and",
-   "start": 109.276,
-   "end": 109.543
-  },
-  {
-   "text": "history.",
-   "start": 109.543,
-   "end": 109.914
   }
  ]
 }
