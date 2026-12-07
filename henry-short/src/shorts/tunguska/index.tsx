@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLOR } from "../../brand/tokens";
-import { HeadlineBox, HighlightTag, Leader, SmallPrint } from "../../brand/ui";
+import { FollowCard, HeadlineBox, HighlightTag, Leader, SmallPrint } from "../../brand/ui";
 import { makeEdit } from "../../edit";
 import { CAPTION, MARKER } from "../../fonts";
 import alignment from "../../generated/tunguska.alignment.json";
@@ -67,6 +67,7 @@ const F = {
   proposal: at("proposal"),
   remains: at("remains"),
   which: at("so", 0),
+  follow: at("follow", 0),
   end: edit.duration,
 };
 
@@ -828,6 +829,7 @@ const Ui: React.FC = () => (
     <Shot a={F.explain - X} b={F.which - X}><Suspects /></Shot>
     <Shot a={F.which - X} b={F.end + 30}><Ask /></Shot>
 
+    <FollowCard from={F.follow} />
     <HeadlineBox line1="Siberia, 1908" line2="What caused this?" from={F.burst3d + 24} to={F.early - X} />
     <HeadlineBox line1="30 June 1908" line2="Siberia" from={F.early - X} to={F.blast - X} />
     <HeadlineBox line1="Trees down across" line2="2,150 km²" from={F.blast - X} to={F.afterwards - X} />

@@ -1,399 +1,343 @@
 {
   "script": "script/tunguska.txt",
-  "sha256": "0101173290b0fcdcd93cc41b4f0fcb759febdaf0b84fa4393a5635e7ef136dd8",
+  "sha256": "57967fe8caae8d797a2893409143601d8435409a4883df114b7d8bfeda84dc1d",
   "checked": "2026-12-07",
   "claims": [
     {
       "n": 1,
       "claim": "In 1908, something flattened millions of trees in Siberia, and no one can say for sure what it was.",
-      "where": "spoken (hook)",
+      "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07); Khrennikov et al., arXiv:2009.14234v1 (author version of MNRAS 493, 1344; 'Accepted 2020 January 15'), https://arxiv.org/pdf/2009.14234v1, read in full; Foschini et al., arXiv:1810.07427v2 (11 Feb 2019), https://arxiv.org/pdf/1810.07427v2, read in full",
-      "note": "Date and count: NASA 'On June 30, 1908' ... 'millions of trees knocked over' (flattened = knocked over). Even if the popular 80 million is ~4x too high (Boslough & Bruno 2025, only via OLK), it is still millions. 'No one can say for sure': NASA hedges its own account ('most likely vaporized', 'most scientists today believe it was an asteroid', 'may have exploded'); FOS abstract: 'still today, significant doubts are casted on the different proposed event reconstructions'; KHR: 'has not received reasonable and comprehensive interpretations to date'. A4 check: a viewer who swipes at second two takes away 'millions of trees flattened in Siberia in 1908, cause not settled for sure'. That is true. They do not hear that most scientists favour an airburst, and NASA's first sentence states the asteroid account as fact. But 'for sure' keeps the line literally true, and it does not say no one has any idea. The owner chose this hook on 2026-12-07; I judged the wording on its own."
+      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event', 30 Jun 2023, https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched live 2026-12-07); Boslough & Bruno 2025, Scientific Reports 15:13869, doi:10.1038/s41598-025-98362-9, full text read at nature.com; Khrennikov et al. 2020, MNRAS 493, 1344, doi:10.1093/mnras/staa329 (DOI resolves to academic.oup.com/mnras/article/493/1/1344, 403 from this runner); full text read as authors' arXiv:2009.14234v1 ('Accepted 2020 January 15')",
+      "note": "NASA: 30 June 1908, Siberia, 'millions of trees knocked over'. The popular '80 million' is not used; Boslough & Bruno (read directly) say that figure is inflated by 'a factor of about four', which still leaves millions. 'No one can say for sure': NASA uses 'most likely' / 'most scientists today believe it was an asteroid', no physical evidence of the bolide was found and microparticles 'could not be conclusively tied'; KHR: phenomenon 'has not received reasonable and comprehensive interpretations to date', 'over one hundred hypotheses'. Note NASA's own lede states the asteroid airburst flatly; 'for sure' is what keeps the hook true."
     },
     {
       "n": 2,
-      "claim": "Siberia, 1908 / What caused this?",
-      "where": "on-screen: opening headline",
+      "claim": "Hook as understood by a viewer who swipes at second two: a real 1908 event in Siberia knocked down millions of trees and its cause is not settled with certainty.",
+      "where": "spoken + on-screen hook (A4)",
       "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07)",
-      "note": "A question, not an assertion. Siberia and 1908 match NASA. The 3D airburst under it is the leading account (NASA), shown as an illustration with 'not to scale' small print."
+      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event', 30 Jun 2023, https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched live 2026-12-07); Khrennikov et al. 2020, MNRAS 493, 1344, doi:10.1093/mnras/staa329 (DOI resolves to academic.oup.com/mnras/article/493/1/1344, 403 from this runner); full text read as authors' arXiv:2009.14234v1 ('Accepted 2020 January 15')",
+      "note": "Nothing false is left with a viewer who leaves early: the event, date, place and 'millions' are NASA's; the cause is not proven (no recovered body). The hook does not claim scientists have no leading explanation, only that no one can say for sure."
     },
     {
       "n": 3,
       "claim": "Early on the morning of June thirtieth, reindeer herders saw a fireball, then a flash brighter than the Sun.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07)",
-      "note": "NASA: 'At about 7:15 am local time on June 30, 1908 ... The few reindeer herders of the local Evenki people who witnessed the event described seeing a fireball trailing smoke, then a flash brighter than the Sun'. 7:15 am is early morning."
+      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event', 30 Jun 2023, https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched live 2026-12-07)",
+      "note": "NASA: 'At about 7:15 am local time on June 30, 1908 ... The few reindeer herders of the local Evenki people who witnessed the event described seeing a fireball trailing smoke, then a flash brighter than the Sun'."
     },
     {
       "n": 4,
-      "claim": "30 June 1908 / Siberia",
-      "where": "on-screen: headline",
-      "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07)",
-      "note": "NASA: June 30, 1908, 'one of the remotest areas of Siberia'."
-    },
-    {
-      "n": 5,
-      "claim": "Tunguska, Siberia / 30 June 1908, ~7:15 a.m. local time; pin at about 60.9 N, 101.9 E on a globe with Russia highlighted",
-      "where": "on-screen: globe pin and labels",
-      "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07); Foschini et al., arXiv:1810.07427v2 (11 Feb 2019), https://arxiv.org/pdf/1810.07427v2, read in full; src/shorts/tunguska/index.tsx and three.tsx",
-      "note": "NASA: 'At about 7:15 am local time on June 30, 1908'. The pin in code (PIN lon 101.9, lat 60.9) matches FOS's Fast epicentre at 60°53'09\" N, 101°53'40\" E. The 'Russia' highlight uses today's borders, and the small print says so."
-    },
-    {
-      "n": 6,
-      "claim": "Opening and airburst 3D shots: the fireball arrives low from the south-east trailing smoke, bursts in the air with a flash, and the shock front lays trees down pointing away from the centre, inside a butterfly-shaped fall zone",
-      "where": "on-screen: 3D opening / airburst (script A6 description)",
-      "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07); Foschini et al., arXiv:1810.07427v2 (11 Feb 2019), https://arxiv.org/pdf/1810.07427v2, read in full; src/shorts/tunguska/index.tsx and three.tsx",
-      "note": "FOS: 'TCB azimuth of ~135° (Longo et al., 2005)', which makes sense only as arrival from the SE: the Cheko deviation arithmetic, 348° vs 135°+180°, gives 33° as FOS states. In code, START = [330,150,330] with +x east and +z south, so the fireball comes from the SE. NASA: 'fireball trailing smoke, then a flash'; 'butterfly-shaped area of destruction'. FOS: epicentre 'calculated by Fast on the basis of fallen trees'. Fall zone in code: mean reach 105 units at ~4 units/km, about 26 km, inside NASA's 'nine to 22 miles' (14-35 km). Dust ring, ash-coloured ground and scenery are illustrative; NASA does mention burning. Every shot carries 'not to scale' small print."
-    },
-    {
-      "n": 7,
       "claim": "The blast knocked down trees across more than two thousand square kilometres.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07); Foschini et al., arXiv:1810.07427v2 (11 Feb 2019), https://arxiv.org/pdf/1810.07427v2, read in full; Ol'khovatov, arXiv:2505.05484, https://arxiv.org/pdf/2505.05484 (secondary; used only for verbatim quotations of Krinov 1966 / Vasilyev 1998 / Longo 2007)",
-      "note": "NASA: 830 square miles = 2,150 km²; FOS: 'the 2150 km2 wide devastation'. OLK notes this is the area where at least some trees fell; completely flattened is ~500 km² (Zhuravlev 2012, via OLK). 'Knocked down trees across' does not claim every tree fell, so the wording fits the narrower reading."
+      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event', 30 Jun 2023, https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched live 2026-12-07); Foschini et al., arXiv:1810.07427v2, full text read; Ol'khovatov, arXiv:2505.05484, read in full (verbatim quotations of Krinov 1966 and Vasilyev 1998)",
+      "note": "NASA: 'butterfly-shaped area of destruction of 830 square miles' = 2,149.7 km2; FOS: 'the 2150 km2 wide devastation'. 'Knocked down trees across' (not 'flattened everything in') matches OLK's point that 2,150 km2 is the area where trees fell, not total destruction."
     },
     {
-      "n": 8,
-      "claim": "Trees down across / 2,150 km²",
-      "where": "on-screen: headline",
-      "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07); Foschini et al., arXiv:1810.07427v2 (11 Feb 2019), https://arxiv.org/pdf/1810.07427v2, read in full",
-      "note": "830 sq mi = 2,149.7 km²; FOS 2150 km². 'Trees down across' is the area where trees fell, as above."
-    },
-    {
-      "n": 9,
-      "claim": "2,150 km² / Area where trees fell; butterfly outline seen from above",
-      "where": "on-screen: area tag",
-      "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07); Foschini et al., arXiv:1810.07427v2 (11 Feb 2019), https://arxiv.org/pdf/1810.07427v2, read in full; Ol'khovatov, arXiv:2505.05484, https://arxiv.org/pdf/2505.05484 (secondary; used only for verbatim quotations of Krinov 1966 / Vasilyev 1998 / Longo 2007)",
-      "note": "NASA: 'butterfly-shaped area of destruction of 830 square miles ... with millions of trees knocked over'. 'Area where trees fell' is the right reading of the 2,150 figure (OLK). The small print says 'Shape simplified'."
-    },
-    {
-      "n": 10,
+      "n": 5,
       "claim": "Afterwards, the night sky over Europe glowed strangely bright.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "Khrennikov et al., arXiv:2009.14234v1 (author version of MNRAS 493, 1344; 'Accepted 2020 January 15'), https://arxiv.org/pdf/2009.14234v1, read in full; Ol'khovatov, arXiv:2505.05484, https://arxiv.org/pdf/2505.05484 (secondary; used only for verbatim quotations of Krinov 1966 / Vasilyev 1998 / Longo 2007)",
-      "note": "KHR (peer-reviewed), Summary 4: 'optical effects associated with a strong dustiness of high layers of atmosphere over Europe, which caused bright glow of the night sky', linked there to the event. Krinov 1966 (verbatim via OLK only): 'On the first night after the fall ... extraordinary optical phenomena were observed'. Vasilyev 1998 (via OLK) puts the maximum on the night of 30 June-1 July, but says some anomalies began days before. 'Afterwards' is true (the peak came after the event), and the line does not say the glow began with the event. The timing detail rests on KHR's link plus quotations read second-hand."
+      "source_checked": "Khrennikov et al. 2020, MNRAS 493, 1344, doi:10.1093/mnras/staa329 (DOI resolves to academic.oup.com/mnras/article/493/1/1344, 403 from this runner); full text read as authors' arXiv:2009.14234v1 ('Accepted 2020 January 15'); Ol'khovatov, arXiv:2505.05484, read in full (verbatim quotations of Krinov 1966 and Vasilyev 1998)",
+      "note": "KHR (peer-reviewed) Summary 4: 'optical effects associated with a strong dustiness of high layers of atmosphere over Europe, which caused bright glow of the night sky'. Timing ('afterwards'): Krinov (1966) quoted verbatim in OLK, 'On the first night after the fall ... from 30 June to 1 July 1908 ... extraordinary optical phenomena were observed'; Krinov itself not read (book). The line does not claim the glow began only after the blast (Vasilyev via OLK notes some anomalies earlier), so it holds."
     },
     {
-      "n": 11,
-      "claim": "Afterwards, / a glowing sky",
-      "where": "on-screen: headline",
-      "verdict": "confirmed",
-      "source_checked": "Khrennikov et al., arXiv:2009.14234v1 (author version of MNRAS 493, 1344; 'Accepted 2020 January 15'), https://arxiv.org/pdf/2009.14234v1, read in full",
-      "note": "Same basis as the spoken line."
-    },
-    {
-      "n": 12,
-      "claim": "Sky glowed over Europe; Tunguska pin; globe turned to Europe",
-      "where": "on-screen: Europe globe label",
-      "verdict": "confirmed",
-      "source_checked": "Khrennikov et al., arXiv:2009.14234v1 (author version of MNRAS 493, 1344; 'Accepted 2020 January 15'), https://arxiv.org/pdf/2009.14234v1, read in full; src/shorts/tunguska/index.tsx and three.tsx",
-      "note": "KHR: bright glow of the night sky over Europe. The small print says the glow's shape is an illustration and the map uses today's borders."
-    },
-    {
-      "n": 13,
+      "n": 6,
       "claim": "No scientist reached the site until 1927, when the geologist Leonid Kulik finally got there.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07)",
-      "note": "NASA: 'The first scientific expedition did not reach the area until 1927'; 'The Soviet Academy of Sciences first sent geologist Leonid A. Kulik on an expedition to the site in 1921, but ... he could not reach it. Not until 1927 did Kulik succeed'."
+      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event', 30 Jun 2023, https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched live 2026-12-07)",
+      "note": "NASA: Kulik's 1921 expedition 'could not reach it. Not until 1927 did Kulik succeed'; 'The first scientific expedition did not reach the area until 1927'; 'geologist Leonid A. Kulik'."
     },
     {
-      "n": 14,
-      "claim": "1927 / Leonid Kulik / First scientific expedition to reach the site",
-      "where": "on-screen: Kulik shot labels",
-      "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07)",
-      "note": "NASA wording, as above."
-    },
-    {
-      "n": 15,
-      "claim": "19 years later / no crater",
-      "where": "on-screen: headline",
-      "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07); Khrennikov et al., arXiv:2009.14234v1 (author version of MNRAS 493, 1344; 'Accepted 2020 January 15'), https://arxiv.org/pdf/2009.14234v1, read in full",
-      "note": "NASA: 'Even though 19 years had passed' (1927-1908). No crater: KHR 'there are no craters near the epicentre and around'."
-    },
-    {
-      "n": 16,
+      "n": 7,
       "claim": "He found no crater, and no piece of whatever did it.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07); Khrennikov et al., arXiv:2009.14234v1 (author version of MNRAS 493, 1344; 'Accepted 2020 January 15'), https://arxiv.org/pdf/2009.14234v1, read in full; Foschini et al., arXiv:1810.07427v2 (11 Feb 2019), https://arxiv.org/pdf/1810.07427v2, read in full",
-      "note": "NASA: Kulik 'failed to find physical evidence of the bolide'. KHR: 'there are no craters near the epicentre and around'. Lake Cheko was first proposed as a crater in 2007 (FOS) and is handled later. Pedant risk, not in these sources: Kulik took some bog hollows for craters at the time. 'Found no crater' is still true, because none of those were craters."
+      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event', 30 Jun 2023, https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched live 2026-12-07); Khrennikov et al. 2020, MNRAS 493, 1344, doi:10.1093/mnras/staa329 (DOI resolves to academic.oup.com/mnras/article/493/1/1344, 403 from this runner); full text read as authors' arXiv:2009.14234v1 ('Accepted 2020 January 15'); Foschini et al., arXiv:1810.07427v2, full text read",
+      "note": "NASA: Kulik 'failed to find physical evidence of the bolide'. KHR: 'there are no craters near the epicentre and around'. FOS: 'no handful fragments were found'. (Kulik did dig bog hollows he suspected were craters; the line says he found none, which the sources support.)"
     },
     {
-      "n": 17,
-      "claim": "No crater / No fragments",
-      "where": "on-screen: stamps on Kulik shot",
-      "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07); Khrennikov et al., arXiv:2009.14234v1 (author version of MNRAS 493, 1344; 'Accepted 2020 January 15'), https://arxiv.org/pdf/2009.14234v1, read in full; Foschini et al., arXiv:1810.07427v2 (11 Feb 2019), https://arxiv.org/pdf/1810.07427v2, read in full",
-      "note": "NASA: no physical evidence of the bolide; later microparticles 'could not be conclusively tied to the blast'. FOS: 'no handful fragments were found'; 'lack of gram-size meteorites'. KHR: no craters."
-    },
-    {
-      "n": 18,
+      "n": 8,
       "claim": "But at the very centre, the trees were still standing, stripped of their branches like telegraph poles.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07); Ol'khovatov, arXiv:2505.05484, https://arxiv.org/pdf/2505.05484 (secondary; used only for verbatim quotations of Krinov 1966 / Vasilyev 1998 / Longo 2007)",
-      "note": "NASA: 'Near the epicenter, trees remained standing but with broken branches and stripped of bark'. NASA photo caption: 'the \"telegraph pole\" trees near the epicenter left standing but stripped of branches and bark'. Vasilyev 1998 (via OLK): 'telegraph forest' 3-5 km across."
+      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event', 30 Jun 2023, https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched live 2026-12-07); Ol'khovatov, arXiv:2505.05484, read in full (verbatim quotations of Krinov 1966 and Vasilyev 1998)",
+      "note": "NASA photo caption: 'the \"telegraph pole\" trees near the epicenter left standing but stripped of branches and bark'; text: 'Near the epicenter, trees remained standing'. Vasilyev (1998) via OLK: 'telegraph forest' around the epicentre."
     },
     {
-      "n": 19,
-      "claim": "At the centre: / trees left standing; Epicentre / Trees left standing; LIKE TELEGRAPH POLES",
-      "where": "on-screen: headline, leader, tag",
-      "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07)",
-      "note": "NASA caption and text, as above. The size of the standing patch is illustrative; the shot is labelled 'not to scale'."
-    },
-    {
-      "n": 20,
+      "n": 9,
       "claim": "Clues like these convinced scientists that it blew up in the air, perhaps about ten kilometres up.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07)",
-      "note": "NASA: Kulik's 1927 expedition 'found ample evidence that eventually led to our understanding that an aerial explosion of an asteroid caused the destruction'; 'may have exploded at an altitude of about 6 miles' (9.7 km). 'Perhaps about ten' matches NASA's 'may have ... about'. NASA does not single out the standing trees as the clue; it says the expedition's evidence led there. 'Clues like these' is a fair paraphrase of that."
+      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event', 30 Jun 2023, https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched live 2026-12-07)",
+      "note": "NASA: the 1927 expedition 'found ample evidence that eventually led to our understanding that an aerial explosion of an asteroid caused the destruction'; 'may have exploded at an altitude of about 6 miles' = 9.7 km; 'perhaps about ten' keeps NASA's 'may have'."
     },
     {
-      "n": 21,
-      "claim": "Airburst / ~10 km up (pole from ground to burst point); Trees left standing under the burst; no crater forms",
-      "where": "on-screen: airburst shot",
-      "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07); src/shorts/tunguska/index.tsx and three.tsx",
-      "note": "NASA 'about 6 miles' = ~10 km. In code BURST_Y = 40 at ~4 units/km = 10 km. Trees under the burst stay standing (NASA)."
-    },
-    {
-      "n": 22,
+      "n": 10,
       "claim": "That is still NASA's account: an asteroid that exploded before it could hit the ground.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07)",
-      "note": "NASA (2023, still live on 2026-12-07): 'an asteroid plunged into Earth's atmosphere and exploded in the skies'; 'A mid-air explosion most likely vaporized the object'; 'most scientists today believe it was an asteroid'."
+      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event', 30 Jun 2023, https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched live 2026-12-07)",
+      "note": "NASA (2023, still live 2026-12-07): 'an asteroid plunged into Earth's atmosphere and exploded in the skies'; 'A mid-air explosion most likely vaporized the object'; 'most scientists today believe it was an asteroid'."
     },
     {
-      "n": 23,
-      "claim": "NASA's account: / an airburst",
-      "where": "on-screen: headline",
-      "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07)",
-      "note": "NASA: 'aerial explosion', 'air blast' (photo caption), 'mid-air explosion'."
-    },
-    {
-      "n": 24,
+      "n": 11,
       "claim": "One small lake nearby has been proposed as a crater from a broken-off piece. Other scientists dispute it.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "Foschini et al., arXiv:1810.07427v2 (11 Feb 2019), https://arxiv.org/pdf/1810.07427v2, read in full",
-      "note": "FOS: 'the hypothesis proposed by Gasperini et al. (2007) that the Lake Cheko could be an impact crater generated by a major fragment'. The lake is ~490 x 340 m, 'about 9 km North-West from the epicentre'. FOS: 'This reconstruction was challenged by Collins et al. (2008), and Rogozin et al. (2017)'; 'no clear-cut evidence supporting the impact crater hypothesis'."
+      "source_checked": "Foschini et al., arXiv:1810.07427v2, full text read",
+      "note": "FOS: Gasperini et al. (2007) hypothesis 'that the Lake Cheko could be an impact crater generated by a major fragment'; lake ~490 x 340 m, 'about 9 km North-West from the epicentre'; 'This reconstruction was challenged by Collins et al. (2008), and Rogozin et al. (2017)'. Collins and Rogozin themselves not read; the line only says they dispute it, which FOS reports."
     },
     {
-      "n": 25,
-      "claim": "A crater / after all?",
-      "where": "on-screen: headline",
-      "verdict": "confirmed",
-      "source_checked": "Foschini et al., arXiv:1810.07427v2 (11 Feb 2019), https://arxiv.org/pdf/1810.07427v2, read in full",
-      "note": "A question, and the next tags call it a disputed proposal (FOS)."
-    },
-    {
-      "n": 26,
-      "claim": "Epicentre, Lake Cheko, dashed line ~9 km at azimuth ~348°; Lake Cheko / Proposed impact crater; ONE PROPOSAL, CRATER?, DISPUTED",
-      "where": "on-screen: Lake Cheko shot",
-      "verdict": "confirmed",
-      "source_checked": "Foschini et al., arXiv:1810.07427v2 (11 Feb 2019), https://arxiv.org/pdf/1810.07427v2, read in full; src/shorts/tunguska/index.tsx and three.tsx",
-      "note": "FOS: '9 km North-West from the epicentre (azimuth ~348° from the Fast coordinates)'. In code, LAKE sits 36 units (~9 km) out at 348°. 'Proposed impact crater', 'disputed': FOS, as above. The lake is drawn far larger than life, and the small print says 'of one proposal, not to scale'."
-    },
-    {
-      "n": 27,
-      "claim": "Proposed fragment drawn coming in from the south-east, high on the incoming path, on its own course aside from the main body, splashing into the lake; nothing leaves the burst point",
-      "where": "on-screen: Lake Cheko 3D (script A6 description)",
-      "verdict": "confirmed",
-      "source_checked": "Foschini et al., arXiv:1810.07427v2 (11 Feb 2019), https://arxiv.org/pdf/1810.07427v2, read in full; src/shorts/tunguska/index.tsx and three.tsx",
-      "note": "FOS abstract: 'a close encounter with the Earth stripped at least one boulder, which fell aside the main body and excavated the Lake Cheko. We exclude the hypothesis of a single compact asteroid ejecting a metre-sized fragment during, or shortly before, the airburst'. In code the fragment runs from FRAG_FROM (off the SE incoming path) to LAKE. Its closest ground-track pass to the burst point is ~22 units (~5 km), so it does not leave the burst point. The path is illustrative and labelled so."
-    },
-    {
-      "n": 28,
+      "n": 12,
       "claim": "Then, in 2020, a team of Russian scientists proposed something stranger.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "Khrennikov et al., arXiv:2009.14234v1 (author version of MNRAS 493, 1344; 'Accepted 2020 January 15'), https://arxiv.org/pdf/2009.14234v1, read in full",
-      "note": "KHR: 'Accepted 2020 January 15', MNRAS (2020). All five authors' affiliations are Russian institutions (Siberian Federal University, MIPT, ICM SB RAS, Lebedev Physical Institute, Kirensky Institute, Siberian State University of Science and Technology). 'Proposed' fits: 'We argue'. The OUP page (blocked) was not opened; the year rests on the arXiv acceptance line."
+      "source_checked": "Khrennikov et al. 2020, MNRAS 493, 1344, doi:10.1093/mnras/staa329 (DOI resolves to academic.oup.com/mnras/article/493/1/1344, 403 from this runner); full text read as authors' arXiv:2009.14234v1 ('Accepted 2020 January 15')",
+      "note": "MNRAS 493 (2020), accepted 15 Jan 2020; all five authors at Russian institutions (Krasnoyarsk, Dolgoprudny, Moscow). 'Stranger' is characterisation, not a factual claim."
     },
     {
-      "n": 29,
-      "claim": "Proposed, 2020 / Did it ever land?",
-      "where": "on-screen: headline",
-      "verdict": "confirmed",
-      "source_checked": "Khrennikov et al., arXiv:2009.14234v1 (author version of MNRAS 493, 1344; 'Accepted 2020 January 15'), https://arxiv.org/pdf/2009.14234v1, read in full",
-      "note": "Year as above. The question frames KHR's through-passage idea."
-    },
-    {
-      "n": 30,
-      "claim": "Khrennikov et al., MNRAS",
-      "where": "on-screen: proposal tag",
-      "verdict": "confirmed",
-      "source_checked": "Khrennikov et al., arXiv:2009.14234v1 (author version of MNRAS 493, 1344; 'Accepted 2020 January 15'), https://arxiv.org/pdf/2009.14234v1, read in full",
-      "note": "First author D. E. Khrennikov; arXiv header shows MNRAS (2020), accepted. Published journal page not reachable (OUP blocked)."
-    },
-    {
-      "n": 31,
+      "n": 13,
       "claim": "What if it never came down at all?",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "Khrennikov et al., arXiv:2009.14234v1 (author version of MNRAS 493, 1344; 'Accepted 2020 January 15'), https://arxiv.org/pdf/2009.14234v1, read in full",
-      "note": "A question that frames KHR: 'passed through the Earth's atmosphere and continued to the near-solar orbit'."
+      "source_checked": "Khrennikov et al. 2020, MNRAS 493, 1344, doi:10.1093/mnras/staa329 (DOI resolves to academic.oup.com/mnras/article/493/1/1344, 403 from this runner); full text read as authors' arXiv:2009.14234v1 ('Accepted 2020 January 15')",
+      "note": "Rhetorical question framing KHR's proposal: body 'passed through the Earth's atmosphere and continued to the near-solar orbit'. Asserts nothing itself."
     },
     {
-      "n": 32,
+      "n": 14,
       "claim": "In their model, an iron asteroid skimmed through the atmosphere, dipping to about ten to fifteen kilometres above the ground.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "Khrennikov et al., arXiv:2009.14234v1 (author version of MNRAS 493, 1344; 'Accepted 2020 January 15'), https://arxiv.org/pdf/2009.14234v1, read in full",
-      "note": "KHR abstract: 'Tunguska event was caused by an iron asteroid body, which passed through the Earth's atmosphere'. Summary 4: 'at the minimum altitude of 10-15 km with the length of the trajectory in atmosphere of about 3000 km'. Entry angles <= 11.5° (Summary 1), so 'skimmed' fits."
+      "source_checked": "Khrennikov et al. 2020, MNRAS 493, 1344, doi:10.1093/mnras/staa329 (DOI resolves to academic.oup.com/mnras/article/493/1/1344, 403 from this runner); full text read as authors' arXiv:2009.14234v1 ('Accepted 2020 January 15')",
+      "note": "Abstract: 'Tunguska event was caused by an iron asteroid body, which passed through the Earth's atmosphere'; Summary 4: 'through passage of the iron asteroid body ... at the minimum altitude of 10-15 km'."
     },
     {
-      "n": 33,
-      "claim": "Iron asteroid; Atmosphere; LOWEST POINT: 10–15 KM; BACK OUT TO SPACE",
-      "where": "on-screen: skim shot",
-      "verdict": "confirmed",
-      "source_checked": "Khrennikov et al., arXiv:2009.14234v1 (author version of MNRAS 493, 1344; 'Accepted 2020 January 15'), https://arxiv.org/pdf/2009.14234v1, read in full",
-      "note": "KHR, as above, plus 'subsequent exit of this asteroid body into the outer space'. Earth's limb and the atmosphere band are exaggerated; the small print says 'not to scale'."
-    },
-    {
-      "n": 34,
+      "n": 15,
       "claim": "They argue its shock wave could have flattened the forest as it passed.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "Khrennikov et al., arXiv:2009.14234v1 (author version of MNRAS 493, 1344; 'Accepted 2020 January 15'), https://arxiv.org/pdf/2009.14234v1, read in full",
-      "note": "KHR sec. 4: 'we have no reason to doubt that the body ... with the altitude of maximum energy release of 10-15 km at the velocity of 20 km/s will create a shock wave ... capable of causing tree-fall over an area exceeding 1600 km2'. They also say they 'did not deal with the problem of formation of a shock wave', so 'argue ... could have' is the right strength."
+      "source_checked": "Khrennikov et al. 2020, MNRAS 493, 1344, doi:10.1093/mnras/staa329 (DOI resolves to academic.oup.com/mnras/article/493/1/1344, 403 from this runner); full text read as authors' arXiv:2009.14234v1 ('Accepted 2020 January 15')",
+      "note": "Section 4: 'we have no reason to doubt that the body ... at the altitude of maximum energy release of 10-15 km ... will create a shock wave with a huge amplitude and destructive force, capable of causing tree-fall over an area exceeding 1600 km2'. They also say they 'did not deal with the problem of formation of a shock wave', so 'argue ... could have' is the right strength."
     },
     {
-      "n": 35,
+      "n": 16,
       "claim": "Then it flew back out into space, into an orbit around the Sun.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "Khrennikov et al., arXiv:2009.14234v1 (author version of MNRAS 493, 1344; 'Accepted 2020 January 15'), https://arxiv.org/pdf/2009.14234v1, read in full",
-      "note": "KHR: 'subsequent exit of this asteroid body into the outer space to the near-solar orbit'. 'Near-solar orbit' (Russian 'okolosolnechnaya') means an orbit around the Sun. 'In their model' still governs the line."
+      "source_checked": "Khrennikov et al. 2020, MNRAS 493, 1344, doi:10.1093/mnras/staa329 (DOI resolves to academic.oup.com/mnras/article/493/1/1344, 403 from this runner); full text read as authors' arXiv:2009.14234v1 ('Accepted 2020 January 15')",
+      "note": "Summary 4: 'subsequent exit of this asteroid body into the outer space to the near-solar orbit'. 'Near-solar orbit' (Russian 'okolosolnechnaya', heliocentric) read as orbit around the Sun. Still governed by 'In their model'."
+    },
+    {
+      "n": 17,
+      "claim": "That would explain why nobody has found a crater, or a single fragment.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Khrennikov et al. 2020, MNRAS 493, 1344, doi:10.1093/mnras/staa329 (DOI resolves to academic.oup.com/mnras/article/493/1/1344, 403 from this runner); full text read as authors' arXiv:2009.14234v1 ('Accepted 2020 January 15'); NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event', 30 Jun 2023, https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched live 2026-12-07); Foschini et al., arXiv:1810.07427v2, full text read",
+      "note": "KHR: 'This version is supported by the fact that there are no remnants of this body and craters on the surface of the Earth.' NASA: microparticles found but 'could not be conclusively tied to the blast'; FOS: 'no handful fragments were found'. Lake Cheko (claim 11) is a proposed, disputed crater, already disclosed."
+    },
+    {
+      "n": 18,
+      "claim": "It is still only a proposal, and NASA's account remains the airburst.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event', 30 Jun 2023, https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched live 2026-12-07); Khrennikov et al. 2020, MNRAS 493, 1344, doi:10.1093/mnras/staa329 (DOI resolves to academic.oup.com/mnras/article/493/1/1344, 403 from this runner); full text read as authors' arXiv:2009.14234v1 ('Accepted 2020 January 15')",
+      "note": "KHR presents it as 'our idea' / 'probably the most realistic version'; NASA 2023 account is the airburst."
+    },
+    {
+      "n": 19,
+      "claim": "So, did it blow up in mid-air, or skim past Earth and fly away?",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "n/a",
+      "note": "Closing question; asserts nothing beyond the two accounts already sourced."
+    },
+    {
+      "n": 20,
+      "claim": "Follow for more science and history that makes you go, huh.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "n/a",
+      "note": "Call to action; asserts nothing."
+    },
+    {
+      "n": 21,
+      "claim": "Siberia, 1908 / What caused this?",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event', 30 Jun 2023, https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched live 2026-12-07)",
+      "note": "Place and year per NASA; the question asserts nothing."
+    },
+    {
+      "n": 22,
+      "claim": "Tunguska, Siberia / 30 June 1908, ~7:15 a.m. local time",
+      "where": "on-screen: globe pin",
+      "verdict": "confirmed",
+      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event', 30 Jun 2023, https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched live 2026-12-07); Foschini et al., arXiv:1810.07427v2, full text read",
+      "note": "NASA: 'At about 7:15 am local time on June 30, 1908'. Pin at ~60.9 N, 101.9 E matches FOS: Fast's epicentre 60 53'09\" N, 101 53'40\" E."
+    },
+    {
+      "n": 23,
+      "claim": "Russia highlight on globe; 'Illustration. Map: Natural Earth, today's borders'",
+      "where": "on-screen: globe fine print",
+      "verdict": "confirmed",
+      "source_checked": "src/shorts/tunguska/world.json (Natural Earth outlines in repo); Foschini et al., arXiv:1810.07427v2, full text read",
+      "note": "Discloses modern borders; the epicentre lies in present-day Russia (Krasnoyarsk Krai region). Credit is a disclosure, not a contestable fact."
+    },
+    {
+      "n": 24,
+      "claim": "30 June 1908 / Siberia",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event', 30 Jun 2023, https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched live 2026-12-07)",
+      "note": "Date and place per NASA."
+    },
+    {
+      "n": 25,
+      "claim": "Trees down across / 2,150 km² ; 'Area where trees fell' ; '3D illustration. Shape simplified'",
+      "where": "on-screen: area shot",
+      "verdict": "confirmed",
+      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event', 30 Jun 2023, https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched live 2026-12-07); Foschini et al., arXiv:1810.07427v2, full text read; Ol'khovatov, arXiv:2505.05484, read in full (verbatim quotations of Krinov 1966 and Vasilyev 1998)",
+      "note": "830 sq mi = 2,149.7 km2 (NASA); FOS 2150 km2; 'Area where trees fell' is the narrower reading OLK supports. Butterfly outline per NASA 'butterfly-shaped', labelled simplified."
+    },
+    {
+      "n": 26,
+      "claim": "Afterwards, / a glowing sky ; 'Sky glowed over Europe'",
+      "where": "on-screen: headline + Europe map label",
+      "verdict": "confirmed",
+      "source_checked": "Khrennikov et al. 2020, MNRAS 493, 1344, doi:10.1093/mnras/staa329 (DOI resolves to academic.oup.com/mnras/article/493/1/1344, 403 from this runner); full text read as authors' arXiv:2009.14234v1 ('Accepted 2020 January 15'); Ol'khovatov, arXiv:2505.05484, read in full (verbatim quotations of Krinov 1966 and Vasilyev 1998)",
+      "note": "As claim 5. Extent of drawn glow is illustrative and the map carries 'Illustration'."
+    },
+    {
+      "n": 27,
+      "claim": "1927 ; Leonid Kulik ; First scientific expedition to reach the site",
+      "where": "on-screen: Kulik shot",
+      "verdict": "confirmed",
+      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event', 30 Jun 2023, https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched live 2026-12-07)",
+      "note": "NASA: 'The first scientific expedition did not reach the area until 1927'; Kulik 1927."
+    },
+    {
+      "n": 28,
+      "claim": "19 years later / no crater ; stamps 'No crater', 'No fragments'",
+      "where": "on-screen: headline + stamps",
+      "verdict": "confirmed",
+      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event', 30 Jun 2023, https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched live 2026-12-07); Khrennikov et al. 2020, MNRAS 493, 1344, doi:10.1093/mnras/staa329 (DOI resolves to academic.oup.com/mnras/article/493/1/1344, 403 from this runner); full text read as authors' arXiv:2009.14234v1 ('Accepted 2020 January 15'); Foschini et al., arXiv:1810.07427v2, full text read",
+      "note": "NASA: 'Even though 19 years had passed' (1927-1908); no crater/fragments as claim 7. (The brief listed this headline as '19 years later' and 'A crater / no crater'; the code shows '19 years later / no crater'.)"
+    },
+    {
+      "n": 29,
+      "claim": "Photo: Wikimedia Commons, attributed to the Kulik expedition, 1929",
+      "where": "on-screen: Kulik shot credit",
+      "verdict": "unverified",
+      "source_checked": "Wikimedia Commons API, File:Tunguska_Ereignis-1.jpg (Artist 'Leonid Kulik, the expedition to the Tunguska event'; 'May 1929 (taken) / 1931 (published)', described as from the magazine 'Vokrug sveta' 1931; Credit: lenta.ru news item 2020); NASA115 photos compared",
+      "note": "The credit truthfully reports Commons' attribution, but the underlying fact (Kulik expedition, 1929) rests only on Commons and a 2020 news site; the cited 1931 'Vokrug sveta' original was not reachable, and NASA's 'Courtesy Leonid Kulik' photos are different pictures (compared visually), so they do not cover this one. No A2 source confirms photographer or year. To clear: find the 1931 Vokrug sveta printing, an archive/museum record or a scholarly book reproducing it with that credit; or swap to NASA's Kulik copy credited 'Photo: Leonid Kulik expedition, 1920s (via NASA)'; or drop '1929' and the attribution (e.g. 'Photo: Wikimedia Commons, early Tunguska expedition (attribution unconfirmed)'). The owner accepted this credit on 2026-12-07 per public/SOURCES.json; that is a decision for the owner, not a confirmation."
+    },
+    {
+      "n": 30,
+      "claim": "Epicentre / Trees left standing ; LIKE TELEGRAPH POLES",
+      "where": "on-screen: standing-trees shot",
+      "verdict": "confirmed",
+      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event', 30 Jun 2023, https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched live 2026-12-07)",
+      "note": "NASA caption: 'telegraph pole' trees near the epicenter left standing."
+    },
+    {
+      "n": 31,
+      "claim": "At the centre: / trees left standing",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event', 30 Jun 2023, https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched live 2026-12-07)",
+      "note": "As claim 8."
+    },
+    {
+      "n": 32,
+      "claim": "Airburst ; '~10 km up' ; Trees left standing ; NASA's account: / an airburst",
+      "where": "on-screen: airburst shot + headline",
+      "verdict": "confirmed",
+      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event', 30 Jun 2023, https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched live 2026-12-07)",
+      "note": "NASA: aerial explosion, 'about 6 miles' (9.7 km)."
+    },
+    {
+      "n": 33,
+      "claim": "Lake Cheko ; '~9 km' ; Proposed impact crater ; ONE PROPOSAL ; CRATER? ; DISPUTED ; A crater / after all?",
+      "where": "on-screen: Lake Cheko shot + headline",
+      "verdict": "confirmed",
+      "source_checked": "Foschini et al., arXiv:1810.07427v2, full text read",
+      "note": "FOS: ~9 km NW (azimuth ~348) of Fast's epicentre; impact-crater hypothesis (Gasperini et al. 2007) 'challenged by Collins et al. (2008), and Rogozin et al. (2017)'. Fragment path drawn follows FOS's variant; labelled 'of one proposal, not to scale'."
+    },
+    {
+      "n": 34,
+      "claim": "Khrennikov et al., MNRAS ; Proposed, 2020 / Did it ever land?",
+      "where": "on-screen: proposal shot + headline",
+      "verdict": "confirmed",
+      "source_checked": "Khrennikov et al. 2020, MNRAS 493, 1344, doi:10.1093/mnras/staa329 (DOI resolves to academic.oup.com/mnras/article/493/1/1344, 403 from this runner); full text read as authors' arXiv:2009.14234v1 ('Accepted 2020 January 15')",
+      "note": "Author, journal and year match; the DOI resolves to MNRAS 493/1/1344."
+    },
+    {
+      "n": 35,
+      "claim": "Iron asteroid ; LOWEST POINT: 10–15 KM ; BACK OUT TO SPACE ; Atmosphere ; The skimmer / a proposed model",
+      "where": "on-screen: skim shot + headline",
+      "verdict": "confirmed",
+      "source_checked": "Khrennikov et al. 2020, MNRAS 493, 1344, doi:10.1093/mnras/staa329 (DOI resolves to academic.oup.com/mnras/article/493/1/1344, 403 from this runner); full text read as authors' arXiv:2009.14234v1 ('Accepted 2020 January 15')",
+      "note": "'iron asteroid body', 'minimum altitude of 10-15 km', 'exit ... into the outer space'. Shot labelled not to scale and 'a proposed model'."
     },
     {
       "n": 36,
       "claim": "Orbit around the Sun / in the proposed model",
       "where": "on-screen: orbit inset",
       "verdict": "confirmed",
-      "source_checked": "Khrennikov et al., arXiv:2009.14234v1 (author version of MNRAS 493, 1344; 'Accepted 2020 January 15'), https://arxiv.org/pdf/2009.14234v1, read in full",
-      "note": "As above, and the label marks it as the model."
+      "source_checked": "Khrennikov et al. 2020, MNRAS 493, 1344, doi:10.1093/mnras/staa329 (DOI resolves to academic.oup.com/mnras/article/493/1/1344, 403 from this runner); full text read as authors' arXiv:2009.14234v1 ('Accepted 2020 January 15')",
+      "note": "'near-solar orbit'; qualified 'in the proposed model'."
     },
     {
       "n": 37,
-      "claim": "The skimmer / a proposed model",
-      "where": "on-screen: headline",
+      "claim": "Earth: NASA / Apollo 17 (and '3D illustration, not to scale. Earth: NASA / Apollo 17')",
+      "where": "on-screen: proposal and skim credits",
       "verdict": "confirmed",
-      "source_checked": "Khrennikov et al., arXiv:2009.14234v1 (author version of MNRAS 493, 1344; 'Accepted 2020 January 15'), https://arxiv.org/pdf/2009.14234v1, read in full",
-      "note": "KHR presents it as a version they argue for, not an established result."
+      "source_checked": "NASA Image Library API, nasa_id as17-148-22727 (date 1972-12-07, Apollo 17 crew); repo image public/img/betelgeuse-earth.jpg viewed",
+      "note": "Repo image shows Africa, Arabia, Madagascar and the south polar cap, matching NASA's description of AS17-148-22727."
     },
     {
       "n": 38,
-      "claim": "That would explain why nobody has found a crater, or a single fragment.",
-      "where": "spoken",
+      "claim": "Two suspects / one forest ; 'Airburst / NASA's account' ; 'Skimmer / Proposed, 2020' ; 'Would explain: no crater, no fragments'",
+      "where": "on-screen: suspects shot + headline",
       "verdict": "confirmed",
-      "source_checked": "Khrennikov et al., arXiv:2009.14234v1 (author version of MNRAS 493, 1344; 'Accepted 2020 January 15'), https://arxiv.org/pdf/2009.14234v1, read in full; NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07); Foschini et al., arXiv:1810.07427v2 (11 Feb 2019), https://arxiv.org/pdf/1810.07427v2, read in full",
-      "note": "KHR: 'This version is supported by the fact that there are no remnants of this body and craters on the surface of the Earth'. The 'would explain' framing is theirs. 'Nobody has found a single fragment': FOS 'no handful fragments were found', 'lack of gram-size meteorites'; 'John's Stone' judged 'very unlikely' after isotope analyses. NASA: microparticles 'could not be conclusively tied to the blast'. Microparticles are not fragments in the ordinary sense."
+      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event', 30 Jun 2023, https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched live 2026-12-07); Khrennikov et al. 2020, MNRAS 493, 1344, doi:10.1093/mnras/staa329 (DOI resolves to academic.oup.com/mnras/article/493/1/1344, 403 from this runner); full text read as authors' arXiv:2009.14234v1 ('Accepted 2020 January 15')",
+      "note": "Labels match the sources (NASA airburst; KHR 2020; KHR's 'no remnants ... and craters'). 'Two suspects' is the short's framing of the two accounts it covers, not a claim that the literature has only two (KHR: 'over one hundred hypotheses', '3-4' predominant); the cards mark one as NASA's account and the other as a proposal, so no false parity is asserted."
     },
     {
       "n": 39,
-      "claim": "Would explain: no crater, no fragments",
-      "where": "on-screen: suspects panel",
-      "verdict": "confirmed",
-      "source_checked": "Khrennikov et al., arXiv:2009.14234v1 (author version of MNRAS 493, 1344; 'Accepted 2020 January 15'), https://arxiv.org/pdf/2009.14234v1, read in full",
-      "note": "KHR's own claim, as above."
-    },
-    {
-      "n": 40,
-      "claim": "It is still only a proposal, and NASA's account remains the airburst.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07); Khrennikov et al., arXiv:2009.14234v1 (author version of MNRAS 493, 1344; 'Accepted 2020 January 15'), https://arxiv.org/pdf/2009.14234v1, read in full",
-      "note": "KHR frames it as 'our idea' / 'version'; NASA's 2023 page (live on 2026-12-07) gives the airburst."
-    },
-    {
-      "n": 41,
-      "claim": "Airburst / NASA's account; Skimmer / Proposed, 2020",
-      "where": "on-screen: suspects panel",
-      "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07); Khrennikov et al., arXiv:2009.14234v1 (author version of MNRAS 493, 1344; 'Accepted 2020 January 15'), https://arxiv.org/pdf/2009.14234v1, read in full",
-      "note": "As above."
-    },
-    {
-      "n": 42,
-      "claim": "Two suspects / one forest",
-      "where": "on-screen: headline",
-      "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07); Khrennikov et al., arXiv:2009.14234v1 (author version of MNRAS 493, 1344; 'Accepted 2020 January 15'), https://arxiv.org/pdf/2009.14234v1, read in full",
-      "note": "This frames the two accounts the video covers; it does not count the hypotheses (KHR: 'over one hundred hypotheses', '3-4 versions are predominant'). The panel labels under it ('NASA's account' vs 'Proposed, 2020') show the two do not have equal standing. Weak spot: 'two suspects' could be read as 'only two candidates'."
-    },
-    {
-      "n": 43,
-      "claim": "So, did it blow up in mid-air, or skim past Earth and fly away?",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07); Khrennikov et al., arXiv:2009.14234v1 (author version of MNRAS 493, 1344; 'Accepted 2020 January 15'), https://arxiv.org/pdf/2009.14234v1, read in full",
-      "note": "A closing question about the two accounts sourced above. It asserts nothing new."
-    },
-    {
-      "n": 44,
       "claim": "Airburst or skimmer?",
       "where": "on-screen: closing card",
       "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07); Khrennikov et al., arXiv:2009.14234v1 (author version of MNRAS 493, 1344; 'Accepted 2020 January 15'), https://arxiv.org/pdf/2009.14234v1, read in full",
-      "note": "A question, as above."
+      "source_checked": "n/a",
+      "note": "Question; asserts nothing."
     },
     {
-      "n": 45,
-      "claim": "Photo: Wikimedia Commons, attributed to the Kulik expedition, 1929 (felled-forest photo, Tunguska_Ereignis-1.jpg)",
-      "where": "on-screen: Kulik shot credit",
-      "verdict": "unverified",
-      "source_checked": "Wikimedia Commons API for File:Tunguska_Ereignis-1.jpg (HTTP 429, rate-limited; not retried); public/SOURCES.json entry; NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07)",
-      "note": "Could not reach an A2-grade source for the photographer and date. Commons is not one, and was rate-limited anyway. Per public/SOURCES.json, Commons' only source for 'Kulik, May 1929' is a 2020 news site. The 'attributed to' hedge is honest. NASA confirms Kulik's 1920s expeditions photographed the felled forest ('Courtesy Leonid Kulik'), but not this frame or the 1929 date. The owner accepted the attribution on 2026-12-07; that is a decision, not a confirmation. Two ways to confirm: find an archive or museum record (or a dated Kulik publication) for this photo, or swap to NASA's copy, credited 'Photo: Leonid Kulik expedition, 1920s (via NASA)'."
-    },
-    {
-      "n": 46,
-      "claim": "Thumbnail/cover: SIBERIA, 1908 / MILLIONS OF TREES DOWN and WHERE'S THE CRATER? over NASA's copy of the Kulik felled-forest photo",
-      "where": "on-screen: thumbnail (script A6 description)",
+      "n": 40,
+      "claim": "3D illustration, not to scale ; 3D illustration of one proposal, not to scale ; 3D illustration. Shape simplified",
+      "where": "on-screen: fine print",
       "verdict": "confirmed",
-      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event' (30 Jun 2023), https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched 2026-12-07)",
-      "note": "NASA: 'millions of trees knocked over'; the photo is credited by NASA 'Courtesy Leonid Kulik', from the 1920s expeditions. The crater line is a question."
+      "source_checked": "n/a",
+      "note": "A6 disclosures; accurate descriptions of the visuals."
     },
     {
-      "n": 47,
-      "claim": "Earth: NASA / Apollo 17 (Blue Marble, AS17-148-22727)",
-      "where": "on-screen: small print on proposal and skim shots",
+      "n": 41,
+      "claim": "Follow for more science and history / that makes you go huh?",
+      "where": "on-screen: end card",
       "verdict": "confirmed",
-      "source_checked": "NASA Image and Video Library API, nasa_id as17-148-22727 ('This view of Earth was seen by the Apollo 17 crew ... 7 Dec. 1972'); viewed public/img/betelgeuse-earth.jpg",
-      "note": "NASA record matches. The repo image is the Blue Marble (Africa to the Antarctic ice cap), as NASA's caption describes."
+      "source_checked": "n/a",
+      "note": "Call to action; asserts nothing."
     },
     {
-      "n": 48,
-      "claim": "Illustration. Map: Natural Earth, today's borders",
-      "where": "on-screen: small print on globe shots",
+      "n": 42,
+      "claim": "Title: 'Tunguska: the explosion that left no crater'",
+      "where": "metadata (src/shorts/tunguska/index.tsx title)",
       "verdict": "confirmed",
-      "source_checked": "npm registry readme for world-atlas ('redistribution of Natural Earth's vector data ... Admin 0 country boundaries, 1:110m'); src/shorts/tunguska/earth.tsx",
-      "note": "Country outlines come from world-atlas (Natural Earth 1:110m), per earth.tsx. The borders are present-day, as stated. The one edit, Crimea filed with Ukraine, follows internationally recognised borders. The world-atlas package is not installed locally, so I matched world.json to it by its format (numeric ISO ids, names), not byte for byte."
-    },
-    {
-      "n": 49,
-      "claim": "3D illustration, not to scale / 3D illustration. Shape simplified / 3D illustration of one proposal, not to scale / 3D illustration, not to scale. Earth: NASA / Apollo 17",
-      "where": "on-screen: small print on 3D shots",
-      "verdict": "confirmed",
-      "source_checked": "src/shorts/tunguska/index.tsx and three.tsx",
-      "note": "The disclosures match the code. Trees are drawn far too big; the lake hollow is exaggerated (BASIN 'the real lake is ~500 m across'); the butterfly outline is schematic; the skim shot's atmosphere band is exaggerated."
+      "source_checked": "NASA History, J. Uri, '115 Years Ago: The Tunguska Asteroid Impact Event', 30 Jun 2023, https://www.nasa.gov/history/115-years-ago-the-tunguska-asteroid-impact-event/ (fetched live 2026-12-07); Khrennikov et al. 2020, MNRAS 493, 1344, doi:10.1093/mnras/staa329 (DOI resolves to academic.oup.com/mnras/article/493/1/1344, 403 from this runner); full text read as authors' arXiv:2009.14234v1 ('Accepted 2020 January 15'); Foschini et al., arXiv:1810.07427v2, full text read",
+      "note": "NASA: mid-air explosion; KHR: no craters near the epicentre. The only proposed crater (Lake Cheko) is disputed and disclosed in the short. Not in the brief's list; checked because it is shown."
     }
   ]
 }

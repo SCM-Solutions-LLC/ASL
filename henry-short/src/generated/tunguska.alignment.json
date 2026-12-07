@@ -2,7 +2,7 @@
  "generated_by": "tools/tts.py --engine qwen3 --seed 0 --tempo 1.0",
  "script": "script/tunguska.txt",
  "audio": "public/vo/tunguska.wav",
- "sha256": "afd9ab912a5a5582be7206154255c8b1aff45782702d9d7120c4b632d9333322",
+ "sha256": "df52b217c62abe765f4a68765a95fa7ef175151c865645b1bce72833280c0e1e",
  "words": [
   {
    "text": "In",
@@ -1283,6 +1283,61 @@
    "text": "away?",
    "start": 94.643,
    "end": 95.046
+  },
+  {
+   "text": "Follow",
+   "start": 95.52,
+   "end": 95.825
+  },
+  {
+   "text": "for",
+   "start": 95.825,
+   "end": 96.062
+  },
+  {
+   "text": "more",
+   "start": 96.062,
+   "end": 96.321
+  },
+  {
+   "text": "science",
+   "start": 96.321,
+   "end": 96.649
+  },
+  {
+   "text": "and",
+   "start": 96.649,
+   "end": 96.885
+  },
+  {
+   "text": "history",
+   "start": 96.885,
+   "end": 97.213
+  },
+  {
+   "text": "that",
+   "start": 97.213,
+   "end": 97.473
+  },
+  {
+   "text": "makes",
+   "start": 97.473,
+   "end": 97.755
+  },
+  {
+   "text": "you",
+   "start": 97.755,
+   "end": 97.991
+  },
+  {
+   "text": "go,",
+   "start": 97.991,
+   "end": 98.205
+  },
+  {
+   "text": "huh.",
+   "start": 98.205,
+   "end": 98.441
   }
  ]
 }

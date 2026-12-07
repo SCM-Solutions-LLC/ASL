@@ -225,3 +225,76 @@ export const BrandCaptions: React.FC<{ words: CutWord[] }> = ({ words }) => {
     </div>
   );
 };
+
+/**
+ * End card asking viewers to follow (owner's request, 2026-12-07). On screen only, never voiced, so the
+ * closing question stays the last thing said (G2). Sits in the headline position with the "huh?" badge.
+ * Wording is platform-neutral ("Follow") because one file goes to YouTube, TikTok, Instagram and
+ * Facebook; YouTube viewers read it as subscribe. Keep `to` at the end of the short: it is the last frame.
+ */
+export const FollowCard: React.FC<{ from: number; line1?: string; line2?: string }> = ({
+  from,
+  line1 = "Follow for more science and history",
+  line2 = "that makes you go huh?",
+}) => {
+  const L = useLayout();
+  const h = brand(L).headline;
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const k = interpolate(frame, [from, from + 8], [0, 1], { ...clamp, easing: out });
+  const pop = interpolate(frame, [from + 4, from + 4 + fps * 0.25, from + 4 + fps * 0.45], [0.6, 1.12, 1], clamp);
+  if (frame < from) return null;
+  const badge = h.fontSize * 1.9;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: h.x,
+        top: h.y,
+        display: "flex",
+        alignItems: "center",
+        gap: h.padX * 0.7,
+        opacity: k,
+        translate: `${(1 - k) * -24}px 0px`,
+      }}
+    >
+      <div
+        style={{
+          width: badge,
+          height: badge,
+          borderRadius: "50%",
+          background: COLOR.highlight,
+          color: COLOR.ink,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontFamily: CAPTION,
+          fontWeight: 900,
+          fontSize: h.fontSize * 0.62,
+          letterSpacing: "-0.03em",
+          scale: `${pop}`,
+          boxShadow: "0 10px 30px rgba(0,0,0,0.35)",
+          flexShrink: 0,
+        }}
+      >
+        huh?
+      </div>
+      <div
+        style={{
+          background: COLOR.white,
+          padding: `${h.padY}px ${h.padX}px`,
+          fontFamily: CAPTION,
+          fontWeight: 900,
+          fontSize: h.fontSize * 0.78,
+          lineHeight: 1.08,
+          letterSpacing: "-0.02em",
+          color: COLOR.ink,
+          maxWidth: h.maxWidth - badge,
+        }}
+      >
+        <div>{line1}</div>
+        <div style={{ color: COLOR.red }}>{line2}</div>
+      </div>
+    </div>
+  );
+};
