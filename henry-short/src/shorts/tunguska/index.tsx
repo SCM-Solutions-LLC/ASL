@@ -3,7 +3,7 @@ import { AbsoluteFill, Easing, Img, interpolate, random, spring, staticFile, use
 import { COLOR } from "../../brand/tokens";
 import { HeadlineBox, HighlightTag, Leader, SmallPrint } from "../../brand/ui";
 import { makeEdit } from "../../edit";
-import { CAPTION } from "../../fonts";
+import { CAPTION, MARKER } from "../../fonts";
 import alignment from "../../generated/tunguska.alignment.json";
 import { ramp, ease } from "../altar-stone/shots";
 import type { Short } from "../types";
@@ -22,35 +22,38 @@ const edit = makeEdit({ alignment });
 const at = edit.at;
 
 const F = {
+  hookBlast: at("blast", 0),
+  threw: at("threw"),
+  flattened: at("flattened"),
   early: at("early"),
   fireball: at("fireball"),
   flash: at("flash"),
-  blast: at("blast"),
+  blast: at("blast", 1),
   thousand: at("thousand"),
   afterwards: at("afterwards"),
   europe: at("europe"),
   scientist: at("scientist"),
   y1927: at("1927"),
   kulik: at("kulik"),
-  found: at("found", 0),
-  piece: at("piece", 0),
+  found: at("found", 1),
+  piece: at("piece", 1),
   but: at("but"),
   centre: at("centre"),
   standing: at("standing"),
   telegraph: at("telegraph"),
   clues: at("clues"),
-  air: at("air"),
+  air: at("air", 1),
   ten: at("ten", 0),
   nasa: at("nasa's", 0),
   exploded: at("exploded"),
   lake: at("lake"),
   proposed: at("proposed", 0),
-  crater3: at("crater", 2),
+  crater3: at("crater", 1),
   dispute: at("dispute"),
   then: at("then", 1),
   y2020: at("2020"),
   stranger: at("stranger"),
-  what: at("what"),
+  what: at("what", 1),
   model: at("model"),
   iron: at("iron"),
   skimmed: at("skimmed"),
@@ -189,8 +192,9 @@ const Vignette: React.FC<{ k?: number }> = ({ k = 0.75 }) => (
   <AbsoluteFill style={{ background: `radial-gradient(ellipse 75% 60% at 50% 48%, transparent 45%, rgba(0,0,0,${k}) 100%)` }} />
 );
 
-// An old photograph, in two layers for depth: a blurred, darkened fill behind, and the sharp print in
-// front with its own slow camera move (zoom z0→z1, drifting from (x0,y0) to (x1,y1) as fractions).
+// An old photograph. In 9:16 it fills the whole frame (cropped, with a slow pan from x0 to x1 and a
+// push from z0 to z1), bright and high-contrast so it reads on a phone; in 16:9 it is a framed print
+// over a blurred copy of itself.
 const Photo: React.FC<{
   src: string;
   aspect: number;
@@ -202,10 +206,10 @@ const Photo: React.FC<{
   x1?: number;
   y0?: number;
   y1?: number;
-  fill?: number; // fraction of the frame width the print covers
-  top?: number; // print centre as a fraction of H
+  fill?: number;
+  top?: number; // 16:9 only: print centre as a fraction of H
   dim?: number;
-  shade?: number; // darkens the top of the print so white labels read over a bright sky
+  shade?: number; // darkens the top so the headline and white labels read over a bright sky
 }> = ({ src, aspect, a, b, z0 = 1, z1 = 1.12, x0 = 0.5, x1 = 0.5, y0 = 0.5, y1 = 0.5, fill = 1.0, top = 0.5, dim = 0, shade = 0 }) => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
@@ -213,50 +217,47 @@ const Photo: React.FC<{
   const z = z0 + (z1 - z0) * t;
   const ox = x0 + (x1 - x0) * t;
   const oy = y0 + (y1 - y0) * t;
+  const tone = "sepia(0.3) contrast(1.12) brightness(1.1)";
+  const img = <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: `${ox * 100}% ${oy * 100}%`, filter: tone, scale: `${z}` }} />;
   const [w, h] = box(W, H, v, aspect, fill);
-  const sepia = "sepia(0.55) contrast(1.08) brightness(0.95)";
   return (
     <AbsoluteFill style={{ background: "#0c0a08" }}>
-      <Img
-        src={staticFile(src)}
-        style={{ position: "absolute", inset: -60, width: W + 120, height: H + 120, objectFit: "cover", filter: `${sepia} blur(28px) brightness(0.45)`, scale: `${1.1 + 0.06 * t}` }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          left: W / 2 - w / 2,
-          top: H * top - h / 2,
-          width: w,
-          height: h,
-          overflow: "hidden",
-          boxShadow: "0 30px 90px rgba(0,0,0,0.6)",
-          WebkitMaskImage: "linear-gradient(to bottom, transparent, black 7%, black 93%, transparent), linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
-          WebkitMaskComposite: "source-in",
-          maskImage: "linear-gradient(to bottom, transparent, black 7%, black 93%, transparent)",
-        }}
-      >
-        <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", filter: sepia, transformOrigin: `${ox * 100}% ${oy * 100}%`, scale: `${z}` }} />
-        {shade > 0 ? <AbsoluteFill style={{ background: `linear-gradient(to bottom, rgba(0,0,0,${shade}), transparent 55%)` }} /> : null}
+      <Img src={staticFile(src)} style={{ position: "absolute", inset: -60, width: W + 120, height: H + 120, objectFit: "cover", filter: `${tone} blur(30px) brightness(0.4)`, scale: `${1.1 + 0.06 * t}` }} />
+      <div style={{ position: "absolute", left: W / 2 - w / 2, top: H * (v ? VTOP : top) - h / 2, width: w, height: h, overflow: "hidden", boxShadow: "0 30px 90px rgba(0,0,0,0.6)" }}>
+        {img}
+        {shade > 0 ? <AbsoluteFill style={{ background: `linear-gradient(to bottom, rgba(0,0,0,${shade}), transparent 45%)` }} /> : null}
       </div>
-      <Vignette />
-      <Grain />
+      <Vignette k={0.3} />
+      <Grain o={0.08} />
       {dim > 0 ? <AbsoluteFill style={{ background: `rgba(0,0,0,${dim})` }} /> : null}
     </AbsoluteFill>
   );
 };
 
-// The print's box: in 9:16 the full width and half the height (the picture is cropped to fill it); in
-// 16:9 a framed print at its own aspect.
-const box = (W: number, H: number, v: boolean, aspect: number, fill: number) =>
-  (v ? [W * fill, H * 0.5 * fill] : [W * fill * 0.62, (W * fill * 0.62) / aspect]) as [number, number];
+const VTOP = 0.53; // 9:16: the print's centre
 
-// Where a point (u, v as fractions of the picture) lands on screen at zoom 1, for leader lines.
-const photoPoint = (W: number, H: number, v: boolean, aspect: number, u: number, vv: number, fill = 1, top = 0.5) => {
+// The print's box: the whole frame in 9:16; a framed print at its own aspect in 16:9.
+const box = (W: number, H: number, v: boolean, aspect: number, fill: number) =>
+  (v ? [W, H * 0.64] : [W * fill * 0.62, (W * fill * 0.62) / aspect]) as [number, number];
+
+// Where a point (u, vv as fractions of the picture) lands on screen at zoom 1 with the picture panned
+// to (px, py), for leader lines.
+const photoPoint = (W: number, H: number, v: boolean, aspect: number, u: number, vv: number, fill = 1, top = 0.5, px = 0.5, py = 0.5) => {
   const [w, h] = box(W, H, v, aspect, fill);
   const k = Math.max(w / aspect, h); // cover: the picture's drawn height
   const iw = k * aspect;
   const ih = k;
-  return [W / 2 - iw / 2 + u * iw, H * top - ih / 2 + vv * ih] as const;
+  const left = W / 2 - w / 2;
+  const tp = H * (v ? VTOP : top) - h / 2;
+  return [left + (w - iw) * px + u * iw, tp + (h - ih) * py + vv * ih] as const;
+};
+
+// Credits and "not to scale": bottom left in 9:16 (clear of the diagrams, above the platform's own
+// caption area), the brand position in 16:9. Never left out (A6, D1).
+const Fine: React.FC<{ text: string }> = ({ text }) => {
+  const { v } = useP();
+  if (!v) return <SmallPrint text={text} />;
+  return <div style={{ position: "absolute", left: 56, right: 200, bottom: 330, fontFamily: MARKER, fontSize: 30, lineHeight: 1.15, color: COLOR.white, opacity: 0.9, textShadow: `0 1px 6px ${COLOR.labelShadow}, 0 0 2px ${COLOR.labelShadow}` }}>{text}</div>;
 };
 
 // ---------------------------------------------------------------- 1. Hook: the felled forest
@@ -264,12 +265,56 @@ const photoPoint = (W: number, H: number, v: boolean, aspect: number, u: number,
 const FELLED = "img/tunguska/kulik-felled-trees.jpg"; // 684×455
 const STANDING = "img/tunguska/kulik-telegraph-trees.jpg"; // 544×433
 
-const Hook: React.FC = () => (
-  <>
-    <Photo src={FELLED} aspect={684 / 455} a={0} b={F.early} z0={1.0} z1={1.18} x0={0.5} x1={0.62} top={0.55} fill={1} />
-    <SmallPrint text="Photo: Leonid Kulik expedition, 1920s (via NASA)" />
-  </>
-);
+const Hook: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, v } = useP();
+  // A fireball crosses the dark sky over the forest and bursts on "blast"; the flash fades to show
+  // what it left: the flattened trees, in Kulik's photograph.
+  const boom = F.hookBlast;
+  const t = Easing.in(Easing.quad)(ramp(f, 0, boom));
+  const x = W * (1.05 - 0.6 * t);
+  const y = H * (v ? 0.2 + 0.14 * t : 0.1 + 0.2 * t);
+  const flash = interpolate(f, [boom - 2, boom + 2, boom + 30], [0, 1, 0], clamp);
+  const kick = 1 + 0.2 * (1 - Easing.out(Easing.cubic)(ramp(f, boom, boom + 30)));
+  // A second, smaller jolt on "threw people into the air", then a cut in close on "flattened".
+  const jolt = f < F.threw ? 0 : Math.max(0, 1 - (f - F.threw) / 20) * 0.6;
+  const shake = (f < boom ? 0 : Math.max(0, 1 - (f - boom) / 26)) + jolt;
+  const gust = interpolate(f, [F.threw, F.threw + 4, F.threw + 22], [0, 0.35, 0], clamp);
+  const close = f >= F.flattened;
+  const dark = interpolate(f, [0, boom], [0.72, 0.5], clamp) * (f < boom + 2 ? 1 : 0);
+  return (
+    <>
+      <AbsoluteFill style={{ scale: `${kick}`, translate: `${Math.sin(f * 2.3) * 16 * shake}px ${Math.cos(f * 3.1) * 11 * shake}px` }}>
+        {close ? (
+          <Photo src={FELLED} aspect={684 / 455} a={F.flattened} b={F.early} z0={1.5} z1={1.72} x0={0.3} x1={0.55} y0={0.75} y1={0.7} top={0.55} fill={1} />
+        ) : (
+          <Photo src={FELLED} aspect={684 / 455} a={0} b={F.flattened} z0={1.0} z1={1.12} x0={0.5} x1={0.6} top={0.55} fill={1} />
+        )}
+      </AbsoluteFill>
+      <AbsoluteFill style={{ background: "#05070d", opacity: dark }} />
+      {f < boom + 2 ? (
+        <Svg>
+          <defs>
+            <radialGradient id="tgHook">
+              <stop offset="0" stopColor="#fffbe8" />
+              <stop offset="0.3" stopColor="#ffd27a" stopOpacity="0.95" />
+              <stop offset="1" stopColor="#ff6a2a" stopOpacity="0" />
+            </radialGradient>
+            <linearGradient id="tgTrail" gradientUnits="userSpaceOnUse" x1={x} y1={y} x2={x + W * 0.5} y2={y - W * 0.12}>
+              <stop offset="0" stopColor="#fff1c4" />
+              <stop offset="0.4" stopColor="#ffb054" stopOpacity="0.6" />
+              <stop offset="1" stopColor="#ff6a2a" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <line x1={x} y1={y} x2={x + W * 0.5} y2={y - W * 0.12} stroke="url(#tgTrail)" strokeWidth={26} strokeLinecap="round" />
+          <circle cx={x} cy={y} r={(v ? 150 : 110) * (0.7 + 0.5 * t)} fill="url(#tgHook)" />
+        </Svg>
+      ) : null}
+      <AbsoluteFill style={{ background: "#fff6dc", opacity: Math.max(flash, gust) }} />
+      <Fine text="Photo: Leonid Kulik expedition, 1920s (via NASA). Fireball: illustration" />
+    </>
+  );
+};
 
 // ---------------------------------------------------------------- 2. 30 June 1908: a globe, a fireball, a flash
 
@@ -322,7 +367,7 @@ const Globe: React.FC = () => {
       </Txt>
       <Leader from={F.early + 44} x1={pin[0]} y1={pin[1]} x2={pin[0] + (v ? -60 : 220)} y2={pin[1] + (v ? 420 : -120)} label="Tunguska, Siberia" sub="30 June 1908, ~7:15 a.m. local time" />
       <AbsoluteFill style={{ background: "#fffbe8", opacity: flash }} />
-      <SmallPrint text="Illustration. Map: Natural Earth, today's borders" />
+      <Fine text="Illustration. Map: Natural Earth, today's borders" />
     </>
   );
 };
@@ -389,7 +434,7 @@ const Area: React.FC = () => {
       <Txt x={W * 0.5} y={H * (v ? 0.8 : 0.88) + (v ? 50 : 40)} size={v ? 38 : 30} align="center" o={ramp(f, F.thousand + 6, F.thousand + 14)}>
         Area where trees fell
       </Txt>
-      <SmallPrint text="Shape simplified" />
+      <Fine text="Shape simplified" />
     </>
   );
 };
@@ -441,8 +486,8 @@ const Glow: React.FC = () => {
           Tunguska
         </Txt>
       ) : null}
-      <Leader from={F.europe - 4} x1={eu[0]} y1={eu[1]} x2={eu[0] + (v ? 40 : 260)} y2={eu[1] + (v ? 640 : 260)} label="Sky glowed over Europe" />
-      <SmallPrint text="Illustration. Map: Natural Earth, today's borders" />
+      <Leader from={F.europe - 4} x1={eu[0]} y1={eu[1]} x2={eu[0] + (v ? 150 : 260)} y2={eu[1] + (v ? 430 : 260)} label="Sky glowed over Europe" />
+      <Fine text="Illustration. Map: Natural Earth, today's borders" />
     </>
   );
 };
@@ -482,7 +527,7 @@ const Kulik: React.FC = () => {
     ) : null;
   return (
     <>
-      <Photo src={FELLED} aspect={684 / 455} a={F.scientist - X} b={F.but} z0={1.25} z1={1.05} x0={0.3} x1={0.45} y0={0.6} y1={0.5} top={0.58} fill={1} />
+      <Photo src={FELLED} aspect={684 / 455} a={F.scientist - X} b={F.but} z0={1.25} z1={1.05} x0={0.3} x1={0.45} y0={0.6} y1={0.5} top={0.58} fill={1} shade={0.65} />
       <HighlightTag from={F.y1927} x={W * 0.5} y={H * (v ? 0.2 : 0.3)} text="1927" />
       <Txt x={W * 0.5} y={H * (v ? 0.2 : 0.3) + (v ? 55 : 45)} size={v ? 44 : 34} align="center" o={ramp(f, F.kulik, F.kulik + 8)}>
         Leonid Kulik
@@ -492,7 +537,7 @@ const Kulik: React.FC = () => {
       </Txt>
       {stamp(k1, H * (v ? 0.45 : 0.56), "No crater")}
       {stamp(k2, H * (v ? 0.55 : 0.72), "No fragments")}
-      <SmallPrint text="Photo: Leonid Kulik expedition, 1920s (via NASA)" />
+      <Fine text="Photo: Leonid Kulik expedition, 1920s (via NASA)" />
     </>
   );
 };
@@ -502,13 +547,13 @@ const Kulik: React.FC = () => {
 const Standing: React.FC = () => {
   const { W, H, v } = useP();
   const asp = 544 / 433;
-  const [px, py] = photoPoint(W, H, v, asp, 0.42, 0.42, 1.0, 0.52);
+  const [px, py] = photoPoint(W, H, v, asp, 0.42, 0.42, 1.0, 0.52, 0.42, 0.42);
   return (
     <>
-      <Photo src={STANDING} aspect={asp} a={F.but - X} b={F.clues} z0={1.0} z1={1.15} x0={0.42} x1={0.42} y0={0.42} y1={0.42} top={0.52} fill={1.0} shade={0.75} />
+      <Photo src={STANDING} aspect={asp} a={F.but - X} b={F.clues} z0={1.0} z1={1.05} x0={0.42} x1={0.42} y0={0.42} y1={0.42} top={0.52} fill={1.0} shade={0.6} />
       <Leader from={F.centre} x1={px} y1={py} x2={px + (v ? 140 : 260)} y2={py - (v ? 260 : 200)} label="Epicentre" sub="Trees left standing" />
       <HighlightTag from={F.telegraph} x={W * 0.5} y={H * (v ? 0.8 : 0.86)} text="LIKE TELEGRAPH POLES" />
-      <SmallPrint text="Photo: Leonid Kulik expedition (via NASA)" />
+      <Fine text="Photo: Leonid Kulik expedition (via NASA)" />
     </>
   );
 };
@@ -540,8 +585,7 @@ const Airburst: React.FC = () => {
   const th0 = v ? 250 : 170;
   return (
     <>
-      <AbsoluteFill style={{ background: `linear-gradient(to bottom, ${COLOR.night} 0%, #1b2440 55%, #3a3550 ${(ground / H) * 100}%)` }} />
-      <Stars vx={-0.12} o={0.6} />
+      <AbsoluteFill style={{ background: `linear-gradient(to bottom, #16233f 0%, #2f4a78 38%, #7d8fb0 ${(ground / H) * 82}%, #e2b995 ${(ground / H) * 100}%)` }} />
       <Svg>
         <defs>
           <radialGradient id="tgBurst">
@@ -551,7 +595,8 @@ const Airburst: React.FC = () => {
             <stop offset="1" stopColor="#ff5a20" stopOpacity="0" />
           </radialGradient>
         </defs>
-        <rect x={0} y={ground} width={W} height={H - ground} fill="#10160f" />
+        <path d={`M 0 ${ground} L 0 ${ground - 70} Q ${W * 0.2} ${ground - 130} ${W * 0.42} ${ground - 60} T ${W * 0.8} ${ground - 90} T ${W} ${ground - 50} L ${W} ${ground} Z`} fill="#24364f" opacity={0.7} />
+        <rect x={0} y={ground} width={W} height={H - ground} fill="#141c14" />
         {/* shock fronts */}
         {f >= boom
           ? [0, 1, 2].map((k) => {
@@ -608,7 +653,7 @@ const Airburst: React.FC = () => {
       </Txt>
       <Leader from={F.air + 6} to={F.nasa} x1={bx} y1={by} x2={bx + (v ? 150 : 260)} y2={by - (v ? 210 : 130)} label="Airburst" />
       <Leader from={F.nasa + 10} x1={bx} y1={ground - th0 * 0.7} x2={bx + (v ? 120 : 300)} y2={ground + (v ? 150 : 90)} label="Trees left standing" />
-      <SmallPrint text="Diagram, not to scale" />
+      <Fine text="Diagram, not to scale" />
     </>
   );
 };
@@ -664,7 +709,7 @@ const Lake: React.FC = () => {
       <Leader from={F.lake} x1={lx} y1={ly} x2={lx + (v ? 110 : 240)} y2={ly - (v ? 150 : 110)} label="Lake Cheko" />
       <HighlightTag from={F.crater3} x={W * 0.5} y={H * (v ? 0.84 : 0.9)} text="CRATER?" to={F.dispute} />
       <HighlightTag from={F.dispute} x={W * 0.5} y={H * (v ? 0.84 : 0.9)} text="DISPUTED" />
-      <SmallPrint text="Map simplified" />
+      <Fine text="Map simplified" />
     </>
   );
 };
@@ -743,7 +788,7 @@ const Skim: React.FC = () => {
         <HighlightTag from={F.flew} to={F.orbit - 4} x={W * 0.6} y={H * (v ? 0.3 : 0.28)} text="BACK OUT TO SPACE" />
       </AbsoluteFill>
       <Orbit o={out} />
-      <SmallPrint text="3D illustration, not to scale. Earth: NASA / Apollo 17" />
+      <Fine text="3D illustration, not to scale. Earth: NASA / Apollo 17" />
     </>
   );
 };
@@ -797,7 +842,7 @@ const Proposal: React.FC = () => {
         <Img src={staticFile(EARTH)} style={{ width: "100%", height: "100%", objectFit: "cover", rotate: `${f * 0.08}deg`, scale: "1.06" }} />
       </div>
       <HighlightTag from={F.y2020} x={W * 0.5} y={H * (v ? 0.86 : 0.9)} text="Khrennikov et al., MNRAS" />
-      <SmallPrint text="Earth: NASA / Apollo 17" />
+      <Fine text="Earth: NASA / Apollo 17" />
     </>
   );
 };
@@ -912,7 +957,7 @@ const Ask: React.FC = () => {
           Airburst or skimmer?
         </div>
       ) : null}
-      <SmallPrint text="Photo: Leonid Kulik expedition, 1920s (via NASA)" />
+      <Fine text="Photo: Leonid Kulik expedition, 1920s (via NASA)" />
     </>
   );
 };
@@ -934,7 +979,7 @@ const Ui: React.FC = () => (
     <Shot a={F.explain - X} b={F.which - X}><Suspects /></Shot>
     <Shot a={F.which - X} b={F.end + 30}><Ask /></Shot>
 
-    <HeadlineBox line1="Millions of trees down." line2="Where's the crater?" from={0} to={F.early - X} />
+    <HeadlineBox line1="Siberia, 1908" line2="What caused this?" from={F.hookBlast + 10} to={F.early - X} />
     <HeadlineBox line1="30 June 1908" line2="Siberia" from={F.early - X} to={F.blast - X} />
     <HeadlineBox line1="Trees down across" line2="2,150 km²" from={F.blast - X} to={F.afterwards - X} />
     <HeadlineBox line1="Afterwards," line2="a glowing sky" from={F.afterwards - X} to={F.scientist - X} />
@@ -956,7 +1001,9 @@ export const tunguska: Short = {
   ui: () => <Ui />,
   music: "discovery",
   sfx: [
-    { at: F.early + 6, name: "whoosh", volume: 0.2 },
+    { at: 0, name: "whoosh", volume: 0.25 },
+    { at: F.hookBlast, name: "rumble", volume: 0.4 },
+    { at: F.fireball - 6, name: "whoosh", volume: 0.2 },
     { at: F.flash, name: "rumble", volume: 0.35 },
     { at: F.blast, name: "thud", volume: 0.2 },
     { at: F.found, name: "thud", volume: 0.25 },

@@ -3,9 +3,10 @@
 Status: **draft, not approved, nothing uploaded.** Made by the scheduled draft run on 5 Dec 2026 (ET).
 
 - Script: `script/tunguska.txt` (full SOURCES block). Short: `src/shorts/tunguska/index.tsx`, composition `tunguska-Case` (9:16) and `tunguska-CaseWide`.
-- Length: 98.9 s. Voice: Qwen3-TTS channel narrator, cloned from `public/vo/voice/huhnestly-narrator.wav`, `--tempo 1.0` (about 160 words a minute).
+- Hook (Saawan's pick, Dec 7): "In 1908, a blast in Siberia threw people into the air and flattened millions of trees. No one has ever found a piece of what caused it." Opening picture: a drawn fireball crosses the darkened 1920s forest photo and bursts into a white flash (small print says the fireball is an illustration).
+- Length: 100.5 s. Voice: Qwen3-TTS channel narrator, cloned from `public/vo/voice/huhnestly-narrator.wav`, `--tempo 1.0` (about 160 words a minute).
 - Structure (B3): a case file with two suspects. Evidence in Kulik's own 1920s photos and diagrams (globe and fireball, the fallen area drawn from above with a shock wave knocking trees outward, a side-view airburst, the Lake Cheko map), then the 2020 "skimmer" drawn over NASA's Blue Marble photo, then both suspects side by side.
-- Fact-check: three independent passes, each by a fresh agent (`factcheck/tunguska.json`). Pass 1 flagged two lines as unverified; both were narrowed ("for a few nights" became "Afterwards"; "the lake is older than 1908" became "Other scientists dispute it"). Final pass: 35 of 35 claims confirmed, spoken and on screen. `npm run lint` and `npm run publishable` pass.
+- Fact-check: independent passes, each by a fresh agent (`factcheck/tunguska.json`). Pass 1 flagged two lines as unverified; both were narrowed ("for a few nights" became "Afterwards"; "the lake is older than 1908" became "Other scientists dispute it"). Latest pass (Dec 7, new hook): 41 of 41 claims confirmed, spoken and on screen. `npm run lint` and `npm run publishable` pass.
 
 ## Thumbnail / cover (rule f: asks, does not answer)
 
@@ -17,7 +18,7 @@ Status: **draft, not approved, nothing uploaded.** Made by the scheduled draft r
 Closing question (same on every platform, G2): **Which is easier to believe: a rock that blew itself apart in mid-air, or one that brushed past Earth and flew away?**
 
 ### TikTok
-In 1908 something knocked down millions of trees in Siberia. Nobody has ever confirmed a crater, or found a single piece of it. 🌲
+In 1908 a blast in Siberia threw people into the air and flattened millions of trees. No one has ever found a piece of what caused it. 🌲
 
 Which is easier to believe: a rock that blew itself apart in mid-air, or one that brushed past Earth and flew away?
 
@@ -48,16 +49,16 @@ Which is easier to believe: a rock that blew itself apart in mid-air, or one tha
 #tunguska #sciencefacts #history #space #asteroid #mystery #huhnestly
 
 ### Facebook
-In 1908, something knocked down trees across about 2,150 square kilometres of Siberian forest. More than a century later, nobody has confirmed a crater, or found a single piece of it. NASA's account is an asteroid that exploded in mid-air. A 2020 paper proposed something stranger.
+In 1908, a blast in Siberia threw people into the air and flattened trees across about 2,150 square kilometres of forest. More than a century later, nobody has confirmed a crater, or found a piece of what caused it. NASA's account is an asteroid that exploded in mid-air. A 2020 paper proposed something stranger.
 
 Which is easier to believe: a rock that blew itself apart in mid-air, or one that brushed past Earth and flew away?
 
 ## Needs Saawan
 
-0. **Animation rework (Dec 6 evening).** After your note: the globe now has real continents and country borders (Natural Earth, today's borders, Russia highlighted); the Europe glow is shown on the same globe; the forest map, airburst diagram (fireball, shock rings, trees falling outward, centre trees left standing), Lake Cheko map (fragment flying to the lake) and the two suspect cards were redrawn. Known nit: the airburst diagram has a night sky although the event was at about 7:15 a.m.
+0. **Animation rework (Dec 6 evening).** After your note: the globe now has real continents and country borders (Natural Earth, today's borders, Russia highlighted); the Europe glow is shown on the same globe; the forest map, airburst diagram (fireball, shock rings, trees falling outward, centre trees left standing), Lake Cheko map (fragment flying to the lake) and the two suspect cards were redrawn. Dec 7 follow-up: new hook and fireball opening; both NASA photos enlarged 3x (plain Lanczos resampling, no AI) and shown bigger and brighter; small print moved clear of the pictures; the airburst diagram now has a morning sky.
 1. **Sharper photo: your call.** Wikimedia worked briefly on Dec 7 and gave a much sharper felled-forest photo (Commons "Tunguska_Ereignis-1.jpg", tagged public domain, said to be Kulik's May 1929 expedition). The fact-check would not pass it: Commons' only source for who took it and when is a 2020 Russian news site. The draft keeps NASA's verified (soft) copies. The sharper file is in the project folder as `option-sharper-forest-commons.jpg` if you're happy to accept Commons' attribution.
 2. **Not "80 million trees".** The calendar hook used the popular 80 million figure. Boslough and Bruno (Scientific Reports, 2025) argue it is inflated, about four times too high, so the script uses NASA's "millions" instead (A4).
-3. **Listen for two words.** The machine transcript matched the script apart from spelling and numbers, but it heard "reindeer herder" (script: herders) and "No scientists" (script: No scientist). Probably transcription noise; worth one listen at 0:09 and 0:22.
+3. **Listen for two words.** The machine transcript matched the script apart from spelling and numbers, but it heard "reindeer herder" (script: herders) and "No scientists" (script: No scientist). Probably transcription noise; worth one listen (new recording, so the times moved by a couple of seconds).
 4. **Sources not read directly** (still blocked from the cloud on Dec 7, even after the allow-list update): the published MNRAS page (OUP refuses cloud requests; read the authors' arXiv copy instead), Boslough and Bruno's full text (nature.com needs idp.nature.com for its login cookie), and the Lake Cheko papers by Collins et al. (2008, Wiley) and Rogozin et al. (2017). That is why the lake line only says "Other scientists dispute it".
-5. **Length is 99 s**, longer than most of your shorts. Every beat earns its place, but the Europe-sky line (0:18 to 0:22) is the easiest cut if you want it tighter.
+5. **Length is 100 s**, longer than most of your shorts. Every beat earns its place, but the Europe-sky line (0:20 to 0:25) is the easiest cut if you want it tighter.
 6. The 16:9 cut (`tunguska-CaseWide`) builds but was not reviewed frame by frame.
