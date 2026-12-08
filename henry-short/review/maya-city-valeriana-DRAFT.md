@@ -14,7 +14,7 @@ Not approved, not uploaded. Nothing in this branch posts anywhere (GUARDRAILS F1
 
 ## Title
 
-A Lost Maya City Was Found Around Page 16 of a Google Search
+Scientists Mapped a Lost Maya City They Had Never Set Foot In
 
 ## Thumbnails
 
@@ -41,10 +41,6 @@ The paper's real lidar images are laid flat as the ground of a 3D scene and the 
 9. Close: a steady forest still (label "NOT THE CITY. NO KNOWN FOOTAGE OF IT (2024)"), card "How many more cities are still hiding?", follow card (not voiced).
 
 Cut from v3: the structure counts, the density comparison, the Calakmul comparison, all footage from other countries and their labels.
-
-## Title
-
-The lost Maya city its discoverers had never set foot in
 
 ## Captions
 
