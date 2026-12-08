@@ -20,6 +20,8 @@
     "@remotion/shapes": "4.0.539",
     "@remotion/three": "4.0.539",
     "@remotion/transitions": "4.0.539",
+    "@types/d3-geo": "^3.1.1",
+    "d3-geo": "^3.1.2",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "remotion": "4.0.539",
