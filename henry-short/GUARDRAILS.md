@@ -33,7 +33,9 @@ every short teaches one true thing a viewer did not know, and survives a pedant 
 - **A6 — Visuals are claims too.** On-screen numbers, labels, maps, scales and diagrams obey A1–A3.
   A deliberately non-to-scale visual or a 3D illustration is noted in the SOURCES block and the post
   description. No "3D illustration" or "not to scale" labels on screen (owner, 2026-12-07: they are
-  obvious and clutter the picture). Photo and map credits stay on screen.
+  obvious and clutter the picture). Photo, figure and map credits go in every caption and
+  description, not on screen (owner, 2026-12-08: the credit line cut into the picture); a CC BY
+  work is never posted without that caption credit.
 - **A7 — Fact-checking is a separate pass.** The script's author does not sign off its own facts.
   A separate pass, with only the script and its SOURCES block, tries to break every claim; any claim
   it cannot confirm from the cited source blocks approval until fixed or cut.

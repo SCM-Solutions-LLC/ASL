@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, Img, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLOR } from "../../brand/tokens";
-import { FollowCard, HeadlineBox, HighlightTag, Leader, SmallPrint } from "../../brand/ui";
+import { FollowCard, HeadlineBox, HighlightTag, Leader } from "../../brand/ui";
 import { makeEdit } from "../../edit";
 import { CAPTION } from "../../fonts";
 import { Earth } from "../../geo/earth";
@@ -46,15 +46,13 @@ const F = {
   online: at("freely"),
   years: at("years"),
   luke: at("luke"),
-  qFirst: at("i"),
-  monitoring: at("monitoring"),
   processed: at("processed"),
   thousands: at("thousands"),
   one: at("one", 1),
   scientists: at("scientists"),
-  plazas: at("plazas"),
+  plazas: at("plazas", 1),
   pyramids: at("pyramids", 1),
-  ballcourt: at("ballcourt"),
+  ballcourt: at("ballcourt", 1),
   reservoir: at("reservoir"),
   dense: at("dense"),
   houses: at("houses"),
@@ -74,7 +72,8 @@ const F = {
 };
 
 const X = 8; // shot transition, frames
-const LIDAR_CREDIT = "Lidar: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0";
+// No credit lines on screen (owner, 2026-12-08): the lidar (CC BY 4.0) and map credits go in every
+// caption and description instead.
 
 const useP = () => {
   const { width: W, height: H, fps } = useVideoConfig();
@@ -182,29 +181,7 @@ const gy = (x: number, z: number) => groundY(x, z);
 
 // ---------------------------------------------------------------- a drawn search page (behind the quote) and its pager
 
-// A search page drawn for the short: no logo, no real results, just the act of paging on. Its pager
-// counts up to 16 as the narrator says "sixteen" (his words: "something like page 16").
-const Results: React.FC<{ seed: number; hot?: number; k: number }> = ({ seed, hot = -1, k }) => {
-  const { W, v } = useP();
-  const rows = 6;
-  return (
-    <div style={{ display: "flex", flexDirection: "column", gap: v ? 34 : 22 }}>
-      {Array.from({ length: rows }, (_, i) => {
-        const r = ((seed * 31 + i * 17) % 40) / 100;
-        const on = i === hot;
-        return (
-          <div key={i} style={{ opacity: k, translate: `0px ${(1 - k) * (20 + i * 6)}px`, padding: on ? "14px 18px" : 0, background: on ? "rgba(249,210,60,0.14)" : "transparent", border: on ? `3px solid ${COLOR.highlight}` : "none", borderRadius: 14 }}>
-            <div style={{ height: v ? 16 : 11, width: (v ? 0.32 : 0.16) * W * (0.6 + r), background: "#5f8f6b", borderRadius: 8, marginBottom: 12 }} />
-            <div style={{ height: v ? 28 : 19, width: (v ? 0.66 : 0.34) * W * (0.75 + r * 0.6), background: on ? COLOR.highlight : "#8ab4ff", borderRadius: 8, marginBottom: 12 }} />
-            <div style={{ height: v ? 15 : 10, width: (v ? 0.78 : 0.4) * W * (0.8 + r * 0.4), background: "#3b4150", borderRadius: 8, marginBottom: 9 }} />
-            <div style={{ height: v ? 15 : 10, width: (v ? 0.55 : 0.28) * W * (0.8 + r * 0.5), background: "#3b4150", borderRadius: 8 }} />
-          </div>
-        );
-      })}
-    </div>
-  );
-};
-
+// The page pager from a search page, drawn for the short (no logo): it stops on 16.
 const Pager: React.FC<{ page: number; pop: number }> = ({ page, pop }) => {
   const { v } = useP();
   const sz = v ? 58 : 40;
@@ -240,61 +217,10 @@ const Pager: React.FC<{ page: number; pop: number }> = ({ page, pop }) => {
   );
 };
 
-const SearchPage: React.FC<{ a: number; reach: number; hold?: boolean; hot?: number }> = ({ a, reach, hot = -1 }) => {
-  const f = useCurrentFrame();
-  const { W, H, v } = useP();
-  // pages flick by, slow at first and faster, landing on 16 exactly at `reach`
-  const t = Math.max(0, Math.min(1, (f - a) / Math.max(1, reach - a)));
-  const page = Math.max(1, Math.min(16, 1 + Math.floor(15 * Math.pow(t, 1.6))));
-  const flick = page < 16 ? (f % 4) / 4 : 0;
-  const pop = page === 16 ? Math.max(0, 1 - (f - reach) / 10) : 0;
-  const k = 1 - flick * 0.6;
-  const tilt = lerp(9, 4, ease(ramp(f, a, reach + 40)));
-  const z = lerp(1.0, 1.08, ramp(f, a, reach + 60));
-  return (
-    <AbsoluteFill style={{ background: "radial-gradient(ellipse 90% 70% at 50% 35%, #1c2433, #0b0e15 75%)" }}>
-      <AbsoluteFill style={{ perspective: 1800 }}>
-        <div
-          style={{
-            position: "absolute",
-            left: v ? W * 0.06 : W * 0.24,
-            right: v ? W * 0.06 : W * 0.24,
-            top: v ? H * 0.25 : H * 0.2,
-            bottom: v ? H * 0.12 : H * 0.06,
-            background: "#141a24",
-            borderRadius: 34,
-            border: "2px solid #2a3344",
-            boxShadow: "0 40px 120px rgba(0,0,0,0.6)",
-            transform: `rotateX(${tilt}deg) scale(${z})`,
-            transformOrigin: "50% 0%",
-            padding: v ? "44px 46px" : "30px 34px",
-            overflow: "hidden",
-          }}
-        >
-          {/* search bar, no logo */}
-          <div style={{ display: "flex", alignItems: "center", gap: 20, height: v ? 92 : 62, borderRadius: 60, background: "#222b3a", padding: "0 34px", marginBottom: v ? 48 : 30 }}>
-            <svg width={v ? 44 : 30} height={v ? 44 : 30} viewBox="0 0 24 24">
-              <circle cx="10" cy="10" r="7" fill="none" stroke="#9aa4b8" strokeWidth="2.6" />
-              <line x1="15" y1="15" x2="21" y2="21" stroke="#9aa4b8" strokeWidth="2.6" strokeLinecap="round" />
-            </svg>
-            <div style={{ height: v ? 22 : 15, width: "52%", background: "#46526a", borderRadius: 10 }} />
-          </div>
-          <Results seed={page} hot={page === 16 ? hot : -1} k={k} />
-          <div style={{ position: "absolute", left: v ? 46 : 34, bottom: v ? 44 : 28 }}>
-            <Pager page={page} pop={pop} />
-          </div>
-        </div>
-      </AbsoluteFill>
-      <Light a={a} b={reach + 90} warm={0.12} />
-    </AbsoluteFill>
-  );
-};
-
 // ---------------------------------------------------------------- 1. hook: a city under the forest
 
-// A misty dawn flyover of the 3D jungle, with the buried pyramid glowing through the trees from frame
-// 0 (the hook image: something is under there). On "city" a scan band sweeps across and, for a
-// moment, strips the trees inside it. On "sixteen" a page-16 pager pops in.
+// A misty dawn flyover of the 3D jungle. On "city" a scan band sweeps across and, for a moment,
+// strips the trees inside it, showing what is under them. On "sixteen" a page-16 pager pops in.
 const Hook: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
@@ -307,12 +233,11 @@ const Hook: React.FC = () => {
   );
   const sweep = ramp(f, F.city - 4, F.city + 46);
   const band = sweep > 0 && sweep < 1 ? { x: lerp(-90, 90, sweep), w: 22, k: Math.sin(Math.PI * sweep) } : undefined;
-  const ghost = 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(f / 9));
   const pop = useSpring(F.sixteen - 4, 12);
   const page = Math.max(1, Math.min(16, 1 + Math.floor(15 * ramp(f, F.he, F.sixteen))));
   return (
     <>
-      <Jungle W={W} H={H} pos={c.pos} look={c.look} fov={c.fov} ghost={ghost} haze={1} drift={f / 30} bare={band ? { band } : {}} />
+      <Jungle W={W} H={H} pos={c.pos} look={c.look} fov={c.fov} haze={1} drift={f / 30} bare={band ? { band } : {}} />
       <Light a={0} b={F.so} warm={0.16} />
       {f >= F.he - 6 ? (
         <div
@@ -362,7 +287,6 @@ const Globe: React.FC = () => {
         <Earth id="vgl" cx={cx} cy={cy} r={r} lon={lon} lat={lat} hi="Mexico" hiO={hi} />
       </svg>
       {cosc > 0 ? <Leader from={F.mexico + 4} x1={px} y1={py} x2={px + (v ? W * 0.22 : W * 0.12)} y2={py + (v ? H * 0.12 : H * 0.14)} label="Campeche" sub="Mexico" /> : null}
-      <SmallPrint text="Map: Natural Earth" />
     </>
   );
 };
@@ -416,61 +340,22 @@ const Through: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
   const a = F.some - X;
-  const b = F.years - X;
+  const b = F.processed - X;
   const planeX = lerp(150, 300, ramp(f, a, F.shape + 20));
   const beams = 1 - ramp(f, F.shape + 10, F.shape + 24);
   const sweep = lerp(110, 330, ease(ramp(f, F.shape - 2, F.online + 10)));
   const k = ramp(f, a, b);
   const pos: V3 = [lerp(140, 160, k), lerp(95, 125, k), lerp(130, 160, k)];
   const look: V3 = [220, 25, -10];
+  const plate = ramp(f, F.luke - 2, F.luke + 8);
   return (
     <>
       <Jungle W={W} H={H} pos={pos} look={look} fov={v ? 56 : 42} bare={{ sweep }} survey={beams > 0 ? { planeX, frame: f, beams, cloud: beams } : undefined} />
       <Light a={a} b={b} warm={0.12} />
-      <HighlightTag from={F.online} x={W * 0.5} y={H * (v ? 0.6 : 0.72)} text="FREE ONLINE" />
-    </>
-  );
-};
-
-// ---------------------------------------------------------------- 5. his words, on the search page
-
-const qFrom = edit.words.findIndex((w) => w.start === F.qFirst);
-const qTo = edit.words.findIndex((w) => w.start === F.monitoring);
-const QUOTE = edit.words.slice(qFrom, qTo + 1).map((w) => ({
-  text: w.text.replace(/^["“]/, "").replace(/["”.]+$/, ""),
-  start: w.start,
-  key: /^(16|sixteen|page)$/i.test(w.text.replace(/[^a-z0-9]/gi, "")),
-}));
-
-const Quote: React.FC = () => {
-  const f = useCurrentFrame();
-  const { W, H, v } = useP();
-  const plate = ramp(f, F.luke, F.luke + 10);
-  const sz = v ? 54 : 40;
-  return (
-    <>
-      <AbsoluteFill style={{ filter: "blur(6px) brightness(0.45)" }}>
-        <SearchPage a={F.years - 60} reach={F.years - 1} hot={1} />
-      </AbsoluteFill>
-      <div style={{ position: "absolute", left: v ? 60 : W * 0.12, right: v ? 60 : W * 0.12, top: v ? H * 0.36 : H * 0.3 }}>
-        <div style={{ opacity: plate, translate: `0px ${(1 - plate) * 16}px`, marginBottom: v ? 36 : 22 }}>
-          <div style={{ fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 46 : 34, color: COLOR.white, textTransform: "uppercase", textShadow: `0 2px 10px ${COLOR.labelShadow}` }}>Luke Auld-Thomas</div>
-          <div style={{ fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 32 : 24, color: COLOR.highlight }}>PhD student, Tulane University (2024)</div>
-        </div>
-        <div style={{ fontFamily: CAPTION, fontWeight: 900, fontSize: sz, lineHeight: 1.22, color: COLOR.white }}>
-          <span style={{ color: COLOR.highlight, fontSize: sz * 1.6, lineHeight: 0, marginRight: 6, verticalAlign: "-0.25em" }}>“</span>
-          {QUOTE.map((q, i) => {
-            const on = ramp(f, q.start - 2, q.start + 3);
-            const hot = q.key && on > 0.5;
-            return (
-              <span key={i}>
-                <span style={{ opacity: 0.28 + 0.72 * on, color: hot ? COLOR.ink : COLOR.white, background: hot ? COLOR.highlight : "transparent", padding: hot ? "0 6px" : 0 }}>{q.text}</span>{" "}
-              </span>
-            );
-          })}
-          <span style={{ color: COLOR.highlight, fontSize: sz * 1.6, lineHeight: 0, verticalAlign: "-0.55em" }}>”</span>
-        </div>
-        <div style={{ marginTop: 24, fontFamily: CAPTION, fontWeight: 700, fontSize: v ? 28 : 22, color: "#c9d0dc", opacity: plate }}>to BBC News, 2024</div>
+      <HighlightTag from={F.online} to={F.years - 4} x={W * 0.5} y={H * (v ? 0.6 : 0.72)} text="FREE ONLINE" />
+      <div style={{ position: "absolute", left: v ? 60 : W * 0.12, top: v ? H * 0.52 : H * 0.6, opacity: plate, translate: `0px ${(1 - plate) * 16}px` }}>
+        <div style={{ fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 62 : 44, color: COLOR.white, textTransform: "uppercase", textShadow: `0 3px 14px ${COLOR.labelShadow}` }}>Luke Auld-Thomas</div>
+        <div style={{ display: "inline-block", marginTop: 10, padding: "6px 16px", background: COLOR.highlight, color: COLOR.ink, fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 36 : 26 }}>PhD student, Tulane University (2024)</div>
       </div>
     </>
   );
@@ -530,7 +415,6 @@ const MapShot: React.FC<{ a: number; b: number; named?: boolean }> = ({ a, b, na
         <Leader from={F.scientists - 6} x1={sx} y1={sy} x2={sx - (v ? 280 : 300)} y2={sy + (v ? 260 : 200)} label="Block 2" sub="a city unknown to scientists" />
       )}
       <Light a={a} b={b} warm={0.08} />
-      <SmallPrint text={LIDAR_CREDIT} />
     </>
   );
 };
@@ -597,7 +481,6 @@ const SiteCore: React.FC = () => {
         </g>
       </svg>
       <HighlightTag from={F.dense - 4} x={W * 0.5} y={H * (v ? 0.48 : 0.62)} text="THE REAL LIDAR: HOUSES" />
-      <SmallPrint text={LIDAR_CREDIT} />
     </>
   );
 };
@@ -636,7 +519,6 @@ const Density: React.FC = () => {
           </div>
         );
       })}
-      <SmallPrint text={LIDAR_CREDIT} />
     </>
   );
 };
@@ -667,7 +549,6 @@ const Count: React.FC = () => {
         <div style={{ fontWeight: 800, fontSize: v ? 34 : 26, color: "#c9d0dc", marginTop: 8 }}>structures in the whole survey</div>
       </div>
       <HighlightTag from={F.number} x={W * 0.5} y={top + (v ? 186 : 140)} text="VALERIANA'S BLOCK: 1,732" />
-      <SmallPrint text="Data: Auld-Thomas et al. 2024, Table 1" />
     </>
   );
 };
@@ -694,7 +575,6 @@ const Highway: React.FC = () => {
       <Light a={F.wilderness - X} b={F.ask} />
       <Leader from={F.highway} x1={hx} y1={hy} x2={hx + (v ? 160 : 200)} y2={hy - (v ? 260 : 200)} label="Highway" sub="CAM-269" />
       <HighlightTag from={F.highway + 10} x={v ? W * 0.6 : Math.min(vx, W - 300)} y={vy + (v ? 120 : 90)} text="VALERIANA'S CORE" />
-      <SmallPrint text={LIDAR_CREDIT} />
     </>
   );
 };
@@ -753,8 +633,7 @@ const Ui: React.FC = () => (
     <Shot a={F.so - X} b={F.forest - X}><Globe /></Shot>
     <Shot a={F.forest - X} b={F.but - X}><Walk /></Shot>
     <Shot a={F.but - X} b={F.some - X}><Flight /></Shot>
-    <Shot a={F.some - X} b={F.years - X}><Through /></Shot>
-    <Shot a={F.years - X} b={F.processed - X}><Quote /></Shot>
+    <Shot a={F.some - X} b={F.processed - X}><Through /></Shot>
     <Shot a={F.processed - X} b={F.one - X}><Reveal /></Shot>
     <Shot a={F.one - X} b={F.plazas - X}><MapShot a={F.one - X} b={F.plazas} /></Shot>
     <Shot a={F.plazas - X} b={F.dense - X}><Tour /></Shot>
@@ -765,7 +644,7 @@ const Ui: React.FC = () => (
     <Shot a={F.wilderness - X} b={F.ask - X}><Highway /></Shot>
     <Shot a={F.ask - X} b={F.end + 30}><Closing /></Shot>
 
-    <HeadlineBox line1="A lost Maya city" line2="under this forest" from={0} to={F.as} />
+    <HeadlineBox line1="A Maya city" line2="no scientist knew" from={0} to={F.as} />
     <HeadlineBox line1="As of 2024, he'd" line2="never been there" from={F.as} to={F.he} />
     <HeadlineBox line1="Around page 16" line2="of a Google search" from={F.he} to={F.so - X} />
     <HeadlineBox line1="How do you find" line2="a lost city?" from={F.so - X} to={F.forest - X} />
@@ -773,8 +652,8 @@ const Ui: React.FC = () => (
     <HeadlineBox line1="2013: an aircraft" line2="firing lasers" from={F.but - X} to={F.wasnt} />
     <HeadlineBox line1="Not looking" line2="for ruins" from={F.wasnt} to={F.some - X} />
     <HeadlineBox line1="Lasers through" line2="the leaves" from={F.some - X} to={F.shape} />
-    <HeadlineBox line1="The shape" line2="of the land" from={F.shape} to={F.years - X} />
-    <HeadlineBox line1="Years later," line2="a PhD student" from={F.years - X} to={F.processed - X} />
+    <HeadlineBox line1="The shape" line2="of the land" from={F.shape} to={F.years - 4} />
+    <HeadlineBox line1="Years later," line2="a PhD student" from={F.years - 4} to={F.processed - X} />
     <HeadlineBox line1="Under the trees:" line2="buildings" from={F.processed - X} to={F.one - X} />
     <HeadlineBox line1="Unknown to" line2="scientists" from={F.one - X} to={F.plazas - X} />
     <HeadlineBox line1="A Maya capital's" line2="hallmarks" from={F.plazas - X} to={F.six - X} />
