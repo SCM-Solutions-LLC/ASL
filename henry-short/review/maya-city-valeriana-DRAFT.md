@@ -22,25 +22,25 @@ In `out-thumb/maya-city-valeriana/`:
 - `cover-1080x1920.png` (TikTok/Reels/Shorts cover): "A LOST CITY / HID IN DATA… / ON ~PAGE 16 / OF A GOOGLE SEARCH?" over the paper's lidar of Valeriana's block, with a pager stopped on 16.
 - `youtube-1280x720.jpg`: same words, left-aligned. Neither names the city, the count or how it was done (held back).
 
-## Structure and visuals (revision 2)
+## Structure and visuals (revision 3, 2:01)
 
-New hook: "Under this forest is a lost Maya city, temple pyramids and all. As of 2024, the man who found it had never even been there. He found it after clicking through to around page sixteen of a Google search." The mystery (how do you find a city without going there?) is held until the lidar section.
+Hook: "Scientists had no idea this city existed. Pyramids, plazas, a ballcourt, all swallowed by forest. And as of 2024, the man who found it had never set foot there. He found it after clicking through to around page sixteen of a Google search." The repeated BBC quote is cut. No credit lines on screen; credits are in every caption below.
 
-1. Hook (0–13 s), 3D: misty dawn flyover of a rainforest; a buried stepped pyramid glows yellow through the trees from frame 0; a scan band sweeps across on "city"; a page pager stops on 16. Headlines "A lost Maya city / under this forest", "As of 2024, he'd / never been there", "Around page 16 / of a Google search".
-2. Globe (Natural Earth, real borders) turns to Mexico, leader "Campeche / Mexico".
-3. 3D: eye level on a forest path; the pyramid a few steps away is invisible until "ruins" shows it in yellow. "Walk right past / large ruins".
-4. 3D: the survey aircraft crosses, laser pulses fan down (red on leaves, yellow on the ground) leaving a point cloud.
-5. 3D: closer over the canopy, then the trees strip away into a relief-map look ("The shape of the land"). Tag "FREE ONLINE".
-6. The quote: name plate and his BBC words over a dim drawn search page.
-7. 3D reveal: over the city, the trees strip away and the buildings appear; houses glow on "thousands".
-8. Real Figure 10: survey map to the authors' star, "Block 2 / a city unknown to scientists".
-9. 3D tour of the stripped city: tags "PLAZA", "TEMPLE PYRAMID", "BALLCOURT", "RESERVOIR" (generic model, not Valeriana's layout).
-10. Real Figure 4 (the authors' lidar): "THE REAL LIDAR: HOUSES".
-11. Density bars (Figure 7 peaks).
-12. Real Figure 10: "VALERIANA" tag.
-13. 3D count: 6,764 blocks rise in six groups as a counter runs; on "Valeriana's block" one group turns yellow, tag "VALERIANA'S BLOCK: 1,732". Headline shortened to "6,764 in all? / The whole survey" and everything sits below it.
-14. Real Figure 3: "Highway / CAM-269", "VALERIANA'S CORE".
-15. Close, 3D: the forest at dusk, card "How many more cities are still hiding?". Then the follow card (not voiced).
+Real footage replaces the low-poly 3D everywhere except the laser scan and the count. None of the footage is Valeriana (nobody has filmed it), so each clip says where it was filmed.
+
+1. Hook (0–7.5 s): real forest at dawn ("FOREST FOOTAGE: GUATEMALA"); on "this city" a scan line wipes it to the paper's real lidar of Valeriana's core ("THE REAL LASER SCAN"), and the camera pushes over it.
+2. 7.5–16.5 s: a drone glides up a forest river ("DRONE FOOTAGE: BELIZE"); the page pager stops on 16.
+3. Globe (real borders) turns to Mexico, "Campeche / Mexico".
+4. Real aerial of a temple top in the canopy, then a cleared plaza ("KNOWN RUINS, GUATEMALA") for "walk right past really large ruins".
+5. 3D (kept): the survey aircraft and its laser; the trees strip away to the shape of the land; "FREE ONLINE"; name plate.
+6. Real Figure 3: a green layer wipes off Block 2 to show the authors' mapped buildings.
+7. Real Figure 10: "Block 2 / a city unknown to scientists".
+8. Real Figure 4, feature by feature with rings: "SITE CORE", "BALLCOURT", "DAM: A RESERVOIR", "HOUSES".
+9. Density bars (Figure 7 peaks).
+10. Real Figure 10: "VALERIANA".
+11. 3D count: 6,764 blocks in six groups; "VALERIANA'S BLOCK: 1,732".
+12. Real Figure 3: "Highway / CAM-269", "VALERIANA'S CORE".
+13. Close: real canopy ("FOREST FOOTAGE: AMAZON"), card "How many more cities are still hiding?", then the follow card (not voiced).
 
 ## Captions
 
@@ -50,7 +50,7 @@ New hook: "Under this forest is a lost Maya city, temple pyramids and all. As of
 A PhD student was "on something like page 16 of Google search" when he found the data that hid a lost Maya city 🌳🔦
 The laser survey was made in 2013 to monitor a forest in Campeche, Mexico. Reprocessed by archaeologists, it showed a city scientists didn't know existed, now called Valeriana. And the famous 6,764 structures? That's the whole survey, not the city.
 How many more lost cities do you think are still hiding under the trees?
-Source: Auld-Thomas et al. 2024, Antiquity (open access). Lidar figures CC BY 4.0. Synthetic narration.
+Source: Auld-Thomas et al. 2024, Antiquity (open access). Footage: Gun (vimeo.com/gun3301), CC BY 3.0; Benedict Kim / Esoteric Vision Photography, CC BY 4.0; NASA Goddard. Lidar: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0. Forest footage is from Guatemala, Belize and the Amazon, not Valeriana. Synthetic narration.
 #maya #archaeology #lidar #history #mexico
 ```
 
@@ -69,7 +69,8 @@ Sources:
 - BBC News, 29 Oct 2024 (his "page 16" quote)
 - Tulane University news, 29 Oct 2024 (his highway quote)
 - The Naked Scientists, 1 Nov 2024 (Elizabeth Graham interview)
-The 3D forest, aircraft and city are illustrations (generic layout, not to scale); the search page is drawn. Globe: Natural Earth. Synthetic narration.
+Footage (none of it filmed at Valeriana): forest at dawn and ruins, Petén, Guatemala, by Gun (vimeo.com/gun3301), CC BY 3.0, slowed and cropped; Mopan River, Belize, by Benedict Kim / Esoteric Vision Photography, CC BY 4.0, slowed; Amazon canopy, NASA Goddard Space Flight Center (no endorsement implied). Lidar images: Auld-Thomas et al. 2024, CC BY 4.0, enlarged.
+The aircraft-and-laser scene and the block count are 3D illustrations (not to scale). Globe: Natural Earth. Synthetic narration.
 
 #maya #archaeology #shorts
 ```
@@ -80,22 +81,23 @@ The 3D forest, aircraft and city are illustrations (generic layout, not to scale
 He was "on something like page 16 of Google search." The data he found there hid a lost Maya city.
 A 2013 laser survey made to monitor a forest in Campeche, Mexico, turned out to show thousands of buildings, and a city scientists didn't know existed: Valeriana.
 How many more cities are still hiding?
-Source: Auld-Thomas et al. 2024, Antiquity. Lidar figures CC BY 4.0. Synthetic narration.
+Source: Auld-Thomas et al. 2024, Antiquity. Footage: Gun (vimeo.com/gun3301), CC BY 3.0; Benedict Kim / Esoteric Vision Photography, CC BY 4.0; NASA Goddard. Lidar: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0. Forest footage is from Guatemala, Belize and the Amazon, not Valeriana. Synthetic narration.
 #maya #archaeology #lidar #history #science
 ```
 
 ### Facebook Reels
 
 ```
-A lost Maya city was hiding in a forest-monitoring dataset that a PhD student found "on something like page 16 of Google search." Here's why nobody saw it, and the number most headlines got wrong. How many more lost cities do you think are still hiding under the trees? Source: Auld-Thomas et al. 2024, Antiquity. Synthetic narration.
+A lost Maya city was hiding in a forest-monitoring dataset that a PhD student found "on something like page 16 of Google search." Here's why nobody saw it, and why the famous 6,764 isn't the city's count. How many more lost cities do you think are still hiding under the trees? Source: Auld-Thomas et al. 2024, Antiquity. Footage: Gun (vimeo.com/gun3301), CC BY 3.0; Benedict Kim / Esoteric Vision Photography, CC BY 4.0; NASA Goddard. Lidar: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0. Forest footage is from Guatemala, Belize and the Amazon, not Valeriana. Synthetic narration.
 ```
 
 No engagement bait (E2). Every caption fact is in the script and the fact-check. Turn on TikTok's AI-generated content label for the synthetic voice. Mark it not made for kids (E1).
 
 ## Needs Saawan
 
-1. **Watch the v2 render** (link in the PR). Nothing was approved; F1 approval goes on that exact MP4's hash.
-2. **Thumbnails are still revision 1** (lidar of Valeriana's block + pager). Say if you want a 3D cover instead (the glowing pyramid in the misty forest).
-3. **Shared code copied from the unmerged Tunguska PR.** The follow card (`src/brand/ui.tsx`) and the globe (`src/geo/earth.tsx`) were copied in so this branch renders on its own. Merge order may need a small conflict fix.
-4. **"Years later" is undated.** No source gives the year of his search, so the script doesn't.
-5. **Listen for:** "Auld-Thomas" and "Calakmul" pronunciation, "slip/bounce" (the transcript heard "slipped/bounced"), and "Valeriana's block alone".
+1. **Watch the v3 render** (`maya-city-valeriana-v3.mp4`). Nothing was approved; F1 approval goes on that exact MP4's hash.
+2. **The laser-scan scene (about 0:30–0:58) and the count are still the low-poly 3D.** No free real footage shows a lidar flight well (NASA's clips look dated). Options: keep, shorten, or replace with a paid AI shot (labelled).
+3. **Footage is 1080p landscape cropped to vertical**, so it is softer than native 4K vertical; three clips are slowed with interpolated frames.
+4. **Thumbnails are still revision 1** (lidar of Valeriana's block + pager).
+5. **Shared code copied from the unmerged Tunguska PR** (follow card, globe): merge order may need a small conflict fix.
+6. **Listen for:** "Auld-Thomas" and "Calakmul" pronunciation.
