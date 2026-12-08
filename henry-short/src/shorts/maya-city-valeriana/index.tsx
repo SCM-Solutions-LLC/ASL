@@ -5,6 +5,7 @@ import { FollowCard, HeadlineBox, HighlightTag, Leader, SmallPrint } from "../..
 import { makeEdit } from "../../edit";
 import { CAPTION } from "../../fonts";
 import { Earth } from "../../geo/earth";
+import { COURT, CountScene, Jungle, PYR, RES, WATER_Y, groundY, toScreen, type V3 } from "./three";
 import alignment from "../../generated/maya-city-valeriana.alignment.json";
 import { ease, ramp } from "../altar-stone/shots";
 import type { Short } from "../types";
@@ -12,9 +13,10 @@ import type { Short } from "../types";
 // Valeriana, the Maya city found in a forest-monitoring lidar survey (Auld-Thomas et al. 2024,
 // Antiquity, CC BY 4.0). The idea (B3): the short is built out of the evidence itself. The paper's own
 // lidar figures are the real images; we move a camera over them and point only at what the authors
-// labelled (A6). Around them: a drawn search page for the hook (the "page 16" account, never a
-// screenshot), a cross-section of the aircraft and its laser pulses, a globe, and two flat diagrams of
-// the paper's numbers (peak densities, and the survey's 6,764 structures).
+// labelled (A6). Around them (revision 2, owner's ask for more 3D and a stronger hook): a 3D jungle
+// diorama (three.tsx) for the hook, the forest path, the survey aircraft and its pulses, the trees
+// stripping away, a tour of a generic Maya city and the dusk close; a globe; a drawn search page behind
+// his quote; peak densities as bars; and the survey's 6,764 structures as 3D blocks.
 //
 // VO: Qwen3 clone of the channel narrator (`npm run tts:qwen -- maya-city-valeriana`), script and
 // SOURCES in script/maya-city-valeriana.txt, fact-checked in factcheck/maya-city-valeriana.json.
@@ -23,14 +25,22 @@ const edit = makeEdit({ alignment, outro: 96 });
 const at = edit.at;
 
 const F = {
+  city: at("city"),
+  as: at("as"),
+  he: at("he"),
   sixteen: at("sixteen"),
   so: at("so"),
   mexico: at("mexico"),
-  forest: at("forest"),
+  forest: at("forest", 1),
+  walk: at("walk"),
+  ruins: at("ruins"),
+  see: at("seeing"),
+  but: at("but"),
   y2013: at("2013"),
-  aircraft: at("aircraft"),
+  laser: at("laser"),
+  wasnt: at("wasn't"),
   mapping: at("mapping"),
-  pulses: at("pulses"),
+  some: at("some"),
   ground: at("ground"),
   shape: at("shape"),
   online: at("freely"),
@@ -40,24 +50,25 @@ const F = {
   monitoring: at("monitoring"),
   processed: at("processed"),
   thousands: at("thousands"),
-  one: at("one"),
+  one: at("one", 1),
   scientists: at("scientists"),
   plazas: at("plazas"),
   pyramids: at("pyramids", 1),
   ballcourt: at("ballcourt"),
   reservoir: at("reservoir"),
+  dense: at("dense"),
   houses: at("houses"),
   six: at("six"),
   calakmul: at("calakmul"),
   named: at("named"),
   lagoon: at("lagoon"),
-  across: at("across", 1),
-  structures: at("structures"),
+  count: at("count"),
+  total: at("sixtyfour"),
   number: at("valeriana's"),
   wilderness: at("wilderness"),
   highway: at("highway"),
   farming: at("farming"),
-  ask: at("if"),
+  ask: at("so", 2),
   voEnd: edit.voEnd,
   end: edit.duration,
 };
@@ -151,7 +162,25 @@ const FigImg: React.FC<{ fig: Fig; c: Frame; dim?: number; blur?: number }> = ({
   );
 };
 
-// ---------------------------------------------------------------- 1. hook: a search page, paging on
+// A 3D camera that moves between keyed poses (eased), like camAt does for the figures.
+type Pose = { pos: V3; look: V3; fov?: number };
+const poseAt = (keys: { f: number; p: Pose }[], f: number): Required<Pose> => {
+  const fill = (p: Pose): Required<Pose> => ({ pos: p.pos, look: p.look, fov: p.fov ?? 48 });
+  if (f <= keys[0].f) return fill(keys[0].p);
+  for (let i = 1; i < keys.length; i++) {
+    if (f <= keys[i].f) {
+      const t = inOut((f - keys[i - 1].f) / Math.max(1, keys[i].f - keys[i - 1].f));
+      const a = fill(keys[i - 1].p);
+      const b = fill(keys[i].p);
+      const l3 = (u: V3, w: V3): V3 => [lerp(u[0], w[0], t), lerp(u[1], w[1], t), lerp(u[2], w[2], t)];
+      return { pos: l3(a.pos, b.pos), look: l3(a.look, b.look), fov: lerp(a.fov, b.fov, t) };
+    }
+  }
+  return fill(keys[keys.length - 1].p);
+};
+const gy = (x: number, z: number) => groundY(x, z);
+
+// ---------------------------------------------------------------- a drawn search page (behind the quote) and its pager
 
 // A search page drawn for the short: no logo, no real results, just the act of paging on. Its pager
 // counts up to 16 as the narrator says "sixteen" (his words: "something like page 16").
@@ -261,31 +290,48 @@ const SearchPage: React.FC<{ a: number; reach: number; hold?: boolean; hot?: num
   );
 };
 
+// ---------------------------------------------------------------- 1. hook: a city under the forest
+
+// A misty dawn flyover of the 3D jungle, with the buried pyramid glowing through the trees from frame
+// 0 (the hook image: something is under there). On "city" a scan band sweeps across and, for a
+// moment, strips the trees inside it. On "sixteen" a page-16 pager pops in.
 const Hook: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
-  const note = ramp(f, F.sixteen + 6, F.sixteen + 14);
+  const c = poseAt(
+    [
+      { f: 0, p: { pos: [58, 66, 86], look: [0, 16, -46], fov: v ? 52 : 40 } },
+      { f: F.so, p: { pos: [40, 58, 62], look: [0, 15, -48], fov: v ? 50 : 38 } },
+    ],
+    f,
+  );
+  const sweep = ramp(f, F.city - 4, F.city + 46);
+  const band = sweep > 0 && sweep < 1 ? { x: lerp(-90, 90, sweep), w: 22, k: Math.sin(Math.PI * sweep) } : undefined;
+  const ghost = 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(f / 9));
+  const pop = useSpring(F.sixteen - 4, 12);
+  const page = Math.max(1, Math.min(16, 1 + Math.floor(15 * ramp(f, F.he, F.sixteen))));
   return (
     <>
-      <SearchPage a={0} reach={F.sixteen} />
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          right: 0,
-          top: v ? H * 0.84 : H * 0.88,
-          textAlign: "center",
-          fontFamily: CAPTION,
-          fontWeight: 800,
-          fontSize: v ? 38 : 28,
-          color: "#e9edf5",
-          opacity: note,
-          textShadow: `0 2px 10px ${COLOR.labelShadow}`,
-          width: W,
-        }}
-      >
-        his words: &ldquo;something like page 16&rdquo;
-      </div>
+      <Jungle W={W} H={H} pos={c.pos} look={c.look} fov={c.fov} ghost={ghost} haze={1} drift={f / 30} bare={band ? { band } : {}} />
+      <Light a={0} b={F.so} warm={0.16} />
+      {f >= F.he - 6 ? (
+        <div
+          style={{
+            position: "absolute",
+            left: 0,
+            right: 0,
+            top: v ? H * 0.52 : H * 0.62,
+            display: "flex",
+            justifyContent: "center",
+            opacity: Math.min(1, pop * 1.5),
+            scale: `${0.85 + 0.15 * Math.min(1, pop)}`,
+          }}
+        >
+          <div style={{ background: "rgba(14,18,28,0.88)", borderRadius: 999, padding: v ? "20px 34px" : "14px 26px", boxShadow: "0 20px 60px rgba(0,0,0,0.45)" }}>
+            <Pager page={page} pop={page === 16 ? Math.max(0, 1 - (f - F.sixteen) / 10) : 0} />
+          </div>
+        </div>
+      ) : null}
     </>
   );
 };
@@ -321,149 +367,67 @@ const Globe: React.FC = () => {
   );
 };
 
-// ---------------------------------------------------------------- 3. the forest (photo needed)
+// ---------------------------------------------------------------- 3. walking past ruins
 
-// The canopy shot wants a real photo of Calakmul rising out of the forest. The cloud runner could not
-// download one (Wikimedia rate limit), so this is a labelled placeholder naming the exact file
-// (CC BY 2.0, licence read on its Commons page 2026-12-07). Swap: put the file at
-// public/img/maya-city-valeriana/calakmul-structure-1.jpg, declare it in SOURCES.json, and set PHOTO.
-const PHOTO: string | null = null;
-
-const Canopy: React.FC<{ a: number; b: number }> = ({ a, b }) => {
+// Eye level on a forest path. The pyramid is a few steps away and invisible, until "ruins" shows it
+// in yellow through the trees; on "see" it fades again.
+const Walk: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
-  const t = ramp(f, a, b);
-  if (PHOTO) {
-    return (
-      <AbsoluteFill style={{ overflow: "hidden" }}>
-        <Img src={staticFile(PHOTO)} style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover", scale: `${1.04 + 0.1 * t}`, filter: "brightness(1.08) saturate(1.1)" }} />
-        <Light a={a} b={b} />
-        <SmallPrint text="Photo: CHeitz, CC BY 2.0" />
-      </AbsoluteFill>
-    );
-  }
+  const a = F.forest - X;
+  const t = ramp(f, a, F.but);
+  const x = lerp(64, 44, t);
+  const z = lerp(58, 14, t);
+  const eye = gy(x, z) + 6;
+  const ghost = ease(ramp(f, F.ruins - 2, F.ruins + 10)) * (1 - ease(ramp(f, F.see + 2, F.see + 18)));
   return (
-    <AbsoluteFill style={{ overflow: "hidden", background: "#0d1a12" }}>
-      <svg width={W} height={H} style={{ position: "absolute", inset: 0, scale: `${1.05 + 0.1 * t}` }}>
-        <defs>
-          <filter id="leaves">
-            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.016" numOctaves={5} seed={7} />
-            <feColorMatrix values="0 0 0 0 0.10  0 0 0 0 0.30  0 0 0 0 0.12  0 0 0 1.6 -0.35" />
-          </filter>
-        </defs>
-        <rect width={W} height={H} filter="url(#leaves)" />
-      </svg>
-      <div
-        style={{
-          position: "absolute",
-          left: v ? 60 : W * 0.28,
-          right: v ? 60 : W * 0.28,
-          top: v ? H * 0.38 : H * 0.34,
-          padding: v ? "34px 38px" : "24px 28px",
-          border: `4px dashed ${COLOR.highlight}`,
-          background: "rgba(10,14,12,0.78)",
-          color: COLOR.white,
-          fontFamily: CAPTION,
-          fontWeight: 800,
-          fontSize: v ? 36 : 26,
-          lineHeight: 1.3,
-        }}
-      >
-        <div style={{ color: COLOR.highlight, fontWeight: 900, fontSize: v ? 44 : 32, marginBottom: 12 }}>PHOTO NEEDED</div>
-        Calakmul pyramid rising out of the forest.
-        <br />
-        Wikimedia Commons: &ldquo;Estructura I, as seen from Estructura II.jpg&rdquo; by CHeitz, CC BY 2.0
-      </div>
-    </AbsoluteFill>
+    <>
+      <Jungle W={W} H={H} pos={[x, eye, z]} look={[0, gy(0, -48) + 12, -48]} fov={v ? 60 : 46} mist={1} ghost={ghost * 0.8} />
+      <Light a={a} b={F.but} warm={0.1} />
+    </>
   );
 };
 
-// ---------------------------------------------------------------- 4. the survey: aircraft, pulses, ground
+// ---------------------------------------------------------------- 4. the survey: aircraft, pulses
 
-// A cross-section drawn for the short: the aircraft crossing, its pulses fanning down, three layers of
-// canopy in parallax, and the ground with mounds under the trees. On "ground" the pulses that get
-// through light up the ground line; on "shape" the trees fade and the mounds stand out.
-const TREES = [0, 1, 2].map((l) =>
-  Array.from({ length: [9, 12, 15][l] }, (_, i) => {
-    const s = ((i + 3) * 7919 + (l + 1) * 104729) % 10007;
-    return { x: (i + (s % 100) / 100) / [9, 12, 15][l], r: 0.06 + ((s >> 2) % 30) / 1000 + l * 0.008, l };
-  }),
-).flat();
-
-const Survey: React.FC = () => {
+// The aircraft crosses the forest; its pulses fan down, red where they hit leaves, yellow where they
+// reach the ground. The hits stay behind it as a point cloud.
+const Flight: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
-  const a = F.y2013 - X;
-  const groundY = H * (v ? 0.8 : 0.82);
-  const canopyY = H * (v ? 0.58 : 0.55);
-  const fly = ramp(f, a, F.years);
-  const ax = lerp(-0.15, 1.15, fly) * W;
-  const ay = H * (v ? 0.33 : 0.24);
-  const bare = ease(ramp(f, F.shape - 4, F.shape + 18));
-  const through = ease(ramp(f, F.ground - 4, F.ground + 10));
-  const pulsesOn = ramp(f, F.aircraft, F.aircraft + 10);
-  // ground profile with mounds (an illustration, not to scale; noted in SOURCES)
-  const mound = (x: number) =>
-    groundY -
-    [0.18, 0.36, 0.52, 0.71, 0.86].reduce((y, c, i) => y + (i === 2 ? 130 : 60 + i * 8) * Math.max(0, 1 - Math.abs(x / W - c) / (i === 2 ? 0.07 : 0.045)), 0);
-  const groundPath = Array.from({ length: 121 }, (_, i) => {
-    const x = (i / 120) * W;
-    return `${i ? "L" : "M"}${x},${mound(x)}`;
-  }).join(" ");
-  const pulses = Array.from({ length: 14 }, (_, i) => {
-    const ph = ((f * 0.9 + i * 7) % 26) / 26;
-    const dx = (i - 6.5) * (v ? 28 : 34);
-    const gx = ax + dx * 4.2;
-    const hitsGround = i % 3 === 0; // some get through to the ground
-    const endY = hitsGround ? mound(gx) : canopyY + ((i * 37) % 60) - 20;
-    return { x1: ax, y1: ay + 18, x2: lerp(ax, gx, ph), y2: lerp(ay + 18, endY, ph), hitsGround, gx, endY, ph };
-  });
+  const a = F.but - X;
+  const b = F.some - X;
+  const planeX = lerp(-250, 160, ramp(f, a, b));
+  const beams = ramp(f, F.laser - 4, F.laser + 6);
+  const wide = ease(ramp(f, F.mapping - 10, F.mapping + 20));
+  const pos: V3 = [planeX - lerp(70, 120, wide), lerp(150, 230, wide), lerp(190, 260, wide)];
+  const look: V3 = [planeX + 25, lerp(70, 30, wide), -10];
   return (
     <>
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, #0e1c33 0%, #1f3b57 55%, #2c4a3a 100%)" }} />
-      <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
-        <defs>
-          <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#8a6a45" />
-            <stop offset="1" stopColor="#3a2a1a" />
-          </linearGradient>
-          <radialGradient id="leaf" cx="40%" cy="35%" r="70%">
-            <stop offset="0" stopColor="#3f8a4a" />
-            <stop offset="1" stopColor="#173d22" />
-          </radialGradient>
-        </defs>
-        {/* ground and the mounds under the trees */}
-        <path d={`${groundPath} L${W},${H} L0,${H} Z`} fill="url(#soil)" />
-        <path d={groundPath} fill="none" stroke={COLOR.highlight} strokeWidth={6} opacity={through} strokeDasharray="10 8" />
-        {/* trees: three layers, slow parallax opposite to the aircraft */}
-        {TREES.map((t, i) => {
-          const par = (t.l + 1) * 0.02 * fly * W;
-          const x = ((t.x * W - par) % W + W) % W;
-          const y = canopyY + t.l * 42;
-          const rr = t.r * W;
-          return (
-            <g key={i} opacity={1 - bare * (0.88 - t.l * 0.04)}>
-              <rect x={x - 6} y={y} width={12} height={mound(x) - y} fill="#3b2a1c" />
-              <ellipse cx={x} cy={y} rx={rr} ry={rr * 0.72} fill="url(#leaf)" />
-            </g>
-          );
-        })}
-        {/* pulses */}
-        {pulses.map((p, i) => (
-          <g key={i} opacity={pulsesOn}>
-            <line x1={p.x1} y1={p.y1} x2={p.x2} y2={p.y2} stroke={p.hitsGround ? COLOR.highlight : "#ff6a5a"} strokeWidth={3} opacity={0.75} />
-            {p.ph > 0.92 ? <circle cx={p.gx} cy={p.endY} r={8} fill={p.hitsGround ? COLOR.highlight : "#ff6a5a"} opacity={(1 - p.ph) * 10} /> : null}
-          </g>
-        ))}
-        {/* the aircraft, side view */}
-        <g transform={`translate(${ax},${ay})`}>
-          <path d="M-90,0 C-60,-14 50,-14 92,-2 L100,4 C60,12 -60,12 -90,6 Z" fill="#e8edf5" />
-          <path d="M-20,0 L-50,-44 L-28,-44 L18,0 Z" fill="#c9d2df" />
-          <path d="M-84,-2 L-98,-34 L-84,-34 L-66,-2 Z" fill="#c9d2df" />
-          <circle cx={0} cy={12} r={9} fill={COLOR.red} />
-        </g>
-      </svg>
-      <HighlightTag from={F.online} x={W * 0.5} y={H * (v ? 0.46 : 0.42)} text="FREE ONLINE" />
+      <Jungle W={W} H={H} pos={pos} look={look} fov={v ? 52 : 40} haze={0.6} drift={f / 30} survey={{ planeX, frame: f, beams, cloud: beams }} />
+      <Light a={a} b={b} warm={0.14} />
+    </>
+  );
+};
+
+// Closer, from the side: pulses slipping through gaps to the ground, then the trees peel away
+// (the "shape of the land" in the data) in a relief-map look.
+const Through: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, v } = useP();
+  const a = F.some - X;
+  const b = F.years - X;
+  const planeX = lerp(150, 300, ramp(f, a, F.shape + 20));
+  const beams = 1 - ramp(f, F.shape + 10, F.shape + 24);
+  const sweep = lerp(110, 330, ease(ramp(f, F.shape - 2, F.online + 10)));
+  const k = ramp(f, a, b);
+  const pos: V3 = [lerp(140, 160, k), lerp(95, 125, k), lerp(130, 160, k)];
+  const look: V3 = [220, 25, -10];
+  return (
+    <>
+      <Jungle W={W} H={H} pos={pos} look={look} fov={v ? 56 : 42} bare={{ sweep }} survey={beams > 0 ? { planeX, frame: f, beams, cloud: beams } : undefined} />
+      <Light a={a} b={b} warm={0.12} />
+      <HighlightTag from={F.online} x={W * 0.5} y={H * (v ? 0.6 : 0.72)} text="FREE ONLINE" />
     </>
   );
 };
@@ -512,50 +476,21 @@ const Quote: React.FC = () => {
   );
 };
 
-// ---------------------------------------------------------------- 6. under the trees: the canopy lifts
+// ---------------------------------------------------------------- 6. under the trees: the city appears
 
-// PAPER Figure 3 (Block 2). The block's lidar sits inside a satellite view of the forest. A canopy
-// layer lies over the block and peels away from left to right on "processed", showing the buildings.
+// Over the site core: the trees strip away west to east and the buildings show, then the houses glow.
 const Reveal: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
-  const c = camAt(
-    [
-      { f: F.processed - X, c: { nx: 0.55, ny: 0.5, w: v ? 2300 : 2000 } },
-      { f: F.one, c: { nx: 0.6, ny: 0.45, w: v ? 3100 : 2600 } },
-    ],
-    f,
-  );
-  const p = place("fig3", c, W, H);
-  const wipe = ease(ramp(f, F.processed + 6, F.thousands + 4));
-  const [bx0, by0] = p.pt(0.205, 0.045);
-  const [bx1, by1] = p.pt(0.92, 0.955);
-  const edge = bx0 + (bx1 - bx0) * wipe;
+  const a = F.processed - X;
+  const b = F.one;
+  const k = ramp(f, a, b);
+  const sweep = lerp(-330, 330, ease(ramp(f, F.processed + 4, F.thousands + 12)));
+  const glow = ease(ramp(f, F.thousands, F.thousands + 14)) * (1 - 0.5 * ramp(f, F.thousands + 30, b));
   return (
     <>
-      <FigImg fig="fig3" c={c} />
-      <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
-        <defs>
-          <filter id="canopy3">
-            <feTurbulence type="fractalNoise" baseFrequency="0.02 0.024" numOctaves={4} seed={3} />
-            <feColorMatrix values="0.35 0 0 0 -0.05  0.75 0 0 0 0.0  0.3 0 0 0 -0.02  0 0 0 0 1" />
-          </filter>
-          <clipPath id="unwiped">
-            <rect x={edge} y={by0} width={Math.max(0, bx1 - edge)} height={by1 - by0} />
-          </clipPath>
-          <linearGradient id="scan" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stopColor={COLOR.highlight} stopOpacity="0" />
-            <stop offset="1" stopColor={COLOR.highlight} stopOpacity="0.8" />
-          </linearGradient>
-        </defs>
-        <g clipPath="url(#unwiped)">
-          <rect x={bx0} y={by0} width={bx1 - bx0} height={by1 - by0} filter="url(#canopy3)" />
-        </g>
-        {wipe > 0 && wipe < 1 ? <rect x={edge - 60} y={by0} width={60} height={by1 - by0} fill="url(#scan)" /> : null}
-      </svg>
-      <Light a={F.processed - X} b={F.one} warm={0.1} />
-      <HighlightTag from={F.thousands} x={W * 0.5} y={H * (v ? 0.7 : 0.78)} text="THIS BLOCK: 1,732" />
-      <SmallPrint text={LIDAR_CREDIT} />
+      <Jungle W={W} H={H} pos={[lerp(30, 0, k), lerp(230, 190, k), lerp(230, 170, k)]} look={[0, 0, -20]} fov={v ? 56 : 42} bare={{ sweep }} glow={glow} />
+      <Light a={a} b={b} warm={0.1} />
     </>
   );
 };
@@ -600,61 +535,68 @@ const MapShot: React.FC<{ a: number; b: number; named?: boolean }> = ({ a, b, na
   );
 };
 
-// ---------------------------------------------------------------- 8. the site core, feature by feature
+// ---------------------------------------------------------------- 8. a tour of the city's features
 
-// PAPER Figure 4. Points are where the authors' own labels point (pixel positions read off the figure).
-const P4 = {
-  core: { nx: 0.5, ny: 0.22 },
-  ballcourt: { nx: 0.562, ny: 0.325 },
-  dam: { nx: 0.407, ny: 0.311 },
-  houses: { nx: 0.578, ny: 0.555 },
+// The stripped city, feature by feature, as the narrator names them. Labels name the kinds of feature
+// the paper lists for Valeriana's core; the model itself is generic (see SOURCES).
+const Tour: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, v } = useP();
+  const fv = v ? 54 : 40;
+  const keys = [
+    { f: F.plazas - X, p: { pos: [90, 120, 140] as V3, look: [8, 0, 0] as V3, fov: fv } },
+    { f: F.pyramids - 4, p: { pos: [52, 60, 56] as V3, look: [0, 12, -40] as V3, fov: fv } },
+    { f: F.ballcourt - 4, p: { pos: [-6, 42, 96] as V3, look: [-40, 2, 46] as V3, fov: fv } },
+    { f: F.reservoir - 4, p: { pos: [-46, 52, 44] as V3, look: [-100, 0, -6] as V3, fov: fv } },
+    { f: F.dense, p: { pos: [-20, 150, 160] as V3, look: [-10, 0, 0] as V3, fov: fv } },
+  ];
+  const c = poseAt(keys, f);
+  const tag = (t: string, from: number, to: number, p: V3) => {
+    const [x, y] = toScreen(W, H, c.pos, c.look, c.fov, p);
+    return <HighlightTag from={from} to={to} x={Math.max(W * 0.34, Math.min(W * 0.66, x))} y={Math.max(H * 0.24, Math.min(H * 0.6, y))} text={t} />;
+  };
+  return (
+    <>
+      <Jungle W={W} H={H} pos={c.pos} look={c.look} fov={c.fov} bare={{ sweep: 2000 }} />
+      <Light a={F.plazas - X} b={F.dense} warm={0.14} />
+      {tag("PLAZA", F.plazas + 2, F.pyramids - 4, [8, 6, 10])}
+      {tag("TEMPLE PYRAMID", F.pyramids, F.ballcourt - 4, [0, PYR.top + 10, -48])}
+      {tag("BALLCOURT", F.ballcourt, F.reservoir - 4, [COURT.x, 14, COURT.z])}
+      {tag("RESERVOIR", F.reservoir, F.dense - 2, [RES.x, WATER_Y + 14, RES.z])}
+    </>
+  );
 };
+
+// ---------------------------------------------------------------- 8b. the real lidar: dense houses
+
+// PAPER Figure 4, the authors' own lidar of the site core: the houses around it, pointed at with a ring
+// (the figure already carries their labels).
+const P4 = { houses: { nx: 0.578, ny: 0.555 } };
 const SiteCore: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
-  const big = v ? 3600 : 3000;
   const c = camAt(
     [
-      { f: F.plazas - X, c: { nx: 0.5, ny: 0.3, w: v ? 2700 : 2200 } },
-      { f: F.ballcourt - 4, c: { nx: P4.core.nx, ny: 0.27, w: big } },
-      { f: F.reservoir - 4, c: { nx: 0.5, ny: 0.32, w: big } },
-      { f: F.houses - 2, c: { nx: 0.47, ny: 0.36, w: big * 0.92 } },
-      { f: F.six, c: { nx: 0.52, ny: 0.48, w: v ? 2500 : 2100 } },
+      { f: F.dense - X, c: { nx: 0.5, ny: 0.42, w: v ? 2500 : 2100 } },
+      { f: F.six, c: { nx: 0.55, ny: 0.52, w: v ? 3300 : 2800 } },
     ],
     f,
   );
   const p = place("fig4", c, W, H);
-  const pt = (k: keyof typeof P4) => p.pt(P4[k].nx, P4[k].ny);
-  const [cx, cy] = pt("core");
-  const [bx, by] = pt("ballcourt");
-  const [dx, dy] = pt("dam");
-  const [hx, hy] = pt("houses");
+  const [hx, hy] = p.pt(P4.houses.nx, P4.houses.ny);
+  const o = ramp(f, F.houses - 2, F.houses + 6);
+  const t = ((f - F.houses) % 36) / 36;
   return (
     <>
       <FigImg fig="fig4" c={c} />
-      <Light a={F.plazas - X} b={F.six} />
-      {/* The figure already carries the authors' own labels, so point at them with rings, not second labels. */}
+      <Light a={F.dense - X} b={F.six} />
       <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
-        {([
-          [cx, cy, F.plazas, F.ballcourt],
-          [bx, by, F.ballcourt, F.reservoir],
-          [dx, dy, F.reservoir, F.houses],
-          [hx, hy, F.houses, F.six],
-        ] as const).map(([x, y, a, b], i) => {
-          const o = ramp(f, a, a + 8) * (1 - ramp(f, b - 4, b + 4));
-          const t = ((f - a) % 36) / 36;
-          return (
-            <g key={i} opacity={o}>
-              <circle cx={x} cy={y} r={(v ? 70 : 55) + 10 * Math.sin(f / 6)} fill="none" stroke={COLOR.highlight} strokeWidth={6} />
-              <circle cx={x} cy={y} r={(v ? 70 : 55) + 70 * t} fill="none" stroke={COLOR.highlight} strokeWidth={4} opacity={1 - t} />
-            </g>
-          );
-        })}
+        <g opacity={o}>
+          <circle cx={hx} cy={hy} r={(v ? 70 : 55) + 10 * Math.sin(f / 6)} fill="none" stroke={COLOR.highlight} strokeWidth={6} />
+          <circle cx={hx} cy={hy} r={(v ? 70 : 55) + 70 * t} fill="none" stroke={COLOR.highlight} strokeWidth={4} opacity={1 - t} />
+        </g>
       </svg>
-      <HighlightTag from={F.plazas} to={F.ballcourt - 2} x={W * 0.5} y={H * (v ? 0.58 : 0.7)} text="SITE CORE" />
-      <HighlightTag from={F.ballcourt} to={F.reservoir - 2} x={W * 0.5} y={H * (v ? 0.58 : 0.7)} text="BALLCOURT" />
-      <HighlightTag from={F.reservoir} to={F.houses - 2} x={W * 0.5} y={H * (v ? 0.58 : 0.7)} text="DAM: A RESERVOIR" />
-      <HighlightTag from={F.houses} x={W * 0.5} y={H * (v ? 0.58 : 0.7)} text="HOUSES" />
+      <HighlightTag from={F.dense - 4} x={W * 0.5} y={H * (v ? 0.48 : 0.62)} text="THE REAL LIDAR: HOUSES" />
       <SmallPrint text={LIDAR_CREDIT} />
     </>
   );
@@ -701,43 +643,30 @@ const Density: React.FC = () => {
 
 // ---------------------------------------------------------------- 10. 6,764: the whole survey, not the city
 
-// One square per 10 structures (PAPER Table 1): 677 squares, 173 of them Valeriana's block (1,732).
+// One block per structure the team mapped (PAPER Table 1), in six groups, one per survey area. They
+// rise as the counter runs; then Valeriana's block (Block 2, 1,732) lights up and the rest dim.
 const TOTAL = 6764;
-const BLOCK2 = 1732;
 const Count: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
-  const n = Math.ceil(TOTAL / 10);
-  const nb = Math.round(BLOCK2 / 10);
-  const cols = v ? 34 : 40;
-  const cell = v ? (W - 120) / cols : (W * 0.6) / cols;
-  const x0 = v ? 60 : W * 0.2;
-  const y0 = v ? H * 0.25 : H * 0.36;
-  const fill = ease(ramp(f, F.across, F.structures + 6));
+  const a = F.count - X;
+  const b = F.wilderness;
+  const fill = ease(ramp(f, F.count, F.total + 4));
   const split = ease(ramp(f, F.number - 4, F.number + 14));
+  const k = ramp(f, a, b);
+  const pos: V3 = v ? [lerp(-30, 30, k), lerp(660, 620, k), lerp(340, 315, k)] : [lerp(-40, 40, k), lerp(230, 210, k), lerp(170, 150, k)];
+  const look: V3 = v ? [0, 0, -10] : [0, 0, -6];
+  const fov = v ? 40 : 46;
   const count = Math.round(TOTAL * fill);
+  const top = v ? 380 : H * 0.24;
   return (
     <>
-      <AbsoluteFill style={{ background: `radial-gradient(ellipse 70% 50% at 20% 80%, rgba(95,70,140,0.22), transparent 70%), ${COLOR.night}` }} />
-      <div style={{ position: "absolute", left: x0, top: y0 - (v ? 120 : 90), fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 72 : 54, color: COLOR.white }}>
-        {count.toLocaleString("en-US")} <span style={{ fontSize: v ? 36 : 28, color: "#c9d0dc" }}>structures, whole survey (122 km²)</span>
+      <CountScene W={W} H={H} pos={pos} look={look} fov={fov} fill={fill} split={split} />
+      <div style={{ position: "absolute", left: 0, right: 0, top, textAlign: "center", fontFamily: CAPTION, color: COLOR.white, opacity: ramp(f, F.count - 2, F.count + 6) }}>
+        <div style={{ fontWeight: 900, fontSize: v ? 96 : 72, lineHeight: 1, textShadow: `0 4px 20px ${COLOR.labelShadow}` }}>{count.toLocaleString("en-US")}</div>
+        <div style={{ fontWeight: 800, fontSize: v ? 34 : 26, color: "#c9d0dc", marginTop: 8 }}>structures in the whole survey</div>
       </div>
-      <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
-        {Array.from({ length: n }, (_, i) => {
-          const on = i / n < fill;
-          const isB = i < nb;
-          const x = x0 + (i % cols) * cell;
-          const y = y0 + Math.floor(i / cols) * cell;
-          const col = isB ? (split > 0 ? COLOR.highlight : "#8ab4ff") : "#8ab4ff";
-          return <rect key={i} x={x + 2} y={y + 2} width={cell - 4} height={cell - 4} rx={3} fill={col} opacity={on ? (isB ? 1 : 1 - 0.55 * split) : 0} />;
-        })}
-      </svg>
-      <div style={{ position: "absolute", left: x0, top: y0 + Math.ceil(n / cols) * cell + 30, opacity: split, fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 46 : 34, color: COLOR.highlight }}>
-        Valeriana&apos;s block: 1,732
-      </div>
-      <div style={{ position: "absolute", left: x0, top: y0 + Math.ceil(n / cols) * cell + (v ? 96 : 76), opacity: split, fontFamily: CAPTION, fontWeight: 700, fontSize: v ? 30 : 24, color: "#c9d0dc" }}>
-        1 square = 10 structures
-      </div>
+      <HighlightTag from={F.number} x={W * 0.5} y={top + (v ? 186 : 140)} text="VALERIANA'S BLOCK: 1,732" />
       <SmallPrint text="Data: Auld-Thomas et al. 2024, Table 1" />
     </>
   );
@@ -798,27 +727,20 @@ const AskCard: React.FC = () => {
         boxShadow: "0 20px 60px rgba(0,0,0,0.5)",
       }}
     >
-      Which forest would you scan first?
+      How many more cities are still hiding?
     </div>
   );
 };
 
+// The question over the forest at dusk: the camera rises and the canopy runs to the horizon.
 const Closing: React.FC = () => {
   const f = useCurrentFrame();
-  const { v } = useP();
-  const c = camAt(
-    [
-      { f: F.ask - X, c: { nx: 0.5, ny: 0.3, w: v ? 2300 : 2000 } },
-      { f: F.end, c: { nx: 0.55, ny: 0.28, w: v ? 2900 : 2400 } },
-    ],
-    f,
-  );
-  const dim = 0.35 + 0.2 * ramp(f, F.voEnd, F.voEnd + 20);
+  const { W, H, v } = useP();
+  const k = ease(ramp(f, F.ask - X, F.end));
   return (
     <>
-      <FigImg fig="fig4" c={c} dim={dim} />
+      <Jungle W={W} H={H} pos={[lerp(160, 120, k), lerp(70, 150, k), lerp(240, 300, k)]} look={[lerp(-40, -80, k), 10, -200]} fov={v ? 56 : 42} dusk={1} haze={0.8} drift={f / 30} />
       <AskCard />
-      <SmallPrint text={LIDAR_CREDIT} />
     </>
   );
 };
@@ -829,31 +751,38 @@ const Ui: React.FC = () => (
   <AbsoluteFill>
     <Shot a={0} b={F.so - X}><Hook /></Shot>
     <Shot a={F.so - X} b={F.forest - X}><Globe /></Shot>
-    <Shot a={F.forest - X} b={F.y2013 - X}><Canopy a={F.forest - X} b={F.y2013} /></Shot>
-    <Shot a={F.y2013 - X} b={F.years - X}><Survey /></Shot>
+    <Shot a={F.forest - X} b={F.but - X}><Walk /></Shot>
+    <Shot a={F.but - X} b={F.some - X}><Flight /></Shot>
+    <Shot a={F.some - X} b={F.years - X}><Through /></Shot>
     <Shot a={F.years - X} b={F.processed - X}><Quote /></Shot>
     <Shot a={F.processed - X} b={F.one - X}><Reveal /></Shot>
     <Shot a={F.one - X} b={F.plazas - X}><MapShot a={F.one - X} b={F.plazas} /></Shot>
-    <Shot a={F.plazas - X} b={F.six - X}><SiteCore /></Shot>
+    <Shot a={F.plazas - X} b={F.dense - X}><Tour /></Shot>
+    <Shot a={F.dense - X} b={F.six - X}><SiteCore /></Shot>
     <Shot a={F.six - X} b={F.named - X}><Density /></Shot>
-    <Shot a={F.named - X} b={F.across - X}><MapShot a={F.named - X} b={F.across} named /></Shot>
-    <Shot a={F.across - X} b={F.wilderness - X}><Count /></Shot>
+    <Shot a={F.named - X} b={F.count - X}><MapShot a={F.named - X} b={F.count} named /></Shot>
+    <Shot a={F.count - X} b={F.wilderness - X}><Count /></Shot>
     <Shot a={F.wilderness - X} b={F.ask - X}><Highway /></Shot>
     <Shot a={F.ask - X} b={F.end + 30}><Closing /></Shot>
 
-    <HeadlineBox line1="A lost Maya city" line2="and a Google search" from={0} to={F.so - X} />
-    <HeadlineBox line1="How do you lose" line2="a whole city?" from={F.so - X} to={F.y2013 - X} />
-    <HeadlineBox line1="2013: an aircraft" line2="mapping the forest" from={F.y2013 - X} to={F.pulses} />
-    <HeadlineBox line1="Lasers through" line2="the leaves" from={F.pulses} to={F.years - X} />
-    <HeadlineBox line1="Around page 16" line2="of a Google search" from={F.years - X} to={F.processed - X} />
+    <HeadlineBox line1="A lost Maya city" line2="under this forest" from={0} to={F.as} />
+    <HeadlineBox line1="As of 2024, he'd" line2="never been there" from={F.as} to={F.he} />
+    <HeadlineBox line1="Around page 16" line2="of a Google search" from={F.he} to={F.so - X} />
+    <HeadlineBox line1="How do you find" line2="a lost city?" from={F.so - X} to={F.forest - X} />
+    <HeadlineBox line1="Walk right past" line2="large ruins" from={F.forest - X} to={F.but - X} />
+    <HeadlineBox line1="2013: an aircraft" line2="firing lasers" from={F.but - X} to={F.wasnt} />
+    <HeadlineBox line1="Not looking" line2="for ruins" from={F.wasnt} to={F.some - X} />
+    <HeadlineBox line1="Lasers through" line2="the leaves" from={F.some - X} to={F.shape} />
+    <HeadlineBox line1="The shape" line2="of the land" from={F.shape} to={F.years - X} />
+    <HeadlineBox line1="Years later," line2="a PhD student" from={F.years - X} to={F.processed - X} />
     <HeadlineBox line1="Under the trees:" line2="buildings" from={F.processed - X} to={F.one - X} />
     <HeadlineBox line1="Unknown to" line2="scientists" from={F.one - X} to={F.plazas - X} />
     <HeadlineBox line1="A Maya capital's" line2="hallmarks" from={F.plazas - X} to={F.six - X} />
     <HeadlineBox line1="2nd densest" line2="of 6 areas compared" from={F.six - X} to={F.named - X} />
-    <HeadlineBox line1="Valeriana" line2="named for a lagoon" from={F.named - X} to={F.across - X} />
-    <HeadlineBox line1="6,764 structures?" line2="That's the whole survey" from={F.across - X} to={F.wilderness - X} />
+    <HeadlineBox line1="Valeriana" line2="named for a lagoon" from={F.named - X} to={F.count - X} />
+    <HeadlineBox line1="6,764 in all?" line2="The whole survey" from={F.count - X} to={F.wilderness - X} />
     <HeadlineBox line1="Right by" line2="the highway" from={F.wilderness - X} to={F.ask - X} />
-    <HeadlineBox line1="Where would you" line2="scan first?" from={F.ask - X} to={F.voEnd + 4} />
+    <HeadlineBox line1="How many more" line2="are hiding?" from={F.ask - X} to={F.voEnd + 4} />
     <FollowCard from={F.voEnd + 8} />
   </AbsoluteFill>
 );
@@ -866,11 +795,14 @@ export const mayaCityValeriana: Short = {
   ui: () => <Ui />,
   music: "discovery",
   sfx: [
+    { at: F.city, name: "whoosh", volume: 0.14 },
     { at: F.sixteen, name: "pop", volume: 0.25 },
     { at: F.so - X, name: "whoosh", volume: 0.15 },
-    { at: F.aircraft, name: "whoosh", volume: 0.12 },
+    { at: F.ruins, name: "sparkle", volume: 0.18 },
+    { at: F.laser, name: "whoosh", volume: 0.12 },
+    { at: F.shape, name: "whoosh", volume: 0.15 },
     { at: F.online, name: "tap", volume: 0.2 },
-    { at: F.processed + 6, name: "whoosh", volume: 0.15 },
+    { at: F.processed + 4, name: "whoosh", volume: 0.15 },
     { at: F.thousands, name: "sparkle", volume: 0.22 },
     { at: F.ballcourt, name: "tap", volume: 0.18 },
     { at: F.reservoir, name: "tap", volume: 0.18 },
