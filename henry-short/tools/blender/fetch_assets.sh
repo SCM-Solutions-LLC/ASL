@@ -41,7 +41,7 @@ f=assets/kloofendal_misty_morning_puresky_4k.hdr
 [ -s "$f" ] || curl -fsSL -A "asset-fetch/1.0" -o "$f" "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/kloofendal_misty_morning_puresky_4k.hdr"
 # Maya city surfaces (lime plaster, worn red paint, cracked plaza plaster, thatch, wooden posts): Poly Haven, CC0,
 # 2K JPG. Credited in public/SOURCES.json under the Maya reconstruction clips (D1).
-for id in white_stucco red_plaster_weathered worn_cracked_plaster thatch_roof_angled bark_brown_01; do
+for id in white_stucco red_plaster_weathered worn_cracked_plaster thatch_roof_angled bark_brown_01 grass_ground dry_ground_01; do
   mkdir -p "assets/$id"
   curl -fsSL -A "asset-fetch/1.0" "https://api.polyhaven.com/files/$id" | python3 -c '
 import json, sys
@@ -52,4 +52,7 @@ for k, name in (("Diffuse", "diff"), ("Rough", "rough"), ("nor_gl", "nor_gl"), (
     [ -s "assets/$id/$f" ] || curl -fsSL -A "asset-fetch/1.0" -o "assets/$id/$f" "$url"
   done
 done
+# Golden-hour sky with soft clouds for the reconstruction (Poly Haven, CC0, 4K HDR).
+f=assets/evening_road_01_puresky_4k.hdr
+[ -s "$f" ] || curl -fsSL -A "asset-fetch/1.0" -o "$f" "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/evening_road_01_puresky_4k.hdr"
 du -sh assets
