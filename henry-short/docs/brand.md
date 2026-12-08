@@ -51,7 +51,7 @@ moves the beats with it.
 ## Pictures
 
 - About 60% real photos with labels: NASA, ESA, museums, Wikimedia Commons, each declared in
-  `public/SOURCES.json` and credited on screen.
+  `public/SOURCES.json` and credited in the caption and description (not on screen; owner, 2026-12-08).
 - About 25% 3D scenes, only where no camera can show it (the past, a reconstruction). Not labelled
   on screen; the post description says they are 3D illustrations.
 - About 15% flat diagrams on Night or white, thin white lines, yellow for the one thing that matters.

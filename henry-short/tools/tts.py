@@ -144,7 +144,8 @@ def synthesise(lines, voice, speed, seed):
 # reference so every later VO clones the SAME synthetic voice instead of re-designing a new one from a
 # text description each time (two VoiceDesign takes of one description sound like two people).
 # It is a voice the model invented, not a real person's, so D3's ban on cloned real voices is kept.
-QWEN_MODEL = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"  # Apache-2.0
+# QWEN_MODEL can point at a local snapshot when the Hub rate-limits the runner.
+QWEN_MODEL = os.environ.get("QWEN_MODEL", "Qwen/Qwen3-TTS-12Hz-1.7B-Base")  # Apache-2.0
 QWEN_REF = Path("public/vo/voice/huhnestly-narrator.wav")
 QWEN_REF_TEXT = Path("public/vo/voice/huhnestly-narrator.txt")
 

@@ -15,7 +15,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 240
     defaults:
       run:
         working-directory: henry-short
@@ -36,7 +36,7 @@ jobs:
           cache-dependency-path: henry-short/package-lock.json
       - run: npm ci
       - run: npm run lint && npm run publishable
-      - run: npx remotion render "$COMP" "out/release/$SLUG.mp4"
+      - run: npx remotion render "$COMP" "out/release/$SLUG.mp4" --gl=swangle --concurrency=4
       - name: Hash
         run: |
           sha=$(sha256sum "out/release/$SLUG.mp4" | cut -d' ' -f1)
