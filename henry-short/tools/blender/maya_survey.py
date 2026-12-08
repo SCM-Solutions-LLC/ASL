@@ -59,7 +59,7 @@ args = p.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv els
 T0 = time.time()
 FPS = 30
 CLIP = args.clip
-LEN = {"flight": 420, "through": 255, "hook": 540, "reveal": 480, "city": 435, "named": 600, "thumb": 1}[CLIP]
+LEN = {"flight": 420, "through": 255, "hook": 540, "reveal": 480, "city": 435, "named": 1080, "thumb": 1}[CLIP]
 ASSETS = Path(__file__).resolve().parent / "assets"
 rng = random.Random(11)
 nrng = np.random.default_rng(11)
@@ -522,7 +522,7 @@ def ground_material():
     shader = bs.outputs[0]
     if CLIP == "through":
         # Bare-earth hillshade: matte grey, revealed where the sweep has passed.
-        hs = node(nt, "ShaderNodeBsdfDiffuse", Color=(0.13, 0.13, 0.13, 1), Roughness=1.0)
+        hs = node(nt, "ShaderNodeBsdfDiffuse", Color=(0.2, 0.2, 0.2, 1), Roughness=1.0)
         sw = sweep_node(nt)
         mr = nt.nodes.new("ShaderNodeMapRange")
         mr.interpolation_type = "SMOOTHSTEP"
@@ -970,7 +970,7 @@ pt_m = point_material()
 
 # ================================================================= flight
 if CLIP == "flight":
-    V, Y0, ZP = 52.0, -120.0, 178.0
+    V, Y0, ZP = 52.0, -120.0, 100.0  # low enough that the swath reads as right under the plane
     F_ON = 130  # 4.3 s
 
     def plane_pos(fr):
@@ -995,9 +995,10 @@ if CLIP == "flight":
     under.data.materials.append(fcm)
     tops = sorted(t.top for t in trees)
     zm = tops[len(tops) // 12]
-    for i, (dz, op, sc) in enumerate([(1.5, 0.2, 0.0025)]):
+    for i, (dz, op, sc) in enumerate([(1.5, 0.32, 0.0025)]):
         mist_layer(f"mist{i}", zm + dz, (7000, 9000, 0, 2500), op, sc)
-    world_and_light(sun_az=-35, sun_el=20, haze=0.00011)
+    world_and_light(sun_az=50, sun_el=10, haze=0.00011, energy=7.0, color=(1.0, 0.66, 0.42),
+                    sky_cols=((1.0, 0.74, 0.52), (0.42, 0.52, 0.75)), haze_col=(1.0, 0.86, 0.72))  # low warm morning sun
 
     pl = build_plane()
     for f in range(1, LEN + 1):
@@ -1006,13 +1007,13 @@ if CLIP == "flight":
         pl.keyframe_insert("location", frame=f)
         pl.keyframe_insert("rotation_euler", frame=f)
 
-    # Scanner: across-track zigzag, +-28 degrees; beam fan of the last frame's sweep; points fill the swath.
-    TH, FS = math.radians(28), 2.2
+    # Scanner: fast across-track zigzag, +-34 degrees, pointing down; a fan of beams; points fill the swath.
+    TH, FS = math.radians(34), 5.0
 
     def tri(t):
         return 4 * abs((t * FS) % 1 - 0.5) - 1
 
-    K = 3
+    K = 5
     bms = beams(K, beam_m, 0.07)
     pts, hs, births = [], [], []
     RAYS = 300
@@ -1048,7 +1049,7 @@ if CLIP == "flight":
 
     # Camera: low behind the plane, rising to a chase; from 6.7 s up and back to the wide view of the swath.
     F_WIDE0, F_WIDE1 = 201, 395
-    wide_from, wide_to = Vector((-170, -60, 560)), Vector((0, 520, -10))
+    wide_from, wide_to = Vector((-300, -120, 330)), Vector((40, 420, -10))  # from the side, so the beam reads vertical
     for f in range(1, LEN + 1):
         P = plane_pos(f)
         t = (f - 1) / FPS
@@ -1096,9 +1097,23 @@ elif CLIP == "through":
     fc.data.materials.append(far_canopy_material())
     world_and_light(sun_az=150, sun_el=14, haze=0.00045)
     hz = next(n for n in bpy.data.materials["haze"].node_tree.nodes if n.type == "PRINCIPLED_VOLUME")
-    for f, val in ((F_SWEEP0, 0.00045), (F_SWEEP1, 0.0001)):  # the air clears as the trees go
+    for f, val in ((F_SWEEP0, 0.00045), (F_SWEEP1, 0.00003)):  # the air clears as the trees go
         hz.inputs["Density"].default_value = val
         hz.inputs["Density"].keyframe_insert("default_value", frame=f)
+    # Over bare earth the sun has to carve the relief: dim the sky fill and strengthen the sun as the trees go.
+    bgn = next(n for n in scene.world.node_tree.nodes if n.type == "BACKGROUND" and abs(n.inputs["Strength"].default_value - 0.5) < 1e-6)
+    sund = bpy.data.objects["sun"].data
+    for f, bs_, se in ((150, 0.5, 7.5), (222, 0.06, 9.0)):
+        bgn.inputs["Strength"].default_value = bs_
+        bgn.inputs["Strength"].keyframe_insert("default_value", frame=f)
+        sund.energy = se
+        sund.keyframe_insert("energy", frame=f)
+    so_ = bpy.data.objects["sun"]  # and swing it round behind the camera so the mounds read as raised, not as pits
+    so_.keyframe_insert("rotation_euler", frame=150)
+    az, el = math.radians(190), math.radians(26)
+    d_ = Vector((math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el)))
+    so_.rotation_euler = (-d_).to_track_quat("-Z", "Y").to_euler()
+    so_.keyframe_insert("rotation_euler", frame=222)
 
     # Camera: just above the canopy looking out, pushing toward the clearing; then tilting down and
     # rising over the bare earth.
@@ -1454,7 +1469,7 @@ else:
         nt.links.new(sem.outputs[0], sadd.inputs[1])
         blk = node(nt, "ShaderNodeEmission", Strength=0.0)
         f1, f2 = nt.nodes.new("ShaderNodeValue"), nt.nodes.new("ShaderNodeValue")
-        for v_, keys in ((f1, [(1, 0), (231, 0), (262, 1)]), (f2, [(1, 0), (330, 0), (390, 1)])):
+        for v_, keys in ((f1, [(1, 0), (204, 0), (235, 1)]), (f2, [(1, 0), (306, 0), (366, 1)])):
             for f, val in keys:
                 v_.outputs[0].default_value = val
                 v_.outputs[0].keyframe_insert("default_value", frame=f)
@@ -1936,14 +1951,14 @@ else:
     elif CLIP == "reveal":
         world_and_light(sun_az=120, sun_el=22, haze=0.00006, energy=0.0, color=(1.0, 0.9, 0.78))  # low, raking
         sun = bpy.data.objects["sun"].data
-        for f, val in [(1, 0.0), (231, 0.0), (262, 4.5), (330, 6.0), (400, 7.0)]:
+        for f, val in [(1, 0.0), (204, 0.0), (235, 4.5), (306, 6.0), (376, 7.0)]:
             sun.energy = val
             sun.keyframe_insert("energy", frame=f)
         set_interp(sun, "LINEAR")
         wnt = scene.world.node_tree
         mixw = next(n for n in wnt.nodes if n.type == "MIX_SHADER")
         wv = wnt.nodes.new("ShaderNodeValue")
-        for f, val in [(1, 0.0), (231, 0.0), (300, 0.35), (400, 1.0)]:
+        for f, val in [(1, 0.0), (204, 0.0), (276, 0.35), (376, 1.0)]:
             wv.outputs[0].default_value = val
             wv.outputs[0].keyframe_insert("default_value", frame=f)
         set_interp(wnt, "LINEAR")
@@ -1956,7 +1971,7 @@ else:
         g_in = plan_mesh("plan_ground", H_ruin, H_day)
         g_in.data.materials.append(city_ground_material(reveal=True))
         sk = g_in.data.shape_keys.key_blocks["day"]
-        for f, val in [(1, 0.0), (348, 0.0), (400, 1.0)]:
+        for f, val in [(1, 0.0), (324, 0.0), (376, 1.0)]:
             sk.value = val
             sk.keyframe_insert("value", frame=f)
         g_out = grid_mesh("outer_ground", -2500, 2800, -2300, 2000, 8.0, hole=(GX0 + 16, GX0 + PW - 16, GY1 - PH + 16, GY1 - 16))
@@ -1965,7 +1980,7 @@ else:
         build_city_day()
         maize(FIELDS)
         for o in BUILDINGS + [bpy.data.objects["reservoir"], bpy.data.objects["maize"]]:
-            f0 = 352 if o.name == "pyr" else 348 + int(rng.uniform(0, 40))
+            f0 = 328 if o.name == "pyr" else 324 + int(rng.uniform(0, 40))
             o.scale = (1, 1, 0.001)
             o.keyframe_insert("scale", frame=f0)
             o.scale = (1, 1, 1)
@@ -1975,7 +1990,7 @@ else:
         allt = place_forest(ex0 - 300, ex1 + 300, ey0 - 300, ey1 + 300, 9.5)
         around = [t for t in allt if not in_city(t.pos.x, t.pos.y)]
         fo = instancer("forest", around, protos_coll)
-        for f, hid in ((1, True), (262, True), (263, False)):  # shown once its points have drained away
+        for f, hid in ((1, True), (235, True), (236, False)):  # shown once its points have drained away
             fo.hide_render = hid
             fo.keyframe_insert("hide_render", frame=f)
         ptrees = [t for t in allt if GX0 - 500 < t.pos.x < GX0 + PW + 500 and GY1 - PH - 500 < t.pos.y < GY1 + 500]
@@ -1994,7 +2009,7 @@ else:
         em = node(nt, "ShaderNodeEmission", Color=(0.82, 0.86, 0.9, 1))
         nt.links.new(math_node(nt, "ADD", 0.45, math_node(nt, "MULTIPLY", h.outputs["Fac"], 0.03)), em.inputs["Strength"])
         lv = nt.nodes.new("ShaderNodeValue")  # drain level (m above ground): the canopy empties top-down
-        for f, val in [(1, 60), (231, 60), (258, -1), (270, -3)]:
+        for f, val in [(1, 60), (204, 60), (231, -1), (243, -3)]:
             lv.outputs[0].default_value = val
             lv.outputs[0].keyframe_insert("default_value", frame=f)
         set_interp(nt, "LINEAR")
@@ -2007,8 +2022,8 @@ else:
         dso = point_cloud("dataset", cp, ch, np.zeros(len(cp)), m, [(1, 0.22), (LEN, 0.22)])
         for vis in ("visible_diffuse", "visible_glossy", "visible_transmission", "visible_volume_scatter", "visible_shadow"):
             setattr(dso, vis, False)  # seen by the camera only; lights nothing
-        cam_keys([(1, (-200, -300, 620), (40, -40, 0)), (231, (-100, -300, 520), (100, -40, 0)),
-                  (300, (-170, -250, 210), (70, -10, pz)), (348, (-110, -190, 140), (20, 0, pz)),
+        cam_keys([(1, (-200, -300, 620), (40, -40, 0)), (204, (-100, -300, 520), (100, -40, 0)),
+                  (276, (-170, -250, 210), (70, -10, pz)), (324, (-110, -190, 140), (20, 0, pz)),
                   (LEN, (-55, -95, 75), (0, 0, pz + 12))])  # oblique and descending over the relief
         cam_data.lens = 30
     elif CLIP == "city":
@@ -2029,7 +2044,8 @@ else:
         a = math.radians(-88)
         keys += [(210, (150 + 480 * math.cos(a), -110 + 480 * math.sin(a), 250), (150, -150, pz)),
                  (243, (230, -560, 150), (150, -330, pz)), (330, (170, -400, 90), (110, -260, pz)), (390, (150, -380, 80), (80, -250, pz)),
-                 (470, (170, -520, 170), (190, -900, pz)), (600, (260, -900, 420), (420, -3200, pz))]  # rise over forest to the horizon
+                 (500, (170, -520, 170), (190, -900, pz)), (630, (260, -900, 420), (420, -3200, pz)),  # rise over forest to the horizon
+                 (1080, (370, -1800, 420), (530, -4100, pz))]  # slow forward drift over unbroken forest
         cam_keys(keys)
         cam_data.lens = 28
     elif CLIP == "thumb":
