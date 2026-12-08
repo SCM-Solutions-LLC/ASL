@@ -1415,10 +1415,82 @@ else:
         nt.links.new(bs.outputs[0], out.inputs["Surface"])
         return m
 
-    M_PLASTER = pbr("plaster", (0.66, 0.62, 0.54), 0.85, 0.3, 0.15, 0.9)
-    M_RED = pbr("red_paint", (0.46, 0.14, 0.09), 0.75, 0.3, 0.1, 2.0)  # faded red
-    M_WASH = pbr("red_wash", (0.58, 0.34, 0.26), 0.85, 0.35, 0.15, 0.7)  # plaster with worn red paint
-    M_THATCH = pbr("thatch", (0.42, 0.33, 0.17), 0.95, 0.45, 0.6, 9.0)
+    def scanmap(nt, vec, tid, mp, data=False):
+        """One Poly Haven scan map, box-projected (the buildings have no UVs)."""
+        t = nt.nodes.new("ShaderNodeTexImage")
+        t.image = bpy.data.images.load(str(ASSETS / tid / f"{tid}_{mp}_2k.jpg"), check_existing=True)
+        if data:
+            t.image.colorspace_settings.name = "Non-Color"
+        t.projection = "BOX"
+        t.projection_blend = 0.3
+        nt.links.new(vec, t.inputs["Vector"])
+        return t.outputs["Color"]
+
+    def scan_mat(name, tid, size, tint=(1, 1, 1), bump=0.4, red=None, dirt=0.5):
+        """Lime plaster, thatch or wood from a scan: tinted, with noise-driven dirt and weathering and a little
+        crevice grime. red: (scan id, coverage) for worn, uneven red paint over the plaster."""
+        m, nt, out = new_mat(name)
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        vec = nt.nodes.new("ShaderNodeVectorMath")
+        vec.operation = "SCALE"
+        nt.links.new(tc.outputs["Object"], vec.inputs[0])
+        vec.inputs["Scale"].default_value = 1.0 / size
+        v = vec.outputs[0]
+        bs = node(nt, "ShaderNodeBsdfPrincipled")
+        col = nt.nodes.new("ShaderNodeMix")
+        col.data_type = "RGBA"
+        col.blend_type = "MULTIPLY"
+        col.inputs["Factor"].default_value = 1.0
+        nt.links.new(scanmap(nt, v, tid, "diff"), col.inputs["A"])
+        col.inputs["B"].default_value = (*tint, 1)
+        c = col.outputs["Result"]
+        if red:
+            rid, cover = red
+            vr = nt.nodes.new("ShaderNodeVectorMath")
+            vr.operation = "SCALE"
+            nt.links.new(tc.outputs["Object"], vr.inputs[0])
+            vr.inputs["Scale"].default_value = 1.0 / 1.6
+            nzr = node(nt, "ShaderNodeTexNoise", Scale=0.22, Detail=14.0, Roughness=0.72)
+            nt.links.new(tc.outputs["Object"], nzr.inputs["Vector"])
+            rr = nt.nodes.new("ShaderNodeMapRange")
+            thr = 0.5 + (0.5 - cover) * 0.4  # noise is ~N(0.5, 0.1): paint where it runs above thr
+            rr.inputs["From Min"].default_value = thr
+            rr.inputs["From Max"].default_value = thr + 0.03
+            nt.links.new(nzr.outputs["Fac"], rr.inputs["Value"])
+            rm = nt.nodes.new("ShaderNodeMix")
+            rm.data_type = "RGBA"
+            nt.links.new(rr.outputs[0], rm.inputs["Factor"])
+            nt.links.new(c, rm.inputs["A"])
+            nt.links.new(scanmap(nt, vr.outputs[0], rid, "diff"), rm.inputs["B"])
+            c = rm.outputs["Result"]
+        if dirt:
+            nz = node(nt, "ShaderNodeTexNoise", Scale=0.35, Detail=8.0, Roughness=0.6)
+            nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+            ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
+            ao.samples = 4
+            ao.inputs["Distance"].default_value = 1.2
+            dm = math_node(nt, "MAXIMUM", math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", nz.outputs["Fac"], 0.42), 2.2 * dirt),
+                           math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", 1.0, ao.outputs["AO"]), 0.8))
+            dmix = nt.nodes.new("ShaderNodeMix")
+            dmix.data_type = "RGBA"
+            dmix.blend_type = "MULTIPLY"
+            nt.links.new(math_node(nt, "MINIMUM", math_node(nt, "MAXIMUM", dm, 0.0), 0.75), dmix.inputs["Factor"])
+            nt.links.new(c, dmix.inputs["A"])
+            dmix.inputs["B"].default_value = (0.42, 0.36, 0.28, 1)
+            c = dmix.outputs["Result"]
+        nt.links.new(c, bs.inputs["Base Color"])
+        nt.links.new(scanmap(nt, v, tid, "rough", True), bs.inputs["Roughness"])
+        bp = node(nt, "ShaderNodeBump", Strength=bump, Distance=0.04)
+        nt.links.new(scanmap(nt, v, tid, "disp", True), bp.inputs["Height"])
+        nt.links.new(bp.outputs[0], bs.inputs["Normal"])
+        nt.links.new(bs.outputs[0], out.inputs["Surface"])
+        return m
+
+    M_PLASTER = scan_mat("plaster", "white_stucco", 2.5, (0.76, 0.7, 0.6), 0.45, dirt=0.8)
+    M_RED = scan_mat("red_paint", "white_stucco", 2.5, (0.76, 0.7, 0.6), 0.45, red=("red_plaster_weathered", 0.88), dirt=0.8)  # worn red trim
+    M_WASH = scan_mat("red_wash", "white_stucco", 3.0, (0.8, 0.7, 0.6), 0.45, red=("red_plaster_weathered", 0.5), dirt=0.8)  # plaster, patchy red paint
+    M_THATCH = scan_mat("thatch", "thatch_roof_angled", 1.6, (1.6, 1.3, 0.85), 1.2, dirt=0.25)
+    M_WOOD = scan_mat("wood", "bark_brown_01", 0.8, (0.7, 0.6, 0.5), 0.8, dirt=0.2)
     M_DARK = pbr("doorway", (0.02, 0.018, 0.015), 0.9)
     M_STONE = pbr("ruin_stone", (0.55, 0.53, 0.47), 0.9, 0.5, 0.6, 2.0)
     M_EARTH = pbr("earthwork", (0.38, 0.33, 0.24), 0.95, 0.3, 0.3, 1.0)
@@ -1454,17 +1526,37 @@ else:
         gb = node(nt, "ShaderNodeBump", Strength=0.35, Distance=0.1)
         nt.links.new(fine.outputs["Fac"], gb.inputs["Height"])
         nt.links.new(gb.outputs[0], grass.inputs["Normal"])
+        # plaza plaster: a cracked lime-plaster scan, weathered, with grass creeping in at the edges
         pl = node(nt, "ShaderNodeBsdfPrincipled", Roughness=0.85)
+        pv = nt.nodes.new("ShaderNodeVectorMath")
+        pv.operation = "SCALE"
+        nt.links.new(tc.outputs["Object"], pv.inputs[0])
+        pv.inputs["Scale"].default_value = 1.0 / 3.0
         pcol = nt.nodes.new("ShaderNodeMix")
         pcol.data_type = "RGBA"
-        pcol.inputs["A"].default_value = (0.5, 0.47, 0.4, 1)
-        pcol.inputs["B"].default_value = (0.64, 0.6, 0.52, 1)
-        nt.links.new(nz2.outputs["Fac"], pcol.inputs["Factor"])
-        nt.links.new(pcol.outputs["Result"], pl.inputs["Base Color"])
+        pcol.blend_type = "MULTIPLY"
+        nt.links.new(scanmap(nt, pv.outputs[0], "worn_cracked_plaster", "diff"), pcol.inputs["A"])
+        pcol.inputs["B"].default_value = (1.35, 1.25, 1.08, 1)
+        pcol.inputs["Factor"].default_value = 1.0
+        pdm = nt.nodes.new("ShaderNodeMix")
+        pdm.data_type = "RGBA"
+        pdm.blend_type = "MULTIPLY"
+        nt.links.new(math_node(nt, "MULTIPLY", math_node(nt, "MAXIMUM", math_node(nt, "SUBTRACT", nz2.outputs["Fac"], 0.45), 0.0), 1.6), pdm.inputs["Factor"])
+        nt.links.new(pcol.outputs["Result"], pdm.inputs["A"])
+        pdm.inputs["B"].default_value = (0.55, 0.48, 0.38, 1)
+        nt.links.new(pdm.outputs["Result"], pl.inputs["Base Color"])
+        nt.links.new(scanmap(nt, pv.outputs[0], "worn_cracked_plaster", "rough", True), pl.inputs["Roughness"])
+        pbp = node(nt, "ShaderNodeBump", Strength=0.6, Distance=0.03)
+        nt.links.new(scanmap(nt, pv.outputs[0], "worn_cracked_plaster", "disp", True), pbp.inputs["Height"])
+        nt.links.new(pbp.outputs[0], pl.inputs["Normal"])
         at = nt.nodes.new("ShaderNodeAttribute")
         at.attribute_name = "plaster"
+        edge = nt.nodes.new("ShaderNodeMapRange")  # ragged plaza edges: grass breaks through
+        edge.inputs["From Min"].default_value = 0.35
+        edge.inputs["From Max"].default_value = 0.75
+        nt.links.new(math_node(nt, "ADD", at.outputs["Fac"], math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", fine.outputs["Fac"], 0.5), 0.9)), edge.inputs["Value"])
         mx = nt.nodes.new("ShaderNodeMixShader")
-        nt.links.new(at.outputs["Fac"], mx.inputs[0])
+        nt.links.new(edge.outputs[0], mx.inputs[0])
         nt.links.new(grass.outputs[0], mx.inputs[1])
         nt.links.new(pl.outputs[0], mx.inputs[2])
         if not reveal:
@@ -1541,9 +1633,10 @@ else:
                 bv.width = bevel
                 bv.segments = 2
                 bv.limit_method = "ANGLE"
+                bv.harden_normals = False
             return o
 
-    MATS = [M_PLASTER, M_RED, M_THATCH, M_DARK, M_WASH]
+    MATS = [M_PLASTER, M_RED, M_THATCH, M_DARK, M_WASH, M_WOOD]
     OUTLINES = []  # polylines tracing the large pyramid, for the hook's glowing outline
 
     def stepped_pyramid(name, u, v, base, top, height, tiers, stairs=("e",), temple=True):
@@ -1556,9 +1649,13 @@ else:
             w0 = lerp(base, top, i / tiers)
             w1 = lerp(base, top, (i + 1) / tiers)
             za, zb = z0 + i * th, z0 + (i + 1) * th
-            wt = w1 + (w0 - w1) * 0.25
-            mb.frustum(x, y, za, w0, w0, zb - th * 0.2, wt, wt, mi=4)  # battered tier face
-            mb.box(x, y, zb - th * 0.2, wt, wt, th * 0.2, mi=4)  # vertical moulding
+            # talud-tablero: a sloping talud, then a vertical tablero panel framed by projecting mouldings
+            wt = w1 + (w0 - w1) * 0.3
+            zt_ = za + th * 0.42
+            mb.frustum(x, y, za, w0, w0, zt_, wt, wt, mi=4)  # talud
+            mb.box(x, y, zt_, wt + 0.5, wt + 0.5, th * 0.1, mi=0)  # lower frame
+            mb.box(x, y, zt_ + th * 0.1, wt - 0.15, wt - 0.15, th * 0.36, mi=1)  # recessed panel
+            mb.box(x, y, zt_ + th * 0.46, wt + 0.6, wt + 0.6, th * 0.12, mi=0)  # cornice
             corners.append((za, w0))
         corners.append((z0 + height, top))
         zt = z0 + height
@@ -1567,15 +1664,23 @@ else:
             sw = base * 0.24
             nsteps = tiers * 7
             run = (base - top) / 2 + 2.0
-            for k in range(nsteps):
+            ca_, sa_ = math.cos(ang), math.sin(ang)
+            for k in range(nsteps):  # one block per step: tread and riser
                 t0 = k / nsteps
                 r = top / 2 + run * (1 - t0)
-                mb.box(x + math.cos(ang) * r / 2, y + math.sin(ang) * r / 2, z0, r, sw, height * (t0 + 1 / nsteps), mi=0, ang=ang)
+                mb.box(x + ca_ * r / 2, y + sa_ * r / 2, z0, r, sw, height * (t0 + 1 / nsteps), mi=0, ang=ang)
+                for side in (-1, 1):  # alfardas: the raised balustrades either side of the stair
+                    ox, oy = -sa_ * side * (sw / 2 + 0.55), ca_ * side * (sw / 2 + 0.55)
+                    mb.box(x + ca_ * r / 2 + ox, y + sa_ * r / 2 + oy, z0, r, 1.1, height * (t0 + 1 / nsteps) + 0.45, mi=4, ang=ang)
         if temple:
             tw, td = top * 0.82, top * 0.62
             mb.box(x, y, zt, tw + 0.6, td + 0.6, 0.6)
             mb.box(x, y, zt + 0.6, tw, td, 3.4, mi=1)
-            mb.box(x + tw / 2 + 0.01, y, zt + 0.6, 0.3, td * 0.3, 2.2, mi=3)  # doorway, facing the stair (east)
+            for dy_ in (-td * 0.28, 0.0, td * 0.28):  # three doorways facing the stair (east), with jambs and lintel
+                mb.box(x + tw / 2 + 0.01, y + dy_, zt + 0.6, 0.3, 1.3, 2.3, mi=3)
+                for j in (-0.8, 0.8):
+                    mb.box(x + tw / 2 + 0.12, y + dy_ + j, zt + 0.6, 0.35, 0.3, 2.5, mi=0)
+                mb.box(x + tw / 2 + 0.12, y + dy_, zt + 2.9, 0.4, 1.9, 0.35, mi=5)  # wooden lintel
             mb.box(x, y, zt + 4.0, tw + 0.5, td + 0.5, 0.5)
             mb.frustum(x, y, zt + 4.5, td * 0.8, tw * 0.25, zt + 7.8, td * 0.55, tw * 0.15, mi=1, ang=math.pi / 2)  # roof comb
             corners.append((zt + 4.5, max(tw, td)))
@@ -1584,7 +1689,7 @@ else:
                 OUTLINES.append([(x - w / 2, y - w / 2, z), (x + w / 2, y - w / 2, z), (x + w / 2, y + w / 2, z), (x - w / 2, y + w / 2, z), (x - w / 2, y - w / 2, z)])
             for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
                 OUTLINES.append([(x + sx * w / 2, y + sy * w / 2, z) for z, w in corners[: tiers + 1]])
-        return mb.obj(name, MATS, bevel=0.12)
+        return mb.obj(name, MATS, bevel=0.03)
 
     BUILDINGS = []
 
@@ -1598,7 +1703,7 @@ else:
             mb.frustum(x + ox, y + oy, z, L_, W_, z + 3.2, L_ - 1.4, W_ - 1.4, ang=a_)
             mb.box(x + ox, y + oy, z + 3.2, L_ - 4, W_ - 4.5, 2.8, ang=a_)
             mb.box(x + ox, y + oy, z + 6.0, L_ - 3.6, W_ - 4.1, 0.5, mi=1, ang=a_)
-        BUILDINGS.append(mb.obj("court", MATS, bevel=0.08))
+        BUILDINGS.append(mb.obj("court", MATS, bevel=0.03))
         BUILDINGS.append(stepped_pyramid("egpyr", 1272, 312, 22.0, 7.0, 12.0, 4, stairs=("e", "n", "w", "s"), temple=False))
         # E-group: the long platform east of the radial pyramid, with three small temples
         x, y = px2w(1374, 330)
@@ -1608,7 +1713,7 @@ else:
         for dy in (-20, 0, 20):
             mb.box(x, y + dy, z0 + 3.5, 6, 10 if dy == 0 else 8, 3.0, mi=1)
             mb.box(x, y + dy, z0 + 6.5, 6.5, 10.5 if dy == 0 else 8.5, 0.4)
-        BUILDINGS.append(mb.obj("egplat", MATS, bevel=0.1))
+        BUILDINGS.append(mb.obj("egplat", MATS, bevel=0.03))
         # ballcourt: two parallel north-south mounds with sloping benches
         x, y = px2w(917, 568)
         z0 = grid_sample(H_day, x, y) - 0.3
@@ -1618,7 +1723,7 @@ else:
             mb.frustum(cx, y, z0, 9, 30, z0 + 1.2, 8, 29.5)
             mb.frustum(cx + side * 1.5, y, z0 + 1.2, 6, 29.5, z0 + 4.2, 4.2, 28)
             mb.box(cx + side * 2.2, y, z0 + 4.2, 3.6, 12, 2.6, mi=1)
-        BUILDINGS.append(mb.obj("ball", MATS, bevel=0.1))
+        BUILDINGS.append(mb.obj("ball", MATS, bevel=0.03))
         # dam across the stream, with the reservoir behind it (north)
         x, y = px2w(396, 560)
         z0 = grid_sample(H_day, x, y)
@@ -1639,6 +1744,11 @@ else:
             mb.box(x, y, z, ln, wd, 2.2, ang=ang)
             mb.box(x + nx * wd * 0.501, y + ny * wd * 0.501, z, 0.9, 0.05, 1.7, mi=3, ang=ang)
             mb.roof(x, y, z + 2.2, ln + 1.1, wd + 1.1, 2.7, mi=2, ang=ang)
+            mb.roof(x, y, z + 2.05, ln + 1.25, wd + 1.25, 0.35, mi=2, ang=ang)  # thick thatch eave
+            ca_, sa_ = math.cos(ang), math.sin(ang)
+            for sx_, sy_ in ((-1, -1), (1, -1), (1, 1), (-1, 1)):  # wooden posts at the eave corners
+                lx, ly = sx_ * (ln / 2 + 0.4), sy_ * (wd / 2 + 0.4)
+                mb.box(x + lx * ca_ - ly * sa_, y + lx * sa_ + ly * ca_, z, 0.16, 0.16, 2.2, mi=5, ang=ang)
 
         def rng_bldg(x, y, z, ang, ln, wd):
             nx, ny = math.cos(ang + math.pi / 2), math.sin(ang + math.pi / 2)
@@ -1677,7 +1787,7 @@ else:
                     if hl < 2.5:
                         continue
                     house(x + ca * t * ln, y + sa * t * ln, zt, ang, hl, min(wd - 2.0, 4.5))
-        BUILDINGS.append(mb.obj("houses", MATS))
+        BUILDINGS.append(mb.obj("houses", MATS, bevel=0.03))
 
     def maize(fields):
         """Maize as instanced plants (a stalk, strap leaves and a tassel), in rows."""
@@ -1911,6 +2021,10 @@ else:
                 p0, p1, p2, p3 = (Vector(keys[max(i - 1, 0)][c]), Vector(keys[i][c]), Vector(keys[i + 1][c]), Vector(keys[min(i + 2, len(keys) - 1)][c]))
                 res.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
             key_cam(cam, f, res[0], res[1])
+            cam_data.dof.focus_distance = (res[1] - res[0]).length
+            cam_data.dof.keyframe_insert("focus_distance", frame=f)
+        cam_data.dof.use_dof = True
+        cam_data.dof.aperture_fstop = 2.8  # slight: only close foreground softens
 
     pz = grid_sample(H_day, 0, 0)  # the foot of the large pyramid
     if CLIP == "hook":
@@ -2042,7 +2156,7 @@ else:
                   (LEN, (-55, -95, 75), (0, 0, pz + 12))])  # oblique and descending over the relief
         cam_data.lens = 30
     elif CLIP == "city":
-        world_and_light(sun_az=135, sun_el=36, haze=0.00007, energy=7.0, color=(1.0, 0.95, 0.86), sky_cols=((0.92, 0.94, 0.95), (0.3, 0.5, 0.86)))
+        world_and_light(sun_az=135, sun_el=24, haze=0.00008, energy=8.5, color=(1.0, 0.84, 0.64), sky_cols=((1.0, 0.86, 0.7), (0.34, 0.5, 0.82)), haze_col=(1.0, 0.9, 0.78))
         bx, by = px2w(917, 568)
         dx, dy = px2w(396, 560)
         ex_, ey_ = px2w(1320, 322)
