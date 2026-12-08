@@ -1558,12 +1558,12 @@ else:
         nt.links.new(cr.outputs["Color"], gtint.inputs["B"])
         gtint.inputs["A"].default_value = (0.9, 0.85, 0.6, 1)
         gtint.inputs["Factor"].default_value = 0.0
-        gt.inputs["B"].default_value = (0.95, 1.05, 0.72, 1)
+        gt.inputs["B"].default_value = (0.82, 1.02, 0.6, 1)
         wa = nt.nodes.new("ShaderNodeAttribute")
         wa.attribute_name = "worn"
         wr = nt.nodes.new("ShaderNodeMapRange")
-        wr.inputs["From Min"].default_value = 0.5
-        wr.inputs["From Max"].default_value = 0.75
+        wr.inputs["From Min"].default_value = 0.68
+        wr.inputs["From Max"].default_value = 0.88
         nt.links.new(math_node(nt, "ADD", wa.outputs["Fac"], math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", nz2.outputs["Fac"], 0.5), 0.8)), wr.inputs["Value"])
         ge = nt.nodes.new("ShaderNodeMix")
         ge.data_type = "RGBA"
@@ -1804,11 +1804,20 @@ else:
         x, y = px2w(917, 568)
         z0 = grid_sample(H_day, x, y) - 0.3
         mb = MB()
+        L = 30.0
+        mb.box(x, y, z0 - 0.1, 9.0, L + 6, 0.25)  # plastered alley floor, end zones open
         for side in (-1, 1):
-            cx = x + side * 9.5
-            mb.frustum(cx, y, z0, 9, 30, z0 + 1.2, 8, 29.5)
-            mb.frustum(cx + side * 1.5, y, z0 + 1.2, 6, 29.5, z0 + 4.2, 4.2, 28)
-            mb.box(cx + side * 2.2, y, z0 + 4.2, 3.6, 12, 2.6, mi=1)
+            # each range: low base, a sloped plastered bench facing the alley, a vertical wall, then a building
+            mb.box(x + side * 10.5, y, z0 - 0.2, 12.0, L, 1.1)  # base platform
+            mb.frustum(x + side * 6.2, y, z0 + 0.9, 3.4, L, z0 + 2.7, 0.6, L)  # sloped bench (alley side)
+            mb.box(x + side * 6.0, y, z0 + 0.9, 0.5, L, 0.25, mi=1)  # thin red band along the bench foot
+            mb.box(x + side * 10.0, y, z0 + 0.9, 6.0, L, 4.0)  # vertical wall behind the bench
+            mb.box(x + side * 10.0, y, z0 + 4.9, 6.4, L + 0.4, 0.35)  # wall top moulding
+            mb.box(x + side * 10.6, y, z0 + 5.25, 4.2, L - 8, 2.5)  # low building on top
+            mb.box(x + side * 10.6, y, z0 + 7.5, 4.45, L - 7.7, 0.22, mi=1)  # thin red band under the roof
+            mb.box(x + side * 10.6, y, z0 + 7.72, 4.9, L - 7.2, 0.4)  # plaster roof slab
+            for k in range(4):  # doorways facing the alley
+                mb.box(x + side * (10.6 - 2.11), y + (k - 1.5) * 5.0, z0 + 5.25, 0.06, 1.2, 1.9, mi=3)
         BUILDINGS.append(mb.obj("ball", MATS, bevel=0.03))
         # dam across the stream, with the reservoir behind it (north)
         x, y = px2w(396, 560)
@@ -1918,6 +1927,16 @@ else:
             vs += [(bx_ - px_, by_ - py_, 0), (bx_ + px_, by_ + py_, 0), (bx_ + lean * math.cos(a), by_ + lean * math.sin(a), h)]
             fs.append((k, k + 1, k + 2))
         me.from_pydata(vs, [], fs)
+        rme = bpy.data.meshes.new("rosette")  # a low broad-leaved ground-cover plant
+        rv, rf = [], []
+        for i in range(7):
+            a = i * 0.9 + rs.uniform(-0.2, 0.2)
+            L_, W_ = rs.uniform(0.18, 0.3), rs.uniform(0.05, 0.08)
+            ca, sa = math.cos(a), math.sin(a)
+            k = len(rv)
+            rv += [(0, 0, 0.02), (ca * L_ * 0.5 - sa * W_, sa * L_ * 0.5 + ca * W_, 0.07), (ca * L_, sa * L_, 0.05), (ca * L_ * 0.5 + sa * W_, sa * L_ * 0.5 - ca * W_, 0.07)]
+            rf.append((k, k + 1, k + 2, k + 3))
+        rme.from_pydata(rv, [], rf)
         gm_, gnt, gout = new_mat("grass_blades")
         oi = gnt.nodes.new("ShaderNodeObjectInfo")
         gr = gnt.nodes.new("ShaderNodeValToRGB")
@@ -1929,22 +1948,31 @@ else:
         gbs.inputs["Subsurface Weight"].default_value = 0.0
         gnt.links.new(gbs.outputs[0], gout.inputs["Surface"])
         me.materials.append(gm_)
-        cl = bpy.data.objects.new("clump", me)
+        rm_, rnt, rout = new_mat("groundcover")
+        rbs = node(rnt, "ShaderNodeBsdfPrincipled", Roughness=0.55)
+        roi = rnt.nodes.new("ShaderNodeObjectInfo")
+        rr_ = rnt.nodes.new("ShaderNodeValToRGB")
+        rr_.color_ramp.elements[0].color, rr_.color_ramp.elements[1].color = (0.03, 0.09, 0.02, 1), (0.12, 0.2, 0.05, 1)
+        rnt.links.new(roi.outputs["Random"], rr_.inputs["Fac"])
+        rnt.links.new(rr_.outputs["Color"], rbs.inputs["Base Color"])
+        rnt.links.new(rbs.outputs[0], rout.inputs["Surface"])
+        rme.materials.append(rm_)
         cc = bpy.data.collections.new("clump_protos")
-        cc.objects.link(cl)
+        cc.objects.link(bpy.data.objects.new("clump_a", me))
+        cc.objects.link(bpy.data.objects.new("clump_b", rme))
         items = []
-        n_try = 700000
+        n_try = 1300000
         xs = rs.uniform(GX0, GX0 + GW * GS, n_try)
         ys = rs.uniform(GY1 - GH * GS, GY1, n_try)
         for x, y in zip(xs, ys):
             gi, gj = int((x - GX0) / GS), int((GY1 - y) / GS)
             if not (0 <= gi < GW and 0 <= gj < GH) or PLASTER[gj, gi] > 0.12 or not in_city(x, y):
                 continue
-            if WORN[gj, gi] > 0.55 and rs.random() < 0.85:
+            if WORN[gj, gi] > 0.75 and rs.random() < 0.85:
                 continue
             t = Tree()
             t.pos = Vector((x, y, grid_sample(H_day, x, y) - 0.03))
-            t.tid, t.rot = 0, rs.uniform(0, 6.3)
+            t.tid, t.rot = (1 if rs.random() < 0.35 else 0), rs.uniform(0, 6.3)
             k = rs.uniform(0.7, 1.5)
             t.scl = (k, k, k * rs.uniform(0.8, 1.2))
             items.append(t)
