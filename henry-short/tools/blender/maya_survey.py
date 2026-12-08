@@ -174,9 +174,10 @@ def new_mat(name):
 
 # ---------------------------------------------------------------- the sweep (through)
 # u: position along SWEEP_AXIS; the front moves +u, and what it has passed is stripped.
-SWEEP_AXIS = Vector((1, 0, 0))
-F_SWEEP0, F_SWEEP1 = 114, 222
-U0, U1 = -95.0, 470.0
+# Through now fades the whole canopy at once (axis 0): "Passed" is simply how far the fade has run.
+SWEEP_AXIS = Vector((0, 0, 0))
+F_SWEEP0, F_SWEEP1 = 130, 200
+U0, U1 = -10.0, 34.0
 
 
 def front_at(f):
@@ -421,7 +422,7 @@ def instancer(name, items, coll, sweep=False):
         sub = ng.nodes.new("ShaderNodeMath")
         sub.operation = "SUBTRACT"
         ng.links.new(fv.outputs[0], sub.inputs[0])
-        ng.links.new(sep.outputs["X"], sub.inputs[1])
+        sub.inputs[1].default_value = 0.0  # global fade, no position term
         ng.links.new(sub.outputs[0], gone.inputs["A"])
         gone.inputs["B"].default_value = 26.0
         dele = ng.nodes.new("GeometryNodeDeleteGeometry")
@@ -521,8 +522,8 @@ def ground_material():
     nt.links.new(nm.outputs[0], bs.inputs["Normal"])
     shader = bs.outputs[0]
     if CLIP == "through":
-        # Bare-earth hillshade: matte grey, revealed where the sweep has passed.
-        hs = node(nt, "ShaderNodeBsdfDiffuse", Color=(0.2, 0.2, 0.2, 1), Roughness=1.0)
+        # The ground darkens as the canopy fades, so the point cloud dominates.
+        hs = node(nt, "ShaderNodeEmission", Color=(0.0, 0.0, 0.0, 1), Strength=0.0)
         sw = sweep_node(nt)
         mr = nt.nodes.new("ShaderNodeMapRange")
         mr.interpolation_type = "SMOOTHSTEP"
@@ -612,13 +613,20 @@ def point_material(through_cloud=False):
         flare = math_node(nt, "EXPONENT", math_node(nt, "DIVIDE", math_node(nt, "MULTIPLY", age, -1.0), 5.0))
         strength = math_node(nt, "ADD", math_node(nt, "MULTIPLY", flare, 14.0), 2.2)
         nt.links.new(strength, em.inputs["Strength"])
-        if CLIP == "through":
-            sw = sweep_node(nt)
-            ground = math_node(nt, "LESS_THAN", h.outputs["Fac"], 1.2)
-            limit = math_node(nt, "ADD", 4.0, math_node(nt, "MULTIPLY", ground, 30.0))  # floor returns linger
-            nt.links.new(math_node(nt, "LESS_THAN", sw.outputs["Passed"], limit), mix.inputs[0])
-        else:
-            mix.inputs[0].default_value = 1.0
+        mix.inputs[0].default_value = 1.0
+        if CLIP == "through":  # at the end the cloud settles to the grey of the dataset (the reveal's opening)
+            g = nt.nodes.new("ShaderNodeValue")
+            for f, val in ((1, 0.0), (222, 0.0), (LEN, 1.0)):
+                g.outputs[0].default_value = val
+                g.outputs[0].keyframe_insert("default_value", frame=f)
+            set_interp(nt, "LINEAR")
+            gm_ = nt.nodes.new("ShaderNodeMix")
+            gm_.data_type = "RGBA"
+            nt.links.new(g.outputs[0], gm_.inputs["Factor"])
+            nt.links.new(ramp.outputs["Color"], gm_.inputs[6])
+            gm_.inputs[7].default_value = (0.82, 0.86, 0.9, 1)
+            nt.links.new(gm_.outputs[2], em.inputs["Color"])
+            nt.links.new(math_node(nt, "MULTIPLY", strength, math_node(nt, "SUBTRACT", 1.0, math_node(nt, "MULTIPLY", g.outputs[0], 0.55))), em.inputs["Strength"])
     nt.links.new(tr.outputs[0], mix.inputs[1])
     nt.links.new(em.outputs[0], mix.inputs[2])
     nt.links.new(mix.outputs[0], out.inputs["Surface"])
@@ -1095,25 +1103,24 @@ elif CLIP == "through":
     coarse.data.materials.append(gm)
     fc = grid_mesh("far_canopy", -6000, 6000, -4000, 9000, 30.0, z_off=22.0, hole=(-405, 405, -245, 505))
     fc.data.materials.append(far_canopy_material())
-    world_and_light(sun_az=150, sun_el=14, haze=0.00045)
+    world_and_light(sun_az=150, sun_el=12, haze=0.00045, energy=7.0, color=(1.0, 0.66, 0.42),
+                    sky_cols=((1.0, 0.74, 0.52), (0.42, 0.52, 0.75)), haze_col=(1.0, 0.86, 0.72))
     hz = next(n for n in bpy.data.materials["haze"].node_tree.nodes if n.type == "PRINCIPLED_VOLUME")
-    for f, val in ((F_SWEEP0, 0.00045), (F_SWEEP1, 0.00003)):  # the air clears as the trees go
+    for f, val in ((150, 0.00045), (205, 0.00002)):  # the air clears as the canopy fades
         hz.inputs["Density"].default_value = val
         hz.inputs["Density"].keyframe_insert("default_value", frame=f)
-    # Over bare earth the sun has to carve the relief: dim the sky fill and strengthen the sun as the trees go.
-    bgn = next(n for n in scene.world.node_tree.nodes if n.type == "BACKGROUND" and abs(n.inputs["Strength"].default_value - 0.5) < 1e-6)
+    # As the leaves go the daylight goes too: the scene becomes the dataset, glowing points in the dark.
+    wnt_ = scene.world.node_tree
     sund = bpy.data.objects["sun"].data
-    for f, bs_, se in ((150, 0.5, 7.5), (222, 0.06, 9.0)):
-        bgn.inputs["Strength"].default_value = bs_
-        bgn.inputs["Strength"].keyframe_insert("default_value", frame=f)
-        sund.energy = se
+    bgs = [n for n in wnt_.nodes if n.type == "BACKGROUND"]
+    for f, k in ((150, 1.0), (215, 0.0)):
+        for n in bgs:
+            base = n.get("base", n.inputs["Strength"].default_value)
+            n["base"] = base
+            n.inputs["Strength"].default_value = base * max(k, 0.004)
+            n.inputs["Strength"].keyframe_insert("default_value", frame=f)
+        sund.energy = 7.0 * k
         sund.keyframe_insert("energy", frame=f)
-    so_ = bpy.data.objects["sun"]  # and swing it round behind the camera so the mounds read as raised, not as pits
-    so_.keyframe_insert("rotation_euler", frame=150)
-    az, el = math.radians(190), math.radians(26)
-    d_ = Vector((math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el)))
-    so_.rotation_euler = (-d_).to_track_quat("-Z", "Y").to_euler()
-    so_.keyframe_insert("rotation_euler", frame=222)
 
     # Camera: just above the canopy looking out, pushing toward the clearing; then tilting down and
     # rising over the bare earth.
@@ -1121,8 +1128,8 @@ elif CLIP == "through":
     poses = [(1, Vector((2, -38, gz + 34)), Vector((8, 40, gz + 6))),
              (84, Vector((4, -22, gz + 30)), Vector((7, 34, gz))),
              (125, Vector((4, -20, gz + 33)), Vector((8, 34, gz - 2))),
-             (190, Vector((0, -30, gz + 52)), Vector((10, 40, gz - 2))),
-             (LEN, Vector((34, -52, gz + 38)), Vector((4, 52, gz - 2)))]  # drifting across, raking over the relief
+             (190, Vector((6, -6, gz + 44)), Vector((12, 60, gz))),  # slow drift over the canopy
+             (LEN, Vector((-90, -190, gz + 240)), Vector((20, 80, gz)))]  # rise to a high oblique over the cloud
     for f in range(1, LEN + 1):
         for (fa, pa, ta), (fb, pb, tb) in zip(poses, poses[1:]):
             if fa <= f <= fb:
@@ -1131,7 +1138,7 @@ elif CLIP == "through":
 
     # Scanner high above and to the left, sweeping across the view; returns accumulate.
     S0 = Vector((-260, 120, gz + 420))
-    F_BEAM_END = 130
+    F_BEAM_END = 200
     K = 5
     bms = beams(K, beam_m, 0.035)
     pts, hs, births = [], [], []
@@ -1168,23 +1175,31 @@ elif CLIP == "through":
     for b in bms:
         set_interp(b, "CONSTANT")
     log("returns", len(pts), "ground", sum(1 for h in hs if h < 1.2))
-    point_cloud("returns", pts, hs, births, pt_m, [(1, 0.06), (LEN, 0.08)])
+    point_cloud("returns", pts, hs, births, pt_m, [(1, 0.06), (190, 0.08), (LEN, 0.2)])
 
-    # The trees as points, lit as the front passes them: samples of each nearby tree's surfaces.
-    cp, ch = [], []
+    # The dataset builds up: points of every tree's surfaces and of the ground, born across the scan
+    # (nearest first), so by ~6.5 s the cloud carries the picture.
+    cp, ch, cb = [], [], []
     for t in trees:
-        if not (-110 < t.pos.x < 170 and -70 < t.pos.y < 210):
-            continue
+        near = -110 < t.pos.x < 170 and -70 < t.pos.y < 210
         tc = PROTO_TRIS[t.tid]
-        loc = tc[nrng.integers(0, len(tc), 1400)]
+        loc = tc[nrng.integers(0, len(tc), 900 if near else 260)]
         M = np.array(t.M, np.float32)
         wpos = loc @ M[:3, :3].T + M[:3, 3]
         cp.append(wpos)
         ch.append(wpos[:, 2] - t.pos.z)
-    cp = np.concatenate(cp)
-    ch = np.concatenate(ch)
+        d = math.hypot(t.pos.x - 8, t.pos.y - 30)
+        cb.append(100 + 85 * min(d / 520, 1) * 0.7 + nrng.uniform(0, 85 * 0.3, len(wpos)))
+    gx, gy = np.meshgrid(np.arange(-420, 420, 1.6), np.arange(-260, 520, 1.6))
+    gx = gx.ravel() + nrng.uniform(-0.8, 0.8, gx.size)
+    gy = gy.ravel() + nrng.uniform(-0.8, 0.8, gy.size)
+    gzs = np.array([ground_z(x, y) for x, y in zip(gx, gy)], np.float32)
+    cp.append(np.stack([gx, gy, gzs + 0.1], 1).astype(np.float32))
+    ch.append(np.zeros(gx.size, np.float32))
+    cb.append(110 + 80 * np.minimum(np.hypot(gx - 8, gy - 30) / 520, 1) * 0.7 + nrng.uniform(0, 24, gx.size))
+    cp, ch, cb = np.concatenate(cp), np.concatenate(ch), np.concatenate(cb)
     log("tree cloud", len(cp))
-    point_cloud("tree_cloud", cp, ch, np.zeros(len(cp)), point_material(through_cloud=True), [(1, 0.05), (LEN, 0.05)])
+    point_cloud("tree_cloud", cp, ch, cb, point_material(), [(1, 0.05), (190, 0.06), (LEN, 0.2)])
 
 # ================================================================= the city (hook, reveal, city, named, thumb)
 else:

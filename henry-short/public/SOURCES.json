@@ -557,5 +557,23 @@
     "licence": "own-work",
     "ship": true,
     "note": "Contact sheet: four frames each of public/3d/maya-flight.mp4 and public/3d/maya-through.mp4, for review. Same sources and licences."
+  },
+  "public/3d/maya-hook.mp4": {
+    "source": "Own work: rendered with Blender 5.3 (Cycles, Metal GPU) by tools/blender/maya_survey.py. Terrain, aircraft, laser and buildings are procedural. Trees and shrubs are CC0 Poly Haven models (polyhaven.com), fetched by tools/blender/fetch_assets.sh: island_tree_01, island_tree_02 and island_tree_03 (Rob Tuytel, Rico Cilliers), tree_small_02 and shrub_02 (Rico Cilliers); ground texture forest_leaves_02 and sky kloofendal_misty_morning_puresky (Poly Haven, CC0). The city's layout follows Figure 4 of Auld-Thomas L., Canuto M.A., Morlet A.S., et al. (2024), Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (CC BY 4.0), via public/img/maya-city-valeriana/fig4-core-clean.jpg: building footprints traced from its raised shapes, the large pyramid, ballcourt, E-group and dam placed at its features.",
+    "licence": "own-work",
+    "ship": true,
+    "note": "Dawn over the forest; the large pyramid today as a wooded mound with stone showing, a faint outline of the pyramid traced over it. 540 frames. 3D illustration (A6): heights, building forms, paint, houses, fields and the reconstruction itself are illustrative, not survey results; noted here and in the post description, not on screen. Derived from a CC BY 4.0 figure, so the figure credit goes in every caption and description. Blender is GPL; the GPL covers the program, not the images it renders (blender.org/about/license). Poly Haven assets are CC0: no credit required, given anyway. 1080x1920, 30 fps, no text in frame."
+  },
+  "public/3d/maya-thumb-v.png": {
+    "source": "Own work: rendered with Blender 5.3 (Cycles, Metal GPU) by tools/blender/maya_survey.py. Terrain, aircraft, laser and buildings are procedural. Trees and shrubs are CC0 Poly Haven models (polyhaven.com), fetched by tools/blender/fetch_assets.sh: island_tree_01, island_tree_02 and island_tree_03 (Rob Tuytel, Rico Cilliers), tree_small_02 and shrub_02 (Rico Cilliers); ground texture forest_leaves_02 and sky kloofendal_misty_morning_puresky (Poly Haven, CC0). The city's layout follows Figure 4 of Auld-Thomas L., Canuto M.A., Morlet A.S., et al. (2024), Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (CC BY 4.0), via public/img/maya-city-valeriana/fig4-core-clean.jpg: building footprints traced from its raised shapes, the large pyramid, ballcourt, E-group and dam placed at its features.",
+    "licence": "own-work",
+    "ship": true,
+    "note": "Thumbnail still, 2160x3840: the reconstructed large pyramid at golden hour, top of frame left clear for a headline. 3D illustration (A6): heights, building forms, paint, houses, fields and the reconstruction itself are illustrative, not survey results; noted here and in the post description, not on screen. Derived from a CC BY 4.0 figure, so the figure credit goes in every caption and description."
+  },
+  "public/3d/maya-thumb-h.png": {
+    "source": "Own work: rendered with Blender 5.3 (Cycles, Metal GPU) by tools/blender/maya_survey.py. Terrain, aircraft, laser and buildings are procedural. Trees and shrubs are CC0 Poly Haven models (polyhaven.com), fetched by tools/blender/fetch_assets.sh: island_tree_01, island_tree_02 and island_tree_03 (Rob Tuytel, Rico Cilliers), tree_small_02 and shrub_02 (Rico Cilliers); ground texture forest_leaves_02 and sky kloofendal_misty_morning_puresky (Poly Haven, CC0). The city's layout follows Figure 4 of Auld-Thomas L., Canuto M.A., Morlet A.S., et al. (2024), Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (CC BY 4.0), via public/img/maya-city-valeriana/fig4-core-clean.jpg: building footprints traced from its raised shapes, the large pyramid, ballcourt, E-group and dam placed at its features.",
+    "licence": "own-work",
+    "ship": true,
+    "note": "Thumbnail still, 2560x1440: the same scene framed wide. 3D illustration (A6): heights, building forms, paint, houses, fields and the reconstruction itself are illustrative, not survey results; noted here and in the post description, not on screen. Derived from a CC BY 4.0 figure, so the figure credit goes in every caption and description."
   }
 }
