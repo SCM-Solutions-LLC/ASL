@@ -1,19 +1,15 @@
-Scientists had no idea this city existed. Pyramids, plazas, a ballcourt, all swallowed by forest.
-And as of 2024, the man who found it had never set foot there.
-He found it after clicking through to around page sixteen of a Google search.
-So how do you find a city without ever going there?
-This is Campeche, in Mexico. In forest like this, one archaeologist says, you can walk right past really large ruins without seeing them.
-But in 2013, an aircraft crossed it, firing a laser down into the trees.
-It wasn't looking for ruins. It was mapping the forest, for an environmental project.
-Some of that laser light slips through the leaves and bounces off the ground beneath, so the data also holds the shape of the land. And it was made freely available, online.
-Years later, Luke Auld-Thomas, a PhD student at Tulane University, came across it.
-He processed it the way archaeologists do, and under the trees, he and his colleagues found thousands of buildings.
-One survey block sat right on top of a city that scientists did not know existed.
-Plazas. Temple pyramids. A ballcourt. A reservoir, made by damming a seasonal stream. And dense houses linking it all together.
-Of the six areas the team compared, only the giant Maya city of Calakmul was more densely packed.
-They named it Valeriana, after a freshwater lagoon nearby.
-Count every structure the team mapped, and you get six thousand seven hundred and sixty-four. But that's the whole survey. Valeriana's block alone holds one thousand seven hundred and thirty-two.
-And this city wasn't deep in the wilderness. In Auld-Thomas's words, it was "right next to the area's only highway, near a town where people have been actively farming among the ruins for years."
+In 2024, scientists revealed a lost Maya city that none of them had ever set foot in.
+Not one known photo of it existed.
+Yet they had mapped its pyramids, its plazas, even its ballcourt.
+So how do you map a city you have never seen?
+It lies under forest in Campeche, Mexico.
+In 2013, an aircraft crossed that forest, firing a laser down into the trees. It wasn't looking for ruins. It was mapping the forest, for an environmental project.
+But some of that laser light slips through the leaves and bounces off the ground beneath. And the data was made freely available, online.
+Later, a PhD student named Luke Auld-Thomas came across it, around page sixteen of a Google search.
+He processed it the way archaeologists do. And under the trees was a city that scientists did not know existed.
+Temple pyramids. A ballcourt. A reservoir, made by damming a seasonal stream. And what looks like a group of buildings in a style that usually points to a founding before the year 150.
+They named it Valeriana.
+And it wasn't deep in the wilderness. In Auld-Thomas's words, it was "right next to the area's only highway, near a town where people have been actively farming among the ruins for years."
 So how many more cities are still hiding under the trees?
 ---
 SOURCES (for approval — every claim in the script, with the source behind it)
@@ -25,9 +21,9 @@ or Valeriana (read every script/*.txt on 2026-12-07: altar stone, Great Red
 Spot, deepest hole, sunlight, Cleopatra, moai, Betelgeuse, cells, Uranus,
 Saturn, Voyager, Roman concrete, dancing plague, six wives, scale of the Sun).
 B2: the top-result version is "student finds Maya city on Google". This short
-keeps that hook (Saawan's calendar) and adds what the top results skip: why
-nobody saw it (lidar made for forest monitoring), and the correction that the
-much-quoted 6,764 is the whole survey's count, not the city's (A4).
+keeps that (Saawan's calendar) but leads with what those skip: as of 2024 no
+scientist had been there and no photo was known, and why nobody saw it (lidar
+made for forest monitoring, beside a highway).
 
 Sources, read 2026-12-07:
 - PAPER: Auld-Thomas, L., Canuto, M.A., Velázquez Morlet, A., Estrada-Belli, F.,
@@ -52,222 +48,118 @@ Sources, read 2026-12-07:
   ground returns (items 4, 6) where NOAA could not be opened from the cloud.
 - NOAA: NOAA National Ocean Service, "What is lidar?" (last updated
   23 Sep 2026), oceanservice.noaa.gov/facts/lidar.html
-A2 note: BBC and TULANE are used only for Auld-Thomas's own words and his
-status as a student (both are interviews/press material, not the source of any
+A2 note: BBC and TULANE are used only for Auld-Thomas's own words, his status
+as a student, and the researchers' own statement to the BBC that no-one had
+been there and no pictures were known (both are interviews/press material, not the source of any
 scientific claim). Every scientific claim rests on PAPER.
 
-REVISION 2 (2026-12-08, after Saawan's review): new hook (items 1, 1a, 2),
-livelier wording in items 4, 6, 11, 13, new closing question (item 15).
+REVISION 4 (2026-12-08, owner: shorter, built on the most interesting facts;
+counts and density comparison cut; one place name only, Campeche, Mexico).
 
-1. "Scientists had no idea this city existed. Pyramids, plazas, a ballcourt,
-   all swallowed by forest." and "He found it after clicking through to around
-   page sixteen of a Google search." (REVISION 3 hook.)
-   "Scientists had no idea": PAPER, "a major urban area that was previously
-   unknown to the scientific community". "Pyramids, plazas, a ballcourt":
-   PAPER, Valeriana has enclosed plazas, temple pyramids and a ballcourt.
-   "Swallowed by forest": PAPER, the survey is in forested central Campeche;
-   BBC: the city "disappeared under jungle canopy".
+1. "In 2024, scientists revealed a lost Maya city that none of them had ever
+   set foot in. Not one known photo of it existed."
+   PAPER, published in Antiquity October 2024: "a major urban area that was
+   previously unknown to the scientific community"; "no field validation of the
+   analysis presented here has yet taken place". BBC (29 Oct 2024): "There are
+   no known pictures of the lost city because 'no-one has ever been there', the
+   researchers say". Past tense and dated to 2024 (G3); no claim is made about
+   later visits or photos. "Lost": unknown to science; local people farmed
+   among the ruins (item 9), which the short says.
+
+2. "Yet they had mapped its pyramids, its plazas, even its ballcourt."
+   PAPER: Valeriana has "multiple enclosed plazas ...; temple pyramids; a
+   ballcourt"; Figures 3 and 4 map them.
+
+3. "So how do you map a city you have never seen?" A question; "you" is the
+   scientists of item 1 (BBC: "no-one has ever been there", the researchers
+   say). It does not say nobody had seen the ruins: local people farmed among
+   them (item 11). Answered by items 5 to 7.
+
+4. "It lies under forest in Campeche, Mexico."
+   PAPER title and Figure 1; Figure 4 is framed by imagery labelled "Forest";
+   lidar documents landscapes "even under dense forest cover".
+
+5. "In 2013, an aircraft crossed that forest, firing a laser down into the
+   trees. It wasn't looking for ruins. It was mapping the forest, for an
+   environmental project."
+   PAPER: "airborne lidar data collected in 2013"; collected "as part of a
+   forest monitoring project called Alianza M-REDD+ ... spearheaded by the
+   Nature Conservancy, Mexico"; "remote sensing conducted for
+   non-archaeological purposes". "An aircraft": PAPER says only "airborne".
+   One sensor (Riegl LMS-Q780), hence "a laser".
+
+6. "But some of that laser light slips through the leaves and bounces off the
+   ground beneath. And the data was made freely available, online."
+   FERNANDEZ-DIAZ: laser energy "must propagate through gaps in the
+   vegetation, hit the ground and return to the sensor". PAPER: "real ground
+   points in the lidar point cloud"; "made freely available by Alianza M-REDD+
+   (Walker 2015)". "Online": BBC, found "when one archaeologist browsed data
+   on the internet". On screen: "Through gaps / in the leaves", "FREE ONLINE".
+   WOODWELL (the dataset's processor, woodwellclimate.org/lidar-data-maya-ruins-discovery/):
+   a "low-flying plane"; the data uploaded "to a website for public use".
+
+7. "Later, a PhD student named Luke Auld-Thomas came across it, around
+   page sixteen of a Google search."
    BBC: "'I was on something like page 16 of Google search and found a laser
-   survey done by a Mexican organisation for environmental monitoring,' explains
-   Luke Auld-Thomas, a PhD student at Tulane university". TULANE: research "led
-   by Tulane University anthropology doctoral student Luke Auld-Thomas".
-   "Around page sixteen" keeps his "something like page 16" (A3: not the exact
-   page). What he found on that page was the dataset; the city was found in it
-   (item 8). The hook says he found the city "after" reaching that page, which
-   is true as stated (A4); "how" (lidar) is held back until item 4 (G1).
-   "He": Auld-Thomas, named in item 7; BBC credits the find to him ("he saw
-   what others had missed").
-   "Temple pyramids": PAPER, Valeriana's larger precinct has "temple pyramids".
-   "Lost": PAPER, "a major urban area that was previously unknown to the
-   scientific community".
-   Note: TULANE also lists him as an instructor at Northern Arizona University,
-   and PAPER gives both affiliations; in Oct 2024 he was a doctoral student.
+   survey done by a Mexican organisation for environmental monitoring,'
+   explains Luke Auld-Thomas, a PhD student at Tulane university". "Around"
+   keeps his "something like" (A3). "It" is the data. "Later": after
+   the 2013 survey and its release (Walker 2015); no source dates the search,
+   so no interval is given. TULANE: "doctoral student Luke Auld-Thomas".
 
-1a. "And as of 2024, the man who found it had never set foot there."
-   BBC (29 Oct 2024): there are no known pictures of the city because "no-one
-   has ever been there", the researchers say; Auld-Thomas: "I've got to go to
-   Valeriana at some point. It's so close to the road, how could you not?"
-   Dated "as of 2024" because that is when it was said; no later visit is
-   claimed either way.
-
-2. "So how do you find a city without ever going there?"
-   A question; no claim. Answered by items 4 to 8 (lidar, data online).
-
-3. "This is Campeche, in Mexico. In forest like this, one archaeologist says,
-   you can walk right past really large ruins without seeing them."
-   GRAHAM (archaeologist Elizabeth Graham, speaking of forested Maya regions in
-   general): "On the ground you can walk right past some really large structures,
-   sometimes because you can't see them because of the thickness of the
-   vegetation." Attributed to one archaeologist and to "forest like this", not
-   to Campeche specifically. Campeche: PAPER title; BBC "southeastern state of
-   Campeche". PAPER: lidar documents landscapes "even under dense forest cover".
-
-4. "But in 2013, an aircraft crossed it, firing a laser down into the
-   trees."
-   PAPER: "airborne lidar data collected in 2013"; "collected in 2013 by the
-   Mexican firm CartoData using a Riegl LMS-Q780 sensor". NOAA: lidar "uses light
-   in the form of a pulsed laser"; "Airplanes and helicopters are the most
-   commonly used platforms". "An aircraft": PAPER says only "airborne", so the
-   script does not say plane or helicopter (first A7 pass). "Over it" = over
-   that forest (the survey areas in Campeche). The visual shows one aircraft;
-   the survey had several transects and blocks.
-
-5. "It wasn't looking for ruins. It was mapping the forest, for an environmental
-   project."
-   PAPER: collected "as part of a forest monitoring project called Alianza
-   M-REDD+ (Reducing Emissions from Deforestation and Degradation in Mexico),
-   spearheaded by the Nature Conservancy, Mexico"; "remote sensing conducted for
-   non-archaeological purposes". BBC quote: "for environmental monitoring".
-
-6. (Revision 3: now "Some of that laser light slips through the leaves and
-   bounces off the ground beneath"; "pulses" dropped because NOAA and
-   FERNANDEZ-DIAZ could not be opened by the checker. PAPER and GRAHAM back
-   "laser".) Was: "Some of those pulses slip through the leaves and bounce off the ground
-   beneath, so the data also holds the shape of the land. And it was made
-   freely available, online."
-   FERNANDEZ-DIAZ: laser energy "must propagate through gaps in the vegetation,
-   hit the ground and return" (fourth A7 pass read it in full).
-   NOAA: each return is a point in a "point cloud"; point clouds are used to make
-   "digital elevation models, canopy models". PAPER, Analytical methods: the
-   archaeologists worked from the dataset's "digital terrain models" and the
-   "real ground points in the lidar point cloud". GRAHAM: lidar "just gives you
-   images of the ground surface" under the jungle. PAPER: lidar documents
-   landscapes "even under dense forest cover" and records "real ground points".
-   No mechanism ("gaps") is claimed (first A7 pass); "some" pulses only.
-   "Made freely available, online": PAPER, "processed by the Woods Hole Research Center
-   (WHRC) and made freely available by Alianza M-REDD+ (Walker 2015)"; "some
-   environmental lidar datasets have been made freely available to the public".
-   "Online": BBC, found "when one archaeologist browsed data on the internet",
-   via a Google search (item 7). On screen: "FREE ONLINE".
-
-7. "Years later, Luke Auld-Thomas, a PhD student at Tulane University, came
-   across it." (His BBC quote, item 1, is no longer read out: owner's cut,
-   revision 3; it still sources "around page sixteen".) "Years
-   later": data 2013; paper received by Antiquity 24 Aug 2023 (PAPER). No exact
-   year for the search is given anywhere read, so the script gives none.
-   Student status: item 1. No photo of him is used (C4); only his quoted words.
-
-8. "He processed it the way archaeologists do, and under the trees, he and his
-   colleagues found thousands of buildings."
+8. "He processed it the way archaeologists do. And under the trees was a city
+   that scientists did not know existed."
    BBC: "when Mr Auld-Thomas processed the data with methods used by
-   archaeologists, he saw what others had missed". PAPER: the original terrain
-   models had "truncated" large mounds; the team reprocessed them and mapped
-   features by hand; Table 1, 6,764 structures across the survey, so
-   "thousands of buildings" (first A7 pass: "covered in buildings" overstated
-   it, since Block 3 is sparse). BBC: "In total, Mr Auld-Thomas and Prof Canuto
-   surveyed three different sites ... They found 6,764 buildings"; the paper has
-   eight authors, hence "he and his colleagues" (third A7 pass). BBC credits the
-   processing to Auld-Thomas.
+   archaeologists, he saw what others had missed". PAPER: "Block 2 directly
+   overlies the epicentre of a major urban area that was previously unknown to
+   the scientific community."
 
-9. "One survey block sat right on top of a city that scientists did not know
-   existed."
-   PAPER: "Block 2 directly overlies the epicentre of a major urban area that was
-   previously unknown to the scientific community." TULANE (Auld-Thomas): "The
-   government never knew about it; the scientific community never knew about
-   it." BBC: local people "may have suspected there were ruins", which is why the
-   line says "scientists", not "anyone".
+9. "Temple pyramids. A ballcourt. A reservoir, made by damming a seasonal
+   stream. And what looks like a group of buildings in a style that usually
+   points to a founding before the year 150."
+   PAPER: "temple pyramids; a ballcourt; a reservoir formed by damming an
+   arroyo (a seasonal watercourse); and a probable E-Group assemblage, an
+   architectural arrangement that generally indicates a founding date prior to
+   AD 150 (Freidel et al. 2017)". "What looks like" = "probable"; "usually" =
+   "generally". Figure 4 labels "E-Group", "Ballcourt", "Dam".
 
-10. "Plazas. Temple pyramids. A ballcourt. A reservoir, made by damming a seasonal
-    stream. And dense houses linking it all together."
-    PAPER: "The larger of Valeriana's two monumental precincts has all the
-    hallmarks of a Classic Maya political capital: multiple enclosed plazas
-    connected by a broad causeway; temple pyramids; a ballcourt; a reservoir
-    formed by damming an arroyo (a seasonal watercourse); and a probable E-Group
-    assemblage". "Settlement and agricultural infrastructure completely fill the
-    16.6km2 survey area." Figure 4 labels "Houses" across the block.
-    PAPER: Valeriana's two hubs are "linked by continuous dense settlement and
-    landscape engineering". BBC: "linked by dense houses and causeways" (the
-    plural causeways is BBC's alone; PAPER names one "broad causeway", so the
-    script leaves causeways out, fourth A7 pass). PAPER, Figure 4:
-    "Houses" labelled across the site core. (Third A7 pass: the earlier "houses
-    filling every corner of the block" overstated it; PAPER says settlement and
-    agricultural infrastructure fill the block.)
+10. "They named it Valeriana."
+   PAPER: "This city, which we call Valeriana ... after an adjacent freshwater
+   lagoon".
 
-11. "Of the six areas the team compared, only the giant Maya city of Calakmul
-    was more densely packed."
-    "More densely packed" = higher settlement density (structures per km²).
-    PAPER, Figure 7 ("Comparison of settlement density between six areas in
-    central Campeche") and text: "Block 2 (range: 0–426strs/km2) displays a
-    density gradient only surpassed by the behemoth site of Calakmul (range:
-    0–770strs/km2)". BBC: "second in density only to Calakmul, thought to be the
-    largest Maya site". "Giant" for PAPER's "behemoth" (G4 context: Calakmul is
-    the best-known great city of the region).
+11. "And it wasn't deep in the wilderness. In Auld-Thomas's words, it was
+   "right next to the area's only highway, near a town where people have been
+   actively farming among the ruins for years.""
+   TULANE, Auld-Thomas: "We also found a large city with pyramids right next to
+   the area's only highway, near a town where people have been actively farming
+   among the ruins for years." Verbatim from "right" to "years" (A5). PAPER,
+   Figure 3: Block 2 beside Highway (CAM 269) and Dos Lagunas.
 
-12. "They named it Valeriana, after a freshwater lagoon nearby."
-    PAPER: "This city, which we call Valeriana ... after an adjacent freshwater
-    lagoon".
-
-13. "Count every structure the team mapped, and you get six thousand seven
-    hundred and sixty-four. But that's the whole survey. Valeriana's block
-    alone holds one thousand seven hundred and thirty-two."
-    PAPER: structures were mapped by hand by the team (Analytical methods).
-    PAPER, Table 1: Total 122.37 km², 6,764 structures; Block 2 (Valeriana's
-    block) 16.66 km², 1,732 structures. "With a total of 6764 structures (strs)
-    in the entire dataset". BBC: "In total ... surveyed three different sites ...
-    They found 6,764 buildings". Block 2 is "Valeriana's block" (PAPER: "Block
-    2 directly overlies the epicentre" of the city). The line no longer claims
-    that other reports got it wrong (third A7 pass: no such report was cited).
-    Note: Valeriana continues past the block's edge (PAPER: "likely continues at
-    least 5km north"), so 1,732 is not the city's full count either; the script
-    gives no count for the city.
-
-14. "And this city wasn't deep in the wilderness. In Auld-Thomas's words, it was
-    "right next to the area's only highway, near a town where people have been
-    actively farming among the ruins for years.""
-    TULANE, Auld-Thomas: "We also found a large city with pyramids right next to
-    the area's only highway, near a town where people have been actively farming
-    among the ruins for years." Verbatim from "right" to "years" (A5). PAPER,
-    Figure 3: Block 2 beside Highway CAM-269 and the village of Dos Lagunas. BBC:
-    "just 15 minutes hike from a major road near Xpujil".
-
-15. "So how many more cities are still hiding under the trees?"
-    An open question (E2). It presumes nothing false: TULANE, Auld-Thomas, "no,
-    we have not found everything, and yes, there's a lot more to be
-    discovered"; BBC, his work "suggests there are many sites out there that
-    archaeologists have no idea about".
+12. "So how many more cities are still hiding under the trees?"
+   An open question (E2). TULANE, Auld-Thomas: "no, we have not found
+   everything, and yes, there's a lot more to be discovered".
 
 On screen only (A6):
-- Figures from PAPER (CC BY 4.0, "figure by authors"): Figure 1 (survey map),
-  Figure 3 (Block 2 with highway and Dos Lagunas), Figure 4 (Valeriana site core,
-  with the authors' own labels: Houses, Dam, Ballcourt, E-Group, Terraces).
-  Credited in every caption: "Lidar: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0".
-  "Site core" names the whole precinct area of Figure 4 (from its caption),
-  not one building. "Whole survey (122 km²)" is the area PAPER analysed; a
-  fourth Alianza block in Yucatán (about 174 km²) is outside it.
-  Our leader labels point only at features the authors labelled. Images are
-  enlarged by plain resampling.
-- Real footage (revision 3, owner's choice over low-poly 3D), none of it filmed
-  at Valeriana, each clip labelled on screen with where it was filmed. Files,
-  authors and licences: kit_src/maya-city-valeriana-footage/LICENCES.md.
-  Opening: forest at dawn, Petén, Guatemala (Gun, CC BY 3.0), labelled "FOREST
-  FOOTAGE: GUATEMALA"; a scan line wipes it to PAPER Figure 4, tagged "THE REAL
-  LASER SCAN" (the authors' lidar-derived relief image of Valeriana's core).
-  "Never set foot there" and page 16: a drone over the Mopan River, Belize
-  (Benedict Kim, CC BY 4.0), labelled "DRONE FOOTAGE: BELIZE".
-  Item 3: aerial of a temple top in the canopy and a cleared plaza, from the
-  same Petén film, tagged "KNOWN RUINS, GUATEMALA" (an excavated, known site;
-  not named, because the Commons title and the pictures may not match).
-  Closing question: Amazon canopy (NASA Goddard, public domain), labelled
-  "FOREST FOOTAGE: AMAZON".
-- Feature tour on PAPER Figure 4: rings on the authors' own labels with tags
-  "SITE CORE", "BALLCOURT", "DAM: A RESERVOIR" (PAPER: "a reservoir formed by
-  damming an arroyo"; Figure 4 labels "Dam") and "HOUSES".
-- City reveal on PAPER Figure 3: a drawn green layer over Block 2 wipes away to
-  the authors' lidar with their outlined structures.
-- Laser-scan beats (items 4 to 7) only: a 3D diorama drawn for the short (an
-  illustration, not to scale; said in the post description, not on screen, per
-  A6): forest over low hills, an aircraft firing a laser, the trees stripped
-  away in a sweep to show the ground. The layout is not Valeriana's.
-- A small pager chip "page 16" over the river footage: his "something like page 16".
-- Revision 3 (owner): no credit lines on screen; the lidar credit (CC BY 4.0)
-  and map credit go in every caption and description instead.
-- Count beat (3D): one small block per structure, 6,764 in all, in six groups
-  sized by Table 1 (Block 1 744, Block 2 1,732, Block 3 667, Transect 1 1,937,
-  Transect 2 1,038, Transect 3 646); Block 2 lights up as Valeriana's block.
-  Group shapes and spacing are illustrative, not the survey's geography.
-- Density beat: bars from PAPER Figure 7 / text, maximum densities in
-  structures per km² (the top of each kernel-density range in PAPER's text):
-  Calakmul 770, Block 2 (Valeriana) 426, Becan 264, Block 1 195, Oxpemul 149,
-  Block 3 84. These are the six areas of Figure 7.
-- Globe: Natural Earth 1:110m outlines (public domain), Mexico highlighted, a
-  dot at Campeche.
+- PAPER Figures 3 and 4 (CC BY 4.0, figures by the authors), enlarged by plain
+  resampling and laid flat as the ground of a 3D scene so the camera can fly
+  over them at an angle; the images themselves are not altered and nothing is
+  raised into relief. Rings and tags point only at features the authors label
+  (E-Group, Ballcourt, Dam, Highway). Headline "Founded / before AD 150?"
+  carries the paper's "generally indicates" as a question. Credited in every caption.
+- Closing question only: one stand-in forest picture (NASA Goddard aerial of
+  Amazon canopy, public domain, a single frame with a slow zoom), labelled on screen
+  "NOT THE CITY. NO KNOWN FOOTAGE OF IT (2024)" (owner, revision 4:
+  no other place names on screen; where it was filmed is in every caption).
+  BBC, Oct 2024: "no known pictures of the lost city"; dated, not absolute.
+- Laser beat: a 3D diorama drawn for the short (an illustration, not to scale;
+  said in the post description, not on screen, per A6).
+- A pager chip "page 16": his "something like page 16".
+- The opening shows PAPER Figure 4 with no tag (the hook holds back "how");
+  the tag "THE REAL LASER SCAN" comes with item 8, over Figure 3; "VALERIANA"
+  over Figure 4 with item 10; "VALERIANA'S CORE" on Figure 3's core.
+- Short title (metadata): "The lost Maya city its discoverers had never set
+  foot in". INAH Boletín 676 (30 Oct 2024, inah.gob.mx): staff were still
+  arranging a first field reconnaissance.
+- Globe snippet: Natural Earth outlines (public domain), Mexico highlighted,
+  label "Campeche / Mexico".
+- No credit lines on screen (owner, revision 3).

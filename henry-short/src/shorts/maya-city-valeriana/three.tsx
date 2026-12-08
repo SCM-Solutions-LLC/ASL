@@ -1,7 +1,7 @@
-import React, { useLayoutEffect, useMemo, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useThree } from "@react-three/fiber";
 import { ThreeCanvas } from "@remotion/three";
-import { random } from "remotion";
+import { continueRender, delayRender, random } from "remotion";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
@@ -661,3 +661,55 @@ export const CountScene: React.FC<{ W: number; H: number; pos: V3; look: V3; fov
     <Blocks fill={fill} split={split} />
   </ThreeCanvas>
 );
+
+// ---------------------------------------------------------------- a real figure laid flat, flown over
+
+// One of the paper's lidar figures as the ground of a 3D scene: the image is unaltered and stays flat
+// (nothing is raised into relief); only the camera moves, low and at an angle. Image point (nx, ny)
+// sits at reliefPoint(nx, ny, ar). Rings lie on the ground around the features being named.
+export const RELIEF_W = 200;
+export const reliefPoint = (nx: number, ny: number, ar: number, y = 0): V3 => [(nx - 0.5) * RELIEF_W, y, (ny - 0.5) * (RELIEF_W / ar)];
+export type ReliefRing = { nx: number; ny: number; r: number; o: number };
+
+const useTexture = (src: string) => {
+  const [tex, setTex] = useState<THREE.Texture | null>(null);
+  const [handle] = useState(() => delayRender(`texture ${src}`));
+  useEffect(() => {
+    new THREE.TextureLoader().load(src, (t) => {
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 16;
+      t.minFilter = THREE.LinearMipmapLinearFilter;
+      setTex(t);
+      continueRender(handle);
+    });
+  }, [src, handle]);
+  return tex;
+};
+
+export const Relief: React.FC<{ W: number; H: number; src: string; ar: number; pos: V3; look: V3; fov?: number; dim?: number; rings?: ReliefRing[] }> = ({ W, H, src, ar, pos, look, fov = 50, dim = 0, rings = [] }) => {
+  const tex = useTexture(src);
+  const b = 1 - dim;
+  return (
+    <ThreeCanvas width={W} height={H} dpr={1} style={{ position: "absolute", inset: 0, background: "linear-gradient(#aebbb0, #c6cfc2 45%, #c6cfc2)" }}>
+      <Rig pos={pos} look={look} fov={fov} />
+      <fog attach="fog" args={["#c6cfc2", 120, 620]} />
+      {/* plain dark-green ground around the figure, fading into haze at the horizon */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.2, 0]}>
+        <planeGeometry args={[4000, 4000]} />
+        <meshBasicMaterial color="#1d3324" />
+      </mesh>
+      {tex ? (
+        <mesh rotation={[-Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[RELIEF_W, RELIEF_W / ar]} />
+          <meshBasicMaterial map={tex} color={new THREE.Color(b, b, b)} />
+        </mesh>
+      ) : null}
+      {rings.map((r, i) => (
+        <mesh key={i} position={reliefPoint(r.nx, r.ny, ar, 0.15)} rotation={[-Math.PI / 2, 0, 0]}>
+          <ringGeometry args={[r.r, r.r + 0.55, 64]} />
+          <meshBasicMaterial color="#F9D23C" transparent opacity={r.o} fog={false} />
+        </mesh>
+      ))}
+    </ThreeCanvas>
+  );
+};

@@ -528,28 +528,10 @@
     "ship": true,
     "note": "Read of script/maya-city-valeriana.txt. Qwen3-TTS is Apache-2.0 per its model card. Reference voice is synthetic, not a real person."
   },
-  "public/video/maya-city-valeriana/dawn-forest.mp4": {
-    "source": "Cut from 'The Lost City of Maya - \"El Mirador\" in Guatemala' by Gun (vimeo.com/gun3301), Wikimedia Commons; first shot (forest at dawn, Petén, Guatemala). Details in kit_src/maya-city-valeriana-footage/LICENCES.md (licences read on the Wikimedia Commons file pages, 2026-12-08).",
-    "licence": "cc-by-3.0",
-    "ship": true,
-    "note": "Hook opening. First 1.0 s, slowed 2.5x with motion-interpolated frames (ffmpeg minterpolate), cropped to the right of frame in the vertical cut. Labelled on screen 'FOREST FOOTAGE: GUATEMALA'; credit in every caption. Not Valeriana."
-  },
-  "public/video/maya-city-valeriana/ruins-aerial.mp4": {
-    "source": "Cut from the same Commons file by Gun (vimeo.com/gun3301): temple top in the canopy, then a cleared plaza, Petén, Guatemala. Details in kit_src/maya-city-valeriana-footage/LICENCES.md (licences read on the Wikimedia Commons file pages, 2026-12-08).",
-    "licence": "cc-by-3.0",
-    "ship": true,
-    "note": "'Walk right past really large ruins' line. Slowed 1.68x with motion-interpolated frames. Tagged on screen 'KNOWN RUINS, GUATEMALA'; never captioned as El Mirador or as Valeriana. Credit in every caption."
-  },
-  "public/video/maya-city-valeriana/river-forest.mp4": {
-    "source": "Cut from 'May 2017 Bullet Tree Falls aerial 1' by Benedict Kim, Esoteric Vision Photography, Wikimedia Commons (Mopan River, Bullet Tree Falls, Belize, 2017-05-27). Details in kit_src/maya-city-valeriana-footage/LICENCES.md (licences read on the Wikimedia Commons file pages, 2026-12-08).",
-    "licence": "cc-by-4.0",
-    "ship": true,
-    "note": "'Never set foot there' / page 16 lines. Uses only the part after the people on the riverbank have left frame; slowed 1.32x with motion-interpolated frames, brightened. Labelled on screen 'DRONE FOOTAGE: BELIZE'; credit in every caption."
-  },
-  "public/video/maya-city-valeriana/canopy.mp4": {
-    "source": "Cut from NASA Goddard Space Flight Center aerial footage of Brazilian Amazon canopy, Wikimedia Commons. Details in kit_src/maya-city-valeriana-footage/LICENCES.md (licences read on the Wikimedia Commons file pages, 2026-12-08).",
+  "public/img/maya-city-valeriana/canopy-still.jpg": {
+    "source": "One frame of NASA Goddard Space Flight Center aerial footage of Brazilian Amazon canopy, Wikimedia Commons. Details in kit_src/maya-city-valeriana-footage/LICENCES.md (canopy-aerial-amazon.mp4; licence read on the Commons file page, 2026-12-08).",
     "licence": "public-domain",
     "ship": true,
-    "note": "Closing question. 59.94 fps source played at half speed (no invented frames). Labelled on screen 'FOREST FOOTAGE: AMAZON'; NASA credited in every caption; no endorsement implied."
+    "note": "Closing question, as a still with a slow zoom (the moving clip was shaky). Labelled on screen 'NOT THE CITY. NO KNOWN FOOTAGE OF IT (2024)'; NASA and the Amazon location are named in every caption; no endorsement implied."
   }
 }

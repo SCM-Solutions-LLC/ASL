@@ -22,55 +22,58 @@ In `out-thumb/maya-city-valeriana/`:
 - `cover-1080x1920.png` (TikTok/Reels/Shorts cover): "A LOST CITY / HID IN DATA… / ON ~PAGE 16 / OF A GOOGLE SEARCH?" over the paper's lidar of Valeriana's block, with a pager stopped on 16.
 - `youtube-1280x720.jpg`: same words, left-aligned. Neither names the city, the count or how it was done (held back).
 
-## Structure and visuals (revision 3, 2:01)
+## Structure and visuals (revision 4, 1:27)
 
-Hook: "Scientists had no idea this city existed. Pyramids, plazas, a ballcourt, all swallowed by forest. And as of 2024, the man who found it had never set foot there. He found it after clicking through to around page sixteen of a Google search." The repeated BBC quote is cut. No credit lines on screen; credits are in every caption below.
+Owner's brief: shorter, built on what makes the place interesting, more movement, one place name.
 
-Real footage replaces the low-poly 3D everywhere except the laser scan and the count. None of the footage is Valeriana (nobody has filmed it), so each clip says where it was filmed.
+Hook: "In 2024, scientists revealed a lost Maya city that none of them had ever set foot in. Not one known photo of it existed. Yet they had mapped its pyramids, its plazas, even its ballcourt. So how do you map a city you have never seen?"
 
-1. Hook (0–7.5 s): real forest at dawn ("FOREST FOOTAGE: GUATEMALA"); on "this city" a scan line wipes it to the paper's real lidar of Valeriana's core ("THE REAL LASER SCAN"), and the camera pushes over it.
-2. 7.5–16.5 s: a drone glides up a forest river ("DRONE FOOTAGE: BELIZE"); the page pager stops on 16.
-3. Globe (real borders) turns to Mexico, "Campeche / Mexico".
-4. Real aerial of a temple top in the canopy, then a cleared plaza ("KNOWN RUINS, GUATEMALA") for "walk right past really large ruins".
-5. 3D (kept): the survey aircraft and its laser; the trees strip away to the shape of the land; "FREE ONLINE"; name plate.
-6. Real Figure 3: a green layer wipes off Block 2 to show the authors' mapped buildings.
-7. Real Figure 10: "Block 2 / a city unknown to scientists".
-8. Real Figure 4, feature by feature with rings: "SITE CORE", "BALLCOURT", "DAM: A RESERVOIR", "HOUSES".
-9. Density bars (Figure 7 peaks).
-10. Real Figure 10: "VALERIANA".
-11. 3D count: 6,764 blocks in six groups; "VALERIANA'S BLOCK: 1,732".
-12. Real Figure 3: "Highway / CAM-269", "VALERIANA'S CORE".
-13. Close: real canopy ("FOREST FOOTAGE: AMAZON"), card "How many more cities are still hiding?", then the follow card (not voiced).
+The paper's real lidar images are laid flat as the ground of a 3D scene and the camera flies low over them (images unaltered). Places named: Campeche, Mexico, and Valeriana only.
+
+1. Hook (0–17 s): low 3D flight over the real scan of the city's core, no tag (the "how" is held back).
+2. Globe snippet (3.5 s): "Campeche / Mexico", label held the whole time.
+3. 3D illustration: the survey aircraft and its laser; trees peel away; "FREE ONLINE".
+4. High over the real survey block, dimmed: name plate, then the page pager stops on 16.
+5. "He processed it": the picture brightens and the camera dives to the city; "THE REAL LASER SCAN".
+6. Feature flight on the real scan, a ring on each: "SITE CORE", "BALLCOURT", "DAM: A RESERVOIR", "E-GROUP" ("Founded / before AD 150?").
+7. Pull out: "VALERIANA".
+8. Flight from the core across the block to the highway: "Highway / CAM 269".
+9. Close: a steady forest still (label "NOT THE CITY. NO KNOWN FOOTAGE OF IT (2024)"), card "How many more cities are still hiding?", follow card (not voiced).
+
+Cut from v3: the structure counts, the density comparison, the Calakmul comparison, all footage from other countries and their labels.
+
+## Title
+
+The lost Maya city its discoverers had never set foot in
 
 ## Captions
 
 ### TikTok
 
 ```
-A PhD student was "on something like page 16 of Google search" when he found the data that hid a lost Maya city 🌳🔦
-The laser survey was made in 2013 to monitor a forest in Campeche, Mexico. Reprocessed by archaeologists, it showed a city scientists didn't know existed, now called Valeriana. And the famous 6,764 structures? That's the whole survey, not the city.
-How many more lost cities do you think are still hiding under the trees?
-Source: Auld-Thomas et al. 2024, Antiquity (open access). Footage: Gun (vimeo.com/gun3301), CC BY 3.0; Benedict Kim / Esoteric Vision Photography, CC BY 4.0; NASA Goddard. Lidar: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0. Forest footage is from Guatemala, Belize and the Amazon, not Valeriana. Synthetic narration.
+In 2024 scientists revealed a lost Maya city none of them had ever set foot in. Not one known photo existed 🌳
+It was mapped from the air: a 2013 laser survey made to monitor a forest in Campeche, Mexico, found years later by a PhD student "on something like page 16 of Google search". They named it Valeriana.
+How many more cities do you think are still hiding under the trees?
+Source: Auld-Thomas et al. 2024, Antiquity (open access). Lidar images: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0. Closing forest picture is NASA footage of the Amazon, not the city. Synthetic narration.
 #maya #archaeology #lidar #history #mexico
 ```
 
 ### YouTube Shorts
 
-Title: A Lost Maya City Was Found Around Page 16 of a Google Search
+Title: Scientists Mapped a Lost Maya City They Had Never Set Foot In
 
 Description:
 ```
-In 2013 an aircraft scanned the forests of Campeche, Mexico, with lidar for a forest-monitoring project. Years later, Tulane PhD student Luke Auld-Thomas came across the data "on something like page 16 of Google search". Reprocessed the way archaeologists do, it showed thousands of buildings and a city that scientists did not know existed: Valeriana, with plazas, temple pyramids, a ballcourt and a reservoir. One correction to the headlines: the 6,764 structures counted are for the whole 122 km² survey; Valeriana's block has 1,732.
+In 2024, archaeologists announced Valeriana, a Maya city in Campeche, Mexico, that none of them had visited and that had no known photo. It was found in lidar data collected in 2013 for a forest-monitoring project and left freely available online, where Tulane PhD student Luke Auld-Thomas came across it "on something like page 16 of Google search".
 
-How many more lost cities do you think are still hiding under the trees?
+How many more cities do you think are still hiding under the trees?
 
 Sources:
-- Auld-Thomas et al. 2024, "Running out of empty space: environmental lidar and the crowded ancient landscape of Campeche, Mexico", Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (open access, CC BY 4.0; figures used on screen)
-- BBC News, 29 Oct 2024 (his "page 16" quote)
+- Auld-Thomas et al. 2024, "Running out of empty space: environmental lidar and the crowded ancient landscape of Campeche, Mexico", Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (open access, CC BY 4.0; lidar figures shown, enlarged and viewed at an angle)
+- BBC News, 29 Oct 2024 (his "page 16" quote; "no-one has ever been there")
 - Tulane University news, 29 Oct 2024 (his highway quote)
-- The Naked Scientists, 1 Nov 2024 (Elizabeth Graham interview)
-Footage (none of it filmed at Valeriana): forest at dawn and ruins, Petén, Guatemala, by Gun (vimeo.com/gun3301), CC BY 3.0, slowed and cropped; Mopan River, Belize, by Benedict Kim / Esoteric Vision Photography, CC BY 4.0, slowed; Amazon canopy, NASA Goddard Space Flight Center (no endorsement implied). Lidar images: Auld-Thomas et al. 2024, CC BY 4.0, enlarged.
-The aircraft-and-laser scene and the block count are 3D illustrations (not to scale). Globe: Natural Earth. Synthetic narration.
+- Fernandez-Diaz et al. 2014, Remote Sensing 6: 9951-10001
+The aircraft-and-laser scene is a 3D illustration (not to scale). The closing forest picture is NASA Goddard footage of the Amazon, not the city. Globe: Natural Earth. Synthetic narration.
 
 #maya #archaeology #shorts
 ```
@@ -78,26 +81,26 @@ The aircraft-and-laser scene and the block count are 3D illustrations (not to sc
 ### Instagram Reels
 
 ```
-He was "on something like page 16 of Google search." The data he found there hid a lost Maya city.
-A 2013 laser survey made to monitor a forest in Campeche, Mexico, turned out to show thousands of buildings, and a city scientists didn't know existed: Valeriana.
+A lost Maya city that, as of 2024, none of the scientists who revealed it had ever set foot in. No known photo. Mapped anyway.
+The data came from a 2013 laser survey of a forest in Campeche, Mexico. A PhD student found it "on something like page 16 of Google search". They named the city Valeriana.
 How many more cities are still hiding?
-Source: Auld-Thomas et al. 2024, Antiquity. Footage: Gun (vimeo.com/gun3301), CC BY 3.0; Benedict Kim / Esoteric Vision Photography, CC BY 4.0; NASA Goddard. Lidar: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0. Forest footage is from Guatemala, Belize and the Amazon, not Valeriana. Synthetic narration.
+Source: Auld-Thomas et al. 2024, Antiquity. Lidar images: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0. Closing forest picture is NASA footage of the Amazon, not the city. Synthetic narration.
 #maya #archaeology #lidar #history #science
 ```
 
 ### Facebook Reels
 
 ```
-A lost Maya city was hiding in a forest-monitoring dataset that a PhD student found "on something like page 16 of Google search." Here's why nobody saw it, and why the famous 6,764 isn't the city's count. How many more lost cities do you think are still hiding under the trees? Source: Auld-Thomas et al. 2024, Antiquity. Footage: Gun (vimeo.com/gun3301), CC BY 3.0; Benedict Kim / Esoteric Vision Photography, CC BY 4.0; NASA Goddard. Lidar: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0. Forest footage is from Guatemala, Belize and the Amazon, not Valeriana. Synthetic narration.
+In 2024 scientists revealed a lost Maya city that none of them had ever set foot in, with no known photo of it. Here's how they mapped it anyway, and how close to a highway it was all along. How many more cities do you think are still hiding under the trees? Source: Auld-Thomas et al. 2024, Antiquity. Lidar images: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0. Closing forest picture is NASA footage of the Amazon, not the city. Synthetic narration.
 ```
 
 No engagement bait (E2). Every caption fact is in the script and the fact-check. Turn on TikTok's AI-generated content label for the synthetic voice. Mark it not made for kids (E1).
 
 ## Needs Saawan
 
-1. **Watch the v3 render** (`maya-city-valeriana-v3.mp4`). Nothing was approved; F1 approval goes on that exact MP4's hash.
-2. **The laser-scan scene (about 0:30–0:58) and the count are still the low-poly 3D.** No free real footage shows a lidar flight well (NASA's clips look dated). Options: keep, shorten, or replace with a paid AI shot (labelled).
-3. **Footage is 1080p landscape cropped to vertical**, so it is softer than native 4K vertical; three clips are slowed with interpolated frames.
-4. **Thumbnails are still revision 1** (lidar of Valeriana's block + pager).
-5. **Shared code copied from the unmerged Tunguska PR** (follow card, globe): merge order may need a small conflict fix.
-6. **Listen for:** "Auld-Thomas" and "Calakmul" pronunciation.
+1. **Watch the v4 render** (`maya-city-valeriana-v4.mp4`). Nothing was approved; F1 approval goes on that exact MP4's hash.
+2. **The aircraft-and-laser scene (about 0:21–0:41) is still the low-poly 3D.**
+3. **"Not one known photo" and "never set foot in" are dated to 2024** on purpose; no later visit or photo was found, but none can be ruled out.
+4. **Thumbnails are still revision 1** and should be redone for the new hook.
+5. **Shared code copied from the unmerged Tunguska PR** (follow card, globe).
+6. **Listen for:** "Auld-Thomas" pronunciation and the closing question's pitch.
