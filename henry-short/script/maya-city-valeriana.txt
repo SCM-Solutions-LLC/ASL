@@ -10,6 +10,7 @@ He processed it the way archaeologists do. And under the trees was a city that s
 Temple pyramids. A ballcourt. A reservoir, made by damming a seasonal stream. And what looks like a group of buildings in a style that usually points to a founding before the year 150.
 They named it Valeriana.
 And it wasn't deep in the wilderness. In Auld-Thomas's words, it was "right next to the area's only highway, near a town where people have been actively farming among the ruins for years."
+So why hadn't the scientists gone to look? He told the BBC that with lidar finding so many new Maya cities, there are "more of them than we can ever hope to study."
 So how many more cities are still hiding under the trees?
 ---
 SOURCES (for approval — every claim in the script, with the source behind it)
@@ -52,6 +53,11 @@ A2 note: BBC and TULANE are used only for Auld-Thomas's own words, his status
 as a student, and the researchers' own statement to the BBC that no-one had
 been there and no pictures were known (both are interviews/press material, not the source of any
 scientific claim). Every scientific claim rests on PAPER.
+
+REVISION 5 (2026-12-08, owner: no flat-map look; polished 3D including how the
+city may have looked; approved a new line on why the scientists had not gone,
+item 12). Pictures now Blender renders (tools/blender/maya_survey.py), see
+"On screen only".
 
 REVISION 4 (2026-12-08, owner: shorter, built on the most interesting facts;
 counts and density comparison cut; one place name only, Campeche, Mexico).
@@ -135,7 +141,22 @@ counts and density comparison cut; one place name only, Campeche, Mexico).
    among the ruins for years." Verbatim from "right" to "years" (A5). PAPER,
    Figure 3: Block 2 beside Highway (CAM 269) and Dos Lagunas.
 
-12. "So how many more cities are still hiding under the trees?"
+12. "So why hadn't the scientists gone to look? He told the BBC that with
+   lidar finding so many new Maya cities, there are "more of them than we can
+   ever hope to study.""
+   BBC (29 Oct 2024), Auld-Thomas: "I've got to go to Valeriana at some point.
+   It's so close to the road, how could you not? But I can't say we will do a
+   project there," and "One of the downsides of discovering lots of new Maya
+   cities in the era of Lidar is that there are more of them than we can ever
+   hope to study." Quoted verbatim from "more" to "study" (A5); "with lidar
+   finding so many new Maya cities" paraphrases his "discovering lots of new
+   Maya cities in the era of Lidar". "The scientists" (not "anyone"): local
+   people farm among the ruins (item 11); the researchers said "no-one has ever
+   been there" (BBC) and the paper says no field validation had yet taken place.
+   Past tense: as of 2024 (INAH Boletin 676, 30 Oct 2024: a first field
+   reconnaissance was being arranged). Owner approved this line 2026-12-08.
+
+13. "So how many more cities are still hiding under the trees?"
    An open question (E2). TULANE, Auld-Thomas: "no, we have not found
    everything, and yes, there's a lot more to be discovered".
 
