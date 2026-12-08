@@ -539,5 +539,11 @@
     "licence": "public-domain",
     "ship": true,
     "note": "Closing question, as a still with a slow zoom (the moving clip was shaky). Labelled on screen 'NOT THE CITY. NO KNOWN FOOTAGE OF IT (2024)'; NASA and the Amazon location are named in every caption; no endorsement implied."
+  },
+  "public/3d/maya-flight.mp4": {
+    "source": "Own work: rendered with Blender 5.3 (Cycles, Metal GPU) by tools/blender/maya_survey.py. Terrain, aircraft, laser and buildings are procedural. Trees and shrubs are CC0 Poly Haven models (polyhaven.com), fetched by tools/blender/fetch_assets.sh: island_tree_01, island_tree_02 and island_tree_03 (Rob Tuytel, Rico Cilliers), tree_small_02 and shrub_02 (Rico Cilliers); ground texture forest_leaves_02 and sky kloofendal_misty_morning_puresky (Poly Haven, CC0).",
+    "licence": "own-work",
+    "ship": true,
+    "note": "A survey plane over unbroken forest; a scanning laser leaves a swath of returns coloured by height. 420 frames. The aircraft is generic (no markings); scan pattern, beam colour and point colours are illustrative (A6), not the real survey's parameters. Blender is GPL; the GPL covers the program, not the images it renders (blender.org/about/license). Poly Haven assets are CC0: no credit required, given anyway. 1080x1920, 30 fps, no text in frame."
   }
 }

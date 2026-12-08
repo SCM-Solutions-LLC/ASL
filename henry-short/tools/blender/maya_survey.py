@@ -1,0 +1,2104 @@
+"""Maya lowland forest and the lidar survey: two clips the Remotion cut (src/shorts/maya-city-valeriana) plays.
+
+Not part of `npm run setup`: run tools/blender/fetch_assets.sh once, then with an installed Blender 5.3:
+  blender -b --factory-startup --python tools/blender/maya_survey.py -- --clip flight --out /tmp/m/flight
+  ffmpeg -framerate 30 -i /tmp/m/flight/%04d.png -c:v libx264 -crf 18 -pix_fmt yuv420p public/3d/maya-flight.mp4
+--only N [N ...] renders stills (to check a look); --width 540 for quick tests; --save FILE keeps the .blend.
+
+Clips (1080x1920, 30 fps):
+- flight (420 frames): a low aerial over unbroken semi-evergreen lowland forest at morning; a twin-engine
+  survey plane (generic, no markings) flies away from the camera; at 4.3 s a green scanning laser sweeps
+  side to side from its belly and leaves hit points on the leaves; from 6.7 s the camera rises and pulls
+  back so the scanned swath reads as a long stripe of points, coloured by height above the ground.
+- through (255 frames): close over the canopy, beams come down; some pass through gaps and leave points
+  on the forest floor; from 3.8 s a sweep turns the trees into points and strips them away, leaving the
+  bare ground as a grey hillshade with a few low, rounded mounds. The terrain is generic: no buildings.
+
+The hit points are real ray casts against the tree meshes (and the ground where a ray misses every tree),
+so points sit on leaves and only rays through gaps reach the floor. Scan rate, plane height and swath are
+illustrative, not a real survey's parameters (A6: noted in the SOURCES block, not on screen).
+
+Assets, all Poly Haven, CC0 (polyhaven.com/license), fetched by tools/blender/fetch_assets.sh into
+tools/blender/assets/ (git-ignored):
+- island_tree_01  https://polyhaven.com/a/island_tree_01  (Rob Tuytel, Rico Cilliers) 1K .blend
+- island_tree_02  https://polyhaven.com/a/island_tree_02  (Rob Tuytel, Rico Cilliers) 1K .blend
+- island_tree_03  https://polyhaven.com/a/island_tree_03  (Rob Tuytel, Rico Cilliers) 1K .blend
+- tree_small_02   https://polyhaven.com/a/tree_small_02   (Rico Cilliers) 1K .blend
+- shrub_02        https://polyhaven.com/a/shrub_02        (Rico Cilliers) 1K .blend
+- forest_leaves_02 https://polyhaven.com/a/forest_leaves_02 (texture, 2K JPG)
+- kloofendal_misty_morning_puresky https://polyhaven.com/a/kloofendal_misty_morning_puresky (HDRI, 4K)
+Files come from https://dl.polyhaven.org/file/ph-assets/ (Models/blend/1k/<id>/, Textures/jpg/2k/<id>/,
+HDRIs/hdr/4k/). Everything else (terrain, plane, laser, mist, points) is procedural, own work.
+"""
+import argparse
+import math
+import random
+import sys
+import time
+from pathlib import Path
+
+import bpy
+import numpy as np
+from mathutils import Matrix, Quaternion, Vector, noise
+from mathutils.bvhtree import BVHTree
+
+p = argparse.ArgumentParser()
+p.add_argument("--clip", required=True, choices=["flight", "through", "hook", "reveal", "city", "named", "thumb"])
+p.add_argument("--state", choices=["day", "ruin"], default="day", help="named: the city in its day, or today")
+p.add_argument("--overlay", action="store_true", help="hook: render only the glowing outline, on transparent film")
+p.add_argument("--aspect", choices=["v", "h"], default="v", help="thumb: vertical 9:16 or horizontal 16:9")
+p.add_argument("--out", required=True)
+p.add_argument("--width", type=int, default=1080)
+p.add_argument("--samples", type=int, default=48)
+p.add_argument("--only", type=int, nargs="*", help="render just these frames (stills for checking)")
+p.add_argument("--cpu", action="store_true")
+p.add_argument("--engine", choices=["cycles", "eevee"], default="cycles")
+p.add_argument("--save", help="also save the built scene to this .blend")
+args = p.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else None)
+
+T0 = time.time()
+FPS = 30
+CLIP = args.clip
+LEN = {"flight": 420, "through": 255, "hook": 540, "reveal": 480, "city": 435, "named": 600, "thumb": 1}[CLIP]
+ASSETS = Path(__file__).resolve().parent / "assets"
+rng = random.Random(11)
+nrng = np.random.default_rng(11)
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scene = bpy.context.scene
+scene.render.fps = FPS
+scene.frame_start, scene.frame_end = 1, LEN
+
+
+def log(*a):
+    print(f"[{time.time() - T0:6.1f}s]", *a, flush=True)
+
+
+def link(o, coll=None):
+    (coll or scene.collection).objects.link(o)
+    return o
+
+
+def smooth(t):
+    t = min(1.0, max(0.0, t))
+    return t * t * (3 - 2 * t)
+
+
+def lerp(a, b, t):
+    return a + (b - a) * t
+
+
+# ---------------------------------------------------------------- terrain
+# Through: a few low rounded mounds near the scene centre (generic relief, not buildings).
+MOUNDS = [(-14, 22, 4.0, 15), (26, 48, 2.9, 11), (40, 6, 4.7, 19), (-36, 62, 2.3, 10), (8, 80, 3.4, 14)] if CLIP == "through" else []
+
+
+def ground_z(x, y):
+    h = 16.0 * noise.fractal(Vector((x * 0.0011, y * 0.0011, 0.37)), 0.7, 2.0, 4, noise_basis="PERLIN_NEW")
+    h += 2.5 * noise.noise(Vector((x * 0.007, y * 0.007, 1.9)), noise_basis="PERLIN_NEW")
+    h += 0.35 * noise.noise(Vector((x * 0.09, y * 0.09, 4.1)), noise_basis="PERLIN_NEW")  # micro relief for the hillshade
+    for mx, my, mh, mr in MOUNDS:
+        d2 = ((x - mx) ** 2 + (y - my) ** 2) / (mr * mr)
+        if d2 < 9:
+            h += mh * math.exp(-d2)
+    return h
+
+
+def grid_mesh(name, x0, x1, y0, y1, step, z_off=0.0, hole=None):
+    nx, ny = int((x1 - x0) / step) + 1, int((y1 - y0) / step) + 1
+    xs = np.linspace(x0, x1, nx)
+    ys = np.linspace(y0, y1, ny)
+    verts = [(x, y, ground_z(x, y) + z_off) for y in ys for x in xs]
+    faces = []
+    for j in range(ny - 1):
+        for i in range(nx - 1):
+            if hole:
+                cx, cy = (xs[i] + xs[i + 1]) / 2, (ys[j] + ys[j + 1]) / 2
+                if hole[0] < cx < hole[1] and hole[2] < cy < hole[3]:
+                    continue
+            a = j * nx + i
+            faces.append((a, a + 1, a + nx + 1, a + nx))
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    me.shade_smooth()
+    return link(bpy.data.objects.new(name, me))
+
+
+# ---------------------------------------------------------------- node helpers
+
+
+def node(nt, kind, **inputs):
+    n = nt.nodes.new(kind)
+    for k, v in inputs.items():
+        n.inputs[k].default_value = v
+    return n
+
+
+def math_node(nt, op, a, b=None, clamp=False):
+    m = nt.nodes.new("ShaderNodeMath")
+    m.operation = op
+    m.use_clamp = clamp
+    for i, v in enumerate((a, b)):
+        if v is None:
+            continue
+        if isinstance(v, (int, float)):
+            m.inputs[i].default_value = v
+        else:
+            nt.links.new(v, m.inputs[i])
+    return m.outputs[0]
+
+
+def fcurves(idblock):
+    ad = idblock.animation_data
+    if not ad or not ad.action:
+        return []
+    act = ad.action
+    if hasattr(act, "fcurves"):
+        return list(act.fcurves)
+    return [fc for layer in act.layers for strip in layer.strips for bag in strip.channelbags for fc in bag.fcurves]
+
+
+def set_interp(idblock, kind):
+    for fc in fcurves(idblock):
+        for kp in fc.keyframe_points:
+            kp.interpolation = kind
+
+
+def new_mat(name):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    m.node_tree.nodes.clear()
+    out = m.node_tree.nodes.new("ShaderNodeOutputMaterial")
+    return m, m.node_tree, out
+
+
+# ---------------------------------------------------------------- the sweep (through)
+# u: position along SWEEP_AXIS; the front moves +u, and what it has passed is stripped.
+SWEEP_AXIS = Vector((1, 0, 0))
+F_SWEEP0, F_SWEEP1 = 114, 222
+U0, U1 = -95.0, 470.0
+
+
+def front_at(f):
+    return lerp(U0, U1, smooth((f - F_SWEEP0) / (F_SWEEP1 - F_SWEEP0)))
+
+
+sweep_group = None
+
+
+def make_sweep_group():
+    """Node group: Vis (1 = still standing), Passed (metres the front is past this point)."""
+    g = bpy.data.node_groups.new("sweep", "ShaderNodeTree")
+    g.interface.new_socket("Vis", in_out="OUTPUT", socket_type="NodeSocketFloat")
+    g.interface.new_socket("Passed", in_out="OUTPUT", socket_type="NodeSocketFloat")
+    go = g.nodes.new("NodeGroupOutput")
+    geo = g.nodes.new("ShaderNodeNewGeometry")
+    dot = g.nodes.new("ShaderNodeVectorMath")
+    dot.operation = "DOT_PRODUCT"
+    dot.inputs[1].default_value = SWEEP_AXIS
+    g.links.new(geo.outputs["Position"], dot.inputs[0])
+    front = g.nodes.new("ShaderNodeValue")
+    front.name = "front"
+    for f in range(F_SWEEP0 - 1, F_SWEEP1 + 2):
+        front.outputs[0].default_value = front_at(f)
+        front.outputs[0].keyframe_insert("default_value", frame=f)
+    set_interp(g, "LINEAR")
+    nz = g.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 0.9
+    nz.inputs["Detail"].default_value = 3.0
+    g.links.new(geo.outputs["Position"], nz.inputs["Vector"])
+    passed = math_node(g, "SUBTRACT", front.outputs[0], dot.outputs["Value"])
+    jitter = math_node(g, "MULTIPLY", math_node(g, "SUBTRACT", nz.outputs["Fac"], 0.5), 14.0)
+    vis = math_node(g, "LESS_THAN", math_node(g, "ADD", passed, jitter), 0.0)
+    g.links.new(vis, go.inputs["Vis"])
+    g.links.new(passed, go.inputs["Passed"])
+    return g
+
+
+if CLIP == "through":
+    sweep_group = make_sweep_group()
+
+
+def sweep_node(nt):
+    n = nt.nodes.new("ShaderNodeGroup")
+    n.node_tree = sweep_group
+    return n
+
+
+def add_dissolve(mat):
+    """Wrap a material so the sweep cuts it away (stochastically at the front)."""
+    nt = mat.node_tree
+    outs = [n for n in nt.nodes if n.type == "OUTPUT_MATERIAL"]
+    out = next((n for n in outs if n.is_active_output), outs[0])
+    if not out.inputs["Surface"].links:
+        return
+    src = out.inputs["Surface"].links[0].from_socket
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    sw = sweep_node(nt)
+    nt.links.new(sw.outputs["Vis"], mix.inputs[0])
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(src, mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+
+
+def add_leaf_variation(mat):
+    """Per-tree hue / saturation / value jitter on the leaf colour, so the canopy is not one green."""
+    nt = mat.node_tree
+    target = None
+    for n in nt.nodes:
+        if n.type == "GROUP" and "Diffuse" in n.inputs and n.inputs["Diffuse"].links:
+            target = n.inputs["Diffuse"]
+        elif n.type == "BSDF_PRINCIPLED" and n.inputs["Base Color"].links:
+            target = target or n.inputs["Base Color"]
+    if target is None:
+        return
+    src = target.links[0].from_socket
+    oi = nt.nodes.new("ShaderNodeObjectInfo")
+    hsv = nt.nodes.new("ShaderNodeHueSaturation")
+    r = oi.outputs["Random"]
+    nt.links.new(math_node(nt, "ADD", math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", r, 0.5), 0.06), 0.59), hsv.inputs["Hue"])
+    r2 = math_node(nt, "FRACT", math_node(nt, "MULTIPLY", r, 7.31))
+    nt.links.new(math_node(nt, "ADD", math_node(nt, "MULTIPLY", r2, 0.4), 1.15), hsv.inputs["Saturation"])
+    r3 = math_node(nt, "FRACT", math_node(nt, "MULTIPLY", r, 13.7))
+    nt.links.new(math_node(nt, "ADD", math_node(nt, "MULTIPLY", r3, 0.5), 0.55), hsv.inputs["Value"])
+    nt.links.new(src, hsv.inputs["Color"])
+    nt.links.new(hsv.outputs["Color"], target)
+
+
+# ---------------------------------------------------------------- tree assets
+TREE_SPECS = [  # (blend id, object, share of trees, crown width range in m, height stretch)
+    ("island_tree_01", "island_tree_01_LOD1", 0.32, (14, 24), (1.0, 1.25)),
+    ("island_tree_02", "island_tree_02_LOD1", 0.22, (13, 21), (1.15, 1.5)),
+    ("island_tree_03", "island_tree_03_LOD1", 0.22, (12, 19), (1.2, 1.6)),
+    ("tree_small_02", "tree_small_02_LOD1", 0.24, (11, 17), (1.0, 1.25)),
+]
+
+
+def append_object(blend_id, obj_name):
+    path = ASSETS / "models" / blend_id / f"{blend_id}_1k.blend"
+    if not path.exists():
+        sys.exit(f"missing {path}: run tools/blender/fetch_assets.sh first")
+    with bpy.data.libraries.load(str(path), link=False) as (src, dst):
+        dst.objects = [obj_name]
+    o = dst.objects[0]
+    tex = ASSETS / "models" / blend_id / "textures"
+    for m in o.data.materials:
+        for n in m.node_tree.nodes:
+            if n.type == "TEX_IMAGE" and n.image:
+                img = n.image
+                if Path(bpy.path.abspath(img.filepath)).exists():
+                    continue
+                stem = Path(img.filepath or img.name).stem
+                for cand in (stem, stem + "_1k"):
+                    hit = list(tex.glob(cand + ".*"))
+                    if hit:
+                        img.filepath = str(hit[0])
+                        img.reload()
+                        break
+                else:
+                    print("WARNING texture not found:", img.filepath)
+    return o
+
+
+protos_coll = bpy.data.collections.new("tree_protos")
+PROTOS = []
+for i, (bid, oname, share, wr, hs) in enumerate(TREE_SPECS):
+    o = append_object(bid, oname)
+    o.name = f"t{i}_{bid}"
+    o.location = (0, 0, 0)
+    protos_coll.objects.link(o)
+    PROTOS.append(o)
+    for m in o.data.materials:
+        if "leaves" in m.name:
+            add_leaf_variation(m)
+        if CLIP == "through":
+            add_dissolve(m)
+log("trees appended")
+
+# Local ray-cast structures per prototype.
+PROTO_BVH, PROTO_W, PROTO_TRIS = [], [], []
+for o in PROTOS:
+    me = o.data
+    me.calc_loop_triangles()
+    co = np.empty(len(me.vertices) * 3, np.float32)
+    me.vertices.foreach_get("co", co)
+    co = co.reshape(-1, 3)
+    tri = np.empty(len(me.loop_triangles) * 3, np.int32)
+    me.loop_triangles.foreach_get("vertices", tri)
+    tri = tri.reshape(-1, 3)
+    PROTO_BVH.append(BVHTree.FromPolygons(co.tolist(), tri.tolist(), all_triangles=True))
+    PROTO_W.append(max(o.dimensions.x, o.dimensions.y))
+    PROTO_TRIS.append(co[tri].mean(axis=1))  # triangle centres, for the dissolve point clouds
+log("BVH built", [tuple(round(x,2) for x in o.dimensions) for o in PROTOS], [tuple(round(x,2) for x in o.scale) for o in PROTOS], PROTO_W)
+
+
+# ---------------------------------------------------------------- forest placement
+class Tree:
+    __slots__ = ("pos", "tid", "rot", "scl", "r", "top", "M", "Minv")
+
+
+def place_forest(x0, x1, y0, y1, spacing, clear=()):
+    trees = []
+    shares = np.cumsum([s[2] for s in TREE_SPECS])
+    y = y0
+    row = 0
+    while y < y1:
+        x = x0 + (spacing * 0.5 if row % 2 else 0)
+        while x < x1:
+            px = x + rng.uniform(-0.45, 0.45) * spacing
+            py = y + rng.uniform(-0.45, 0.45) * spacing
+            x += spacing
+            if any((px - cx) ** 2 + (py - cy) ** 2 < cr * cr for cx, cy, cr in clear):
+                continue
+            t = Tree()
+            t.tid = min(int(np.searchsorted(shares, rng.random() * shares[-1])), len(TREE_SPECS) - 1)
+            spec = TREE_SPECS[t.tid]
+            w = rng.uniform(*spec[3])
+            s = w / PROTO_W[t.tid]
+            sz = s * rng.uniform(*spec[4])
+            t.scl = (s, s, sz)
+            t.rot = rng.uniform(0, 2 * math.pi)
+            t.pos = Vector((px, py, ground_z(px, py) - 0.3))
+            t.r = w * 0.55
+            t.top = t.pos.z + PROTOS[t.tid].dimensions.z * sz
+            t.M = Matrix.Translation(t.pos) @ Matrix.Rotation(t.rot, 4, "Z") @ Matrix.Diagonal((*t.scl, 1))
+            t.Minv = t.M.inverted()
+            trees.append(t)
+        y += spacing * 0.87
+        row += 1
+    return trees
+
+
+def instancer(name, items, coll, sweep=False):
+    me = bpy.data.meshes.new(name + "_pts")
+    me.vertices.add(len(items))
+    me.vertices.foreach_set("co", np.array([tuple(t.pos) for t in items], np.float32).ravel())
+    a = me.attributes.new("tid", "INT", "POINT")
+    a.data.foreach_set("value", [t.tid for t in items])
+    a = me.attributes.new("rot", "FLOAT", "POINT")
+    a.data.foreach_set("value", [t.rot for t in items])
+    a = me.attributes.new("scl", "FLOAT_VECTOR", "POINT")
+    a.data.foreach_set("vector", np.array([t.scl for t in items], np.float32).ravel())
+    me.update()
+    host = link(bpy.data.objects.new(name, me))
+    ng = bpy.data.node_groups.new(name, "GeometryNodeTree")
+    ng.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
+    ng.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+    gi, go = ng.nodes.new("NodeGroupInput"), ng.nodes.new("NodeGroupOutput")
+    ci = ng.nodes.new("GeometryNodeCollectionInfo")
+    ci.inputs["Collection"].default_value = coll
+    ci.inputs["Separate Children"].default_value = True
+    ci.inputs["Reset Children"].default_value = True
+    iop = ng.nodes.new("GeometryNodeInstanceOnPoints")
+    iop.inputs["Pick Instance"].default_value = True
+
+    def named(n, dt):
+        na = ng.nodes.new("GeometryNodeInputNamedAttribute")
+        na.data_type = dt
+        na.inputs["Name"].default_value = n
+        return na.outputs["Attribute"]
+
+    cmb = ng.nodes.new("ShaderNodeCombineXYZ")
+    ng.links.new(named("rot", "FLOAT"), cmb.inputs["Z"])
+    e2r = ng.nodes.new("FunctionNodeEulerToRotation")
+    ng.links.new(cmb.outputs[0], e2r.inputs[0])
+    pts = gi.outputs[0]
+    if sweep:
+        # Instances the sweep front has fully passed are removed (a fully transparent crown is dozens of
+        # transparent layers deep, and rays that run out of transparent bounces come back black).
+        fv = ng.nodes.new("ShaderNodeValue")
+        for f in range(F_SWEEP0 - 1, F_SWEEP1 + 2):
+            fv.outputs[0].default_value = front_at(f)
+            fv.outputs[0].keyframe_insert("default_value", frame=f)
+        set_interp(ng, "LINEAR")
+        pos = ng.nodes.new("GeometryNodeInputPosition")
+        sep = ng.nodes.new("ShaderNodeSeparateXYZ")
+        ng.links.new(pos.outputs[0], sep.inputs[0])
+        gone = ng.nodes.new("FunctionNodeCompare")
+        gone.data_type = "FLOAT"
+        gone.operation = "GREATER_THAN"
+        sub = ng.nodes.new("ShaderNodeMath")
+        sub.operation = "SUBTRACT"
+        ng.links.new(fv.outputs[0], sub.inputs[0])
+        ng.links.new(sep.outputs["X"], sub.inputs[1])
+        ng.links.new(sub.outputs[0], gone.inputs["A"])
+        gone.inputs["B"].default_value = 26.0
+        dele = ng.nodes.new("GeometryNodeDeleteGeometry")
+        ng.links.new(pts, dele.inputs["Geometry"])
+        ng.links.new(gone.outputs[0], dele.inputs["Selection"])
+        pts = dele.outputs[0]
+    ng.links.new(pts, iop.inputs["Points"])
+    ng.links.new(ci.outputs[0], iop.inputs["Instance"])
+    ng.links.new(named("tid", "INT"), iop.inputs["Instance Index"])
+    ng.links.new(e2r.outputs[0], iop.inputs["Rotation"])
+    ng.links.new(named("scl", "FLOAT_VECTOR"), iop.inputs["Scale"])
+    ng.links.new(iop.outputs["Instances"], go.inputs[0])
+    host.modifiers.new(name, "NODES").node_group = ng
+    return host
+
+
+CELL = 20.0
+
+
+def build_grid(trees):
+    g = {}
+    for i, t in enumerate(trees):
+        g.setdefault((int(t.pos.x // CELL), int(t.pos.y // CELL)), []).append(i)
+    return g
+
+
+def cast(origin, d, trees, grid):
+    """First hit of a ray from high above against tree meshes, else the ground. Returns (point, on_tree)."""
+    d = d.normalized()
+    tg = (origin.z - 0.0) / -d.z
+    zg = ground_z(origin.x + d.x * tg, origin.y + d.y * tg)
+    t_top = (origin.z - (zg + 60)) / -d.z
+    t_bot = (origin.z - (zg - 25)) / -d.z
+    a = origin + d * t_top
+    b = origin + d * t_bot
+    cand = set()
+    n = max(2, int((b.xy - a.xy).length / 8) + 2)
+    for k in range(n):
+        q = a.lerp(b, k / (n - 1))
+        cx, cy = int(q.x // CELL), int(q.y // CELL)
+        for ix in (cx - 1, cx, cx + 1):
+            for iy in (cy - 1, cy, cy + 1):
+                cand.update(grid.get((ix, iy), ()))
+    best, best_d = None, 1e18
+    seg = b.xy - a.xy
+    sl2 = max(seg.length_squared, 1e-9)
+    for i in cand:
+        t = trees[i]
+        w = t.pos.xy - a.xy
+        u = max(0.0, min(1.0, w.dot(seg) / sl2))
+        if (a.xy + seg * u - t.pos.xy).length > t.r + 1.0:
+            continue
+        lo = t.Minv @ origin
+        ld = t.Minv.to_3x3() @ d
+        hit, _, _, _ = PROTO_BVH[t.tid].ray_cast(lo, ld.normalized())
+        if hit is None:
+            continue
+        wp = t.M @ hit
+        dist = (wp - origin).length
+        if dist < best_d:
+            best, best_d = wp, dist
+    if best is not None:
+        return best, True
+    lo_t, hi_t = t_top, t_bot  # bisect the ground crossing
+    for _ in range(28):
+        mid = (lo_t + hi_t) / 2
+        q = origin + d * mid
+        if q.z > ground_z(q.x, q.y):
+            lo_t = mid
+        else:
+            hi_t = mid
+    return origin + d * hi_t, False
+
+
+# ---------------------------------------------------------------- materials
+def ground_material():
+    m, nt, out = new_mat("ground")
+    tc = node(nt, "ShaderNodeTexCoord")
+    mp = node(nt, "ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (1 / 3.0, 1 / 3.0, 1 / 3.0)
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    imgs = {}
+    for k, fn in [("diff", "diffuse"), ("nor", "nor_gl"), ("rough", "rough")]:
+        t = nt.nodes.new("ShaderNodeTexImage")
+        t.image = bpy.data.images.load(str(ASSETS / "forest_leaves_02" / f"forest_leaves_02_{fn}_2k.jpg"))
+        if k != "diff":
+            t.image.colorspace_settings.name = "Non-Color"
+        t.projection = "BOX"
+        t.projection_blend = 0.3
+        nt.links.new(mp.outputs[0], t.inputs["Vector"])
+        imgs[k] = t
+    bs = node(nt, "ShaderNodeBsdfPrincipled")
+    nm = node(nt, "ShaderNodeNormalMap")
+    nt.links.new(imgs["nor"].outputs["Color"], nm.inputs["Color"])
+    nt.links.new(imgs["diff"].outputs["Color"], bs.inputs["Base Color"])
+    nt.links.new(imgs["rough"].outputs["Color"], bs.inputs["Roughness"])
+    nt.links.new(nm.outputs[0], bs.inputs["Normal"])
+    shader = bs.outputs[0]
+    if CLIP == "through":
+        # Bare-earth hillshade: matte grey, revealed where the sweep has passed.
+        hs = node(nt, "ShaderNodeBsdfDiffuse", Color=(0.13, 0.13, 0.13, 1), Roughness=1.0)
+        sw = sweep_node(nt)
+        mr = nt.nodes.new("ShaderNodeMapRange")
+        mr.interpolation_type = "SMOOTHSTEP"
+        mr.inputs["From Min"].default_value = 2.0
+        mr.inputs["From Max"].default_value = 16.0
+        nt.links.new(sw.outputs["Passed"], mr.inputs["Value"])
+        mix = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(mr.outputs[0], mix.inputs[0])
+        nt.links.new(shader, mix.inputs[1])
+        nt.links.new(hs.outputs[0], mix.inputs[2])
+        shader = mix.outputs[0]
+    nt.links.new(shader, out.inputs["Surface"])
+    return m
+
+
+def far_canopy_material():
+    """Beyond the modelled trees: crown-sized cells with bump, fading into the haze."""
+    m, nt, out = new_mat("far_canopy")
+    tc = node(nt, "ShaderNodeTexCoord")
+    vor = node(nt, "ShaderNodeTexVoronoi", Scale=1 / 13.0)
+    vor.feature = "SMOOTH_F1"
+    nt.links.new(tc.outputs["Object"], vor.inputs["Vector"])
+    nz = node(nt, "ShaderNodeTexNoise", Scale=1 / 60.0, Detail=4.0)
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    els = ramp.color_ramp.elements
+    els[0].position, els[0].color = 0.25, (0.018, 0.04, 0.012, 1)
+    els[1].position, els[1].color = 0.75, (0.07, 0.1, 0.03, 1)
+    nt.links.new(nz.outputs["Fac"], ramp.inputs["Fac"])
+    dark = math_node(nt, "SUBTRACT", 1.0, math_node(nt, "MULTIPLY", vor.outputs["Distance"], 0.9))
+    col = nt.nodes.new("ShaderNodeMix")
+    col.data_type = "RGBA"
+    col.blend_type = "MULTIPLY"
+    col.inputs["Factor"].default_value = 1.0
+    nt.links.new(ramp.outputs["Color"], col.inputs["A"])
+    nt.links.new(dark, col.inputs["B"])
+    bump = node(nt, "ShaderNodeBump", Strength=0.9, Distance=2.0)
+    nt.links.new(math_node(nt, "SUBTRACT", 1.0, vor.outputs["Distance"]), bump.inputs["Height"])
+    bs = node(nt, "ShaderNodeBsdfPrincipled", Roughness=0.85)
+    nt.links.new(col.outputs["Result"], bs.inputs["Base Color"])
+    nt.links.new(bump.outputs[0], bs.inputs["Normal"])
+    nt.links.new(bs.outputs[0], out.inputs["Surface"])
+    if CLIP == "through":
+        add_dissolve(m)
+    return m
+
+
+def point_material(through_cloud=False):
+    """Lidar returns: emission coloured by height above the ground ('h'), flaring when new ('birth')."""
+    m, nt, out = new_mat("points_cloud" if through_cloud else "points")
+    h = nt.nodes.new("ShaderNodeAttribute")
+    h.attribute_name = "h"
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    els = ramp.color_ramp.elements
+    stops = [(0.0, (0.15, 0.05, 0.85)), (0.12, (0.0, 0.45, 1.0)), (0.35, (0.0, 0.95, 0.55)),
+             (0.6, (0.95, 0.95, 0.05)), (0.8, (1.0, 0.45, 0.0)), (1.0, (1.0, 0.08, 0.05))]
+    els[0].position, els[0].color = stops[0][0], (*stops[0][1], 1)
+    els[1].position, els[1].color = stops[-1][0], (*stops[-1][1], 1)
+    for pos, c in stops[1:-1]:
+        e = els.new(pos)
+        e.color = (*c, 1)
+    nt.links.new(math_node(nt, "DIVIDE", h.outputs["Fac"], 32.0), ramp.inputs["Fac"])
+    em = nt.nodes.new("ShaderNodeEmission")
+    nt.links.new(ramp.outputs["Color"], em.inputs["Color"])
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    if through_cloud:
+        # Tree points: appear as the front passes, flare, then fade away behind it.
+        sw = sweep_node(nt)
+        passed = sw.outputs["Passed"]
+        flare = math_node(nt, "EXPONENT", math_node(nt, "DIVIDE", math_node(nt, "MULTIPLY", passed, -1.0), 5.0))
+        strength = math_node(nt, "ADD", math_node(nt, "MINIMUM", math_node(nt, "MULTIPLY", flare, 9.0), 9.0), 1.6)
+        alive = math_node(nt, "MULTIPLY", math_node(nt, "GREATER_THAN", passed, -2.0),
+                          math_node(nt, "LESS_THAN", passed, 30.0))
+        nt.links.new(strength, em.inputs["Strength"])
+        nt.links.new(alive, mix.inputs[0])
+    else:
+        birth = nt.nodes.new("ShaderNodeAttribute")
+        birth.attribute_name = "birth"
+        fr = nt.nodes.new("ShaderNodeValue")
+        fr.name = "frame"
+        for f in (1, LEN):
+            fr.outputs[0].default_value = f
+            fr.outputs[0].keyframe_insert("default_value", frame=f)
+        set_interp(nt, "LINEAR")
+        age = math_node(nt, "MAXIMUM", math_node(nt, "SUBTRACT", fr.outputs[0], birth.outputs["Fac"]), 0.0)
+        flare = math_node(nt, "EXPONENT", math_node(nt, "DIVIDE", math_node(nt, "MULTIPLY", age, -1.0), 5.0))
+        strength = math_node(nt, "ADD", math_node(nt, "MULTIPLY", flare, 14.0), 2.2)
+        nt.links.new(strength, em.inputs["Strength"])
+        if CLIP == "through":
+            sw = sweep_node(nt)
+            ground = math_node(nt, "LESS_THAN", h.outputs["Fac"], 1.2)
+            limit = math_node(nt, "ADD", 4.0, math_node(nt, "MULTIPLY", ground, 30.0))  # floor returns linger
+            nt.links.new(math_node(nt, "LESS_THAN", sw.outputs["Passed"], limit), mix.inputs[0])
+        else:
+            mix.inputs[0].default_value = 1.0
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(em.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    return m
+
+
+def point_cloud(name, pts, hs, births, mat, radius_keys):
+    """Points as a mesh, turned into a Cycles point cloud by geometry nodes; a point shows from its
+    birth frame on; radius animated by (frame, radius) keys."""
+    me = bpy.data.meshes.new(name)
+    me.vertices.add(len(pts))
+    me.vertices.foreach_set("co", np.asarray(pts, np.float32).ravel())
+    a = me.attributes.new("h", "FLOAT", "POINT")
+    a.data.foreach_set("value", np.asarray(hs, np.float32))
+    a = me.attributes.new("birth", "FLOAT", "POINT")
+    a.data.foreach_set("value", np.asarray(births, np.float32))
+    me.update()
+    o = link(bpy.data.objects.new(name, me))
+    ng = bpy.data.node_groups.new(name, "GeometryNodeTree")
+    ng.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
+    ng.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
+    gi, go = ng.nodes.new("NodeGroupInput"), ng.nodes.new("NodeGroupOutput")
+    m2p = ng.nodes.new("GeometryNodeMeshToPoints")
+    st = ng.nodes.new("GeometryNodeInputSceneTime")
+    na = ng.nodes.new("GeometryNodeInputNamedAttribute")
+    na.data_type = "FLOAT"
+    na.inputs["Name"].default_value = "birth"
+    cmp = ng.nodes.new("FunctionNodeCompare")
+    cmp.data_type = "FLOAT"
+    cmp.operation = "GREATER_THAN"
+    ng.links.new(na.outputs["Attribute"], cmp.inputs[0])
+    ng.links.new(st.outputs["Frame"], cmp.inputs[1])
+    dele = ng.nodes.new("GeometryNodeDeleteGeometry")
+    dele.domain = "POINT"
+    rad = ng.nodes.new("ShaderNodeValue")
+    for f, r in radius_keys:
+        rad.outputs[0].default_value = r
+        rad.outputs[0].keyframe_insert("default_value", frame=f)
+    set_interp(ng, "LINEAR")
+    sm = ng.nodes.new("GeometryNodeSetMaterial")
+    sm.inputs["Material"].default_value = mat
+    ng.links.new(gi.outputs[0], m2p.inputs["Mesh"])
+    ng.links.new(rad.outputs[0], m2p.inputs["Radius"])
+    ng.links.new(m2p.outputs[0], dele.inputs["Geometry"])
+    ng.links.new(cmp.outputs[0], dele.inputs["Selection"])
+    ng.links.new(dele.outputs[0], sm.inputs["Geometry"])
+    ng.links.new(sm.outputs[0], go.inputs[0])
+    o.modifiers.new(name, "NODES").node_group = ng
+    return o
+
+
+def beam_material():
+    m, nt, out = new_mat("beam")
+    oi = nt.nodes.new("ShaderNodeObjectInfo")
+    em = node(nt, "ShaderNodeEmission", Color=(0.05, 1.0, 0.12, 1))
+    nt.links.new(math_node(nt, "MULTIPLY", oi.outputs["Alpha"], 9.0), em.inputs["Strength"])
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    add = nt.nodes.new("ShaderNodeAddShader")
+    nt.links.new(em.outputs[0], add.inputs[0])
+    nt.links.new(tr.outputs[0], add.inputs[1])
+    nt.links.new(add.outputs[0], out.inputs["Surface"])
+    return m
+
+
+def beams(n, mat, radius):
+    me = bpy.data.meshes.new("beam")
+    seg = 8
+    verts = [(math.cos(2 * math.pi * i / seg), math.sin(2 * math.pi * i / seg), z) for z in (0.0, 1.0) for i in range(seg)]
+    faces = [(i, (i + 1) % seg, seg + (i + 1) % seg, seg + i) for i in range(seg)]
+    me.from_pydata(verts, [], faces)
+    me.materials.append(mat)
+    obs = []
+    for i in range(n):
+        o = link(bpy.data.objects.new(f"beam{i}", me))
+        o.rotation_mode = "QUATERNION"
+        o.visible_shadow = False
+        o.visible_diffuse = False
+        o.visible_glossy = False
+        o.visible_transmission = False
+        o.visible_volume_scatter = False
+        o["r"] = radius
+        obs.append(o)
+    return obs
+
+
+def key_beam(o, f, a, b, weight):
+    d = b - a
+    L = d.length
+    o.location = a
+    o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d.normalized()) if L > 0 else Quaternion()
+    r = o["r"] if weight > 0 else 0.0
+    o.scale = (r, r, L if weight > 0 else 0.0)
+    o.color = (1, 1, 1, weight)
+    for path in ("location", "rotation_quaternion", "scale", "color"):
+        o.keyframe_insert(path, frame=f)
+
+
+# ---------------------------------------------------------------- survey plane
+def plane_materials():
+    def pr(name, col, rough, coat=0.0):
+        m, nt, out = new_mat(name)
+        bs = node(nt, "ShaderNodeBsdfPrincipled", Roughness=rough)
+        bs.inputs["Base Color"].default_value = (*col, 1)
+        bs.inputs["Coat Weight"].default_value = coat
+        nt.links.new(bs.outputs[0], out.inputs["Surface"])
+        return m
+
+    paint = pr("paint", (0.82, 0.82, 0.8), 0.28, coat=0.4)
+    stripe = pr("stripe", (0.025, 0.07, 0.26), 0.3, coat=0.4)
+    glass = pr("glass", (0.01, 0.012, 0.015), 0.06, coat=1.0)
+    dark = pr("dark", (0.03, 0.03, 0.03), 0.5)
+    m, nt, out = new_mat("prop")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    grad = nt.nodes.new("ShaderNodeTexGradient")
+    grad.gradient_type = "SPHERICAL"
+    nt.links.new(tc.outputs["Object"], grad.inputs["Vector"])
+    bs = node(nt, "ShaderNodeBsdfPrincipled", Roughness=0.5)
+    bs.inputs["Base Color"].default_value = (0.04, 0.04, 0.04, 1)
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", 1.0, grad.outputs["Fac"]), 0.35), mix.inputs[0])
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(bs.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    return paint, stripe, glass, dark, m
+
+
+def loft(name, stations, segs, matfn, mats):
+    """Closed body from elliptical rings along y: stations are (y, half-width, half-height, centre z)."""
+    verts, faces, fmat = [], [], []
+    for (s, rw, rh, zc) in stations:
+        for k in range(segs):
+            a = 2 * math.pi * k / segs
+            verts.append((rw * math.cos(a), s, zc + rh * math.sin(a)))
+    n = len(stations)
+    for j in range(n - 1):
+        for k in range(segs):
+            a0 = j * segs + k
+            a1 = j * segs + (k + 1) % segs
+            faces.append((a0, a1, a1 + segs, a0 + segs))
+            fmat.append(matfn((stations[j][0] + stations[j + 1][0]) / 2, 2 * math.pi * (k + 0.5) / segs))
+    for end, idx in ((0, 0), (n - 1, (n - 1) * segs)):
+        c = len(verts)
+        s, rw, rh, zc = stations[end]
+        verts.append((0, s, zc))
+        for k in range(segs):
+            f = (idx + k, idx + (k + 1) % segs, c)
+            faces.append(f if end else f[::-1])
+            fmat.append(matfn(s, 0.0))
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    for m in mats:
+        me.materials.append(m)
+    me.polygons.foreach_set("material_index", fmat)
+    me.shade_smooth()
+    o = bpy.data.objects.new(name, me)
+    o.modifiers.new("sub", "SUBSURF").levels = 2
+    o.modifiers["sub"].render_levels = 2
+    return o
+
+
+def airfoil_surface(name, sections, mat, n=12, vertical=False):
+    """Lofted wing: sections are (span position, leading-edge y, chord, thickness ratio, height)."""
+    prof = [(1 - math.cos(math.pi * i / n)) / 2 for i in range(n + 1)]
+    ring = [(x, 1) for x in prof] + [(x, -1) for x in prof[-2:0:-1]]
+    m = len(ring)
+    verts, faces = [], []
+    for (sp, le, ch, th, h) in sections:
+        for x, sgn in ring:
+            yt = 5 * th * (0.2969 * math.sqrt(x) - 0.126 * x - 0.3516 * x * x + 0.2843 * x ** 3 - 0.1015 * x ** 4)
+            yy = le - x * ch
+            zz = sgn * yt * ch
+            verts.append((zz, yy, sp) if vertical else (sp, yy, h + zz))
+    for j in range(len(sections) - 1):
+        for k in range(m):
+            a0, a1 = j * m + k, j * m + (k + 1) % m
+            faces.append((a0, a1, a1 + m, a0 + m))
+    faces.append(tuple(range(m))[::-1])
+    faces.append(tuple(range((len(sections) - 1) * m, len(sections) * m)))
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    me.materials.append(mat)
+    me.shade_smooth()
+    o = bpy.data.objects.new(name, me)
+    o.modifiers.new("sub", "SUBSURF").levels = 1
+    return o
+
+
+def build_plane():
+    paint, stripe, glass, dark, prop = plane_materials()
+    root = link(bpy.data.objects.new("plane", None))
+    parts = []
+    st = [(-5.6, 0.08, 0.16, 0.62), (-4.8, 0.24, 0.34, 0.42), (-3.6, 0.46, 0.58, 0.2), (-2.2, 0.66, 0.8, 0.04),
+          (-1.0, 0.74, 0.87, 0.0), (1.0, 0.75, 0.88, 0.0), (2.6, 0.72, 0.85, 0.0), (3.6, 0.6, 0.7, -0.06),
+          (4.5, 0.42, 0.48, -0.12), (5.15, 0.22, 0.25, -0.16), (5.45, 0.06, 0.07, -0.17)]
+    dense = []
+    for i in range(len(st) - 1):
+        a, b = st[i], st[i + 1]
+        k = max(2, int((b[0] - a[0]) / 0.25))
+        for j in range(k):
+            dense.append(tuple(lerp(a[q], b[q], j / k) for q in range(4)))
+    dense.append(st[-1])
+
+    def fus_mat(y, a):
+        deg = math.degrees(a) % 360
+        if 3.0 < y < 4.25 and 35 < deg < 145:
+            return 2  # windscreen
+        if -1.9 < y < 2.5 and (18 < deg < 38 or 142 < deg < 162) and ((y + 1.9) / 0.78) % 1 < 0.62:
+            return 2  # cabin windows
+        if -4.6 < y < 4.9 and (deg > 345 or deg < 4 or 176 < deg < 195):
+            return 1  # stripe
+        return 0
+
+    parts.append(loft("fuselage", dense, 40, fus_mat, [paint, stripe, glass]))
+    wing = [(-6.6, 1.2, 1.05, 0.12, 1.08), (-2.5, 1.38, 1.5, 0.14, 0.96), (0.0, 1.45, 1.75, 0.15, 0.92),
+            (2.5, 1.38, 1.5, 0.14, 0.96), (6.6, 1.2, 1.05, 0.12, 1.08)]
+    parts.append(airfoil_surface("wing", wing, paint))
+    stab = [(-2.5, -4.5, 0.65, 0.1, 0.62), (0.0, -4.35, 1.05, 0.11, 0.6), (2.5, -4.5, 0.65, 0.1, 0.62)]
+    parts.append(airfoil_surface("stab", stab, paint))
+    fin = [(0.5, -4.0, 1.6, 0.11, 0.0), (2.45, -4.75, 0.95, 0.1, 0.0)]
+    parts.append(airfoil_surface("fin", fin, paint, vertical=True))
+    for side in (-1, 1):
+        ns = [(-1.2, 0.08, 0.1, 0.0), (-0.6, 0.27, 0.3, 0.0), (0.4, 0.36, 0.38, 0.0), (1.9, 0.36, 0.38, 0.0),
+              (2.35, 0.3, 0.32, 0.0), (2.5, 0.2, 0.2, 0.0), (2.62, 0.05, 0.05, 0.0)]
+        nac = loft(f"nacelle{side}", ns, 24, lambda y, a: 1 if y > 2.3 else 0, [paint, stripe])
+        nac.location = (side * 2.5, 0, 0.62)
+        parts.append(nac)
+        me = bpy.data.meshes.new(f"prop{side}")
+        seg = 48
+        me.from_pydata([(math.cos(2 * math.pi * i / seg), 0, math.sin(2 * math.pi * i / seg)) for i in range(seg)], [], [tuple(range(seg))])
+        me.materials.append(prop)
+        disc = bpy.data.objects.new(f"prop{side}", me)
+        disc.location = (side * 2.5, 2.48, 0.62)
+        disc.visible_shadow = False
+        parts.append(disc)
+    me = bpy.data.meshes.new("port")
+    seg = 24
+    me.from_pydata([(0.16 * math.cos(2 * math.pi * i / seg), 0.16 * math.sin(2 * math.pi * i / seg), 0) for i in range(seg)], [], [tuple(range(seg))])
+    me.materials.append(dark)
+    port = bpy.data.objects.new("port", me)
+    port.location = (0, 0.3, -0.875)
+    parts.append(port)
+    for o in parts:
+        link(o)
+        o.parent = root
+    return root
+
+
+PORT = Vector((0, 0.3, -0.9))
+
+
+def key_cam(cam, f, frm, to):
+    cam.location = frm
+    cam.rotation_euler = (Vector(to) - Vector(frm)).to_track_quat("-Z", "Y").to_euler()
+    cam.keyframe_insert("location", frame=f)
+    cam.keyframe_insert("rotation_euler", frame=f)
+
+
+def mist_layer(name, z, extent, opacity, scale):
+    m, nt, out = new_mat(name)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    nz = node(nt, "ShaderNodeTexNoise", Scale=scale, Detail=1.5, Roughness=0.5)
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.inputs["From Min"].default_value = 0.42
+    mr.inputs["From Max"].default_value = 0.85
+    mr.inputs["To Max"].default_value = opacity
+    nt.links.new(nz.outputs["Fac"], mr.inputs["Value"])
+    df = node(nt, "ShaderNodeBsdfTranslucent", Color=(0.85, 0.9, 1.0, 1))
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(mr.outputs[0], mix.inputs[0])
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(df.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    me = bpy.data.meshes.new(name)
+    sx, sy, cx, cy = extent
+    me.from_pydata([(cx - sx, cy - sy, z), (cx + sx, cy - sy, z), (cx + sx, cy + sy, z), (cx - sx, cy + sy, z)], [], [(0, 1, 2, 3)])
+    me.materials.append(m)
+    o = link(bpy.data.objects.new(name, me))
+    o.visible_shadow = False
+    return o
+
+
+def world_and_light(sun_az, sun_el, haze, energy=7.5, color=(1.0, 0.82, 0.6), sky_cols=((1.0, 0.9, 0.78), (0.42, 0.58, 0.85)), haze_col=(0.88, 0.9, 0.95)):
+    w = bpy.data.worlds.new("world")
+    scene.world = w
+    w.use_nodes = True
+    nt = w.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputWorld")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Rotation"].default_value = (0, 0, math.radians(sun_az - 90))
+    env = nt.nodes.new("ShaderNodeTexEnvironment")
+    env.image = bpy.data.images.load(str(ASSETS / "kloofendal_misty_morning_puresky_4k.hdr"))
+    bg = node(nt, "ShaderNodeBackground", Strength=0.5)
+    nt.links.new(tc.outputs["Generated"], mp.inputs["Vector"])
+    nt.links.new(mp.outputs[0], env.inputs["Vector"])
+    nt.links.new(env.outputs["Color"], bg.inputs["Color"])
+    # What the camera sees of the sky: a smooth morning gradient (the HDRI lights the scene).
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Generated"], sep.inputs[0])
+    sky = nt.nodes.new("ShaderNodeValToRGB")
+    els = sky.color_ramp.elements
+    els[0].position, els[0].color = 0.0, (*sky_cols[0], 1)
+    els[1].position, els[1].color = 0.45, (*sky_cols[1], 1)
+    nt.links.new(math_node(nt, "POWER", math_node(nt, "MAXIMUM", sep.outputs["Z"], 0.0), 0.6), sky.inputs["Fac"])
+    skyb = node(nt, "ShaderNodeBackground", Strength=1.6)
+    nt.links.new(sky.outputs["Color"], skyb.inputs["Color"])
+    lp = nt.nodes.new("ShaderNodeLightPath")
+    mixw = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(lp.outputs["Is Camera Ray"], mixw.inputs[0])
+    nt.links.new(bg.outputs[0], mixw.inputs[1])
+    nt.links.new(skyb.outputs[0], mixw.inputs[2])
+    nt.links.new(mixw.outputs[0], out.inputs["Surface"])
+    sun = bpy.data.lights.new("sun", "SUN")
+    sun.energy = energy
+    sun.angle = math.radians(1.2)
+    sun.color = color
+    so = link(bpy.data.objects.new("sun", sun))
+    d = Vector((math.cos(math.radians(sun_el)) * math.cos(math.radians(sun_az)),
+                math.cos(math.radians(sun_el)) * math.sin(math.radians(sun_az)),
+                math.sin(math.radians(sun_el))))
+    so.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
+    # Aerial haze: one homogeneous volume around everything (cheap in Cycles), forward-scattering.
+    m, mnt, mout = new_mat("haze")
+    vol = node(mnt, "ShaderNodeVolumePrincipled", Density=haze, Anisotropy=0.55)
+    vol.inputs["Color"].default_value = (*haze_col, 1)
+    mnt.links.new(vol.outputs[0], mout.inputs["Volume"])
+    me = bpy.data.meshes.new("haze")
+    x0, x1, y0, y1, z0, z1 = -200000, 200000, -200000, 200000, -100, 1400
+    me.from_pydata([(x, y, z) for z in (z0, z1) for y in (y0, y1) for x in (x0, x1)], [],
+                   [(0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2), (1, 3, 7, 5)])
+    me.materials.append(m)
+    hz = link(bpy.data.objects.new("haze", me))
+    hz.visible_shadow = False
+
+
+cam_data = bpy.data.cameras.new("cam")
+cam = link(bpy.data.objects.new("cam", cam_data))
+scene.camera = cam
+cam_data.clip_start = 0.5
+cam_data.clip_end = 1000000
+cam_data.lens = 24
+
+beam_m = beam_material()
+pt_m = point_material()
+
+# ================================================================= flight
+if CLIP == "flight":
+    V, Y0, ZP = 52.0, -120.0, 178.0
+    F_ON = 130  # 4.3 s
+
+    def plane_pos(fr):
+        t = (fr - 1) / FPS
+        return Vector((2.0 * math.sin(t * 0.25), Y0 + V * t, ZP + 1.5 * math.sin(t * 0.6)))
+
+    X0, X1, YA, YB = -1800, 1800, -650, 4200
+    trees = place_forest(X0, X1, YA, YB, 9.5)
+    log(len(trees), "trees")
+    grid = build_grid(trees)
+    instancer("forest", trees, protos_coll)
+    gm = ground_material()
+    g = grid_mesh("ground_in", X0 - 20, X1 + 20, YA - 20, YB + 20, 10.0)
+    g.data.materials.append(gm)
+    fcm = far_canopy_material()
+    fc = grid_mesh("far_canopy", -6000, 6000, -4000, 9000, 30.0, z_off=17.0, hole=(X0 + 40, X1 - 40, YA + 40, YB - 40))
+    fc.data.materials.append(fcm)
+    fc2 = grid_mesh("far_canopy2", -150000, 150000, -150000, 150000, 1000.0, z_off=14.0, hole=(-5500, 5500, -3500, 8500))
+    fc2.location.z = 3.0
+    fc2.data.materials.append(fcm)
+    under = grid_mesh("under_canopy", X0, X1, YA, YB, 10.0, z_off=9.0)  # dark foliage seen through crown gaps
+    under.data.materials.append(fcm)
+    tops = sorted(t.top for t in trees)
+    zm = tops[len(tops) // 12]
+    for i, (dz, op, sc) in enumerate([(1.5, 0.2, 0.0025)]):
+        mist_layer(f"mist{i}", zm + dz, (7000, 9000, 0, 2500), op, sc)
+    world_and_light(sun_az=-35, sun_el=20, haze=0.00011)
+
+    pl = build_plane()
+    for f in range(1, LEN + 1):
+        pl.location = plane_pos(f)
+        pl.rotation_euler = (0, math.radians(1.5 * math.sin(f / 50)), 0)
+        pl.keyframe_insert("location", frame=f)
+        pl.keyframe_insert("rotation_euler", frame=f)
+
+    # Scanner: across-track zigzag, +-28 degrees; beam fan of the last frame's sweep; points fill the swath.
+    TH, FS = math.radians(28), 2.2
+
+    def tri(t):
+        return 4 * abs((t * FS) % 1 - 0.5) - 1
+
+    K = 3
+    bms = beams(K, beam_m, 0.07)
+    pts, hs, births = [], [], []
+    RAYS = 300
+    for f in range(1, LEN + 1):
+        if f < F_ON:
+            for b in bms:
+                key_beam(b, f, Vector(), Vector((0, 0, 1)), 0.0)
+            continue
+        for k in range(RAYS):
+            tau = f - 1 + k / RAYS
+            t = (tau - 1) / FPS
+            P = plane_pos(tau) + PORT
+            fill = k % 3 != 0  # two of three returns from interleaved passes, filling the swath
+            th = TH * (rng.uniform(-1, 1) if fill else tri(t))
+            if fill:
+                P = P + Vector((0, rng.uniform(-V / (2 * FS) * 1.5, 0), 0))
+            d = Vector((math.sin(th), 0.0, -math.cos(th)))
+            hit, _ = cast(P, d, trees, grid)
+            pts.append(tuple(hit))
+            hs.append(hit.z - ground_z(hit.x, hit.y))
+            births.append(tau if not fill else tau + rng.uniform(0, 4))
+        P = plane_pos(f) + PORT
+        for i, b in enumerate(bms):
+            th = TH * tri((f - 1 - i / (8 * K)) / FPS)
+            hit, _ = cast(P, Vector((math.sin(th), 0.0, -math.cos(th))), trees, grid)
+            key_beam(b, f, P, hit, (1 - i / K) ** 1.5)
+        if f % 30 == 0:
+            log("scan frame", f, len(pts))
+    for b in bms:
+        set_interp(b, "CONSTANT")
+    log("tree hits", sum(1 for h in hs if h > 2), "of", len(hs), "tops", tops[0], tops[len(tops)//2], tops[-1], "zm", zm)
+    point_cloud("returns", pts, hs, births, pt_m, [(F_ON, 0.12), (200, 0.14), (320, 0.32), (LEN, 0.4)])
+
+    # Camera: low behind the plane, rising to a chase; from 6.7 s up and back to the wide view of the swath.
+    F_WIDE0, F_WIDE1 = 201, 395
+    wide_from, wide_to = Vector((-170, -60, 560)), Vector((0, 520, -10))
+    for f in range(1, LEN + 1):
+        P = plane_pos(f)
+        t = (f - 1) / FPS
+        rise = smooth(t / 4.2)
+        back = lerp(90, 58, rise) + 3.0 * max(0, t - 4.0)
+        frm = P + Vector((lerp(30, 20, rise), -back + V * 0.35 * t * (1 - rise), lerp(-12, 22, rise)))
+        to = P + Vector((0, lerp(60, 30, rise), lerp(-75, -38, rise)))
+        w = smooth((f - F_WIDE0) / (F_WIDE1 - F_WIDE0))
+        drift = Vector((0, 0.8 * max(0, f - F_WIDE1), 0))
+        key_cam(cam, f, frm.lerp(wide_from + drift, w), to.lerp(wide_to + drift, w))
+
+# ================================================================= through
+elif CLIP == "through":
+    GAP = (6.0, 34.0, 7.5)  # a clearing in the canopy near the frame centre
+    trees = place_forest(-420, 420, -260, 520, 12.0, clear=[GAP])
+    log(len(trees), "trees")
+    grid = build_grid(trees)
+    instancer("forest", trees, protos_coll, sweep=True)
+    # Understory shrubs (not ray-cast: low and mostly hidden).
+    shrub_coll = bpy.data.collections.new("shrub_protos")
+    for i, nm in enumerate(["shrub_02_a_LOD1", "shrub_02_b_LOD1", "shrub_02_c_LOD1"]):
+        o = append_object("shrub_02", nm)
+        o.name = f"s{i}"
+        o.location = (0, 0, 0)
+        shrub_coll.objects.link(o)
+        for m in o.data.materials:
+            add_dissolve(m)
+    shrubs = []
+    for _ in range(2600):
+        s = Tree()
+        x, y = rng.uniform(-130, 150), rng.uniform(-60, 200)
+        s.pos = Vector((x, y, ground_z(x, y) - 0.1))
+        s.tid = rng.randrange(3)
+        s.rot = rng.uniform(0, 6.3)
+        k = rng.uniform(1.3, 2.6)
+        s.scl = (k, k, k * rng.uniform(0.8, 1.3))
+        shrubs.append(s)
+    instancer("understory", shrubs, shrub_coll, sweep=True)
+    gm = ground_material()
+    fine = grid_mesh("ground_fine", -150, 170, -80, 230, 0.5)
+    fine.data.materials.append(gm)
+    coarse = grid_mesh("ground_coarse", -2000, 2000, -1500, 3000, 8.0, hole=(-148, 168, -78, 228))
+    coarse.data.materials.append(gm)
+    fc = grid_mesh("far_canopy", -6000, 6000, -4000, 9000, 30.0, z_off=22.0, hole=(-405, 405, -245, 505))
+    fc.data.materials.append(far_canopy_material())
+    world_and_light(sun_az=150, sun_el=14, haze=0.00045)
+    hz = next(n for n in bpy.data.materials["haze"].node_tree.nodes if n.type == "PRINCIPLED_VOLUME")
+    for f, val in ((F_SWEEP0, 0.00045), (F_SWEEP1, 0.0001)):  # the air clears as the trees go
+        hz.inputs["Density"].default_value = val
+        hz.inputs["Density"].keyframe_insert("default_value", frame=f)
+
+    # Camera: just above the canopy looking out, pushing toward the clearing; then tilting down and
+    # rising over the bare earth.
+    gz = ground_z(GAP[0], GAP[1])
+    poses = [(1, Vector((2, -38, gz + 34)), Vector((8, 40, gz + 6))),
+             (84, Vector((4, -22, gz + 30)), Vector((7, 34, gz))),
+             (125, Vector((4, -20, gz + 33)), Vector((8, 34, gz - 2))),
+             (190, Vector((0, -30, gz + 52)), Vector((10, 40, gz - 2))),
+             (LEN, Vector((34, -52, gz + 38)), Vector((4, 52, gz - 2)))]  # drifting across, raking over the relief
+    for f in range(1, LEN + 1):
+        for (fa, pa, ta), (fb, pb, tb) in zip(poses, poses[1:]):
+            if fa <= f <= fb:
+                key_cam(cam, f, pa.lerp(pb, smooth((f - fa) / (fb - fa))), ta.lerp(tb, smooth((f - fa) / (fb - fa))))
+                break
+
+    # Scanner high above and to the left, sweeping across the view; returns accumulate.
+    S0 = Vector((-260, 120, gz + 420))
+    F_BEAM_END = 130
+    K = 5
+    bms = beams(K, beam_m, 0.035)
+    pts, hs, births = [], [], []
+    for f in range(1, LEN + 1):
+        S = S0 + Vector((1.6 * f, 0, 0))
+        frame_hits = []
+        if f <= F_BEAM_END:
+            for k in range(140):
+                tau = f - 1 + k / 140
+                ph = (tau / 9.0) % 2
+                sx = ph if ph < 1 else 2 - ph  # zigzag 0..1 across the view
+                tx = lerp(-45, 70, sx) + rng.uniform(-6, 6)
+                ty = rng.uniform(-10, 95)
+                if 51 <= f <= 90 and rng.random() < 0.35:  # 1.7-3 s: rays aimed through the clearing
+                    a, r = rng.uniform(0, 6.3), GAP[2] * math.sqrt(rng.random())
+                    tx, ty = GAP[0] + r * math.cos(a), GAP[1] + r * math.sin(a)
+                tgt = Vector((tx, ty, ground_z(tx, ty)))
+                hit, on_tree = cast(S, tgt - S, trees, grid)
+                pts.append(tuple(hit))
+                hs.append(hit.z - ground_z(hit.x, hit.y))
+                births.append(tau)
+                frame_hits.append((hit, on_tree))
+        for i, b in enumerate(bms):
+            if frame_hits:
+                pick = frame_hits[(i * 37 + f * 11) % len(frame_hits)]
+                if 51 <= f <= 90 and i < 2:  # show the rays that reached the floor
+                    grounds = [h for h in frame_hits if not h[1]]
+                    if grounds:
+                        pick = grounds[(i + f) % len(grounds)]
+                fade = 1 - smooth((f - (F_BEAM_END - 12)) / 12)
+                key_beam(b, f, S, pick[0], (1 - i / (K + 1)) * fade)
+            else:
+                key_beam(b, f, S, S + Vector((0, 0, -1)), 0.0)
+    for b in bms:
+        set_interp(b, "CONSTANT")
+    log("returns", len(pts), "ground", sum(1 for h in hs if h < 1.2))
+    point_cloud("returns", pts, hs, births, pt_m, [(1, 0.06), (LEN, 0.08)])
+
+    # The trees as points, lit as the front passes them: samples of each nearby tree's surfaces.
+    cp, ch = [], []
+    for t in trees:
+        if not (-110 < t.pos.x < 170 and -70 < t.pos.y < 210):
+            continue
+        tc = PROTO_TRIS[t.tid]
+        loc = tc[nrng.integers(0, len(tc), 1400)]
+        M = np.array(t.M, np.float32)
+        wpos = loc @ M[:3, :3].T + M[:3, 3]
+        cp.append(wpos)
+        ch.append(wpos[:, 2] - t.pos.z)
+    cp = np.concatenate(cp)
+    ch = np.concatenate(ch)
+    log("tree cloud", len(cp))
+    point_cloud("tree_cloud", cp, ch, np.zeros(len(cp)), point_material(through_cloud=True), [(1, 0.05), (LEN, 0.05)])
+
+# ================================================================= the city (hook, reveal, city, named, thumb)
+else:
+    # The layout plan: fig4-core-clean.jpg, the paper's hillshade of the Valeriana core (CC BY 4.0).
+    # 1 px = 0.48 m. World origin on the large pyramid (px 648, 378); +x east, +y north.
+    # Heights, building forms and the road are illustrative; only the footprints come from the plan.
+    FIG4 = Path(__file__).resolve().parents[2] / "public" / "img" / "maya-city-valeriana" / "fig4-core-clean.jpg"
+    SPX = 0.48
+    PU, PV = 648, 378
+    fimg = bpy.data.images.load(str(FIG4))
+    IW, IH = fimg.size
+    rgb = np.array(fimg.pixels[:], np.float32).reshape(IH, IW, 4)[::-1, :, :3]  # row 0 = top of the picture
+
+    def px2w(u, v):
+        return (u - PU) * SPX, (PV - v) * SPX
+
+    def blur(a, r):
+        """Three box passes (about a Gaussian of sigma r)."""
+        for _ in range(3):
+            for ax in (0, 1):
+                pad = [(r + 1, r) if i == ax else (0, 0) for i in range(2)]
+                c = np.cumsum(np.pad(a, pad, mode="edge"), axis=ax)
+                n = c.shape[ax]
+                a = (np.take(c, np.arange(2 * r + 1, n), axis=ax) - np.take(c, np.arange(0, n - 2 * r - 1), axis=ax)) / (2 * r + 1)
+        return a
+
+    def norm(a, lo=5, hi=95):
+        p0, p1 = np.percentile(a, [lo, hi])
+        return np.clip((a - p0) / (p1 - p0), 0, 1)
+
+    L = rgb.mean(-1)
+    sat = rgb.max(-1) - rgb.min(-1)
+    teal = np.clip(rgb[..., 2] - rgb[..., 0], 0, None)
+    vv, uu = np.mgrid[0:IH, 0:IW]
+
+    # Terrain: hills read darker in the shaded relief, valleys teal. Gentle and approximate.
+    T = 15.0 * norm(blur(1.0 - L, 40)) - 4.0 * norm(blur(teal, 10), 50, 99.5)
+    for (u0, v0), (u1, v1) in zip([(430, 300), (418, 460), (396, 560)], [(418, 460), (396, 560), (378, 720)]):
+        # the seasonal stream the dam crosses
+        t = np.clip(((uu - u0) * (u1 - u0) + (vv - v0) * (v1 - v0)) / ((u1 - u0) ** 2 + (v1 - v0) ** 2), 0, 1)
+        d2 = ((uu - (u0 + t * (u1 - u0))) ** 2 + (vv - (v0 + t * (v1 - v0))) ** 2) * SPX * SPX
+        T -= 7.0 * np.exp(-d2 / (2 * 20.0 ** 2))
+
+    # Structures: the saturated red-orange raised shapes, as connected components.
+    mask = sat > 0.40
+    lab = np.zeros(mask.shape, np.int32)
+    comps = []
+    for y0, x0 in zip(*[a.tolist() for a in np.nonzero(mask)]):
+        if lab[y0, x0]:
+            continue
+        k = len(comps) + 1
+        stack, pix = [(y0, x0)], []
+        lab[y0, x0] = k
+        while stack:
+            y, x = stack.pop()
+            pix.append((y, x))
+            for yy, xx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if 0 <= yy < IH and 0 <= xx < IW and mask[yy, xx] and not lab[yy, xx]:
+                    lab[yy, xx] = k
+                    stack.append((yy, xx))
+        comps.append(np.array(pix))
+    MONUMENTS = [(648, 378), (917, 568), (1272, 312), (1374, 330), (396, 560)]  # modelled by hand below
+
+    def near_monument(u, v, r_px=55):
+        return any((u - mu) ** 2 + (v - mv) ** 2 < r_px * r_px for mu, mv in MONUMENTS)
+
+    Hs = np.zeros(mask.shape, np.float32)  # platform heights
+    FEATS = []  # (kind, u, v, angle, length m, width m, platform height)
+    for k, pix in enumerate(comps, 1):
+        n = len(pix)
+        if n < 25:
+            continue
+        y0, x0 = pix.min(0)
+        y1, x1 = pix.max(0) + 1
+        sub = lab[y0:y1, x0:x1] == k
+        # fill closed outlines, unless the inside is a courtyard (much larger than the outline)
+        outside = np.zeros_like(sub)
+        h_, w_ = sub.shape
+        st = [p for p in ([(y, 0) for y in range(h_)] + [(y, w_ - 1) for y in range(h_)] + [(0, x) for x in range(w_)] + [(h_ - 1, x) for x in range(w_)]) if not sub[p]]
+        for p in st:
+            outside[p] = True
+        while st:
+            y, x = st.pop()
+            for yy, xx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if 0 <= yy < h_ and 0 <= xx < w_ and not sub[yy, xx] and not outside[yy, xx]:
+                    outside[yy, xx] = True
+                    st.append((yy, xx))
+        filled = ~outside
+        if filled.sum() > 2.6 * n:
+            filled = sub
+        area = filled.sum() * SPX * SPX
+        h = float(np.clip(0.8 + math.sqrt(area) / 9.0, 0.8, 3.6))
+        blk = Hs[y0:y1, x0:x1]
+        blk[filled] = np.maximum(blk[filled], h)
+        cy, cx = pix.mean(0)
+        if near_monument(cx, cy, 60):  # the monuments and the pyramid's court are modelled by hand
+            continue
+        ev, evec = np.linalg.eigh(np.cov((pix - pix.mean(0)).T))
+        ang = math.atan2(-evec[0, 1], evec[1, 1])  # long axis as a world angle (image v grows south)
+        rel = (pix - pix.mean(0)) * SPX
+        a_long = rel @ np.array([evec[0, 1], evec[1, 1]])
+        a_short = rel @ np.array([evec[0, 0], evec[1, 0]])
+        ln = float(np.percentile(a_long, 98) - np.percentile(a_long, 2)) + 1.0
+        wd = float(np.percentile(a_short, 98) - np.percentile(a_short, 2)) + 1.0
+        if ln < 4.0 or wd < 2.5:
+            continue
+        ring = filled is sub and wd > 12
+        FEATS.append(("ring" if ring else "solid", cx, cy, ang, ln, wd, h, min(max(n * SPX * SPX / (2 * (ln + wd)), 3.0), 9.0)))
+    log("fig4 components", len(comps), "features", len(FEATS))
+
+    # Plazas, traced by hand from the pale flats of the plan: the court of the large pyramid, the causeway
+    # running east, the central plaza and its south arm, the E-group court and the ballcourt alley.
+    # Each is levelled to its own mean height and plastered.
+    plaza = np.zeros(mask.shape, np.float32)
+    flat = np.zeros(mask.shape, np.float32)
+    for (u0, v0, u1, v1) in [(588, 318, 708, 438), (700, 292, 1240, 322), (830, 250, 1000, 340), (885, 340, 945, 470),
+                             (1285, 280, 1360, 380), (903, 535, 931, 600)]:
+        plaza[v0:v1, u0:u1] = 1.0
+        flat[v0:v1, u0:u1] = float(np.mean(T[v0:v1, u0:u1])) + 0.4
+    level = float(np.mean(T[285:430, 760:1250]))
+    plaza = blur(plaza, 1)
+    flat = blur(flat, 1)
+    Tf = T * (1 - plaza) + flat * np.where(plaza > 0.01, 1.0, 0.0) * plaza / np.maximum(blur((flat > 0).astype(np.float32), 1), 1e-3)
+
+    def bump(field, u, v, h, su, sv, power=2.0):
+        field += h * np.exp(-(np.abs((uu - u) * SPX / su) ** power + np.abs((vv - v) * SPX / sv) ** power))
+
+    def down(a):  # to a 0.96 m grid
+        return a[: IH // 2 * 2, : IW // 2 * 2].reshape(IH // 2, 2, IW // 2, 2).mean((1, 3))
+
+    H_day = down(Tf)
+    ruinf = Tf + 0.75 * blur(Hs, 4)
+    bump(ruinf, 648, 378, 30.0, 17.0, 17.0, 2.4)  # the large pyramid today: a steep wooded hill
+    bump(ruinf, 1272, 312, 11.0, 10.0, 10.0, 1.6)
+    bump(ruinf, 1374, 330, 3.0, 6.0, 26.0, 4.0)
+    bump(ruinf, 905, 568, 3.0, 3.5, 13.0, 3.0)
+    bump(ruinf, 930, 568, 3.0, 3.5, 13.0, 3.0)
+    H_ruin = down(ruinf)
+    PLASTER = np.clip(down(plaza), 0, 1)
+    GH, GW = H_day.shape
+    GS = SPX * 2
+    GX0, GY1 = px2w(0, 0)  # world position of the plan's top-left corner
+
+    STATE = args.state if CLIP == "named" else {"hook": "ruin", "reveal": "ruin", "city": "day", "thumb": "day"}[CLIP]
+    H_now = H_day if STATE == "day" else H_ruin
+
+    def grid_sample(Hg, x, y):
+        gx = (x - GX0) / GS - 0.5
+        gy = (GY1 - y) / GS - 0.5
+        cx, cy = min(max(gx, 0.0), GW - 1.001), min(max(gy, 0.0), GH - 1.001)
+        i, j = int(cx), int(cy)
+        fx, fy = cx - i, cy - j
+        h = (Hg[j, i] * (1 - fx) * (1 - fy) + Hg[j, i + 1] * fx * (1 - fy) + Hg[j + 1, i] * (1 - fx) * fy + Hg[j + 1, i + 1] * fx * fy)
+        # beyond the plan: blend into gentle noise relief
+        ox = max(0.0, -gx, gx - (GW - 1)) * GS
+        oy = max(0.0, -gy, gy - (GH - 1)) * GS
+        w = smooth(math.hypot(ox, oy) / 150.0)
+        if w <= 0:
+            return float(h)
+        far = level + 10.0 * noise.fractal(Vector((x * 0.0013, y * 0.0013, 0.37)), 0.7, 2.0, 4, noise_basis="PERLIN_NEW")
+        return float(h * (1 - w) + far * w)
+
+    def city_ground(x, y):
+        return grid_sample(H_now, x, y)
+
+    ground_z = city_ground  # trees, the outer ground and everything placed follow the plan's relief
+
+    def plan_mesh(name, Hg, Hg2=None):
+        """One vertex per plan cell, with the plan's UVs, a plaster mask and (optionally) a second shape."""
+        X, Y = np.meshgrid(GX0 + (np.arange(GW) + 0.5) * GS, GY1 - (np.arange(GH) + 0.5) * GS)
+        co = np.stack([X, Y, Hg], -1).reshape(-1, 3).astype(np.float32)
+        idx = np.arange(GH * GW).reshape(GH, GW)
+        q = np.stack([idx[:-1, :-1], idx[1:, :-1], idx[1:, 1:], idx[:-1, 1:]], -1).reshape(-1, 4)
+        me = bpy.data.meshes.new(name)
+        me.vertices.add(len(co))
+        me.vertices.foreach_set("co", co.ravel())
+        me.loops.add(q.size)
+        me.loops.foreach_set("vertex_index", q.ravel().astype(np.int32))
+        me.polygons.add(len(q))
+        me.polygons.foreach_set("loop_start", np.arange(0, q.size, 4, dtype=np.int32))
+        me.update(calc_edges=True)
+        UV = np.stack(np.meshgrid((np.arange(GW) + 0.5) / GW, 1 - (np.arange(GH) + 0.5) / GH), -1).reshape(-1, 2)
+        me.uv_layers.new(name="UVMap").data.foreach_set("uv", UV[q.ravel()].ravel().astype(np.float32))
+        me.attributes.new("plaster", "FLOAT", "POINT").data.foreach_set("value", PLASTER.ravel().astype(np.float32))
+        me.shade_smooth()
+        o = link(bpy.data.objects.new(name, me))
+        if Hg2 is not None:
+            o.shape_key_add(name="ruin")
+            co2 = co.copy()
+            co2[:, 2] = Hg2.ravel()
+            o.shape_key_add(name="day").data.foreach_set("co", co2.ravel())
+        return o
+
+    # ---- materials of the living city
+    def pbr(name, col, rough=0.8, noise_amt=0.0, bump_amt=0.0, scale=0.6):
+        m, nt, out = new_mat(name)
+        bs = node(nt, "ShaderNodeBsdfPrincipled", Roughness=rough)
+        bs.inputs["Base Color"].default_value = (*col, 1)
+        if noise_amt:
+            tc = nt.nodes.new("ShaderNodeTexCoord")
+            nz = node(nt, "ShaderNodeTexNoise", Scale=scale, Detail=6.0)
+            nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+            mix = nt.nodes.new("ShaderNodeMix")
+            mix.data_type = "RGBA"
+            mix.inputs["A"].default_value = (*[c * (1 - noise_amt) for c in col], 1)
+            mix.inputs["B"].default_value = (*col, 1)
+            nt.links.new(nz.outputs["Fac"], mix.inputs["Factor"])
+            nt.links.new(mix.outputs["Result"], bs.inputs["Base Color"])
+            if bump_amt:
+                bp = node(nt, "ShaderNodeBump", Strength=bump_amt, Distance=0.05)
+                nt.links.new(nz.outputs["Fac"], bp.inputs["Height"])
+                nt.links.new(bp.outputs[0], bs.inputs["Normal"])
+        nt.links.new(bs.outputs[0], out.inputs["Surface"])
+        return m
+
+    M_PLASTER = pbr("plaster", (0.66, 0.62, 0.54), 0.85, 0.3, 0.15, 0.9)
+    M_RED = pbr("red_paint", (0.46, 0.14, 0.09), 0.75, 0.3, 0.1, 2.0)  # faded red
+    M_WASH = pbr("red_wash", (0.58, 0.34, 0.26), 0.85, 0.35, 0.15, 0.7)  # plaster with worn red paint
+    M_THATCH = pbr("thatch", (0.42, 0.33, 0.17), 0.95, 0.45, 0.6, 9.0)
+    M_DARK = pbr("doorway", (0.02, 0.018, 0.015), 0.9)
+    M_STONE = pbr("ruin_stone", (0.55, 0.53, 0.47), 0.9, 0.5, 0.6, 2.0)
+    M_EARTH = pbr("earthwork", (0.38, 0.33, 0.24), 0.95, 0.3, 0.3, 1.0)
+    M_WATER, nt, out = new_mat("water")
+    bs = node(nt, "ShaderNodeBsdfPrincipled", Roughness=0.04)
+    bs.inputs["Base Color"].default_value = (0.015, 0.04, 0.035, 1)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    wn = node(nt, "ShaderNodeTexNoise", Scale=0.15, Detail=3.0)
+    nt.links.new(tc.outputs["Object"], wn.inputs["Vector"])
+    bp = node(nt, "ShaderNodeBump", Strength=0.08)
+    nt.links.new(wn.outputs["Fac"], bp.inputs["Height"])
+    nt.links.new(bp.outputs[0], bs.inputs["Normal"])
+    nt.links.new(bs.outputs[0], out.inputs["Surface"])
+
+    def city_ground_material(reveal=False):
+        """Dry grass and bare earth, plastered where the plan has platforms and plazas. reveal: black,
+        then the plan image as the ground, then this."""
+        m, nt, out = new_mat("ground_reveal" if reveal else "ground_day")
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        nz = node(nt, "ShaderNodeTexNoise", Scale=0.04, Detail=6.0)
+        nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+        nz2 = node(nt, "ShaderNodeTexNoise", Scale=0.8, Detail=4.0)
+        nt.links.new(tc.outputs["Object"], nz2.inputs["Vector"])
+        cr = nt.nodes.new("ShaderNodeValToRGB")
+        e = cr.color_ramp.elements
+        e[0].position, e[0].color = 0.4, (0.075, 0.12, 0.03, 1)
+        e[1].position, e[1].color = 0.75, (0.25, 0.19, 0.11, 1)
+        nt.links.new(math_node(nt, "ADD", math_node(nt, "MULTIPLY", nz.outputs["Fac"], 0.8), math_node(nt, "MULTIPLY", nz2.outputs["Fac"], 0.3)), cr.inputs["Fac"])
+        grass = node(nt, "ShaderNodeBsdfPrincipled", Roughness=0.95)
+        nt.links.new(cr.outputs["Color"], grass.inputs["Base Color"])
+        fine = node(nt, "ShaderNodeTexNoise", Scale=4.0, Detail=8.0)  # tufts and ruts, for close views
+        nt.links.new(tc.outputs["Object"], fine.inputs["Vector"])
+        gb = node(nt, "ShaderNodeBump", Strength=0.35, Distance=0.1)
+        nt.links.new(fine.outputs["Fac"], gb.inputs["Height"])
+        nt.links.new(gb.outputs[0], grass.inputs["Normal"])
+        pl = node(nt, "ShaderNodeBsdfPrincipled", Roughness=0.85)
+        pcol = nt.nodes.new("ShaderNodeMix")
+        pcol.data_type = "RGBA"
+        pcol.inputs["A"].default_value = (0.5, 0.47, 0.4, 1)
+        pcol.inputs["B"].default_value = (0.64, 0.6, 0.52, 1)
+        nt.links.new(nz2.outputs["Fac"], pcol.inputs["Factor"])
+        nt.links.new(pcol.outputs["Result"], pl.inputs["Base Color"])
+        at = nt.nodes.new("ShaderNodeAttribute")
+        at.attribute_name = "plaster"
+        mx = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(at.outputs["Fac"], mx.inputs[0])
+        nt.links.new(grass.outputs[0], mx.inputs[1])
+        nt.links.new(pl.outputs[0], mx.inputs[2])
+        if not reveal:
+            nt.links.new(mx.outputs[0], out.inputs["Surface"])
+            return m
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        tex.image = fimg
+        tex.extension = "EXTEND"
+        uvn = nt.nodes.new("ShaderNodeUVMap")
+        nt.links.new(uvn.outputs[0], tex.inputs["Vector"])
+        scan = node(nt, "ShaderNodeBsdfDiffuse", Roughness=1.0)
+        nt.links.new(tex.outputs["Color"], scan.inputs["Color"])
+        sem = node(nt, "ShaderNodeEmission", Strength=0.08)  # a little glow; the sun shades the relief
+        nt.links.new(tex.outputs["Color"], sem.inputs["Color"])
+        sadd = nt.nodes.new("ShaderNodeAddShader")
+        nt.links.new(scan.outputs[0], sadd.inputs[0])
+        nt.links.new(sem.outputs[0], sadd.inputs[1])
+        blk = node(nt, "ShaderNodeEmission", Strength=0.0)
+        f1, f2 = nt.nodes.new("ShaderNodeValue"), nt.nodes.new("ShaderNodeValue")
+        for v_, keys in ((f1, [(1, 0), (231, 0), (262, 1)]), (f2, [(1, 0), (330, 0), (390, 1)])):
+            for f, val in keys:
+                v_.outputs[0].default_value = val
+                v_.outputs[0].keyframe_insert("default_value", frame=f)
+        set_interp(nt, "LINEAR")
+        m1, m2 = nt.nodes.new("ShaderNodeMixShader"), nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(f1.outputs[0], m1.inputs[0])
+        nt.links.new(blk.outputs[0], m1.inputs[1])
+        nt.links.new(sadd.outputs[0], m1.inputs[2])
+        nt.links.new(f2.outputs[0], m2.inputs[0])
+        nt.links.new(m1.outputs[0], m2.inputs[1])
+        nt.links.new(mx.outputs[0], m2.inputs[2])
+        nt.links.new(m2.outputs[0], out.inputs["Surface"])
+        return m
+
+    # ---- architecture
+    class MB:
+        """Tiny mesh builder: boxes, frusta and hipped roofs, each with a material index."""
+
+        def __init__(self):
+            self.v, self.f, self.m = [], [], []
+
+        def frustum(self, cx, cy, z0, w0, d0, z1, w1, d1, mi=0, ang=0.0):
+            ca, sa = math.cos(ang), math.sin(ang)
+            base = len(self.v)
+            for z, w, d in ((z0, w0, d0), (z1, w1, d1)):
+                for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                    lx, ly = sx * w / 2, sy * d / 2
+                    self.v.append((cx + lx * ca - ly * sa, cy + lx * sa + ly * ca, z))
+            for f in ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)):
+                self.f.append(tuple(base + i for i in f))
+                self.m.append(mi)
+
+        def box(self, cx, cy, z0, w, d, h, mi=0, ang=0.0):
+            self.frustum(cx, cy, z0, w, d, z0 + h, w, d, mi, ang)
+
+        def roof(self, cx, cy, z0, w, d, h, mi, ang=0.0):
+            ca, sa = math.cos(ang), math.sin(ang)
+            base = len(self.v)
+            for lx, ly, lz in [(-w / 2, -d / 2, 0), (w / 2, -d / 2, 0), (w / 2, d / 2, 0), (-w / 2, d / 2, 0), (-w * 0.22, 0, h), (w * 0.22, 0, h)]:
+                self.v.append((cx + lx * ca - ly * sa, cy + lx * sa + ly * ca, z0 + lz))
+            for f in ((0, 1, 5, 4), (2, 3, 4, 5), (1, 2, 5), (3, 0, 4), (0, 3, 2, 1)):
+                self.f.append(tuple(base + i for i in f))
+                self.m.append(mi)
+
+        def obj(self, name, mats, bevel=0.0):
+            me = bpy.data.meshes.new(name)
+            me.from_pydata(self.v, [], self.f)
+            for mm in mats:
+                me.materials.append(mm)
+            me.polygons.foreach_set("material_index", self.m)
+            o = link(bpy.data.objects.new(name, me))
+            if bevel:
+                bv = o.modifiers.new("bevel", "BEVEL")
+                bv.width = bevel
+                bv.segments = 2
+                bv.limit_method = "ANGLE"
+            return o
+
+    MATS = [M_PLASTER, M_RED, M_THATCH, M_DARK, M_WASH]
+    OUTLINES = []  # polylines tracing the large pyramid, for the hook's glowing outline
+
+    def stepped_pyramid(name, u, v, base, top, height, tiers, stairs=("e",), temple=True):
+        x, y = px2w(u, v)
+        z0 = min(grid_sample(H_day, x + dx, y + dy) for dx in (-base / 2, base / 2) for dy in (-base / 2, base / 2)) - 0.5
+        mb = MB()
+        th = height / tiers
+        corners = []
+        for i in range(tiers):
+            w0 = lerp(base, top, i / tiers)
+            w1 = lerp(base, top, (i + 1) / tiers)
+            za, zb = z0 + i * th, z0 + (i + 1) * th
+            wt = w1 + (w0 - w1) * 0.25
+            mb.frustum(x, y, za, w0, w0, zb - th * 0.2, wt, wt, mi=4)  # battered tier face
+            mb.box(x, y, zb - th * 0.2, wt, wt, th * 0.2, mi=4)  # vertical moulding
+            corners.append((za, w0))
+        corners.append((z0 + height, top))
+        zt = z0 + height
+        for s in stairs:
+            ang = {"e": 0.0, "n": math.pi / 2, "w": math.pi, "s": -math.pi / 2}[s]
+            sw = base * 0.24
+            nsteps = tiers * 7
+            run = (base - top) / 2 + 2.0
+            for k in range(nsteps):
+                t0 = k / nsteps
+                r = top / 2 + run * (1 - t0)
+                mb.box(x + math.cos(ang) * r / 2, y + math.sin(ang) * r / 2, z0, r, sw, height * (t0 + 1 / nsteps), mi=0, ang=ang)
+        if temple:
+            tw, td = top * 0.82, top * 0.62
+            mb.box(x, y, zt, tw + 0.6, td + 0.6, 0.6)
+            mb.box(x, y, zt + 0.6, tw, td, 3.4, mi=1)
+            mb.box(x + tw / 2 + 0.01, y, zt + 0.6, 0.3, td * 0.3, 2.2, mi=3)  # doorway, facing the stair (east)
+            mb.box(x, y, zt + 4.0, tw + 0.5, td + 0.5, 0.5)
+            mb.frustum(x, y, zt + 4.5, td * 0.8, tw * 0.25, zt + 7.8, td * 0.55, tw * 0.15, mi=1, ang=math.pi / 2)  # roof comb
+            corners.append((zt + 4.5, max(tw, td)))
+        if name == "pyr":
+            for z, w in corners:
+                OUTLINES.append([(x - w / 2, y - w / 2, z), (x + w / 2, y - w / 2, z), (x + w / 2, y + w / 2, z), (x - w / 2, y + w / 2, z), (x - w / 2, y - w / 2, z)])
+            for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                OUTLINES.append([(x + sx * w / 2, y + sy * w / 2, z) for z, w in corners[: tiers + 1]])
+        return mb.obj(name, MATS, bevel=0.12)
+
+    BUILDINGS = []
+
+    def build_city_day():
+        BUILDINGS.append(stepped_pyramid("pyr", 648, 378, 34.0, 11.0, 22.0, 6))
+        x, y = px2w(648, 378)
+        mb = MB()
+        for (ox, oy, L_, W_, a_) in ((0, 34.5, 78, 9, 0.0), (0, -34.5, 78, 9, 0.0), (-34.5, 0, 60, 9, math.pi / 2),
+                                      (34.5, 21, 18, 9, math.pi / 2), (34.5, -21, 18, 9, math.pi / 2)):
+            z = grid_sample(H_day, x + ox, y + oy) - 0.4
+            mb.frustum(x + ox, y + oy, z, L_, W_, z + 3.2, L_ - 1.4, W_ - 1.4, ang=a_)
+            mb.box(x + ox, y + oy, z + 3.2, L_ - 4, W_ - 4.5, 2.8, ang=a_)
+            mb.box(x + ox, y + oy, z + 6.0, L_ - 3.6, W_ - 4.1, 0.5, mi=1, ang=a_)
+        BUILDINGS.append(mb.obj("court", MATS, bevel=0.08))
+        BUILDINGS.append(stepped_pyramid("egpyr", 1272, 312, 22.0, 7.0, 12.0, 4, stairs=("e", "n", "w", "s"), temple=False))
+        # E-group: the long platform east of the radial pyramid, with three small temples
+        x, y = px2w(1374, 330)
+        z0 = grid_sample(H_day, x, y) - 0.4
+        mb = MB()
+        mb.frustum(x, y, z0, 14, 58, z0 + 3.5, 12, 56)
+        for dy in (-20, 0, 20):
+            mb.box(x, y + dy, z0 + 3.5, 6, 10 if dy == 0 else 8, 3.0, mi=1)
+            mb.box(x, y + dy, z0 + 6.5, 6.5, 10.5 if dy == 0 else 8.5, 0.4)
+        BUILDINGS.append(mb.obj("egplat", MATS, bevel=0.1))
+        # ballcourt: two parallel north-south mounds with sloping benches
+        x, y = px2w(917, 568)
+        z0 = grid_sample(H_day, x, y) - 0.3
+        mb = MB()
+        for side in (-1, 1):
+            cx = x + side * 9.5
+            mb.frustum(cx, y, z0, 9, 30, z0 + 1.2, 8, 29.5)
+            mb.frustum(cx + side * 1.5, y, z0 + 1.2, 6, 29.5, z0 + 4.2, 4.2, 28)
+            mb.box(cx + side * 2.2, y, z0 + 4.2, 3.6, 12, 2.6, mi=1)
+        BUILDINGS.append(mb.obj("ball", MATS, bevel=0.1))
+        # dam across the stream, with the reservoir behind it (north)
+        x, y = px2w(396, 560)
+        z0 = grid_sample(H_day, x, y)
+        crest = z0 + 4.5
+        mb = MB()
+        mb.frustum(x, y, z0 - 2, 56, 16, crest, 50, 5)
+        BUILDINGS.append(mb.obj("dam", [M_EARTH]))
+        wme = bpy.data.meshes.new("reservoir")
+        wl = crest - 1.2
+        wme.from_pydata([(x - 70, y + 2, wl), (x + 70, y + 2, wl), (x + 70, y + 160, wl), (x - 70, y + 160, wl)], [], [(0, 1, 2, 3)])
+        wme.materials.append(M_WATER)
+        link(bpy.data.objects.new("reservoir", wme))
+        # platforms, range buildings and houses traced from the plan (one object, to keep the scene light)
+        mb = MB()
+
+        def house(x, y, z, ang, ln, wd):
+            nx, ny = math.cos(ang + math.pi / 2), math.sin(ang + math.pi / 2)
+            mb.box(x, y, z, ln, wd, 2.2, ang=ang)
+            mb.box(x + nx * wd * 0.501, y + ny * wd * 0.501, z, 0.9, 0.05, 1.7, mi=3, ang=ang)
+            mb.roof(x, y, z + 2.2, ln + 1.1, wd + 1.1, 2.7, mi=2, ang=ang)
+
+        def rng_bldg(x, y, z, ang, ln, wd):
+            nx, ny = math.cos(ang + math.pi / 2), math.sin(ang + math.pi / 2)
+            mb.box(x, y, z, ln, wd, 3.0, ang=ang)
+            mb.box(x, y, z + 3.0, ln + 0.4, wd + 0.4, 0.5, mi=1, ang=ang)
+            nd = max(1, int(ln / 5))
+            for k in range(nd):
+                t = (k + 0.5) / nd - 0.5
+                mb.box(x + math.cos(ang) * t * ln + nx * wd / 2, y + math.sin(ang) * t * ln + ny * wd / 2, z, 1.1, 0.06, 2.0, mi=3, ang=ang)
+
+        for kind, u, v, ang, ln, wd, h, thick in FEATS:
+            x, y = px2w(u, v)
+            ca, sa = math.cos(ang), math.sin(ang)
+            nx, ny = -sa, ca
+            if kind == "ring":  # a courtyard group: four long mounds around an open patio
+                for (ox, oy, L_, W_, a_) in ((0, wd / 2 - thick / 2, ln, thick, ang), (0, -wd / 2 + thick / 2, ln, thick, ang),
+                                              (ln / 2 - thick / 2, 0, wd - 2 * thick, thick, ang + math.pi / 2), (-ln / 2 + thick / 2, 0, wd - 2 * thick, thick, ang + math.pi / 2)):
+                    px_, py_ = x + ca * ox + nx * oy, y + sa * ox + ny * oy
+                    z = grid_sample(H_day, px_, py_) - 0.3
+                    mb.frustum(px_, py_, z, L_, W_, z + h, L_ - 1.2, W_ - 1.2, ang=a_)
+                    if L_ > 9:
+                        rng_bldg(px_, py_, z + h, a_, L_ - 3.0, max(W_ - 3.0, 2.5))
+                    else:
+                        house(px_, py_, z + h, a_, min(L_ - 2, 6), max(W_ - 2.5, 2.5))
+                continue
+            z = min(grid_sample(H_day, x + ca * s1 * ln / 2 + nx * s2 * wd / 2, y + sa * s1 * ln / 2 + ny * s2 * wd / 2) for s1 in (-1, 1) for s2 in (-1, 1)) - 0.3
+            mb.frustum(x, y, z, ln, wd, z + h + 0.3, ln - 1.0, wd - 1.0, ang=ang)  # plastered platform
+            zt = z + h + 0.3
+            if ln > 16 and wd < 9:
+                rng_bldg(x, y, zt, ang, ln - 3.0, max(wd - 3.0, 2.5))
+            else:  # one or more thatched houses along the platform
+                nh = max(1, min(4, int(ln / 7)))
+                for k in range(nh):
+                    t = (k + 0.5) / nh - 0.5
+                    hl = min(ln / nh - 1.5, 7.0)
+                    if hl < 2.5:
+                        continue
+                    house(x + ca * t * ln, y + sa * t * ln, zt, ang, hl, min(wd - 2.0, 4.5))
+        BUILDINGS.append(mb.obj("houses", MATS))
+
+    def maize(fields):
+        """Maize as instanced plants (a stalk, strap leaves and a tassel), in rows."""
+        mb = MB()
+        mb.box(0, 0, 0, 0.05, 0.05, 2.1)
+        for k in range(7):
+            a = k * 2.4
+            z = 0.4 + k * 0.22
+            mb.frustum(math.cos(a) * 0.35, math.sin(a) * 0.35, z, 0.7, 0.07, z + 0.12, 0.6, 0.02, ang=a)
+        mb.box(0, 0, 2.1, 0.03, 0.03, 0.3, mi=1)
+        o = mb.obj("maize_plant", [pbr("maize_leaf", (0.13, 0.24, 0.05), 0.7, 0.3), pbr("tassel", (0.6, 0.5, 0.25), 0.8)])
+        scene.collection.objects.unlink(o)
+        coll = bpy.data.collections.new("maize_protos")
+        coll.objects.link(o)
+        items = []
+        for (u0, v0, u1, v1) in fields:
+            (x0, y1), (x1, y0) = px2w(u0, v0), px2w(u1, v1)
+            for gx in np.arange(x0, x1, 0.95):
+                for gy in np.arange(y0, y1, 0.8):
+                    s = Tree()
+                    px_, py_ = gx + rng.uniform(-0.15, 0.15), gy + rng.uniform(-0.15, 0.15)
+                    s.pos = Vector((px_, py_, grid_sample(H_now, px_, py_) - 0.05))
+                    s.tid, s.rot = 0, rng.uniform(0, 6.3)
+                    k = rng.uniform(0.75, 1.1)
+                    s.scl = (k, k, k)
+                    items.append(s)
+        return instancer("maize", items, coll)
+
+    def add_life():
+        """Thin hearth smoke over a few houses, and black vultures soaring high over the city."""
+        m, nt, out = new_mat("smoke")
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = (1.0, 1.0, 0.35)
+        nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+        for f, z in ((1, 0.0), (LEN, -LEN * 0.04)):  # the smoke rises
+            mp.inputs["Location"].default_value = (0, 0, z)
+            mp.inputs["Location"].keyframe_insert("default_value", frame=f)
+        set_interp(nt, "LINEAR")
+        nz = node(nt, "ShaderNodeTexNoise", Scale=0.6, Detail=4.0)
+        nt.links.new(mp.outputs[0], nz.inputs["Vector"])
+        gen = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(tc.outputs["Generated"], gen.inputs[0])
+        rad = nt.nodes.new("ShaderNodeVectorMath")  # distance from the plume's axis, 0..1
+        rad.operation = "LENGTH"
+        cx = math_node(nt, "SUBTRACT", math_node(nt, "MULTIPLY", gen.outputs["X"], 2.0), 1.0)
+        cy = math_node(nt, "SUBTRACT", math_node(nt, "MULTIPLY", gen.outputs["Y"], 2.0), 1.0)
+        cmb = nt.nodes.new("ShaderNodeCombineXYZ")
+        nt.links.new(cx, cmb.inputs["X"])
+        nt.links.new(cy, cmb.inputs["Y"])
+        nt.links.new(cmb.outputs[0], rad.inputs[0])
+        width = math_node(nt, "ADD", 0.25, math_node(nt, "MULTIPLY", gen.outputs["Z"], 0.7))  # widens as it rises
+        core = math_node(nt, "SUBTRACT", 1.0, math_node(nt, "DIVIDE", rad.outputs["Value"], width), clamp=True)
+        fade = math_node(nt, "SUBTRACT", 1.0, gen.outputs["Z"], clamp=True)
+        dens = math_node(nt, "MULTIPLY", math_node(nt, "MULTIPLY", core, fade),
+                         math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", nz.outputs["Fac"], 0.35, clamp=True), 1.2))
+        vol = node(nt, "ShaderNodeVolumePrincipled", Color=(0.75, 0.74, 0.72, 1))
+        nt.links.new(dens, vol.inputs["Density"])
+        nt.links.new(vol.outputs[0], out.inputs["Volume"])
+        houses = [f_ for f_ in FEATS if f_[0] == "solid" and f_[4] < 16]
+        for k, (_, u, v, *_r) in enumerate(houses[:: max(1, len(houses) // 7)][:7]):
+            x, y = px2w(u, v)
+            z = grid_sample(H_day, x, y) + 5.5
+            me = bpy.data.meshes.new(f"smoke{k}")
+            w, h = 7.0, 30.0
+            me.from_pydata([(a * w / 2, b * w / 2, c * h) for c in (0, 1) for b in (-1, 1) for a in (-1, 1)], [],
+                           [(0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2), (1, 3, 7, 5)])
+            me.materials.append(m)
+            o = link(bpy.data.objects.new(f"smoke{k}", me))
+            o.location = (x, y, z)
+            o.rotation_euler = (0.0, 0.18, rng.uniform(0, 6.3))  # leaning with a light breeze
+            o.visible_shadow = False
+        bm, bnt, bout = new_mat("bird")
+        bs = node(bnt, "ShaderNodeBsdfPrincipled", Roughness=0.8)
+        bs.inputs["Base Color"].default_value = (0.02, 0.02, 0.02, 1)
+        bnt.links.new(bs.outputs[0], bout.inputs["Surface"])
+        for k in range(7):
+            me = bpy.data.meshes.new(f"bird{k}")
+            me.from_pydata([(0, 0.35, 0), (0, -0.3, 0), (-0.85, -0.05, 0.12), (0.85, -0.05, 0.12), (-1.6, -0.15, 0.05), (1.6, -0.15, 0.05)], [],
+                           [(0, 2, 1), (0, 1, 3), (2, 4, 1), (3, 1, 5)])
+            me.materials.append(bm)
+            o = link(bpy.data.objects.new(f"bird{k}", me))
+            cxb, cyb = rng.uniform(-60, 300), rng.uniform(-260, 60)
+            r, zb, w0, ph = rng.uniform(25, 55), grid_sample(H_day, 0, 0) + rng.uniform(70, 110), rng.choice((-1, 1)) * rng.uniform(0.12, 0.2), rng.uniform(0, 6.3)
+            for f in range(1, LEN + 1, 3):
+                a = ph + w0 * f / 30 * 2.0
+                o.location = (cxb + r * math.cos(a), cyb + r * math.sin(a), zb + 2.0 * math.sin(f / 40 + k))
+                o.rotation_euler = (0.0, -0.35 * math.copysign(1, w0), a + math.copysign(math.pi / 2, w0) - math.pi / 2)
+                o.keyframe_insert("location", frame=f)
+                o.keyframe_insert("rotation_euler", frame=f)
+
+    FIELDS = [(1180, 640, 1330, 760), (1350, 700, 1480, 850), (60, 700, 200, 830), (1500, 920, 1640, 1040), (240, 1010, 390, 1110)]
+
+    # ---- the scene for this state
+    PW, PH = GW * GS, GH * GS
+    ex0, ex1, ey0, ey1 = GX0 - 300, GX0 + PW + 300, GY1 - PH - 300, GY1 + 300
+    CX, CY = GX0 + PW / 2, GY1 - PH / 2
+
+    def in_city(x, y):
+        return ((x - CX) / (PW / 2 + 30)) ** 2 + ((y - CY) / (PH / 2 + 30)) ** 2 < 1.0
+
+    ROAD, CLEARINGS = [], []
+    if CLIP == "named" and STATE == "ruin":
+        # A generic modern two-lane road passing just south of the ruins (placement illustrative),
+        # and small farm clearings beside it.
+        ctrl = [Vector((-700, -480, 0)), Vector((-200, -330, 0)), Vector((250, -300, 0)), Vector((700, -380, 0)), Vector((1200, -330, 0))]
+        for i in range(len(ctrl) - 1):
+            p0, p1, p2, p3 = ctrl[max(i - 1, 0)], ctrl[i], ctrl[i + 1], ctrl[min(i + 2, len(ctrl) - 1)]
+            for k in range(40):
+                t = k / 40
+                ROAD.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
+        ROAD.append(ctrl[-1])
+        CLEARINGS = [(60, -255, 32), (160, -240, 26), (-120, -270, 28), (330, -255, 30)]
+    if CLIP == "hook":
+        CLEARINGS = [(0, 0, 6.5)]  # weathered stone showing at the summit
+
+    def road_dist(x, y):
+        return min((Vector((x, y, 0)) - q).length for q in ROAD[::2])
+
+    fcm = far_canopy_material()
+    fc = grid_mesh("far_canopy", -6000, 6000, -6000, 6000, 30.0, z_off=17.0, hole=(ex0 - 260, ex1 + 260, ey0 - 260, ey1 + 260))
+    fc.data.materials.append(fcm)
+    fc2 = grid_mesh("far_canopy2", -150000, 150000, -150000, 150000, 1000.0, z_off=17.0, hole=(-5500, 5500, -5500, 5500))
+    fc2.location.z = 3.0
+    fc2.data.materials.append(fcm)
+    day_mat = city_ground_material()
+    trees = []
+    if CLIP != "reveal":
+        g_in = plan_mesh("plan_ground", H_now)
+        g_in.data.materials.append(day_mat if STATE == "day" else ground_material())
+        g_out = grid_mesh("outer_ground", -2500, 2800, -2300, 2000, 8.0, hole=(GX0 + 16, GX0 + PW - 16, GY1 - PH + 16, GY1 - 16))
+        g_out.location.z = -0.4
+        g_out.data.materials.append(g_in.data.materials[0])
+        fx0, fx1, fy0, fy1 = ex0 - 300, ex1 + 300, ey0 - 300, ey1 + 300
+        trees = place_forest(fx0, fx1, fy0, fy1, 9.5, clear=CLEARINGS)
+        if STATE == "day":
+            busy = blur((Hs > 0).astype(np.float32), 6) + plaza
+
+            def open_ground(x, y):
+                u, v = int(x / SPX + PU), int(PV - y / SPX)
+                return 0 <= u < IW and 0 <= v < IH and busy[v, u] < 0.05
+
+            trees = [t for t in trees if not in_city(t.pos.x, t.pos.y) or (rng.random() < 0.05 and open_ground(t.pos.x, t.pos.y)
+                                                                         and min((t.pos.x - mx_) ** 2 + (t.pos.y - my_) ** 2 for mx_, my_ in [px2w(*m_) for m_ in MONUMENTS]) > 45 ** 2)]
+        if CLIP == "thumb":
+            trees = [t for t in trees if (t.pos.x + 100) ** 2 + (t.pos.y + 90) ** 2 > 70 ** 2]
+        for t in trees:  # scrubby growth on the rubble of the mounds: smaller trees
+            rr = math.hypot(t.pos.x, t.pos.y)
+            if rr < 18:
+                k = lerp(0.45, 1.0, smooth((rr - 5) / 13))
+                t.scl = tuple(c * k for c in t.scl)
+                t.top = t.pos.z + (t.top - t.pos.z) * k
+        if ROAD:
+            trees = [t for t in trees if road_dist(t.pos.x, t.pos.y) > 9 + t.r * 0.5]
+        if STATE == "ruin" and not ROAD:
+            under = grid_mesh("under_canopy", fx0, fx1, fy0, fy1, 10.0, z_off=9.0, hole=(-34, 34, -34, 34))  # not over the big mound
+            under.data.materials.append(fcm)
+        log(len(trees), "trees")
+        instancer("forest", trees, protos_coll)
+    if STATE == "day" and CLIP not in ("reveal",):
+        build_city_day()
+        maize(FIELDS)
+        if CLIP in ("city", "named"):
+            add_life()
+    if ROAD:
+        vs, fs = [], []
+        for i, q in enumerate(ROAD):
+            d = (ROAD[min(i + 1, len(ROAD) - 1)] - ROAD[max(i - 1, 0)]).normalized()
+            nrm = Vector((-d.y, d.x, 0))
+            zc_ = grid_sample(H_now, q.x, q.y)
+            for s in (-5.2, 5.2):
+                vs.append((q.x + nrm.x * s, q.y + nrm.y * s, max(zc_, grid_sample(H_now, q.x + nrm.x * s, q.y + nrm.y * s)) + 0.35))
+            if i:
+                a = 2 * (i - 1)
+                fs.append((a, a + 1, a + 3, a + 2))
+        me = bpy.data.meshes.new("road")
+        me.from_pydata(vs, [], fs)
+        uv = me.uv_layers.new()
+        acc = [0.0]
+        for i in range(1, len(ROAD)):
+            acc.append(acc[-1] + (ROAD[i] - ROAD[i - 1]).length)
+        for poly in me.polygons:
+            for li in poly.loop_indices:
+                vi = me.loops[li].vertex_index
+                uv.data[li].uv = (vi % 2, acc[vi // 2] / 10.4)  # v in road widths
+        m, nt, out = new_mat("asphalt")
+        uvn = nt.nodes.new("ShaderNodeUVMap")
+        sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        nt.links.new(uvn.outputs[0], sep.inputs[0])
+        off = math_node(nt, "ABSOLUTE", math_node(nt, "SUBTRACT", sep.outputs["X"], 0.5))
+        centre = math_node(nt, "MULTIPLY", math_node(nt, "LESS_THAN", off, 0.012), math_node(nt, "LESS_THAN", math_node(nt, "FRACT", math_node(nt, "DIVIDE", sep.outputs["Y"], 0.9)), 0.4))
+        edge = math_node(nt, "MULTIPLY", math_node(nt, "GREATER_THAN", off, 0.452), math_node(nt, "LESS_THAN", off, 0.468))
+        nz = node(nt, "ShaderNodeTexNoise", Scale=3.0, Detail=4.0)
+        tco = nt.nodes.new("ShaderNodeTexCoord")
+        nt.links.new(tco.outputs["Object"], nz.inputs["Vector"])
+        cm = nt.nodes.new("ShaderNodeMix")
+        cm.data_type = "RGBA"
+        cm.inputs["A"].default_value = (0.045, 0.045, 0.045, 1)
+        cm.inputs["B"].default_value = (0.09, 0.088, 0.085, 1)
+        nt.links.new(nz.outputs["Fac"], cm.inputs["Factor"])
+        cm2 = nt.nodes.new("ShaderNodeMix")
+        cm2.data_type = "RGBA"
+        nt.links.new(cm.outputs["Result"], cm2.inputs["A"])
+        cm2.inputs["B"].default_value = (0.75, 0.6, 0.12, 1)
+        nt.links.new(centre, cm2.inputs["Factor"])
+        cm3 = nt.nodes.new("ShaderNodeMix")
+        cm3.data_type = "RGBA"
+        nt.links.new(cm2.outputs["Result"], cm3.inputs["A"])
+        cm3.inputs["B"].default_value = (0.8, 0.8, 0.78, 1)
+        nt.links.new(edge, cm3.inputs["Factor"])
+        bs = node(nt, "ShaderNodeBsdfPrincipled", Roughness=0.75)
+        nt.links.new(cm3.outputs["Result"], bs.inputs["Base Color"])
+        nt.links.new(bs.outputs[0], out.inputs["Surface"])
+        me.materials.append(m)
+        link(bpy.data.objects.new("road", me))
+        fl = []
+        for cx, cy, r in CLEARINGS:
+            u0, v0 = cx / SPX + PU - r / SPX * 0.6, PV - cy / SPX - r / SPX * 0.5
+            fl.append((u0, v0, u0 + r / SPX * 1.2, v0 + r / SPX))
+        maize(fl)
+
+    # ---- per-clip light, camera and extras
+    def cam_keys(keys):
+        """Catmull-Rom through (frame, position, target) keys, keyed on every frame."""
+        fr = [k[0] for k in keys]
+        for f in range(1, LEN + 1):
+            i = next((j for j in range(len(keys) - 1) if fr[j] <= f <= fr[j + 1]), len(keys) - 2)
+            t = min(1.0, max(0.0, (f - fr[i]) / (fr[i + 1] - fr[i])))
+            res = []
+            for c in (1, 2):
+                p0, p1, p2, p3 = (Vector(keys[max(i - 1, 0)][c]), Vector(keys[i][c]), Vector(keys[i + 1][c]), Vector(keys[min(i + 2, len(keys) - 1)][c]))
+                res.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
+            key_cam(cam, f, res[0], res[1])
+
+    pz = grid_sample(H_day, 0, 0)  # the foot of the large pyramid
+    if CLIP == "hook":
+        world_and_light(sun_az=95, sun_el=5, haze=0.0005, energy=5.0, color=(1.0, 0.62, 0.42), sky_cols=((1.0, 0.72, 0.55), (0.45, 0.5, 0.68)), haze_col=(1.0, 0.88, 0.8))
+        tops = sorted(t.top for t in trees)
+        zc = tops[len(tops) // 2]
+        for i, (dz, op, sc) in enumerate([(-1.0, 0.6, 0.004), (3.0, 0.45, 0.006), (8.0, 0.25, 0.01)]):
+            mist_layer(f"mist{i}", zc + dz, (3000, 3000, 0, 0), op, sc)
+        ptop = grid_sample(H_ruin, 0, 0)
+        mb = MB()  # what shows of the summit temple today: broken stone walls and rubble
+        for (ox, oy, w, d, h, a) in [(0, 2.4, 6.5, 1.0, 6.2, 0.0), (0, -2.4, 4.0, 1.0, 4.6, 0.0), (-3.0, 0, 1.0, 5.8, 5.4, 0.0),
+                                     (3.0, 1.4, 1.0, 2.8, 5.9, 0.0), (1.2, -2.6, 2.0, 1.0, 2.4, 0.4)]:
+            mb.box(ox, oy, ptop - 1.0, w, d, h + 1.0, ang=a)
+        mb.box(-0.6, 0.9, ptop + 4.6, 5.2, 2.0, 0.6)  # a fallen roof slab still resting on the walls
+        for k in range(18):
+            a = rng.uniform(0, 6.3)
+            r = rng.uniform(3.5, 7.5)
+            zz = grid_sample(H_ruin, math.cos(a) * r, math.sin(a) * r)
+            mb.box(math.cos(a) * r, math.sin(a) * r, zz - 0.6, rng.uniform(0.8, 2.2), rng.uniform(0.6, 1.4), rng.uniform(0.6, 1.4), ang=a)
+        cam_keys([(1, (-340, -40, zc + 30), (0, 0, ptop - 4)), (270, (-220, -26, zc + 24), (0, 0, ptop - 4)), (LEN, (-125, -14, zc + 18), (0, 0, ptop - 3))])
+        cam_data.lens = 35
+        ghost = stepped_pyramid("pyr", 648, 378, 34.0, 11.0, 22.0, 6)  # only its outline is used
+        ghost.hide_render = True
+        if args.overlay:
+            # The glowing trace of the pyramid's shape, rendered alone; the edit screens it over the hook.
+            cu = bpy.data.curves.new("outline", "CURVE")
+            cu.dimensions = "3D"
+            cu.bevel_depth = 0.12
+            for line in OUTLINES:
+                sp = cu.splines.new("POLY")
+                sp.points.add(len(line) - 1)
+                for i_, q in enumerate(line):
+                    sp.points[i_].co = (*q, 1)
+            m, nt, out = new_mat("glow")
+            em = node(nt, "ShaderNodeEmission", Color=(1.0, 0.86, 0.6, 1))
+            sv = nt.nodes.new("ShaderNodeValue")
+            for f, val in [(1, 0), (279, 0), (300, 6), (350, 6), (400, 0)]:
+                sv.outputs[0].default_value = val
+                sv.outputs[0].keyframe_insert("default_value", frame=f)
+            set_interp(nt, "LINEAR")
+            nt.links.new(sv.outputs[0], em.inputs["Strength"])
+            nt.links.new(em.outputs[0], out.inputs["Surface"])
+            cu.materials.append(m)
+            ol = link(bpy.data.objects.new("outline", cu))
+            ol.location.z = (ptop + 6.0) - max(q[2] for line in OUTLINES for q in line)  # temple top on the visible summit
+            for f, val in [(279, 0.0), (320, 1.0)]:
+                cu.bevel_factor_end = val
+                cu.keyframe_insert("bevel_factor_end", frame=f)
+            for o in scene.objects:
+                if o not in (ol, cam):
+                    o.hide_render = True
+            scene.render.film_transparent = True
+    elif CLIP == "reveal":
+        world_and_light(sun_az=120, sun_el=22, haze=0.00006, energy=0.0, color=(1.0, 0.9, 0.78))  # low, raking
+        sun = bpy.data.objects["sun"].data
+        for f, val in [(1, 0.0), (231, 0.0), (262, 4.5), (330, 6.0), (400, 7.0)]:
+            sun.energy = val
+            sun.keyframe_insert("energy", frame=f)
+        set_interp(sun, "LINEAR")
+        wnt = scene.world.node_tree
+        mixw = next(n for n in wnt.nodes if n.type == "MIX_SHADER")
+        wv = wnt.nodes.new("ShaderNodeValue")
+        for f, val in [(1, 0.0), (231, 0.0), (300, 0.35), (400, 1.0)]:
+            wv.outputs[0].default_value = val
+            wv.outputs[0].keyframe_insert("default_value", frame=f)
+        set_interp(wnt, "LINEAR")
+        dim = wnt.nodes.new("ShaderNodeMixShader")
+        blk = node(wnt, "ShaderNodeBackground", Color=(0.006, 0.007, 0.009, 1))
+        wnt.links.new(wv.outputs[0], dim.inputs[0])
+        wnt.links.new(blk.outputs[0], dim.inputs[1])
+        wnt.links.new(mixw.outputs[0], dim.inputs[2])
+        wnt.links.new(dim.outputs[0], next(n for n in wnt.nodes if n.type == "OUTPUT_WORLD").inputs["Surface"])
+        g_in = plan_mesh("plan_ground", H_ruin, H_day)
+        g_in.data.materials.append(city_ground_material(reveal=True))
+        sk = g_in.data.shape_keys.key_blocks["day"]
+        for f, val in [(1, 0.0), (348, 0.0), (400, 1.0)]:
+            sk.value = val
+            sk.keyframe_insert("value", frame=f)
+        g_out = grid_mesh("outer_ground", -2500, 2800, -2300, 2000, 8.0, hole=(GX0 + 16, GX0 + PW - 16, GY1 - PH + 16, GY1 - 16))
+        g_out.location.z = -0.4
+        g_out.data.materials.append(day_mat)
+        build_city_day()
+        maize(FIELDS)
+        for o in BUILDINGS + [bpy.data.objects["reservoir"], bpy.data.objects["maize"]]:
+            f0 = 352 if o.name == "pyr" else 348 + int(rng.uniform(0, 40))
+            o.scale = (1, 1, 0.001)
+            o.keyframe_insert("scale", frame=f0)
+            o.scale = (1, 1, 1)
+            o.keyframe_insert("scale", frame=f0 + 34)
+        # The raw dataset: grey points of the canopy (sampled from tree surfaces) and of the ground.
+        # the forest around the city (unlit until the sun comes up), and the plan's own forest, as points
+        allt = place_forest(ex0 - 300, ex1 + 300, ey0 - 300, ey1 + 300, 9.5)
+        around = [t for t in allt if not in_city(t.pos.x, t.pos.y)]
+        fo = instancer("forest", around, protos_coll)
+        for f, hid in ((1, True), (262, True), (263, False)):  # shown once its points have drained away
+            fo.hide_render = hid
+            fo.keyframe_insert("hide_render", frame=f)
+        ptrees = [t for t in allt if GX0 - 500 < t.pos.x < GX0 + PW + 500 and GY1 - PH - 500 < t.pos.y < GY1 + 500]
+        cp, ch = [], []
+        for t in ptrees:
+            tc_ = PROTO_TRIS[t.tid]
+            Mx = np.array(t.M, np.float32)
+            wpos = tc_[nrng.integers(0, len(tc_), 110)] @ Mx[:3, :3].T + Mx[:3, 3]
+            cp.append(wpos)
+            ch.append(wpos[:, 2] - t.pos.z)
+        cp, ch = np.concatenate(cp), np.concatenate(ch)
+        log("dataset points", len(cp))
+        m, nt, out = new_mat("dataset")
+        h = nt.nodes.new("ShaderNodeAttribute")
+        h.attribute_name = "h"
+        em = node(nt, "ShaderNodeEmission", Color=(0.82, 0.86, 0.9, 1))
+        nt.links.new(math_node(nt, "ADD", 0.45, math_node(nt, "MULTIPLY", h.outputs["Fac"], 0.03)), em.inputs["Strength"])
+        lv = nt.nodes.new("ShaderNodeValue")  # drain level (m above ground): the canopy empties top-down
+        for f, val in [(1, 60), (231, 60), (258, -1), (270, -3)]:
+            lv.outputs[0].default_value = val
+            lv.outputs[0].keyframe_insert("default_value", frame=f)
+        set_interp(nt, "LINEAR")
+        tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+        mx = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(math_node(nt, "LESS_THAN", h.outputs["Fac"], lv.outputs[0]), mx.inputs[0])
+        nt.links.new(tr.outputs[0], mx.inputs[1])
+        nt.links.new(em.outputs[0], mx.inputs[2])
+        nt.links.new(mx.outputs[0], out.inputs["Surface"])
+        dso = point_cloud("dataset", cp, ch, np.zeros(len(cp)), m, [(1, 0.22), (LEN, 0.22)])
+        for vis in ("visible_diffuse", "visible_glossy", "visible_transmission", "visible_volume_scatter", "visible_shadow"):
+            setattr(dso, vis, False)  # seen by the camera only; lights nothing
+        cam_keys([(1, (-200, -300, 620), (40, -40, 0)), (231, (-100, -300, 520), (100, -40, 0)),
+                  (300, (-170, -250, 210), (70, -10, pz)), (348, (-110, -190, 140), (20, 0, pz)),
+                  (LEN, (-55, -95, 75), (0, 0, pz + 12))])  # oblique and descending over the relief
+        cam_data.lens = 30
+    elif CLIP == "city":
+        world_and_light(sun_az=135, sun_el=36, haze=0.00007, energy=7.0, color=(1.0, 0.95, 0.86), sky_cols=((0.92, 0.94, 0.95), (0.3, 0.5, 0.86)))
+        bx, by = px2w(917, 568)
+        dx, dy = px2w(396, 560)
+        ex_, ey_ = px2w(1320, 322)
+        cam_keys([(1, (96, -70, 62), (0, 0, pz + 10)), (9, (94, -72, 62), (0, 0, pz + 10)),
+                  (63, (bx + 28, by - 62, 42), (bx, by, pz - 2)), (102, (dx + 48, dy - 72, 44), (dx, dy + 30, pz - 6)),
+                  (210, (ex_ - 60, ey_ - 120, 85), (ex_, ey_, pz + 2)), (LEN, (60, -480, 380), (150, -60, pz))])
+        cam_data.lens = 28
+    elif CLIP == "named":
+        world_and_light(sun_az=245, sun_el=9, haze=0.00006, energy=8.0, color=(1.0, 0.6, 0.32), sky_cols=((1.0, 0.68, 0.42), (0.36, 0.48, 0.76)), haze_col=(1.0, 0.82, 0.62))
+        keys = []
+        for f in range(1, 70, 8):  # wide orbit of the whole city
+            a = math.radians(-120 + (f - 1) * 0.45)
+            keys.append((f, (150 + 520 * math.cos(a), -110 + 520 * math.sin(a), 300), (150, -110, pz)))
+        a = math.radians(-88)
+        keys += [(210, (150 + 480 * math.cos(a), -110 + 480 * math.sin(a), 250), (150, -150, pz)),
+                 (243, (230, -560, 150), (150, -330, pz)), (330, (170, -400, 90), (110, -260, pz)), (390, (150, -380, 80), (80, -250, pz)),
+                 (470, (170, -520, 170), (190, -900, pz)), (600, (260, -900, 420), (420, -3200, pz))]  # rise over forest to the horizon
+        cam_keys(keys)
+        cam_data.lens = 28
+    elif CLIP == "thumb":
+        world_and_light(sun_az=245, sun_el=10, haze=0.0001, energy=8.0, color=(1.0, 0.6, 0.32), sky_cols=((1.0, 0.68, 0.42), (0.36, 0.48, 0.76)), haze_col=(1.0, 0.82, 0.62))
+        if args.aspect == "v":
+            key_cam(cam, 1, (-85, -95, 38), (0, 0, pz + 17))
+        else:
+            key_cam(cam, 1, (-120, -80, 40), (10, 0, pz + 13))
+        cam_data.lens = 32
+
+# ---------------------------------------------------------------- render
+if args.engine == "eevee":
+    scene.render.engine = "BLENDER_EEVEE"
+    ee = scene.eevee
+    ee.taa_render_samples = 32
+    ee.use_raytracing = True
+    ee.ray_tracing_method = "SCREEN"
+    ee.use_fast_gi = True
+    ee.use_shadows = True
+    ee.shadow_ray_count = 2
+    ee.shadow_step_count = 6
+    ee.use_volumetric_shadows = True
+    ee.volumetric_tile_size = "4"
+    ee.volumetric_end = 6000.0
+    ee.use_volume_custom_range = True
+    scene.render.use_motion_blur = True
+scene.render.engine = "CYCLES" if args.engine == "cycles" else scene.render.engine
+if not args.cpu:
+    prefs = bpy.context.preferences.addons["cycles"].preferences
+    prefs.compute_device_type = "METAL"
+    prefs.refresh_devices()
+    for d in prefs.devices:
+        d.use = d.type == "METAL"
+    scene.cycles.device = "GPU"
+scene.cycles.samples = args.samples
+scene.cycles.use_adaptive_sampling = True
+scene.cycles.adaptive_threshold = 0.02
+scene.cycles.use_denoising = True
+scene.cycles.max_bounces = 4
+scene.cycles.diffuse_bounces = 2
+scene.cycles.glossy_bounces = 2
+scene.cycles.transmission_bounces = 4
+scene.cycles.volume_bounces = 1
+scene.cycles.transparent_max_bounces = 24
+scene.cycles.caustics_reflective = False
+scene.cycles.caustics_refractive = False
+scene.render.use_persistent_data = True
+scene.render.resolution_x = args.width
+scene.render.resolution_y = args.width * 9 // 16 if CLIP == "thumb" and args.aspect == "h" else args.width * 16 // 9
+try:
+    scene.view_settings.view_transform = "AgX"
+    scene.view_settings.look = "AgX - Punchy"
+    scene.view_settings.exposure = {"city": 0.0, "reveal": 0.0, "named": 0.45, "thumb": 0.45}.get(CLIP, 0.6)
+except TypeError:
+    pass
+scene.render.image_settings.file_format = "PNG"
+scene.render.image_settings.color_mode = "RGB"
+if args.save:
+    bpy.ops.wm.save_as_mainfile(filepath=args.save)
+log("scene built")
+
+if args.only is not None:
+    for f in args.only:
+        t = time.time()
+        scene.frame_set(f)
+        scene.render.filepath = f"{args.out}/{f:04d}.png"
+        bpy.ops.render.render(write_still=True)
+        log(f"frame {f} in {time.time() - t:.1f}s")
+else:
+    scene.render.filepath = f"{args.out}/"
+    bpy.ops.render.render(animation=True)
+log("done")
