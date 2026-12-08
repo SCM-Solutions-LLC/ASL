@@ -34,6 +34,12 @@ Cut times are seconds in the original Commons file.
 - Licence: Public domain (PD-USGov-NASA)
 - Cut: 15.2-22.8 s. Side pillarbox cropped and pixels squared.
 
+### canopy-aerial-amazon-steady.mp4 and canopy-amazon-pushin.mp4 (derived, same licence)
+- Made from `canopy-aerial-amazon.mp4` because the original shot wobbles (nausea feedback, 2026-12-08).
+- `-steady`: ffmpeg `deshake`, 10% crop, scaled back to 1920x1080 (7.6 s). Less wobble, not zero.
+- `-pushin`: one still frame (3.8 s into the clip) with a slow 8% centred zoom over 6 s. No shake at all.
+- Licence and credit: as for `canopy-aerial-amazon.mp4` (public domain, NASA Goddard).
+
 ### river-forest-belize-aerial.mp4
 - Source page: https://commons.wikimedia.org/wiki/File:May_2017_Bullet_Tree_Falls_aerial_1.webm
 - Original file: `May 2017 Bullet Tree Falls aerial 1.webm` (3840x2160, 34.1 s)
