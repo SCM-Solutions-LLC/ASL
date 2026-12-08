@@ -358,7 +358,44 @@ const VoyagerCover: React.FC = () => {
   );
 };
 
-export const THUMBS = [
+// Maya city (Valeriana). Hook: where it was found, never what or how. Lidar hillshade is real
+// (Auld-Thomas et al. 2024, CC BY 4.0) but unnamed on the cover; the pager stops on page 16.
+const MayaPager: React.FC<{ scale: number }> = ({ scale }) => (
+  <div style={{ display: "flex", gap: 14 * scale, alignItems: "center", background: "rgba(255,255,255,0.96)", borderRadius: 22 * scale, padding: `${16 * scale}px ${30 * scale}px`, boxShadow: "0 14px 40px rgba(0,0,0,0.6)", fontFamily: CAPTION, fontWeight: 800, fontSize: 52 * scale, color: "#555" }}>
+    <span>‹</span>
+    {[13, 14, 15].map((n) => (<span key={n} style={{ opacity: 0.55 }}>{n}</span>))}
+    <span style={{ background: "#F9D23C", color: "#121212", borderRadius: 12 * scale, padding: `${2 * scale}px ${18 * scale}px` }}>16</span>
+    <span style={{ opacity: 0.55 }}>17</span>
+    <span>›</span>
+  </div>
+);
+const MAYA_IMG = staticFile("img/maya-city-valeriana/fig3-block2.jpg");
+const MayaCover: React.FC = () => (
+  <AbsoluteFill style={{ background: "#0F1420", overflow: "hidden" }}>
+    <Img src={MAYA_IMG} style={{ position: "absolute", height: 1920, left: -700, top: 0, filter: "contrast(1.15) brightness(1.05)" }} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.15) 40%, rgba(0,0,0,0.15) 62%, rgba(0,0,0,0.8) 100%)" }} />
+    <div style={{ ...word(112), top: 250, whiteSpace: "nowrap" }}>A LOST CITY</div>
+    <div style={{ ...word(112, GOLD), top: 370, whiteSpace: "nowrap" }}>HID IN DATA…</div>
+    <div style={{ position: "absolute", top: 1240, width: "100%", display: "flex", justifyContent: "center" }}><MayaPager scale={1.25} /></div>
+    <div style={{ ...word(84), top: 1420, whiteSpace: "nowrap" }}>ON ~PAGE 16</div>
+    <div style={{ ...word(84, GOLD), top: 1515, whiteSpace: "nowrap" }}>OF A GOOGLE SEARCH?</div>
+    <div style={{ ...word(30, "#bbb"), top: 1840, letterSpacing: "0.04em", textTransform: "none" }}>Lidar: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0</div>
+  </AbsoluteFill>
+);
+const MayaCoverWide: React.FC = () => (
+  <AbsoluteFill style={{ background: "#0F1420", overflow: "hidden" }}>
+    <Img src={MAYA_IMG} style={{ position: "absolute", width: 1280, top: -200, left: 0, filter: "contrast(1.15) brightness(1.05)" }} />
+    <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.1) 100%)" }} />
+    <div style={{ ...word(86), top: 90, left: 60, textAlign: "left", whiteSpace: "nowrap" }}>A LOST CITY</div>
+    <div style={{ ...word(86, GOLD), top: 185, left: 60, textAlign: "left", whiteSpace: "nowrap" }}>HID IN DATA…</div>
+    <div style={{ position: "absolute", top: 330, left: 60 }}><MayaPager scale={0.9} /></div>
+    <div style={{ ...word(62), top: 470, left: 60, textAlign: "left", whiteSpace: "nowrap" }}>ON ~PAGE 16 OF A</div>
+    <div style={{ ...word(62, GOLD), top: 540, left: 60, textAlign: "left", whiteSpace: "nowrap" }}>GOOGLE SEARCH?</div>
+    <div style={{ ...word(20, "#bbb"), top: 690, left: 60, textAlign: "left", textTransform: "none" }}>Lidar: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0</div>
+  </AbsoluteFill>
+);
+
+export const THUMBS: { id: string; component: React.FC; width?: number; height?: number }[] = [
   { id: "thumb-altar-stone", component: AltarStone },
   { id: "thumb-deepest-hole-long", component: DeepestHole },
   { id: "thumb-age-of-sunlight-long", component: NeutrinosSun },
@@ -366,4 +403,6 @@ export const THUMBS = [
   { id: "thumb-cleopatra-pyramid", component: CleopatraPyramid },
   { id: "thumb-betelgeuse", component: BetelgeuseCover },
   { id: "thumb-voyager-light-day", component: VoyagerCover },
+  { id: "thumb-maya-city-valeriana", component: MayaCover },
+  { id: "thumb-maya-city-valeriana-yt", component: MayaCoverWide, width: 1280, height: 720 },
 ];

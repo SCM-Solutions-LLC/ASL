@@ -497,5 +497,35 @@
     "licence": "public-domain",
     "ship": true,
     "note": "Dancing plague carousel, slide for 'why'. Downscaled to long side 2700 px."
+  },
+  "public/img/maya-city-valeriana/fig3-block2.jpg": {
+    "source": "Auld-Thomas L., Canuto M.A., Morlet A.S., et al. (2024) 'Running out of empty space: environmental lidar and the crowded ancient landscape of Campeche, Mexico', Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148, Figure 3 (Block 2 lidar hillshade, Valeriana). Figure by the authors.",
+    "licence": "cc-by-4.0",
+    "ship": true,
+    "note": "Open-access article published under CC BY 4.0 (stated on the article page and PDF). Upscaled 2x with Lanczos resampling and contrast x1.06; credited on screen. Fetched 2026-12-07."
+  },
+  "public/img/maya-city-valeriana/fig4-site-core.jpg": {
+    "source": "Auld-Thomas L., Canuto M.A., Morlet A.S., et al. (2024) 'Running out of empty space: environmental lidar and the crowded ancient landscape of Campeche, Mexico', Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148, Figure 4 (Valeriana site core). Figure by the authors.",
+    "licence": "cc-by-4.0",
+    "ship": true,
+    "note": "Open-access article published under CC BY 4.0 (stated on the article page and PDF). Upscaled 2x with Lanczos resampling and contrast x1.06; credited on screen. Fetched 2026-12-07."
+  },
+  "public/img/maya-city-valeriana/fig10-sites.jpg": {
+    "source": "Auld-Thomas L., Canuto M.A., Morlet A.S., et al. (2024) 'Running out of empty space: environmental lidar and the crowded ancient landscape of Campeche, Mexico', Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148, Figure 10 (survey blocks and comparison sites). Figure by the authors.",
+    "licence": "cc-by-4.0",
+    "ship": true,
+    "note": "Open-access article published under CC BY 4.0 (stated on the article page and PDF). Upscaled 2x with Lanczos resampling and contrast x1.06; credited on screen. Fetched 2026-12-07."
+  },
+  "public/img/maya-city-valeriana/fig1-survey-map.jpg": {
+    "source": "Auld-Thomas L., Canuto M.A., Morlet A.S., et al. (2024) 'Running out of empty space: environmental lidar and the crowded ancient landscape of Campeche, Mexico', Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148, Figure 1 (survey location map). Figure by the authors.",
+    "licence": "cc-by-4.0",
+    "ship": true,
+    "note": "Open-access article published under CC BY 4.0 (stated on the article page and PDF). Upscaled 2x with Lanczos resampling and contrast x1.06; credited on screen. Fetched 2026-12-07."
+  },
+  "public/vo/maya-city-valeriana.wav": {
+    "source": "Generated in the cloud with Qwen/Qwen3-TTS-12Hz-1.7B-Base (npm run tts:qwen), voice cloned from public/vo/voice/huhnestly-narrator.wav (the synthetic A1 take), one sentence per request",
+    "licence": "apache-2.0",
+    "ship": true,
+    "note": "Read of script/maya-city-valeriana.txt. Qwen3-TTS is Apache-2.0 per its model card. Reference voice is synthetic, not a real person."
   }
 }

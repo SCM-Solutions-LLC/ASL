@@ -69,7 +69,7 @@ export const BrandDiagram: React.FC = () => {
       </svg>
       <HeadlineBox line1="Text Voyager 1" line2="right now." />
       <HighlightTag from={-30} x={(ex + vx) / 2} y={y - (v ? 110 : 80)} text="1 light-day" />
-      <SmallPrint text="not to scale" />
+      <SmallPrint text="Photo: NASA" />
       <BrandCaptions words={page("The reply comes in 2 days.", ["2", "days."])} />
     </AbsoluteFill>
   );
