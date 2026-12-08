@@ -358,40 +358,48 @@ const VoyagerCover: React.FC = () => {
   );
 };
 
-// Maya city (Valeriana). Hook: where it was found, never what or how. Lidar hillshade is real
-// (Auld-Thomas et al. 2024, CC BY 4.0) but unnamed on the cover; the pager stops on page 16.
-const MayaPager: React.FC<{ scale: number }> = ({ scale }) => (
-  <div style={{ display: "flex", gap: 14 * scale, alignItems: "center", background: "rgba(255,255,255,0.96)", borderRadius: 22 * scale, padding: `${16 * scale}px ${30 * scale}px`, boxShadow: "0 14px 40px rgba(0,0,0,0.6)", fontFamily: CAPTION, fontWeight: 800, fontSize: 52 * scale, color: "#555" }}>
-    <span>‹</span>
-    {[13, 14, 15].map((n) => (<span key={n} style={{ opacity: 0.55 }}>{n}</span>))}
-    <span style={{ background: "#F9D23C", color: "#121212", borderRadius: 12 * scale, padding: `${2 * scale}px ${18 * scale}px` }}>16</span>
-    <span style={{ opacity: 0.55 }}>17</span>
-    <span>›</span>
-  </div>
-);
-const MAYA_IMG = staticFile("img/maya-city-valeriana/fig3-block2.jpg");
+// Maya city (Valeriana), revision 4 hook: they mapped a city none of them had set foot in, and how
+// is held back. The picture is the paper's real lidar of the site core (Auld-Thomas et al. 2024,
+// Figure 4, CC BY 4.0, credited in every caption), tilted like the fly-over in the short. The crop
+// leaves out the figure's "Limit of lidar survey" band, so the cover does not name the method.
+const MAYA_CORE = staticFile("img/maya-city-valeriana/fig4-core-clean.jpg"); // fig4 cropped, labels removed
+const CORE = { w: 1900, h: 1250 };
+const PYRAMID = { x: 648, y: 378 }; // the large pyramid on the core's main plaza, pixels of the crop
+const MayaPlane: React.FC<{ width: number; left: number; top: number; tilt: number }> = ({ width, left, top, tilt }) => {
+  const k = width / CORE.w;
+  return (
+    <div style={{ position: "absolute", inset: 0, perspective: 2400, perspectiveOrigin: "50% 20%" }}>
+      <div style={{ position: "absolute", left, top, width, height: CORE.h * k, overflow: "hidden", transform: `rotateX(${tilt}deg)`, transformOrigin: "50% 0%", maskImage: "linear-gradient(180deg, transparent 0%, black 14%, black 100%)", WebkitMaskImage: "linear-gradient(180deg, transparent 0%, black 14%, black 100%)" }}>
+        <Img src={MAYA_CORE} style={{ position: "absolute", width, left: 0, top: 0, filter: "contrast(1.18) saturate(1.15) brightness(1.04)" }} />
+        <div style={{ position: "absolute", left: PYRAMID.x * k, top: PYRAMID.y * k, width: 0, height: 0 }}>
+          <div style={{ position: "absolute", left: -150 * k, top: -150 * k, width: 300 * k, height: 300 * k, borderRadius: "50%", border: `${16 * k}px solid #F9D23C`, boxShadow: "0 0 30px rgba(0,0,0,0.5)" }} />
+        </div>
+      </div>
+    </div>
+  );
+};
 const MayaCover: React.FC = () => (
-  <AbsoluteFill style={{ background: "#0F1420", overflow: "hidden" }}>
-    <Img src={MAYA_IMG} style={{ position: "absolute", height: 1920, left: -700, top: 0, filter: "contrast(1.15) brightness(1.05)" }} />
-    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.15) 40%, rgba(0,0,0,0.15) 62%, rgba(0,0,0,0.8) 100%)" }} />
-    <div style={{ ...word(112), top: 250, whiteSpace: "nowrap" }}>A LOST CITY</div>
-    <div style={{ ...word(112, GOLD), top: 370, whiteSpace: "nowrap" }}>HID IN DATA…</div>
-    <div style={{ position: "absolute", top: 1240, width: "100%", display: "flex", justifyContent: "center" }}><MayaPager scale={1.25} /></div>
-    <div style={{ ...word(84), top: 1420, whiteSpace: "nowrap" }}>ON ~PAGE 16</div>
-    <div style={{ ...word(84, GOLD), top: 1515, whiteSpace: "nowrap" }}>OF A GOOGLE SEARCH?</div>
-    <div style={{ ...word(30, "#bbb"), top: 1840, letterSpacing: "0.04em", textTransform: "none" }}>Lidar: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0</div>
+  <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 30%, #1d3326 0%, #0c1510 70%)", overflow: "hidden" }}>
+    <MayaPlane width={2300} left={-250} top={420} tilt={30} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,14,10,1) 0%, rgba(8,14,10,0.9) 22%, rgba(8,14,10,0.5) 30%, rgba(0,0,0,0) 38%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.85) 86%)" }} />
+    <div style={{ ...word(118), top: 300, whiteSpace: "nowrap" }}>THEY MAPPED</div>
+    <div style={{ ...word(118, GOLD), top: 425, whiteSpace: "nowrap" }}>A LOST CITY…</div>
+    <div style={{ ...word(84), top: 1330, whiteSpace: "nowrap" }}>NONE OF THEM HAD</div>
+    <div style={{ ...word(84, GOLD), top: 1425, whiteSpace: "nowrap" }}>SET FOOT IN IT</div>
+    <div style={{ position: "absolute", top: 1545, width: "100%", display: "flex", justifyContent: "center" }}>
+      <div style={{ background: "#F9D23C", color: "#121212", fontFamily: CAPTION, fontWeight: 900, fontSize: 64, padding: "8px 34px", borderRadius: 18, boxShadow: "0 14px 40px rgba(0,0,0,0.6)" }}>SO HOW?</div>
+    </div>
   </AbsoluteFill>
 );
 const MayaCoverWide: React.FC = () => (
-  <AbsoluteFill style={{ background: "#0F1420", overflow: "hidden" }}>
-    <Img src={MAYA_IMG} style={{ position: "absolute", width: 1280, top: -200, left: 0, filter: "contrast(1.15) brightness(1.05)" }} />
-    <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.1) 100%)" }} />
-    <div style={{ ...word(86), top: 90, left: 60, textAlign: "left", whiteSpace: "nowrap" }}>A LOST CITY</div>
-    <div style={{ ...word(86, GOLD), top: 185, left: 60, textAlign: "left", whiteSpace: "nowrap" }}>HID IN DATA…</div>
-    <div style={{ position: "absolute", top: 330, left: 60 }}><MayaPager scale={0.9} /></div>
-    <div style={{ ...word(62), top: 470, left: 60, textAlign: "left", whiteSpace: "nowrap" }}>ON ~PAGE 16 OF A</div>
-    <div style={{ ...word(62, GOLD), top: 540, left: 60, textAlign: "left", whiteSpace: "nowrap" }}>GOOGLE SEARCH?</div>
-    <div style={{ ...word(20, "#bbb"), top: 690, left: 60, textAlign: "left", textTransform: "none" }}>Lidar: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0</div>
+  <AbsoluteFill style={{ background: "radial-gradient(ellipse at 70% 30%, #1d3326 0%, #0c1510 70%)", overflow: "hidden" }}>
+    <MayaPlane width={1400} left={390} top={40} tilt={36} />
+    <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(6,10,8,0.95) 0%, rgba(6,10,8,0.75) 42%, rgba(0,0,0,0.05) 72%)" }} />
+    <div style={{ ...word(82), top: 110, left: 60, textAlign: "left", whiteSpace: "nowrap" }}>THEY MAPPED</div>
+    <div style={{ ...word(82, GOLD), top: 200, left: 60, textAlign: "left", whiteSpace: "nowrap" }}>A LOST CITY…</div>
+    <div style={{ ...word(60), top: 360, left: 60, textAlign: "left", whiteSpace: "nowrap" }}>NONE OF THEM HAD</div>
+    <div style={{ ...word(60, GOLD), top: 430, left: 60, textAlign: "left", whiteSpace: "nowrap" }}>SET FOOT IN IT</div>
+    <div style={{ position: "absolute", top: 530, left: 60, background: "#F9D23C", color: "#121212", fontFamily: CAPTION, fontWeight: 900, fontSize: 52, padding: "6px 28px", borderRadius: 16, boxShadow: "0 14px 40px rgba(0,0,0,0.6)" }}>SO HOW?</div>
   </AbsoluteFill>
 );
 

@@ -510,6 +510,12 @@
     "ship": true,
     "note": "Open-access article published under CC BY 4.0 (stated on the article page and PDF). Upscaled 2x with Lanczos resampling and contrast x1.06; credited in every caption and description (no on-screen credits, owner 2026-12-08). Fetched 2026-12-07."
   },
+  "public/img/maya-city-valeriana/fig4-core-clean.jpg": {
+    "source": "Auld-Thomas L., Canuto M.A., Morlet A.S., et al. (2024) 'Running out of empty space: environmental lidar and the crowded ancient landscape of Campeche, Mexico', Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148, Figure 4 (Valeriana site core). Figure by the authors.",
+    "licence": "cc-by-4.0",
+    "ship": true,
+    "note": "Derived from fig4-site-core.jpg for the thumbnails only: cropped to the site core (x 900-2800, y 175-1425 of the 3166x2308 file, leaving out the 'Limit of lidar survey' band), the figure's word labels and leader lines removed (OpenCV inpainting plus nearby texture), otherwise unchanged. Changes indicated here as CC BY 4.0 requires; credited in every caption and description. Made 2026-12-08."
+  },
   "public/img/maya-city-valeriana/fig10-sites.jpg": {
     "source": "Auld-Thomas L., Canuto M.A., Morlet A.S., et al. (2024) 'Running out of empty space: environmental lidar and the crowded ancient landscape of Campeche, Mexico', Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148, Figure 10 (survey blocks and comparison sites). Figure by the authors.",
     "licence": "cc-by-4.0",
