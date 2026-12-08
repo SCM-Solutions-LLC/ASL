@@ -10,7 +10,7 @@ He processed it the way archaeologists do. And under the trees was a city that s
 Temple pyramids. A ballcourt. A reservoir, made by damming a seasonal stream. And what looks like a group of buildings in a style that usually points to a founding before the year 150.
 They named it Valeriana.
 And it wasn't deep in the wilderness. In Auld-Thomas's words, it was "right next to the area's only highway, near a town where people have been actively farming among the ruins for years."
-So why hadn't the scientists gone to look? He told the BBC that with lidar finding so many new Maya cities, there are "more of them than we can ever hope to study."
+So would scientists go? In 2024, Mexico's heritage institute said its team was planning a visit. But Auld-Thomas said that with lidar finding so many new Maya cities, there are "more of them than we can ever hope to study."
 So how many more cities are still hiding under the trees?
 ---
 SOURCES (for approval — every claim in the script, with the source behind it)
@@ -141,43 +141,63 @@ counts and density comparison cut; one place name only, Campeche, Mexico).
    among the ruins for years." Verbatim from "right" to "years" (A5). PAPER,
    Figure 3: Block 2 beside Highway (CAM 269) and Dos Lagunas.
 
-12. "So why hadn't the scientists gone to look? He told the BBC that with
-   lidar finding so many new Maya cities, there are "more of them than we can
-   ever hope to study.""
-   BBC (29 Oct 2024), Auld-Thomas: "I've got to go to Valeriana at some point.
-   It's so close to the road, how could you not? But I can't say we will do a
-   project there," and "One of the downsides of discovering lots of new Maya
-   cities in the era of Lidar is that there are more of them than we can ever
-   hope to study." Quoted verbatim from "more" to "study" (A5); "with lidar
-   finding so many new Maya cities" paraphrases his "discovering lots of new
-   Maya cities in the era of Lidar". "The scientists" (not "anyone"): local
-   people farm among the ruins (item 11); the researchers said "no-one has ever
-   been there" (BBC) and the paper says no field validation had yet taken place.
-   Past tense: as of 2024 (INAH Boletin 676, 30 Oct 2024: a first field
-   reconnaissance was being arranged). Owner approved this line 2026-12-08.
+12. "So would scientists go? In 2024, Mexico's heritage institute said its
+   team was planning a visit. But Auld-Thomas said that with lidar finding so
+   many new Maya cities, there are "more of them than we can ever hope to
+   study.""
+   INAH Boletin 676 (30 Oct 2024, inah.gob.mx; INAH = Instituto Nacional de
+   Antropologia e Historia, Mexico's heritage institute): "Personal de esta
+   representacion del instituto se coordina para hacer un reconocimiento en
+   campo del sitio" (staff of the INAH Campeche centre are coordinating a field
+   reconnaissance of the site), and field reconnaissance is a short-term
+   priority. BBC (29 Oct 2024), Auld-Thomas: "I've got to go to Valeriana at
+   some point ... But I can't say we will do a project there," and "One of the
+   downsides of discovering lots of new Maya cities in the era of Lidar is that
+   there are more of them than we can ever hope to study." Quoted verbatim from
+   "more" to "study" (A5); "with lidar finding so many new Maya cities"
+   paraphrases "discovering lots of new Maya cities in the era of Lidar". The
+   line gives no reason why nobody had gone before (no source gives one), and is
+   dated to 2024 because no source says whether a visit has happened since
+   (checkers, 2026-12-08). Owner approved a line here 2026-12-08; reworded twice
+   after the fact-check.
 
 13. "So how many more cities are still hiding under the trees?"
    An open question (E2). TULANE, Auld-Thomas: "no, we have not found
    everything, and yes, there's a lot more to be discovered".
 
-On screen only (A6):
-- PAPER Figures 3 and 4 (CC BY 4.0, figures by the authors), enlarged by plain
-  resampling and laid flat as the ground of a 3D scene so the camera can fly
-  over them at an angle; the images themselves are not altered and nothing is
-  raised into relief. Rings and tags point only at features the authors label
-  (E-Group, Ballcourt, Dam, Highway). Headline "Founded / before AD 150?"
-  carries the paper's "generally indicates" as a question. Credited in every caption.
-- Closing question only: one stand-in forest picture (NASA Goddard aerial of
-  Amazon canopy, public domain, a single frame with a slow zoom), labelled on screen
-  "NOT THE CITY. NO KNOWN FOOTAGE OF IT (2024)" (owner, revision 4:
-  no other place names on screen; where it was filmed is in every caption).
-  BBC, Oct 2024: "no known pictures of the lost city"; dated, not absolute.
-- Laser beat: a 3D diorama drawn for the short (an illustration, not to scale;
-  said in the post description, not on screen, per A6).
+On screen only (A6), revision 5:
+- Every picture except the globe is a Blender render made for the short
+  (tools/blender/maya_survey.py; own procedural work plus CC0 Poly Haven assets
+  listed in public/SOURCES.json). The forest, aircraft and laser are generic
+  illustrations: a twin-engine survey aircraft with no markings over lowland
+  forest, its laser sweeping the canopy, some light reaching the ground (item
+  6), and the trees stripped to bare ground (how ground returns show the land).
+- Opening (items 1-3): an overgrown temple mound in morning mist, with a faint
+  outline of a pyramid tracing through the trees on "mapped its pyramids". It
+  is an illustration with no place claimed; nothing says what found it (the
+  hook holds back "how").
+- "THE REAL LASER SCAN" (items 8-9): PAPER Figure 4 (the authors' hillshade of
+  Valeriana's core, CC BY 4.0) used as the colour and gentle displacement of
+  the 3D ground for about 3 seconds; its word labels removed.
+- The city "HOW IT MAY HAVE LOOKED" (items 9-10, labelled on screen in large
+  text while it shows): buildings placed on the footprints in PAPER Figure 4
+  (the main pyramid on its enclosed plaza, the causeway and plazas, the
+  ballcourt, the dam and reservoir, the E-Group, house platforms, terraces).
+  Heights, plaster, paint, thatched houses, fields, smoke and birds are
+  illustrative (the scan gives footprints, not heights or colours); generic
+  Classic Maya features, not claims about Valeriana. Tags name only features
+  the authors label: "TEMPLE PYRAMID" (PAPER: "temple pyramids"), "BALLCOURT",
+  "DAM: A RESERVOIR", "PROBABLE E-GROUP" (PAPER: "a probable E-Group").
+- "TODAY" (item 11): the city fades back to forest over low mounds, a generic
+  two-lane highway close past its edge ("THE HIGHWAY"; TULANE "right next to
+  the area's only highway") and farm clearings among the mounds (TULANE
+  "actively farming among the ruins"). Then up to endless generic forest for
+  items 12-13 (not the city; no place label).
+- Headline "2024: a visit / was planned" = item 12 (INAH). Headline "Founded /
+  before AD 150?" carries the paper's "generally indicates" as a question.
 - A pager chip "page 16": his "something like page 16".
-- The opening shows PAPER Figure 4 with no tag (the hook holds back "how");
-  the tag "THE REAL LASER SCAN" comes with item 8, over Figure 3; "VALERIANA"
-  over Figure 4 with item 10; "VALERIANA'S CORE" on Figure 3's core.
+- Disclosure in every description: the 3D scenes are illustrations; the city
+  is a reconstruction laid out on the authors' scan.
 - Short title (metadata): "The lost Maya city its discoverers had never set
   foot in". INAH Boletín 676 (30 Oct 2024, inah.gob.mx): staff were still
   arranging a first field reconnaissance.

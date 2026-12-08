@@ -49,7 +49,7 @@ const F = {
   they: at("they", 1),
   wild: at("wilderness") - 50, // "And it wasn't deep in the wilderness"
   highway: at("highway"),
-  why: at("why"), // "So why hadn't the scientists gone to look?"
+  why: at("would"), // "So would scientists go?"
   ask: at("so", 3), // the closing question
   voEnd: edit.voEnd,
   end: edit.duration,
@@ -274,7 +274,7 @@ const Features: React.FC = () => {
       <HighlightTag from={F.temple + 2} to={F.ballcourt - 6} x={W * 0.5} y={ty} text="TEMPLE PYRAMID" />
       <HighlightTag from={F.ballcourt} to={F.reservoir - 6} x={W * 0.5} y={ty} text="BALLCOURT" />
       <HighlightTag from={F.reservoir} to={F.looks - 4} x={W * 0.5} y={ty} text="DAM: A RESERVOIR" />
-      <HighlightTag from={F.looks + 12} to={F.they - 4} x={W * 0.5} y={ty} text="E-GROUP" />
+      <HighlightTag from={F.looks + 12} to={F.they - 4} x={W * 0.5} y={ty} text="PROBABLE E-GROUP" />
     </>
   );
 };
@@ -360,7 +360,7 @@ const Ui: React.FC = () => (
     <HeadlineBox line1="Founded" line2="before AD 150?" from={F.looks} to={F.they - X} />
     <HeadlineBox line1="They named it" line2="Valeriana" from={F.they - X} to={F.wild - X} />
     <HeadlineBox line1="Right by" line2="the highway" from={F.wild - X} to={F.why - X} />
-    <HeadlineBox line1="Why hadn't they" line2="gone to look?" from={F.why - X} to={F.ask - X} />
+    <HeadlineBox line1="2024: a visit" line2="was planned" from={F.why - X} to={F.ask - X} />
     <HeadlineBox line1="How many more" line2="are hiding?" from={F.ask - X} to={F.voEnd + 4} />
     <FollowCard from={F.voEnd + 8} />
   </AbsoluteFill>

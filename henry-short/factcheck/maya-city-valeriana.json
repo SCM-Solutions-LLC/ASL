@@ -1,367 +1,343 @@
 {
   "script": "script/maya-city-valeriana.txt",
-  "sha256": "a934bf5fc5c71494a924a09b199ea2e6584c2361b10aed3a9efac6afc27d2438",
+  "sha256": "10b170c7ec4db601b6d881a1e98086cb9466089768a01c0cf1d52bc6cf18b4ab",
   "checked": "2026-12-08",
   "claims": [
     {
       "n": 1,
-      "claim": "In 2024, scientists revealed a lost Maya city that none of them had ever set foot in. (Hook, A4: what a viewer who leaves at second two believes: a Maya city unknown to science was announced in 2024 by people who had not been there.)",
+      "claim": "In 2024, scientists revealed a lost Maya city",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI); BBC News, Rannard, 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (live page, full text); INAH Boletin 676, 30 Oct 2024, inah.gob.mx/boletines/dan-a-conocer-valeriana-un-nuevo-sitio-arqueologico-descubierto-en-la-selva-de-campeche (live page)",
-      "note": "Cambridge Core: 'Published online ... 29 October 2024'. Paper p. 1346: 'a major urban area that was previously unknown to the scientific community'; p. 1344: 'To our knowledge, archaeological fieldwork has been conducted only in the Puuc block and not any of the other areas intersected by the survey; and no field validation of the analysis presented here has yet taken place.' BBC: no known pictures 'because \"no-one has ever been there\", the researchers say', and Auld-Thomas: 'I've got to go to Valeriana at some point.' INAH (co-author's institution), 30 Oct 2024: staff 'se coordina para hacer un reconocimiento en campo del sitio' (a first field visit still being arranged). Past tense and dated, so no claim about later visits. 'Lost' is qualified on screen as 'unknown to science' and the script later says locals farm among the ruins. Noted, not a contradiction: Figure 3 marks two mound groups by the highway as 'Previously Reported' (Merk 2004); the paper itself still calls the city previously unknown to the scientific community."
+      "source_checked": "Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text); Tulane news release 29 Oct 2024, news.tulane.edu/pr/have-we-recovered-all-major-maya-cities-not-even-close-new-research-suggests (Firecrawl fetch)",
+      "note": "Paper published online 29 Oct 2024; 'a major urban area that was previously unknown to the scientific community'. 'Lost' is qualified later by the farming-among-ruins quote; headline says 'unknown to science', matching the paper."
     },
     {
       "n": 2,
-      "claim": "Not one known photo of it existed.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "BBC News, Rannard, 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (live page, full text)",
-      "note": "BBC: 'There are no known pictures of the lost city because \"no-one has ever been there\", the researchers say'; photo caption: 'There are no pictures of the city'. This is the researchers' own statement to the reporter, so the interview is the primary record of it (A2 note in the SOURCES block is accurate). Tense ties it to the 2024 reveal. The Tulane release carries a ground photo captioned only 'Maya site in Mexico' (photo by Marcello Canuto), not identified as Valeriana; with the paper's 'no field validation' it cannot be read as a photo of the city. Searches for ground photos or video of the site from late 2024 found none."
-    },
-    {
-      "n": 3,
-      "claim": "Yet they had mapped its pyramids, its plazas, even its ballcourt.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI); public/img/maya-city-valeriana/fig4-site-core.jpg (paper Figure 4) viewed; anchors P4 in src/shorts/maya-city-valeriana/index.tsx",
-      "note": "Paper p. 1347: 'multiple enclosed plazas connected by a broad causeway; temple pyramids; a ballcourt'. Figures 3 and 4 map them; Figure 4 labels 'Ballcourt'."
-    },
-    {
-      "n": 4,
-      "claim": "So how do you map a city you have never seen?",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI); BBC News, Rannard, 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (live page, full text)",
-      "note": "A question; its premise (mapped without a visit) is claim 1. It does not say nobody had seen the ruins."
-    },
-    {
-      "n": 5,
-      "claim": "It lies under forest in Campeche, Mexico.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI); public/img/maya-city-valeriana/fig3-block2.jpg (paper Figure 3) viewed; anchors P3 in src/shorts/maya-city-valeriana/index.tsx; public/img/maya-city-valeriana/fig4-site-core.jpg (paper Figure 4) viewed; anchors P4 in src/shorts/maya-city-valeriana/index.tsx; public/img/maya-city-valeriana/fig1-survey-map.jpg",
-      "note": "Paper title and Figure 1 (Block 2 in eastern Campeche); Figure 4's border imagery is labelled 'Forest'; p. 1341: lidar documents landscapes 'even under dense forest cover'. BBC: 'disappeared under jungle canopy'. Figure 3 also shows cleared fields near Dos Lagunas, which the script covers with the farming quote."
-    },
-    {
-      "n": 6,
-      "claim": "In 2013, an aircraft crossed that forest, firing a laser down into the trees.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI); Woodwell Climate Research Center, 5 Dec 2024, woodwellclimate.org/lidar-data-maya-ruins-discovery/ (live page); BBC News, Rannard, 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (live page, full text)",
-      "note": "Paper p. 1342: 'airborne lidar data collected in 2013'; 'collected in 2013 by the Mexican firm CartoData using a Riegl LMS-Q780 sensor'. Woodwell (processed the data): LiDAR 'scans terrain from a low-flying plane using pulses of laser light'. BBC: 'fires thousands of laser pulses from a plane'. Block 2 is one of the 2013 survey blocks."
-    },
-    {
-      "n": 7,
-      "claim": "It wasn't looking for ruins. It was mapping the forest, for an environmental project.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI); Woodwell Climate Research Center, 5 Dec 2024, woodwellclimate.org/lidar-data-maya-ruins-discovery/ (live page)",
-      "note": "Paper p. 1342: 'as part of a forest monitoring project called Alianza M-REDD+ (Reducing Emissions from Deforestation and Degradation in Mexico), spearheaded by the Nature Conservancy, Mexico'; abstract: 'remote sensing conducted for non-archaeological purposes'. Woodwell: 'a comprehensive map of forests - and the carbon they contain'."
-    },
-    {
-      "n": 8,
-      "claim": "But some of that laser light slips through the leaves and bounces off the ground beneath.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Fernandez-Diaz et al. 2014, Remote Sensing 6: 9951-10001, doi:10.3390/rs6109951 (full text on mdpi.com, section 3.1.2); Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI)",
-      "note": "Fernandez-Diaz 2014, 3.1.2: airborne laser scanning 'cannot see through vegetation in the way X-rays see through flesh, but rather the LASER energy must propagate through gaps in the vegetation, hit the ground and return to the sensor'. Paper p. 1342-1343: 'real ground points in the lidar point cloud'; ground-point density 5.01 points/m2 for this dataset. 'Some of' is correct. The NOAA page cited was also opened; it describes reflection and point clouds but not canopy gaps, so it adds nothing here."
-    },
-    {
-      "n": 9,
-      "claim": "And the data was made freely available, online.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI); Woodwell Climate Research Center, 5 Dec 2024, woodwellclimate.org/lidar-data-maya-ruins-discovery/ (live page); BBC News, Rannard, 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (live page, full text)",
-      "note": "Paper p. 1342: 'processed by the Woods Hole Research Center (WHRC) and made freely available by Alianza M-REDD+ (Walker 2015)'. Woodwell (the former WHRC): 'uploading it afterwards to a website for public use'. BBC: found 'when one archaeologist browsed data on the internet'."
-    },
-    {
-      "n": 10,
-      "claim": "Later, a PhD student named Luke Auld-Thomas came across it, around page sixteen of a Google search.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "BBC News, Rannard, 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (live page, full text); Tulane news release, 29 Oct 2024, news.tulane.edu/pr/have-we-recovered-all-major-maya-cities-not-even-close-new-research-suggests (live page, full text); Woodwell Climate Research Center, 5 Dec 2024, woodwellclimate.org/lidar-data-maya-ruins-discovery/ (live page)",
-      "note": "BBC, his own words: 'I was on something like page 16 of Google search and found a laser survey done by a Mexican organisation for environmental monitoring,' explains Luke Auld-Thomas, a PhD student at Tulane university. 'Around' keeps 'something like'. Tulane: 'anthropology doctoral student Luke Auld-Thomas'. Woodwell: 'a Ph.D. candidate at Tulane University'. 'Later' gives no interval; survey 2013, paper received 24 Aug 2023."
-    },
-    {
-      "n": 11,
-      "claim": "He processed it the way archaeologists do.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "BBC News, Rannard, 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (live page, full text); Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI)",
-      "note": "BBC: 'when Mr Auld-Thomas processed the data with methods used by archaeologists, he saw what others had missed'. Paper p. 1343: 'We reprocessed the original point clouds using parameters developed at the National Center for Airborne Laser Mapping (NCALM) specifically for archaeological prospection'. The paper says 'we'; 'he' follows the BBC and he is lead and corresponding author."
-    },
-    {
-      "n": 12,
-      "claim": "And under the trees was a city that scientists did not know existed.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI); Tulane news release, 29 Oct 2024, news.tulane.edu/pr/have-we-recovered-all-major-maya-cities-not-even-close-new-research-suggests (live page, full text)",
-      "note": "Paper p. 1346: 'Block 2 directly overlies the epicentre of a major urban area that was previously unknown to the scientific community.' Tulane, Auld-Thomas: 'the scientific community never knew about it'."
-    },
-    {
-      "n": 13,
-      "claim": "Temple pyramids. A ballcourt. A reservoir, made by damming a seasonal stream.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI); public/img/maya-city-valeriana/fig4-site-core.jpg (paper Figure 4) viewed; anchors P4 in src/shorts/maya-city-valeriana/index.tsx",
-      "note": "Paper p. 1347: 'temple pyramids; a ballcourt; a reservoir formed by damming an arroyo (a seasonal watercourse)'. Figure 4 labels 'Ballcourt' and 'Dam'."
-    },
-    {
-      "n": 14,
-      "claim": "And what looks like a group of buildings in a style that usually points to a founding before the year 150.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI); INAH Boletin 676, 30 Oct 2024, inah.gob.mx/boletines/dan-a-conocer-valeriana-un-nuevo-sitio-arqueologico-descubierto-en-la-selva-de-campeche (live page)",
-      "note": "Paper p. 1347: 'a probable E-Group assemblage, an architectural arrangement that generally indicates a founding date prior to AD 150 (Freidel et al. 2017)'. 'What looks like' = 'probable'; 'usually' = 'generally'; the year is AD (INAH: 'anterior al año 150 de nuestra era'). Freidel et al. 2017 itself was not opened; the claim is worded as the paper's and hedged as the paper hedges it."
-    },
-    {
-      "n": 15,
-      "claim": "They named it Valeriana.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI); BBC News, Rannard, 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (live page, full text)",
-      "note": "Paper p. 1346: 'This city, which we call Valeriana (Figures 3, 4 & 5) after an adjacent freshwater lagoon'."
-    },
-    {
-      "n": 16,
-      "claim": "And it wasn't deep in the wilderness. In Auld-Thomas's words, it was \"right next to the area's only highway, near a town where people have been actively farming among the ruins for years.\"",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Tulane news release, 29 Oct 2024, news.tulane.edu/pr/have-we-recovered-all-major-maya-cities-not-even-close-new-research-suggests (live page, full text); public/img/maya-city-valeriana/fig3-block2.jpg (paper Figure 3) viewed; anchors P3 in src/shorts/maya-city-valeriana/index.tsx; BBC News, Rannard, 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (live page, full text)",
-      "note": "Tulane, Auld-Thomas: 'We also found a large city with pyramids right next to the area's only highway, near a town where people have been actively farming among the ruins for years.' The quoted span is verbatim on the live page (A5). Figure 3: Block 2 touches 'Highway (CAM 269)' and the village of Dos Lagunas. BBC: 'just 15 minutes hike from a major road'."
-    },
-    {
-      "n": 17,
-      "claim": "So how many more cities are still hiding under the trees?",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Tulane news release, 29 Oct 2024, news.tulane.edu/pr/have-we-recovered-all-major-maya-cities-not-even-close-new-research-suggests (live page, full text); Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI)",
-      "note": "An open question, no figure asserted. Tulane, Auld-Thomas: 'no, we have not found everything, and yes, there's a lot more to be discovered'. Paper p. 1346: 'still major gaps in our knowledge of the existence or absence of large sites'."
-    },
-    {
-      "n": 18,
       "claim": "A lost Maya city / unknown to science",
       "where": "on-screen: headline",
       "verdict": "confirmed",
-      "source_checked": "Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI)",
-      "note": "As claim 1: 'previously unknown to the scientific community'. Shown over the 2024 voice line."
+      "source_checked": "Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text)",
+      "note": "Paper: 'previously unknown to the scientific community'. Tulane quote: 'the scientific community never knew about it'. Note: paper says Merk (2004) had reported patio/mound groups along the highway in Block 2, but the paper itself still calls the urban area previously unknown, so the headline matches the source."
     },
     {
-      "n": 19,
-      "claim": "Opening picture: the paper's Figure 4, camera flying low over it, no tag",
-      "where": "on-screen: opening image",
+      "n": 3,
+      "claim": "...that none of them had ever set foot in",
+      "where": "spoken (hook, A4)",
       "verdict": "confirmed",
-      "source_checked": "public/img/maya-city-valeriana/fig4-site-core.jpg (paper Figure 4) viewed; anchors P4 in src/shorts/maya-city-valeriana/index.tsx; Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI)",
-      "note": "Figure 4 is captioned 'Detail of Valeriana site core', so the first image is the city the hook talks about. The file matches the paper's figure, including the authors' labels."
+      "source_checked": "BBC News 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (Firecrawl fetch); Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text)",
+      "note": "BBC: no known pictures because 'no-one has ever been there', the researchers say. Paper: 'no field validation of the analysis presented here has yet taken place'. Auld-Thomas (BBC): 'I've got to go to Valeriana at some point'. 'None of them' limits it to the scientists, consistent with local farmers being there. A viewer leaving at second two takes away 'scientists found a city without visiting it', which is true as of 2024."
     },
     {
-      "n": 20,
+      "n": 4,
+      "claim": "Not one known photo of it existed.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "BBC News 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (Firecrawl fetch)",
+      "note": "BBC: 'There are no known pictures of the lost city because \"no-one has ever been there\", the researchers say'. Researchers' statement, the use the A2 note allows; past tense, dated to 2024."
+    },
+    {
+      "n": 5,
       "claim": "Not one / known photo",
       "where": "on-screen: headline",
       "verdict": "confirmed",
-      "source_checked": "BBC News, Rannard, 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (live page, full text)",
-      "note": "As claim 2."
+      "source_checked": "BBC News 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (Firecrawl fetch)",
+      "note": "As above; keeps 'known'."
     },
     {
-      "n": 21,
+      "n": 6,
+      "claim": "Yet they had mapped its pyramids, its plazas, even its ballcourt.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text)",
+      "note": "Paper: 'multiple enclosed plazas connected by a broad causeway; temple pyramids; a ballcourt'; Figures 3-4 map the site."
+    },
+    {
+      "n": 7,
       "claim": "Yet they mapped / its pyramids",
       "where": "on-screen: headline",
       "verdict": "confirmed",
-      "source_checked": "Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI)",
-      "note": "As claim 3."
+      "source_checked": "Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text)",
+      "note": "As above."
     },
     {
-      "n": 22,
-      "claim": "Map a city / you've never seen?",
-      "where": "on-screen: headline",
+      "n": 8,
+      "claim": "So how do you map a city you have never seen? / Map a city / you've never seen?",
+      "where": "spoken + on-screen headline",
       "verdict": "confirmed",
-      "source_checked": "Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI); BBC News, Rannard, 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (live page, full text)",
-      "note": "Question; as claim 4."
+      "source_checked": "BBC News 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (Firecrawl fetch)",
+      "note": "Rhetorical question; 'you' = the scientists, who had not been there (BBC). No factual overreach."
     },
     {
-      "n": 23,
+      "n": 9,
+      "claim": "It lies under forest in Campeche, Mexico.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text); PAPER Figure 4 (caption read in paper.html; image viewed via the project's copy public/img/maya-city-valeriana/fig4-site-core.jpg because static.cambridge.org was blocked from this machine); INAH Boletin 676, 30 Oct 2024, inah.gob.mx/boletines/dan-a-conocer-valeriana-... (Firecrawl fetch)",
+      "note": "Paper title/Figure 1 place the survey in Campeche, Mexico; data from a forest monitoring project; Figure 4 is bordered by imagery labelled 'Forest'; INAH: 'en la selva de Campeche'."
+    },
+    {
+      "n": 10,
       "claim": "Under forest in / Campeche, Mexico",
       "where": "on-screen: headline",
       "verdict": "confirmed",
-      "source_checked": "Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI)",
-      "note": "As claim 5."
+      "source_checked": "Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text)",
+      "note": "As above."
     },
     {
-      "n": 24,
-      "claim": "Campeche / Mexico (globe leader)",
-      "where": "on-screen: globe label",
+      "n": 11,
+      "claim": "Campeche / Mexico (globe pointer)",
+      "where": "on-screen: tag",
       "verdict": "confirmed",
-      "source_checked": "Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI); public/img/maya-city-valeriana/fig1-survey-map.jpg; Globe component in src/shorts/maya-city-valeriana/index.tsx",
-      "note": "The leader is anchored at 18.9 N, 89.4 W. Figure 1 puts Block 2 in eastern Campeche, north of Rio Bec and east of Pechal, which fits that point at globe scale. The rendered frame was not viewed (a render is running); the anchor was read from code."
+      "source_checked": "Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text)",
+      "note": "Paper title and Figure 1: Campeche, Mexico."
     },
     {
-      "n": 25,
+      "n": 12,
+      "claim": "In 2013, an aircraft crossed that forest, firing a laser down into the trees.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text); BBC News 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (Firecrawl fetch)",
+      "note": "Paper: 'airborne lidar data collected in 2013', 'collected in 2013 by the Mexican firm CartoData using a Riegl LMS-Q780 sensor'. 'Aircraft': airborne survey; BBC says pulses fired 'from a plane'. Block 2 (Valeriana) is part of that dataset."
+    },
+    {
+      "n": 13,
       "claim": "2013: an aircraft / firing a laser",
       "where": "on-screen: headline",
       "verdict": "confirmed",
-      "source_checked": "Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI); Woodwell Climate Research Center, 5 Dec 2024, woodwellclimate.org/lidar-data-maya-ruins-discovery/ (live page)",
-      "note": "As claim 6."
+      "source_checked": "Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text)",
+      "note": "As above."
     },
     {
-      "n": 26,
+      "n": 14,
+      "claim": "It wasn't looking for ruins. It was mapping the forest, for an environmental project.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text); INAH Boletin 676, 30 Oct 2024, inah.gob.mx/boletines/dan-a-conocer-valeriana-... (Firecrawl fetch)",
+      "note": "Paper: collected 'as part of a forest monitoring project called Alianza M-REDD+ ... spearheaded by the Nature Conservancy, Mexico'; 'remote sensing conducted for non-archaeological purposes'. INAH: 'con fines de monitoreo forestal'."
+    },
+    {
+      "n": 15,
       "claim": "Not looking / for ruins",
       "where": "on-screen: headline",
       "verdict": "confirmed",
-      "source_checked": "Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI)",
-      "note": "As claim 7."
+      "source_checked": "Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text)",
+      "note": "As above."
     },
     {
-      "n": 27,
+      "n": 16,
+      "claim": "Some of that laser light slips through the leaves and bounces off the ground beneath.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Fernandez-Diaz et al. 2014, Remote Sensing 6:9951, doi:10.3390/rs6109951 (mdpi.com, Firecrawl fetch); Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text)",
+      "note": "Fernandez-Diaz: 'the LASER energy must propagate through gaps in the vegetation, hit the ground and return to the sensor'. Paper refers to 'real ground points in the lidar point cloud'."
+    },
+    {
+      "n": 17,
       "claim": "Through gaps / in the leaves",
       "where": "on-screen: headline",
       "verdict": "confirmed",
-      "source_checked": "Fernandez-Diaz et al. 2014, Remote Sensing 6: 9951-10001, doi:10.3390/rs6109951 (full text on mdpi.com, section 3.1.2)",
-      "note": "The source's own wording: 'propagate through gaps in the vegetation'."
+      "source_checked": "Fernandez-Diaz et al. 2014, Remote Sensing 6:9951, doi:10.3390/rs6109951 (mdpi.com, Firecrawl fetch)",
+      "note": "As above ('gaps in the vegetation')."
     },
     {
-      "n": 28,
+      "n": 18,
+      "claim": "And the data was made freely available, online.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text); BBC News 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (Firecrawl fetch)",
+      "note": "Paper: 'made freely available by Alianza M-REDD+ (Walker 2015)'. Online: BBC, found when he 'browsed data on the internet' via a Google search."
+    },
+    {
+      "n": 19,
       "claim": "FREE ONLINE",
       "where": "on-screen: tag",
       "verdict": "confirmed",
-      "source_checked": "Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI); Woodwell Climate Research Center, 5 Dec 2024, woodwellclimate.org/lidar-data-maya-ruins-discovery/ (live page)",
-      "note": "As claim 9."
+      "source_checked": "Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text); BBC News 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (Firecrawl fetch)",
+      "note": "As above."
     },
     {
-      "n": 29,
+      "n": 20,
+      "claim": "Later, a PhD student named Luke Auld-Thomas came across it, around page sixteen of a Google search.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "BBC News 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (Firecrawl fetch); Tulane news release 29 Oct 2024, news.tulane.edu/pr/have-we-recovered-all-major-maya-cities-not-even-close-new-research-suggests (Firecrawl fetch)",
+      "note": "BBC: \"I was on something like page 16 of Google search and found a laser survey done by a Mexican organisation for environmental monitoring,\" explains Luke Auld-Thomas, a PhD student at Tulane. 'Around' keeps 'something like'. 'Later' is undated, as the sources are."
+    },
+    {
+      "n": 21,
       "claim": "Later, / a PhD student",
       "where": "on-screen: headline",
       "verdict": "confirmed",
-      "source_checked": "BBC News, Rannard, 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (live page, full text); Tulane news release, 29 Oct 2024, news.tulane.edu/pr/have-we-recovered-all-major-maya-cities-not-even-close-new-research-suggests (live page, full text)",
-      "note": "As claim 10."
+      "source_checked": "BBC News 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (Firecrawl fetch)",
+      "note": "As above."
     },
     {
-      "n": 30,
+      "n": 22,
+      "claim": "Around page 16 / of a Google search; pager 'PAGE ... 16'",
+      "where": "on-screen: headline + pager",
+      "verdict": "confirmed",
+      "source_checked": "BBC News 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (Firecrawl fetch)",
+      "note": "The headline carries 'around'; the pager shows 16 at the same time, his own figure ('something like page 16')."
+    },
+    {
+      "n": 23,
       "claim": "Luke Auld-Thomas / PhD student, Tulane University (2024)",
-      "where": "on-screen: name plate",
+      "where": "on-screen: name tag",
       "verdict": "confirmed",
-      "source_checked": "Tulane news release, 29 Oct 2024, news.tulane.edu/pr/have-we-recovered-all-major-maya-cities-not-even-close-new-research-suggests (live page, full text); BBC News, Rannard, 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (live page, full text); Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI)",
-      "note": "Tulane, 29 Oct 2024: 'a doctoral student in Tulane's Anthropology Department and instructor at Northern Arizona University'. BBC: 'a PhD student at Tulane university'. Paper lists both affiliations. Dated, so it does not claim his present status. Name spelled as in the paper."
+      "source_checked": "BBC News 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (Firecrawl fetch); Tulane news release 29 Oct 2024, news.tulane.edu/pr/have-we-recovered-all-major-maya-cities-not-even-close-new-research-suggests (Firecrawl fetch)",
+      "note": "BBC: 'a PhD student at Tulane university'; Tulane: 'Tulane University anthropology doctoral student Luke Auld-Thomas' (Oct 2024)."
     },
     {
-      "n": 31,
-      "claim": "Around page 16 / of a Google search; pager chip PAGE 13 14 15 16 17 stopping on 16",
-      "where": "on-screen: headline and pager chip",
+      "n": 24,
+      "claim": "He processed it the way archaeologists do.",
+      "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "BBC News, Rannard, 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (live page, full text)",
-      "note": "'something like page 16 of Google search'. The headline keeps 'around'; the chip is a drawn pager without a logo, counting up to 16."
+      "source_checked": "BBC News 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (Firecrawl fetch); Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text)",
+      "note": "BBC: 'when Mr Auld-Thomas processed the data with methods used by archaeologists, he saw what others had missed'. Paper: reprocessed point clouds with NCALM parameters 'specifically for archaeological prospection'."
     },
     {
-      "n": 32,
+      "n": 25,
+      "claim": "And under the trees was a city that scientists did not know existed.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text)",
+      "note": "Paper: 'Block 2 directly overlies the epicentre of a major urban area that was previously unknown to the scientific community.'"
+    },
+    {
+      "n": 26,
       "claim": "Under the trees: / an unknown city",
       "where": "on-screen: headline",
       "verdict": "confirmed",
-      "source_checked": "Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI)",
-      "note": "As claim 12."
+      "source_checked": "Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text)",
+      "note": "As above."
     },
     {
-      "n": 33,
-      "claim": "THE REAL LASER SCAN (over the paper's Figure 3)",
-      "where": "on-screen: tag",
-      "verdict": "confirmed",
-      "source_checked": "public/img/maya-city-valeriana/fig3-block2.jpg (paper Figure 3) viewed; anchors P3 in src/shorts/maya-city-valeriana/index.tsx; Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI)",
-      "note": "Figure 3 is the authors' lidar-derived terrain image of Block 2 ('Structure footprints in black, platform footprints in purple'), framed by satellite imagery. It is the real data, not an illustration. The footprints are the authors' digitised overlay, which the tag does not contradict."
-    },
-    {
-      "n": 34,
+      "n": 27,
       "claim": "A Maya capital's / hallmarks",
       "where": "on-screen: headline",
       "verdict": "confirmed",
-      "source_checked": "Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI)",
-      "note": "Paper p. 1347: 'has all the hallmarks of a Classic Maya political capital'."
+      "source_checked": "Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text)",
+      "note": "Paper: 'has all the hallmarks of a Classic Maya political capital'."
     },
     {
-      "n": 35,
-      "claim": "Ring and tag SITE CORE on Figure 4",
-      "where": "on-screen: ring and tag",
+      "n": 28,
+      "claim": "Temple pyramids. A ballcourt. A reservoir, made by damming a seasonal stream.",
+      "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "public/img/maya-city-valeriana/fig4-site-core.jpg (paper Figure 4) viewed; anchors P4 in src/shorts/maya-city-valeriana/index.tsx; Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI)",
-      "note": "P4.core (0.50, 0.22) falls on the large pyramid-and-plaza complex at the centre of the monumental precinct. Figure 4's caption: 'Detail of Valeriana site core'."
+      "source_checked": "Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text)",
+      "note": "Paper: 'temple pyramids; a ballcourt; a reservoir formed by damming an arroyo (a seasonal watercourse)'."
     },
     {
-      "n": 36,
-      "claim": "Ring and tag BALLCOURT on Figure 4",
-      "where": "on-screen: ring and tag",
+      "n": 29,
+      "claim": "And what looks like a group of buildings in a style that usually points to a founding before the year 150.",
+      "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "public/img/maya-city-valeriana/fig4-site-core.jpg (paper Figure 4) viewed; anchors P4 in src/shorts/maya-city-valeriana/index.tsx",
-      "note": "P4.ballcourt (0.562, 0.325) falls on the paired parallel mounds the authors' 'Ballcourt' leader points to."
+      "source_checked": "Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text)",
+      "note": "Paper: 'a probable E-Group assemblage, an architectural arrangement that generally indicates a founding date prior to AD 150 (Freidel et al. 2017)'. 'What looks like' = probable, 'usually' = generally, 'style' for 'architectural arrangement' is a fair simplification."
     },
     {
-      "n": 37,
-      "claim": "Ring and tag DAM: A RESERVOIR on Figure 4",
-      "where": "on-screen: ring and tag",
-      "verdict": "confirmed",
-      "source_checked": "public/img/maya-city-valeriana/fig4-site-core.jpg (paper Figure 4) viewed; anchors P4 in src/shorts/maya-city-valeriana/index.tsx; Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI)",
-      "note": "P4.dam (0.407, 0.311) falls at the tip of the authors' 'Dam' leader. 'A reservoir formed by damming an arroyo'."
-    },
-    {
-      "n": 38,
-      "claim": "Ring and tag E-GROUP on Figure 4",
-      "where": "on-screen: ring and tag",
-      "verdict": "confirmed",
-      "source_checked": "public/img/maya-city-valeriana/fig4-site-core.jpg (paper Figure 4) viewed; anchors P4 in src/shorts/maya-city-valeriana/index.tsx; Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI)",
-      "note": "P4.egroup (0.70, 0.21) falls on the complex directly above the authors' 'E-Group' label. The figure itself prints 'E-Group' without 'probable'; the voice ('what looks like') and the headline's question mark carry the hedge at the same moment."
-    },
-    {
-      "n": 39,
+      "n": 30,
       "claim": "Founded / before AD 150?",
       "where": "on-screen: headline",
       "verdict": "confirmed",
-      "source_checked": "Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI)",
-      "note": "'generally indicates a founding date prior to AD 150', for a 'probable' E-Group: shown as a question, which does not overstate it."
+      "source_checked": "Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text)",
+      "note": "Question form keeps the paper's 'probable'/'generally indicates'."
+    },
+    {
+      "n": 31,
+      "claim": "TEMPLE PYRAMID, BALLCOURT, DAM: A RESERVOIR, PROBABLE E-GROUP",
+      "where": "on-screen: tags on the reconstruction",
+      "verdict": "confirmed",
+      "source_checked": "Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text); PAPER Figure 4 (caption read in paper.html; image viewed via the project's copy public/img/maya-city-valeriana/fig4-site-core.jpg because static.cambridge.org was blocked from this machine)",
+      "note": "Paper text names temple pyramids, ballcourt, reservoir formed by damming, probable E-Group; Figure 4 labels 'Dam', 'Ballcourt', 'E-Group'. 'PROBABLE' keeps the paper's hedge."
+    },
+    {
+      "n": 32,
+      "claim": "THE REAL LASER SCAN",
+      "where": "on-screen: label",
+      "verdict": "confirmed",
+      "source_checked": "Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text); PAPER Figure 4 (caption read in paper.html; image viewed via the project's copy public/img/maya-city-valeriana/fig4-site-core.jpg because static.cambridge.org was blocked from this machine)",
+      "note": "Figure 4 is the authors' lidar-derived terrain visualisation of Valeriana's core (paper: visualisations of the digital terrain models, e.g. Figures 4 & 7). Real data, processed; label is fair."
+    },
+    {
+      "n": 33,
+      "claim": "HOW IT MAY HAVE LOOKED",
+      "where": "on-screen: label on the 3D reconstruction",
+      "verdict": "confirmed",
+      "source_checked": "Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text); PAPER Figure 4 (caption read in paper.html; image viewed via the project's copy public/img/maya-city-valeriana/fig4-site-core.jpg because static.cambridge.org was blocked from this machine)",
+      "note": "Buildings are placed on the Figure 4 footprints; heights/colours are illustrative and the label marks it as a possibility; SOURCES and descriptions disclose it (A6)."
+    },
+    {
+      "n": 34,
+      "claim": "They named it Valeriana.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text)",
+      "note": "Paper: 'This city, which we call Valeriana ... after an adjacent freshwater lagoon'."
+    },
+    {
+      "n": 35,
+      "claim": "They named it / Valeriana; tag VALERIANA",
+      "where": "on-screen: headline + tag",
+      "verdict": "confirmed",
+      "source_checked": "Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text)",
+      "note": "As above."
+    },
+    {
+      "n": 36,
+      "claim": "And it wasn't deep in the wilderness. In Auld-Thomas's words, it was \"right next to the area's only highway, near a town where people have been actively farming among the ruins for years.\"",
+      "where": "spoken (quote)",
+      "verdict": "confirmed",
+      "source_checked": "Tulane news release 29 Oct 2024, news.tulane.edu/pr/have-we-recovered-all-major-maya-cities-not-even-close-new-research-suggests (Firecrawl fetch); Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text)",
+      "note": "Tulane, Auld-Thomas: 'We also found a large city with pyramids right next to the area's only highway, near a town where people have been actively farming among the ruins for years.' Quoted span is verbatim. Paper Figure 3 caption: mound groups 'adjacent to the highway'; BBC: 15 minutes' hike from a major road."
+    },
+    {
+      "n": 37,
+      "claim": "Right by / the highway",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "Tulane news release 29 Oct 2024, news.tulane.edu/pr/have-we-recovered-all-major-maya-cities-not-even-close-new-research-suggests (Firecrawl fetch)",
+      "note": "As above."
+    },
+    {
+      "n": 38,
+      "claim": "TODAY; THE HIGHWAY (generic highway past the city's edge, farm clearings among mounds)",
+      "where": "on-screen: tags/scene",
+      "verdict": "confirmed",
+      "source_checked": "Tulane news release 29 Oct 2024, news.tulane.edu/pr/have-we-recovered-all-major-maya-cities-not-even-close-new-research-suggests (Firecrawl fetch); Antiquity 2024 doi:10.15184/aqy.2024.148, read from /tmp/fc/paper.html (cambridge.org full text)",
+      "note": "Supported by the Tulane quote ('right next to the area's only highway', 'actively farming among the ruins'); generic illustration, disclosed in SOURCES."
+    },
+    {
+      "n": 39,
+      "claim": "In 2024, Mexico's heritage institute said its team was planning a visit.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "INAH Boletin 676, 30 Oct 2024, inah.gob.mx/boletines/dan-a-conocer-valeriana-... (Firecrawl fetch)",
+      "note": "Boletin 676 (30 Oct 2024): 'Personal de esta representacion del instituto se coordina para hacer un reconocimiento en campo del sitio'; field reconnaissance to be prioritised in the short term. 'Its team was planning a visit' is a fair rendering; dated to 2024."
     },
     {
       "n": 40,
-      "claim": "They named it / Valeriana; tag VALERIANA over Figure 4",
-      "where": "on-screen: headline and tag",
+      "claim": "2024: a visit / was planned",
+      "where": "on-screen: headline",
       "verdict": "confirmed",
-      "source_checked": "Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI); public/img/maya-city-valeriana/fig4-site-core.jpg (paper Figure 4) viewed; anchors P4 in src/shorts/maya-city-valeriana/index.tsx",
-      "note": "As claim 15; Figure 4 is Valeriana's site core."
+      "source_checked": "INAH Boletin 676, 30 Oct 2024, inah.gob.mx/boletines/dan-a-conocer-valeriana-... (Firecrawl fetch)",
+      "note": "As above."
     },
     {
       "n": 41,
-      "claim": "VALERIANA'S CORE (tag on Figure 3)",
-      "where": "on-screen: tag",
+      "claim": "But Auld-Thomas said that with lidar finding so many new Maya cities, there are \"more of them than we can ever hope to study.\"",
+      "where": "spoken (quote)",
       "verdict": "confirmed",
-      "source_checked": "public/img/maya-city-valeriana/fig3-block2.jpg (paper Figure 3) viewed; anchors P3 in src/shorts/maya-city-valeriana/index.tsx; Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI)",
-      "note": "P3.core (0.83, 0.08) falls on the monumental group in the north-east corner of Block 2. Figure 4 caption: 'Valeriana site core, in the north-east corner of Block 2'; p. 1347: 'Valeriana's architectural epicentre occupies the north-eastern extreme of Block 2'."
+      "source_checked": "BBC News 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (Firecrawl fetch)",
+      "note": "BBC, Auld-Thomas: 'One of the downsides of discovering lots of new Maya cities in the era of Lidar is that there are more of them than we can ever hope to study.' Quoted span verbatim; lead-in paraphrase is faithful."
     },
     {
       "n": 42,
-      "claim": "Right by / the highway; leader Highway / CAM 269 on Figure 3",
-      "where": "on-screen: headline and leader",
+      "claim": "So how many more cities are still hiding under the trees? / How many more / are hiding? / closing card",
+      "where": "spoken + on-screen",
       "verdict": "confirmed",
-      "source_checked": "public/img/maya-city-valeriana/fig3-block2.jpg (paper Figure 3) viewed; anchors P3 in src/shorts/maya-city-valeriana/index.tsx; Tulane news release, 29 Oct 2024, news.tulane.edu/pr/have-we-recovered-all-major-maya-cities-not-even-close-new-research-suggests (live page, full text)",
-      "note": "P3.highway (0.17, 0.33) falls on the road the authors label 'Highway (CAM 269)'. 'Right by' rests on Auld-Thomas's 'right next to the area's only highway'. By the figure's scale bar the core is roughly 3 km from the road and the mapped settlement reaches it."
-    },
-    {
-      "n": 43,
-      "claim": "NOT THE CITY. NO KNOWN FOOTAGE OF IT (2024) (over a still of NASA aerial footage of Amazon canopy, closing question only)",
-      "where": "on-screen: label on stand-in picture",
-      "verdict": "confirmed",
-      "source_checked": "BBC News, Rannard, 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (live page, full text); NASA SVS 12982, svs.gsfc.nasa.gov/12982 (live page); public/img/maya-city-valeriana/canopy-still.jpg viewed; kit_src/maya-city-valeriana-footage/LICENCES.md",
-      "note": "The still is plain forest canopy with no ruins or place markers. NASA SVS 12982 confirms the source film is NASA Goddard's, shot over the Brazilian Amazon. The label says it is not the city, so the picture makes no false claim about Valeriana. BBC, 29 Oct 2024: 'no known pictures of the lost city' because no-one had been there, which covers footage; the date is on screen. The source's own word is 'pictures': 'NO KNOWN PHOTO OF IT (2024)' would match it and the voice line exactly, if the label is ever touched."
-    },
-    {
-      "n": 44,
-      "claim": "How many more / are hiding?; question card: How many more cities are still hiding?",
-      "where": "on-screen: headline and question card",
-      "verdict": "confirmed",
-      "source_checked": "Tulane news release, 29 Oct 2024, news.tulane.edu/pr/have-we-recovered-all-major-maya-cities-not-even-close-new-research-suggests (live page, full text)",
-      "note": "As claim 17; a question."
-    },
-    {
-      "n": 45,
-      "claim": "The lost Maya city its discoverers had never set foot in",
-      "where": "on-screen: metadata title",
-      "verdict": "confirmed",
-      "source_checked": "Auld-Thomas et al. 2024, Antiquity 98(401): 1340-1358, doi:10.15184/aqy.2024.148 (full PDF, local copy /tmp/maya-src/auld-thomas-2024-antiquity.pdf; Cambridge Core landing page via the DOI); BBC News, Rannard, 29 Oct 2024, bbc.com/news/articles/crmznzkly3go (live page, full text); INAH Boletin 676, 30 Oct 2024, inah.gob.mx/boletines/dan-a-conocer-valeriana-un-nuevo-sitio-arqueologico-descubierto-en-la-selva-de-campeche (live page)",
-      "note": "As claim 1. Past perfect places it at the time of the discovery. It matches what the short shows and says (E2)."
+      "source_checked": "Tulane news release 29 Oct 2024, news.tulane.edu/pr/have-we-recovered-all-major-maya-cities-not-even-close-new-research-suggests (Firecrawl fetch)",
+      "note": "Open question; Tulane, Auld-Thomas: 'we have not found everything, and yes, there's a lot more to be discovered'. Implies more remain, which the source supports."
     }
   ]
 }
