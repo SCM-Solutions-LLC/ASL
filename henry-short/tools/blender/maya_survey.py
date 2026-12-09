@@ -59,7 +59,7 @@ args = p.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv els
 T0 = time.time()
 FPS = 30
 CLIP = args.clip
-LEN = {"flight": 420, "through": 255, "hook": 540, "reveal": 480, "city": 435, "named": 1080, "thumb": 1}[CLIP]
+LEN = {"flight": 420, "through": 255, "hook": 540, "reveal": 480, "city": 630, "named": 1080, "thumb": 1}[CLIP]
 ASSETS = Path(__file__).resolve().parent / "assets"
 rng = random.Random(11)
 nrng = np.random.default_rng(11)
@@ -2096,6 +2096,33 @@ else:
     def in_city(x, y):
         return ((x - CX) / (PW / 2 + 30)) ** 2 + ((y - CY) / (PH / 2 + 30)) ** 2 < 1.0
 
+    def city_keys(pz):
+        """City clip: slow holds on each feature, ~20-frame moves between them (Blender frames = clip frame + 1)."""
+        (bx, by), (dx, dy), (ex, ey) = px2w(917, 568), px2w(396, 560), px2w(1320, 322)
+
+        def orbit(cx, cy, r, z, a0, a1, tz, f0, f1, n=3):  # a slow arc of a few metres round (cx, cy)
+            return [(round(f0 + (f1 - f0) * k / (n - 1)),
+                     (cx + r * math.cos(math.radians(a0 + (a1 - a0) * k / (n - 1))), cy + r * math.sin(math.radians(a0 + (a1 - a0) * k / (n - 1))), z),
+                     (cx, cy, tz)) for k in range(n)]
+        keys = orbit(0, 2, 78, 40, -34.5, -22.0, pz + 7, 1, 116)  # temple pyramid in its court
+        keys += [(136, (bx + 30, by - 64, 42), (bx, by, pz - 2)), (236, (bx + 22, by - 48, 37), (bx - 2, by + 6, pz - 2))]  # ballcourt: push along it
+        keys += [(256, (dx + 50, dy - 74, 44), (dx, dy + 30, pz - 6)), (371, (dx + 40, dy - 78, 42), (dx - 6, dy + 30, pz - 6))]  # reservoir and dam
+        keys += [(391, (ex - 62, ey - 122, 86), (ex, ey, pz + 2)), (480, (ex - 54, ey - 116, 84), (ex + 2, ey, pz + 2)),
+                 (572, (ex - 46, ey - 112, 82), (ex + 4, ey, pz + 2))]  # E-group: a long hold
+        keys += [(LEN, (ex - 120, ey - 270, 190), (ex + 30, ey + 40, pz))]  # ease up toward the whole city, for the named clip
+        return keys
+
+    def eased_path(keys):
+        """Per-frame (position, target): smoothstep between keys, so every key is a gentle stop, never a whip."""
+        out = []
+        for f in range(1, LEN + 1):
+            i = next((j for j in range(len(keys) - 1) if keys[j][0] <= f <= keys[j + 1][0]), len(keys) - 2)
+            (f0, p0, t0), (f1, p1, t1) = keys[i], keys[i + 1]
+            u = min(1.0, max(0.0, (f - f0) / (f1 - f0)))
+            u = u * u * (3 - 2 * u)
+            out.append((f, Vector(p0).lerp(Vector(p1), u), Vector(t0).lerp(Vector(t1), u)))
+        return out
+
     ROAD, CLEARINGS = [], []
     if CLIP == "named" and STATE == "ruin":
         # A generic modern two-lane road passing just south of the ruins (placement illustrative),
@@ -2153,9 +2180,10 @@ else:
                     t.scl = tuple(c * 1.25 for c in t.scl)
                     t.top = t.pos.z + (t.top - t.pos.z) * 1.25
             if CLIP == "city":  # nothing right in front of the lens (no trees, no shadows thrown across the foreground)
-                (bx_, by_), (dx_, dy_), (ex_c, ey_c) = px2w(917, 568), px2w(396, 560), px2w(1320, 322)
-                cams = [Vector((96, -70, 0)), Vector((62, -46, 0)), Vector((bx_ + 28, by_ - 62, 0)), Vector((dx_ + 48, dy_ - 72, 0)), Vector((ex_c - 60, ey_c - 120, 0))]
-                trees = [t for t in trees if min((Vector((t.pos.x, t.pos.y, 0)) - c_).length for c_ in cams) > 75]
+                path = np.array([(q.x, q.y) for _, q, _ in eased_path(city_keys(0.0))[::4]], np.float32)
+                txy = np.array([(t.pos.x, t.pos.y) for t in trees], np.float32)
+                near = np.sqrt(((txy[:, None, :] - path[None, :, :]) ** 2).sum(-1)).min(1)
+                trees = [t for t, d_ in zip(trees, near) if d_ > 75]
         if CLIP == "thumb":
             trees = [t for t in trees if (t.pos.x + 100) ** 2 + (t.pos.y + 90) ** 2 > 70 ** 2]
         for t in trees:  # scrubby growth on the rubble of the mounds: smaller trees
@@ -2253,7 +2281,7 @@ else:
             cam_data.dof.focus_distance = (res[1] - res[0]).length
             cam_data.dof.keyframe_insert("focus_distance", frame=f)
         cam_data.dof.use_dof = True
-        cam_data.dof.aperture_fstop = 2.8  # slight: only close foreground softens
+        cam_data.dof.aperture_fstop = 8.0  # light: frames stay sharp, only very close foreground softens
 
     pz = grid_sample(H_day, 0, 0)  # the foot of the large pyramid
     if CLIP == "hook":
@@ -2275,6 +2303,56 @@ else:
             mb.box(math.cos(a) * r, math.sin(a) * r, zz - 0.6, rng.uniform(0.8, 2.2), rng.uniform(0.6, 1.4), rng.uniform(0.6, 1.4), ang=a)
         cam_keys([(1, (-340, -40, zc + 30), (0, 0, ptop - 4)), (270, (-220, -26, zc + 24), (0, 0, ptop - 4)), (LEN, (-125, -14, zc + 18), (0, 0, ptop - 3))])
         cam_data.lens = 35
+        # At 9.3 s a low golden shaft breaks through the mist onto the mound, so the temple reads under the trees.
+        sd = bpy.data.lights.new("shaft", "SPOT")
+        sd.color = (1.0, 0.72, 0.38)
+        sd.spot_size = math.radians(9)
+        sd.spot_blend = 0.6
+        sd.shadow_soft_size = 0.5
+        for f, val in [(1, 0.0), (279, 0.0), (318, 4.0e7), (LEN, 5.0e7)]:
+            sd.energy = val
+            sd.keyframe_insert("energy", frame=f)
+        set_interp(sd, "LINEAR")
+        so = link(bpy.data.objects.new("shaft", sd))
+        so.location = (40, 260, ptop + 150)  # low, from the camera's left-behind, so the beam crosses the frame
+        so.rotation_euler = (Vector((0, 0, ptop)) - so.location).to_track_quat("-Z", "Y").to_euler()
+        for o in scene.objects:  # the mist thins the shaft but does not black it out
+            if o.name.startswith("mist"):
+                o.visible_shadow = False
+        # the visible beam: an additive glowing cone along the light's path (cheaper and steadier than a volume)
+        L = (so.location - Vector((0, 0, ptop + 4))).length
+        bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=13.0, radius2=2.0, depth=L, end_fill_type="NOTHING")
+        cone = bpy.context.object
+        cone.name = "shaft_beam"
+        cone.location = (so.location + Vector((0, 0, ptop + 4))) / 2
+        cone.rotation_euler = (so.location - Vector((0, 0, ptop + 4))).to_track_quat("Z", "Y").to_euler()
+        for a_ in ("visible_shadow", "visible_diffuse", "visible_glossy", "visible_transmission", "visible_volume_scatter"):
+            setattr(cone, a_, False)
+        bm_, bnt, bout = new_mat("shaft_beam")
+        tc_ = bnt.nodes.new("ShaderNodeTexCoord")
+        sep = bnt.nodes.new("ShaderNodeSeparateXYZ")
+        bnt.links.new(tc_.outputs["Generated"], sep.inputs[0])
+        along = math_node(bnt, "POWER", math_node(bnt, "SUBTRACT", 1.0, sep.outputs["Z"]), 0.7)  # bright at the mound, fading up the beam
+        lw = node(bnt, "ShaderNodeLayerWeight", Blend=0.5)
+        edge = math_node(bnt, "POWER", math_node(bnt, "SUBTRACT", 1.0, lw.outputs["Facing"]), 3.5)  # soft edges
+        rays = bnt.nodes.new("ShaderNodeTexWave")  # faint streaks along the beam
+        rays.wave_type, rays.bands_direction = "BANDS", "X"
+        rays.inputs["Scale"].default_value = 3.0
+        rays.inputs["Distortion"].default_value = 6.0
+        bnt.links.new(tc_.outputs["Generated"], rays.inputs["Vector"])
+        edge = math_node(bnt, "MULTIPLY", edge, math_node(bnt, "ADD", 0.55, math_node(bnt, "MULTIPLY", rays.outputs["Fac"], 0.6)))
+        kv = bnt.nodes.new("ShaderNodeValue")
+        for f, val in [(1, 0.0), (279, 0.0), (318, 0.32), (LEN, 0.4)]:
+            kv.outputs[0].default_value = val
+            kv.outputs[0].keyframe_insert("default_value", frame=f)
+        set_interp(bnt, "LINEAR")
+        em_ = node(bnt, "ShaderNodeEmission", Color=(1.0, 0.74, 0.42, 1))
+        bnt.links.new(math_node(bnt, "MULTIPLY", math_node(bnt, "MULTIPLY", along, edge), kv.outputs[0]), em_.inputs["Strength"])
+        add = bnt.nodes.new("ShaderNodeAddShader")
+        bnt.links.new(bnt.nodes.new("ShaderNodeBsdfTransparent").outputs[0], add.inputs[0])
+        bnt.links.new(em_.outputs[0], add.inputs[1])
+        bnt.links.new(add.outputs[0], bout.inputs["Surface"])
+        cone.data.materials.append(bm_)
         ghost = stepped_pyramid("pyr", 648, 378, 34.0, 11.0, 22.0, 6)  # only its outline is used
         ghost.hide_render = True
         if args.overlay:
@@ -2387,12 +2465,12 @@ else:
         cam_data.lens = 30
     elif CLIP == "city":
         world_and_light(sun_az=135, sun_el=24, haze=0.00008, energy=8.5, color=(1.0, 0.84, 0.64), sky_cols=((1.0, 0.86, 0.7), (0.34, 0.5, 0.82)), haze_col=(1.0, 0.9, 0.78), cloud_sky="evening_road_01_puresky_4k.hdr")
-        bx, by = px2w(917, 568)
-        dx, dy = px2w(396, 560)
-        ex_, ey_ = px2w(1320, 322)
-        cam_keys([(1, (64, -44, 40), (0, 2, pz + 7)), (9, (62, -46, 40), (0, 2, pz + 7)),  # the pyramid court fills the frame
-                  (63, (bx + 28, by - 62, 42), (bx, by, pz - 2)), (102, (dx + 48, dy - 72, 44), (dx, dy + 30, pz - 6)),
-                  (210, (ex_ - 60, ey_ - 120, 85), (ex_, ey_, pz + 2)), (LEN, (60, -480, 380), (150, -60, pz))])
+        for f, q, tg in eased_path(city_keys(pz)):
+            key_cam(cam, f, q, tg)
+            cam_data.dof.focus_distance = (tg - q).length
+            cam_data.dof.keyframe_insert("focus_distance", frame=f)
+        cam_data.dof.use_dof = True
+        cam_data.dof.aperture_fstop = 8.0
         cam_data.lens = 28
     elif CLIP == "named":
         world_and_light(sun_az=245, sun_el=9, haze=0.00006, energy=8.0, color=(1.0, 0.6, 0.32), sky_cols=((1.0, 0.68, 0.42), (0.36, 0.48, 0.76)), haze_col=(1.0, 0.82, 0.62), cloud_sky="evening_road_01_puresky_4k.hdr")
