@@ -1527,6 +1527,25 @@ else:
     M_THATCH = scan_mat("thatch", "thatch_roof_angled", 1.6, (1.6, 1.3, 0.85), 1.2, dirt=0.25)
     M_WOOD = scan_mat("wood", "bark_brown_01", 0.8, (0.7, 0.6, 0.5), 0.8, dirt=0.2)
     M_DARK = pbr("doorway", (0.02, 0.018, 0.015), 0.9)
+    # court floors: warmer, darker plaster with worn patches, drainage stains and a few cracks, so it never blows out
+    M_COURT = scan_mat("court_floor", "white_stucco", 3.0, (0.6, 0.52, 0.41), 0.45, dirt=1.6)
+    cnt = M_COURT.node_tree
+    cbs = next(n for n in cnt.nodes if n.type == "BSDF_PRINCIPLED")
+    ctc = cnt.nodes.new("ShaderNodeTexCoord")
+    vor = node(cnt, "ShaderNodeTexVoronoi", Scale=0.04)
+    vor.feature = "DISTANCE_TO_EDGE"
+    cnt.links.new(ctc.outputs["Object"], vor.inputs["Vector"])
+    crk = cnt.nodes.new("ShaderNodeMapRange")  # thin dark lines where Voronoi cells meet
+    crk.inputs["From Min"].default_value, crk.inputs["From Max"].default_value = 0.0, 0.005
+    crk.inputs["To Min"].default_value, crk.inputs["To Max"].default_value = 0.72, 1.0
+    cnt.links.new(vor.outputs["Distance"], crk.inputs["Value"])
+    cmul = cnt.nodes.new("ShaderNodeMix")
+    cmul.data_type = "RGBA"
+    cmul.blend_type = "MULTIPLY"
+    cmul.inputs["Factor"].default_value = 1.0
+    cnt.links.new(cbs.inputs["Base Color"].links[0].from_socket, cmul.inputs["A"])
+    cnt.links.new(crk.outputs["Result"], cmul.inputs["B"])
+    cnt.links.new(cmul.outputs["Result"], cbs.inputs["Base Color"])
     M_STONE = pbr("ruin_stone", (0.55, 0.53, 0.47), 0.9, 0.5, 0.6, 2.0)
     M_EARTH = pbr("earthwork", (0.38, 0.33, 0.24), 0.95, 0.3, 0.3, 1.0)
     M_WATER, nt, out = new_mat("water")
@@ -1803,25 +1822,60 @@ else:
 
     def build_city_day():
         # The two compounds: four long range buildings on a raised platform round an open plastered court.
+        # Each wing: a stepped platform, a red-painted masonry range with doorways to the court, a cornice and a flat
+        # cream plaster roof, steps down into the court, narrow gaps at the corners; one broad stairway up from the
+        # causeway side.
         mb = MB()
-        for qu, qv, qw, qh, qa in QUADS:
+        for qi, (qu, qv, qw, qh, qa) in enumerate(QUADS):
             x, y = px2w(qu, qv)
             a = math.radians(qa)
             ca, sa = math.cos(a), math.sin(a)
             wall = 12.0 if qw > 80 else 10.0
             zq = min(grid_sample(H_day, x + ca * sx * qw / 2 - sa * sy * qh / 2, y + sa * sx * qw / 2 + ca * sy * qh / 2)
                      for sx in (-1, 1) for sy in (-1, 1)) - 0.4
-            mb.frustum(x, y, zq, qw + 2.0, qh + 2.0, zq + 1.6, qw, qh, ang=a)  # the platform; its top is the court
+            mb.frustum(x, y, zq, qw + 2.0, qh + 2.0, zq + 0.8, qw + 0.8, qh + 0.8, ang=a)  # the platform, in two steps
+            mb.frustum(x, y, zq + 0.8, qw + 0.4, qh + 0.4, zq + 1.6, qw, qh, ang=a)
             zq += 1.6
+            mb.box(x, y, zq, qw - 2 * wall + 1.0, qh - 2 * wall + 1.0, 0.04, mi=6, ang=a)  # the court floor
+            stair_side = -1 if qi == 0 else 1  # the side toward the causeway: west on the big compound, east on the west one
             for (ox, oy, L_, W_, a_) in ((0, qh / 2 - wall / 2, qw, wall, a), (0, -qh / 2 + wall / 2, qw, wall, a),
                                           (qw / 2 - wall / 2, 0, qh - 2 * wall, wall, a + math.pi / 2), (-qw / 2 + wall / 2, 0, qh - 2 * wall, wall, a + math.pi / 2)):
-                px_, py_ = x + ca * ox - sa * oy, y + sa * ox + ca * oy
-                mb.box(px_, py_, zq, L_, W_, 0.7, ang=a_)  # plinth step
-                mb.frustum(px_, py_, zq + 0.7, L_ - 1.0, W_ - 1.0, zq + 3.2, L_ - 2.4, W_ - 2.4, ang=a_)  # battered base
-                mb.box(px_, py_, zq + 3.2, L_ - 3.6, W_ - 4.0, 0.4, ang=a_)  # step
-                mb.frustum(px_, py_, zq + 3.6, L_ - 5, W_ - 5.5, zq + 6.0, L_ - 5.6, W_ - 6.1, ang=a_)  # range building wall
-                mb.box(px_, py_, zq + 6.0, L_ - 5.0, W_ - 5.5, 0.5, mi=1, ang=a_)
-        BUILDINGS.append(mb.obj("court", MATS, bevel=0.03))
+                cx_, cy_ = x + ca * ox - sa * oy, y + sa * ox + ca * oy
+                ua, ub = math.cos(a_), math.sin(a_)
+                na, nb = -ub, ua
+                inw = 1.0 if na * (x - cx_) + nb * (y - cy_) > 0 else -1.0  # local +v toward the court
+
+                def P(lu, lv):
+                    return cx_ + ua * lu + na * lv * inw, cy_ + ub * lu + nb * lv * inw
+                Lw = L_ - 3.0  # leaves a gap at each corner
+                hp = 2.2
+                mb.box(cx_, cy_, zq, Lw, W_, hp * 0.5, ang=a_)  # stepped platform
+                mb.frustum(cx_, cy_, zq + hp * 0.5, Lw - 0.6, W_ - 0.6, zq + hp, Lw - 1.4, W_ - 1.4, ang=a_)
+                for k in range(3):  # steps down into the court
+                    mb.box(*P(0, W_ / 2 + 0.35 + 0.7 * k), zq, Lw - 4.0, 0.72, hp * (3 - k) / 4, ang=a_)
+                zb = zq + hp
+                bw = W_ - 4.5
+                outer = abs(ox) > 1 and (1 if ox > 0 else -1) == stair_side
+                segs = [(-Lw / 2 + 1.0, -3.0), (3.0, Lw / 2 - 1.0)] if outer else [(-Lw / 2 + 1.0, Lw / 2 - 1.0)]
+                for s0, s1 in segs:  # the range (split by a passage above the stairway)
+                    lc, ln_ = (s0 + s1) / 2, s1 - s0
+                    bx_, by_ = P(lc, 0)
+                    mb.box(bx_, by_, zb, ln_, bw, 4.2, mi=4, ang=a_)  # red-painted walls
+                    mb.box(bx_, by_, zb + 4.2, ln_ + 0.4, bw + 0.4, 0.4, mi=0, ang=a_)  # cornice
+                    mb.box(bx_, by_, zb + 4.6, ln_ + 0.1, bw + 0.1, 0.25, mi=0, ang=a_)  # flat plaster roof
+                    nd = max(1, int(ln_ / 7.0))
+                    for k in range(nd):  # doorways, one every ~7 m, to the court and to the outside
+                        lu = s0 + (k + 0.5) * ln_ / nd
+                        for side in (1, -1):
+                            mb.box(*P(lu, side * (bw / 2 + 0.02)), zb, 1.3, 0.08, 2.5, mi=3, ang=a_)
+                if outer:  # broad stairway up the outer face, from the ground to the range
+                    z_g = zq - 1.6
+                    n_ = 12
+                    for k in range(n_):
+                        t_ = (k + 1) / n_
+                        dl = W_ / 2 + 7.0 * (1 - t_) + 0.5
+                        mb.box(*P(0, -dl / 2 - 0.1), z_g, 12.0, dl, (zb - z_g) * t_, ang=a_)
+        BUILDINGS.append(mb.obj("court", MATS + [M_COURT], bevel=0.03))
         # The central temple, on the mound at the head of the plaza north of the ballcourt, its stair to the plaza.
         BUILDINGS.append(stepped_pyramid("temple", 890, 340, 28.0, 9.0, 16.0, 5, stairs=("s",)))
         x, y = px2w(890, 340)
@@ -2181,7 +2235,7 @@ else:
                      (cx + r * math.cos(math.radians(a0 + (a1 - a0) * k / (n - 1))), cy + r * math.sin(math.radians(a0 + (a1 - a0) * k / (n - 1))), z),
                      (cx, cy, tz)) for k in range(n)]
         # clip-local frames (VO v6b, 737 frames); each structure is held nearly still for 2 s or more
-        keys = [(1, (-170, -400, 270), (110, -20, pz)), (148, (-95, -330, 215), (120, -10, pz))]  # the whole city, slowly
+        keys = [(1, (5, -128, 88), (105, 14, pz + 4)), (148, (-75, -300, 200), (120, -10, pz))]  # from the reveal's last pose, easing out over the whole city
         (tx, ty), (wx, wy), (qx, qy) = px2w(890, 340), px2w(394, 290), px2w(662, 383)
         keys += orbit(tx, ty, 68, 40, -150.0, -125.0, pz + 8, 172, 242)  # central temple, from the south-west ("temple pyramids" ~172)
         keys += [(264, (40, -95, 62), (wx, wy, pz)), (308, (-5, -85, 56), (qx, qy, pz))]  # from the west compound along the causeway to the big one
@@ -2615,8 +2669,8 @@ else:
         for vis in ("visible_diffuse", "visible_glossy", "visible_transmission", "visible_volume_scatter", "visible_shadow"):
             setattr(dso, vis, False)  # seen by the camera only; lights nothing
         cam_keys([(1, (-200, -300, 620), (40, -40, 0)), (204, (-100, -300, 520), (100, -40, 0)),
-                  (276, (-170, -250, 210), (70, -10, pz)), (324, (-110, -190, 140), (20, 0, pz)),
-                  (LEN, (-55, -95, 75), (0, 0, pz + 12))])  # oblique and descending over the relief
+                  (276, (-170, -250, 210), (70, -10, pz)), (330, (-60, -205, 150), (85, 5, pz)),
+                  (LEN, (5, -128, 88), (105, 14, pz + 4))])  # oblique and descending; ends on the central temple, big compound lower left
         cam_data.lens = 30
     elif CLIP == "city":
         world_and_light(sun_az=135, sun_el=24, haze=0.00008, energy=8.5, color=(1.0, 0.84, 0.64), sky_cols=((1.0, 0.86, 0.7), (0.34, 0.5, 0.82)), haze_col=(1.0, 0.9, 0.78), cloud_sky="evening_road_01_puresky_4k.hdr")
