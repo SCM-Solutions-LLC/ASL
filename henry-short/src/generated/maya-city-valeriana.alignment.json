@@ -2,7 +2,7 @@
  "generated_by": "tools/tts.py --engine qwen3 --seed 0 --tempo 1.0 ; holds inserted after \"temple pyramids,\" (0.6 s) and \"A ballcourt,\" (0.9 s) so each structure is on screen as it is named",
  "script": "script/maya-city-valeriana.txt",
  "audio": "public/vo/maya-city-valeriana.wav",
- "sha256": "5ae55c225212fdbe773cbb643d3207f1eadcbcccda85be25ae7ec53a5527f247",
+ "sha256": "5396ca16da6738753468bca6611199cc493097eb173a3036524da4a77552ebe3",
  "words": [
   {
    "text": "In",
@@ -235,1294 +235,1334 @@
    "end": 17.139
   },
   {
-   "text": "It",
+   "text": "And",
    "start": 17.36,
-   "end": 17.733
-  },
-  {
-   "text": "lies",
-   "start": 17.733,
-   "end": 18.186
-  },
-  {
-   "text": "under",
-   "start": 18.186,
-   "end": 18.679
-  },
-  {
-   "text": "forest",
-   "start": 18.679,
-   "end": 19.211
-  },
-  {
-   "text": "in",
-   "start": 19.211,
-   "end": 19.584
-  },
-  {
-   "text": "Campeche,",
-   "start": 19.584,
-   "end": 20.197
-  },
-  {
-   "text": "Mexico.",
-   "start": 20.197,
-   "end": 20.729
-  },
-  {
-   "text": "In",
-   "start": 20.96,
-   "end": 21.302
-  },
-  {
-   "text": "2013,",
-   "start": 21.302,
-   "end": 21.718
-  },
-  {
-   "text": "an",
-   "start": 21.718,
-   "end": 22.06
-  },
-  {
-   "text": "aircraft",
-   "start": 22.06,
-   "end": 22.622
-  },
-  {
-   "text": "crossed",
-   "start": 22.622,
-   "end": 23.148
-  },
-  {
-   "text": "that",
-   "start": 23.148,
-   "end": 23.563
-  },
-  {
-   "text": "forest,",
-   "start": 23.563,
-   "end": 24.052
-  },
-  {
-   "text": "firing",
-   "start": 24.052,
-   "end": 24.541
-  },
-  {
-   "text": "a",
-   "start": 24.541,
-   "end": 24.847
-  },
-  {
-   "text": "laser",
-   "start": 24.847,
-   "end": 25.299
-  },
-  {
-   "text": "down",
-   "start": 25.299,
-   "end": 25.715
-  },
-  {
-   "text": "into",
-   "start": 25.715,
-   "end": 26.13
-  },
-  {
-   "text": "the",
-   "start": 26.13,
-   "end": 26.509
-  },
-  {
-   "text": "trees.",
-   "start": 26.509,
-   "end": 26.962
-  },
-  {
-   "text": "It",
-   "start": 27.2,
-   "end": 27.531
-  },
-  {
-   "text": "wasn't",
-   "start": 27.531,
-   "end": 28.003
-  },
-  {
-   "text": "looking",
-   "start": 28.003,
-   "end": 28.511
-  },
-  {
-   "text": "for",
-   "start": 28.511,
-   "end": 28.877
-  },
-  {
-   "text": "ruins.",
-   "start": 28.877,
-   "end": 29.313
-  },
-  {
-   "text": "It",
-   "start": 29.6,
-   "end": 29.937
-  },
-  {
-   "text": "was",
-   "start": 29.937,
-   "end": 30.309
-  },
-  {
-   "text": "mapping",
-   "start": 30.309,
-   "end": 30.826
-  },
-  {
-   "text": "the",
-   "start": 30.826,
-   "end": 31.199
-  },
-  {
-   "text": "forest,",
-   "start": 31.199,
-   "end": 31.68
-  },
-  {
-   "text": "for",
-   "start": 31.68,
-   "end": 32.052
-  },
-  {
-   "text": "an",
-   "start": 32.052,
-   "end": 32.389
-  },
-  {
-   "text": "environmental",
-   "start": 32.389,
-   "end": 33.01
-  },
-  {
-   "text": "project.",
-   "start": 33.01,
-   "end": 33.527
-  },
-  {
-   "text": "But",
-   "start": 33.76,
-   "end": 33.985
-  },
-  {
-   "text": "some",
-   "start": 33.985,
-   "end": 34.232
-  },
-  {
-   "text": "of",
-   "start": 34.232,
-   "end": 34.435
-  },
-  {
-   "text": "that",
-   "start": 34.435,
-   "end": 34.682
-  },
-  {
-   "text": "laser",
-   "start": 34.682,
-   "end": 34.951
-  },
-  {
-   "text": "light",
-   "start": 34.951,
-   "end": 35.219
-  },
-  {
-   "text": "slips",
-   "start": 35.219,
-   "end": 35.488
-  },
-  {
-   "text": "through",
-   "start": 35.488,
-   "end": 35.8
-  },
-  {
-   "text": "the",
-   "start": 35.8,
-   "end": 36.025
-  },
-  {
-   "text": "leaves",
-   "start": 36.025,
-   "end": 36.315
-  },
-  {
-   "text": "and",
-   "start": 36.315,
-   "end": 36.54
-  },
-  {
-   "text": "bounces",
-   "start": 36.54,
-   "end": 36.852
-  },
-  {
-   "text": "off",
-   "start": 36.852,
-   "end": 37.077
-  },
-  {
-   "text": "the",
-   "start": 37.077,
-   "end": 37.302
-  },
-  {
-   "text": "ground",
-   "start": 37.302,
-   "end": 37.593
-  },
-  {
-   "text": "beneath.",
-   "start": 37.593,
-   "end": 37.905
-  },
-  {
-   "text": "And",
-   "start": 38.24,
-   "end": 38.563
-  },
-  {
-   "text": "the",
-   "start": 38.563,
-   "end": 38.885
-  },
-  {
-   "text": "data",
-   "start": 38.885,
-   "end": 39.239
-  },
-  {
-   "text": "was",
-   "start": 39.239,
-   "end": 39.561
-  },
-  {
-   "text": "made",
-   "start": 39.561,
-   "end": 39.915
-  },
-  {
-   "text": "freely",
-   "start": 39.915,
-   "end": 40.331
-  },
-  {
-   "text": "available,",
-   "start": 40.331,
-   "end": 40.841
-  },
-  {
-   "text": "online.",
-   "start": 40.841,
-   "end": 41.257
-  },
-  {
-   "text": "Later,",
-   "start": 41.52,
-   "end": 41.903
-  },
-  {
-   "text": "a",
-   "start": 41.903,
-   "end": 42.161
-  },
-  {
-   "text": "PhD",
-   "start": 42.161,
-   "end": 42.482
-  },
-  {
-   "text": "student",
-   "start": 42.482,
-   "end": 42.927
-  },
-  {
-   "text": "named",
-   "start": 42.927,
-   "end": 43.31
-  },
-  {
-   "text": "Luke",
-   "start": 43.31,
-   "end": 43.661
-  },
-  {
-   "text": "Auld-Thomas",
-   "start": 43.661,
-   "end": 44.196
-  },
-  {
-   "text": "came",
-   "start": 44.196,
-   "end": 44.548
-  },
-  {
-   "text": "across",
-   "start": 44.548,
-   "end": 44.962
-  },
-  {
-   "text": "it,",
-   "start": 44.962,
-   "end": 45.251
-  },
-  {
-   "text": "around",
-   "start": 45.251,
-   "end": 45.665
-  },
-  {
-   "text": "page",
-   "start": 45.665,
-   "end": 46.017
-  },
-  {
-   "text": "sixteen",
-   "start": 46.017,
-   "end": 46.462
-  },
-  {
-   "text": "of",
-   "start": 46.462,
-   "end": 46.751
-  },
-  {
-   "text": "a",
-   "start": 46.751,
-   "end": 47.01
-  },
-  {
-   "text": "Google",
-   "start": 47.01,
-   "end": 47.424
-  },
-  {
-   "text": "search.",
-   "start": 47.424,
-   "end": 47.837
-  },
-  {
-   "text": "He",
-   "start": 48.08,
-   "end": 48.472
-  },
-  {
-   "text": "processed",
-   "start": 48.472,
-   "end": 49.158
-  },
-  {
-   "text": "it",
-   "start": 49.158,
-   "end": 49.551
-  },
-  {
-   "text": "the",
-   "start": 49.551,
-   "end": 49.985
-  },
-  {
-   "text": "way",
-   "start": 49.985,
-   "end": 50.419
-  },
-  {
-   "text": "archaeologists",
-   "start": 50.419,
-   "end": 51.143
-  },
-  {
-   "text": "do.",
-   "start": 51.143,
-   "end": 51.535
-  },
-  {
-   "text": "And",
-   "start": 51.76,
-   "end": 52.031
-  },
-  {
-   "text": "under",
-   "start": 52.031,
-   "end": 52.355
-  },
-  {
-   "text": "the",
-   "start": 52.355,
-   "end": 52.626
-  },
-  {
-   "text": "trees",
-   "start": 52.626,
-   "end": 52.95
-  },
-  {
-   "text": "was",
-   "start": 52.95,
-   "end": 53.221
-  },
-  {
-   "text": "a",
-   "start": 53.221,
-   "end": 53.439
-  },
-  {
-   "text": "city",
-   "start": 53.439,
-   "end": 53.737
-  },
-  {
-   "text": "that",
-   "start": 53.737,
-   "end": 54.034
-  },
-  {
-   "text": "scientists",
-   "start": 54.034,
-   "end": 54.486
-  },
-  {
-   "text": "did",
-   "start": 54.486,
-   "end": 54.757
-  },
-  {
-   "text": "not",
-   "start": 54.757,
-   "end": 55.029
-  },
-  {
-   "text": "know",
-   "start": 55.029,
-   "end": 55.326
-  },
-  {
-   "text": "existed.",
-   "start": 55.326,
-   "end": 55.702
-  },
-  {
-   "text": "In",
-   "start": 55.92,
-   "end": 56.174
-  },
-  {
-   "text": "the",
-   "start": 56.174,
-   "end": 56.455
-  },
-  {
-   "text": "scan,",
-   "start": 56.455,
-   "end": 56.764
-  },
-  {
-   "text": "they",
-   "start": 56.764,
-   "end": 57.072
-  },
-  {
-   "text": "could",
-   "start": 57.072,
-   "end": 57.408
-  },
-  {
-   "text": "make",
-   "start": 57.408,
-   "end": 57.716
-  },
-  {
-   "text": "out",
-   "start": 57.716,
-   "end": 57.998
-  },
-  {
-   "text": "all",
-   "start": 57.998,
-   "end": 58.279
-  },
-  {
-   "text": "the",
-   "start": 58.279,
-   "end": 58.56
-  },
-  {
-   "text": "hallmarks",
-   "start": 58.56,
-   "end": 59.005
-  },
-  {
-   "text": "of",
-   "start": 59.005,
-   "end": 59.259
-  },
-  {
-   "text": "a",
-   "start": 59.259,
-   "end": 59.485
-  },
-  {
-   "text": "Maya",
-   "start": 59.485,
-   "end": 59.794
-  },
-  {
-   "text": "capital.",
-   "start": 59.794,
-   "end": 60.184
-  },
-  {
-   "text": "There",
-   "start": 60.72,
-   "end": 61.105
-  },
-  {
-   "text": "were",
-   "start": 61.105,
-   "end": 61.458
-  },
-  {
-   "text": "temple",
-   "start": 61.458,
-   "end": 61.874
-  },
-  {
-   "text": "pyramids,",
-   "start": 61.874,
-   "end": 62.353
-  },
-  {
-   "text": "and",
-   "start": 62.953,
-   "end": 63.275
-  },
-  {
-   "text": "enclosed",
-   "start": 63.275,
-   "end": 63.754
-  },
-  {
-   "text": "plazas",
-   "start": 63.754,
-   "end": 64.17
-  },
-  {
-   "text": "linked",
-   "start": 64.17,
-   "end": 64.586
-  },
-  {
-   "text": "by",
-   "start": 64.586,
-   "end": 64.877
-  },
-  {
-   "text": "a",
-   "start": 64.877,
-   "end": 65.137
-  },
-  {
-   "text": "broad",
-   "start": 65.137,
-   "end": 65.522
-  },
-  {
-   "text": "causeway.",
-   "start": 65.522,
-   "end": 66.0
-  },
-  {
-   "text": "A",
-   "start": 66.52,
-   "end": 66.786
-  },
-  {
-   "text": "ballcourt,",
-   "start": 66.786,
-   "end": 67.307
-  },
-  {
-   "text": "and",
-   "start": 68.207,
-   "end": 68.537
-  },
-  {
-   "text": "a",
-   "start": 68.537,
-   "end": 68.803
-  },
-  {
-   "text": "reservoir",
-   "start": 68.803,
-   "end": 69.324
-  },
-  {
-   "text": "made",
-   "start": 69.324,
-   "end": 69.686
-  },
-  {
-   "text": "by",
-   "start": 69.686,
-   "end": 69.984
-  },
-  {
-   "text": "damming",
-   "start": 69.984,
-   "end": 70.441
-  },
-  {
-   "text": "a",
-   "start": 70.441,
-   "end": 70.707
-  },
-  {
-   "text": "seasonal",
-   "start": 70.707,
-   "end": 71.196
-  },
-  {
-   "text": "stream.",
-   "start": 71.196,
-   "end": 71.622
-  },
-  {
-   "text": "And",
-   "start": 72.54,
-   "end": 72.816
-  },
-  {
-   "text": "what",
-   "start": 72.816,
-   "end": 73.118
-  },
-  {
-   "text": "looks",
-   "start": 73.118,
-   "end": 73.447
-  },
-  {
-   "text": "like",
-   "start": 73.447,
-   "end": 73.749
-  },
-  {
-   "text": "a",
-   "start": 73.749,
-   "end": 73.972
-  },
-  {
-   "text": "group",
-   "start": 73.972,
-   "end": 74.301
-  },
-  {
-   "text": "of",
-   "start": 74.301,
-   "end": 74.55
-  },
-  {
-   "text": "buildings",
-   "start": 74.55,
-   "end": 74.985
-  },
-  {
-   "text": "laid",
-   "start": 74.985,
-   "end": 75.287
-  },
-  {
-   "text": "out",
-   "start": 75.287,
-   "end": 75.563
-  },
-  {
-   "text": "in",
-   "start": 75.563,
-   "end": 75.812
-  },
-  {
-   "text": "an",
-   "start": 75.812,
-   "end": 76.061
-  },
-  {
-   "text": "early",
-   "start": 76.061,
-   "end": 76.39
-  },
-  {
-   "text": "Maya",
-   "start": 76.39,
-   "end": 76.692
-  },
-  {
-   "text": "style,",
-   "start": 76.692,
-   "end": 77.021
-  },
-  {
-   "text": "which",
-   "start": 77.021,
-   "end": 77.35
-  },
-  {
-   "text": "usually",
-   "start": 77.35,
-   "end": 77.733
-  },
-  {
-   "text": "points",
-   "start": 77.733,
-   "end": 78.088
-  },
-  {
-   "text": "to",
-   "start": 78.088,
-   "end": 78.337
-  },
-  {
-   "text": "a",
-   "start": 78.337,
-   "end": 78.56
-  },
-  {
-   "text": "founding",
-   "start": 78.56,
-   "end": 78.969
-  },
-  {
-   "text": "before",
-   "start": 78.969,
-   "end": 79.324
-  },
-  {
-   "text": "the",
-   "start": 79.324,
-   "end": 79.6
-  },
-  {
-   "text": "year",
-   "start": 79.6,
-   "end": 79.902
-  },
-  {
-   "text": "150.",
-   "start": 79.902,
-   "end": 80.178
-  },
-  {
-   "text": "They",
-   "start": 81.02,
-   "end": 81.409
-  },
-  {
-   "text": "named",
-   "start": 81.409,
-   "end": 81.832
-  },
-  {
-   "text": "it",
-   "start": 81.832,
-   "end": 82.152
-  },
-  {
-   "text": "Valeriana.",
-   "start": 82.152,
-   "end": 82.713
-  },
-  {
-   "text": "And",
-   "start": 83.02,
-   "end": 83.311
-  },
-  {
-   "text": "it",
-   "start": 83.311,
-   "end": 83.574
-  },
-  {
-   "text": "wasn't",
-   "start": 83.574,
-   "end": 83.95
-  },
-  {
-   "text": "deep",
-   "start": 83.95,
-   "end": 84.27
-  },
-  {
-   "text": "in",
-   "start": 84.27,
-   "end": 84.533
-  },
-  {
-   "text": "the",
-   "start": 84.533,
-   "end": 84.824
-  },
-  {
-   "text": "wilderness.",
-   "start": 84.824,
-   "end": 85.31
-  },
-  {
-   "text": "Its",
-   "start": 85.5,
-   "end": 85.793
-  },
-  {
-   "text": "centre",
-   "start": 85.793,
-   "end": 86.17
-  },
-  {
-   "text": "lies",
-   "start": 86.17,
-   "end": 86.491
-  },
-  {
-   "text": "roughly",
-   "start": 86.491,
-   "end": 86.897
-  },
-  {
-   "text": "three",
-   "start": 86.897,
-   "end": 87.247
-  },
-  {
-   "text": "kilometres",
-   "start": 87.247,
-   "end": 87.735
-  },
-  {
-   "text": "from",
-   "start": 87.735,
-   "end": 88.056
-  },
-  {
-   "text": "the",
-   "start": 88.056,
-   "end": 88.348
-  },
-  {
-   "text": "area's",
-   "start": 88.348,
-   "end": 88.726
-  },
-  {
-   "text": "only",
-   "start": 88.726,
-   "end": 89.047
-  },
-  {
-   "text": "highway,",
-   "start": 89.047,
-   "end": 89.453
-  },
-  {
-   "text": "and",
-   "start": 89.453,
-   "end": 89.746
-  },
-  {
-   "text": "ancient",
-   "start": 89.746,
-   "end": 90.151
-  },
-  {
-   "text": "buildings",
-   "start": 90.151,
-   "end": 90.614
-  },
-  {
-   "text": "sit",
-   "start": 90.614,
-   "end": 90.907
-  },
-  {
-   "text": "right",
-   "start": 90.907,
-   "end": 91.256
-  },
-  {
-   "text": "beside",
-   "start": 91.256,
-   "end": 91.634
-  },
-  {
-   "text": "the",
-   "start": 91.634,
-   "end": 91.926
-  },
-  {
-   "text": "road.",
-   "start": 91.926,
-   "end": 92.247
-  },
-  {
-   "text": "In",
-   "start": 92.46,
-   "end": 92.722
-  },
-  {
-   "text": "Auld-Thomas's",
-   "start": 92.722,
-   "end": 93.205
-  },
-  {
-   "text": "words,",
-   "start": 93.205,
-   "end": 93.551
-  },
-  {
-   "text": "it",
-   "start": 93.551,
-   "end": 93.813
-  },
-  {
-   "text": "was",
-   "start": 93.813,
-   "end": 94.103
-  },
-  {
-   "text": "\"near",
-   "start": 94.103,
-   "end": 94.421
-  },
-  {
-   "text": "a",
-   "start": 94.421,
-   "end": 94.655
-  },
-  {
-   "text": "town",
-   "start": 94.655,
-   "end": 94.973
+   "end": 17.65
   },
   {
    "text": "where",
-   "start": 94.973,
-   "end": 95.319
+   "start": 17.65,
+   "end": 17.997
   },
   {
-   "text": "people",
-   "start": 95.319,
-   "end": 95.693
-  },
-  {
-   "text": "have",
-   "start": 95.693,
-   "end": 96.011
-  },
-  {
-   "text": "been",
-   "start": 96.011,
-   "end": 96.329
-  },
-  {
-   "text": "actively",
-   "start": 96.329,
-   "end": 96.759
-  },
-  {
-   "text": "farming",
-   "start": 96.759,
-   "end": 97.161
-  },
-  {
-   "text": "among",
-   "start": 97.161,
-   "end": 97.507
-  },
-  {
-   "text": "the",
-   "start": 97.507,
-   "end": 97.797
-  },
-  {
-   "text": "ruins",
-   "start": 97.797,
-   "end": 98.142
-  },
-  {
-   "text": "for",
-   "start": 98.142,
-   "end": 98.432
-  },
-  {
-   "text": "years.\"",
-   "start": 98.432,
-   "end": 98.778
-  },
-  {
-   "text": "So",
-   "start": 98.778,
-   "end": 99.04
-  },
-  {
-   "text": "would",
-   "start": 99.04,
-   "end": 99.386
-  },
-  {
-   "text": "scientists",
-   "start": 99.386,
-   "end": 99.87
-  },
-  {
-   "text": "go?",
-   "start": 99.87,
-   "end": 100.131
-  },
-  {
-   "text": "In",
-   "start": 100.46,
-   "end": 100.791
-  },
-  {
-   "text": "2024,",
-   "start": 100.791,
-   "end": 101.194
-  },
-  {
-   "text": "Mexico's",
-   "start": 101.194,
-   "end": 101.738
-  },
-  {
-   "text": "heritage",
-   "start": 101.738,
-   "end": 102.283
-  },
-  {
-   "text": "institute",
-   "start": 102.283,
-   "end": 102.862
-  },
-  {
-   "text": "said",
-   "start": 102.862,
-   "end": 103.265
-  },
-  {
-   "text": "its",
-   "start": 103.265,
-   "end": 103.632
-  },
-  {
-   "text": "team",
-   "start": 103.632,
-   "end": 104.034
+   "text": "it",
+   "start": 17.997,
+   "end": 18.26
   },
   {
    "text": "was",
-   "start": 104.034,
-   "end": 104.401
-  },
-  {
-   "text": "planning",
-   "start": 104.401,
-   "end": 104.945
-  },
-  {
-   "text": "a",
-   "start": 104.945,
-   "end": 105.241
-  },
-  {
-   "text": "visit.",
-   "start": 105.241,
-   "end": 105.679
-  },
-  {
-   "text": "But",
-   "start": 106.54,
-   "end": 106.788
-  },
-  {
-   "text": "Auld-Thomas",
-   "start": 106.788,
-   "end": 107.2
-  },
-  {
-   "text": "said",
-   "start": 107.2,
-   "end": 107.472
-  },
-  {
-   "text": "that",
-   "start": 107.472,
-   "end": 107.743
-  },
-  {
-   "text": "with",
-   "start": 107.743,
-   "end": 108.015
-  },
-  {
-   "text": "lidar",
-   "start": 108.015,
-   "end": 108.31
-  },
-  {
-   "text": "finding",
-   "start": 108.31,
-   "end": 108.653
-  },
-  {
-   "text": "so",
-   "start": 108.653,
-   "end": 108.877
-  },
-  {
-   "text": "many",
-   "start": 108.877,
-   "end": 109.148
-  },
-  {
-   "text": "new",
-   "start": 109.148,
-   "end": 109.396
-  },
-  {
-   "text": "Maya",
-   "start": 109.396,
-   "end": 109.667
-  },
-  {
-   "text": "cities,",
-   "start": 109.667,
-   "end": 109.987
-  },
-  {
-   "text": "there",
-   "start": 109.987,
-   "end": 110.282
-  },
-  {
-   "text": "are",
-   "start": 110.282,
-   "end": 110.53
-  },
-  {
-   "text": "\"more",
-   "start": 110.53,
-   "end": 110.801
-  },
-  {
-   "text": "of",
-   "start": 110.801,
-   "end": 111.025
-  },
-  {
-   "text": "them",
-   "start": 111.025,
-   "end": 111.296
-  },
-  {
-   "text": "than",
-   "start": 111.296,
-   "end": 111.567
-  },
-  {
-   "text": "we",
-   "start": 111.567,
-   "end": 111.791
-  },
-  {
-   "text": "can",
-   "start": 111.791,
-   "end": 112.039
-  },
-  {
-   "text": "ever",
-   "start": 112.039,
-   "end": 112.31
-  },
-  {
-   "text": "hope",
-   "start": 112.31,
-   "end": 112.582
-  },
-  {
-   "text": "to",
-   "start": 112.582,
-   "end": 112.805
-  },
-  {
-   "text": "study.\"",
-   "start": 112.805,
-   "end": 113.1
-  },
-  {
-   "text": "So",
-   "start": 113.1,
-   "end": 113.324
-  },
-  {
-   "text": "how",
-   "start": 113.324,
-   "end": 113.572
-  },
-  {
-   "text": "many",
-   "start": 113.572,
-   "end": 113.843
-  },
-  {
-   "text": "more",
-   "start": 113.843,
-   "end": 114.115
-  },
-  {
-   "text": "cities",
-   "start": 114.115,
-   "end": 114.434
-  },
-  {
-   "text": "are",
-   "start": 114.434,
-   "end": 114.681
-  },
-  {
-   "text": "still",
-   "start": 114.681,
-   "end": 114.977
+   "start": 18.26,
+   "end": 18.55
   },
   {
    "text": "hiding",
-   "start": 114.977,
-   "end": 115.296
+   "start": 18.55,
+   "end": 18.925
+  },
+  {
+   "text": "is",
+   "start": 18.925,
+   "end": 19.187
+  },
+  {
+   "text": "even",
+   "start": 19.187,
+   "end": 19.506
+  },
+  {
+   "text": "stranger.",
+   "start": 19.506,
+   "end": 19.937
+  },
+  {
+   "text": "It",
+   "start": 20.24,
+   "end": 20.613
+  },
+  {
+   "text": "lies",
+   "start": 20.613,
+   "end": 21.066
   },
   {
    "text": "under",
-   "start": 115.296,
-   "end": 115.591
+   "start": 21.066,
+   "end": 21.559
+  },
+  {
+   "text": "forest",
+   "start": 21.559,
+   "end": 22.091
+  },
+  {
+   "text": "in",
+   "start": 22.091,
+   "end": 22.464
+  },
+  {
+   "text": "Campeche,",
+   "start": 22.464,
+   "end": 23.077
+  },
+  {
+   "text": "Mexico.",
+   "start": 23.077,
+   "end": 23.609
+  },
+  {
+   "text": "In",
+   "start": 23.84,
+   "end": 24.182
+  },
+  {
+   "text": "2013,",
+   "start": 24.182,
+   "end": 24.598
+  },
+  {
+   "text": "an",
+   "start": 24.598,
+   "end": 24.94
+  },
+  {
+   "text": "aircraft",
+   "start": 24.94,
+   "end": 25.502
+  },
+  {
+   "text": "crossed",
+   "start": 25.502,
+   "end": 26.028
+  },
+  {
+   "text": "that",
+   "start": 26.028,
+   "end": 26.443
+  },
+  {
+   "text": "forest,",
+   "start": 26.443,
+   "end": 26.932
+  },
+  {
+   "text": "firing",
+   "start": 26.932,
+   "end": 27.421
+  },
+  {
+   "text": "a",
+   "start": 27.421,
+   "end": 27.727
+  },
+  {
+   "text": "laser",
+   "start": 27.727,
+   "end": 28.179
+  },
+  {
+   "text": "down",
+   "start": 28.179,
+   "end": 28.595
+  },
+  {
+   "text": "into",
+   "start": 28.595,
+   "end": 29.01
   },
   {
    "text": "the",
-   "start": 115.591,
-   "end": 115.839
+   "start": 29.01,
+   "end": 29.389
+  },
+  {
+   "text": "trees.",
+   "start": 29.389,
+   "end": 29.842
+  },
+  {
+   "text": "It",
+   "start": 30.08,
+   "end": 30.411
+  },
+  {
+   "text": "wasn't",
+   "start": 30.411,
+   "end": 30.883
+  },
+  {
+   "text": "looking",
+   "start": 30.883,
+   "end": 31.391
+  },
+  {
+   "text": "for",
+   "start": 31.391,
+   "end": 31.757
+  },
+  {
+   "text": "ruins.",
+   "start": 31.757,
+   "end": 32.193
+  },
+  {
+   "text": "It",
+   "start": 32.48,
+   "end": 32.817
+  },
+  {
+   "text": "was",
+   "start": 32.817,
+   "end": 33.189
+  },
+  {
+   "text": "mapping",
+   "start": 33.189,
+   "end": 33.706
+  },
+  {
+   "text": "the",
+   "start": 33.706,
+   "end": 34.079
+  },
+  {
+   "text": "forest,",
+   "start": 34.079,
+   "end": 34.56
+  },
+  {
+   "text": "for",
+   "start": 34.56,
+   "end": 34.932
+  },
+  {
+   "text": "an",
+   "start": 34.932,
+   "end": 35.269
+  },
+  {
+   "text": "environmental",
+   "start": 35.269,
+   "end": 35.89
+  },
+  {
+   "text": "project.",
+   "start": 35.89,
+   "end": 36.407
+  },
+  {
+   "text": "But",
+   "start": 36.64,
+   "end": 36.865
+  },
+  {
+   "text": "some",
+   "start": 36.865,
+   "end": 37.112
+  },
+  {
+   "text": "of",
+   "start": 37.112,
+   "end": 37.315
+  },
+  {
+   "text": "that",
+   "start": 37.315,
+   "end": 37.562
+  },
+  {
+   "text": "laser",
+   "start": 37.562,
+   "end": 37.831
+  },
+  {
+   "text": "light",
+   "start": 37.831,
+   "end": 38.099
+  },
+  {
+   "text": "slips",
+   "start": 38.099,
+   "end": 38.368
+  },
+  {
+   "text": "through",
+   "start": 38.368,
+   "end": 38.68
+  },
+  {
+   "text": "the",
+   "start": 38.68,
+   "end": 38.905
+  },
+  {
+   "text": "leaves",
+   "start": 38.905,
+   "end": 39.195
+  },
+  {
+   "text": "and",
+   "start": 39.195,
+   "end": 39.42
+  },
+  {
+   "text": "bounces",
+   "start": 39.42,
+   "end": 39.732
+  },
+  {
+   "text": "off",
+   "start": 39.732,
+   "end": 39.957
+  },
+  {
+   "text": "the",
+   "start": 39.957,
+   "end": 40.182
+  },
+  {
+   "text": "ground",
+   "start": 40.182,
+   "end": 40.473
+  },
+  {
+   "text": "beneath.",
+   "start": 40.473,
+   "end": 40.785
+  },
+  {
+   "text": "And",
+   "start": 41.12,
+   "end": 41.443
+  },
+  {
+   "text": "the",
+   "start": 41.443,
+   "end": 41.765
+  },
+  {
+   "text": "data",
+   "start": 41.765,
+   "end": 42.119
+  },
+  {
+   "text": "was",
+   "start": 42.119,
+   "end": 42.441
+  },
+  {
+   "text": "made",
+   "start": 42.441,
+   "end": 42.795
+  },
+  {
+   "text": "freely",
+   "start": 42.795,
+   "end": 43.211
+  },
+  {
+   "text": "available,",
+   "start": 43.211,
+   "end": 43.721
+  },
+  {
+   "text": "online.",
+   "start": 43.721,
+   "end": 44.137
+  },
+  {
+   "text": "Later,",
+   "start": 44.4,
+   "end": 44.783
+  },
+  {
+   "text": "a",
+   "start": 44.783,
+   "end": 45.041
+  },
+  {
+   "text": "PhD",
+   "start": 45.041,
+   "end": 45.362
+  },
+  {
+   "text": "student",
+   "start": 45.362,
+   "end": 45.807
+  },
+  {
+   "text": "named",
+   "start": 45.807,
+   "end": 46.19
+  },
+  {
+   "text": "Luke",
+   "start": 46.19,
+   "end": 46.541
+  },
+  {
+   "text": "Auld-Thomas",
+   "start": 46.541,
+   "end": 47.076
+  },
+  {
+   "text": "came",
+   "start": 47.076,
+   "end": 47.428
+  },
+  {
+   "text": "across",
+   "start": 47.428,
+   "end": 47.842
+  },
+  {
+   "text": "it,",
+   "start": 47.842,
+   "end": 48.131
+  },
+  {
+   "text": "around",
+   "start": 48.131,
+   "end": 48.545
+  },
+  {
+   "text": "page",
+   "start": 48.545,
+   "end": 48.897
+  },
+  {
+   "text": "sixteen",
+   "start": 48.897,
+   "end": 49.342
+  },
+  {
+   "text": "of",
+   "start": 49.342,
+   "end": 49.631
+  },
+  {
+   "text": "a",
+   "start": 49.631,
+   "end": 49.89
+  },
+  {
+   "text": "Google",
+   "start": 49.89,
+   "end": 50.304
+  },
+  {
+   "text": "search.",
+   "start": 50.304,
+   "end": 50.717
+  },
+  {
+   "text": "He",
+   "start": 50.96,
+   "end": 51.352
+  },
+  {
+   "text": "processed",
+   "start": 51.352,
+   "end": 52.038
+  },
+  {
+   "text": "it",
+   "start": 52.038,
+   "end": 52.431
+  },
+  {
+   "text": "the",
+   "start": 52.431,
+   "end": 52.865
+  },
+  {
+   "text": "way",
+   "start": 52.865,
+   "end": 53.299
+  },
+  {
+   "text": "archaeologists",
+   "start": 53.299,
+   "end": 54.023
+  },
+  {
+   "text": "do.",
+   "start": 54.023,
+   "end": 54.415
+  },
+  {
+   "text": "And",
+   "start": 54.64,
+   "end": 54.911
+  },
+  {
+   "text": "under",
+   "start": 54.911,
+   "end": 55.235
+  },
+  {
+   "text": "the",
+   "start": 55.235,
+   "end": 55.506
+  },
+  {
+   "text": "trees",
+   "start": 55.506,
+   "end": 55.83
+  },
+  {
+   "text": "was",
+   "start": 55.83,
+   "end": 56.101
+  },
+  {
+   "text": "a",
+   "start": 56.101,
+   "end": 56.319
+  },
+  {
+   "text": "city",
+   "start": 56.319,
+   "end": 56.617
+  },
+  {
+   "text": "that",
+   "start": 56.617,
+   "end": 56.914
+  },
+  {
+   "text": "scientists",
+   "start": 56.914,
+   "end": 57.366
+  },
+  {
+   "text": "did",
+   "start": 57.366,
+   "end": 57.637
+  },
+  {
+   "text": "not",
+   "start": 57.637,
+   "end": 57.909
+  },
+  {
+   "text": "know",
+   "start": 57.909,
+   "end": 58.206
+  },
+  {
+   "text": "existed.",
+   "start": 58.206,
+   "end": 58.582
+  },
+  {
+   "text": "In",
+   "start": 58.8,
+   "end": 59.054
+  },
+  {
+   "text": "the",
+   "start": 59.054,
+   "end": 59.335
+  },
+  {
+   "text": "scan,",
+   "start": 59.335,
+   "end": 59.644
+  },
+  {
+   "text": "they",
+   "start": 59.644,
+   "end": 59.952
+  },
+  {
+   "text": "could",
+   "start": 59.952,
+   "end": 60.288
+  },
+  {
+   "text": "make",
+   "start": 60.288,
+   "end": 60.596
+  },
+  {
+   "text": "out",
+   "start": 60.596,
+   "end": 60.878
+  },
+  {
+   "text": "all",
+   "start": 60.878,
+   "end": 61.159
+  },
+  {
+   "text": "the",
+   "start": 61.159,
+   "end": 61.44
+  },
+  {
+   "text": "hallmarks",
+   "start": 61.44,
+   "end": 61.885
+  },
+  {
+   "text": "of",
+   "start": 61.885,
+   "end": 62.139
+  },
+  {
+   "text": "a",
+   "start": 62.139,
+   "end": 62.365
+  },
+  {
+   "text": "Maya",
+   "start": 62.365,
+   "end": 62.674
+  },
+  {
+   "text": "capital.",
+   "start": 62.674,
+   "end": 63.064
+  },
+  {
+   "text": "There",
+   "start": 63.6,
+   "end": 63.985
+  },
+  {
+   "text": "were",
+   "start": 63.985,
+   "end": 64.338
+  },
+  {
+   "text": "temple",
+   "start": 64.338,
+   "end": 64.754
+  },
+  {
+   "text": "pyramids,",
+   "start": 64.754,
+   "end": 65.233
+  },
+  {
+   "text": "and",
+   "start": 65.833,
+   "end": 66.155
+  },
+  {
+   "text": "enclosed",
+   "start": 66.155,
+   "end": 66.634
+  },
+  {
+   "text": "plazas",
+   "start": 66.634,
+   "end": 67.05
+  },
+  {
+   "text": "linked",
+   "start": 67.05,
+   "end": 67.466
+  },
+  {
+   "text": "by",
+   "start": 67.466,
+   "end": 67.757
+  },
+  {
+   "text": "a",
+   "start": 67.757,
+   "end": 68.017
+  },
+  {
+   "text": "broad",
+   "start": 68.017,
+   "end": 68.402
+  },
+  {
+   "text": "causeway.",
+   "start": 68.402,
+   "end": 68.88
+  },
+  {
+   "text": "A",
+   "start": 69.4,
+   "end": 69.666
+  },
+  {
+   "text": "ballcourt,",
+   "start": 69.666,
+   "end": 70.187
+  },
+  {
+   "text": "and",
+   "start": 71.087,
+   "end": 71.417
+  },
+  {
+   "text": "a",
+   "start": 71.417,
+   "end": 71.683
+  },
+  {
+   "text": "reservoir",
+   "start": 71.683,
+   "end": 72.204
+  },
+  {
+   "text": "made",
+   "start": 72.204,
+   "end": 72.566
+  },
+  {
+   "text": "by",
+   "start": 72.566,
+   "end": 72.864
+  },
+  {
+   "text": "damming",
+   "start": 72.864,
+   "end": 73.321
+  },
+  {
+   "text": "a",
+   "start": 73.321,
+   "end": 73.587
+  },
+  {
+   "text": "seasonal",
+   "start": 73.587,
+   "end": 74.076
+  },
+  {
+   "text": "stream.",
+   "start": 74.076,
+   "end": 74.502
+  },
+  {
+   "text": "And",
+   "start": 75.42,
+   "end": 75.696
+  },
+  {
+   "text": "what",
+   "start": 75.696,
+   "end": 75.998
+  },
+  {
+   "text": "looks",
+   "start": 75.998,
+   "end": 76.327
+  },
+  {
+   "text": "like",
+   "start": 76.327,
+   "end": 76.629
+  },
+  {
+   "text": "a",
+   "start": 76.629,
+   "end": 76.852
+  },
+  {
+   "text": "group",
+   "start": 76.852,
+   "end": 77.181
+  },
+  {
+   "text": "of",
+   "start": 77.181,
+   "end": 77.43
+  },
+  {
+   "text": "buildings",
+   "start": 77.43,
+   "end": 77.865
+  },
+  {
+   "text": "laid",
+   "start": 77.865,
+   "end": 78.167
+  },
+  {
+   "text": "out",
+   "start": 78.167,
+   "end": 78.443
+  },
+  {
+   "text": "in",
+   "start": 78.443,
+   "end": 78.692
+  },
+  {
+   "text": "an",
+   "start": 78.692,
+   "end": 78.941
+  },
+  {
+   "text": "early",
+   "start": 78.941,
+   "end": 79.27
+  },
+  {
+   "text": "Maya",
+   "start": 79.27,
+   "end": 79.572
+  },
+  {
+   "text": "style,",
+   "start": 79.572,
+   "end": 79.901
+  },
+  {
+   "text": "which",
+   "start": 79.901,
+   "end": 80.23
+  },
+  {
+   "text": "usually",
+   "start": 80.23,
+   "end": 80.613
+  },
+  {
+   "text": "points",
+   "start": 80.613,
+   "end": 80.968
+  },
+  {
+   "text": "to",
+   "start": 80.968,
+   "end": 81.217
+  },
+  {
+   "text": "a",
+   "start": 81.217,
+   "end": 81.44
+  },
+  {
+   "text": "founding",
+   "start": 81.44,
+   "end": 81.849
+  },
+  {
+   "text": "before",
+   "start": 81.849,
+   "end": 82.204
+  },
+  {
+   "text": "the",
+   "start": 82.204,
+   "end": 82.48
+  },
+  {
+   "text": "year",
+   "start": 82.48,
+   "end": 82.782
+  },
+  {
+   "text": "150.",
+   "start": 82.782,
+   "end": 83.058
+  },
+  {
+   "text": "They",
+   "start": 83.9,
+   "end": 84.289
+  },
+  {
+   "text": "named",
+   "start": 84.289,
+   "end": 84.712
+  },
+  {
+   "text": "it",
+   "start": 84.712,
+   "end": 85.032
+  },
+  {
+   "text": "Valeriana.",
+   "start": 85.032,
+   "end": 85.593
+  },
+  {
+   "text": "And",
+   "start": 85.9,
+   "end": 86.191
+  },
+  {
+   "text": "it",
+   "start": 86.191,
+   "end": 86.454
+  },
+  {
+   "text": "wasn't",
+   "start": 86.454,
+   "end": 86.83
+  },
+  {
+   "text": "deep",
+   "start": 86.83,
+   "end": 87.15
+  },
+  {
+   "text": "in",
+   "start": 87.15,
+   "end": 87.413
+  },
+  {
+   "text": "the",
+   "start": 87.413,
+   "end": 87.704
+  },
+  {
+   "text": "wilderness.",
+   "start": 87.704,
+   "end": 88.19
+  },
+  {
+   "text": "Its",
+   "start": 88.38,
+   "end": 88.673
+  },
+  {
+   "text": "centre",
+   "start": 88.673,
+   "end": 89.05
+  },
+  {
+   "text": "lies",
+   "start": 89.05,
+   "end": 89.371
+  },
+  {
+   "text": "roughly",
+   "start": 89.371,
+   "end": 89.777
+  },
+  {
+   "text": "three",
+   "start": 89.777,
+   "end": 90.127
+  },
+  {
+   "text": "kilometres",
+   "start": 90.127,
+   "end": 90.615
+  },
+  {
+   "text": "from",
+   "start": 90.615,
+   "end": 90.936
+  },
+  {
+   "text": "the",
+   "start": 90.936,
+   "end": 91.228
+  },
+  {
+   "text": "area's",
+   "start": 91.228,
+   "end": 91.606
+  },
+  {
+   "text": "only",
+   "start": 91.606,
+   "end": 91.927
+  },
+  {
+   "text": "highway,",
+   "start": 91.927,
+   "end": 92.333
+  },
+  {
+   "text": "and",
+   "start": 92.333,
+   "end": 92.626
+  },
+  {
+   "text": "ancient",
+   "start": 92.626,
+   "end": 93.031
+  },
+  {
+   "text": "buildings",
+   "start": 93.031,
+   "end": 93.494
+  },
+  {
+   "text": "sit",
+   "start": 93.494,
+   "end": 93.787
+  },
+  {
+   "text": "right",
+   "start": 93.787,
+   "end": 94.136
+  },
+  {
+   "text": "beside",
+   "start": 94.136,
+   "end": 94.514
+  },
+  {
+   "text": "the",
+   "start": 94.514,
+   "end": 94.806
+  },
+  {
+   "text": "road.",
+   "start": 94.806,
+   "end": 95.127
+  },
+  {
+   "text": "In",
+   "start": 95.34,
+   "end": 95.602
+  },
+  {
+   "text": "Auld-Thomas's",
+   "start": 95.602,
+   "end": 96.085
+  },
+  {
+   "text": "words,",
+   "start": 96.085,
+   "end": 96.431
+  },
+  {
+   "text": "it",
+   "start": 96.431,
+   "end": 96.693
+  },
+  {
+   "text": "was",
+   "start": 96.693,
+   "end": 96.983
+  },
+  {
+   "text": "\"near",
+   "start": 96.983,
+   "end": 97.301
+  },
+  {
+   "text": "a",
+   "start": 97.301,
+   "end": 97.535
+  },
+  {
+   "text": "town",
+   "start": 97.535,
+   "end": 97.853
+  },
+  {
+   "text": "where",
+   "start": 97.853,
+   "end": 98.199
+  },
+  {
+   "text": "people",
+   "start": 98.199,
+   "end": 98.573
+  },
+  {
+   "text": "have",
+   "start": 98.573,
+   "end": 98.891
+  },
+  {
+   "text": "been",
+   "start": 98.891,
+   "end": 99.209
+  },
+  {
+   "text": "actively",
+   "start": 99.209,
+   "end": 99.639
+  },
+  {
+   "text": "farming",
+   "start": 99.639,
+   "end": 100.041
+  },
+  {
+   "text": "among",
+   "start": 100.041,
+   "end": 100.387
+  },
+  {
+   "text": "the",
+   "start": 100.387,
+   "end": 100.677
+  },
+  {
+   "text": "ruins",
+   "start": 100.677,
+   "end": 101.022
+  },
+  {
+   "text": "for",
+   "start": 101.022,
+   "end": 101.312
+  },
+  {
+   "text": "years.\"",
+   "start": 101.312,
+   "end": 101.658
+  },
+  {
+   "text": "So",
+   "start": 101.658,
+   "end": 101.92
+  },
+  {
+   "text": "would",
+   "start": 101.92,
+   "end": 102.266
+  },
+  {
+   "text": "scientists",
+   "start": 102.266,
+   "end": 102.75
+  },
+  {
+   "text": "go?",
+   "start": 102.75,
+   "end": 103.011
+  },
+  {
+   "text": "In",
+   "start": 103.34,
+   "end": 103.671
+  },
+  {
+   "text": "2024,",
+   "start": 103.671,
+   "end": 104.074
+  },
+  {
+   "text": "Mexico's",
+   "start": 104.074,
+   "end": 104.618
+  },
+  {
+   "text": "heritage",
+   "start": 104.618,
+   "end": 105.163
+  },
+  {
+   "text": "institute",
+   "start": 105.163,
+   "end": 105.742
+  },
+  {
+   "text": "said",
+   "start": 105.742,
+   "end": 106.145
+  },
+  {
+   "text": "its",
+   "start": 106.145,
+   "end": 106.512
+  },
+  {
+   "text": "team",
+   "start": 106.512,
+   "end": 106.914
+  },
+  {
+   "text": "was",
+   "start": 106.914,
+   "end": 107.281
+  },
+  {
+   "text": "planning",
+   "start": 107.281,
+   "end": 107.825
+  },
+  {
+   "text": "a",
+   "start": 107.825,
+   "end": 108.121
+  },
+  {
+   "text": "visit.",
+   "start": 108.121,
+   "end": 108.559
+  },
+  {
+   "text": "But",
+   "start": 109.42,
+   "end": 109.668
+  },
+  {
+   "text": "Auld-Thomas",
+   "start": 109.668,
+   "end": 110.08
+  },
+  {
+   "text": "said",
+   "start": 110.08,
+   "end": 110.352
+  },
+  {
+   "text": "that",
+   "start": 110.352,
+   "end": 110.623
+  },
+  {
+   "text": "with",
+   "start": 110.623,
+   "end": 110.895
+  },
+  {
+   "text": "lidar",
+   "start": 110.895,
+   "end": 111.19
+  },
+  {
+   "text": "finding",
+   "start": 111.19,
+   "end": 111.533
+  },
+  {
+   "text": "so",
+   "start": 111.533,
+   "end": 111.757
+  },
+  {
+   "text": "many",
+   "start": 111.757,
+   "end": 112.028
+  },
+  {
+   "text": "new",
+   "start": 112.028,
+   "end": 112.276
+  },
+  {
+   "text": "Maya",
+   "start": 112.276,
+   "end": 112.547
+  },
+  {
+   "text": "cities,",
+   "start": 112.547,
+   "end": 112.867
+  },
+  {
+   "text": "there",
+   "start": 112.867,
+   "end": 113.162
+  },
+  {
+   "text": "are",
+   "start": 113.162,
+   "end": 113.41
+  },
+  {
+   "text": "\"more",
+   "start": 113.41,
+   "end": 113.681
+  },
+  {
+   "text": "of",
+   "start": 113.681,
+   "end": 113.905
+  },
+  {
+   "text": "them",
+   "start": 113.905,
+   "end": 114.176
+  },
+  {
+   "text": "than",
+   "start": 114.176,
+   "end": 114.447
+  },
+  {
+   "text": "we",
+   "start": 114.447,
+   "end": 114.671
+  },
+  {
+   "text": "can",
+   "start": 114.671,
+   "end": 114.919
+  },
+  {
+   "text": "ever",
+   "start": 114.919,
+   "end": 115.19
+  },
+  {
+   "text": "hope",
+   "start": 115.19,
+   "end": 115.462
+  },
+  {
+   "text": "to",
+   "start": 115.462,
+   "end": 115.685
+  },
+  {
+   "text": "study.\"",
+   "start": 115.685,
+   "end": 115.98
+  },
+  {
+   "text": "So",
+   "start": 115.98,
+   "end": 116.204
+  },
+  {
+   "text": "how",
+   "start": 116.204,
+   "end": 116.452
+  },
+  {
+   "text": "many",
+   "start": 116.452,
+   "end": 116.723
+  },
+  {
+   "text": "more",
+   "start": 116.723,
+   "end": 116.995
+  },
+  {
+   "text": "cities",
+   "start": 116.995,
+   "end": 117.314
+  },
+  {
+   "text": "are",
+   "start": 117.314,
+   "end": 117.561
+  },
+  {
+   "text": "still",
+   "start": 117.561,
+   "end": 117.857
+  },
+  {
+   "text": "hiding",
+   "start": 117.857,
+   "end": 118.176
+  },
+  {
+   "text": "under",
+   "start": 118.176,
+   "end": 118.471
+  },
+  {
+   "text": "the",
+   "start": 118.471,
+   "end": 118.719
   },
   {
    "text": "trees?",
-   "start": 115.839,
-   "end": 116.134
+   "start": 118.719,
+   "end": 119.014
   }
  ]
 }

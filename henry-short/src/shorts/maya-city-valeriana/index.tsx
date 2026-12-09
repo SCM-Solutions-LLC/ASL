@@ -28,6 +28,7 @@ const F = {
   photo: at("photo") - 22, // "Not one known photo"
   yet: at("yet"),
   so: at("so"),
+  tease: at("where") - 6, // "And where it was hiding is even stranger."
   lies: at("lies") - 8, // "It lies under forest"
   y2013: at("2013") - 14, // "In 2013"
   laser: at("laser"),
@@ -157,7 +158,7 @@ const Render: React.FC<{ name: Clip; a: number }> = ({ name, a }) => {
 const Hook: React.FC = () => (
   <>
     <Render name="hook" a={0} />
-    <Light a={0} b={F.lies} warm={0.12} />
+    <Light a={0} b={F.tease} warm={0.12} />
   </>
 );
 
@@ -166,11 +167,12 @@ const Hook: React.FC = () => (
 const Globe: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
+  const a0 = F.tease - X; // the globe turns in under the tease; the place is named at "It lies"
   const a = F.lies - X;
-  const t = inOut(ramp(f, a, a + 34));
+  const t = inOut(ramp(f, a0, a + 34));
   const lon = lerp(-70, -90, t);
   const lat = lerp(12, 19, t);
-  const r = (v ? W * 0.62 : H * 0.42) * lerp(1.1, 1.6, inOut(ramp(f, a, F.y2013)));
+  const r = (v ? W * 0.62 : H * 0.42) * lerp(0.95, 1.6, inOut(ramp(f, a0, F.y2013)));
   const cx = W / 2;
   const cy = v ? H * 0.56 : H * 0.55;
   // Campeche, Valeriana's state, about 18.9 N, 89.4 W (PAPER Figure 1)
@@ -340,8 +342,8 @@ const AskCard: React.FC = () => {
 
 const Ui: React.FC = () => (
   <AbsoluteFill>
-    <Shot a={0} b={F.lies - X}><Hook /></Shot>
-    <Shot a={F.lies - X} b={F.y2013 - X}><Globe /></Shot>
+    <Shot a={0} b={F.tease - X}><Hook /></Shot>
+    <Shot a={F.tease - X} b={F.y2013 - X}><Globe /></Shot>
     <Shot a={F.y2013 - X} b={F.but - X}><Flight /></Shot>
     <Shot a={F.but - X} b={F.later - X}><Through /></Shot>
     <Shot a={F.later - X} b={F.scan - X}><Data /></Shot>
@@ -351,7 +353,8 @@ const Ui: React.FC = () => (
     <HeadlineBox line1="A lost Maya city" line2="unknown to science" from={0} to={F.photo} />
     <HeadlineBox line1="Not one" line2="known photo" from={F.photo} to={F.yet} />
     <HeadlineBox line1="Yet they mapped" line2="its pyramids" from={F.yet} to={F.so} />
-    <HeadlineBox line1="Map a city" line2="you've never seen?" from={F.so} to={F.lies - X} />
+    <HeadlineBox line1="Map a city" line2="you've never seen?" from={F.so} to={F.tease - X} />
+    <HeadlineBox line1="And where" line2="it was hiding?" from={F.tease - X} to={F.lies - X} />
     <HeadlineBox line1="Under forest in" line2="Campeche, Mexico" from={F.lies - X} to={F.y2013 - X} />
     <HeadlineBox line1="2013: an aircraft" line2="firing a laser" from={F.y2013 - X} to={F.wasnt} />
     <HeadlineBox line1="Not looking" line2="for ruins" from={F.wasnt} to={F.but - X} />
