@@ -2137,7 +2137,7 @@ else:
         keys += orbit(0, 2, 78, 40, -40.0, -26.0, pz + 7, 172, 242)  # temple pyramid ("temple pyramids" ~172)
         keys += [(264, (48, 34, 30), (300, 34, pz + 2)), (308, (120, 31, 28), (340, 34, pz + 2))]  # the causeway between the plazas
         keys += [(332, (96, -178, 46), (bx, by, pz - 2)), (392, (101, -170, 44), (bx + 1, by + 3, pz - 2))]  # ballcourt: a 2 s hold ("a ballcourt" ~335)
-        keys += [(406, (-72, -150, 34), (dx - 8, dy + 34, pz - 6)), (516, (-80, -152, 32), (dx - 12, dy + 36, pz - 6))]  # reservoir behind the dam (~398)
+        keys += [(414, (-72, -150, 34), (dx - 8, dy + 34, pz - 6)), (516, (-80, -152, 32), (dx - 12, dy + 36, pz - 6))]  # reservoir behind the dam (~398)
         keys += orbit(ex, ey, 125, 82, -128.0, -96.0, pz + 2, 546, 702, n=4)  # E-group: west pyramid facing the long east platform
         keys += [(LEN, (180, -330, 250), (150, -40, pz))]  # ease up and wider, toward the named clip's orbit
         return keys
