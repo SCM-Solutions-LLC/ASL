@@ -2115,7 +2115,10 @@ else:
         return min((Vector((x, y, 0)) - q).length for q in ROAD[::2])
 
     fcm = far_canopy_material()
-    fc = grid_mesh("far_canopy", -6000, 6000, -6000, 6000, 30.0, z_off=17.0, hole=(ex0 - 260, ex1 + 260, ey0 - 260, ey1 + 260))
+    # named, today: modelled forest runs south under the closing drift (camera ends near y -1800 looking to y -4100)
+    BAND = (min(ex0 - 600, -1700), max(ex1 + 600, 2700), -6000, ey0 - 300) if CLIP == "named" and STATE == "ruin" else None
+    hole = (BAND[0] + 40, BAND[1] - 40, BAND[2] + 40, ey1 + 260) if BAND else (ex0 - 260, ex1 + 260, ey0 - 260, ey1 + 260)
+    fc = grid_mesh("far_canopy", -6000, 6000, -6000, 6000, 30.0, z_off=17.0, hole=hole)
     fc.data.materials.append(fcm)
     fc2 = grid_mesh("far_canopy2", -150000, 150000, -150000, 150000, 1000.0, z_off=17.0, hole=(-5500, 5500, -5500, 5500))
     fc2.location.z = 3.0
@@ -2166,6 +2169,10 @@ else:
         if STATE == "ruin" and not ROAD:
             under = grid_mesh("under_canopy", fx0, fx1, fy0, fy1, 10.0, z_off=9.0, hole=(-34, 34, -34, 34))  # not over the big mound
             under.data.materials.append(fcm)
+        if BAND:
+            trees += place_forest(*BAND, 11.0)
+            band_under = grid_mesh("band_under", *BAND, 20.0, z_off=8.0)  # fills gaps between crowns
+            band_under.data.materials.append(fcm)
         log(len(trees), "trees")
         instancer("forest", trees, protos_coll)
     if STATE == "day" and CLIP not in ("reveal",):
