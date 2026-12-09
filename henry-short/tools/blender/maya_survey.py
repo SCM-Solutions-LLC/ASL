@@ -1274,7 +1274,7 @@ else:
         comps.append(np.array(pix))
     # Modelled by hand below, each on a mound or footprint visible in the plan: the central temple's mound at the
     # head of the plaza, the ballcourt, the E-group's west mound and east platform, the dam.
-    MONUMENTS = [(890, 340), (917, 568), (1280, 310), (1374, 330), (396, 560)]
+    MONUMENTS = [(890, 340), (917, 568), (1275, 310), (1410, 320), (396, 560)]
     # The two square compounds: range buildings round a flat, empty court (centre px, width and depth in m, angle in
     # degrees), fitted to the plan's red outlines. Their courts hold no mound.
     QUADS = [(662, 383, 85.4, 91.4, -25.5), (394, 290, 65.0, 70.0, -20.0)]
@@ -1335,15 +1335,15 @@ else:
     log("fig4 components", len(comps), "features", len(FEATS))
 
     # Plazas, traced by hand from the pale flats of the plan: the courts of the two compounds and the broad
-    # causeway joining them, the causeway running east, the central plaza and its south arm, the E-group court
+    # causeway joining them, the broad raised terrace running east, the central plaza and its south arm, the E-group court
     # and the ballcourt alley.
     # Each is levelled to its own mean height and plastered.
     plaza = np.zeros(mask.shape, np.float32)
     flat = np.zeros(mask.shape, np.float32)
-    for (u0, v0, u1, v1) in [(455, 305, 570, 335), (700, 292, 1240, 322), (830, 250, 1000, 340), (885, 340, 945, 470),
+    for (u0, v0, u1, v1) in [(455, 305, 570, 335), (700, 262, 1240, 345), (830, 250, 1000, 340), (885, 340, 945, 470),
                              (1285, 280, 1360, 380), (903, 535, 931, 600)]:
         plaza[v0:v1, u0:u1] = 1.0
-        flat[v0:v1, u0:u1] = float(np.mean(T[v0:v1, u0:u1])) + 0.4
+        flat[v0:v1, u0:u1] = float(np.mean(T[v0:v1, u0:u1])) + (1.2 if (u0, v0) == (700, 262) else 0.4)  # the east terrace stands raised
     for qu, qv, qw, qh, qa in QUADS:  # each compound stands on one level platform: level its whole footprint
         dx_, dy_ = (uu - qu) * SPX, (qv - vv) * SPX
         ca_, sa_ = math.cos(math.radians(qa)), math.sin(math.radians(qa))
@@ -1852,11 +1852,16 @@ else:
         bv_ = alt.modifiers.new("bevel", "BEVEL")
         bv_.width, bv_.segments = 0.06, 2
         # The E-group's west pyramid, on the big steep mound, its stair and temple facing the long east platform.
-        BUILDINGS.append(stepped_pyramid("egpyr", 1280, 310, 35.0, 11.0, 20.0, 5, stairs=("e",)))
-        # E-group: the long platform east of the radial pyramid, with three small temples
-        x, y = px2w(1374, 330)
+        BUILDINGS.append(stepped_pyramid("egpyr", 1275, 310, 35.0, 11.0, 20.0, 5, stairs=("e",)))
+        # E-group: the long east platform on the east arm of the C, with three small temples; the C's low north and
+        # south arms close the open court between it and the pyramid
+        x, y = px2w(1410, 320)
         z0 = grid_sample(H_day, x, y) - 0.4
         mb = MB()
+        for (u_, v_, L_) in ((1360, 245, 50.0), (1360, 400, 50.0)):
+            ax, ay = px2w(u_, v_)
+            az = grid_sample(H_day, ax, ay) - 0.4
+            mb.frustum(ax, ay, az, L_, 10, az + 2.2, L_ - 1.6, 8.4)
         mb.frustum(x, y, z0, 14, 58, z0 + 3.5, 12, 56)
         for dy in (-20, 0, 20):
             mb.box(x, y + dy, z0 + 3.5, 6, 10 if dy == 0 else 8, 3.0, mi=1)
@@ -1955,7 +1960,16 @@ else:
             z = 0.4 + k * 0.22
             mb.frustum(math.cos(a) * 0.35, math.sin(a) * 0.35, z, 0.7, 0.07, z + 0.12, 0.6, 0.02, ang=a)
         mb.box(0, 0, 2.1, 0.03, 0.03, 0.3, mi=1)
-        o = mb.obj("maize_plant", [pbr("maize_leaf", (0.13, 0.24, 0.05), 0.7, 0.3), pbr("tassel", (0.6, 0.5, 0.25), 0.8)])
+        leaf = pbr("maize_leaf", (0.13, 0.24, 0.05), 0.7, 0.3)
+        lnt = leaf.node_tree  # per-plant colour, from deep green to dry yellow-green, so a field never reads as a flat sheet
+        lbs = next(n for n in lnt.nodes if n.type == "BSDF_PRINCIPLED")
+        oi = lnt.nodes.new("ShaderNodeObjectInfo")
+        ramp = lnt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].color = (0.07, 0.15, 0.03, 1)
+        ramp.color_ramp.elements[1].color = (0.32, 0.31, 0.11, 1)
+        lnt.links.new(oi.outputs["Random"], ramp.inputs["Fac"])
+        lnt.links.new(ramp.outputs["Color"], lbs.inputs["Base Color"])
+        o = mb.obj("maize_plant", [leaf, pbr("tassel", (0.6, 0.5, 0.25), 0.8)])
         scene.collection.objects.unlink(o)
         coll = bpy.data.collections.new("maize_protos")
         coll.objects.link(o)
@@ -1963,12 +1977,14 @@ else:
         for (u0, v0, u1, v1) in fields:
             (x0, y1), (x1, y0) = px2w(u0, v0), px2w(u1, v1)
             for gx in np.arange(x0, x1, 0.95):
-                for gy in np.arange(y0, y1, 0.8):
+                for r_, gy in enumerate(np.arange(y0, y1, 0.8)):
+                    if r_ % 9 == 8 or rng.random() < 0.12:  # footpaths between plots, and gaps
+                        continue
                     s = Tree()
                     px_, py_ = gx + rng.uniform(-0.15, 0.15), gy + rng.uniform(-0.15, 0.15)
                     s.pos = Vector((px_, py_, grid_sample(H_now, px_, py_) - 0.05))
                     s.tid, s.rot = 0, rng.uniform(0, 6.3)
-                    k = rng.uniform(0.75, 1.1)
+                    k = rng.uniform(0.55, 1.15)
                     s.scl = (k, k, k)
                     items.append(s)
         return instancer("maize", items, coll)
@@ -2201,7 +2217,7 @@ else:
         CLEARINGS = [(330, -2900, 38), (420, -2885, 30), (520, -2905, 34), (380, -3040, 32), (480, -3055, 28), (600, -2895, 26),
                      (190, -2945, 30), (240, -2992, 26), (680, -3030, 40), (760, -2915, 34), (840, -3040, 30)]
     if CLIP == "hook":
-        CLEARINGS = [(0, 0, 6.5)]  # weathered stone showing at the summit
+        CLEARINGS = [(*px2w(1273, 310), 6.5)]  # weathered stone showing on the E-group mound
 
     ROAD_XY = np.array([(q.x, q.y) for q in ROAD], np.float32) if ROAD else None
 
@@ -2477,20 +2493,22 @@ else:
         zc = tops[len(tops) // 2]
         for i, (dz, op, sc) in enumerate([(-1.0, 0.6, 0.004), (3.0, 0.45, 0.006), (8.0, 0.25, 0.01)]):
             mist_layer(f"mist{i}", zc + dz, (3000, 3000, 0, 0), op, sc)
-        ptop = grid_sample(H_ruin, 0, 0)
-        mb = MB()  # what shows of the summit temple today: broken stone walls and rubble
+        hx, hy = px2w(1273, 310)  # the E-group's west mound, which the scan really shows
+        gz = grid_sample(H_ruin, hx, hy)
+        ptop = gz + 30.0  # framing reference: camera and outline sit as they did in the first cut (08a9c0f)
+        mb = MB()  # what shows of the temple on the mound today: broken stone walls and rubble
         for (ox, oy, w, d, h, a) in [(0, 2.4, 6.5, 1.0, 6.2, 0.0), (0, -2.4, 4.0, 1.0, 4.6, 0.0), (-3.0, 0, 1.0, 5.8, 5.4, 0.0),
                                      (3.0, 1.4, 1.0, 2.8, 5.9, 0.0), (1.2, -2.6, 2.0, 1.0, 2.4, 0.4)]:
-            mb.box(ox, oy, ptop - 1.0, w, d, h + 1.0, ang=a)
-        mb.box(-0.6, 0.9, ptop + 4.6, 5.2, 2.0, 0.6)  # a fallen roof slab still resting on the walls
+            mb.box(hx + ox, hy + oy, gz - 1.0, w, d, h + 1.0, ang=a)
+        mb.box(hx - 0.6, hy + 0.9, gz + 4.6, 5.2, 2.0, 0.6)  # a fallen roof slab still resting on the walls
         for k in range(18):
             a = rng.uniform(0, 6.3)
             r = rng.uniform(3.5, 7.5)
-            zz = grid_sample(H_ruin, math.cos(a) * r, math.sin(a) * r)
-            mb.box(math.cos(a) * r, math.sin(a) * r, zz - 0.6, rng.uniform(0.8, 2.2), rng.uniform(0.6, 1.4), rng.uniform(0.6, 1.4), ang=a)
-        cam_keys([(1, (-340, -40, zc + 30), (0, 0, ptop - 4)), (270, (-220, -26, zc + 24), (0, 0, ptop - 4)), (LEN, (-125, -14, zc + 18), (0, 0, ptop - 3))])
+            zz = grid_sample(H_ruin, hx + math.cos(a) * r, hy + math.sin(a) * r)
+            mb.box(hx + math.cos(a) * r, hy + math.sin(a) * r, zz - 0.6, rng.uniform(0.8, 2.2), rng.uniform(0.6, 1.4), rng.uniform(0.6, 1.4), ang=a)
+        cam_keys([(1, (hx - 340, hy - 40, zc + 30), (hx, hy, ptop - 4)), (270, (hx - 220, hy - 26, zc + 24), (hx, hy, ptop - 4)), (LEN, (hx - 125, hy - 14, zc + 18), (hx, hy, ptop - 3))])
         cam_data.lens = 35
-        ghost = stepped_pyramid("pyr", 648, 378, 34.0, 11.0, 22.0, 6)  # only its outline is used
+        ghost = stepped_pyramid("pyr", 1273, 310, 34.0, 11.0, 22.0, 6)  # only its outline is used
         ghost.hide_render = True
         if args.overlay:
             # The glowing trace of the pyramid's shape, rendered alone; the edit screens it over the hook.
