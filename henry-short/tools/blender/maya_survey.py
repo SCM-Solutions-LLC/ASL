@@ -1272,10 +1272,23 @@ else:
                     lab[yy, xx] = k
                     stack.append((yy, xx))
         comps.append(np.array(pix))
-    MONUMENTS = [(648, 378), (917, 568), (1272, 312), (1374, 330), (396, 560)]  # modelled by hand below
+    # Modelled by hand below, each on a mound or footprint visible in the plan: the central temple's mound at the
+    # head of the plaza, the ballcourt, the E-group's west mound and east platform, the dam.
+    MONUMENTS = [(890, 340), (917, 568), (1280, 310), (1374, 330), (396, 560)]
+    # The two square compounds: range buildings round a flat, empty court (centre px, width and depth in m, angle in
+    # degrees), fitted to the plan's red outlines. Their courts hold no mound.
+    QUADS = [(662, 383, 85.4, 91.4, -25.5), (394, 290, 65.0, 70.0, -20.0)]
 
     def near_monument(u, v, r_px=55):
         return any((u - mu) ** 2 + (v - mv) ** 2 < r_px * r_px for mu, mv in MONUMENTS)
+
+    def in_quad(u, v, pad_m=6.0):
+        for qu, qv, qw, qh, qa in QUADS:
+            dx, dy = (u - qu) * SPX, (qv - v) * SPX
+            ca, sa = math.cos(math.radians(qa)), math.sin(math.radians(qa))
+            if abs(dx * ca + dy * sa) < qw / 2 + pad_m and abs(-dx * sa + dy * ca) < qh / 2 + pad_m:
+                return True
+        return False
 
     Hs = np.zeros(mask.shape, np.float32)  # platform heights
     FEATS = []  # (kind, u, v, angle, length m, width m, platform height)
@@ -1306,7 +1319,7 @@ else:
         blk = Hs[y0:y1, x0:x1]
         blk[filled] = np.maximum(blk[filled], h)
         cy, cx = pix.mean(0)
-        if near_monument(cx, cy, 60):  # the monuments and the pyramid's court are modelled by hand
+        if near_monument(cx, cy, 60) or in_quad(cx, cy):  # the monuments and the two compounds are modelled by hand
             continue
         ev, evec = np.linalg.eigh(np.cov((pix - pix.mean(0)).T))
         ang = math.atan2(-evec[0, 1], evec[1, 1])  # long axis as a world angle (image v grows south)
@@ -1321,15 +1334,22 @@ else:
         FEATS.append(("ring" if ring else "solid", cx, cy, ang, ln, wd, h, min(max(n * SPX * SPX / (2 * (ln + wd)), 3.0), 9.0)))
     log("fig4 components", len(comps), "features", len(FEATS))
 
-    # Plazas, traced by hand from the pale flats of the plan: the court of the large pyramid, the causeway
-    # running east, the central plaza and its south arm, the E-group court and the ballcourt alley.
+    # Plazas, traced by hand from the pale flats of the plan: the courts of the two compounds and the broad
+    # causeway joining them, the causeway running east, the central plaza and its south arm, the E-group court
+    # and the ballcourt alley.
     # Each is levelled to its own mean height and plastered.
     plaza = np.zeros(mask.shape, np.float32)
     flat = np.zeros(mask.shape, np.float32)
-    for (u0, v0, u1, v1) in [(588, 318, 708, 438), (700, 292, 1240, 322), (830, 250, 1000, 340), (885, 340, 945, 470),
+    for (u0, v0, u1, v1) in [(455, 305, 570, 335), (700, 292, 1240, 322), (830, 250, 1000, 340), (885, 340, 945, 470),
                              (1285, 280, 1360, 380), (903, 535, 931, 600)]:
         plaza[v0:v1, u0:u1] = 1.0
         flat[v0:v1, u0:u1] = float(np.mean(T[v0:v1, u0:u1])) + 0.4
+    for qu, qv, qw, qh, qa in QUADS:  # each compound stands on one level platform: level its whole footprint
+        dx_, dy_ = (uu - qu) * SPX, (qv - vv) * SPX
+        ca_, sa_ = math.cos(math.radians(qa)), math.sin(math.radians(qa))
+        inq = (np.abs(dx_ * ca_ + dy_ * sa_) < qw / 2 + 3) & (np.abs(-dx_ * sa_ + dy_ * ca_) < qh / 2 + 3)
+        plaza[inq] = 1.0
+        flat[inq] = float(np.mean(T[inq])) + 0.4
     level = float(np.mean(T[285:430, 760:1250]))
     plaza = blur(plaza, 1)
     flat = blur(flat, 1)
@@ -1342,12 +1362,7 @@ else:
         return a[: IH // 2 * 2, : IW // 2 * 2].reshape(IH // 2, 2, IW // 2, 2).mean((1, 3))
 
     H_day = down(Tf)
-    ruinf = Tf + 0.75 * blur(Hs, 4)
-    bump(ruinf, 648, 378, 30.0, 17.0, 17.0, 2.4)  # the large pyramid today: a steep wooded hill
-    bump(ruinf, 1272, 312, 11.0, 10.0, 10.0, 1.6)
-    bump(ruinf, 1374, 330, 3.0, 6.0, 26.0, 4.0)
-    bump(ruinf, 905, 568, 3.0, 3.5, 13.0, 3.0)
-    bump(ruinf, 930, 568, 3.0, 3.5, 13.0, 3.0)
+    ruinf = Tf + 0.75 * blur(Hs, 4)  # the scan as it is: only relief taken from the plan itself, no added mounds
     H_ruin = down(ruinf)
     PLASTER = np.clip(down(plaza), 0, 1)
     WORN = np.clip(down(blur((Hs > 0).astype(np.float32) + plaza, 6)) * 1.3 - PLASTER - 0.15, 0, 1)  # trampled earth, paths
@@ -1735,15 +1750,20 @@ else:
                     mb.box(x + ca_ * r / 2 + ox, y + sa_ * r / 2 + oy, z0, r, 1.1, height * (t0 + 1 / nsteps) + 0.45, mi=4, ang=ang)
         if temple:
             tw, td = top * 0.82, top * 0.62
-            mb.box(x, y, zt, tw + 0.6, td + 0.6, 0.6)
-            mb.box(x, y, zt + 0.6, tw, td, 3.4, mi=1)
-            for dy_ in (-td * 0.28, 0.0, td * 0.28):  # three doorways facing the stair (east), with jambs and lintel
-                mb.box(x + tw / 2 + 0.01, y + dy_, zt + 0.6, 0.3, 1.3, 2.3, mi=3)
+            fa = {"e": 0.0, "n": math.pi / 2, "w": math.pi, "s": -math.pi / 2}[stairs[0]]  # the temple faces the first stair
+            fc, fs = math.cos(fa), math.sin(fa)
+
+            def at(ax, ay):  # temple-local (ax toward the stair, ay across) to world
+                return x + fc * ax - fs * ay, y + fs * ax + fc * ay
+            mb.box(x, y, zt, tw + 0.6, td + 0.6, 0.6, ang=fa)
+            mb.box(x, y, zt + 0.6, tw, td, 3.4, mi=1, ang=fa)
+            for dy_ in (-td * 0.28, 0.0, td * 0.28):  # three doorways facing the stair, with jambs and lintel
+                mb.box(*at(tw / 2 + 0.01, dy_), zt + 0.6, 0.3, 1.3, 2.3, mi=3, ang=fa)
                 for j in (-0.8, 0.8):
-                    mb.box(x + tw / 2 + 0.12, y + dy_ + j, zt + 0.6, 0.35, 0.3, 2.5, mi=0)
-                mb.box(x + tw / 2 + 0.12, y + dy_, zt + 2.9, 0.4, 1.9, 0.35, mi=5)  # wooden lintel
-            mb.box(x, y, zt + 4.0, tw + 0.5, td + 0.5, 0.5)
-            mb.frustum(x, y, zt + 4.5, td * 0.8, tw * 0.25, zt + 7.8, td * 0.55, tw * 0.15, mi=1, ang=math.pi / 2)  # roof comb
+                    mb.box(*at(tw / 2 + 0.12, dy_ + j), zt + 0.6, 0.35, 0.3, 2.5, mi=0, ang=fa)
+                mb.box(*at(tw / 2 + 0.12, dy_), zt + 2.9, 0.4, 1.9, 0.35, mi=5, ang=fa)  # wooden lintel
+            mb.box(x, y, zt + 4.0, tw + 0.5, td + 0.5, 0.5, ang=fa)
+            mb.frustum(x, y, zt + 4.5, td * 0.8, tw * 0.25, zt + 7.8, td * 0.55, tw * 0.15, mi=1, ang=fa + math.pi / 2)  # roof comb
             corners.append((zt + 4.5, max(tw, td)))
         if name == "pyr":  # the hook's outline: a complete stepped pyramid, stair on the side facing the hook camera (-x)
             def ring(z, w, d=None):
@@ -1782,18 +1802,29 @@ else:
     BUILDINGS = []
 
     def build_city_day():
-        BUILDINGS.append(stepped_pyramid("pyr", 648, 378, 34.0, 11.0, 22.0, 6))
-        x, y = px2w(648, 378)
+        # The two compounds: four long range buildings on a raised platform round an open plastered court.
         mb = MB()
-        for (ox, oy, L_, W_, a_) in ((0, 34.5, 78, 9, 0.0), (0, -34.5, 78, 9, 0.0), (-34.5, 0, 60, 9, math.pi / 2),
-                                      (34.5, 21, 18, 9, math.pi / 2), (34.5, -21, 18, 9, math.pi / 2)):
-            z = grid_sample(H_day, x + ox, y + oy) - 0.4
-            mb.box(x + ox, y + oy, z, L_ + 1.0, W_ + 1.0, 0.7, ang=a_)  # plinth step
-            mb.frustum(x + ox, y + oy, z + 0.7, L_, W_, z + 3.2, L_ - 1.4, W_ - 1.4, ang=a_)  # battered base
-            mb.box(x + ox, y + oy, z + 3.2, L_ - 2.6, W_ - 3.0, 0.4, ang=a_)  # step
-            mb.frustum(x + ox, y + oy, z + 3.6, L_ - 4, W_ - 4.5, z + 6.0, L_ - 4.6, W_ - 5.1, ang=a_)  # battered upper wall
-            mb.box(x + ox, y + oy, z + 6.0, L_ - 4.0, W_ - 4.5, 0.5, mi=1, ang=a_)
+        for qu, qv, qw, qh, qa in QUADS:
+            x, y = px2w(qu, qv)
+            a = math.radians(qa)
+            ca, sa = math.cos(a), math.sin(a)
+            wall = 12.0 if qw > 80 else 10.0
+            zq = min(grid_sample(H_day, x + ca * sx * qw / 2 - sa * sy * qh / 2, y + sa * sx * qw / 2 + ca * sy * qh / 2)
+                     for sx in (-1, 1) for sy in (-1, 1)) - 0.4
+            mb.frustum(x, y, zq, qw + 2.0, qh + 2.0, zq + 1.6, qw, qh, ang=a)  # the platform; its top is the court
+            zq += 1.6
+            for (ox, oy, L_, W_, a_) in ((0, qh / 2 - wall / 2, qw, wall, a), (0, -qh / 2 + wall / 2, qw, wall, a),
+                                          (qw / 2 - wall / 2, 0, qh - 2 * wall, wall, a + math.pi / 2), (-qw / 2 + wall / 2, 0, qh - 2 * wall, wall, a + math.pi / 2)):
+                px_, py_ = x + ca * ox - sa * oy, y + sa * ox + ca * oy
+                mb.box(px_, py_, zq, L_, W_, 0.7, ang=a_)  # plinth step
+                mb.frustum(px_, py_, zq + 0.7, L_ - 1.0, W_ - 1.0, zq + 3.2, L_ - 2.4, W_ - 2.4, ang=a_)  # battered base
+                mb.box(px_, py_, zq + 3.2, L_ - 3.6, W_ - 4.0, 0.4, ang=a_)  # step
+                mb.frustum(px_, py_, zq + 3.6, L_ - 5, W_ - 5.5, zq + 6.0, L_ - 5.6, W_ - 6.1, ang=a_)  # range building wall
+                mb.box(px_, py_, zq + 6.0, L_ - 5.0, W_ - 5.5, 0.5, mi=1, ang=a_)
         BUILDINGS.append(mb.obj("court", MATS, bevel=0.03))
+        # The central temple, on the mound at the head of the plaza north of the ballcourt, its stair to the plaza.
+        BUILDINGS.append(stepped_pyramid("temple", 890, 340, 28.0, 9.0, 16.0, 5, stairs=("s",)))
+        x, y = px2w(890, 340)
         stele_m = scan_mat("stele", "rock_face_03", 1.2, (0.78, 0.74, 0.66), 0.6, dirt=0.6)
         snt = stele_m.node_tree  # carved relief: a banded glyph pattern pressed into the stone
         bsn = next(n for n in snt.nodes if n.type == "BSDF_PRINCIPLED")
@@ -1809,18 +1840,19 @@ else:
         snt.links.new(bsn.inputs["Normal"].links[0].from_socket, sb.inputs["Normal"])
         snt.links.new(sb.outputs[0], bsn.inputs["Normal"])
         mb = MB()
-        zg = grid_sample(H_day, x + 24, y)
+        zg = grid_sample(H_day, x, y - 24)  # stelae and an altar on the plaza in front of the temple's stair
         for (sx_, sy_) in ((23.0, -8.5), (23.0, 8.5), (28.0, -4.0), (28.0, 4.0)):
-            mb.box(x + sx_, y + sy_, zg - 0.2, 1.5, 0.6, 3.8, ang=math.pi / 2)
-            mb.box(x + sx_, y + sy_, zg - 0.2, 2.1, 1.3, 0.4, ang=math.pi / 2)  # base slab
+            mb.box(x + sy_, y - sx_, zg - 0.2, 1.5, 0.6, 3.8)
+            mb.box(x + sy_, y - sx_, zg - 0.2, 2.1, 1.3, 0.4)  # base slab
         BUILDINGS.append(mb.obj("stelae", [stele_m], bevel=0.04))
-        bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=1.3, depth=0.9, location=(x + 25.5, y, zg + 0.25))
+        bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=1.3, depth=0.9, location=(x, y - 25.5, zg + 0.25))
         alt = bpy.context.active_object
         alt.name = "altar"
         alt.data.materials.append(stele_m)
         bv_ = alt.modifiers.new("bevel", "BEVEL")
         bv_.width, bv_.segments = 0.06, 2
-        BUILDINGS.append(stepped_pyramid("egpyr", 1272, 312, 22.0, 7.0, 12.0, 4, stairs=("e", "n", "w", "s"), temple=False))
+        # The E-group's west pyramid, on the big steep mound, its stair and temple facing the long east platform.
+        BUILDINGS.append(stepped_pyramid("egpyr", 1280, 310, 35.0, 11.0, 20.0, 5, stairs=("e",)))
         # E-group: the long platform east of the radial pyramid, with three small temples
         x, y = px2w(1374, 330)
         z0 = grid_sample(H_day, x, y) - 0.4
@@ -2134,10 +2166,11 @@ else:
                      (cx, cy, tz)) for k in range(n)]
         # clip-local frames (VO v6b, 737 frames); each structure is held nearly still for 2 s or more
         keys = [(1, (-170, -400, 270), (110, -20, pz)), (148, (-95, -330, 215), (120, -10, pz))]  # the whole city, slowly
-        keys += orbit(0, 2, 78, 40, -40.0, -26.0, pz + 7, 172, 242)  # temple pyramid ("temple pyramids" ~172)
-        keys += [(264, (48, 34, 30), (300, 34, pz + 2)), (308, (120, 31, 28), (340, 34, pz + 2))]  # the causeway between the plazas
-        keys += [(332, (96, -178, 46), (bx, by, pz - 2)), (392, (101, -170, 44), (bx + 1, by + 3, pz - 2))]  # ballcourt: a 2 s hold ("a ballcourt" ~335)
-        keys += [(414, (-72, -150, 34), (dx - 8, dy + 34, pz - 6)), (516, (-80, -152, 32), (dx - 12, dy + 36, pz - 6))]  # reservoir behind the dam (~398)
+        (tx, ty), (wx, wy), (qx, qy) = px2w(890, 340), px2w(394, 290), px2w(662, 383)
+        keys += orbit(tx, ty, 68, 40, -150.0, -125.0, pz + 8, 172, 242)  # central temple, from the south-west ("temple pyramids" ~172)
+        keys += [(264, (40, -95, 62), (wx, wy, pz)), (308, (-5, -85, 56), (qx, qy, pz))]  # from the west compound along the causeway to the big one
+        keys += [(332, (126, -38, 40), (bx, by - 4, pz - 2)), (392, (124, -45, 38), (bx, by - 6, pz - 2))]  # ballcourt, down its alley: a 2 s hold ("a ballcourt" ~335)
+        keys += [(418, (-72, -150, 34), (dx - 8, dy + 34, pz - 6)), (516, (-80, -152, 32), (dx - 12, dy + 36, pz - 6))]  # reservoir behind the dam (~398)
         keys += orbit(ex, ey, 125, 82, -128.0, -96.0, pz + 2, 546, 702, n=4)  # E-group: west pyramid facing the long east platform
         keys += [(LEN, (180, -330, 250), (150, -40, pz))]  # ease up and wider, toward the named clip's orbit
         return keys
@@ -2521,7 +2554,7 @@ else:
         maize(FIELDS)
         ground_cover(show_from=366)
         for o in BUILDINGS + [bpy.data.objects["reservoir"], bpy.data.objects["maize"]]:
-            f0 = 328 if o.name == "pyr" else 324 + int(rng.uniform(0, 40))
+            f0 = 328 if o.name in ("temple", "egpyr") else 324 + int(rng.uniform(0, 40))
             o.scale = (1, 1, 0.001)
             o.keyframe_insert("scale", frame=f0)
             o.scale = (1, 1, 1)
@@ -2599,9 +2632,9 @@ else:
     elif CLIP == "thumb":
         world_and_light(sun_az=245, sun_el=10, haze=0.0001, energy=8.0, color=(1.0, 0.6, 0.32), sky_cols=((1.0, 0.68, 0.42), (0.36, 0.48, 0.76)), haze_col=(1.0, 0.82, 0.62), cloud_sky="evening_road_01_puresky_4k.hdr")
         if args.aspect == "v":
-            key_cam(cam, 1, (-85, -95, 38), (0, 0, pz + 17))
+            key_cam(cam, 1, (150, -40, 28), (114, 20, pz + 10))  # the central temple, the big compound behind it
         else:
-            key_cam(cam, 1, (-120, -80, 40), (10, 0, pz + 13))
+            key_cam(cam, 1, (175, -45, 30), (100, 15, pz + 8))
         cam_data.lens = 32
 
 # ---------------------------------------------------------------- render
