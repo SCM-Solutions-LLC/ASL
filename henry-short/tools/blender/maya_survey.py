@@ -2135,8 +2135,8 @@ else:
         # clip-local frames (VO v6b, 737 frames); each structure is held nearly still for 2 s or more
         keys = [(1, (-170, -400, 270), (110, -20, pz)), (148, (-95, -330, 215), (120, -10, pz))]  # the whole city, slowly
         keys += orbit(0, 2, 78, 40, -40.0, -26.0, pz + 7, 172, 242)  # temple pyramid ("temple pyramids" ~172)
-        keys += [(264, (48, 34, 30), (300, 34, pz + 2)), (326, (140, 31, 28), (360, 34, pz + 2))]  # the causeway between the plazas
-        keys += [(350, (96, -178, 46), (bx, by, pz - 2)), (390, (102, -168, 43), (bx + 1, by + 3, pz - 2))]  # ballcourt ("a ballcourt" ~335)
+        keys += [(264, (48, 34, 30), (300, 34, pz + 2)), (308, (120, 31, 28), (340, 34, pz + 2))]  # the causeway between the plazas
+        keys += [(332, (96, -178, 46), (bx, by, pz - 2)), (392, (101, -170, 44), (bx + 1, by + 3, pz - 2))]  # ballcourt: a 2 s hold ("a ballcourt" ~335)
         keys += [(406, (-72, -150, 34), (dx - 8, dy + 34, pz - 6)), (516, (-80, -152, 32), (dx - 12, dy + 36, pz - 6))]  # reservoir behind the dam (~398)
         keys += orbit(ex, ey, 125, 82, -128.0, -96.0, pz + 2, 546, 702, n=4)  # E-group: west pyramid facing the long east platform
         keys += [(LEN, (180, -330, 250), (150, -40, pz))]  # ease up and wider, toward the named clip's orbit
