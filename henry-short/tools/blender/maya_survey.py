@@ -59,7 +59,8 @@ args = p.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv els
 T0 = time.time()
 FPS = 30
 CLIP = args.clip
-LEN = {"flight": 420, "through": 255, "hook": 540, "reveal": 480, "city": 630, "named": 1080, "thumb": 1}[CLIP]
+NAMED_CITY_BEATS = [720, 762, 804, 843, 862, 880, 898, 916, 934, 952, 970, 988, 1006, 1024, 1042, 1060, 1078, 1096, 1114, 1132, 1150, 1168]  # clip frames (VO v6)
+LEN = {"flight": 420, "through": 255, "hook": 540, "reveal": 480, "city": 692, "named": 1199, "thumb": 1}[CLIP]
 ASSETS = Path(__file__).resolve().parent / "assets"
 rng = random.Random(11)
 nrng = np.random.default_rng(11)
@@ -1744,11 +1745,38 @@ else:
             mb.box(x, y, zt + 4.0, tw + 0.5, td + 0.5, 0.5)
             mb.frustum(x, y, zt + 4.5, td * 0.8, tw * 0.25, zt + 7.8, td * 0.55, tw * 0.15, mi=1, ang=math.pi / 2)  # roof comb
             corners.append((zt + 4.5, max(tw, td)))
-        if name == "pyr":
-            for z, w in corners:
-                OUTLINES.append([(x - w / 2, y - w / 2, z), (x + w / 2, y - w / 2, z), (x + w / 2, y + w / 2, z), (x - w / 2, y + w / 2, z), (x - w / 2, y - w / 2, z)])
-            for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
-                OUTLINES.append([(x + sx * w / 2, y + sy * w / 2, z) for z, w in corners[: tiers + 1]])
+        if name == "pyr":  # the hook's outline: a complete stepped pyramid, stair on the side facing the hook camera (-x)
+            def ring(z, w, d=None):
+                d = w if d is None else d
+                return [(x - w / 2, y - d / 2, z), (x + w / 2, y - d / 2, z), (x + w / 2, y + d / 2, z), (x - w / 2, y + d / 2, z), (x - w / 2, y - d / 2, z)]
+            prof = []  # (z, half-width) up one corner: sloping talud to the tier's top, then the step in
+            for i in range(tiers):
+                w0, w1 = lerp(base, top, i / tiers), lerp(base, top, (i + 1) / tiers)
+                wt = w1 + (w0 - w1) * 0.3
+                za, zb = z0 + i * th, z0 + (i + 1) * th
+                prof += [(za, w0), (zb, wt), (zb, w1)]
+                OUTLINES.append(ring(za, w0))
+                OUTLINES.append(ring(zb, wt))
+            OUTLINES.append(ring(zt, top))
+            for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):  # the four corner edges, stepping up every tier
+                OUTLINES.append([(x + sx * w / 2, y + sy * w / 2, z) for z, w in prof])
+            sw = base * 0.24  # central stair: two side lines and the treads
+            for side in (-1, 1):
+                OUTLINES.append([(x - base / 2 - 2.0, y + side * sw / 2, z0), (x - top / 2, y + side * sw / 2, zt)])
+            for k in range(1, tiers * 4):
+                t_ = k / (tiers * 4)
+                xx = lerp(x - base / 2 - 2.0, x - top / 2, t_)
+                OUTLINES.append([(xx, y - sw / 2, lerp(z0, zt, t_)), (xx, y + sw / 2, lerp(z0, zt, t_))])
+            if temple:  # temple box, its doorway facing the stair, and the roof comb
+                tw, td = top * 0.82, top * 0.62
+                OUTLINES.append(ring(zt + 0.6, tw, td))
+                OUTLINES.append(ring(zt + 4.5, tw, td))
+                for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                    OUTLINES.append([(x + sx * tw / 2, y + sy * td / 2, zt + 0.6), (x + sx * tw / 2, y + sy * td / 2, zt + 4.5)])
+                xf = x - tw / 2
+                OUTLINES.append([(xf, y - 0.9, zt + 0.6), (xf, y - 0.9, zt + 3.0), (xf, y + 0.9, zt + 3.0), (xf, y + 0.9, zt + 0.6)])
+                cw0, cw1 = td * 0.8, td * 0.55
+                OUTLINES.append([(x, y - cw0 / 2, zt + 4.5), (x, y - cw1 / 2, zt + 7.8), (x, y + cw1 / 2, zt + 7.8), (x, y + cw0 / 2, zt + 4.5)])
         return mb.obj(name, MATS, bevel=0.03)
 
     BUILDINGS = []
@@ -2104,12 +2132,13 @@ else:
             return [(round(f0 + (f1 - f0) * k / (n - 1)),
                      (cx + r * math.cos(math.radians(a0 + (a1 - a0) * k / (n - 1))), cy + r * math.sin(math.radians(a0 + (a1 - a0) * k / (n - 1))), z),
                      (cx, cy, tz)) for k in range(n)]
-        keys = orbit(0, 2, 78, 40, -34.5, -22.0, pz + 7, 1, 116)  # temple pyramid in its court
-        keys += [(136, (bx + 30, by - 64, 42), (bx, by, pz - 2)), (236, (bx + 22, by - 48, 37), (bx - 2, by + 6, pz - 2))]  # ballcourt: push along it
-        keys += [(256, (dx + 50, dy - 74, 44), (dx, dy + 30, pz - 6)), (371, (dx + 40, dy - 78, 42), (dx - 6, dy + 30, pz - 6))]  # reservoir and dam
-        keys += [(391, (ex - 62, ey - 122, 86), (ex, ey, pz + 2)), (480, (ex - 54, ey - 116, 84), (ex + 2, ey, pz + 2)),
-                 (572, (ex - 46, ey - 112, 82), (ex + 4, ey, pz + 2))]  # E-group: a long hold
-        keys += [(LEN, (ex - 120, ey - 270, 190), (ex + 30, ey + 40, pz))]  # ease up toward the whole city, for the named clip
+        keys = [(1, (-170, -400, 270), (110, -20, pz)), (122, (-95, -330, 215), (120, -10, pz))]  # the whole city, slowly
+        keys += orbit(0, 2, 78, 40, -40.0, -22.0, pz + 7, 150, 204)  # temple pyramid ("temple pyramids" at 158)
+        keys += [(224, (48, 34, 30), (300, 34, pz + 2)), (290, (150, 30, 28), (360, 34, pz + 2))]  # glide along the causeway between the plazas
+        keys += [(316, (96, -178, 46), (bx, by, pz - 2)), (362, (106, -158, 40), (bx + 2, by + 6, pz - 2))]  # ballcourt: push along the alley
+        keys += [(394, (-36, -186, 58), (dx, dy + 20, pz - 6)), (446, (-46, -190, 55), (dx - 6, dy + 22, pz - 6))]  # reservoir behind the dam
+        keys += orbit(ex, ey, 125, 82, -128.0, -92.0, pz + 2, 488, 656, n=4)  # E-group: west pyramid facing the long east platform
+        keys += [(LEN, (180, -330, 250), (150, -40, pz))]  # ease up and wider, toward the named clip's orbit
         return keys
 
     def eased_path(keys):
@@ -2125,29 +2154,43 @@ else:
 
     ROAD, CLEARINGS = [], []
     if CLIP == "named" and STATE == "ruin":
-        # A generic modern two-lane road passing just south of the ruins (placement illustrative),
-        # and small farm clearings beside it.
-        ctrl = [Vector((-700, -480, 0)), Vector((-200, -330, 0)), Vector((250, -300, 0)), Vector((700, -380, 0)), Vector((1200, -330, 0))]
+        # A generic modern two-lane road about 3 km south of the centre (placement illustrative), low mounds right
+        # beside it, and farm clearings near a town edge.
+        ctrl = [Vector((-1500, -3080, 0)), Vector((-600, -2990, 0)), Vector((250, -2960, 0)), Vector((1100, -3010, 0)), Vector((2500, -2950, 0))]
         for i in range(len(ctrl) - 1):
             p0, p1, p2, p3 = ctrl[max(i - 1, 0)], ctrl[i], ctrl[i + 1], ctrl[min(i + 2, len(ctrl) - 1)]
-            for k in range(40):
-                t = k / 40
+            for k in range(60):
+                t = k / 60
                 ROAD.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
         ROAD.append(ctrl[-1])
-        CLEARINGS = [(60, -255, 32), (160, -240, 26), (-120, -270, 28), (330, -255, 30)]
+        ROAD_MOUNDS = [(150, -2932, 9, 2.6), (182, -2926, 12, 3.4), (214, -2935, 7, 1.8), (238, -2986, 8, 2.2), (262, -2990, 11, 3.0), (120, -2990, 7, 1.6)]
+        CLEARINGS = [(330, -2900, 38), (420, -2885, 30), (520, -2905, 34), (380, -3040, 32), (480, -3055, 28), (600, -2895, 26),
+                     (190, -2945, 30), (240, -2992, 26), (680, -3030, 40), (760, -2915, 34), (840, -3040, 30)]
     if CLIP == "hook":
         CLEARINGS = [(0, 0, 6.5)]  # weathered stone showing at the summit
 
+    ROAD_XY = np.array([(q.x, q.y) for q in ROAD], np.float32) if ROAD else None
+
     def road_dist(x, y):
-        return min((Vector((x, y, 0)) - q).length for q in ROAD[::2])
+        return float(np.sqrt(((ROAD_XY - (x, y)) ** 2).sum(1)).min())
+
+    def road_far(trees_, pad=9.0):  # drop trees on the road (vectorised: the drift's forest is large)
+        if not ROAD:
+            return trees_
+        txy = np.array([(t.pos.x, t.pos.y) for t in trees_], np.float32)
+        keep = np.ones(len(trees_), bool)
+        for i0 in range(0, len(ROAD_XY), 40):
+            seg = ROAD_XY[i0:i0 + 41]
+            keep &= np.sqrt(((txy[:, None, :] - seg[None, :, :]) ** 2).sum(-1)).min(1) > pad + np.array([t.r * 0.5 for t in trees_])
+        return [t for t, k in zip(trees_, keep) if k]
 
     fcm = far_canopy_material()
     # named, today: modelled forest runs south under the closing drift (camera ends near y -1800 looking to y -4100)
-    BAND = (min(ex0 - 600, -1700), max(ex1 + 600, 2700), -6000, ey0 - 300) if CLIP == "named" and STATE == "ruin" else None
+    BAND = (min(ex0 - 600, -1700), max(ex1 + 600, 2700), -9000, ey0 - 300) if CLIP == "named" and STATE == "ruin" else None
     hole = (BAND[0] + 40, BAND[1] - 40, BAND[2] + 40, ey1 + 260) if BAND else (ex0 - 260, ex1 + 260, ey0 - 260, ey1 + 260)
-    fc = grid_mesh("far_canopy", -6000, 6000, -6000, 6000, 30.0, z_off=17.0, hole=hole)
+    fc = grid_mesh("far_canopy", -6000, 6000, min(-6000, BAND[2] - 500) if BAND else -6000, 6000, 30.0, z_off=17.0, hole=hole)
     fc.data.materials.append(fcm)
-    fc2 = grid_mesh("far_canopy2", -150000, 150000, -150000, 150000, 1000.0, z_off=17.0, hole=(-5500, 5500, -5500, 5500))
+    fc2 = grid_mesh("far_canopy2", -150000, 150000, -150000, 150000, 1000.0, z_off=17.0, hole=(-5500, 5500, (BAND[2] - 400) if BAND else -5500, 5500))
     fc2.location.z = 3.0
     fc2.data.materials.append(fcm)
     day_mat = city_ground_material()
@@ -2193,14 +2236,54 @@ else:
                 t.scl = tuple(c * k for c in t.scl)
                 t.top = t.pos.z + (t.top - t.pos.z) * k
         if ROAD:
-            trees = [t for t in trees if road_dist(t.pos.x, t.pos.y) > 9 + t.r * 0.5]
+            trees = road_far(trees)
         if STATE == "ruin" and not ROAD:
             under = grid_mesh("under_canopy", fx0, fx1, fy0, fy1, 10.0, z_off=9.0, hole=(-34, 34, -34, 34))  # not over the big mound
             under.data.materials.append(fcm)
         if BAND:
-            trees += place_forest(*BAND, 11.0)
-            band_under = grid_mesh("band_under", *BAND, 20.0, z_off=8.0)  # fills gaps between crowns
+            trees += road_far(place_forest(*BAND, 11.0, clear=CLEARINGS + [(x_, y_, r_ * 1.6) for x_, y_, r_, _ in ROAD_MOUNDS]))
+            trees += place_forest(BAND[0], fx0, BAND[3], ey1 + 300, 11.0) + place_forest(fx1, BAND[1], BAND[3], ey1 + 300, 11.0)  # flanks
+            RG = (-1600, 2700, -3300, -2700)  # open ground under the road strip, its mounds and clearings
+            band_under = grid_mesh("band_under", *BAND, 20.0, z_off=8.0, hole=RG)  # fills gaps between crowns
             band_under.data.materials.append(fcm)
+            rg = grid_mesh("road_ground", *RG, 5.0)
+            rg.location.z = -0.3
+            rg.data.materials.append(g_in.data.materials[0])
+            for k, (mx, my, mr, mh) in enumerate(ROAD_MOUNDS):  # low, grassed-over mounds right beside the road
+                bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=1.0, location=(mx, my, ground_z(mx, my) - 0.4))
+                mo = bpy.context.object
+                mo.name = f"road_mound{k}"
+                mo.scale = (mr, mr * 0.8, mh)
+                mo.rotation_euler.z = k * 0.7
+                bpy.ops.object.shade_smooth()
+                mo.data.materials.append(g_in.data.materials[0])
+            hm = bpy.data.materials.new("house")
+            hm.use_nodes = True
+            hb = next(n for n in hm.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+            hb.inputs["Base Color"].default_value = (0.62, 0.58, 0.5, 1)
+            hb.inputs["Roughness"].default_value = 0.9
+            rm = bpy.data.materials.new("tin_roof")
+            rm.use_nodes = True
+            rb = next(n for n in rm.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+            rb.inputs["Base Color"].default_value = (0.45, 0.47, 0.48, 1)
+            rb.inputs["Metallic"].default_value = 0.6
+            rb.inputs["Roughness"].default_value = 0.45
+            hr = np.random.default_rng(5)
+            for k in range(16):  # the town edge: simple modern houses along the road's east stretch
+                hx = 900 + k * 38 + hr.uniform(-8, 8)
+                hy = -2968 + (1 if k % 2 else -1) * hr.uniform(18, 30)
+                w_, d_ = hr.uniform(6, 10), hr.uniform(7, 12)
+                hz = ground_z(hx, hy)
+                bpy.ops.mesh.primitive_cube_add(size=1, location=(hx, hy, hz + 1.5))
+                ho = bpy.context.object
+                ho.scale = (w_, d_, 3.0)
+                ho.rotation_euler.z = hr.uniform(-0.15, 0.15)
+                ho.data.materials.append(hm)
+                bpy.ops.mesh.primitive_cube_add(size=1, location=(hx, hy, hz + 3.1))
+                ro = bpy.context.object
+                ro.scale = (w_ + 0.8, d_ + 0.8, 0.2)
+                ro.rotation_euler.z = ho.rotation_euler.z
+                ro.data.materials.append(rm)
         log(len(trees), "trees")
         instancer("forest", trees, protos_coll)
     if STATE == "day" and CLIP not in ("reveal",):
@@ -2209,14 +2292,84 @@ else:
         ground_cover()
         if CLIP in ("city", "named"):
             add_life()
+    if CLIP == "named" and STATE == "ruin":
+        # Imagined cities (generic shapes, not real sites): white outlines that draw on one after another over the
+        # forest during the closing drift, in the hook's line style. NAMED_CITY_BEATS = clip frames each one starts.
+        crng = np.random.default_rng(11)
+
+        def cam_at(f):  # the drift's camera and look target, linear between its keys (760 and LEN)
+            t = min(1.0, max(0.0, (f - 760) / (LEN - 760)))
+            return Vector((lerp(500, 560, t), lerp(-3150, -3900, t))), Vector((lerp(600, 680, t), lerp(-5600, -6400, t)))
+
+        def city_lines(cx, cy, sc):
+            L = []
+            def rect(x, y, w, d, z):
+                return [(x - w / 2, y - d / 2, z), (x + w / 2, y - d / 2, z), (x + w / 2, y + d / 2, z), (x - w / 2, y + d / 2, z), (x - w / 2, y - d / 2, z)]
+            groups = [(0.0, 0.0)] + [(crng.uniform(-1, 1) * 110 * sc, crng.uniform(-1, 1) * 110 * sc) for _ in range(crng.integers(1, 3))]
+            for gi, (gx, gy) in enumerate(groups):
+                x, y = cx + gx, cy + gy
+                z0 = ground_z(x, y) + 28.0  # just above the canopy
+                b, tiers = (crng.uniform(40, 55) if gi == 0 else crng.uniform(22, 32)) * sc, int(crng.integers(3, 6))
+                h = b * 0.75
+                ws = [lerp(b, b * 0.3, i / tiers) for i in range(tiers + 1)]
+                for i, w in enumerate(ws):
+                    L.append(rect(x, y, w, w, z0 + h * i / tiers))
+                for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                    L.append([(x + sx * w / 2, y + sy * w / 2, z0 + h * i / tiers) for i, w in enumerate(ws)])
+                for _ in range(int(crng.integers(1, 3))):  # plazas and platforms round the pyramid
+                    a = crng.uniform(0, 6.28)
+                    r = b * crng.uniform(1.2, 2.0)
+                    L.append(rect(x + math.cos(a) * r, y + math.sin(a) * r, b * crng.uniform(0.9, 1.8), b * crng.uniform(0.6, 1.2), z0))
+            for (ax, ay), (bx_, by_) in zip(groups, groups[1:]):  # causeways between the groups
+                L.append([(cx + ax, cy + ay, ground_z(cx + ax, cy + ay) + 28.0), (cx + bx_, cy + by_, ground_z(cx + bx_, cy + by_) + 28.0)])
+            return L
+
+        placed = []
+        for k, fb in enumerate(NAMED_CITY_BEATS):
+            c, tg = cam_at(max(fb + 30, 790))
+            d0 = (tg - c).normalized()
+            for _try in range(60):  # spread out: none on top of another
+                ang = math.radians(crng.uniform(-15, 15))
+                d = Vector((d0.x * math.cos(ang) - d0.y * math.sin(ang), d0.x * math.sin(ang) + d0.y * math.cos(ang)))
+                dist = crng.uniform(900, 2200) if k < 8 else crng.uniform(800, 3000)
+                p_ = c + d * dist
+                if all((p_ - q).length > 0.3 * dist for q in placed):
+                    break
+            placed.append(p_)
+            cu = bpy.data.curves.new(f"lost_city{k}", "CURVE")
+            cu.dimensions = "3D"
+            cu.bevel_depth = dist * 0.0005  # about the same on-screen weight near and far
+            for line in city_lines(p_.x, p_.y, dist / 1200):
+                sp = cu.splines.new("POLY")
+                sp.points.add(len(line) - 1)
+                for i_, q in enumerate(line):
+                    sp.points[i_].co = (*q, 1)
+            for f, val in [(fb, 0.0), (fb + 30, 1.0)]:  # draws on over about 1 s
+                cu.bevel_factor_end = val
+                cu.keyframe_insert("bevel_factor_end", frame=f)
+            m, nt, out = new_mat(f"lost_glow{k}")
+            em = node(nt, "ShaderNodeEmission", Color=(1.0, 0.86, 0.6, 1))
+            sv = nt.nodes.new("ShaderNodeValue")
+            for f, val in [(1, 0.0), (fb, 0.0), (fb + 12, 6.0), (fb + 45, 2.2)]:  # then stays faintly lit
+                sv.outputs[0].default_value = val
+                sv.outputs[0].keyframe_insert("default_value", frame=f)
+            set_interp(nt, "LINEAR")
+            nt.links.new(sv.outputs[0], em.inputs["Strength"])
+            nt.links.new(em.outputs[0], out.inputs["Surface"])
+            cu.materials.append(m)
+            o = link(bpy.data.objects.new(f"lost_city{k}", cu))
+            o.visible_shadow = False
+            o.visible_diffuse = False
+            o.visible_glossy = False
+
     if ROAD:
         vs, fs = [], []
         for i, q in enumerate(ROAD):
             d = (ROAD[min(i + 1, len(ROAD) - 1)] - ROAD[max(i - 1, 0)]).normalized()
             nrm = Vector((-d.y, d.x, 0))
-            zc_ = grid_sample(H_now, q.x, q.y)
+            zc_ = ground_z(q.x, q.y)
             for s in (-5.2, 5.2):
-                vs.append((q.x + nrm.x * s, q.y + nrm.y * s, max(zc_, grid_sample(H_now, q.x + nrm.x * s, q.y + nrm.y * s)) + 0.35))
+                vs.append((q.x + nrm.x * s, q.y + nrm.y * s, max(zc_, ground_z(q.x + nrm.x * s, q.y + nrm.y * s)) + 0.35))
             if i:
                 a = 2 * (i - 1)
                 fs.append((a, a + 1, a + 3, a + 2))
@@ -2303,56 +2456,6 @@ else:
             mb.box(math.cos(a) * r, math.sin(a) * r, zz - 0.6, rng.uniform(0.8, 2.2), rng.uniform(0.6, 1.4), rng.uniform(0.6, 1.4), ang=a)
         cam_keys([(1, (-340, -40, zc + 30), (0, 0, ptop - 4)), (270, (-220, -26, zc + 24), (0, 0, ptop - 4)), (LEN, (-125, -14, zc + 18), (0, 0, ptop - 3))])
         cam_data.lens = 35
-        # At 9.3 s a low golden shaft breaks through the mist onto the mound, so the temple reads under the trees.
-        sd = bpy.data.lights.new("shaft", "SPOT")
-        sd.color = (1.0, 0.72, 0.38)
-        sd.spot_size = math.radians(9)
-        sd.spot_blend = 0.6
-        sd.shadow_soft_size = 0.5
-        for f, val in [(1, 0.0), (279, 0.0), (318, 4.0e7), (LEN, 5.0e7)]:
-            sd.energy = val
-            sd.keyframe_insert("energy", frame=f)
-        set_interp(sd, "LINEAR")
-        so = link(bpy.data.objects.new("shaft", sd))
-        so.location = (40, 260, ptop + 150)  # low, from the camera's left-behind, so the beam crosses the frame
-        so.rotation_euler = (Vector((0, 0, ptop)) - so.location).to_track_quat("-Z", "Y").to_euler()
-        for o in scene.objects:  # the mist thins the shaft but does not black it out
-            if o.name.startswith("mist"):
-                o.visible_shadow = False
-        # the visible beam: an additive glowing cone along the light's path (cheaper and steadier than a volume)
-        L = (so.location - Vector((0, 0, ptop + 4))).length
-        bpy.ops.mesh.primitive_cone_add(vertices=48, radius1=13.0, radius2=2.0, depth=L, end_fill_type="NOTHING")
-        cone = bpy.context.object
-        cone.name = "shaft_beam"
-        cone.location = (so.location + Vector((0, 0, ptop + 4))) / 2
-        cone.rotation_euler = (so.location - Vector((0, 0, ptop + 4))).to_track_quat("Z", "Y").to_euler()
-        for a_ in ("visible_shadow", "visible_diffuse", "visible_glossy", "visible_transmission", "visible_volume_scatter"):
-            setattr(cone, a_, False)
-        bm_, bnt, bout = new_mat("shaft_beam")
-        tc_ = bnt.nodes.new("ShaderNodeTexCoord")
-        sep = bnt.nodes.new("ShaderNodeSeparateXYZ")
-        bnt.links.new(tc_.outputs["Generated"], sep.inputs[0])
-        along = math_node(bnt, "POWER", math_node(bnt, "SUBTRACT", 1.0, sep.outputs["Z"]), 0.7)  # bright at the mound, fading up the beam
-        lw = node(bnt, "ShaderNodeLayerWeight", Blend=0.5)
-        edge = math_node(bnt, "POWER", math_node(bnt, "SUBTRACT", 1.0, lw.outputs["Facing"]), 3.5)  # soft edges
-        rays = bnt.nodes.new("ShaderNodeTexWave")  # faint streaks along the beam
-        rays.wave_type, rays.bands_direction = "BANDS", "X"
-        rays.inputs["Scale"].default_value = 3.0
-        rays.inputs["Distortion"].default_value = 6.0
-        bnt.links.new(tc_.outputs["Generated"], rays.inputs["Vector"])
-        edge = math_node(bnt, "MULTIPLY", edge, math_node(bnt, "ADD", 0.55, math_node(bnt, "MULTIPLY", rays.outputs["Fac"], 0.6)))
-        kv = bnt.nodes.new("ShaderNodeValue")
-        for f, val in [(1, 0.0), (279, 0.0), (318, 0.32), (LEN, 0.4)]:
-            kv.outputs[0].default_value = val
-            kv.outputs[0].keyframe_insert("default_value", frame=f)
-        set_interp(bnt, "LINEAR")
-        em_ = node(bnt, "ShaderNodeEmission", Color=(1.0, 0.74, 0.42, 1))
-        bnt.links.new(math_node(bnt, "MULTIPLY", math_node(bnt, "MULTIPLY", along, edge), kv.outputs[0]), em_.inputs["Strength"])
-        add = bnt.nodes.new("ShaderNodeAddShader")
-        bnt.links.new(bnt.nodes.new("ShaderNodeBsdfTransparent").outputs[0], add.inputs[0])
-        bnt.links.new(em_.outputs[0], add.inputs[1])
-        bnt.links.new(add.outputs[0], bout.inputs["Surface"])
-        cone.data.materials.append(bm_)
         ghost = stepped_pyramid("pyr", 648, 378, 34.0, 11.0, 22.0, 6)  # only its outline is used
         ghost.hide_render = True
         if args.overlay:
@@ -2376,8 +2479,8 @@ else:
             nt.links.new(em.outputs[0], out.inputs["Surface"])
             cu.materials.append(m)
             ol = link(bpy.data.objects.new("outline", cu))
-            ol.location.z = (ptop + 6.0) - max(q[2] for line in OUTLINES for q in line)  # temple top on the visible summit
-            for f, val in [(279, 0.0), (320, 1.0)]:
+            ol.location.z = (ptop + 9.3) - max(q[2] for line in OUTLINES for q in line)  # temple top on the visible summit
+            for f, val in [(279, 0.0), (315, 1.0)]:  # complete by 10.5 s
                 cu.bevel_factor_end = val
                 cu.keyframe_insert("bevel_factor_end", frame=f)
             for o in scene.objects:
@@ -2478,11 +2581,18 @@ else:
         for f in range(1, 70, 8):  # wide orbit of the whole city
             a = math.radians(-120 + (f - 1) * 0.45)
             keys.append((f, (150 + 520 * math.cos(a), -110 + 520 * math.sin(a), 300), (150, -110, pz)))
-        a = math.radians(-88)
-        keys += [(210, (150 + 480 * math.cos(a), -110 + 480 * math.sin(a), 250), (150, -150, pz)),
-                 (243, (230, -560, 150), (150, -330, pz)), (330, (170, -400, 90), (110, -260, pz)), (390, (150, -380, 80), (80, -250, pz)),
-                 (500, (170, -520, 170), (190, -900, pz)), (630, (260, -900, 420), (420, -3200, pz)),  # rise over forest to the horizon
-                 (1080, (370, -1800, 420), (530, -4100, pz))]  # slow forward drift over unbroken forest
+        gr = ground_z(200, -2960)
+        keys += [(72, (150 + 520 * math.cos(math.radians(-88.05)), -110 + 520 * math.sin(math.radians(-88.05)), 300), (150, -110, pz)),
+                 (110, (215, -610, 285), (760, -880, pz)),  # today: forest over the mounds, turning (by yaw) toward the south
+                 (150, (175, -680, 255), (160, -1750, pz)),
+                 (215, (160, -1500, 190), (170, -2700, gr)),  # crossing the forest from the centre toward the road
+                 (262, (175, -2620, 120), (195, -2960, gr)),  # the road appears ("highway" at 248)
+                 (300, (150, -2880, 48), (200, -2955, gr)),  # low mounds right beside the road (at 269)
+                 (420, (300, -2850, 60), (420, -2960, gr)),  # farm clearings among the mounds
+                 (540, (470, -2840, 80), (640, -2975, gr)),  # toward the town edge
+                 (650, (480, -2950, 260), (560, -4600, gr)),  # rise over the forest ("So would scientists go?" at 548)
+                 (760, (500, -3150, 600), (600, -5600, gr)),
+                 (LEN, (560, -3900, 600), (680, -6400, gr))]  # slow drift; imagined cities light up across the forest
         cam_keys(keys)
         cam_data.lens = 28
     elif CLIP == "thumb":
