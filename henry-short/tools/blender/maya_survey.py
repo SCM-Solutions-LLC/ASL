@@ -60,7 +60,7 @@ T0 = time.time()
 FPS = 30
 CLIP = args.clip
 NAMED_CITY_BEATS = [720, 762, 804, 843, 862, 880, 898, 916, 934, 952, 970, 988, 1006, 1024, 1042, 1060, 1078, 1096, 1114, 1132, 1150, 1168]  # clip frames (VO v6)
-LEN = {"flight": 420, "through": 255, "hook": 540, "reveal": 480, "city": 692, "named": 1199, "thumb": 1}[CLIP]
+LEN = {"flight": 420, "through": 255, "hook": 540, "reveal": 480, "city": 737, "named": 1199, "thumb": 1}[CLIP]
 ASSETS = Path(__file__).resolve().parent / "assets"
 rng = random.Random(11)
 nrng = np.random.default_rng(11)
@@ -2132,12 +2132,13 @@ else:
             return [(round(f0 + (f1 - f0) * k / (n - 1)),
                      (cx + r * math.cos(math.radians(a0 + (a1 - a0) * k / (n - 1))), cy + r * math.sin(math.radians(a0 + (a1 - a0) * k / (n - 1))), z),
                      (cx, cy, tz)) for k in range(n)]
-        keys = [(1, (-170, -400, 270), (110, -20, pz)), (122, (-95, -330, 215), (120, -10, pz))]  # the whole city, slowly
-        keys += orbit(0, 2, 78, 40, -40.0, -22.0, pz + 7, 150, 204)  # temple pyramid ("temple pyramids" at 158)
-        keys += [(224, (48, 34, 30), (300, 34, pz + 2)), (290, (150, 30, 28), (360, 34, pz + 2))]  # glide along the causeway between the plazas
-        keys += [(316, (96, -178, 46), (bx, by, pz - 2)), (362, (106, -158, 40), (bx + 2, by + 6, pz - 2))]  # ballcourt: push along the alley
-        keys += [(394, (-36, -186, 58), (dx, dy + 20, pz - 6)), (446, (-46, -190, 55), (dx - 6, dy + 22, pz - 6))]  # reservoir behind the dam
-        keys += orbit(ex, ey, 125, 82, -128.0, -92.0, pz + 2, 488, 656, n=4)  # E-group: west pyramid facing the long east platform
+        # clip-local frames (VO v6b, 737 frames); each structure is held nearly still for 2 s or more
+        keys = [(1, (-170, -400, 270), (110, -20, pz)), (148, (-95, -330, 215), (120, -10, pz))]  # the whole city, slowly
+        keys += orbit(0, 2, 78, 40, -40.0, -26.0, pz + 7, 172, 242)  # temple pyramid ("temple pyramids" ~172)
+        keys += [(264, (48, 34, 30), (300, 34, pz + 2)), (326, (140, 31, 28), (360, 34, pz + 2))]  # the causeway between the plazas
+        keys += [(350, (96, -178, 46), (bx, by, pz - 2)), (390, (102, -168, 43), (bx + 1, by + 3, pz - 2))]  # ballcourt ("a ballcourt" ~335)
+        keys += [(406, (-72, -150, 34), (dx - 8, dy + 34, pz - 6)), (516, (-80, -152, 32), (dx - 12, dy + 36, pz - 6))]  # reservoir behind the dam (~398)
+        keys += orbit(ex, ey, 125, 82, -128.0, -96.0, pz + 2, 546, 702, n=4)  # E-group: west pyramid facing the long east platform
         keys += [(LEN, (180, -330, 250), (150, -40, pz))]  # ease up and wider, toward the named clip's orbit
         return keys
 
