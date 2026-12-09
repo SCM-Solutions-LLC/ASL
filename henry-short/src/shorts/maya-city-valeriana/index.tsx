@@ -44,8 +44,8 @@ const F = {
   scan: at("scan"), // "In the scan, they could make out all the hallmarks"
   temple: at("temple"),
   plazas: at("plazas", 1),
-  ballcourt: at("ballcourt", 1),
-  reservoir: at("reservoir"),
+  ballcourt: at("ballcourt", 1) + 8, // the aligner runs about half a second early here
+  reservoir: at("reservoir") + 10,
   looks: at("looks") - 16, // "And what looks like"
   y150: at("150"),
   they: at("they", 2), // "They named it"
@@ -275,8 +275,8 @@ const Features: React.FC = () => {
       <Era from={a} to={F.they - X + 8} text="HOW IT MAY HAVE LOOKED" />
       <HighlightTag from={F.temple} to={F.plazas - 4} x={W * 0.5} y={ty} text="TEMPLE PYRAMID" />
       <HighlightTag from={F.plazas} to={F.ballcourt - 6} x={W * 0.5} y={ty} text="PLAZAS AND CAUSEWAY" />
-      <HighlightTag from={F.ballcourt} to={F.ballcourt + 86} x={W * 0.5} y={ty} text="BALLCOURT" />
-      <HighlightTag from={F.ballcourt + 90} to={F.looks + 8} x={W * 0.5} y={ty} text="DAM: A RESERVOIR" />
+      <HighlightTag from={F.ballcourt} to={F.reservoir - 6} x={W * 0.5} y={ty} text="BALLCOURT" />
+      <HighlightTag from={F.reservoir} to={F.looks - 4} x={W * 0.5} y={ty} text="DAM: A RESERVOIR" />
       <HighlightTag from={F.looks + 14} to={F.they - 4} x={W * 0.5} y={ty} text="EARLY-STYLE BUILDINGS?" />
     </>
   );
@@ -297,7 +297,7 @@ const Named: React.FC = () => {
       <Era from={a} to={F.wild + 10} text="HOW IT MAY HAVE LOOKED" />
       <HighlightTag from={F.they + 10} to={F.wild - X} x={W * 0.5} y={H * (v ? 0.5 : 0.55)} text="VALERIANA" />
       <Era from={F.wild + 30} to={F.why} text="TODAY" />
-      <HighlightTag from={F.highway + 10} to={F.why - 10} x={W * 0.5} y={H * (v ? 0.62 : 0.7)} text="THE HIGHWAY" />
+      <HighlightTag from={F.highway + 10} to={F.highway + 150} x={W * 0.5} y={H * (v ? 0.62 : 0.7)} text="THE HIGHWAY" />
       <AskCard />
     </>
   );
