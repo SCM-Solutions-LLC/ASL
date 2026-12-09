@@ -1527,6 +1527,8 @@ else:
     M_THATCH = scan_mat("thatch", "thatch_roof_angled", 1.6, (1.6, 1.3, 0.85), 1.2, dirt=0.25)
     M_WOOD = scan_mat("wood", "bark_brown_01", 0.8, (0.7, 0.6, 0.5), 0.8, dirt=0.2)
     M_DARK = pbr("doorway", (0.02, 0.018, 0.015), 0.9)
+    # red paint on thin overlays (dados, door frames): no edge-wear term, whose inside-AO reads an overlay as all edge
+    M_DADO = scan_mat("red_dado", "white_stucco", 3.0, (0.8, 0.7, 0.6), 0.45, red=("red_plaster_weathered", 0.9), dirt=0.9)
     # court floors: warmer, darker plaster with worn patches, drainage stains and a few cracks, so it never blows out
     M_COURT = scan_mat("court_floor", "white_stucco", 3.0, (0.6, 0.52, 0.41), 0.45, dirt=1.6)
     cnt = M_COURT.node_tree
@@ -1860,14 +1862,18 @@ else:
                 for s0, s1 in segs:  # the range (split by a passage above the stairway)
                     lc, ln_ = (s0 + s1) / 2, s1 - s0
                     bx_, by_ = P(lc, 0)
-                    mb.box(bx_, by_, zb, ln_, bw, 4.2, mi=4, ang=a_)  # red-painted walls
-                    mb.box(bx_, by_, zb + 4.2, ln_ + 0.4, bw + 0.4, 0.4, mi=0, ang=a_)  # cornice
-                    mb.box(bx_, by_, zb + 4.6, ln_ + 0.1, bw + 0.1, 0.25, mi=0, ang=a_)  # flat plaster roof
+                    mb.box(bx_, by_, zb, ln_, bw, 2.7, mi=0, ang=a_)  # stucco walls
+                    mb.box(bx_, by_, zb, ln_ + 0.04, bw + 0.04, 0.85, mi=7, ang=a_)  # worn red dado
+                    mb.box(bx_, by_, zb + 2.7, ln_ + 0.4, bw + 0.4, 0.3, mi=0, ang=a_)  # medial moulding
+                    mb.frustum(bx_, by_, zb + 3.0, ln_ + 0.1, bw + 0.1, zb + 3.9, ln_ - 0.5, bw - 0.7, mi=0, ang=a_)  # sloping upper zone
+                    mb.box(bx_, by_, zb + 3.9, ln_ + 0.2, bw + 0.2, 0.3, mi=0, ang=a_)  # cornice
+                    mb.box(bx_, by_, zb + 4.2, ln_ - 0.2, bw - 0.4, 0.12, mi=6, ang=a_)  # weathered roof plaster
                     nd = max(1, int(ln_ / 7.0))
-                    for k in range(nd):  # doorways, one every ~7 m, to the court and to the outside
+                    for k in range(nd):  # tall doorways from the floor, framed in red, one every ~7 m, both faces
                         lu = s0 + (k + 0.5) * ln_ / nd
                         for side in (1, -1):
-                            mb.box(*P(lu, side * (bw / 2 + 0.02)), zb, 1.3, 0.08, 2.5, mi=3, ang=a_)
+                            mb.box(*P(lu, side * (bw / 2 + 0.01)), zb, 2.0, 0.06, 2.5, mi=7, ang=a_)
+                            mb.box(*P(lu, side * (bw / 2 + 0.03)), zb, 1.4, 0.08, 2.2, mi=3, ang=a_)
                 if outer:  # broad stairway up the outer face, from the ground to the range
                     z_g = zq - 1.6
                     n_ = 12
@@ -1875,7 +1881,7 @@ else:
                         t_ = (k + 1) / n_
                         dl = W_ / 2 + 7.0 * (1 - t_) + 0.5
                         mb.box(*P(0, -dl / 2 - 0.1), z_g, 12.0, dl, (zb - z_g) * t_, ang=a_)
-        BUILDINGS.append(mb.obj("court", MATS + [M_COURT], bevel=0.03))
+        BUILDINGS.append(mb.obj("court", MATS + [M_COURT, M_DADO], bevel=0.03))
         # The central temple, on the mound at the head of the plaza north of the ballcourt, its stair to the plaza.
         BUILDINGS.append(stepped_pyramid("temple", 890, 340, 28.0, 9.0, 16.0, 5, stairs=("s",)))
         x, y = px2w(890, 340)
@@ -2235,7 +2241,7 @@ else:
                      (cx + r * math.cos(math.radians(a0 + (a1 - a0) * k / (n - 1))), cy + r * math.sin(math.radians(a0 + (a1 - a0) * k / (n - 1))), z),
                      (cx, cy, tz)) for k in range(n)]
         # clip-local frames (VO v6b, 737 frames); each structure is held nearly still for 2 s or more
-        keys = [(1, (5, -128, 88), (105, 14, pz + 4)), (148, (-75, -300, 200), (120, -10, pz))]  # from the reveal's last pose, easing out over the whole city
+        keys = [(1, (-35, -85, 58), (110, 14, pz + 2)), (148, (-75, -300, 200), (120, -10, pz))]  # from the reveal's last pose, easing out over the whole city
         (tx, ty), (wx, wy), (qx, qy) = px2w(890, 340), px2w(394, 290), px2w(662, 383)
         keys += orbit(tx, ty, 68, 40, -150.0, -125.0, pz + 8, 172, 242)  # central temple, from the south-west ("temple pyramids" ~172)
         keys += [(264, (40, -95, 62), (wx, wy, pz)), (308, (-5, -85, 56), (qx, qy, pz))]  # from the west compound along the causeway to the big one
@@ -2670,8 +2676,11 @@ else:
             setattr(dso, vis, False)  # seen by the camera only; lights nothing
         cam_keys([(1, (-200, -300, 620), (40, -40, 0)), (204, (-100, -300, 520), (100, -40, 0)),
                   (276, (-170, -250, 210), (70, -10, pz)), (330, (-60, -205, 150), (85, 5, pz)),
-                  (LEN, (5, -128, 88), (105, 14, pz + 4))])  # oblique and descending; ends on the central temple, big compound lower left
+                  (LEN, (-35, -85, 58), (110, 14, pz + 2))])  # oblique and descending; ends on the central temple, big compound lower left
         cam_data.lens = 30
+        for f, val in [(330, 30.0), (LEN, 42.0)]:  # a slow zoom in at the end brings the temple up without leaving the compound
+            cam_data.lens = val
+            cam_data.keyframe_insert("lens", frame=f)
     elif CLIP == "city":
         world_and_light(sun_az=135, sun_el=24, haze=0.00008, energy=8.5, color=(1.0, 0.84, 0.64), sky_cols=((1.0, 0.86, 0.7), (0.34, 0.5, 0.82)), haze_col=(1.0, 0.9, 0.78), cloud_sky="evening_road_01_puresky_4k.hdr")
         for f, q, tg in eased_path(city_keys(pz)):
@@ -2680,7 +2689,9 @@ else:
             cam_data.dof.keyframe_insert("focus_distance", frame=f)
         cam_data.dof.use_dof = True
         cam_data.dof.aperture_fstop = 8.0
-        cam_data.lens = 28
+        for f, val in [(1, 42.0), (148, 28.0)]:  # opens on the reveal's last frame (42 mm), easing back to 28 mm
+            cam_data.lens = val
+            cam_data.keyframe_insert("lens", frame=f)
     elif CLIP == "named":
         world_and_light(sun_az=245, sun_el=9, haze=0.00006, energy=8.0, color=(1.0, 0.6, 0.32), sky_cols=((1.0, 0.68, 0.42), (0.36, 0.48, 0.76)), haze_col=(1.0, 0.82, 0.62), cloud_sky="evening_road_01_puresky_4k.hdr")
         keys = []
