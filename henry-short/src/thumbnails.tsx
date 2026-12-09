@@ -358,48 +358,41 @@ const VoyagerCover: React.FC = () => {
   );
 };
 
-// Maya city (Valeriana), revision 4 hook: they mapped a city none of them had set foot in, and how
-// is held back. The picture is the paper's real lidar of the site core (Auld-Thomas et al. 2024,
-// Figure 4, CC BY 4.0, credited in every caption), tilted like the fly-over in the short. The crop
-// leaves out the figure's "Limit of lidar survey" band, so the cover does not name the method.
-const MAYA_CORE = staticFile("img/maya-city-valeriana/fig4-core-clean.jpg"); // fig4 cropped, labels removed
-const CORE = { w: 1900, h: 1250 };
-const PYRAMID = { x: 648, y: 378 }; // the large pyramid on the core's main plaza, pixels of the crop
-const MayaPlane: React.FC<{ width: number; left: number; top: number; tilt: number }> = ({ width, left, top, tilt }) => {
-  const k = width / CORE.w;
-  return (
-    <div style={{ position: "absolute", inset: 0, perspective: 2400, perspectiveOrigin: "50% 20%" }}>
-      <div style={{ position: "absolute", left, top, width, height: CORE.h * k, overflow: "hidden", transform: `rotateX(${tilt}deg)`, transformOrigin: "50% 0%", maskImage: "linear-gradient(180deg, transparent 0%, black 14%, black 100%)", WebkitMaskImage: "linear-gradient(180deg, transparent 0%, black 14%, black 100%)" }}>
-        <Img src={MAYA_CORE} style={{ position: "absolute", width, left: 0, top: 0, filter: "contrast(1.18) saturate(1.15) brightness(1.04)" }} />
-        <div style={{ position: "absolute", left: PYRAMID.x * k, top: PYRAMID.y * k, width: 0, height: 0 }}>
-          <div style={{ position: "absolute", left: -150 * k, top: -150 * k, width: 300 * k, height: 300 * k, borderRadius: "50%", border: `${16 * k}px solid #F9D23C`, boxShadow: "0 0 30px rgba(0,0,0,0.5)" }} />
-        </div>
-      </div>
-    </div>
-  );
-};
+// Maya city (Valeriana), revision 5 hook: they mapped a city none of them had set foot in, and how
+// is held back. The picture is the short's Blender reconstruction of the city in its day (built on
+// the paper's Figure 4 plan; disclosed in the description). Labelled with when it shows, per the
+// brand rule for pictures from another time; no "3D illustration" label (owner, Dec 7).
+const MAYA_V = staticFile("3d/maya-thumb-v.png"); // 2160x3840
+const MAYA_H = staticFile("3d/maya-thumb-h.png"); // 2560x1440
+const MayaTag: React.FC<{ top: number; left?: number; size: number }> = ({ top, left, size }) => (
+  <div style={{ position: "absolute", top, ...(left === undefined ? { width: "100%", display: "flex", justifyContent: "center" } : { left }) }}>
+    <div style={{ background: "rgba(10,10,10,0.72)", color: "#fff", fontFamily: CAPTION, fontWeight: 800, fontSize: size, letterSpacing: "0.08em", padding: "6px 22px", borderRadius: 12, whiteSpace: "nowrap" }}>HOW IT MAY HAVE LOOKED</div>
+  </div>
+);
 const MayaCover: React.FC = () => (
-  <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 30%, #1d3326 0%, #0c1510 70%)", overflow: "hidden" }}>
-    <MayaPlane width={2300} left={-250} top={420} tilt={30} />
-    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,14,10,1) 0%, rgba(8,14,10,0.9) 22%, rgba(8,14,10,0.5) 30%, rgba(0,0,0,0) 38%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.85) 86%)" }} />
-    <div style={{ ...word(118), top: 300, whiteSpace: "nowrap" }}>THEY MAPPED</div>
-    <div style={{ ...word(118, GOLD), top: 425, whiteSpace: "nowrap" }}>A LOST CITY…</div>
-    <div style={{ ...word(84), top: 1330, whiteSpace: "nowrap" }}>NONE OF THEM HAD</div>
-    <div style={{ ...word(84, GOLD), top: 1425, whiteSpace: "nowrap" }}>SET FOOT IN IT</div>
-    <div style={{ position: "absolute", top: 1545, width: "100%", display: "flex", justifyContent: "center" }}>
+  <AbsoluteFill style={{ background: "#0c1510", overflow: "hidden" }}>
+    <Img src={MAYA_V} style={{ position: "absolute", width: 1080, height: 1920, left: 0, top: 0, filter: "contrast(1.08) saturate(1.1)" }} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,14,10,0.85) 0%, rgba(8,14,10,0.55) 22%, rgba(0,0,0,0) 34%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.8) 80%, rgba(0,0,0,0.9) 100%)" }} />
+    <div style={{ ...word(118), top: 250, whiteSpace: "nowrap" }}>THEY MAPPED</div>
+    <div style={{ ...word(118, GOLD), top: 375, whiteSpace: "nowrap" }}>A LOST CITY…</div>
+    <MayaTag top={530} size={34} />
+    <div style={{ ...word(84), top: 1400, whiteSpace: "nowrap" }}>NONE OF THEM HAD</div>
+    <div style={{ ...word(84, GOLD), top: 1495, whiteSpace: "nowrap" }}>SET FOOT IN IT</div>
+    <div style={{ position: "absolute", top: 1615, width: "100%", display: "flex", justifyContent: "center" }}>
       <div style={{ background: "#F9D23C", color: "#121212", fontFamily: CAPTION, fontWeight: 900, fontSize: 64, padding: "8px 34px", borderRadius: 18, boxShadow: "0 14px 40px rgba(0,0,0,0.6)" }}>SO HOW?</div>
     </div>
   </AbsoluteFill>
 );
 const MayaCoverWide: React.FC = () => (
-  <AbsoluteFill style={{ background: "radial-gradient(ellipse at 70% 30%, #1d3326 0%, #0c1510 70%)", overflow: "hidden" }}>
-    <MayaPlane width={1400} left={390} top={40} tilt={36} />
-    <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(6,10,8,0.95) 0%, rgba(6,10,8,0.75) 42%, rgba(0,0,0,0.05) 72%)" }} />
+  <AbsoluteFill style={{ background: "#0c1510", overflow: "hidden" }}>
+    <Img src={MAYA_H} style={{ position: "absolute", width: 1600, height: 900, left: 330, top: -140, filter: "contrast(1.08) saturate(1.1)", maskImage: "linear-gradient(90deg, transparent 0%, black 25%)", WebkitMaskImage: "linear-gradient(90deg, transparent 0%, black 25%)" }} />
+    <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(6,10,8,1) 0%, rgba(6,10,8,0.92) 18%, rgba(6,10,8,0.6) 40%, rgba(0,0,0,0) 58%)" }} />
     <div style={{ ...word(82), top: 110, left: 60, textAlign: "left", whiteSpace: "nowrap" }}>THEY MAPPED</div>
     <div style={{ ...word(82, GOLD), top: 200, left: 60, textAlign: "left", whiteSpace: "nowrap" }}>A LOST CITY…</div>
     <div style={{ ...word(60), top: 360, left: 60, textAlign: "left", whiteSpace: "nowrap" }}>NONE OF THEM HAD</div>
     <div style={{ ...word(60, GOLD), top: 430, left: 60, textAlign: "left", whiteSpace: "nowrap" }}>SET FOOT IN IT</div>
     <div style={{ position: "absolute", top: 530, left: 60, background: "#F9D23C", color: "#121212", fontFamily: CAPTION, fontWeight: 900, fontSize: 52, padding: "6px 28px", borderRadius: 16, boxShadow: "0 14px 40px rgba(0,0,0,0.6)" }}>SO HOW?</div>
+    <MayaTag top={655} left={60} size={24} />
   </AbsoluteFill>
 );
 
