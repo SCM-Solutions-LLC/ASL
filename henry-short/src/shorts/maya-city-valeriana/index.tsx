@@ -41,12 +41,14 @@ const F = {
   sixteen: at("sixteen"),
   he: at("he"),
   under: at("under", 1),
+  scan: at("scan"), // "In the scan, they could make out all the hallmarks"
   temple: at("temple"),
+  plazas: at("plazas", 1),
   ballcourt: at("ballcourt", 1),
   reservoir: at("reservoir"),
   looks: at("looks") - 16, // "And what looks like"
   y150: at("150"),
-  they: at("they", 1),
+  they: at("they", 2), // "They named it"
   wild: at("wilderness") - 50, // "And it wasn't deep in the wilderness"
   highway: at("highway"),
   why: at("would"), // "So would scientists go?"
@@ -230,7 +232,7 @@ const Data: React.FC = () => {
   return (
     <>
       <Render name="reveal" a={a} />
-      <Light a={a} b={F.temple} warm={0.1} />
+      <Light a={a} b={F.scan} warm={0.1} />
       <div style={{ position: "absolute", left: v ? 60 : W * 0.12, top: v ? H * 0.5 : H * 0.6, opacity: plate, translate: `0px ${(1 - plate) * 16}px` }}>
         <div style={{ fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 62 : 44, color: COLOR.white, textTransform: "uppercase", textShadow: `0 3px 14px ${COLOR.labelShadow}` }}>Luke Auld-Thomas</div>
         <div style={{ display: "inline-block", marginTop: 10, padding: "6px 16px", background: COLOR.highlight, color: COLOR.ink, fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 36 : 26 }}>PhD student, Tulane University (2024)</div>
@@ -241,7 +243,7 @@ const Data: React.FC = () => {
         </div>
       </div>
       <HighlightTag from={F.he + 10} to={F.under + 30} x={W * 0.5} y={H * (v ? 0.66 : 0.8)} text="THE REAL LASER SCAN" />
-      <Era from={F.under + 40} to={F.temple} text="HOW IT MAY HAVE LOOKED" />
+      <Era from={F.under + 40} to={F.scan} text="HOW IT MAY HAVE LOOKED" />
     </>
   );
 };
@@ -264,17 +266,18 @@ const Era: React.FC<{ from: number; to: number; text: string }> = ({ from, to, t
 
 const Features: React.FC = () => {
   const { W, H, v } = useP();
-  const a = F.temple - X;
+  const a = F.scan - X;
   const ty = H * (v ? 0.68 : 0.72);
   return (
     <>
       <Render name="city" a={a} />
       <Light a={a} b={F.they} warm={0.14} />
       <Era from={a} to={F.they - X + 8} text="HOW IT MAY HAVE LOOKED" />
-      <HighlightTag from={F.temple + 2} to={F.ballcourt - 6} x={W * 0.5} y={ty} text="TEMPLE PYRAMID" />
-      <HighlightTag from={F.ballcourt} to={F.reservoir - 6} x={W * 0.5} y={ty} text="BALLCOURT" />
-      <HighlightTag from={F.reservoir} to={F.looks - 4} x={W * 0.5} y={ty} text="DAM: A RESERVOIR" />
-      <HighlightTag from={F.looks + 12} to={F.they - 4} x={W * 0.5} y={ty} text="PROBABLE E-GROUP" />
+      <HighlightTag from={F.temple} to={F.plazas - 4} x={W * 0.5} y={ty} text="TEMPLE PYRAMID" />
+      <HighlightTag from={F.plazas} to={F.ballcourt - 6} x={W * 0.5} y={ty} text="PLAZAS AND CAUSEWAY" />
+      <HighlightTag from={F.ballcourt} to={F.ballcourt + 86} x={W * 0.5} y={ty} text="BALLCOURT" />
+      <HighlightTag from={F.ballcourt + 90} to={F.looks + 8} x={W * 0.5} y={ty} text="DAM: A RESERVOIR" />
+      <HighlightTag from={F.looks + 14} to={F.they - 4} x={W * 0.5} y={ty} text="EARLY-STYLE BUILDINGS?" />
     </>
   );
 };
@@ -341,8 +344,8 @@ const Ui: React.FC = () => (
     <Shot a={F.lies - X} b={F.y2013 - X}><Globe /></Shot>
     <Shot a={F.y2013 - X} b={F.but - X}><Flight /></Shot>
     <Shot a={F.but - X} b={F.later - X}><Through /></Shot>
-    <Shot a={F.later - X} b={F.temple - X}><Data /></Shot>
-    <Shot a={F.temple - X} b={F.they - X}><Features /></Shot>
+    <Shot a={F.later - X} b={F.scan - X}><Data /></Shot>
+    <Shot a={F.scan - X} b={F.they - X}><Features /></Shot>
     <Shot a={F.they - X} b={F.end + 30}><Named /></Shot>
 
     <HeadlineBox line1="A lost Maya city" line2="unknown to science" from={0} to={F.photo} />
@@ -355,11 +358,11 @@ const Ui: React.FC = () => (
     <HeadlineBox line1="Through gaps" line2="in the leaves" from={F.but - X} to={F.later - X} />
     <HeadlineBox line1="Later," line2="a PhD student" from={F.later - X} to={F.page - 8} />
     <HeadlineBox line1="Around page 16" line2="of a Google search" from={F.page - 8} to={F.he} />
-    <HeadlineBox line1="Under the trees:" line2="an unknown city" from={F.he} to={F.temple - X} />
-    <HeadlineBox line1="A Maya capital's" line2="hallmarks" from={F.temple - X} to={F.looks} />
+    <HeadlineBox line1="Under the trees:" line2="an unknown city" from={F.he} to={F.scan - X} />
+    <HeadlineBox line1="A Maya capital's" line2="hallmarks" from={F.scan - X} to={F.looks} />
     <HeadlineBox line1="Founded" line2="before AD 150?" from={F.looks} to={F.they - X} />
     <HeadlineBox line1="They named it" line2="Valeriana" from={F.they - X} to={F.wild - X} />
-    <HeadlineBox line1="Right by" line2="the highway" from={F.wild - X} to={F.why - X} />
+    <HeadlineBox line1="About 3 km from" line2="the highway" from={F.wild - X} to={F.why - X} />
     <HeadlineBox line1="2024: a visit" line2="was planned" from={F.why - X} to={F.ask - X} />
     <HeadlineBox line1="How many more" line2="are hiding?" from={F.ask - X} to={F.voEnd + 4} />
     <FollowCard from={F.voEnd + 8} />
