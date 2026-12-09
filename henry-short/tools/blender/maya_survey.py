@@ -1065,7 +1065,9 @@ if CLIP == "flight":
 
     # Camera: low behind the plane, rising to a chase; from 6.7 s up and back to the wide view of the swath.
     F_WIDE0, F_WIDE1 = 201, 395
-    wide_from, wide_to = Vector((-300, -120, 330)), Vector((40, 420, -10))  # from the side, so the beam reads vertical
+    # low and to the side, looking along the track toward the sun: the beam reads vertical and lands under the plane,
+    # and the strip runs back out of frame to where the scan began
+    wide_from, wide_to = Vector((-330, -170, 35)), Vector((10, 5, -55))  # relative to the plane
     for f in range(1, LEN + 1):
         P = plane_pos(f)
         t = (f - 1) / FPS
@@ -1074,8 +1076,8 @@ if CLIP == "flight":
         frm = P + Vector((lerp(30, 20, rise), -back + V * 0.35 * t * (1 - rise), lerp(-12, 22, rise)))
         to = P + Vector((0, lerp(60, 30, rise), lerp(-75, -38, rise)))
         w = smooth((f - F_WIDE0) / (F_WIDE1 - F_WIDE0))
-        drift = Vector((0, 0.8 * max(0, f - F_WIDE1), 0))
-        key_cam(cam, f, frm.lerp(wide_from + drift, w), to.lerp(wide_to + drift, w))
+        Pf = Vector((0.0, P.y, ZP))  # follow the plane along the track (not its small wobbles)
+        key_cam(cam, f, frm.lerp(Pf + wide_from, w), to.lerp(Pf + wide_to, w))
 
 # ================================================================= through
 elif CLIP == "through":
