@@ -343,8 +343,8 @@ const Elsewhere: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
   const a = F.also - X;
-  const tK = inOut(ramp(f, F.same - 2, F.khmer - 4));
-  const tB = inOut(ramp(f, F.up - 34, F.up - 2));
+  const tK = inOut(ramp(f, F.same - 2, F.same + 30));
+  const tB = inOut(ramp(f, F.up - 30, F.up - 2));
   // Always turning east: Mexico to Cambodia, then on round to South America.
   const lon = PLACES.maya[0] + (PLACES.khmer[0] - PLACES.maya[0]) * tK + (PLACES.mojos[0] + 360 - PLACES.khmer[0]) * tB;
   const lat = lerp(lerp(PLACES.maya[1], PLACES.khmer[1], tK), PLACES.mojos[1], tB);
@@ -352,7 +352,7 @@ const Elsewhere: React.FC = () => {
   const cx = W / 2;
   const cy = v ? H * 0.56 : H * 0.55;
   const hi = tB > 0.5 ? "Bolivia" : tK > 0.5 ? "Cambodia" : "Mexico";
-  const hiO = tB > 0.5 ? ramp(f, F.up - 8, F.up + 4) : tK > 0.5 ? ramp(f, F.khmer - 8, F.khmer + 4) * (1 - ramp(f, F.up - 40, F.up - 30)) : 1 - ramp(f, F.same - 6, F.same + 4);
+  const hiO = tB > 0.5 ? ramp(f, F.up - 8, F.up + 4) : tK > 0.5 ? ramp(f, F.same + 24, F.same + 36) * (1 - ramp(f, F.up - 36, F.up - 28)) : 1 - ramp(f, F.same - 6, F.same + 4);
   const dx = v ? W * 0.17 : W * 0.1;
   const dy = v ? H * 0.11 : H * 0.13;
   return (
@@ -362,7 +362,7 @@ const Elsewhere: React.FC = () => {
         <Earth id="vel" cx={cx} cy={cy} r={r} lon={lon} lat={lat} hi={hi} hiO={hiO} />
       </svg>
       <Leader from={a} to={F.same - 8} x1={cx} y1={cy} x2={cx + dx} y2={cy + dy} label="Valeriana" sub="Mexico" />
-      <Leader from={F.khmer - 4} to={F.up - 38} x1={cx} y1={cy} x2={cx - dx} y2={cy + dy} label="Phnom Kulen" sub="Cambodia" />
+      <Leader from={F.same + 30} to={F.up - 34} x1={cx} y1={cy} x2={cx - dx} y2={cy + dy} label="Phnom Kulen" sub="Cambodia" />
       <Leader from={F.up - 2} x1={cx} y1={cy} x2={cx + dx} y2={cy + dy} label="Llanos de Mojos" sub="Bolivia" />
     </>
   );
@@ -474,8 +474,8 @@ const Ui: React.FC = () => (
     <HeadlineBox line1="Buildings right" line2="beside the highway" from={F.highway} to={F.farm} />
     <HeadlineBox line1="People farm" line2="among the ruins" from={F.farm} to={F.why - X} />
     <HeadlineBox line1="2024: a visit" line2="was planned" from={F.why - X} to={F.also - X} />
-    <HeadlineBox line1="Not only" line2="the Maya" from={F.also - X} to={F.khmer - 4} />
-    <HeadlineBox line1="Cambodia: an early" line2="Khmer capital" from={F.khmer - 4} to={F.up - 2} />
+    <HeadlineBox line1="Not only" line2="the Maya" from={F.also - X} to={F.same + 30} />
+    <HeadlineBox line1="Cambodia: an early" line2="Khmer capital" from={F.same + 30} to={F.up - 2} />
     <HeadlineBox line1="Amazon: pyramids" line2="up to 22 m tall" from={F.up - 2} to={F.ask - X} />
     <HeadlineBox line1="How many more" line2="are hiding?" from={F.ask - X} to={F.voEnd + 4} />
     <FollowCard from={F.voEnd + 8} />

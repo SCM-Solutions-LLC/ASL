@@ -23,6 +23,8 @@ Not approved, not uploaded. Nothing in this branch posts anywhere (GUARDRAILS F1
 - **Fact-check (A7), revision 6:** gate passes, 77 of 77 claims confirmed on the sixth pass (`factcheck/maya-city-valeriana.json`). The fifth pass failed only the highway distance: "roughly three kilometres" was a single figure the paper's map cannot give, because the road runs off its edge (2.6 to 3.0 km depending on its course). That one sentence was re-recorded as "within about three kilometres of" and spliced into the same span; the tracker now ends on "within about 3 km" and the headlines over that stretch follow the picture ("Not deep in / the wilderness", "Buildings right / beside the highway", "People farm / among the ruins"). BBC, Tulane and INAH pages are blocked from the cloud, so their sentences were confirmed word for word on Saawan's Mac. No published estimate exists of how many Maya cities remain unfound, so none is given. The BBC's "15 minutes hike from a major road" is not used; the paper's own map is. The "known photo" headline carries its date ("2024: not one / known photo").
 - **Voice:** same Qwen3 clone, re-recorded with the tease line; two short holds added so each structure is on screen as it is named.
 
+**Revision 7 (Dec 10, Saawan's notes on v6):** the highway sentence had a doubled, alien-sounding voice (my splice had sped it up 3% with a tool that smears speech); it is now laid in at natural speed. The farming quote ended on a rising pitch like a question; a new take that falls is used, with a pause before "So would scientists go?". New line before the closing question, at Saawan's request (where else the method has found things): "And it isn't only the Maya. The same kind of scan has mapped one of the Khmer Empire's first capitals in Cambodia, and pyramids up to twenty-two metres tall in the Bolivian Amazon." (Chevance et al. 2019, Antiquity; Prümers et al. 2022, Nature; both open access), shown on a turning globe. Length is now 2:15.
+
 ## Title
 
 Scientists Mapped a Lost Maya City They Had Never Set Foot In
@@ -40,7 +42,7 @@ In the drafts folder:
 4. The real laser scan (the paper's Figure 4 relief, "THE REAL LASER SCAN"), then the city rises from it: "HOW IT MAY HAVE LOOKED".
 5. The city in its day, one structure at a time: "TEMPLE PYRAMID", "PLAZAS AND CAUSEWAY", "BALLCOURT", "DAM: A RESERVOIR", "EARLY-STYLE BUILDINGS?".
 6. "VALERIANA"; it dissolves to "TODAY": a flight across the forest with a distance counter running from "CITY CENTRE" to "HIGHWAY" (ending on "within about 3 km"), then "THE HIGHWAY", mounds beside the road, farm clearings.
-7. Rise over the forest: "2024: a visit / was planned" with a name plate for INAH, Mexico's heritage institute; glowing outlines of imagined cities light up one by one; closing question card; follow card (not voiced).
+7. Rise over the forest: "2024: a visit / was planned" with a name plate for INAH, Mexico's heritage institute; glowing outlines of imagined cities light up one by one; the globe turns to "Phnom Kulen / Cambodia" and "Llanos de Mojos / Bolivia" ("Not only / the Maya"); back to the forest for the closing question card; follow card (not voiced).
 
 ## Captions
 
@@ -70,6 +72,8 @@ Sources:
 - Tulane University news, 29 Oct 2024 (his highway quote)
 - Fernandez-Diaz et al. 2014, Remote Sensing 6: 9951-10001
 - INAH Boletín 676 (2024): planned visit
+- Chevance et al. 2019, Antiquity 93(371): 1303-1321, doi:10.15184/aqy.2019.133 (Cambodia: an early Khmer capital mapped by laser scanning)
+- Prümers et al. 2022, Nature 606: 325-328, doi:10.1038/s41586-022-04780-4 (Bolivian Amazon: pyramids up to 22 m tall)
 All 3D scenes are illustrations made in Blender, not to scale (the aircraft, the visible laser, the point clouds and the opening pyramid outline included). The city in its day is a reconstruction of how it may have looked, laid out on the authors' lidar plan (Figure 4); the scan's 3D relief is computed from the published image's shading, not measured heights; the glowing city outlines at the end are imagined shapes, not real sites. The highway distance (within about 3 km of the city centre) is measured on the paper's Figure 3, where the road runs off the edge of the map. Textures and sky: Poly Haven (CC0). Synthetic narration.
 
 #maya #archaeology #shorts
