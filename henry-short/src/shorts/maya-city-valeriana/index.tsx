@@ -56,6 +56,10 @@ const F = {
   why: at("would"), // "So would scientists go?"
   inah: at("mexico's"), // "Mexico's heritage institute said its team was planning a visit"
   but2: at("but", 1), // "But Auld-Thomas said"
+  also: at("isn't") - 14, // "And it isn't only the Maya."
+  same: at("same"), // "The same kind of scan has mapped..."
+  khmer: at("khmer"),
+  up: at("up"), // "...and pyramids up to twenty-two metres tall in the Bolivian Amazon"
   ask: at("so", 3), // the closing question
   voEnd: edit.voEnd,
   end: edit.duration,
@@ -140,15 +144,15 @@ const Pager: React.FC<{ page: number; pop: number }> = ({ page, pop }) => {
 // return to today. The clips are 1080x1920 and start on the shot's first frame; the beats inside them were timed to this
 // cut's words (see the script's docstring). Landscape gets a blurred fill at the sides.
 type Clip = "hook" | "flight" | "through" | "reveal" | "city" | "named";
-const Render: React.FC<{ name: Clip; a: number }> = ({ name, a }) => {
+const Render: React.FC<{ name: Clip; a: number; skip?: number }> = ({ name, a, skip = 0 }) => {
   const { W, H, v } = useP();
   const src = staticFile(`3d/maya-${name}.mp4`);
   const w = v ? W : (H * 9) / 16;
   return (
     <Sequence from={a} layout="none">
       <AbsoluteFill style={{ background: "#0b120e", overflow: "hidden" }}>
-        {v ? null : <OffthreadVideo muted src={src} style={{ position: "absolute", left: 0, top: (H - W * (16 / 9)) / 2, width: W, height: W * (16 / 9), objectFit: "cover", filter: "blur(40px) brightness(0.45)" }} />}
-        <OffthreadVideo muted src={src} style={{ position: "absolute", left: (W - w) / 2, top: 0, width: w, height: H, objectFit: "cover" }} />
+        {v ? null : <OffthreadVideo muted src={src} trimBefore={skip} style={{ position: "absolute", left: 0, top: (H - W * (16 / 9)) / 2, width: W, height: W * (16 / 9), objectFit: "cover", filter: "blur(40px) brightness(0.45)" }} />}
+        <OffthreadVideo muted src={src} trimBefore={skip} style={{ position: "absolute", left: (W - w) / 2, top: 0, width: w, height: H, objectFit: "cover" }} />
       </AbsoluteFill>
     </Sequence>
   );
@@ -309,13 +313,61 @@ const Named: React.FC = () => {
       <Distance />
       <HighlightTag from={F.highway + 10} to={F.highway + 150} x={W * 0.5} y={H * (v ? 0.62 : 0.7)} text="THE HIGHWAY" />
       <Plate from={F.inah - 4} to={a + 712} name="INAH" sub="Mexico's heritage institute (2024)" />
-      <AskCard />
     </>
   );
 };
 
 // The forest crossing from the city's centre to the highway, measured out: a dot runs along a line
 // while the readout climbs to "within about 3 km" (script item 11: within about three kilometres, PAPER Figure 3).
+// The same clip picks up where the cut-away left it, for the closing question: endless forest with
+// the imagined outlines. NAMED_FRAMES is the clip's length; the resume point leaves enough to reach the end.
+const NAMED_FRAMES = 1199;
+const NamedEnd: React.FC = () => {
+  const a = F.ask - X;
+  const skip = Math.max(0, Math.min(F.also - (F.they - X), NAMED_FRAMES - (F.end - a) - 2));
+  return (
+    <>
+      <Render name="named" a={a} skip={skip} />
+      <Light a={a} b={F.end} warm={0.12} />
+      <AskCard />
+    </>
+  );
+};
+
+// ---------------------------------------------------------------- 6b. the same scan elsewhere: the globe turns to two more finds
+
+// Cambodia: Mahendraparvata on Phnom Kulen, about 13.6 N, 104.1 E (CHEVANCE Figure 1). Bolivia: the Casarabe
+// sites of the Llanos de Mojos, about 14.9 S, 64.6 W (PRUMERS Figure 1). Pins are at globe scale only.
+const PLACES = { maya: [-89.4, 18.9], khmer: [104.1, 13.6], mojos: [-64.6, -14.9] } as const;
+const Elsewhere: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, v } = useP();
+  const a = F.also - X;
+  const tK = inOut(ramp(f, F.same - 2, F.khmer - 4));
+  const tB = inOut(ramp(f, F.up - 34, F.up - 2));
+  // Always turning east: Mexico to Cambodia, then on round to South America.
+  const lon = PLACES.maya[0] + (PLACES.khmer[0] - PLACES.maya[0]) * tK + (PLACES.mojos[0] + 360 - PLACES.khmer[0]) * tB;
+  const lat = lerp(lerp(PLACES.maya[1], PLACES.khmer[1], tK), PLACES.mojos[1], tB);
+  const r = (v ? W * 0.6 : H * 0.42) * (1.18 - 0.1 * Math.sin(Math.PI * tK) - 0.1 * Math.sin(Math.PI * tB) + 0.04 * ramp(f, a, F.ask));
+  const cx = W / 2;
+  const cy = v ? H * 0.56 : H * 0.55;
+  const hi = tB > 0.5 ? "Bolivia" : tK > 0.5 ? "Cambodia" : "Mexico";
+  const hiO = tB > 0.5 ? ramp(f, F.up - 8, F.up + 4) : tK > 0.5 ? ramp(f, F.khmer - 8, F.khmer + 4) * (1 - ramp(f, F.up - 40, F.up - 30)) : 1 - ramp(f, F.same - 6, F.same + 4);
+  const dx = v ? W * 0.17 : W * 0.1;
+  const dy = v ? H * 0.11 : H * 0.13;
+  return (
+    <>
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse 70% 50% at 30% 20%, rgba(70,95,160,0.25), transparent 70%), ${COLOR.night}` }} />
+      <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+        <Earth id="vel" cx={cx} cy={cy} r={r} lon={lon} lat={lat} hi={hi} hiO={hiO} />
+      </svg>
+      <Leader from={a} to={F.same - 8} x1={cx} y1={cy} x2={cx + dx} y2={cy + dy} label="Valeriana" sub="Mexico" />
+      <Leader from={F.khmer - 4} to={F.up - 38} x1={cx} y1={cy} x2={cx - dx} y2={cy + dy} label="Phnom Kulen" sub="Cambodia" />
+      <Leader from={F.up - 2} x1={cx} y1={cy} x2={cx + dx} y2={cy + dy} label="Llanos de Mojos" sub="Bolivia" />
+    </>
+  );
+};
+
 const Distance: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
@@ -399,7 +451,9 @@ const Ui: React.FC = () => (
     <Shot a={F.but - X} b={F.later - X}><Through /></Shot>
     <Shot a={F.later - X} b={F.scan - X}><Data /></Shot>
     <Shot a={F.scan - X} b={F.they - X}><Features /></Shot>
-    <Shot a={F.they - X} b={F.end + 30}><Named /></Shot>
+    <Shot a={F.they - X} b={F.also - X}><Named /></Shot>
+    <Shot a={F.also - X} b={F.ask - X}><Elsewhere /></Shot>
+    <Shot a={F.ask - X} b={F.end + 30}><NamedEnd /></Shot>
 
     <HeadlineBox line1="A lost Maya city" line2="unknown to science" from={0} to={F.photo} />
     <HeadlineBox line1="2024: not one" line2="known photo" from={F.photo} to={F.yet} />
@@ -419,7 +473,10 @@ const Ui: React.FC = () => (
     <HeadlineBox line1="Not deep in" line2="the wilderness" from={F.wild - X} to={F.highway} />
     <HeadlineBox line1="Buildings right" line2="beside the highway" from={F.highway} to={F.farm} />
     <HeadlineBox line1="People farm" line2="among the ruins" from={F.farm} to={F.why - X} />
-    <HeadlineBox line1="2024: a visit" line2="was planned" from={F.why - X} to={F.ask - X} />
+    <HeadlineBox line1="2024: a visit" line2="was planned" from={F.why - X} to={F.also - X} />
+    <HeadlineBox line1="Not only" line2="the Maya" from={F.also - X} to={F.khmer - 4} />
+    <HeadlineBox line1="Cambodia: an early" line2="Khmer capital" from={F.khmer - 4} to={F.up - 2} />
+    <HeadlineBox line1="Amazon: pyramids" line2="up to 22 m tall" from={F.up - 2} to={F.ask - X} />
     <HeadlineBox line1="How many more" line2="are hiding?" from={F.ask - X} to={F.voEnd + 4} />
     <FollowCard from={F.voEnd + 8} />
   </AbsoluteFill>

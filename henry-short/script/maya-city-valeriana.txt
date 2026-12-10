@@ -12,6 +12,7 @@ In the scan, they could make out all the hallmarks of a Maya capital. There were
 They named it Valeriana.
 And it wasn't deep in the wilderness. Its centre lies within about three kilometres of the area's only highway, and ancient buildings sit right beside the road. In Auld-Thomas's words, it was "near a town where people have been actively farming among the ruins for years."
 So would scientists go? In 2024, Mexico's heritage institute said its team was planning a visit. But Auld-Thomas said that with lidar finding so many new Maya cities, there are "more of them than we can ever hope to study."
+And it isn't only the Maya. The same kind of scan has mapped one of the Khmer Empire's first capitals in Cambodia, and pyramids up to twenty-two metres tall in the Bolivian Amazon.
 So how many more cities are still hiding under the trees?
 ---
 SOURCES (for approval — every claim in the script, with the source behind it)
@@ -41,6 +42,15 @@ Sources, read 2026-12-07:
   29 Oct 2024, bbc.com/news/articles/crmznzkly3go (interview with
   Auld-Thomas; bbc.com blocks the cloud runner, so its sentences were
   confirmed word for word on the owner's machine).
+- CHEVANCE: Chevance, J.-B., Evans, D., Hofer, N., Sakhoeun, S. & Chhean, R.
+  2019. "Mahendraparvata: an early Angkor-period capital defined through
+  airborne laser scanning at Phnom Kulen". Antiquity 93(371): 1303–1321.
+  doi:10.15184/aqy.2019.133. Open access, CC BY 4.0. Read 2026-12-10
+  (cambridge.org).
+- PRUMERS: Prümers, H., Jaimes Betancourt, C., Iriarte, J., Robinson, M. &
+  Schaich, M. 2022. "Lidar reveals pre-Hispanic low-density urbanism in the
+  Bolivian Amazon". Nature 606: 325–328. doi:10.1038/s41586-022-04780-4. Open
+  access, CC BY 4.0. Read 2026-12-10 (nature.com).
 - GRAHAM: The Naked Scientists, "Lost Mayan city serendipitously discovered
   under jungle", 1 Nov 2024, interview transcript with Elizabeth Graham,
   emeritus professor of Mesoamerican archaeology, UCL.
@@ -205,6 +215,33 @@ counts and density comparison cut; one place name only, Campeche, Mexico).
    (checkers, 2026-12-08). Owner approved a line here 2026-12-08; reworded twice
    after the fact-check.
 
+12b. "And it isn't only the Maya. The same kind of scan has mapped one of the
+   Khmer Empire's first capitals in Cambodia, and pyramids up to twenty-two
+   metres tall in the Bolivian Amazon." (Added 2026-12-10 at the owner's
+   request: where else the method has found things.)
+   "The same kind of scan" = airborne laser scanning (lidar), the method of
+   items 5 and 6: CHEVANCE title and abstract ("airborne laser scanning");
+   PRUMERS title and abstract ("Here we present lidar data").
+   Cambodia: CHEVANCE abstract: "Inscriptional evidence suggests that the Phnom
+   Kulen plateau to the north-east of Angkor in Cambodia was the location of
+   Mahendraparvata—an early Angkorian capital city and one of the first
+   capitals of the Khmer Empire (ninth to fifteenth centuries AD). To date,
+   however, archaeological evidence has been limited to a scatter of small and
+   apparently isolated shrines. Here, the authors combine airborne laser
+   scanning with ground-based survey to define an extended urban network
+   dating from the ninth century AD, which they identify as Mahendraparvata."
+   "Mapped" = "define an extended urban network"; the scan was combined with
+   ground survey, and the short does not say the scan worked alone or that the
+   city was unknown (inscriptions named it).
+   Bolivia: PRUMERS abstract: "Here we present lidar data of sites belonging to
+   the Casarabe culture (around AD 500 to AD 1400) in the Llanos de Mojos
+   savannah–forest mosaic, southwest Amazonia, revealing the presence of two
+   remarkably large sites (147 ha and 315 ha)"; "The civic-ceremonial
+   architecture of these large settlement sites includes stepped platforms, on
+   top of which lie U-shaped structures, rectangular platform mounds and
+   conical pyramids (which are up to 22 m tall)." "Bolivian Amazon" is the
+   paper's own title.
+
 13. "So how many more cities are still hiding under the trees?"
    An open question (E2). PAPER: "It thus remains an open question whether
    those areas as yet unmapped by archaeologists hold further evidence of a
@@ -292,6 +329,15 @@ On screen only (A6), revision 6:
   word "near", headline "People farm / among the ruins" = item 11's TULANE
   quote ("people have been actively farming among the ruins for years"), over
   the farm plots in the forest.
+- Item 12b is shown on the globe (not a Blender picture): it turns from
+  "Valeriana / Mexico" east to "Phnom Kulen / Cambodia" (CHEVANCE: the Phnom
+  Kulen plateau, north-east of Angkor) and on to "Llanos de Mojos / Bolivia"
+  (PRUMERS: the Llanos de Mojos, Figure 1), each country lit as it is named.
+  Pins are placed at globe scale only (about 13.6 N 104.1 E, and about 14.9 S
+  64.6 W). Headlines "Not only / the Maya", "Cambodia: an early / Khmer
+  capital" (CHEVANCE: "an early Angkorian capital city and one of the first
+  capitals of the Khmer Empire") and "Amazon: pyramids / up to 22 m tall"
+  (PRUMERS: conical pyramids "up to 22 m tall", "southwest Amazonia"). After it, the forest clip resumes for the closing question.
 - Name plate "INAH / Mexico's heritage institute (2024)" = item 12: Instituto
   Nacional de Antropología e Historia, Boletín 676 (30 Oct 2024).
 - Headline "2024: a visit / was planned" = item 12 (INAH). Headline "Founded /
