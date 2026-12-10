@@ -280,7 +280,7 @@ const Features: React.FC = () => {
       <Light a={a} b={F.they} warm={0.14} />
       <Era from={a} to={F.they - X + 8} text="HOW IT MAY HAVE LOOKED" />
       <HighlightTag from={F.temple} to={F.plazas - 4} x={W * 0.5} y={ty} text="TEMPLE PYRAMID" />
-      <HighlightTag from={F.plazas} to={F.ballcourt - 6} x={W * 0.5} y={ty} text="PLAZAS AND CAUSEWAY" />
+      <HighlightTag from={F.plazas} to={a + 302} x={W * 0.5} y={ty} text="PLAZAS AND CAUSEWAY" />
       {/* These three follow the picture, not the word: the camera reaches each a moment after it is named
           (clip frames: ballcourt held 332-392, reservoir 418-516, early-style group 546-702). */}
       <HighlightTag from={F.ballcourt} to={a + 390} x={W * 0.5} y={ty} text="BALLCOURT" />
@@ -302,9 +302,9 @@ const Named: React.FC = () => {
     <>
       <Render name="named" a={a} />
       <Light a={a} b={F.ask} warm={0.12} />
-      <Era from={a} to={F.wild + 28} text="HOW IT MAY HAVE LOOKED" />
+      <Era from={a} to={F.wild + 20} text="HOW IT MAY HAVE LOOKED" />
       <HighlightTag from={F.they + 10} to={F.wild - X} x={W * 0.5} y={H * (v ? 0.5 : 0.55)} text="VALERIANA" />
-      <Era from={F.wild + 34} to={F.why} text="TODAY" />
+      <Era from={F.wild + 22} to={F.why} text="TODAY" />
       <Distance />
       <HighlightTag from={F.highway + 10} to={F.highway + 150} x={W * 0.5} y={H * (v ? 0.62 : 0.7)} text="THE HIGHWAY" />
       <Plate from={F.inah - 4} to={F.but2 - 10} name="INAH" sub="Mexico's heritage institute (2024)" />
@@ -412,8 +412,8 @@ const Ui: React.FC = () => (
     <HeadlineBox line1="Later," line2="a PhD student" from={F.later - X} to={F.page - 8} />
     <HeadlineBox line1="Around page 16" line2="of a Google search" from={F.page - 8} to={F.he} />
     <HeadlineBox line1="Under the trees:" line2="an unknown city" from={F.he} to={F.scan - X} />
-    <HeadlineBox line1="A Maya capital's" line2="hallmarks" from={F.scan - X} to={F.looks} />
-    <HeadlineBox line1="Founded" line2="before AD 150?" from={F.looks} to={F.they - X} />
+    <HeadlineBox line1="A Maya capital's" line2="hallmarks" from={F.scan - X} to={F.scan - X + 536} />
+    <HeadlineBox line1="Founded" line2="before AD 150?" from={F.scan - X + 536} to={F.they - X} />
     <HeadlineBox line1="They named it" line2="Valeriana" from={F.they - X} to={F.wild - X} />
     <HeadlineBox line1="About 3 km from" line2="the highway" from={F.wild - X} to={F.why - X} />
     <HeadlineBox line1="2024: a visit" line2="was planned" from={F.why - X} to={F.ask - X} />

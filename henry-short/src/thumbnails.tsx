@@ -392,7 +392,7 @@ const MayaCoverWide: React.FC = () => (
     <div style={{ ...word(60), top: 360, left: 60, textAlign: "left", whiteSpace: "nowrap" }}>NONE OF THEM HAD</div>
     <div style={{ ...word(60, GOLD), top: 430, left: 60, textAlign: "left", whiteSpace: "nowrap" }}>SET FOOT IN IT</div>
     <div style={{ position: "absolute", top: 530, left: 60, background: "#F9D23C", color: "#121212", fontFamily: CAPTION, fontWeight: 900, fontSize: 52, padding: "6px 28px", borderRadius: 16, boxShadow: "0 14px 40px rgba(0,0,0,0.6)" }}>SO HOW?</div>
-    <MayaTag top={655} left={60} size={24} />
+    <MayaTag top={645} left={60} size={32} />
   </AbsoluteFill>
 );
 
