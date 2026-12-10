@@ -385,7 +385,7 @@ const MayaCover: React.FC = () => (
 );
 const MayaCoverWide: React.FC = () => (
   <AbsoluteFill style={{ background: "#0c1510", overflow: "hidden" }}>
-    <Img src={MAYA_H} style={{ position: "absolute", width: 1600, height: 900, left: 330, top: -140, filter: "contrast(1.08) saturate(1.1)", maskImage: "linear-gradient(90deg, transparent 0%, black 25%)", WebkitMaskImage: "linear-gradient(90deg, transparent 0%, black 25%)" }} />
+    <Img src={MAYA_H} style={{ position: "absolute", width: 1280, height: 720, left: 150, top: 0, filter: "contrast(1.08) saturate(1.1)", maskImage: "linear-gradient(90deg, transparent 0%, black 25%)", WebkitMaskImage: "linear-gradient(90deg, transparent 0%, black 25%)" }} />
     <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(6,10,8,1) 0%, rgba(6,10,8,0.92) 18%, rgba(6,10,8,0.6) 40%, rgba(0,0,0,0) 58%)" }} />
     <div style={{ ...word(82), top: 110, left: 60, textAlign: "left", whiteSpace: "nowrap" }}>THEY MAPPED</div>
     <div style={{ ...word(82, GOLD), top: 200, left: 60, textAlign: "left", whiteSpace: "nowrap" }}>A LOST CITY…</div>

@@ -53,6 +53,8 @@ const F = {
   wild: at("wilderness") - 50, // "And it wasn't deep in the wilderness"
   highway: at("highway"),
   why: at("would"), // "So would scientists go?"
+  inah: at("mexico's"), // "Mexico's heritage institute said its team was planning a visit"
+  but2: at("but", 1), // "But Auld-Thomas said"
   ask: at("so", 3), // the closing question
   voEnd: edit.voEnd,
   end: edit.duration,
@@ -277,9 +279,11 @@ const Features: React.FC = () => {
       <Era from={a} to={F.they - X + 8} text="HOW IT MAY HAVE LOOKED" />
       <HighlightTag from={F.temple} to={F.plazas - 4} x={W * 0.5} y={ty} text="TEMPLE PYRAMID" />
       <HighlightTag from={F.plazas} to={F.ballcourt - 6} x={W * 0.5} y={ty} text="PLAZAS AND CAUSEWAY" />
-      <HighlightTag from={F.ballcourt} to={F.reservoir - 6} x={W * 0.5} y={ty} text="BALLCOURT" />
-      <HighlightTag from={F.reservoir} to={F.looks - 4} x={W * 0.5} y={ty} text="DAM: A RESERVOIR" />
-      <HighlightTag from={F.looks + 14} to={F.they - 4} x={W * 0.5} y={ty} text="EARLY-STYLE BUILDINGS?" />
+      {/* These three follow the picture, not the word: the camera reaches each a moment after it is named
+          (clip frames: ballcourt held 332-392, reservoir 418-516, early-style group 546-702). */}
+      <HighlightTag from={F.ballcourt} to={a + 390} x={W * 0.5} y={ty} text="BALLCOURT" />
+      <HighlightTag from={a + 408} to={a + 514} x={W * 0.5} y={ty} text="DAM: A RESERVOIR" />
+      <HighlightTag from={a + 536} to={F.they - 4} x={W * 0.5} y={ty} text="EARLY-STYLE BUILDINGS?" />
     </>
   );
 };
@@ -299,9 +303,53 @@ const Named: React.FC = () => {
       <Era from={a} to={F.wild + 10} text="HOW IT MAY HAVE LOOKED" />
       <HighlightTag from={F.they + 10} to={F.wild - X} x={W * 0.5} y={H * (v ? 0.5 : 0.55)} text="VALERIANA" />
       <Era from={F.wild + 30} to={F.why} text="TODAY" />
+      <Distance />
       <HighlightTag from={F.highway + 10} to={F.highway + 150} x={W * 0.5} y={H * (v ? 0.62 : 0.7)} text="THE HIGHWAY" />
+      <Plate from={F.inah - 4} to={F.but2 - 10} name="INAH" sub="Mexico's heritage institute (2024)" />
       <AskCard />
     </>
+  );
+};
+
+// The forest crossing from the city's centre to the highway, measured out: a dot runs along a line
+// while the readout climbs to "about 3 km" (script item 11: roughly three kilometres, PAPER Figure 3).
+const Distance: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, v } = useP();
+  const a = F.wild + 44;
+  const b = F.highway + 2;
+  const o = ramp(f, a, a + 8) * (1 - ramp(f, b + 2, b + 10));
+  if (o <= 0) return null;
+  const t = inOut(ramp(f, a + 6, b - 4));
+  const km = 3 * t;
+  const w = v ? W * 0.7 : W * 0.4;
+  const label: React.CSSProperties = { position: "absolute", top: 26, fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 30 : 22, color: COLOR.white, textShadow: `0 3px 12px ${COLOR.labelShadow}`, whiteSpace: "nowrap" };
+  return (
+    <div style={{ position: "absolute", left: (W - w) / 2, width: w, top: H * (v ? 0.6 : 0.7), opacity: o }}>
+      <div style={{ textAlign: "center", marginBottom: 26, fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 84 : 60, color: COLOR.white, textShadow: `0 4px 18px ${COLOR.labelShadow}` }}>
+        {km >= 2.95 ? "about 3 km" : `${km.toFixed(1)} km`}
+      </div>
+      <div style={{ position: "relative", height: 8, borderRadius: 4, background: "rgba(255,255,255,0.35)" }}>
+        <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${t * 100}%`, borderRadius: 4, background: COLOR.highlight }} />
+        <div style={{ position: "absolute", left: `${t * 100}%`, top: 4, width: 26, height: 26, borderRadius: 13, translate: "-50% -50%", background: COLOR.highlight, boxShadow: "0 0 18px rgba(249,210,60,0.7)" }} />
+        <div style={{ ...label, left: 0 }}>CITY CENTRE</div>
+        <div style={{ ...label, right: 0 }}>HIGHWAY</div>
+      </div>
+    </div>
+  );
+};
+
+// A name plate over a moving picture: who is speaking or acting, in the same style as the student's.
+const Plate: React.FC<{ from: number; to: number; name: string; sub: string }> = ({ from, to, name, sub }) => {
+  const f = useCurrentFrame();
+  const { W, H, v } = useP();
+  const o = ramp(f, from, from + 10) * (1 - ramp(f, to - 8, to));
+  if (o <= 0) return null;
+  return (
+    <div style={{ position: "absolute", left: v ? 60 : W * 0.12, top: v ? H * 0.5 : H * 0.6, opacity: o, translate: `0px ${(1 - o) * 16}px` }}>
+      <div style={{ fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 62 : 44, color: COLOR.white, textTransform: "uppercase", textShadow: `0 3px 14px ${COLOR.labelShadow}` }}>{name}</div>
+      <div style={{ display: "inline-block", marginTop: 10, padding: "6px 16px", background: COLOR.highlight, color: COLOR.ink, fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 36 : 26 }}>{sub}</div>
+    </div>
   );
 };
 
