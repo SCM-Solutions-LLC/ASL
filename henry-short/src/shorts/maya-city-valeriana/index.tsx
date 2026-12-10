@@ -279,13 +279,13 @@ const Features: React.FC = () => {
       <Render name="city" a={a} />
       <Light a={a} b={F.they} warm={0.14} />
       <Era from={a} to={F.they - X + 8} text="HOW IT MAY HAVE LOOKED" />
-      <HighlightTag from={F.temple} to={F.plazas - 4} x={W * 0.5} y={ty} text="TEMPLE PYRAMID" />
-      <HighlightTag from={F.plazas} to={a + 302} x={W * 0.5} y={ty} text="PLAZAS AND CAUSEWAY" />
+      <HighlightTag from={F.temple} to={a + 240} x={W * 0.5} y={ty} text="TEMPLE PYRAMID" />
+      <HighlightTag from={a + 248} to={a + 304} x={W * 0.5} y={ty} text="PLAZAS AND CAUSEWAY" />
       {/* These three follow the picture, not the word: the camera reaches each a moment after it is named
           (clip frames: ballcourt held 332-392, reservoir 418-516, early-style group 546-702). */}
       <HighlightTag from={F.ballcourt} to={a + 390} x={W * 0.5} y={ty} text="BALLCOURT" />
       <HighlightTag from={a + 408} to={a + 514} x={W * 0.5} y={ty} text="DAM: A RESERVOIR" />
-      <HighlightTag from={a + 536} to={F.they - 4} x={W * 0.5} y={ty} text="EARLY-STYLE BUILDINGS?" />
+      <HighlightTag from={a + 536} to={a + 700} x={W * 0.5} y={ty} text="EARLY-STYLE BUILDINGS?" />
     </>
   );
 };
@@ -307,7 +307,7 @@ const Named: React.FC = () => {
       <Era from={F.wild + 22} to={F.why} text="TODAY" />
       <Distance />
       <HighlightTag from={F.highway + 10} to={F.highway + 150} x={W * 0.5} y={H * (v ? 0.62 : 0.7)} text="THE HIGHWAY" />
-      <Plate from={F.inah - 4} to={F.but2 - 10} name="INAH" sub="Mexico's heritage institute (2024)" />
+      <Plate from={F.inah - 4} to={a + 712} name="INAH" sub="Mexico's heritage institute (2024)" />
       <AskCard />
     </>
   );
