@@ -1248,6 +1248,7 @@ else:
 
     # Terrain: hills read darker in the shaded relief, valleys teal. Gentle and approximate.
     T = 15.0 * norm(blur(1.0 - L, 40)) - 4.0 * norm(blur(teal, 10), 50, 99.5)
+    T_scan = T.copy()  # the figure's own relief, before the hand-cut stream bed
     for (u0, v0), (u1, v1) in zip([(430, 300), (418, 460), (396, 560)], [(418, 460), (396, 560), (378, 720)]):
         # the seasonal stream the dam crosses
         t = np.clip(((uu - u0) * (u1 - u0) + (vv - v0) * (v1 - v0)) / ((u1 - u0) ** 2 + (v1 - v0) ** 2), 0, 1)
@@ -1364,6 +1365,7 @@ else:
     H_day = down(Tf)
     ruinf = Tf + 0.75 * blur(Hs, 4)  # the scan as it is: only relief taken from the plan itself, no added mounds
     H_ruin = down(ruinf)
+    H_scan = down(T_scan + 0.75 * blur(Hs, 4))  # the reveal's "real scan": brightness relief only, nothing traced by hand
     PLASTER = np.clip(down(plaza), 0, 1)
     WORN = np.clip(down(blur((Hs > 0).astype(np.float32) + plaza, 6)) * 1.3 - PLASTER - 0.15, 0, 1)  # trampled earth, paths
     GH, GW = H_day.shape
@@ -1673,7 +1675,7 @@ else:
         nt.links.new(sem.outputs[0], sadd.inputs[1])
         blk = node(nt, "ShaderNodeEmission", Strength=0.0)
         f1, f2 = nt.nodes.new("ShaderNodeValue"), nt.nodes.new("ShaderNodeValue")
-        for v_, keys in ((f1, [(1, 0), (204, 0), (235, 1)]), (f2, [(1, 0), (306, 0), (366, 1)])):
+        for v_, keys in ((f1, [(1, 0), (204, 0), (235, 1)]), (f2, [(1, 0), (332, 0), (376, 1)])):
             for f, val in keys:
                 v_.outputs[0].default_value = val
                 v_.outputs[0].keyframe_insert("default_value", frame=f)
@@ -2011,7 +2013,7 @@ else:
                     house(x + ca * t * ln, y + sa * t * ln, zt, ang, hl, min(wd - 2.0, 4.5))
         BUILDINGS.append(mb.obj("houses", MATS, bevel=0.03))
 
-    def maize(fields):
+    def maize(fields, irregular=False):
         """Maize as instanced plants (a stalk, strap leaves and a tassel), in rows."""
         mb = MB()
         mb.box(0, 0, 0, 0.05, 0.05, 2.1)
@@ -2034,12 +2036,18 @@ else:
         coll = bpy.data.collections.new("maize_protos")
         coll.objects.link(o)
         items = []
-        for (u0, v0, u1, v1) in fields:
+        for fi, (u0, v0, u1, v1) in enumerate(fields):
             (x0, y1), (x1, y0) = px2w(u0, v0), px2w(u1, v1)
+            fcx, fcy, fa, fb = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2
             for gx in np.arange(x0, x1, 0.95):
                 for r_, gy in enumerate(np.arange(y0, y1, 0.8)):
                     if r_ % 9 == 8 or rng.random() < 0.12:  # footpaths between plots, and gaps
                         continue
+                    if irregular:  # a hand-cleared plot: a lumpy oval, not a rectangle
+                        ang_ = math.atan2((gy - fcy) / fb, (gx - fcx) / fa)
+                        edge = 0.82 + 0.1 * math.sin(3 * ang_ + fi * 1.7) + 0.06 * math.sin(7 * ang_ + fi)
+                        if ((gx - fcx) / fa) ** 2 + ((gy - fcy) / fb) ** 2 > edge * edge:
+                            continue
                     s = Tree()
                     px_, py_ = gx + rng.uniform(-0.15, 0.15), gy + rng.uniform(-0.15, 0.15)
                     s.pos = Vector((px_, py_, grid_sample(H_now, px_, py_) - 0.05))
@@ -2527,7 +2535,7 @@ else:
         for cx, cy, r in CLEARINGS:
             u0, v0 = cx / SPX + PU - r / SPX * 0.6, PV - cy / SPX - r / SPX * 0.5
             fl.append((u0, v0, u0 + r / SPX * 1.2, v0 + r / SPX))
-        maize(fl)
+        maize(fl, irregular=True)
 
     # ---- per-clip light, camera and extras
     def cam_keys(keys):
@@ -2619,10 +2627,10 @@ else:
         wnt.links.new(blk.outputs[0], dim.inputs[1])
         wnt.links.new(mixw.outputs[0], dim.inputs[2])
         wnt.links.new(dim.outputs[0], next(n for n in wnt.nodes if n.type == "OUTPUT_WORLD").inputs["Surface"])
-        g_in = plan_mesh("plan_ground", H_ruin, H_day)
+        g_in = plan_mesh("plan_ground", H_scan, H_day)
         g_in.data.materials.append(city_ground_material(reveal=True))
         sk = g_in.data.shape_keys.key_blocks["day"]
-        for f, val in [(1, 0.0), (324, 0.0), (376, 1.0)]:
+        for f, val in [(1, 0.0), (332, 0.0), (376, 1.0)]:  # nothing levelled or built before 332
             sk.value = val
             sk.keyframe_insert("value", frame=f)
         g_out = grid_mesh("outer_ground", -2500, 2800, -2300, 2000, 8.0, hole=(GX0 + 16, GX0 + PW - 16, GY1 - PH + 16, GY1 - 16))
@@ -2632,7 +2640,7 @@ else:
         maize(FIELDS)
         ground_cover(show_from=366)
         for o in BUILDINGS + [bpy.data.objects["reservoir"], bpy.data.objects["maize"]]:
-            f0 = 328 if o.name in ("temple", "egpyr") else 324 + int(rng.uniform(0, 40))
+            f0 = 332 if o.name in ("temple", "egpyr") else 332 + int(rng.uniform(0, 32))
             o.scale = (1, 1, 0.001)
             o.keyframe_insert("scale", frame=f0)
             o.scale = (1, 1, 1)
@@ -2661,7 +2669,7 @@ else:
         em = node(nt, "ShaderNodeEmission", Color=(0.82, 0.86, 0.9, 1))
         nt.links.new(math_node(nt, "ADD", 0.45, math_node(nt, "MULTIPLY", h.outputs["Fac"], 0.03)), em.inputs["Strength"])
         lv = nt.nodes.new("ShaderNodeValue")  # drain level (m above ground): the canopy empties top-down
-        for f, val in [(1, 60), (204, 60), (231, -1), (243, -3)]:
+        for f, val in [(1, 60), (204, 60), (229, -1), (235, -3)]:  # all points gone by 236
             lv.outputs[0].default_value = val
             lv.outputs[0].keyframe_insert("default_value", frame=f)
         set_interp(nt, "LINEAR")
