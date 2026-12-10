@@ -1913,6 +1913,9 @@ else:
         alt.data.materials.append(stele_m)
         bv_ = alt.modifiers.new("bevel", "BEVEL")
         bv_.width, bv_.segments = 0.06, 2
+        alt.data.transform(Matrix.Translation(alt.location))  # origin at world zero, like the rest: the reveal's 0.001 z-scale then sinks it below the ground
+        alt.location = (0, 0, 0)
+        BUILDINGS.append(alt)
         # The E-group's west pyramid, on the big steep mound, its stair and temple facing the long east platform.
         BUILDINGS.append(stepped_pyramid("egpyr", 1275, 310, 35.0, 11.0, 20.0, 5, stairs=("e",)))
         # E-group: the long east platform on the east arm of the C, with three small temples; the C's low north and
@@ -2640,7 +2643,7 @@ else:
         maize(FIELDS)
         ground_cover(show_from=366)
         for o in BUILDINGS + [bpy.data.objects["reservoir"], bpy.data.objects["maize"]]:
-            f0 = 332 if o.name in ("temple", "egpyr") else 332 + int(rng.uniform(0, 32))
+            f0 = 332 if o.name in ("temple", "egpyr", "altar") else 332 + int(rng.uniform(0, 32))
             o.scale = (1, 1, 0.001)
             o.keyframe_insert("scale", frame=f0)
             o.scale = (1, 1, 1)
