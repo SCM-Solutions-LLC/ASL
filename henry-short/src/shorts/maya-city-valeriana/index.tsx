@@ -246,8 +246,10 @@ const Data: React.FC = () => {
           <Pager page={page} pop={page === 16 ? Math.max(0, 1 - (f - F.sixteen) / 10) + 0 * pop : 0} />
         </div>
       </div>
-      <HighlightTag from={F.he + 10} to={F.under + 30} x={W * 0.5} y={H * (v ? 0.66 : 0.8)} text="THE REAL LASER SCAN" />
-      <Era from={F.under + 40} to={F.scan} text="HOW IT MAY HAVE LOOKED" />
+      {/* Tied to the clip, not the words: the scan is alone on screen for clip frames 236-330, and the ground
+          starts turning into the reconstruction at 332. The two labels never share a mixed picture. */}
+      <HighlightTag from={a + 242} to={a + 316} x={W * 0.5} y={H * (v ? 0.66 : 0.8)} text="THE REAL LASER SCAN" />
+      <Era from={a + 328} to={F.scan} text="HOW IT MAY HAVE LOOKED" />
     </>
   );
 };
@@ -300,9 +302,9 @@ const Named: React.FC = () => {
     <>
       <Render name="named" a={a} />
       <Light a={a} b={F.ask} warm={0.12} />
-      <Era from={a} to={F.wild + 10} text="HOW IT MAY HAVE LOOKED" />
+      <Era from={a} to={F.wild + 28} text="HOW IT MAY HAVE LOOKED" />
       <HighlightTag from={F.they + 10} to={F.wild - X} x={W * 0.5} y={H * (v ? 0.5 : 0.55)} text="VALERIANA" />
-      <Era from={F.wild + 30} to={F.why} text="TODAY" />
+      <Era from={F.wild + 34} to={F.why} text="TODAY" />
       <Distance />
       <HighlightTag from={F.highway + 10} to={F.highway + 150} x={W * 0.5} y={H * (v ? 0.62 : 0.7)} text="THE HIGHWAY" />
       <Plate from={F.inah - 4} to={F.but2 - 10} name="INAH" sub="Mexico's heritage institute (2024)" />
@@ -399,7 +401,7 @@ const Ui: React.FC = () => (
     <Shot a={F.they - X} b={F.end + 30}><Named /></Shot>
 
     <HeadlineBox line1="A lost Maya city" line2="unknown to science" from={0} to={F.photo} />
-    <HeadlineBox line1="Not one" line2="known photo" from={F.photo} to={F.yet} />
+    <HeadlineBox line1="2024: not one" line2="known photo" from={F.photo} to={F.yet} />
     <HeadlineBox line1="Yet they mapped" line2="its pyramids" from={F.yet} to={F.so} />
     <HeadlineBox line1="Map a city" line2="you've never seen?" from={F.so} to={F.tease - X} />
     <HeadlineBox line1="And where" line2="it was hiding?" from={F.tease - X} to={F.lies - X} />
