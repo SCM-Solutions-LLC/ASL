@@ -13,8 +13,8 @@ Independent passes, `factcheck/zealandia.json`: 39 claims, all confirmed. Fixed 
 
 ## Needs Saawan
 
-1. **Topic demand vs your "unique" rule.** The calendar shows Zealandia's best short at 17M with 3 over 1M, so it is a proven, fairly covered subject. The fresh angle here is the real seafloor map and the 2023 rock map. Your call whether that is unique enough.
-2. **94% or 95%?** The 2017 paper says 94% underwater, the same team's 2023 paper says 95%. The slides use 94%.
+1. ~~Topic demand vs "unique"~~: Saawan, 2026-12-10: the seafloor-map angle is unique enough.
+2. ~~94% or 95%?~~: Saawan, 2026-12-10: keep 94%.
 3. **Slide 6 is a simplified diagram**, not to scale; the description says so (no on-screen label, per your Dec 7 rule).
 
 ## Captions
