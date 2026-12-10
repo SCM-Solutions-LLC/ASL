@@ -1373,6 +1373,13 @@ else:
     GH, GW = H_day.shape
     GS = SPX * 2
     GX0, GY1 = px2w(0, 0)  # world position of the plan's top-left corner
+    if V8:  # bare trodden earth on the reservoir's banks, where people come down to fill jars
+        _dx, _dy = px2w(396, 560)
+        _wl = float(H_day[int((GY1 - _dy) / GS), int((_dx - GX0) / GS)]) + 3.3  # the water level the dam below sets (crest - 1.2)
+        _jj, _ii = np.mgrid[0:GH, 0:GW]
+        _wx, _wy = GX0 + (_ii + 0.5) * GS, GY1 - (_jj + 0.5) * GS
+        _bank = (np.abs(_wx - _dx) < 70) & (_wy > _dy + 2) & (_wy < _dy + 160) & (H_day > _wl - 0.3) & (H_day < _wl + 0.9)
+        WORN = np.where(_bank, 1.0, WORN)
 
     STATE = args.state if CLIP == "named" else {"hook": "ruin", "reveal": "ruin", "city": "day", "thumb": "day"}[CLIP]
     H_now = H_day if STATE == "day" else H_ruin
@@ -1548,11 +1555,14 @@ else:
             nt.links.new(geo.outputs["Normal"], sn.inputs[0])
             wall = math_node(nt, "SUBTRACT", 1.0, math_node(nt, "ABSOLUTE", sn.outputs["Z"]), clamp=True)
             mp_ = nt.nodes.new("ShaderNodeMapping")
-            mp_.inputs["Scale"].default_value = (2.2, 2.2, 0.12)  # long vertical streaks
+            mp_.inputs["Scale"].default_value = (1.4, 1.4, 0.3)  # faint vertical streaks
             nt.links.new(geo.outputs["Position"], mp_.inputs["Vector"])
             sk_ = node(nt, "ShaderNodeTexNoise", Scale=1.6, Detail=3.0)
             nt.links.new(mp_.outputs[0], sk_.inputs["Vector"])
-            streak = math_node(nt, "MULTIPLY", math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", sk_.outputs["Fac"], 0.42, clamp=True), 4.0), wall)
+            sp_ = node(nt, "ShaderNodeTexNoise", Scale=0.35, Detail=2.0)  # only in some patches, so they never line up like planks
+            nt.links.new(tc.outputs["Object"], sp_.inputs["Vector"])
+            patch_ = math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", sp_.outputs["Fac"], 0.5, clamp=True), 3.0)
+            streak = math_node(nt, "MULTIPLY", math_node(nt, "MULTIPLY", math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", sk_.outputs["Fac"], 0.5, clamp=True), 1.6), wall), patch_)
             un = node(nt, "ShaderNodeTexNoise", Scale=0.18, Detail=5.0)  # uneven plaster: broad lighter and darker patches
             nt.links.new(tc.outputs["Object"], un.inputs["Vector"])
             umix = nt.nodes.new("ShaderNodeMix")
@@ -1600,7 +1610,7 @@ else:
             smix = nt.nodes.new("ShaderNodeMix")
             smix.data_type = "RGBA"
             smix.blend_type = "MULTIPLY"
-            nt.links.new(math_node(nt, "MINIMUM", streak, 0.85), smix.inputs["Factor"])
+            nt.links.new(math_node(nt, "MINIMUM", streak, 0.4), smix.inputs["Factor"])
             nt.links.new(c, smix.inputs["A"])
             smix.inputs["B"].default_value = (0.4, 0.36, 0.3, 1)
             ao2 = nt.nodes.new("ShaderNodeAmbientOcclusion")
@@ -2082,20 +2092,69 @@ else:
         crest = z0 + 4.5
         mb = MB()
         mb.frustum(x, y, z0 - 2, 56, 16, crest, 50, 5)
-        BUILDINGS.append(mb.obj("dam", [M_EARTH]))
+        if V8:  # rough coursed limestone, worn plaster in patches, a damp line at the water
+            dm_ = scan_mat("dam_stone", "sandstone_blocks_05", 2.2, (0.95, 0.9, 0.8), 0.7, dirt=0.7)
+            dnt = dm_.node_tree
+            bsd = next(n for n in dnt.nodes if n.type == "BSDF_PRINCIPLED")
+            lk = bsd.inputs["Base Color"].links[0]
+            src_ = lk.from_socket
+            dnt.links.remove(lk)
+            dtc = dnt.nodes.new("ShaderNodeTexCoord")
+            dsz = dnt.nodes.new("ShaderNodeSeparateXYZ")
+            dnt.links.new(dtc.outputs["Object"], dsz.inputs[0])
+            pn = node(dnt, "ShaderNodeTexNoise", Scale=0.25, Detail=4.0)
+            dnt.links.new(dtc.outputs["Object"], pn.inputs["Vector"])
+            pmx = dnt.nodes.new("ShaderNodeMix")
+            pmx.data_type = "RGBA"
+            dnt.links.new(math_node(dnt, "MULTIPLY", math_node(dnt, "SUBTRACT", pn.outputs["Fac"], 0.55, clamp=True), 4.0), pmx.inputs["Factor"])
+            dnt.links.new(src_, pmx.inputs["A"])
+            pmx.inputs["B"].default_value = (0.7, 0.66, 0.58, 1)  # remnant plaster
+            wet = dnt.nodes.new("ShaderNodeMix")
+            wet.data_type = "RGBA"
+            wet.blend_type = "MULTIPLY"
+            dnt.links.new(math_node(dnt, "LESS_THAN", dsz.outputs["Z"], crest - 1.2 - z0 + 0.35), wet.inputs["Factor"])  # object z: base at z0 - 2
+            dnt.links.new(pmx.outputs["Result"], wet.inputs["A"])
+            wet.inputs["B"].default_value = (0.45, 0.42, 0.36, 1)
+            dnt.links.new(wet.outputs["Result"], bsd.inputs["Base Color"])
+            mb2 = MB()
+            mb2.frustum(0, 0, -2, 56, 16, crest - z0, 50, 5)
+            do_ = mb2.obj("dam", [dm_])
+            do_.location = (x, y, z0)
+            BUILDINGS.append(do_)
+        else:
+            BUILDINGS.append(mb.obj("dam", [M_EARTH]))
         wme = bpy.data.meshes.new("reservoir")
         wl = crest - 1.2
         wme.from_pydata([(x - 70, y + 2, wl), (x + 70, y + 2, wl), (x + 70, y + 160, wl), (x - 70, y + 160, wl)], [], [(0, 1, 2, 3)])
         wme.materials.append(M_WATER)
         link(bpy.data.objects.new("reservoir", wme))
+        if V8:  # reeds in the shallows along the east bank
+            rb = MB()
+            rr = np.random.default_rng(5)
+            for _ in range(9000):
+                qx, qy = rr.uniform(x + 5, x + 40), rr.uniform(y + 4, y + 60)
+                gz = grid_sample(H_day, qx, qy)
+                if not (wl - 0.7 < gz < wl - 0.02):
+                    continue
+                for b_ in range(rr.integers(3, 7)):
+                    h_ = rr.uniform(0.9, 1.8)
+                    bx_, by_ = qx + rr.uniform(-0.25, 0.25), qy + rr.uniform(-0.25, 0.25)
+                    rb.frustum(bx_, by_, gz, 0.04, 0.04, wl + h_, 0.008, 0.008, ang=rr.uniform(0, 3.1))
+            reed_m = pbr("reeds", (0.2, 0.24, 0.08), 0.8)
+            if rb.v:
+                link_o = rb.obj("reeds", [reed_m])
         # platforms, range buildings and houses traced from the plan (one object, to keep the scene light)
         mb = MB()
 
         def house(x, y, z, ang, ln, wd):
             nx, ny = math.cos(ang + math.pi / 2), math.sin(ang + math.pi / 2)
+            rh = 2.7
+            if V8:  # a small platform gets a squat hut, never a tall narrow tower of thatch
+                ln, wd = max(ln, 3.8), max(wd, 3.2)
+                rh = min(2.7, 0.45 * min(ln, wd) + 0.6)
             mb.box(x, y, z, ln, wd, 2.2, ang=ang)
             mb.box(x + nx * wd * 0.501, y + ny * wd * 0.501, z, 0.9, 0.05, 1.7, mi=3, ang=ang)
-            mb.roof(x, y, z + 2.2, ln + 1.1, wd + 1.1, 2.7, mi=2, ang=ang)
+            mb.roof(x, y, z + 2.2, ln + 1.1, wd + 1.1, rh, mi=2, ang=ang)
             mb.roof(x, y, z + 2.05, ln + 1.25, wd + 1.25, 0.35, mi=2, ang=ang)  # thick thatch eave
             ca_, sa_ = math.cos(ang), math.sin(ang)
             for sx_, sy_ in ((-1, -1), (1, -1), (1, 1), (-1, 1)):  # wooden posts at the eave corners
@@ -2244,6 +2303,8 @@ else:
                 continue
             if WORN[gj, gi] > 0.75 and rs.random() < 0.85:
                 continue
+            if V8 and (x + 95) ** 2 + (y + 58) ** 2 < 34 ** 2:  # the reservoir bank before the lens: short grazed grass, no big clumps
+                continue
             t = Tree()
             t.pos = Vector((x, y, grid_sample(H_day, x, y) - 0.03))
             t.tid, t.rot = (1 if rs.random() < 0.35 else 0), rs.uniform(0, 6.3)
@@ -2302,7 +2363,10 @@ else:
         nt.links.new(tc.outputs["Generated"], gen.inputs[0])
         rad = nt.nodes.new("ShaderNodeVectorMath")  # distance from the plume's axis, 0..1
         rad.operation = "LENGTH"
-        cx = math_node(nt, "SUBTRACT", math_node(nt, "MULTIPLY", gen.outputs["X"], 2.0), 1.0)
+        if V8:  # the box is twice as wide in x: the axis drifts downwind as it rises
+            cx = math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", gen.outputs["X"], math_node(nt, "ADD", 0.25, math_node(nt, "MULTIPLY", math_node(nt, "POWER", gen.outputs["Z"], 1.6), 0.45))), 4.0)
+        else:
+            cx = math_node(nt, "SUBTRACT", math_node(nt, "MULTIPLY", gen.outputs["X"], 2.0), 1.0)
         cy = math_node(nt, "SUBTRACT", math_node(nt, "MULTIPLY", gen.outputs["Y"], 2.0), 1.0)
         cmb = nt.nodes.new("ShaderNodeCombineXYZ")
         nt.links.new(cx, cmb.inputs["X"])
@@ -2311,8 +2375,10 @@ else:
         width = math_node(nt, "ADD", 0.25, math_node(nt, "MULTIPLY", gen.outputs["Z"], 0.7))  # widens as it rises
         core = math_node(nt, "SUBTRACT", 1.0, math_node(nt, "DIVIDE", rad.outputs["Value"], width), clamp=True)
         fade = math_node(nt, "SUBTRACT", 1.0, gen.outputs["Z"], clamp=True)
+        if V8:
+            fade = math_node(nt, "POWER", fade, 2.2)  # thins out quickly
         dens = math_node(nt, "MULTIPLY", math_node(nt, "MULTIPLY", core, fade),
-                         math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", nz.outputs["Fac"], 0.35, clamp=True), 2.6 if V8 else 1.2))
+                         math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", nz.outputs["Fac"], 0.35, clamp=True), 1.8 if V8 else 1.2))
         vol = node(nt, "ShaderNodeVolumePrincipled", Color=(0.75, 0.74, 0.72, 1))
         nt.links.new(dens, vol.inputs["Density"])
         nt.links.new(vol.outputs[0], out.inputs["Volume"])
@@ -2332,13 +2398,15 @@ else:
             z = grid_sample(H_day, x, y) + 0.5
             me = bpy.data.meshes.new(f"smoke{k}")
             w, h = 7.0, 30.0
-            me.from_pydata([(a * w / 2, b * w / 2, c * h) for c in (0, 1) for b in (-1, 1) for a in (-1, 1)], [],
+            me.from_pydata([((a * w / 2 + (w if a > 0 else 0)) if V8 else a * w / 2, b * w / 2, c * h) for c in (0, 1) for b in (-1, 1) for a in (-1, 1)], [],
                            [(0, 2, 3, 1), (4, 5, 7, 6), (0, 1, 5, 4), (2, 6, 7, 3), (0, 4, 6, 2), (1, 3, 7, 5)])
             me.materials.append(m)
             o = link(bpy.data.objects.new(f"smoke{k}", me))
             o.scale = (0.7, 0.7, 1.0)
             o.location = (x, y, z)
             o.rotation_euler = (0.0, 0.18, rng.uniform(0, 6.3))  # leaning with a light breeze
+            if V8:
+                o.rotation_euler = (0.0, 0.08, 0.6 + rng.uniform(-0.25, 0.25))  # one breeze for the whole town
             o.visible_shadow = False
         bm, bnt, bout = new_mat("bird")
         bs = node(bnt, "ShaderNodeBsdfPrincipled", Roughness=0.8)
@@ -2554,6 +2622,14 @@ else:
             dst.objects = list(src.objects)
         P = {o.name: o for o in dst.objects}
         prng = random.Random(23)
+
+        def prop_cloth(name, col):
+            m, nt, out = new_mat(name)
+            b = node(nt, "ShaderNodeBsdfPrincipled", Roughness=0.9)
+            b.inputs["Base Color"].default_value = (*col, 1)
+            b.inputs["Sheen Weight"].default_value = 0.3
+            nt.links.new(b.outputs[0], out.inputs["Surface"])
+            return m
         pcoll = bpy.data.collections.new("people")
         scene.collection.children.link(pcoll)
         scene.frame_set(LEN)  # buildings risen, ground levelled
@@ -2597,13 +2673,31 @@ else:
                     break
             return out
 
+        def roofy(x, y):
+            """On a roof, a wall top or up the temple: more than a house platform above the terrain."""
+            return ground(x, y) - grid_sample(H_day, x, y) > 4.2
+
         def flat(x, y, r=0.35, tol=0.12):  # level enough to stand on (not a stair, a wall top or a building edge)
             zs = [ground(x + dx, y + dy) for dx, dy in ((0, 0), (r, 0), (-r, 0), (0, r), (0, -r))]
-            return max(zs) - min(zs) < tol, zs[0]
+            return max(zs) - min(zs) < tol and not roofy(x, y), zs[0]
 
-        def put(name, x, y, z, yaw):
+        CLOTHS = [None, None, None] + [prop_cloth(n_, c_) for n_, c_ in (("cloth_cream", (0.66, 0.6, 0.47)), ("cloth_tan", (0.45, 0.36, 0.24)),
+                  ("cloth_ochre", (0.55, 0.36, 0.1)), ("cloth_red", (0.42, 0.09, 0.05)), ("cloth_blue", (0.13, 0.26, 0.36)), ("cloth_brown", (0.3, 0.2, 0.12)))]
+
+        def dress(o, cloth):
+            """Re-dye the undyed linen of one figure (an object-level material, so the shared body is untouched)."""
+            if cloth is None:
+                return
+            for i_, sl in enumerate(o.material_slots):
+                if sl.material and sl.material.name.startswith("linen"):
+                    sl.link = "OBJECT"
+                    sl.material = cloth
+
+        def put(name, x, y, z, yaw, cloth="random"):
             o = link(bpy.data.objects.new(name, P[name].data), pcoll)
             o.location, o.rotation_euler.z = (x, y, z), yaw
+            if V8:
+                dress(o, prng.choice(CLOTHS) if cloth == "random" else cloth)
             return o
 
         def still(name, x, y, yaw, sway=0.04, tol=0.12):
@@ -2624,7 +2718,10 @@ else:
             seg = [(P2[i + 1] - P2[i]).length for i in range(len(P2) - 1)]
             tot = sum(seg)
             phases = [f"{body}_{i}" for i in range(4)]
-            obs = [put(n, *pts[0], 0, 0) for n in phases]
+            if any(roofy(*(Vector(pts[i_]).lerp(Vector(pts[i_ + 1]), t_))) for i_ in range(len(pts) - 1) for t_ in np.linspace(0, 1, 25)):
+                return []  # a route over a roof or up the temple: nobody walks there
+            cl_ = prng.choice(CLOTHS)
+            obs = [put(n, *pts[0], 0, 0, cloth=cl_) for n in phases]
             last = None
             for f in range(1, LEN + 1, 2):
                 s = (s0 + speed * f) % (2 * tot)
@@ -2693,7 +2790,15 @@ else:
                     pot(px_, py_, z + 0.02)
                 else:
                     round_["basket"].append((px_, py_, z + 0.02, 1.0, 1.0))
-            if awning:  # a cloth on four poles
+            if awning and V8:  # a low palm-thatch shade on four sturdy poles, a little uneven
+                hs_ = []
+                for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                    ax, ay = x + c * sx * 1.1 - s_ * sy * 0.9, y + s_ * sx * 1.1 + c * sy * 0.9
+                    h_ = 2.05 + prng.uniform(-0.12, 0.12)
+                    hs_.append(h_)
+                    props.box(ax, ay, z, 0.11, 0.11, h_, mi=5, ang=yaw + prng.uniform(-0.3, 0.3))
+                props.roof(x, y, z + min(hs_) - 0.05, 2.7 + prng.uniform(-0.15, 0.15), 2.3 + prng.uniform(-0.1, 0.1), 0.45, mi=4, ang=yaw + prng.uniform(-0.06, 0.06))
+            elif awning:  # a cloth on four poles
                 for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
                     ax, ay = x + c * sx * 1.1 - s_ * sy * 0.9, y + s_ * sx * 1.1 + c * sy * 0.9
                     props.box(ax, ay, z, 0.06, 0.06, 2.1 + 0.15 * sy, mi=1)
@@ -2741,52 +2846,63 @@ else:
         # ---- ballplayers and onlookers
         bx, by = px2w(917, 568)
         bz = ground(bx, by)
-        for k, (ox, oy) in enumerate(((-1.5, 6.0), (1.8, 9.0), (1.2, -6.5), (-1.6, -9.5))):
-            body = f"ball{k % 2}"
-            yaw = 0.0 if oy < 0 else math.pi  # facing down the alley
-            o1, o2 = put(f"{body}_0", bx + ox, by + oy, bz, yaw), put(f"{body}_1", bx + ox, by + oy, bz, yaw)
-            for f in range(1, LEN + 1, 9):  # shuffling from foot to foot, side to side
-                sw = (f // 9 + k) % 2
-                for o, show in ((o1, sw == 0), (o2, sw == 1)):
-                    o.location.x = bx + ox + 0.6 * math.sin(f / 23 + k)
-                    o.keyframe_insert("location", index=0, frame=f)
-                    o.hide_render = o.hide_viewport = not show
-                    o.keyframe_insert("hide_render", frame=f)
-                    o.keyframe_insert("hide_viewport", frame=f)
+        players = [("ball0_0", -1.3, 5.0, math.pi - 1.1), ("ball1_0", 1.9, 2.6, math.pi + 0.9), ("ball0_1", 1.2, -6.5, 0.15), ("ball1_1", -1.6, -9.8, -0.2)]
+        for k, (nm, ox, oy, yaw) in enumerate(players):  # a hip strike, a turn, two crouched and ready; a slight sway of weight
+            o1 = put(nm, bx + ox, by + oy, bz, yaw, cloth=None)
+            for f in range(1, LEN + 1, 6):
+                o1.location.x = bx + ox + 0.25 * math.sin(f / 19 + k)
+                o1.keyframe_insert("location", index=0, frame=f)
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.13, location=(bx, by, bz + 0.5))
         ball = bpy.context.object
         ball.name = "ball"
         ball.data.materials.append(prop_mat("rubber", (0.04, 0.035, 0.03), 0.5))
+        STRIKE = [(338, (bx + 0.3, by - 5.0, bz + 1.9)), (350, (bx - 0.5, by + 1.5, bz + 1.5)), (358, (bx - 0.95, by + 4.4, bz + 0.95)),
+                  (362, (bx - 0.85, by + 4.0, bz + 1.1)), (376, (bx - 0.3, by - 3.0, bz + 2.0)), (392, (bx, by - 8.0, bz + 0.25))]
         for f in range(1, LEN + 1, 3):  # back and forth down the alley, bouncing off hips and the floor
+            if STRIKE[0][0] - 3 < f < STRIKE[-1][0] + 3:
+                continue
             t = (f % 60) / 60
             leg = (f // 60) % 2
             y0_, y1_ = (by + 7.5, by - 8.0) if leg == 0 else (by - 8.0, by + 7.5)
             ball.location = (bx + 0.4 * math.sin(f / 17), lerp(y0_, y1_, t), bz + 0.15 + 2.2 * abs(math.sin(t * math.pi * 2)) * (1 - 0.3 * t))
             ball.keyframe_insert("location", frame=f)
+        for f, loc in STRIKE:  # at the hold: struck off the lunging player's hip, at hip-to-chest height
+            ball.location = loc
+            ball.keyframe_insert("location", frame=f)
+        set_interp(ball, "LINEAR")
+        watchers = ["onlook0", "onlook1", "seller2", "onlook2", "stander1", "seller4", "stander4", "onlook0"]
         for k in range(10):  # onlookers at the open ends of the alley and along its edges
             end = 1 if k % 2 else -1
             ox, oy = (prng.uniform(-3.8, 3.8), -prng.uniform(17.5, 20.5)) if k < 6 else (end * 3.6, prng.uniform(-14, 4))  # the far end zone
-            still(prng.choice(["stander0", "stander1", "stander3", "stander4", "drinker1"]), bx + ox, by + oy, math.atan2(-oy, -ox) - math.pi / 2)
+            if V8 and k < len(watchers):
+                still(watchers[k], bx + ox, by + oy, math.atan2(-oy, -ox) - math.pi / 2)
+            else:
+                still(prng.choice(["stander0", "stander1", "stander3", "stander4", "drinker1"]), bx + ox, by + oy, math.atan2(-oy, -ox) - math.pi / 2)
         # ---- the reservoir edge: filling jars, carrying them away
         (rx, ry) = px2w(396, 560)
         wl = bpy.data.objects["reservoir"].data.vertices[0].co.z
-        shore = []  # the east bank, below the reservoir beat's camera
-        for xx in np.arange(-108.0, -90.0, 0.8):
-            for yy in np.arange(-80.0, -40.0, 0.8):
-                g_ = ground(xx, yy)
-                if wl + 0.25 < g_ < wl + 0.9 and seen(xx, yy, g_, (430, 470, 510), 80, 0.03):
-                    shore.append((float(xx), float(yy)))
+        shore = []  # the east bank, below the reservoir beat's camera: near enough to read (~100-150 px tall)
+        c470 = views[470][0].translation if 470 in views else None
+        seen(0, 0, 0, (470,))
         c470 = views[470][0].translation
-        shore.sort(key=lambda q: (q[0] - c470.x) ** 2 + (q[1] - c470.y) ** 2)  # nearest the reservoir beat's lens first
+        for xx in np.arange(-112.0, -84.0, 0.6):
+            for yy in np.arange(-80.0, -36.0, 0.6):
+                g_ = ground(xx, yy)
+                d_ = math.hypot(xx - c470.x, yy - c470.y)
+                if wl + 0.12 < g_ < wl + 2.6 and 11.0 < d_ < 22.0 and seen(xx, yy, g_, (430, 470, 510), 30, 0.08):
+                    shore.append((float(xx), float(yy), g_ - wl))
+        shore.sort(key=lambda q: q[2])  # the water's edge first
         log("shore points:", len(shore), "water at", round(wl, 2))
-        shore = pick(shore, 10, 2.2)
-        fillers = ["stander0", "stander3", "stander5", "stander7", "drinker1", "stander9"]
-        for j, (xx, yy) in enumerate(shore[:5]):  # at the water's edge, jars beside them
-            still(fillers[j], xx, yy, math.atan2(0, -1) + prng.uniform(-0.6, 0.6), tol=0.3)
+        near_ = lambda q: (q[0] - c470.x) ** 2 + (q[1] - c470.y) ** 2
+        edge_ = pick(sorted([q[:2] for q in shore if q[2] < 0.9], key=near_), 5, 2.0)
+        bank_ = pick(sorted([q[:2] for q in shore if q[2] > 1.0], key=near_), 4, 2.5)
+        fillers = ["stander0", "stander3", "pourer0", "stander7", "drinker1", "stander9"]
+        for j, (xx, yy) in enumerate(edge_):  # at the water's edge, jars beside them
+            still(fillers[j], xx, yy, math.atan2(-80 - yy, -113 - xx) - math.pi / 2 + prng.uniform(-0.5, 0.5), tol=0.3)
             pot(xx - 0.6, yy + 0.3, ground(xx - 0.6, yy + 0.3), 0.18, 0.4)
             pot(xx - 0.3, yy - 0.5, ground(xx - 0.3, yy - 0.5), 0.15, 0.34)
-        for j, (xx, yy) in enumerate(shore[5:9]):  # porters carrying full jars up the bank (on the back, by the forehead strap)
-            walker(["porter1", "porter2", "porter1", "porter2"][j], [(xx, yy), (xx + 2.0, yy + 26.0)], 8.0 * j)
+        for j, (xx, yy) in enumerate(bank_):  # porters carrying full jars up the bank (on the back, by the forehead strap)
+            walker(["porter1", "porter2", "porter1", "porter2"][j], [(xx - 3.0, yy - 2.0), (xx + 6.0, yy + 4.0)], 3.0 * j)
         # ---- at the houses: people by the hearth, pots and a woodpile
         houses = [f_ for f_ in FEATS if f_[0] == "solid" and f_[4] < 16]
         for k, (_, u, v, *_r) in enumerate(houses[:: max(1, len(houses) // 24)][:24]):
@@ -2828,7 +2944,7 @@ else:
             for j, (x, y, z, sr, sh) in enumerate(lst):
                 o = link(bpy.data.objects.new(f"{kind}{j}", meshes[kind]), pcoll)
                 o.location, o.scale, o.rotation_euler.z = (x, y, z), (sr, sr, sh), prng.uniform(0, 6.3)
-        po = props.obj("people_props", [M_POT, M_MAT, M_MAIZE, M_AWN], bevel=0.02)
+        po = props.obj("people_props", [M_POT, M_MAT, M_MAIZE, M_AWN, M_THATCH, M_WOOD], bevel=0.02)
         po.users_collection[0].objects.unlink(po)
         pcoll.objects.link(po)
         for o in scene.objects:
@@ -2865,12 +2981,13 @@ else:
         if V8:  # lower and closer at each stop, so the townspeople read
             g = lambda x, y: grid_sample(H_day, x, y)
             keys += orbit(127.0, 18.0, 70, g(126, -50) + 9, -101.0, -82.0, g(126, 0) + 5, 172, 242)  # the market in front of the temple stair
-            keys += [(264, (-45, 12, g(-45, 12) + 12), (-75, 27, g(-75, 27) + 1)),  # beside the causeway's east end, walkers close by
-                     (308, (-75, 0, g(-75, 0) + 28), (8, -6, pz))]  # turning to the big compound
-            keys += [(332, (129.5, -69.0, g(129, -66) + 5.5), (bx, by - 10, g(bx, by) + 0.5)),  # low at the north end, along the alley
-                     (392, (128.0, -70.0, g(128, -67) + 5.0), (bx, by - 11, g(bx, by) + 0.5))]
-            keys += [(418, (-88.0, -36.0, g(-88, -36) + 4.5), (-112, -80, g(-112, -80) + 1)),  # on the east bank, the dam beyond the water
-                     (516, (-90.0, -38.0, g(-90, -38) + 4.5), (-114, -82, g(-114, -82) + 1))]
+            keys += [(264, (150, -38, pz + 85), (-62, 24, pz)),  # high and east: the big compound in front, the causeway, the west compound beyond
+                     (308, (138, -48, pz + 78), (-48, 18, pz))]
+            keys += [(332, (129.3, -75.5, g(bx, by) + 2.7), (bx - 0.3, by - 10, g(bx, by) + 1.3)),  # low at the north end, the players filling the alley
+                     (392, (128.6, -76.3, g(bx, by) + 2.5), (bx - 0.2, by - 11, g(bx, by) + 1.3))]
+            wl_ = g(-121, -87.4) + 3.3
+            keys += [(418, (-89.0, -42.0, max(g(-89, -42), wl_) + 2.4), (-119, -82, wl_ + 1.2)),  # low on the east bank: the jar-fillers, the water and the dam behind
+                     (516, (-90.0, -44.0, max(g(-90, -44), wl_) + 2.2), (-120, -83, wl_ + 1.2))]
             keys += orbit(ex, ey, 80, g(ex, ey) + 36, -126.0, -98.0, g(ex, ey) + 2, 546, 702, n=4)
         else:
             keys += orbit(tx, ty, 68, 40, -150.0, -125.0, pz + 8, 172, 242)  # central temple, from the south-west ("temple pyramids" ~172)
@@ -3208,7 +3325,8 @@ else:
         for cx, cy, r in CLEARINGS:
             u0, v0 = cx / SPX + PU - r / SPX * 0.6, PV - cy / SPX - r / SPX * 0.5
             fl.append((u0, v0, u0 + r / SPX * 1.2, v0 + r / SPX))
-        maize(fl, irregular=True)
+        if not V8:  # v8: the rows read as wire fencing from the road; the clearings stay as open ground
+            maize(fl, irregular=True)
 
     # ---- per-clip light, camera and extras
     def cam_keys(keys):
@@ -3393,7 +3511,9 @@ else:
                  (150, (175, -680, 255), (160, -1750, pz)),
                  (215, (160, -1500, 190), (170, -2700, gr)),  # crossing the forest from the centre toward the road
                  (262, (175, -2620, 120), (195, -2960, gr)),  # the road appears ("highway" at 248)
-                 (300, (150, -2880, 48), (200, -2955, gr)),  # low mounds right beside the road (at 269)
+                 *([(285, (188, -2908, gr + 28), (212, -2966, gr + 1)),  # v8: low in the clearing, a mound beside the road, cars passing close
+                    (360, (196, -2906, gr + 27), (222, -2967, gr + 1))] if V8 else
+                   [(300, (150, -2880, 48), (200, -2955, gr))]),  # low mounds right beside the road (at 269)
                  (420, (300, -2850, 60), (420, -2960, gr)),  # farm clearings among the mounds
                  (540, (470, -2840, 80), (640, -2975, gr)),  # toward the town edge
                  (650, (480, -2950, 260), (560, -4600, gr)),  # rise over the forest ("So would scientists go?" at 548)

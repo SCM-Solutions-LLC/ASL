@@ -97,8 +97,8 @@ def _swap(spec, legs_only=False):
 POSES["pass"] = {"upperarm01.L": (0.12, 0.05, -1), "lowerarm01.L": (0.05, 0.2, -1), "upperarm01.R": (0.12, -0.05, -1), "lowerarm01.R": (0.04, 0.12, -1),
                  "upperleg01.L": (0.04, 0.12, -1), "lowerleg01.L": (0.0, -0.32, -1), "upperleg01.R": (0.03, -0.04, -1), "lowerleg01.R": (0.0, 0.0, -1)}
 POSES["walk_m"], POSES["pass_m"] = _swap(POSES["walk"]), _swap(POSES["pass"])
-_STRAP = {"upperarm01.L": (0.35, 0.45, 0.55), "lowerarm01.L": (-0.55, 0.15, 0.75), "upperarm01.R": (0.35, 0.45, 0.55), "lowerarm01.R": (-0.55, 0.15, 0.75), "lean": 0.32}
-for _i, _legs in enumerate(("walk", "pass", "walk_m", "pass_m")):  # hands up at the forehead strap, legs walking
+_STRAP = {"upperarm01.L": (0.25, 0.35, -0.7), "lowerarm01.L": (-0.45, 0.35, 0.8), "upperarm01.R": (0.25, 0.3, -0.75), "lowerarm01.R": (-0.4, 0.4, 0.75), "lean": 0.32}
+for _i, _legs in enumerate(("walk", "pass", "walk_m", "pass_m")):  # elbows down, hands steadying the strap at the chest, legs walking
     POSES[f"porter{_i}"] = {**{k: v for k, v in POSES[_legs].items() if "leg" in k}, **_STRAP}
 POSES["sit"] = {"upperarm01.L": (0.12, 0.45, -1), "lowerarm01.L": (-0.2, 1, -0.35), "upperarm01.R": (0.12, 0.45, -1), "lowerarm01.R": (-0.25, 1, -0.3),
                 "upperleg01.L": (0.35, 1, -0.08), "lowerleg01.L": (-0.6, 0.15, -0.35), "upperleg01.R": (0.35, 1, -0.08), "lowerleg01.R": (-0.6, 0.1, -0.4), "lean": 0.18}  # cross-legged on a mat
@@ -107,6 +107,18 @@ POSES["drink"] = {**POSES["stand"], "upperarm01.R": (0.2, 0.55, -0.55), "lowerar
 POSES["ball"] = {"upperarm01.L": (0.75, 0.15, -0.45), "lowerarm01.L": (0.3, 0.5, -0.2), "upperarm01.R": (0.7, -0.2, -0.45), "lowerarm01.R": (0.3, 0.4, -0.3),
                  "upperleg01.L": (0.12, 0.55, -1), "lowerleg01.L": (0.0, -0.15, -1), "upperleg01.R": (0.1, -0.35, -1), "lowerleg01.R": (0.0, -0.75, -1), "lean": 0.35}
 POSES["ball_m"] = _swap(POSES["ball"])
+# the ballgame in action: a low lunge onto one knee to strike with the hip, a turn with one arm down for balance,
+# crouched and ready with the weight on one leg
+POSES["strike"] = {"upperarm01.L": (0.85, 0.25, -0.45), "lowerarm01.L": (0.5, 0.6, -0.1), "upperarm01.R": (0.35, -0.6, -0.7), "lowerarm01.R": (0.1, -0.3, -1),
+                   "upperleg01.L": (0.25, 0.85, -0.55), "lowerleg01.L": (0.0, 0.05, -1), "upperleg01.R": (0.15, -0.45, -0.9), "lowerleg01.R": (0.0, -1, -0.25), "lean": 0.3}
+POSES["turn"] = {"upperarm01.L": (0.35, 0.1, -1), "lowerarm01.L": (0.15, 0.1, -1), "upperarm01.R": (0.8, 0.45, -0.1), "lowerarm01.R": (0.6, 0.7, 0.15),
+                 "upperleg01.L": (0.3, 0.4, -1), "lowerleg01.L": (0.0, -0.35, -1), "upperleg01.R": (0.05, -0.2, -1), "lowerleg01.R": (0.0, 0.1, -1), "lean": 0.22, "head": 0.4}
+POSES["ready"] = {"upperarm01.L": (0.35, 0.45, -0.8), "lowerarm01.L": (0.1, 0.8, -0.4), "upperarm01.R": (0.3, 0.4, -0.85), "lowerarm01.R": (0.05, 0.85, -0.35),
+                  "upperleg01.L": (0.2, 0.6, -0.8), "lowerleg01.L": (0.0, -0.3, -1), "upperleg01.R": (0.15, -0.1, -1), "lowerleg01.R": (0.0, -0.45, -1), "lean": 0.42}
+POSES["ready_m"] = _swap(POSES["ready"])
+POSES["point"] = {**POSES["stand"], "upperarm01.R": (0.35, 0.9, 0.05), "lowerarm01.R": (0.25, 1, 0.2), "head": 0.2}
+POSES["kneel_watch"] = {"upperarm01.L": (0.15, 0.55, -0.85), "lowerarm01.L": (0.0, 0.4, -1), "upperarm01.R": (0.2, 0.5, -0.85), "lowerarm01.R": (0.05, 0.45, -1),
+                        "upperleg01.L": (0.15, 0.4, -0.9), "lowerleg01.L": (0.0, -0.3, -1), "upperleg01.R": (0.12, 0.3, -0.95), "lowerleg01.R": (0.0, -0.25, -1), "lean": 0.5}  # hands on knees
 POSES["pour"] = {**POSES["stand"], "upperarm01.L": (0.1, 0.75, -0.6), "lowerarm01.L": (-0.35, 0.9, 0.05), "upperarm01.R": (0.1, 0.75, -0.6), "lowerarm01.R": (-0.35, 0.9, 0.05), "lean": 0.22, "nod": 0.3}
 
 
@@ -850,13 +862,15 @@ if args.set == "maya":  # (name, dress, pose, seed, decimate, extras); walkers c
     for b, (fem, load) in enumerate([(False, "basket"), (True, "jar"), (False, "jar"), (False, "basket"), (True, "basket")]):
         SPECS += [(f"porter{b}_{i}", "woman" if fem else "hipcloth", f"porter{i}", 120 + b, D, dict(female=fem, prop=load)) for i in range(4)]
     for b in range(2):
-        SPECS += [(f"ball{b}_{i}", "yoke", ph, 140 + b, D, {}) for i, ph in enumerate(("ball", "ball_m"))]
+        SPECS += [(f"ball{b}_{i}", "yoke", ph, 140 + b, D, {}) for i, ph in enumerate((("strike", "ready"), ("turn", "ready_m"))[b])]
+    SPECS += [("onlook0", "hipcloth", "point", 180, D, {}), ("onlook1", "woman", "kneel_watch", 181, D, dict(female=True, mat=BLUE)),
+              ("onlook2", "hipcloth", "kneel_watch", 182, D, dict(mat=RED))]
     SPECS += [("seller0", "woman", "serve", 150, D, dict(female=True, prop="bowl")), ("seller1", "woman", "sit", 151, D, dict(female=True, mat2=BLUE)),
               ("seller2", "hipcloth", "sit", 152, D, {}), ("seller3", "woman", "sit", 153, D, dict(female=True, mat=RED)),
               ("seller4", "woman", "sit", 154, D, dict(female=True, mat=BLUE)), ("seller5", "hipcloth", "serve", 155, D, dict(prop="bowl")),
               ("pourer0", "woman", "pour", 156, D, dict(female=True, prop="pour")), ("pourer1", "hipcloth", "pour", 157, D, dict(prop="pour"))]
     SPECS += [("drinker0", "hipcloth", "drink", 160, D, dict(prop="bowl")), ("drinker1", "woman", "drink", 161, D, dict(female=True, prop="bowl"))]
-    SPECS += [(f"stander{i}", "woman" if i % 2 else "hipcloth", ps, 170 + i, D, dict(female=bool(i % 2), mat=(RED if i == 2 else None))) for i, ps in enumerate(("stand", "talk", "hips", "stand", "talk", "shade", "hips", "stand", "talk", "drink"))]
+    SPECS += [(f"stander{i}", "woman" if i % 2 else "hipcloth", ps, 170 + i, D, dict(female=bool(i % 2), mat=(RED if i == 2 else None))) for i, ps in enumerate(("stand", "talk", "hips", "stand", "talk", "point", "hips", "stand", "talk", "drink"))]
 kept = {}
 if args.only:
     with bpy.data.libraries.load(str(OUT)) as (src, dst):
