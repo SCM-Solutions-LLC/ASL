@@ -25,8 +25,6 @@ const edit = makeEdit({ alignment, outro: 96 });
 const at = edit.at;
 
 const F = {
-  photo: at("photo") - 22, // "Not one known photo"
-  yet: at("yet"),
   so: at("so"),
   tease: at("where") - 6, // "And where it was hiding is even stranger."
   lies: at("lies") - 8, // "It lies under forest"
@@ -44,12 +42,12 @@ const F = {
   under: at("under", 1),
   scan: at("scan"), // "In the scan, they could make out all the hallmarks"
   temple: at("temple"),
-  plazas: at("plazas", 1),
-  ballcourt: at("ballcourt", 1) + 8, // the aligner runs about half a second early here
+  plazas: at("plazas"),
+  ballcourt: at("ballcourt") + 8, // the aligner runs about half a second early here
   reservoir: at("reservoir") + 10,
   looks: at("looks") - 16, // "And what looks like"
   y150: at("150"),
-  they: at("they", 2), // "They named it"
+  they: at("they", 1), // "They named it"
   wild: at("wilderness") - 50, // "And it wasn't deep in the wilderness"
   highway: at("highway"),
   farm: at("near"), // "near a town where people have been actively farming among the ruins"
@@ -160,11 +158,12 @@ const Render: React.FC<{ name: Clip; a: number; skip?: number }> = ({ name, a, s
 
 // ---------------------------------------------------------------- 1. hook: a temple under the forest (Blender)
 
-// Dawn mist over unbroken forest, an overgrown temple mound just breaking the canopy; on "Yet they
-// mapped its pyramids" a faint outline traces its shape. What found it stays the hook's question.
+// Dawn mist over unbroken forest, an overgrown temple mound just breaking the canopy. The clip starts
+// 96 frames in, so its faint pyramid outline (clip frames 280 to about 360) draws while the question
+// "So how do you map a city you have never seen?" is asked. What found it stays the hook's question.
 const Hook: React.FC = () => (
   <>
-    <Render name="hook" a={0} />
+    <Render name="hook" a={0} skip={96} />
     <Light a={0} b={F.tease} warm={0.12} />
   </>
 );
@@ -455,9 +454,7 @@ const Ui: React.FC = () => (
     <Shot a={F.also - X} b={F.ask - X}><Elsewhere /></Shot>
     <Shot a={F.ask - X} b={F.end + 30}><NamedEnd /></Shot>
 
-    <HeadlineBox line1="A lost Maya city" line2="unknown to science" from={0} to={F.photo} />
-    <HeadlineBox line1="2024: not one" line2="known photo" from={F.photo} to={F.yet} />
-    <HeadlineBox line1="Yet they mapped" line2="its pyramids" from={F.yet} to={F.so} />
+    <HeadlineBox line1="A lost Maya city" line2="unknown to science" from={0} to={F.so} />
     <HeadlineBox line1="Map a city" line2="you've never seen?" from={F.so} to={F.tease - X} />
     <HeadlineBox line1="And where" line2="it was hiding?" from={F.tease - X} to={F.lies - X} />
     <HeadlineBox line1="Under forest in" line2="Campeche, Mexico" from={F.lies - X} to={F.y2013 - X} />
@@ -490,7 +487,7 @@ export const mayaCityValeriana: Short = {
   ui: () => <Ui />,
   music: "discovery",
   sfx: [
-    { at: F.photo, name: "tap", volume: 0.18 },
+    { at: F.so, name: "tap", volume: 0.18 },
     { at: F.lies - X, name: "whoosh", volume: 0.15 },
     { at: F.laser, name: "whoosh", volume: 0.12 },
     { at: F.ground, name: "whoosh", volume: 0.15 },
