@@ -1,0 +1,90 @@
+A continent almost nobody can point to. You've probably seen a tiny piece of it.
+It's hiding under the sea. This is the real seafloor of the southwest Pacific. The pale shape around New Zealand is Zealandia: about 4.9 million square kilometres of continental crust.
+94% of it is underwater. Only New Zealand, New Caledonia and a few small islands rise above the waves. Its most common depth is about 1.1 km below sea level.
+So why call it a continent? Its rocks are continental: granite, limestone, schist, not just ocean-floor basalt. Its crust is thicker than ocean floor. It stands well above the seabed around it. And it is big and separate.
+25 km from being part of Australia. Here its edge comes within 25 km of Australia's. A strip of ocean floor 3,600 m deep, the Cato Trough, keeps them apart. Without it, geologists say, Australia would just be 4.9 million square kilometres bigger.
+Why did it sink? It was part of the supercontinent Gondwana. Between about 105 and 85 million years ago, its crust was stretched thin before it broke away. The thinned crust cooled and sank.
+Its rock map was finished in 2023. A geologist named it in 1995. In 2017 a team made the case that it is a continent. In 2023 geologists finished a first geological map of all of it, helped by rocks dredged up from the seabed. Should schools teach Zealandia as a continent?
+---
+SOURCES (for approval: every claim on the slides, with the source behind it)
+
+FORMAT: Carousel for Sat 2026-12-12 (Instagram, TikTok photo post, Facebook;
+square copies for a YouTube Community post), 7 slides at 1080x1350, no
+voice-over, short-hook style. Each line above is one slide (headline first,
+then body). Subject not covered by any earlier Huhnestly post or script (B1).
+
+- "GSA2017": Mortimer, N., Campbell, H.J., Tulloch, A.J., King, P.R.,
+  Stagpoole, V.M., Wood, R.A., Rattenbury, M.S., Sutherland, R., Adams, C.J.,
+  Collot, J., and Seton, M., 2017, "Zealandia: Earth's hidden continent",
+  GSA Today 27(3):27-35, doi:10.1130/GSATG321A.1 (read in full 2026-12-10).
+- "TEC2023": Mortimer, N., and 13 others, 2023, "Reconnaissance basement
+  geology and tectonics of North Zealandia", Tectonics 42, e2023TC007961,
+  doi:10.1029/2023TC007961 (read in full 2026-12-10).
+- "GEBCO": GEBCO Compilation Group (2025) GEBCO 2025 Grid,
+  doi:10.5285/37c52e96-24ea-67ce-e063-7086abc05f29, and GEBCO 2026 Grid,
+  doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa (public domain), read as
+  Terrain-RGB tiles from huggingface.co/datasets/markmclaren/global-bathymetry-pmtiles
+  (CC0). Land outlines: Natural Earth 1:10m land and minor islands (public domain).
+
+1. Hook "A continent almost nobody can point to." GSA2017: Zealandia
+   "is still not well known to the broad international science community";
+   it is absent from the usual list of continents ("the six geological
+   continents—Eurasia, Africa, North America, South America, Antarctica, and
+   Australia"). Rhetorical, not a measured statistic.
+   "You've probably seen a tiny piece of it": New Zealand is part of Zealandia
+   (GSA2017, Luyendyk's 1995 name covered "New Zealand, the Chatham Rise,
+   Campbell Plateau, and Lord Howe Rise"). Photo: NASA Suomi NPP VIIRS image of
+   New Zealand, 9 Jan 2015 (NASA/Goddard/NPP).
+2. "about 4.9 million square kilometres of continental crust": GSA2017
+   abstract, "A 4.9 Mkm2 region of the southwest Pacific Ocean is made up of
+   continental crust." TEC2023 rounds to "5 Mkm2". "The pale shape around New
+   Zealand": on the GEBCO map, Zealandia's plateaus and rises are the shallow
+   (pale) seafloor; GSA2017: "a deliberately chosen color ramp on a satellite
+   gravity-derived bathymetry map provides an excellent visualization of the
+   extent of continental crust"; its edge is "at water depths between 2500 and
+   4000 m". The map's colour ramp turns pale above about 2,500 m depth. The map
+   is a real data map, not an outline; labels name only places GSA2017 places
+   in Zealandia. Map projection: Web Mercator (noted in the description).
+3. "94% of it is underwater": GSA2017, "Today it is 94% submerged" and
+   "~94% submerged below current sea level". TEC2023 says "95% submerged"; the
+   older paper's figure is used because it is the one the 2017 area
+   calculation rests on. "Only New Zealand, New Caledonia and a few small
+   islands": GSA2017 Fig. 2 islands (Lord Howe, Norfolk, Chatham, Bounty,
+   Antipodes, Auckland, Campbell). "most common depth about 1.1 km": GSA2017,
+   "Zealandia has a modal elevation of ~−1100 m (Cogley, 1984)".
+4. GSA2017 abstract: "elevated bathymetry relative to surrounding oceanic
+   crust, diverse and silica-rich rocks, and relatively thick and low-velocity
+   crustal structure. Its isolation from Australia and large area support its
+   definition as a continent". Rock examples: GSA2017 lists continental rocks
+   "such as granite, rhyolite, limestone, quartzite, greywacke, schist, and
+   gneiss" against oceanic "basalt and gabbro". "big": >1 Mkm2 criterion.
+   Photo: ISS astronaut photo iss071e051532, 5 May 2024, Lake Tekapo and the
+   mountains of New Zealand's South Island (NASA).
+5. GSA2017: "The edges of Australia and Zealandia continental crust approach
+   to within 25 km across the Cato Trough (Fig. 2). The Cato Trough is 3600 m
+   deep and floored by oceanic crust" and "If the Cato Trough did not exist,
+   then the content of this paper would be describing the scientific advance
+   that the Australian continent was 4.9 Mkm2 larger than previously
+   thought." Map position of the label: GEBCO depth profile along 23.5°S shows
+   a narrow trough about 3,650 m deep near 154.9°E, between the Marion Plateau
+   and the Zealandia side; the leader points there.
+6. GSA2017: "Zealandia was formerly part of Gondwana"; "Zealandia experienced
+   widespread Late Cretaceous (ca. 105–85 Ma) extension prior to Gondwana
+   supercontinent breakup"; "Thermal relaxation and isostatic balance of the
+   thinned continental crust of Zealandia and West Antarctica ultimately led
+   to their submergence." TEC2023: "During the Paleogene, cooling of the
+   previously thinned Zealandia crust led to its submergence." Diagram is a
+   simplified, not-to-scale cross-section (noted in the description).
+7. "A geologist named it in 1995": GSA2017, "The name Zealandia was first
+   proposed by Luyendyk (1995)". "In 2017 a team made the case that it is a
+   continent": GSA2017, "the purpose of this paper is to formally put forth
+   the scientific case for the continent of Zealandia". "In 2023 geologists finished
+   a first geological map of all of it, helped by rocks dredged up from the
+   seabed": TEC2023 abstract, "New rock dredge samples supply key information
+   ... This study completes onland and offshore reconnaissance geological
+   mapping of the entire 5 Mkm2 Zealandia continent"; lead author Mortimer is
+   the same as GSA2017 ("they"). "Reconnaissance" = first, broad-scale map;
+   the slide says "a first geological map" and the headline "Its rock map was
+   finished in 2023" (the geological map, broad scale), not "the first fully mapped
+   continent" (that wording is not in either paper). Closing question is a
+   question, not a claim.

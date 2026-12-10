@@ -1,0 +1,319 @@
+{
+  "script": "script/zealandia.txt",
+  "sha256": "85d2709d9101103d152ea96fcac83da5b968b0970ae8ba60c4175d7fed600176",
+  "checked": "2026-12-10",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "A continent almost nobody can point to.",
+      "where": "on-screen: slide 1 headline",
+      "verdict": "confirmed",
+      "source_checked": "GSA2017 (/tmp/src/gsa2017.md) Introduction",
+      "note": "Rhetorical, not a statistic. GSA2017: Zealandia 'is still not well known to the broad international science community'; the paper lists the accepted continents as 'Eurasia, Africa, North America, South America, Antarctica, and Australia' and is written 'to formally put forth the scientific case for the continent of Zealandia'. Calling it a continent matches both papers (TEC2023: 'the 95% submerged Zealandia continent'). The rendered headline matches the script line."
+    },
+    {
+      "n": 2,
+      "claim": "A4 (viewer who stops at slide 1): there is a little-known continent, and New Zealand (the photo) is a small piece of it.",
+      "where": "on-screen: slide 1 as a whole (headline, body, NZ photo)",
+      "verdict": "confirmed",
+      "source_checked": "GSA2017 (/tmp/src/gsa2017.md) abstract, Introduction; TEC2023 (/tmp/src/tectonics2023.md) section 2",
+      "note": "Nothing false is left with someone who swipes away: the continent is unnamed and 'underwater' is held back (G1 met). NZ is part of Zealandia (Luyendyk's 1995 name covered 'New Zealand, the Chatham Rise, Campbell Plateau, and Lord Howe Rise'). That continent status is argued rather than decreed by any official body is acknowledged by the slide 7 question."
+    },
+    {
+      "n": 3,
+      "claim": "You've probably seen a tiny piece of it.",
+      "where": "on-screen: slide 1 body, over NASA photo of New Zealand",
+      "verdict": "confirmed",
+      "source_checked": "GSA2017 (/tmp/src/gsa2017.md) ('~94% of the area of Zealandia currently is submerged')",
+      "note": "NZ's land (~268,000 km2) is about 5-6% of 4.9 Mkm2, so 'tiny piece' is fair. 'Probably seen' is rhetorical."
+    },
+    {
+      "n": 4,
+      "claim": "Credit: New Zealand from orbit, Jan 2015 · NASA/Goddard/Suomi NPP",
+      "where": "on-screen: slide 1 credit",
+      "verdict": "confirmed",
+      "source_checked": "https://images-api.nasa.gov/search?nasa_id=GSFC_20171208_Archive_e000827 (fetched 2026-12-10)",
+      "note": "NASA: 'This image taken from the Suomi NPP satellite's VIIRS instrument of New Zealand was collected on January 9, 2015'; 'Credit: NASA/Goddard/NPP'."
+    },
+    {
+      "n": 5,
+      "claim": "It's hiding under the sea.",
+      "where": "on-screen: slide 2 headline",
+      "verdict": "confirmed",
+      "source_checked": "GSA2017 (/tmp/src/gsa2017.md) abstract ('Today it is 94% submerged')",
+      "note": "Supported by the 94% figure; the body names the 6% that is not hidden on the next slide."
+    },
+    {
+      "n": 6,
+      "claim": "'SEA DRAWN FLAT' (left panel label: the sea painted one flat blue, beside the GEBCO seafloor panel)",
+      "where": "on-screen: slide 2 left panel label",
+      "verdict": "confirmed",
+      "source_checked": "Rendered slide out-carousel/zealandia/02.png; src/carousel/zealandia.tsx S2; public/SOURCES.json entries for public/img/zealandia/wide_flat.jpg and wide.jpg (SHA-1s match the files); tools/zealandia_maps.py colour(flat=True) and crop('wide','wide_flat',...); pixel check of wide_flat.jpg",
+      "note": "Re-check of the relabelled panel (was 'HOW MAPS SHOW IT', marked unverified). The new label only describes the picture: colour(flat=True) replaces every sea pixel with one RGB (38,96,150), and wide_flat.jpg is about 87% that single blue plus land colour (no depth data shown); the darkening toward the bottom on the slide is S2's gradient overlay, not the image. It makes no claim about how other maps draw the region, so the earlier objection no longer applies, and it does not say the left panel shows Zealandia. It is the same crop as the right panel (crop centre 165E, -38), so the before/after comparison is fair. Minor, off-screen: the SOURCES.json note for wide_flat.jpg still says '(how ordinary maps show it)'; not shown on screen or in the script, but worth trimming if it feeds the post description."
+    },
+    {
+      "n": 7,
+      "claim": "'THE REAL SEAFLOOR' (right panel: GEBCO depth map)",
+      "where": "on-screen: slide 2 right panel label",
+      "verdict": "confirmed",
+      "source_checked": "GEBCO grid as rendered by tools/zealandia_maps.py; /tmp/work/wide.json, wide_E.npy",
+      "note": "The panel is drawn from GEBCO depths (hill-shaded, own colour ramp), not an illustration. Spot checks of the grid behind slides 2, 3 and 5 match the labelled features (see claims 15-17, 29)."
+    },
+    {
+      "n": 8,
+      "claim": "The pale shape around New Zealand is Zealandia (with the 'ZEALANDIA' tag)",
+      "where": "on-screen: slide 2 body and tag",
+      "verdict": "confirmed",
+      "source_checked": "GSA2017 (/tmp/src/gsa2017.md) ('a deliberately chosen color ramp on a satellite gravity-derived bathymetry map provides an excellent visualization of the extent of continental crust'; edge 'at water depths between 2500 and 4000 m'); GEBCO grid",
+      "note": "The map's ramp turns pale shallower than about 2,500 m, which sits at or inside GSA2017's edge, so the big pale mass is Zealandia or smaller. The tag spans about 160-177°E, 35.7-38.3°S and is centred at 168.8°E 36.9°S (GEBCO about -1,660 m, on Zealandia), next to Northland. Minor point: the Kermadec/Lau-Colville arcs and the halo around Fiji at the top right are not Zealandia (GSA2017: their 'continental nature remains unproven'). They show narrower and darker (mid-blue) than the main pale shape and are not 'around New Zealand', so I don't count it as misleading."
+    },
+    {
+      "n": 9,
+      "claim": "about 4.9 million km² of continental crust",
+      "where": "on-screen: slide 2 body",
+      "verdict": "confirmed",
+      "source_checked": "GSA2017 (/tmp/src/gsa2017.md) abstract; TEC2023 (/tmp/src/tectonics2023.md)",
+      "note": "GSA2017: 'A 4.9 Mkm2 region of the southwest Pacific Ocean is made up of continental crust.' TEC2023 rounds it to '5 Mkm2'. The SOURCES block records this."
+    },
+    {
+      "n": 10,
+      "claim": "Credit: Seafloor: GEBCO grid (public domain) · land: Natural Earth",
+      "where": "on-screen: slides 2, 3, 5 credit",
+      "verdict": "confirmed",
+      "source_checked": "SOURCES block GEBCO entry; public/SOURCES.json wide.jpg entry; tools/zealandia_maps.py",
+      "note": "The maps are built from GEBCO 2026 Terrain-RGB tiles plus Natural Earth 10m land/minor islands, as the script shows. GEBCO says the grid is in the public domain. The CC0 tile repackaging is credited in SOURCES and the description, not on screen. That is acceptable."
+    },
+    {
+      "n": 11,
+      "claim": "94% of it is underwater.",
+      "where": "on-screen: slide 3 headline",
+      "verdict": "confirmed",
+      "source_checked": "GSA2017 (/tmp/src/gsa2017.md) abstract and 'Zealandia as a Continent'; TEC2023 (/tmp/src/tectonics2023.md) abstract",
+      "note": "GSA2017: 'Today it is 94% submerged'; '~94% submerged below current sea level'. TEC2023 says 95%. A3: the SOURCES block records the disagreement and why the 2017 figure was chosen. The two figures are within rounding."
+    },
+    {
+      "n": 12,
+      "claim": "Only New Zealand, New Caledonia and a few small islands rise above the waves.",
+      "where": "on-screen: slide 3 body",
+      "verdict": "confirmed",
+      "source_checked": "GSA2017 (/tmp/src/gsa2017.md) Fig. 2 caption; TEC2023 (/tmp/src/tectonics2023.md) section 2",
+      "note": "TEC2023: 'Apart from New Zealand and New Caledonia, the only parts of North Zealandia currently above sea level are the Cenozoic volcanic Norfolk, Lord Howe, and Loyalty Islands, and small uninhabited coral sand cays and reefs'. GSA2017 Fig. 2 labels the southern islands (Chatham, Bounty, Antipodes, Auckland, Campbell)."
+    },
+    {
+      "n": 13,
+      "claim": "Its most common depth is about 1.1 km below sea level.",
+      "where": "on-screen: slide 3 body",
+      "verdict": "confirmed",
+      "source_checked": "GSA2017 (/tmp/src/gsa2017.md) 'Zealandia as a Continent'",
+      "note": "GSA2017: 'Zealandia has a modal elevation of ~−1100 m (Cogley, 1984)'. 'Most common depth' is a correct plain-language word for the mode."
+    },
+    {
+      "n": 14,
+      "claim": "NEW ZEALAND / above water",
+      "where": "on-screen: slide 3 map leader",
+      "verdict": "confirmed",
+      "source_checked": "GEBCO nz grid; Natural Earth land",
+      "note": "The dot is at 172.5°E 42.5°S, on land in the South Island."
+    },
+    {
+      "n": 15,
+      "claim": "LORD HOWE RISE / underwater (dot at 162.5°E 34°S)",
+      "where": "on-screen: slide 3 map leader",
+      "verdict": "confirmed",
+      "source_checked": "GEBCO nz grid (/tmp/work/nz_E.npy); GSA2017 (/tmp/src/gsa2017.md) (Luyendyk's list); TEC2023 (/tmp/src/tectonics2023.md) section 2",
+      "note": "Depth at the dot is 859 m (nearby 834-895 m). An east-west profile along 34°S shows the rise from about 160 to 164.5°E (about 860-2,200 m), with the abyssal Tasman Basin to the west (about 4,200-4,800 m) and the New Caledonia Trough to the east (about 3,000 m). So the dot sits on the crest of the rise."
+    },
+    {
+      "n": 16,
+      "claim": "CHATHAM RISE / underwater",
+      "where": "on-screen: slide 3 map leader",
+      "verdict": "confirmed",
+      "source_checked": "GEBCO nz grid; GSA2017 (/tmp/src/gsa2017.md)",
+      "note": "The dot is at 180°E 43.6°S, depth 401 m, on the Chatham Rise east of the South Island. GSA2017 places it in Zealandia."
+    },
+    {
+      "n": 17,
+      "claim": "CAMPBELL PLATEAU / underwater",
+      "where": "on-screen: slide 3 map leader",
+      "verdict": "confirmed",
+      "source_checked": "GEBCO nz grid; GSA2017 (/tmp/src/gsa2017.md)",
+      "note": "The dot is at 170.5°E 48.3°S, depth about 1,165 m, southeast of the South Island on the Campbell Plateau. GSA2017 places it in Zealandia."
+    },
+    {
+      "n": 18,
+      "claim": "Its rocks are continental: granite, limestone, schist, not just ocean-floor basalt.",
+      "where": "on-screen: slide 4 body",
+      "verdict": "confirmed",
+      "source_checked": "GSA2017 (/tmp/src/gsa2017.md) 'Zealandia as a Continent'",
+      "note": "GSA2017: continents have rocks 'such as granite, rhyolite, limestone, quartzite, greywacke, schist, and gneiss', while oceanic crust is 'basalt and gabbro'. Zealandia yields 'greywacke, schist, granite, and other siliceous continental rocks', and its oldest known rocks are 'Middle Cambrian limestones'. 'Not just' correctly allows for the basalts Zealandia also has (TEC2023 Fairway Ridge basalts)."
+    },
+    {
+      "n": 19,
+      "claim": "Its crust is thicker than ocean floor.",
+      "where": "on-screen: slide 4 body",
+      "verdict": "confirmed",
+      "source_checked": "GSA2017 (/tmp/src/gsa2017.md)",
+      "note": "GSA2017: crust 10-30 km thick, >40 km under parts of the South Island; 'everywhere thicker than the ~7-km-thick crust of the ocean basins'."
+    },
+    {
+      "n": 20,
+      "claim": "It stands well above the seabed around it.",
+      "where": "on-screen: slide 4 body",
+      "verdict": "confirmed",
+      "source_checked": "GSA2017 (/tmp/src/gsa2017.md)",
+      "note": "GSA2017: 'Zealandia is everywhere substantially elevated above the surrounding oceanic crust.'"
+    },
+    {
+      "n": 21,
+      "claim": "And it is big and separate.",
+      "where": "on-screen: slide 4 body",
+      "verdict": "confirmed",
+      "source_checked": "GSA2017 (/tmp/src/gsa2017.md) abstract and 'Isolation and Size'",
+      "note": "GSA2017: 'Its isolation from Australia and large area support its definition as a continent'; 'Being >1 Mkm2 in area ... large enough to be termed a continent'."
+    },
+    {
+      "n": 22,
+      "claim": "CONTINENTAL ROCK / New Zealand's South Island (leader on ISS photo of the Lake Tekapo area)",
+      "where": "on-screen: slide 4 photo leader",
+      "verdict": "confirmed",
+      "source_checked": "https://images-api.nasa.gov/search?nasa_id=53724091225_a897db05fa_o (fetched 2026-12-10); GSA2017 (/tmp/src/gsa2017.md)",
+      "note": "NASA: 'iss071e051532 (May 5, 2024) -- Lake Tekapo ... as the International Space Station orbited 266 miles above New Zealand's South Island'. The dot is on the land west of the lake. The ground there is glacial gravel worn from greywacke (Torlesse) mountains. That is continental material on continental crust, and GSA2017 counts onland New Zealand as continental."
+    },
+    {
+      "n": 23,
+      "claim": "Credit: Lake Tekapo, from the ISS, May 2024 · NASA",
+      "where": "on-screen: slide 4 credit",
+      "verdict": "confirmed",
+      "source_checked": "NASA Image Library 53724091225_a897db05fa_o",
+      "note": "Matches the NASA record (iss071e051532, 5 May 2024, JSC)."
+    },
+    {
+      "n": 24,
+      "claim": "25 km from being part of Australia.",
+      "where": "on-screen: slide 5 headline",
+      "verdict": "confirmed",
+      "source_checked": "GSA2017 (/tmp/src/gsa2017.md) 'Isolation and Size'",
+      "note": "Headline compression of two GSA2017 sentences: the edges 'approach to within 25 km across the Cato Trough', and 'If the Cato Trough did not exist ... the Australian continent was 4.9 Mkm2 larger than previously thought'. The body on the same slide gives the exact meaning (a 25 km strip of oceanic floor). It does not overstate."
+    },
+    {
+      "n": 25,
+      "claim": "Here its edge comes within 25 km of Australia's.",
+      "where": "on-screen: slide 5 body",
+      "verdict": "confirmed",
+      "source_checked": "GSA2017 (/tmp/src/gsa2017.md)",
+      "note": "GSA2017: 'The edges of Australia and Zealandia continental crust approach to within 25 km across the Cato Trough (Fig. 2).'"
+    },
+    {
+      "n": 26,
+      "claim": "A strip of ocean floor 3,600 m deep, the Cato Trough, keeps them apart.",
+      "where": "on-screen: slide 5 body",
+      "verdict": "confirmed",
+      "source_checked": "GSA2017 (/tmp/src/gsa2017.md); TEC2023 (/tmp/src/tectonics2023.md) section 2",
+      "note": "GSA2017: 'The Cato Trough is 3600 m deep and floored by oceanic crust'. TEC2023: 'The narrow Cato Trough separates Zealandia from the Marion and Queensland Plateaus of the Australian continent.'"
+    },
+    {
+      "n": 27,
+      "claim": "Without it, geologists say, Australia would just be 4.9 million km² bigger.",
+      "where": "on-screen: slide 5 body",
+      "verdict": "confirmed",
+      "source_checked": "GSA2017 (/tmp/src/gsa2017.md)",
+      "note": "GSA2017: 'If the Cato Trough did not exist, then the content of this paper would be describing the scientific advance that the Australian continent was 4.9 Mkm2 larger than previously thought.' It is attributed ('geologists say')."
+    },
+    {
+      "n": 28,
+      "claim": "Map tags 'AUSTRALIA' and 'ZEALANDIA'",
+      "where": "on-screen: slide 5 map",
+      "verdict": "confirmed",
+      "source_checked": "GEBCO cato grid (/tmp/work/cato_E.npy); TEC2023 (/tmp/src/tectonics2023.md) section 2",
+      "note": "The AUSTRALIA tag sits on the Queensland coast and shelf near 152°E. The ZEALANDIA tag is centred at about 157.6°E 22.2°S (GEBCO about -2,280 m), east of the Cato Trough on the Zealandia side (Kenn Plateau area). That is south of the Mellish Rise, which TEC2023 puts north of Zealandia."
+    },
+    {
+      "n": 29,
+      "claim": "CATO TROUGH / 3,600 m deep (leader at about 154.9°E 23.5°S)",
+      "where": "on-screen: slide 5 map leader",
+      "verdict": "confirmed",
+      "source_checked": "GEBCO cato grid; GSA2017 (/tmp/src/gsa2017.md)",
+      "note": "Depth at the dot is 3,669 m (nearby 3,643-3,693 m). A profile along 23.5°S shows a narrow trough between about 154.75 and 155.1°E (deepest about 3,650 m), with the Marion Plateau side (about 800-900 m) to the west and the Zealandia side (about 1,500-2,200 m) to the east. The label repeats GSA2017's 3,600 m."
+    },
+    {
+      "n": 30,
+      "claim": "Why did it sink? It was part of the supercontinent Gondwana.",
+      "where": "on-screen: slide 6 headline and body",
+      "verdict": "confirmed",
+      "source_checked": "GSA2017 (/tmp/src/gsa2017.md) abstract; TEC2023 (/tmp/src/tectonics2023.md) Introduction",
+      "note": "GSA2017: 'Zealandia was formerly part of Gondwana'. TEC2023: 'formerly part of Gondwana'."
+    },
+    {
+      "n": 31,
+      "claim": "Between about 105 and 85 million years ago, its crust was stretched thin before it broke away.",
+      "where": "on-screen: slide 6 body",
+      "verdict": "confirmed",
+      "source_checked": "GSA2017 (/tmp/src/gsa2017.md)",
+      "note": "GSA2017: 'Zealandia experienced widespread Late Cretaceous (ca. 105–85 Ma) extension prior to Gondwana supercontinent breakup'. Fig. 5 caption: 'pre-breakup intra-continental extension of Zealandia and West Antarctica from 105 to 85 Ma'."
+    },
+    {
+      "n": 32,
+      "claim": "The thinned crust cooled and sank.",
+      "where": "on-screen: slide 6 body",
+      "verdict": "confirmed",
+      "source_checked": "GSA2017 (/tmp/src/gsa2017.md); TEC2023 (/tmp/src/tectonics2023.md) Introduction",
+      "note": "GSA2017: 'Thermal relaxation and isostatic balance of the thinned continental crust ... ultimately led to their submergence.' TEC2023: 'During the Paleogene, cooling of the previously thinned Zealandia crust led to its submergence.'"
+    },
+    {
+      "n": 33,
+      "claim": "Diagram: '1 Part of Gondwana' (block above a 'sea level' line), '2 Stretched thin' (wider, thinner, still mostly above sea level), '3 Cooled and sank' (fully below sea level)",
+      "where": "on-screen: slide 6 cross-section",
+      "verdict": "confirmed",
+      "source_checked": "GSA2017 (/tmp/src/gsa2017.md); TEC2023 (/tmp/src/tectonics2023.md); SOURCES block item 6",
+      "note": "The order (thick, then stretched thin, then cooled and submerged) follows GSA2017 and TEC2023, and the SOURCES block notes the diagram as simplified and not to scale (A6). It is a cartoon, but nothing misleads: step 1 draws sea on both sides of a crust that was then attached to Gondwana on one side, and step 3 drowns all of it rather than 94%. Optional: a land stub on one side of step 1 and NZ's tip above the line in step 3 would answer a pedant. Not required."
+    },
+    {
+      "n": 34,
+      "claim": "Its rock map was finished in 2023.",
+      "where": "on-screen: slide 7 headline",
+      "verdict": "confirmed",
+      "source_checked": "TEC2023 (/tmp/src/tectonics2023.md) abstract and Plain Language Summary; first published 12 Sep 2023, Tectonics 42(10)",
+      "note": "TEC2023: 'This study completes onland and offshore reconnaissance geological mapping of the entire 5 Mkm2 Zealandia continent'; 'is now complete'; 'Zealandia is ... to have its basement, sedimentary basins and volcanic rocks fully mapped out to the continent-ocean boundary'. 'Finished' drops 'reconnaissance', but the body sentence right below says 'a first geological map', and the authors themselves say 'complete'. No 'first fully mapped continent' claim is made."
+    },
+    {
+      "n": 35,
+      "claim": "A geologist named it in 1995.",
+      "where": "on-screen: slide 7 body",
+      "verdict": "confirmed",
+      "source_checked": "GSA2017 (/tmp/src/gsa2017.md) Introduction",
+      "note": "GSA2017: 'The name Zealandia was first proposed by Luyendyk (1995)' (paper in Geology, v. 23). The source does not give Luyendyk's job title. He is a marine geophysicist, and 'geologist' in the broad earth-scientist sense is acceptable."
+    },
+    {
+      "n": 36,
+      "claim": "In 2017 a team made the case that it is a continent.",
+      "where": "on-screen: slide 7 body",
+      "verdict": "confirmed",
+      "source_checked": "GSA2017 (/tmp/src/gsa2017.md)",
+      "note": "GSA Today 27(3), 2017, 11 authors: 'the purpose of this paper is to formally put forth the scientific case for the continent of Zealandia'."
+    },
+    {
+      "n": 37,
+      "claim": "In 2023 geologists finished a first geological map of all of it, helped by rocks dredged up from the seabed.",
+      "where": "on-screen: slide 7 body",
+      "verdict": "confirmed",
+      "source_checked": "TEC2023 (/tmp/src/tectonics2023.md) abstract, Plain Language Summary, Discussion",
+      "note": "TEC2023: 'New rock dredge samples supply key information'; 'This study completes ... reconnaissance geological mapping of the entire 5 Mkm2 Zealandia continent'. The new North Zealandia map 'complements an earlier geological map of South Zealandia' (Tulloch et al. 2019), so 'finished' (completing coverage of the whole) fits better than 'made in one go'. The wording fits. Magnetic data also helped, which the slide doesn't need to mention."
+    },
+    {
+      "n": 38,
+      "claim": "Credit: New Caledonia, another piece above water · Landsat 7, May 2001 · NASA",
+      "where": "on-screen: slide 7 credit",
+      "verdict": "confirmed",
+      "source_checked": "https://images-api.nasa.gov/search?nasa_id=GSFC_20171208_Archive_e001883 (fetched 2026-12-10); TEC2023 (/tmp/src/tectonics2023.md) section 2",
+      "note": "NASA: Landsat 7 ETM+ image of Île Balabio off the northern tip of Grande Terre, New Caledonia, 10 May 2001, 'Credit: NASA/GSFC/Landsat'. TEC2023 names New Caledonia among Zealandia's 'major emergent highs', so 'another piece above water' is correct."
+    },
+    {
+      "n": 39,
+      "claim": "Should schools teach Zealandia as a continent?",
+      "where": "on-screen: slide 7 closing question",
+      "verdict": "confirmed",
+      "source_checked": "GSA2017 (/tmp/src/gsa2017.md) Introduction",
+      "note": "A genuine, topic-specific question (G2), not a claim. It implies Zealandia is not on the usual school list, which matches GSA2017 (not on the standard six-continent list, 'still not well known')."
+    }
+  ]
+}
