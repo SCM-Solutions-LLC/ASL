@@ -521,5 +521,47 @@
     "licence": "apache-2.0",
     "ship": true,
     "note": "Read of script/tunguska.txt. Qwen3-TTS Base is Apache-2.0 per its model card; the cloned reference is itself synthetic (designed from a text description), not a real person (GUARDRAILS D3). Time-stretched with librosa (no pitch change)."
+  },
+  "public/img/zealandia/viirs-nz.jpg": {
+    "source": "NASA/Goddard/NPP, Suomi NPP VIIRS image of New Zealand, 9 Jan 2015, NASA Image and Video Library id GSFC_20171208_Archive_e000827 (images.nasa.gov). NASA imagery is not copyrighted (NASA media guidelines). File SHA-1 75dcaff5e54bb820d3a9e1654574d5a23c66579c.",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Zealandia carousel. Cropped to 4:5, brightness and contrast +5%. Slide 1."
+  },
+  "public/img/zealandia/iss-tekapo.jpg": {
+    "source": "NASA, ISS Expedition 71 crew photo iss071e051532, 5 May 2024, Lake Tekapo, South Island, New Zealand. NASA Image and Video Library id 53724091225_a897db05fa_o. NASA imagery is not copyrighted. File SHA-1 e4e5f84594986c4bec4b5bd02884b70f07bbfba1.",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Zealandia carousel. Cropped to 4:5, brightness and contrast +5%. Slide 4."
+  },
+  "public/img/zealandia/landsat-new-caledonia.jpg": {
+    "source": "NASA Earth Observatory, Landsat 7 ETM+ image of the lagoons of New Caledonia, 10 May 2001. NASA Image and Video Library id GSFC_20171208_Archive_e001883. NASA imagery is not copyrighted. File SHA-1 1c29102157e2580f4ec0fff7755408942d21531e.",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Zealandia carousel. Cropped to 4:5. Slide 7."
+  },
+  "public/img/zealandia/wide.jpg": {
+    "source": "Own work: seafloor map made by tools/zealandia_maps.py from the GEBCO 2025/2026 Grid (GEBCO Compilation Group, doi:10.5285/37c52e96-24ea-67ce-e063-7086abc05f29 and doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa; public domain, 'may be used free of charge'), read as Mapbox Terrain-RGB tiles from huggingface.co/datasets/markmclaren/global-bathymetry-pmtiles (CC0). Land: Natural Earth 1:10m land + minor islands (public domain, github.com/nvkelso/natural-earth-vector). Hill-shaded, own colour ramp, Web Mercator. File SHA-1 55fdb2c7f90d233b12671420f79037c1d774dc1e.",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Zealandia carousel. Southwest Pacific, zoom 6 tiles. Slide 2 (right part)."
+  },
+  "public/img/zealandia/wide_flat.jpg": {
+    "source": "Own work: seafloor map made by tools/zealandia_maps.py from the GEBCO 2025/2026 Grid (GEBCO Compilation Group, doi:10.5285/37c52e96-24ea-67ce-e063-7086abc05f29 and doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa; public domain, 'may be used free of charge'), read as Mapbox Terrain-RGB tiles from huggingface.co/datasets/markmclaren/global-bathymetry-pmtiles (CC0). Land: Natural Earth 1:10m land + minor islands (public domain, github.com/nvkelso/natural-earth-vector). Sea drawn as one flat blue, for contrast with the real seafloor, Web Mercator. File SHA-1 cf898ea76f216a660026fffaf1d46df5e75bac38.",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Zealandia carousel. Slide 2 (left part)."
+  },
+  "public/img/zealandia/nz.jpg": {
+    "source": "Own work: seafloor map made by tools/zealandia_maps.py from the GEBCO 2025/2026 Grid (GEBCO Compilation Group, doi:10.5285/37c52e96-24ea-67ce-e063-7086abc05f29 and doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa; public domain, 'may be used free of charge'), read as Mapbox Terrain-RGB tiles from huggingface.co/datasets/markmclaren/global-bathymetry-pmtiles (CC0). Land: Natural Earth 1:10m land + minor islands (public domain, github.com/nvkelso/natural-earth-vector). Hill-shaded, own colour ramp, Web Mercator. File SHA-1 603573250d6c97789c8d9286e69020c7dc007817.",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Zealandia carousel. New Zealand region, zoom 7 tiles. Slide 3."
+  },
+  "public/img/zealandia/cato.jpg": {
+    "source": "Own work: seafloor map made by tools/zealandia_maps.py from the GEBCO 2025/2026 Grid (GEBCO Compilation Group, doi:10.5285/37c52e96-24ea-67ce-e063-7086abc05f29 and doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa; public domain, 'may be used free of charge'), read as Mapbox Terrain-RGB tiles from huggingface.co/datasets/markmclaren/global-bathymetry-pmtiles (CC0). Land: Natural Earth 1:10m land + minor islands (public domain, github.com/nvkelso/natural-earth-vector). Hill-shaded, own colour ramp, Web Mercator. File SHA-1 a18e28d4304bc80f572e9c5bee1755dec05f2807.",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Zealandia carousel. Cato Trough region off Queensland, zoom 8 tiles. Slide 5."
   }
 }
