@@ -52,6 +52,7 @@ const F = {
   they: at("they", 2), // "They named it"
   wild: at("wilderness") - 50, // "And it wasn't deep in the wilderness"
   highway: at("highway"),
+  farm: at("near"), // "near a town where people have been actively farming among the ruins"
   why: at("would"), // "So would scientists go?"
   inah: at("mexico's"), // "Mexico's heritage institute said its team was planning a visit"
   but2: at("but", 1), // "But Auld-Thomas said"
@@ -314,7 +315,7 @@ const Named: React.FC = () => {
 };
 
 // The forest crossing from the city's centre to the highway, measured out: a dot runs along a line
-// while the readout climbs to "about 3 km" (script item 11: roughly three kilometres, PAPER Figure 3).
+// while the readout climbs to "within about 3 km" (script item 11: within about three kilometres, PAPER Figure 3).
 const Distance: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
@@ -328,8 +329,8 @@ const Distance: React.FC = () => {
   const label: React.CSSProperties = { position: "absolute", top: 26, fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 30 : 22, color: COLOR.white, textShadow: `0 3px 12px ${COLOR.labelShadow}`, whiteSpace: "nowrap" };
   return (
     <div style={{ position: "absolute", left: (W - w) / 2, width: w, top: H * (v ? 0.6 : 0.7), opacity: o }}>
-      <div style={{ textAlign: "center", marginBottom: 26, fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 84 : 60, color: COLOR.white, textShadow: `0 4px 18px ${COLOR.labelShadow}` }}>
-        {km >= 2.95 ? "about 3 km" : `${km.toFixed(1)} km`}
+      <div style={{ textAlign: "center", marginBottom: 26, fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 72 : 52, whiteSpace: "nowrap", color: COLOR.white, textShadow: `0 4px 18px ${COLOR.labelShadow}` }}>
+        {km >= 2.95 ? "within about 3 km" : `${km.toFixed(1)} km`}
       </div>
       <div style={{ position: "relative", height: 8, borderRadius: 4, background: "rgba(255,255,255,0.35)" }}>
         <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${t * 100}%`, borderRadius: 4, background: COLOR.highlight }} />
@@ -415,7 +416,9 @@ const Ui: React.FC = () => (
     <HeadlineBox line1="A Maya capital's" line2="hallmarks" from={F.scan - X} to={F.scan - X + 536} />
     <HeadlineBox line1="Founded" line2="before AD 150?" from={F.scan - X + 536} to={F.they - X} />
     <HeadlineBox line1="They named it" line2="Valeriana" from={F.they - X} to={F.wild - X} />
-    <HeadlineBox line1="About 3 km from" line2="the highway" from={F.wild - X} to={F.why - X} />
+    <HeadlineBox line1="Not deep in" line2="the wilderness" from={F.wild - X} to={F.highway} />
+    <HeadlineBox line1="Buildings right" line2="beside the highway" from={F.highway} to={F.farm} />
+    <HeadlineBox line1="People farm" line2="among the ruins" from={F.farm} to={F.why - X} />
     <HeadlineBox line1="2024: a visit" line2="was planned" from={F.why - X} to={F.ask - X} />
     <HeadlineBox line1="How many more" line2="are hiding?" from={F.ask - X} to={F.voEnd + 4} />
     <FollowCard from={F.voEnd + 8} />

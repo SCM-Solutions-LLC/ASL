@@ -1,8 +1,8 @@
-# DRAFT — A student found a lost Maya city on page 16 of a Google search (Wed Dec 9, 2026 slot)
+# DRAFT — The lost Maya city Valeriana (Wed Dec 9, 2026 slot)
 
 Not approved, not uploaded. Nothing in this branch posts anywhere (GUARDRAILS F1).
 
-**Revision 2 (Dec 8, Saawan's notes):** more 3D, a much stronger hook than the drawn search page, livelier narration, and a 6,764 section that is engaging and not covered by the headline box. Saawan chose 3D over the canopy photo, so the photo placeholder is gone. Render: `maya-city-valeriana-v2.mp4` (new file name).
+**Revision 2 (Dec 8, Saawan's notes; history only, superseded: the 6,764 count and the Elizabeth Graham line are not in the current cut):** more 3D, a much stronger hook than the drawn search page, livelier narration, and a 6,764 section that is engaging and not covered by the headline box. Saawan chose 3D over the canopy photo, so the photo placeholder is gone. Render: `maya-city-valeriana-v2.mp4` (new file name).
 
 - **Short:** `maya-city-valeriana`, composition `maya-city-valeriana-Lidar` (9:16). A 16:9 cut `maya-city-valeriana-LidarWide` also exists.
 - **Length:** about 128 s (124.6 s of voice + 3.2 s follow card). Under 3 minutes (E5). No burned-in captions.
@@ -17,7 +17,7 @@ Not approved, not uploaded. Nothing in this branch posts anywhere (GUARDRAILS F1
 - **Fact-check (A7), revision 5:** gate passes, 42 of 42 claims confirmed. The new ending took three checker rounds: the first wording framed his BBC answer as the reason no one had gone, and the present tense implied the city is still unvisited today; the line is now dated 2024 and includes INAH's (Mexico's heritage institute) planned visit (INAH Boletín 676).
 - **Voice:** re-recorded with the same Qwen3 clone, 100.9 s.
 
-**Revision 6 (Dec 9-10, Saawan's notes on v5):** v5's 3D was blurry (rendered at 720 wide and upscaled), so every clip is re-rendered at native 1080x1920. The structures section is slower and reads as full sentences with a bridge line ("In the scan, they could make out all the hallmarks of a Maya capital..."); "E-group" is replaced by plain words ("a group of buildings laid out in an early Maya style", tag "EARLY-STYLE BUILDINGS?"); the highway distance is given (centre roughly 3 km from the highway, measured on the paper's Figure 3; ancient buildings right beside the road) and counted out on screen during the forest crossing; the opening pyramid outline is complete; the closing forest fills with glowing outlines of imagined cities; and the hook gains a second tease chosen by Saawan ("And where it was hiding is even stranger."). Render: `maya-city-valeriana-v6.mp4`, 2:03 (119.3 s of voice + follow card).
+**Revision 6 (Dec 9-10, Saawan's notes on v5):** v5's 3D was blurry (rendered at 720 wide and upscaled), so every clip is re-rendered at native 1080x1920. The structures section is slower and reads as full sentences with a bridge line ("In the scan, they could make out all the hallmarks of a Maya capital..."); "E-group" is replaced by plain words ("a group of buildings laid out in an early Maya style", tag "EARLY-STYLE BUILDINGS?"); the highway distance is given (centre within about 3 km of the highway, measured on the paper's Figure 3 as an upper bound, because the road runs off the edge of that map; ancient buildings right beside the road) and counted out on screen during the forest crossing; the opening pyramid outline is complete; the closing forest fills with glowing outlines of imagined cities; and the hook gains a second tease chosen by Saawan ("And where it was hiding is even stranger."). Render: `maya-city-valeriana-v6.mp4`, 2:03 (119.3 s of voice + follow card).
 
 - **City model corrected (Dec 9):** the first v6 city had a pyramid inside a courtyard that the paper's Figure 4 shows flat and empty (my misreading, caught by the fact-checker). The model now follows the figure: two quadrangles of range buildings round open courts joined by a walled causeway, a temple on the central mound at the head of the plaza, the ballcourt, the dam and reservoir, and the E-Group (pyramid on its west mound facing a long east platform). The opening outline stands over the E-Group mound. Under "THE REAL LASER SCAN" the ground is the figure alone.
 - **Fact-check (A7), revision 6:** see the PR for the final gate result. BBC, Tulane and INAH pages are blocked from the cloud, so their sentences were confirmed word for word on Saawan's Mac. No published estimate exists of how many Maya cities remain unfound, so none is given. The BBC's "15 minutes hike from a major road" is not used; the paper's own map is. The "known photo" headline carries its date ("2024: not one / known photo").
@@ -39,7 +39,7 @@ In the drafts folder:
 3. Through the leaves: the canopy dissolves into a point cloud ("FREE ONLINE").
 4. The real laser scan (the paper's Figure 4 relief, "THE REAL LASER SCAN"), then the city rises from it: "HOW IT MAY HAVE LOOKED".
 5. The city in its day, one structure at a time: "TEMPLE PYRAMID", "PLAZAS AND CAUSEWAY", "BALLCOURT", "DAM: A RESERVOIR", "EARLY-STYLE BUILDINGS?".
-6. "VALERIANA"; it dissolves to "TODAY": a flight across the forest with a distance counter running from "CITY CENTRE" to "HIGHWAY" (to "about 3 km"), then "THE HIGHWAY", mounds beside the road, farm clearings.
+6. "VALERIANA"; it dissolves to "TODAY": a flight across the forest with a distance counter running from "CITY CENTRE" to "HIGHWAY" (ending on "within about 3 km"), then "THE HIGHWAY", mounds beside the road, farm clearings.
 7. Rise over the forest: "2024: a visit / was planned" with a name plate for INAH, Mexico's heritage institute; glowing outlines of imagined cities light up one by one; closing question card; follow card (not voiced).
 
 ## Captions
@@ -70,7 +70,7 @@ Sources:
 - Tulane University news, 29 Oct 2024 (his highway quote)
 - Fernandez-Diaz et al. 2014, Remote Sensing 6: 9951-10001
 - INAH Boletín 676 (2024): planned visit
-All 3D scenes are illustrations made in Blender, not to scale (the aircraft, the visible laser, the point clouds and the opening pyramid outline included). The city in its day is a reconstruction of how it may have looked, laid out on the authors' lidar plan (Figure 4); the scan's 3D relief is computed from the published image's shading, not measured heights; the glowing city outlines at the end are imagined shapes, not real sites. The 3 km highway distance is measured on the paper's Figure 3. Textures and sky: Poly Haven (CC0). Synthetic narration.
+All 3D scenes are illustrations made in Blender, not to scale (the aircraft, the visible laser, the point clouds and the opening pyramid outline included). The city in its day is a reconstruction of how it may have looked, laid out on the authors' lidar plan (Figure 4); the scan's 3D relief is computed from the published image's shading, not measured heights; the glowing city outlines at the end are imagined shapes, not real sites. The highway distance (within about 3 km of the city centre) is measured on the paper's Figure 3, where the road runs off the edge of the map. Textures and sky: Poly Haven (CC0). Synthetic narration.
 
 #maya #archaeology #shorts
 ```

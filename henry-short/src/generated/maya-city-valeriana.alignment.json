@@ -1,8 +1,8 @@
 {
- "generated_by": "tools/tts.py --engine qwen3 --seed 0 --tempo 1.0 ; holds inserted after \"temple pyramids,\" (0.6 s) and \"A ballcourt,\" (0.9 s) so each structure is on screen as it is named",
+ "generated_by": "tools/tts.py --engine qwen3 --seed 0 --tempo 1.0 ; holds inserted after \"temple pyramids,\" (0.6 s) and \"A ballcourt,\" (0.9 s) so each structure is on screen as it is named ; the highway sentence (\"Its centre lies within about three kilometres of...\") re-recorded alone with the same clone and seed and spliced into the same span (3% faster, inside the old span, so no later word moves) ; that sentence's word times measured with faster-whisper (base.en)",
  "script": "script/maya-city-valeriana.txt",
  "audio": "public/vo/maya-city-valeriana.wav",
- "sha256": "5396ca16da6738753468bca6611199cc493097eb173a3036524da4a77552ebe3",
+ "sha256": "0d4b190ac5f32aaa16584a4f49bd7359537fc98283be16cbc276cf6a7aa7b844",
  "words": [
   {
    "text": "In",
@@ -1121,98 +1121,103 @@
   },
   {
    "text": "Its",
-   "start": 88.38,
-   "end": 88.673
+   "start": 88.72,
+   "end": 88.95
   },
   {
    "text": "centre",
-   "start": 88.673,
-   "end": 89.05
+   "start": 88.95,
+   "end": 89.18
   },
   {
    "text": "lies",
-   "start": 89.05,
-   "end": 89.371
+   "start": 89.18,
+   "end": 89.44
   },
   {
-   "text": "roughly",
-   "start": 89.371,
-   "end": 89.777
+   "text": "within",
+   "start": 89.44,
+   "end": 89.76
+  },
+  {
+   "text": "about",
+   "start": 89.76,
+   "end": 90.06
   },
   {
    "text": "three",
-   "start": 89.777,
-   "end": 90.127
+   "start": 90.06,
+   "end": 90.38
   },
   {
    "text": "kilometres",
-   "start": 90.127,
-   "end": 90.615
+   "start": 90.38,
+   "end": 90.66
   },
   {
-   "text": "from",
-   "start": 90.615,
-   "end": 90.936
+   "text": "of",
+   "start": 90.66,
+   "end": 91.12
   },
   {
    "text": "the",
-   "start": 90.936,
-   "end": 91.228
+   "start": 91.12,
+   "end": 91.24
   },
   {
    "text": "area's",
-   "start": 91.228,
-   "end": 91.606
+   "start": 91.24,
+   "end": 91.66
   },
   {
    "text": "only",
-   "start": 91.606,
-   "end": 91.927
+   "start": 91.66,
+   "end": 91.88
   },
   {
    "text": "highway,",
-   "start": 91.927,
-   "end": 92.333
+   "start": 91.88,
+   "end": 92.78
   },
   {
    "text": "and",
-   "start": 92.333,
-   "end": 92.626
+   "start": 92.78,
+   "end": 92.94
   },
   {
    "text": "ancient",
-   "start": 92.626,
-   "end": 93.031
+   "start": 92.94,
+   "end": 93.26
   },
   {
    "text": "buildings",
-   "start": 93.031,
-   "end": 93.494
+   "start": 93.26,
+   "end": 93.66
   },
   {
    "text": "sit",
-   "start": 93.494,
-   "end": 93.787
+   "start": 93.66,
+   "end": 94.0
   },
   {
    "text": "right",
-   "start": 93.787,
-   "end": 94.136
+   "start": 94.0,
+   "end": 94.32
   },
   {
    "text": "beside",
-   "start": 94.136,
-   "end": 94.514
+   "start": 94.32,
+   "end": 94.52
   },
   {
    "text": "the",
-   "start": 94.514,
-   "end": 94.806
+   "start": 94.52,
+   "end": 94.86
   },
   {
    "text": "road.",
-   "start": 94.806,
-   "end": 95.127
+   "start": 94.86,
+   "end": 95.17
   },
   {
    "text": "In",
