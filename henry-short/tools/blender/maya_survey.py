@@ -1456,7 +1456,32 @@ else:
         t.projection = "BOX"
         t.projection_blend = 0.3
         nt.links.new(vec, t.inputs["Vector"])
-        return t.outputs["Color"]
+        if not V8:
+            return t.outputs["Color"]
+        # break the tiling: a second lookup, turned and rescaled, blended in by a slow noise
+        t2 = nt.nodes.new("ShaderNodeTexImage")
+        t2.image, t2.projection, t2.projection_blend = t.image, "BOX", 0.3
+        rot = nt.nodes.new("ShaderNodeVectorRotate")
+        rot.rotation_type = "Z_AXIS"
+        rot.inputs["Angle"].default_value = 0.83
+        sc_ = nt.nodes.new("ShaderNodeVectorMath")
+        sc_.operation = "MULTIPLY_ADD"
+        sc_.inputs[1].default_value = (0.73, 0.73, 0.73)
+        sc_.inputs[2].default_value = (0.37, 0.61, 0.0)
+        nt.links.new(vec, rot.inputs["Vector"])
+        nt.links.new(rot.outputs[0], sc_.inputs[0])
+        nt.links.new(sc_.outputs[0], t2.inputs["Vector"])
+        bn = node(nt, "ShaderNodeTexNoise", Scale=0.45, Detail=2.0)
+        nt.links.new(vec, bn.inputs["Vector"])
+        mr = nt.nodes.new("ShaderNodeMapRange")
+        mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = 0.4, 0.6
+        nt.links.new(bn.outputs["Fac"], mr.inputs["Value"])
+        mx_ = nt.nodes.new("ShaderNodeMix")
+        mx_.data_type = "RGBA"
+        nt.links.new(mr.outputs[0], mx_.inputs["Factor"])
+        nt.links.new(t.outputs["Color"], mx_.inputs["A"])
+        nt.links.new(t2.outputs["Color"], mx_.inputs["B"])
+        return mx_.outputs["Result"]
 
     def scan_mat(name, tid, size, tint=(1, 1, 1), bump=0.4, red=None, dirt=0.5, edge_wear=0.0):
         """Lime plaster, thatch or wood from a scan: tinted, with noise-driven dirt and weathering and a little
@@ -1527,13 +1552,57 @@ else:
             nt.links.new(geo.outputs["Position"], mp_.inputs["Vector"])
             sk_ = node(nt, "ShaderNodeTexNoise", Scale=1.6, Detail=3.0)
             nt.links.new(mp_.outputs[0], sk_.inputs["Vector"])
-            streak = math_node(nt, "MULTIPLY", math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", sk_.outputs["Fac"], 0.5, clamp=True), 2.4), wall)
+            streak = math_node(nt, "MULTIPLY", math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", sk_.outputs["Fac"], 0.42, clamp=True), 4.0), wall)
+            un = node(nt, "ShaderNodeTexNoise", Scale=0.18, Detail=5.0)  # uneven plaster: broad lighter and darker patches
+            nt.links.new(tc.outputs["Object"], un.inputs["Vector"])
+            umix = nt.nodes.new("ShaderNodeMix")
+            umix.data_type = "RGBA"
+            umix.blend_type = "MULTIPLY"
+            nt.links.new(math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", un.outputs["Fac"], 0.35, clamp=True), 2.2), umix.inputs["Factor"])
+            nt.links.new(c, umix.inputs["A"])
+            umix.inputs["B"].default_value = (0.72, 0.66, 0.58, 1)
+            c = umix.outputs["Result"]
+            # chipped edges: the plaster gone from exposed corners, the stone beneath showing
+            aoe = nt.nodes.new("ShaderNodeAmbientOcclusion")
+            aoe.inside = True
+            aoe.samples = 4
+            aoe.inputs["Distance"].default_value = 0.15
+            cn = node(nt, "ShaderNodeTexNoise", Scale=2.5, Detail=8.0)
+            nt.links.new(tc.outputs["Object"], cn.inputs["Vector"])
+            chip = math_node(nt, "GREATER_THAN", math_node(nt, "ADD", math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", 1.0, aoe.outputs["AO"]), 1.6), cn.outputs["Fac"]), 1.05)
+            cmix = nt.nodes.new("ShaderNodeMix")
+            cmix.data_type = "RGBA"
+            nt.links.new(chip, cmix.inputs["Factor"])
+            nt.links.new(c, cmix.inputs["A"])
+            stv = nt.nodes.new("ShaderNodeVectorMath")
+            stv.operation = "SCALE"
+            nt.links.new(tc.outputs["Object"], stv.inputs[0])
+            stv.inputs["Scale"].default_value = 1.0 / 1.5
+            stone = nt.nodes.new("ShaderNodeMix")
+            stone.data_type = "RGBA"
+            stone.blend_type = "MULTIPLY"
+            stone.inputs["Factor"].default_value = 1.0
+            nt.links.new(scanmap(nt, stv.outputs[0], "rock_face_03", "diff"), stone.inputs["A"])
+            stone.inputs["B"].default_value = (0.95, 0.88, 0.75, 1)
+            nt.links.new(stone.outputs["Result"], cmix.inputs["B"])
+            c = cmix.outputs["Result"]
+            # darker lower courses: rising damp
+            gz = nt.nodes.new("ShaderNodeSeparateXYZ")
+            nt.links.new(tc.outputs["Generated"], gz.inputs[0])
+            low = math_node(nt, "SUBTRACT", 1.0, math_node(nt, "MULTIPLY", gz.outputs["Z"], 6.0), clamp=True)
+            lmix = nt.nodes.new("ShaderNodeMix")
+            lmix.data_type = "RGBA"
+            lmix.blend_type = "MULTIPLY"
+            nt.links.new(math_node(nt, "MULTIPLY", low, 0.55), lmix.inputs["Factor"])
+            nt.links.new(c, lmix.inputs["A"])
+            lmix.inputs["B"].default_value = (0.55, 0.5, 0.4, 1)
+            c = lmix.outputs["Result"]
             smix = nt.nodes.new("ShaderNodeMix")
             smix.data_type = "RGBA"
             smix.blend_type = "MULTIPLY"
-            nt.links.new(math_node(nt, "MINIMUM", streak, 0.6), smix.inputs["Factor"])
+            nt.links.new(math_node(nt, "MINIMUM", streak, 0.85), smix.inputs["Factor"])
             nt.links.new(c, smix.inputs["A"])
-            smix.inputs["B"].default_value = (0.5, 0.45, 0.38, 1)
+            smix.inputs["B"].default_value = (0.4, 0.36, 0.3, 1)
             ao2 = nt.nodes.new("ShaderNodeAmbientOcclusion")
             ao2.samples = 4
             ao2.inputs["Distance"].default_value = 2.5
@@ -1675,8 +1744,26 @@ else:
         nt.links.new(math_node(nt, "MULTIPLY", math_node(nt, "MAXIMUM", math_node(nt, "SUBTRACT", nz2.outputs["Fac"], 0.45), 0.0), 1.6), pdm.inputs["Factor"])
         nt.links.new(pcol.outputs["Result"], pdm.inputs["A"])
         pdm.inputs["B"].default_value = (0.55, 0.48, 0.38, 1)
-        nt.links.new(pdm.outputs["Result"], pl.inputs["Base Color"])
-        nt.links.new(scanmap(nt, pv.outputs[0], "worn_cracked_plaster", "rough", True), pl.inputs["Roughness"])
+        if V8:  # damp patches and a few shallow puddles on the plaster
+            wn = node(nt, "ShaderNodeTexNoise", Scale=0.09, Detail=3.0)
+            nt.links.new(tc.outputs["Object"], wn.inputs["Vector"])
+            damp_ = math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", wn.outputs["Fac"], 0.55, clamp=True), 5.0)
+            pud = math_node(nt, "GREATER_THAN", wn.outputs["Fac"], 0.7)
+            wm = nt.nodes.new("ShaderNodeMix")
+            wm.data_type = "RGBA"
+            wm.blend_type = "MULTIPLY"
+            nt.links.new(math_node(nt, "MINIMUM", math_node(nt, "ADD", math_node(nt, "MULTIPLY", damp_, 0.5), math_node(nt, "MULTIPLY", pud, 0.4)), 0.85), wm.inputs["Factor"])
+            nt.links.new(pdm.outputs["Result"], wm.inputs["A"])
+            wm.inputs["B"].default_value = (0.42, 0.38, 0.32, 1)
+            nt.links.new(wm.outputs["Result"], pl.inputs["Base Color"])
+            rmx = nt.nodes.new("ShaderNodeMix")
+            nt.links.new(pud, rmx.inputs["Factor"])
+            nt.links.new(scanmap(nt, pv.outputs[0], "worn_cracked_plaster", "rough", True), rmx.inputs["A"])
+            rmx.inputs["B"].default_value = 0.04
+            nt.links.new(rmx.outputs["Result"], pl.inputs["Roughness"])
+        else:
+            nt.links.new(pdm.outputs["Result"], pl.inputs["Base Color"])
+            nt.links.new(scanmap(nt, pv.outputs[0], "worn_cracked_plaster", "rough", True), pl.inputs["Roughness"])
         pbp = node(nt, "ShaderNodeBump", Strength=0.6, Distance=0.03)
         nt.links.new(scanmap(nt, pv.outputs[0], "worn_cracked_plaster", "disp", True), pbp.inputs["Height"])
         nt.links.new(pbp.outputs[0], pl.inputs["Normal"])
@@ -1969,13 +2056,19 @@ else:
         z0 = grid_sample(H_day, x, y) - 0.3
         mb = MB()
         L = 30.0
-        mb.box(x, y, z0 - 0.1, 9.0, L + 6, 0.25)  # plastered alley floor, end zones open
+        mb.box(x, y, z0 - 0.1, 9.0, L + 6, 0.45 if V8 else 0.25)  # plastered alley floor, end zones open
         for side in (-1, 1):
+            if V8:  # the outer faces finished like the other ranges: red dado, moulding, a stair up to the top
+                mb.box(x + side * 16.45, y, z0 - 0.2, 0.12, L, 0.9, mi=1)
+                mb.box(x + side * 13.05, y, z0 + 3.9, 0.12, L, 0.6, mi=4)
+                mb.box(x + side * 12.75, y, z0 + 6.6, 0.12, L - 8.2, 0.7, mi=4)
+                for st in range(8):  # a steep stair on the outer side, from the platform up to the wall top, mid-length
+                    mb.box(x + side * (13.0 + (st + 0.5) * 0.4), y, z0 + 0.9, 0.4, 4.0, 4.35 - st * 0.55, mi=0)
             # each range: low base, a sloped plastered bench facing the alley, a vertical wall, then a building
             mb.box(x + side * 10.5, y, z0 - 0.2, 12.0, L, 1.1)  # base platform
             mb.frustum(x + side * 6.2, y, z0 + 0.9, 3.4, L, z0 + 2.7, 0.6, L)  # sloped bench (alley side)
             mb.box(x + side * 6.0, y, z0 + 0.9, 0.5, L, 0.25, mi=1)  # thin red band along the bench foot
-            mb.box(x + side * 10.0, y, z0 + 0.9, 6.0, L, 4.0)  # vertical wall behind the bench
+            mb.box(x + side * 10.0, y, z0 + 0.9, 6.0, L, 4.0, mi=4 if V8 else 0)  # vertical wall behind the bench (v8: red, like the other ranges)
             mb.box(x + side * 10.0, y, z0 + 4.9, 6.4, L + 0.4, 0.35)  # wall top moulding
             mb.box(x + side * 10.6, y, z0 + 5.25, 4.2, L - 8, 2.5)  # low building on top
             mb.box(x + side * 10.6, y, z0 + 7.5, 4.45, L - 7.7, 0.22, mi=1)  # thin red band under the roof
@@ -2219,7 +2312,7 @@ else:
         core = math_node(nt, "SUBTRACT", 1.0, math_node(nt, "DIVIDE", rad.outputs["Value"], width), clamp=True)
         fade = math_node(nt, "SUBTRACT", 1.0, gen.outputs["Z"], clamp=True)
         dens = math_node(nt, "MULTIPLY", math_node(nt, "MULTIPLY", core, fade),
-                         math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", nz.outputs["Fac"], 0.35, clamp=True), 1.2))
+                         math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", nz.outputs["Fac"], 0.35, clamp=True), 2.6 if V8 else 1.2))
         vol = node(nt, "ShaderNodeVolumePrincipled", Color=(0.75, 0.74, 0.72, 1))
         nt.links.new(dens, vol.inputs["Density"])
         nt.links.new(vol.outputs[0], out.inputs["Volume"])
@@ -2227,7 +2320,8 @@ else:
         fm, fnt, fout = new_mat("hearth")
         fem = node(fnt, "ShaderNodeEmission", Color=(1.0, 0.42, 0.1, 1), Strength=40.0)
         fnt.links.new(fem.outputs[0], fout.inputs["Surface"])
-        for k, (_, u, v, *_r) in enumerate(houses[:: max(1, len(houses) // 16)][:16]):
+        nsm = 28 if V8 else 16
+        for k, (_, u, v, *_r) in enumerate(houses[:: max(1, len(houses) // nsm)][:nsm]):
             x, y = px2w(u, v)
             x, y = x + rng.uniform(-6, 6), y + rng.uniform(-6, 6)
             bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=0.35, location=(x, y, grid_sample(H_day, x, y) + 0.2))
@@ -2298,43 +2392,105 @@ else:
         glass = body_mat("car_glass", (0.02, 0.025, 0.03), 0.0)
         tyre = body_mat("tyre", (0.02, 0.02, 0.02), 0.0)
         hub = body_mat("hub", (0.6, 0.6, 0.62), 0.9)
-        spec = {  # length, width, (body height, cabin: front, back, top, inset), wheel radius
-            "sedan": (4.6, 1.8, 0.75, (1.3, -1.4, 1.45, 0.12), 0.32),
-            "hatch": (4.0, 1.75, 0.78, (1.1, -1.9, 1.5, 0.1), 0.31),
-            "pickup": (5.3, 1.9, 0.95, (1.4, -0.4, 1.85, 0.1), 0.38),
-            "bus": (11.5, 2.5, 1.0, (5.6, -5.6, 3.2, 0.02), 0.5)}
+        def lamp(name, col, strength):
+            m, nt, out = new_mat(name)
+            e = node(nt, "ShaderNodeEmission", Strength=strength)
+            e.inputs["Color"].default_value = (*col, 1)
+            b = node(nt, "ShaderNodeBsdfPrincipled", Roughness=0.2)
+            b.inputs["Base Color"].default_value = (*col, 1)
+            a = nt.nodes.new("ShaderNodeAddShader")
+            nt.links.new(b.outputs[0], a.inputs[0])
+            nt.links.new(e.outputs[0], a.inputs[1])
+            nt.links.new(a.outputs[0], out.inputs["Surface"])
+            return m
+        head_m, tail_m, trim = lamp("headlamp", (1.0, 0.95, 0.85), 3.0), lamp("taillamp", (0.7, 0.02, 0.01), 2.0), body_mat("trim", (0.015, 0.015, 0.015), 0.0)
+        # side profiles: (x along the length, roof/deck height) from the back to the front, plus beltline height and width
+        PROF = {
+            "sedan": ([(-2.35, 0.78), (-2.25, 0.95), (-1.65, 1.0), (-1.25, 1.06), (-0.55, 1.43), (0.3, 1.46), (1.15, 1.02), (1.8, 0.92), (2.3, 0.8), (2.38, 0.62)], 0.98, 1.82, 0.32),
+            "hatch": ([(-2.0, 0.8), (-1.95, 1.05), (-1.8, 1.42), (-1.2, 1.5), (0.25, 1.48), (1.05, 1.0), (1.6, 0.88), (2.0, 0.66)], 0.98, 1.76, 0.31),
+            "pickup": ([(-2.7, 0.75), (-2.65, 1.12), (-0.55, 1.12), (-0.5, 1.12), (-0.35, 1.8), (0.75, 1.82), (1.35, 1.25), (2.2, 1.12), (2.62, 0.95), (2.7, 0.7)], 1.15, 1.95, 0.38),
+            "bus": ([(-5.75, 0.6), (-5.7, 3.05), (-5.4, 3.2), (5.3, 3.2), (5.65, 2.95), (5.75, 0.6)], 1.25, 2.5, 0.5)}
 
         def vehicle(name, kind, col):
-            L, W, hb, (cf, cb, ct, ins), wr = spec[kind]
-            mb = MB()
-            mb.frustum(0, 0, wr * 0.55, W, L, hb, W, L - 0.15, mi=0, ang=math.pi / 2)  # the lower body, along +x
-            if kind == "pickup":
-                mb.box(-1.6, 0, hb, W, 2.1, 0.45, mi=0, ang=math.pi / 2)  # the bed's sides (a box, open look from the dark top)
-                mb.box(-1.6, 0, hb + 0.05, W - 0.12, 2.0, 0.41, mi=3, ang=math.pi / 2)
-            if kind == "bus":
-                mb.box(0, 0, hb, W, L, ct - hb - 0.15, mi=0, ang=math.pi / 2)
-                mb.box(0, 0, hb + 0.6, W + 0.02, L - 0.6, 0.9, mi=1, ang=math.pi / 2)  # window band
-                mb.box(0, 0, ct - 0.15, W - 0.1, L - 0.2, 0.15, mi=0, ang=math.pi / 2)
-            else:
-                mid, ln = (cf + cb) / 2, cf - cb
-                mb.frustum(mid, 0, hb, W - 2 * ins, ln, ct, W - 2 * ins - 0.25, ln * 0.62, mi=1, ang=math.pi / 2)
-                mb.frustum(mid - ln * 0.04, 0, ct - 0.03, W - 2 * ins - 0.3, ln * 0.58, ct + 0.02, W - 2 * ins - 0.34, ln * 0.55, mi=0, ang=math.pi / 2)
-            o = mb.obj(name, [body_mat(name + "_paint", col), glass, tyre, glass], bevel=0.07)
-            o.modifiers["bevel"].segments = 3
+            prof, belt, W, wr = PROF[kind]
+            L = prof[-1][0] - prof[0][0]
+            n_ring = 24
+            xs = np.linspace(prof[0][0], prof[-1][0], 26 if kind != "bus" else 40)
+            ptx, ptz = [p_[0] for p_ in prof], [p_[1] for p_ in prof]
+            vs, fs, mi = [], [], []
+            for x_ in xs:
+                top = float(np.interp(x_, ptx, ptz))
+                end = min(x_ - xs[0], xs[-1] - x_)
+                w = W * (0.9 + 0.1 * min(1.0, end / 0.35))
+                zb = wr * 0.75 + (0.08 if end < 0.3 else 0.0)
+                for k in range(n_ring):
+                    a = k / n_ring * math.tau
+                    cy, sz = math.cos(a), math.sin(a)
+                    yy = (w / 2) * math.copysign(abs(cy) ** 0.5, cy)
+                    zz = (zb + top) / 2 + (top - zb) / 2 * math.copysign(abs(sz) ** 0.5, sz)
+                    if zz > belt:  # the cabin leans in above the beltline
+                        yy *= 1.0 - 0.22 * min(1.0, (zz - belt) / max(0.2, top - belt))
+                    vs.append((x_, yy, zz))
+            nx = len(xs)
+            for i in range(nx - 1):
+                for k in range(n_ring):
+                    a0, a1 = i * n_ring + k, i * n_ring + (k + 1) % n_ring
+                    fs.append((a0, a1, a1 + n_ring, a0 + n_ring))
+                    cz = (vs[a0][2] + vs[a1 + n_ring][2]) / 2
+                    top = float(np.interp(vs[a0][0], ptx, ptz))
+                    if kind == "bus":
+                        glass_ = belt + 0.35 < cz < top - 0.35
+                    elif kind == "pickup":
+                        glass_ = belt + 0.05 < cz < top - 0.07 and -0.45 < vs[a0][0] < 1.3
+                    else:
+                        glass_ = belt + 0.04 < cz < top - 0.07
+                    mi.append(1 if glass_ else 0)
+            fs.append(tuple(range(n_ring))[::-1])
+            mi.append(0)
+            fs.append(tuple(range((nx - 1) * n_ring, nx * n_ring)))
+            mi.append(0)
+            me = bpy.data.meshes.new(name)
+            me.from_pydata(vs, [], fs)
+            for mm in (body_mat(name + "_paint", col), glass):
+                me.materials.append(mm)
+            me.polygons.foreach_set("material_index", mi)
+            for p_ in me.polygons:
+                p_.use_smooth = True
+            o = link(bpy.data.objects.new(name, me))
+            sub = o.modifiers.new("smooth", "SUBSURF")
+            sub.levels = sub.render_levels = 1
+            parts = MB()  # lamps, a dark sill, door seams, arches (the dark wells round each wheel)
+            xf, xr = prof[-1][0], prof[0][0]
+            zl = float(np.interp(xf - 0.1, ptx, ptz)) - 0.12
+            for sy in (-1, 1):
+                parts.box(xf - 0.04, sy * (W / 2 - 0.3), zl - 0.07, 0.1, 0.42, 0.12, mi=0)
+                parts.box(xr + 0.04, sy * (W / 2 - 0.25), float(np.interp(xr + 0.1, ptx, ptz)) - 0.22, 0.1, 0.38, 0.14, mi=1)
+                parts.box(0, sy * (W / 2 - 0.01), wr * 0.78, L * 0.62, 0.04, 0.08, mi=2)
+                if kind != "bus":
+                    for dx in ((-0.15, 1.0) if kind != "hatch" else (0.95,)):
+                        parts.box(dx, sy * (W / 2 - 0.015), wr * 0.9, 0.012, 0.03, belt - wr * 0.9, mi=2)
+            po = parts.obj(name + "_parts", [head_m, tail_m, trim])
+            po.parent = o
             wheels = []
-            for wx in ((L / 2 - wr * 2.2, -L / 2 + wr * 2.4) if kind != "bus" else (L / 2 - 2.3, -L / 2 + 2.8)):
-                for wy in (-W / 2 + 0.12, W / 2 - 0.12):
-                    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=wr, depth=0.24, location=(wx, wy, wr), rotation=(math.pi / 2, 0, 0))
+            axles = (xf - wr * 2.6, xr + wr * 2.8) if kind != "bus" else (xf - 2.4, xr + 2.9)
+            for wx in axles:
+                for wy in (-W / 2 + 0.2, W / 2 - 0.2):
+                    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=wr * 1.12, depth=0.3, location=(wx, wy * 0.99, wr), rotation=(math.pi / 2, 0, 0))
+                    well = bpy.context.object  # the arch: a dark well a little larger than the tyre
+                    well.data.materials.append(trim)
+                    well.parent = o
+                    bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=wr, depth=0.24, location=(wx, wy * 1.04, wr), rotation=(math.pi / 2, 0, 0))
                     w = bpy.context.object
                     w.data.materials.append(tyre)
-                    bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=wr * 0.55, depth=0.26, location=(wx + wr * 0.15, wy, wr), rotation=(math.pi / 2, 0, 0))
-                    h_ = bpy.context.object  # an off-centre hub cap, so the turning shows
+                    bv = w.modifiers.new("b", "BEVEL")
+                    bv.width, bv.segments = 0.05, 2
+                    bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=wr * 0.6, depth=0.26, location=(wx + wr * 0.12, wy * 1.04, wr), rotation=(math.pi / 2, 0, 0))
+                    h_ = bpy.context.object  # an off-centre hub, so the turning shows
                     h_.data.materials.append(hub)
                     h_.parent = w
                     h_.matrix_parent_inverse = w.matrix_world.inverted()
                     w.parent = o
                     wheels.append(w)
-            bpy.ops.object.shade_smooth()
             return o, wheels, wr, L
 
         v = 80 / 3.6 / FPS  # metres per frame
@@ -2369,8 +2525,8 @@ else:
             covered |= best[2]
         log("car frames:", sorted(covered))
         log(f"cars: {len(covered)}/{len(beats)} beat frames with a vehicle in shot")
-        kinds = [("sedan", (0.75, 0.75, 0.74)), ("pickup", (0.5, 0.06, 0.04)), ("bus", (0.85, 0.8, 0.7)),
-                 ("hatch", (0.05, 0.12, 0.3)), ("sedan", (0.04, 0.04, 0.045)), ("hatch", (0.9, 0.9, 0.88)), ("sedan", (0.35, 0.36, 0.38))]
+        kinds = [("sedan", (0.85, 0.85, 0.84)), ("pickup", (0.45, 0.04, 0.03)), ("bus", (0.82, 0.78, 0.66)),
+                 ("hatch", (0.5, 0.05, 0.04)), ("sedan", (0.06, 0.065, 0.07)), ("hatch", (0.55, 0.56, 0.58)), ("sedan", (0.2, 0.21, 0.23))]
         for k, ((side, s0, _), (kind, col)) in enumerate(zip(chosen, kinds)):
             o, wheels, wr, L = vehicle(f"car{k}", kind, col)
             for f in range(1, LEN + 1, 3):
@@ -2515,12 +2671,12 @@ else:
                                         prop_mat("maize_cobs", (0.72, 0.52, 0.12), 0.7), prop_mat("awning", (0.8, 0.75, 0.62), 0.9))
         props = MB()
 
-        round_ = {"pot": [], "basket": []}  # (x, y, z, size): turned shapes, instanced below
+        round_ = {"pot": [], "basket": [], "vessel": []}  # (x, y, z, size): turned shapes, instanced below
 
         def pot(x, y, z, r=0.22, h=0.32):
             round_["pot"].append((x, y, z, r / 0.22, h / 0.32))
 
-        def stall(x, y, yaw, awning):
+        def stall(x, y, yaw, awning, seller=None, vessels=False):
             ok, z = flat(x, y, 1.0)
             if not ok:
                 return False
@@ -2529,7 +2685,11 @@ else:
             for k in range(prng.randint(2, 4)):  # pots and baskets of maize on it
                 ox, oy = prng.uniform(-0.6, 0.6), prng.uniform(-0.35, 0.35)
                 px_, py_ = x + c * ox - s_ * oy, y + s_ * ox + c * oy
-                if k % 2:
+                if vessels and k == 0:  # tall cylinder vessels standing in a basket
+                    round_["basket"].append((px_, py_, z + 0.02, 1.0, 0.6))
+                    for vx, vy in ((-0.08, -0.06), (0.09, -0.05), (0.0, 0.09), (0.12, 0.08)):
+                        round_["vessel"].append((px_ + vx, py_ + vy, z + 0.06, 1.0, 1.0))
+                elif k % 2:
                     pot(px_, py_, z + 0.02)
                 else:
                     round_["basket"].append((px_, py_, z + 0.02, 1.0, 1.0))
@@ -2538,40 +2698,45 @@ else:
                     ax, ay = x + c * sx * 1.1 - s_ * sy * 0.9, y + s_ * sx * 1.1 + c * sy * 0.9
                     props.box(ax, ay, z, 0.06, 0.06, 2.1 + 0.15 * sy, mi=1)
                 props.box(x, y, z + 2.15, 2.4, 2.0, 0.03, mi=3, ang=yaw)
-            sp = put(prng.choice(["seller0", "seller1", "seller2", "seller3"]), x - s_ * 0.85, y + c * 0.85, z, yaw + math.pi)  # behind the mat, facing out
+            sp = put(seller or prng.choice(["seller0", "seller1", "seller2", "seller3"]), x - s_ * 0.85, y + c * 0.85, z, yaw + math.pi)  # behind the mat, facing out
             return True
 
-        # ---- the market: on the plaza paving round the central temple, where the temple beat (and the reveal's end) sees it
-        x0_, y0_ = px2w(820, 240)
-        x1_, y1_ = px2w(1010, 480)
+        # ---- the market: on the open plaza in front of the temple stair (the south arm), between the camera and the
+        # temple, so the nearest stalls and people are the closest things to the lens on the temple beat
         cands = []
-        for xx in np.arange(x0_, x1_, 1.5):
-            for yy in np.arange(y1_, y0_, 1.5):
+        for xx in np.arange(114.0, 142.0, 1.2):
+            for yy in np.arange(-44.0, -6.0, 1.2):
                 z_, ob_ = ground(xx, yy, True)
-                u_, v_ = xx / SPX + PU, PV - yy / SPX
-                on_plaza = any(a <= u_ <= c and b <= v_ <= d for a, b, c, d in ((830, 250, 1000, 340), (885, 340, 945, 470)))
-                if ob_ == "plan_ground" and on_plaza and flat(xx, yy, 0.8)[0] and seen(xx, yy, z_, (180, 210, 240), 120):
+                if ob_ == "plan_ground" and flat(xx, yy, 0.9)[0] and seen(xx, yy, z_, (180, 210, 240), 90, 0.03):
                     cands.append((float(xx), float(yy)))
         prng.shuffle(cands)
-        dens = lambda c_: sum((c_[0] - o_[0]) ** 2 + (c_[1] - o_[1]) ** 2 < 14 ** 2 for o_ in cands)
-        centre = max(cands, key=dens) if cands else px2w(870, 290)
+        cam_xy = [(views[f][0].translation.x, views[f][0].translation.y) for f in (180, 210, 240)]
+        near = lambda c_: min((c_[0] - q[0]) ** 2 + (c_[1] - q[1]) ** 2 for q in cam_xy)
+        cands.sort(key=near)  # nearest the camera first
         n_st = 0
-        for k, (x, y) in enumerate(pick(cands, 16, 4.2, centre, 16)):
-            n_st += stall(x, y, prng.choice((0.0, math.pi / 2, math.pi, -math.pi / 2)) + prng.uniform(-0.2, 0.2), awning=k % 3 == 0)
-        for (x, y) in pick(cands[::-1], 22, 1.6, centre, 20):  # buyers standing about, some drinking from bowls
-            nm = prng.choice(["drinker0", "drinker1", "stander0", "stander1", "stander2", "stander3", "stander4", "stander5"])
-            still(nm, x + prng.uniform(-0.5, 0.5), y + prng.uniform(-0.5, 0.5), prng.uniform(0, 6.3))
-        # ---- walkers and porters: across the plaza, the south arm, the causeway, the E-group court
-        routes = [[px2w(830, 270), px2w(1000, 300)], [px2w(915, 470), px2w(915, 350), px2w(860, 300)],
-                  [px2w(460, 320), px2w(565, 320)], [px2w(470, 315), px2w(560, 325)],
-                  [px2w(1290, 300), px2w(1355, 360)], [px2w(1000, 320), px2w(1290, 330)],
-                  [px2w(700, 420), px2w(890, 480)], [px2w(400, 520), px2w(560, 430)]]
-        bodies = [f"walker{b}" for b in range(5)] + [f"porter{b}" for b in range(3)]
+        sellers = ["seller4", "pourer0", "seller0", "pourer1", "seller1", "seller3", "seller2", "seller5"]
+        spots = pick(cands, 14, 4.0)
+        for k, (x, y) in enumerate(spots):
+            ok_ = stall(x, y, prng.choice((0.0, math.pi / 2, math.pi, -math.pi / 2)) + prng.uniform(-0.2, 0.2), awning=k % 3 == 1,
+                        seller=sellers[k % len(sellers)], vessels=k in (0, 5))
+            n_st += ok_
+        taken = list(spots)
+        crowd = [c_ for c_ in cands if all((c_[0] - t_[0]) ** 2 + (c_[1] - t_[1]) ** 2 > 2.2 ** 2 for t_ in taken)]
+        buyers = ["drinker0", "drinker1"] + [f"stander{i}" for i in range(10)]
+        for j, (x, y) in enumerate(pick(crowd, 26, 1.7)):  # buyers standing about, some drinking from bowls
+            still(buyers[j % len(buyers)], x + prng.uniform(-0.4, 0.4), y + prng.uniform(-0.4, 0.4), prng.uniform(0, 6.3))
+        # ---- walkers and porters: through the market's foreground, across the plaza, the causeway, the E-group court
+        routes = [([(104, -46), (150, -38)], 2, True), ([(150, -28), (108, -44)], 2, True), ([(121, -50), (133, -10)], 1, True),
+                  ([px2w(830, 270), px2w(1000, 300)], 2, False), ([px2w(440, 322), px2w(585, 318)], 6, False), ([px2w(470, 314), px2w(560, 326)], 3, False),
+                  ([px2w(1290, 300), px2w(1355, 360)], 3, False), ([px2w(1270, 380), px2w(1360, 350)], 2, False), ([px2w(1000, 320), px2w(1290, 330)], 3, False),
+                  ([px2w(700, 420), px2w(890, 480)], 2, False), ([px2w(400, 520), px2w(560, 430)], 2, False)]
+        walkers_ = [f"walker{b}" for b in range(8)]
+        porters_ = [f"porter{b}" for b in range(5)]
         nw = 0
-        for r_ in routes:
+        for r_, n_, porter in routes:
             L = sum((Vector(r_[i + 1]) - Vector(r_[i])).length for i in range(len(r_) - 1))
-            for k in range(max(2, int(L / 30))):
-                walker(prng.choice(bodies), r_, prng.uniform(0, 2 * L))
+            for k in range(n_):
+                walker(porters_[nw % 5] if porter or k % 3 == 2 else walkers_[nw % 8], r_, L * (k + prng.uniform(0.1, 0.9)) * 2 / n_)
                 nw += 1
         # ---- ballplayers and onlookers
         bx, by = px2w(917, 568)
@@ -2600,25 +2765,28 @@ else:
             ball.keyframe_insert("location", frame=f)
         for k in range(10):  # onlookers at the open ends of the alley and along its edges
             end = 1 if k % 2 else -1
-            ox, oy = (prng.uniform(-3.5, 3.5), end * prng.uniform(17.5, 20)) if k < 6 else (end * 3.6, prng.uniform(-12, 12))
+            ox, oy = (prng.uniform(-3.8, 3.8), -prng.uniform(17.5, 20.5)) if k < 6 else (end * 3.6, prng.uniform(-14, 4))  # the far end zone
             still(prng.choice(["stander0", "stander1", "stander3", "stander4", "drinker1"]), bx + ox, by + oy, math.atan2(-oy, -ox) - math.pi / 2)
         # ---- the reservoir edge: filling jars, carrying them away
         (rx, ry) = px2w(396, 560)
         wl = bpy.data.objects["reservoir"].data.vertices[0].co.z
-        shore = []
-        for xx in np.arange(rx - 70, rx + 70, 2.0):
-            for yy in np.arange(ry + 4, ry + 100, 2.0):
+        shore = []  # the east bank, below the reservoir beat's camera
+        for xx in np.arange(-108.0, -90.0, 0.8):
+            for yy in np.arange(-80.0, -40.0, 0.8):
                 g_ = ground(xx, yy)
-                if wl + 0.02 < g_ < wl + 1.5 and seen(xx, yy, g_, (430, 470, 510), 260, 0.03):
-                    shore.append((xx, yy))
-        prng.shuffle(shore)
-        log("shore points:", len(shore), "water at", round(wl, 2), "ground at the reservoir centre", round(ground(rx, ry + 40), 2))
-        shore = pick(shore, 12, 2.5)
-        for (xx, yy) in shore[:8]:
-            still(prng.choice(["stander0", "stander3", "stander5", "drinker1"]), xx, yy, prng.uniform(0, 6.3), tol=0.35)
-            pot(xx + 0.5, yy + 0.3, ground(xx + 0.5, yy + 0.3), 0.18, 0.4)
-        for (xx, yy) in shore[8:12]:  # porters walking off with full jars
-            walker(prng.choice(["porter1", "porter2"]), [(xx, yy), (xx + prng.uniform(-30, 30), yy - 40)], prng.uniform(0, 60))
+                if wl + 0.25 < g_ < wl + 0.9 and seen(xx, yy, g_, (430, 470, 510), 80, 0.03):
+                    shore.append((float(xx), float(yy)))
+        c470 = views[470][0].translation
+        shore.sort(key=lambda q: (q[0] - c470.x) ** 2 + (q[1] - c470.y) ** 2)  # nearest the reservoir beat's lens first
+        log("shore points:", len(shore), "water at", round(wl, 2))
+        shore = pick(shore, 10, 2.2)
+        fillers = ["stander0", "stander3", "stander5", "stander7", "drinker1", "stander9"]
+        for j, (xx, yy) in enumerate(shore[:5]):  # at the water's edge, jars beside them
+            still(fillers[j], xx, yy, math.atan2(0, -1) + prng.uniform(-0.6, 0.6), tol=0.3)
+            pot(xx - 0.6, yy + 0.3, ground(xx - 0.6, yy + 0.3), 0.18, 0.4)
+            pot(xx - 0.3, yy - 0.5, ground(xx - 0.3, yy - 0.5), 0.15, 0.34)
+        for j, (xx, yy) in enumerate(shore[5:9]):  # porters carrying full jars up the bank (on the back, by the forehead strap)
+            walker(["porter1", "porter2", "porter1", "porter2"][j], [(xx, yy), (xx + 2.0, yy + 26.0)], 8.0 * j)
         # ---- at the houses: people by the hearth, pots and a woodpile
         houses = [f_ for f_ in FEATS if f_[0] == "solid" and f_[4] < 16]
         for k, (_, u, v, *_r) in enumerate(houses[:: max(1, len(houses) // 24)][:24]):
@@ -2654,6 +2822,7 @@ else:
                 p_.use_smooth = True
             return me
         meshes = {"pot": turned("pot", [(0.001, 0.0, 0), (0.15, 0.01, 0), (0.26, 0.14, 0), (0.24, 0.26, 0), (0.13, 0.32, 0), (0.12, 0.36, 0), (0.09, 0.35, 0), (0.001, 0.2, 0)], [M_POT]),
+                  "vessel": turned("vessel", [(0.001, 0.0, 0), (0.06, 0.0, 0), (0.065, 0.24, 0), (0.07, 0.26, 0), (0.055, 0.26, 0), (0.05, 0.05, 0)], [M_POT]),
                   "basket": turned("basket", [(0.001, 0.0, 0), (0.2, 0.0, 0), (0.26, 0.17, 0), (0.24, 0.19, 1), (0.16, 0.27, 1), (0.001, 0.29, 1)], [M_MAT, M_MAIZE])}
         for kind, lst in round_.items():
             for j, (x, y, z, sr, sh) in enumerate(lst):
@@ -2693,11 +2862,22 @@ else:
         # clip-local frames (VO v6b, 737 frames); each structure is held nearly still for 2 s or more
         keys = [(1, (-35, -85, 58), (110, 14, pz + 2)), (148, (-75, -300, 200), (120, -10, pz))]  # from the reveal's last pose, easing out over the whole city
         (tx, ty), (wx, wy), (qx, qy) = px2w(890, 340), px2w(394, 290), px2w(662, 383)
-        keys += orbit(tx, ty, 68, 40, -150.0, -125.0, pz + 8, 172, 242)  # central temple, from the south-west ("temple pyramids" ~172)
-        keys += [(264, (40, -95, 62), (wx, wy, pz)), (308, (-5, -85, 56), (qx, qy, pz))]  # from the west compound along the causeway to the big one
-        keys += [(332, (126, -38, 40), (bx, by - 4, pz - 2)), (392, (124, -45, 38), (bx, by - 6, pz - 2))]  # ballcourt, down its alley: a 2 s hold ("a ballcourt" ~335)
-        keys += [(418, (-72, -150, 34), (dx - 8, dy + 34, pz - 6)), (516, (-80, -152, 32), (dx - 12, dy + 36, pz - 6))]  # reservoir behind the dam (~398)
-        keys += orbit(ex, ey, 125, 82, -128.0, -96.0, pz + 2, 546, 702, n=4)  # E-group: west pyramid facing the long east platform
+        if V8:  # lower and closer at each stop, so the townspeople read
+            g = lambda x, y: grid_sample(H_day, x, y)
+            keys += orbit(127.0, 18.0, 70, g(126, -50) + 9, -101.0, -82.0, g(126, 0) + 5, 172, 242)  # the market in front of the temple stair
+            keys += [(264, (-45, 12, g(-45, 12) + 12), (-75, 27, g(-75, 27) + 1)),  # beside the causeway's east end, walkers close by
+                     (308, (-75, 0, g(-75, 0) + 28), (8, -6, pz))]  # turning to the big compound
+            keys += [(332, (129.5, -69.0, g(129, -66) + 5.5), (bx, by - 10, g(bx, by) + 0.5)),  # low at the north end, along the alley
+                     (392, (128.0, -70.0, g(128, -67) + 5.0), (bx, by - 11, g(bx, by) + 0.5))]
+            keys += [(418, (-88.0, -36.0, g(-88, -36) + 4.5), (-112, -80, g(-112, -80) + 1)),  # on the east bank, the dam beyond the water
+                     (516, (-90.0, -38.0, g(-90, -38) + 4.5), (-114, -82, g(-114, -82) + 1))]
+            keys += orbit(ex, ey, 80, g(ex, ey) + 36, -126.0, -98.0, g(ex, ey) + 2, 546, 702, n=4)
+        else:
+            keys += orbit(tx, ty, 68, 40, -150.0, -125.0, pz + 8, 172, 242)  # central temple, from the south-west ("temple pyramids" ~172)
+            keys += [(264, (40, -95, 62), (wx, wy, pz)), (308, (-5, -85, 56), (qx, qy, pz))]  # from the west compound along the causeway to the big one
+            keys += [(332, (126, -38, 40), (bx, by - 4, pz - 2)), (392, (124, -45, 38), (bx, by - 6, pz - 2))]  # ballcourt, down its alley: a 2 s hold ("a ballcourt" ~335)
+            keys += [(418, (-72, -150, 34), (dx - 8, dy + 34, pz - 6)), (516, (-80, -152, 32), (dx - 12, dy + 36, pz - 6))]  # reservoir behind the dam (~398)
+            keys += orbit(ex, ey, 125, 82, -128.0, -96.0, pz + 2, 546, 702, n=4)  # E-group: west pyramid facing the long east platform
         keys += [(LEN, (180, -330, 250), (150, -40, pz))]  # ease up and wider, toward the named clip's orbit
         return keys
 
@@ -2709,7 +2889,11 @@ else:
             (f0, p0, t0), (f1, p1, t1) = keys[i], keys[i + 1]
             u = min(1.0, max(0.0, (f - f0) / (f1 - f0)))
             u = u * u * (3 - 2 * u)
-            out.append((f, Vector(p0).lerp(Vector(p1), u), Vector(t0).lerp(Vector(t1), u)))
+            p_ = Vector(p0).lerp(Vector(p1), u)
+            d_ = (Vector(p1).xy - Vector(p0).xy).length
+            if V8 and d_ > 60:  # long moves between low stops arc up and over the buildings
+                p_.z += min(45.0, 0.25 * d_) * math.sin(math.pi * u)
+            out.append((f, p_, Vector(t0).lerp(Vector(t1), u)))
         return out
 
     ROAD, CLEARINGS = [], []
@@ -2808,7 +2992,7 @@ else:
             band_under.data.materials.append(fcm)
             rg = grid_mesh("road_ground", *RG, 5.0)
             rg.location.z = -0.3
-            rg.data.materials.append(g_in.data.materials[0])
+            rg.data.materials.append(day_mat if V8 else g_in.data.materials[0])  # v8: grass and worn earth, untiled
             for k, (mx, my, mr, mh) in enumerate(ROAD_MOUNDS):  # low, grassed-over mounds right beside the road
                 bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=1.0, location=(mx, my, ground_z(mx, my) - 0.4))
                 mo = bpy.context.object
@@ -2816,7 +3000,7 @@ else:
                 mo.scale = (mr, mr * 0.8, mh)
                 mo.rotation_euler.z = k * 0.7
                 bpy.ops.object.shade_smooth()
-                mo.data.materials.append(g_in.data.materials[0])
+                mo.data.materials.append(day_mat if V8 else g_in.data.materials[0])
             hm = bpy.data.materials.new("house")
             hm.use_nodes = True
             hb = next(n for n in hm.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
@@ -2973,6 +3157,53 @@ else:
         nt.links.new(bs.outputs[0], out.inputs["Surface"])
         me.materials.append(m)
         link(bpy.data.objects.new("road", me))
+        if V8:  # gravel shoulders, then a grass verge with roadside scrub; the mounds overgrown with grass, shrubs, saplings
+            vs, fs = [], []
+            for i, q in enumerate(ROAD):
+                d = (ROAD[min(i + 1, len(ROAD) - 1)] - ROAD[max(i - 1, 0)]).normalized()
+                nrm = Vector((-d.y, d.x, 0))
+                for s_ in (-6.8, -5.15, 5.15, 6.8):
+                    edge_z = max(ground_z(q.x, q.y), ground_z(q.x + nrm.x * 5.2 * math.copysign(1, s_), q.y + nrm.y * 5.2 * math.copysign(1, s_))) + 0.35
+                    vs.append((q.x + nrm.x * s_, q.y + nrm.y * s_, edge_z - (0.25 if abs(s_) > 6 else 0.02)))
+                if i:
+                    a = 4 * (i - 1)
+                    fs += [(a, a + 1, a + 5, a + 4), (a + 2, a + 3, a + 7, a + 6)]
+            sme = bpy.data.meshes.new("shoulders")
+            sme.from_pydata(vs, [], fs)
+            sme.materials.append(scan_mat("gravel", "sandy_gravel_02", 1.4, (0.85, 0.8, 0.72), 0.5, dirt=0.4))
+            link(bpy.data.objects.new("shoulders", sme))
+            sprot = [append_object("shrub_02", nm) for nm in ("shrub_02_a_LOD1", "shrub_02_b_LOD1", "shrub_02_c_LOD1")]
+            for o_ in sprot:
+                o_.location = (0, 0, -1000)
+            hr2 = np.random.default_rng(17)
+
+            def plant(src, x, y, z, sc_):
+                o_ = link(bpy.data.objects.new("scrub", src.data))
+                o_.location, o_.rotation_euler.z = (x, y, z), hr2.uniform(0, 6.3)
+                o_.scale = (sc_, sc_, sc_ * hr2.uniform(0.8, 1.2))
+            for i in range(0, len(ROAD), 2):  # scrub along both verges
+                q = ROAD[i]
+                if not (-600 < q.x < 1400):
+                    continue
+                d = (ROAD[min(i + 1, len(ROAD) - 1)] - ROAD[max(i - 1, 0)]).normalized()
+                nrm = Vector((-d.y, d.x, 0))
+                for sd in (-1, 1):
+                    if hr2.random() < 0.55:
+                        off = sd * hr2.uniform(8.5, 16)
+                        x, y = q.x + nrm.x * off + hr2.uniform(-2, 2), q.y + nrm.y * off + hr2.uniform(-2, 2)
+                        plant(sprot[hr2.integers(3)], x, y, ground_z(x, y) - 0.2, hr2.uniform(0.8, 1.6))
+            for (mx, my, mr, mh) in ROAD_MOUNDS:  # shrubs and saplings on the mounds
+                for _ in range(int(mr * 2.2)):
+                    a, rr = hr2.uniform(0, 6.3), mr * math.sqrt(hr2.uniform(0, 0.8))
+                    x, y = mx + rr * math.cos(a), my + rr * 0.8 * math.sin(a)
+                    zt = ground_z(mx, my) - 0.4 + mh * math.sqrt(max(0.0, 1 - (rr / mr) ** 2)) - 0.1
+                    if hr2.random() < 0.3:
+                        o_ = link(bpy.data.objects.new("sapling", PROTOS[3].data))
+                        o_.location, o_.rotation_euler.z = (x, y, zt - 0.2), hr2.uniform(0, 6.3)
+                        k_ = hr2.uniform(3.5, 6.0) / PROTOS[3].dimensions.z
+                        o_.scale = (k_, k_, k_)
+                    else:
+                        plant(sprot[hr2.integers(3)], x, y, zt, hr2.uniform(0.7, 1.3))
         fl = []
         for cx, cy, r in CLEARINGS:
             u0, v0 = cx / SPX + PU - r / SPX * 0.6, PV - cy / SPX - r / SPX * 0.5
@@ -3132,6 +3363,14 @@ else:
             cam_data.lens = val
             cam_data.keyframe_insert("lens", frame=f)
     elif CLIP == "city":
+        if V8:  # mist lying between the tree lines around the city, never over it
+            tops = sorted(t.top for t in trees if not in_city(t.pos.x, t.pos.y)) or [pz + 20]
+            zc = tops[len(tops) // 2]
+            bx0, bx1, by0, by1 = ex0 - 100, ex1 + 100, ey0 - 100, ey1 + 100
+            for i, (dz, op, sc) in enumerate([(-4.0, 0.5, 0.006), (1.0, 0.35, 0.009)]):
+                for j, (x0, x1, y0, y1) in enumerate([(bx0 - 4000, bx1 + 4000, by1, by1 + 4000), (bx0 - 4000, bx1 + 4000, by0 - 4000, by0),
+                                                      (bx0 - 4000, bx0, by0, by1), (bx1, bx1 + 4000, by0, by1)]):
+                    mist_layer(f"mist{i}_{j}", zc + dz, ((x1 - x0) / 2, (y1 - y0) / 2, (x0 + x1) / 2, (y0 + y1) / 2), op, sc)
         world_and_light(sun_az=135, sun_el=15 if V8 else 24, haze=0.00015 if V8 else 0.00008, energy=9.0 if V8 else 8.5, color=(1.0, 0.78, 0.56) if V8 else (1.0, 0.84, 0.64), sky_cols=((1.0, 0.86, 0.7), (0.34, 0.5, 0.82)), haze_col=(1.0, 0.9, 0.78), cloud_sky="evening_road_01_puresky_4k.hdr")
         for f, q, tg in eased_path(city_keys(pz)):
             key_cam(cam, f, q, tg)

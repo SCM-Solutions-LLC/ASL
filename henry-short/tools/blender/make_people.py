@@ -107,6 +107,7 @@ POSES["drink"] = {**POSES["stand"], "upperarm01.R": (0.2, 0.55, -0.55), "lowerar
 POSES["ball"] = {"upperarm01.L": (0.75, 0.15, -0.45), "lowerarm01.L": (0.3, 0.5, -0.2), "upperarm01.R": (0.7, -0.2, -0.45), "lowerarm01.R": (0.3, 0.4, -0.3),
                  "upperleg01.L": (0.12, 0.55, -1), "lowerleg01.L": (0.0, -0.15, -1), "upperleg01.R": (0.1, -0.35, -1), "lowerleg01.R": (0.0, -0.75, -1), "lean": 0.35}
 POSES["ball_m"] = _swap(POSES["ball"])
+POSES["pour"] = {**POSES["stand"], "upperarm01.L": (0.1, 0.75, -0.6), "lowerarm01.L": (-0.35, 0.9, 0.05), "upperarm01.R": (0.1, 0.75, -0.6), "lowerarm01.R": (-0.35, 0.9, 0.05), "lean": 0.22, "nod": 0.3}
 
 
 def pose(rig, name, fwd):
@@ -519,19 +520,22 @@ def dress(kind, body, co, trunk, everything, J, fwd, mat=None, mat2=None):
     if kind == "woman":  # a wrap skirt to mid-calf, and over it a loose tunic to below the hips
         rings = []
         hem = (knee + ankle) / 2
-        for z, rx, ry, cx, cy in densify(sections(co, trunk, hem, waist, 8)):
-            d = (waist - z) / (waist - hem)
+        for z, rx, ry, cx, cy in densify(sections(co, trunk, hem, waist + 0.02, 8)):
+            d = max(0.0, (waist - z) / (waist - hem))
             rings.append((z, rx * (1.0 + 0.06 * d) + 0.01 + 0.035 * d, ry * (1.0 + 0.08 * d) + 0.01 + 0.04 * d, cx, cy))
         skirt = drape(cloth_mesh("skirt", rings, mat or LINEN, pin=(-1, -2)), [body], frames=30, bend=1.0)
+        z, rx, ry, cx, cy = rings[-1]
+        out += [skirt, band(z, rx, ry, cx, cy, 0.04, 0.008, mat or LINEN)]  # the skirt's rolled waist
+        # a loose tunic from the shoulders to the waist, held at both ends: it hangs clean over the skirt's top
         shoulder = neck - 0.045
         rings = []
-        for z, rx, ry, cx, cy in densify(sections(co, trunk, hip - 0.12, shoulder, 9)):
-            d = max(0.0, (waist + 0.05 - z) / 0.3)
-            rings.append((z, rx * 1.05 + 0.03 + 0.04 * d, ry * 1.06 + 0.035 + 0.05 * d, cx, cy))
+        for z, rx, ry, cx, cy in densify(sections(co, trunk, waist - 0.02, shoulder, 9)):
+            d = max(0.0, 1.0 - (z - waist) / 0.25)
+            rings.append((z, rx * 1.05 + 0.025 + 0.025 * d, ry * 1.06 + 0.03 + 0.03 * d, cx, cy))
         for i in (-1, -2):
             z, rx, ry, cx, cy = rings[i]
             rings[i] = (z, rx * 0.93, ry, cx, cy)
-        out += [skirt, drape(cloth_mesh("huipil", rings, mat2 or LINEN, pin=(-1, -2)), [body, skirt], frames=30, bend=0.5, gap=0.01)]
+        out.append(drape(cloth_mesh("huipil", rings, mat2 or LINEN, pin=(0, -1, -2)), [body], frames=24, bend=0.8, gap=0.012))
     if kind in ("kilt", "rower", "hipcloth", "yoke"):  # a cloth wrapped at the waist: a kilt to above the knee, or a short hip-cloth
         hem = knee + 0.07 if kind == "kilt" else hip - (0.2 if kind == "rower" else 0.14)
         rings = []
@@ -657,6 +661,15 @@ def props(prop, co, trunk, J, fwd, female):
         for sx in (-1, 1):  # the strap: from the load's rim, up over the shoulders, round the forehead
             out.append(stick("strap", (bx + sx * 0.14, back - 0.12 * fwd, cz + 0.15), (hx + sx * 0.075, fore[0], fore[1]), 0.012, STRAW, segs=6))
         out.append(stick("brow", (hx - 0.08, fore[0], fore[1]), (hx + 0.08, fore[0], fore[1]), 0.014, STRAW, segs=6))
+    if prop == "pour":  # a jar held in both hands, tipped forward, pouring into a bowl below
+        hl, hr = Vector(J["hand.L"]), Vector(J["hand.R"])
+        mid = (hl + hr) / 2
+        jar = lathe("pjar", [(0.001, -0.15), (0.08, -0.14), (0.14, -0.04), (0.13, 0.06), (0.06, 0.12), (0.06, 0.16), (0.045, 0.16), (0.001, 0.05)], (0, 0), JAR, segs=20)
+        tip = Matrix.Rotation(-1.1 * fwd, 4, "X")
+        jar.data.transform(Matrix.Translation(mid + Vector((0, 0.06 * fwd, 0.02))) @ tip)
+        lip = mid + Vector((0, 0.06 * fwd, 0.02)) + (tip @ Vector((0, 0, 0.16, 1))).to_3d()
+        out += [jar, stick("stream", tuple(lip), (lip.x, lip.y + 0.04 * fwd, 0.12), 0.008, INK, segs=6)]
+        out.append(lathe("pbowl", [(0.001, 0.0), (0.05, 0.005), (0.09, 0.07), (0.082, 0.075), (0.045, 0.02), (0.001, 0.015)], (lip.x, lip.y + 0.05 * fwd), JAR, segs=18))
     if prop == "bowl":
         hxr, hyr, hzr = J["hand.R"]
         out.append(lathe("bowl", [(0.001, hzr + 0.01), (0.05, hzr + 0.015), (0.075, hzr + 0.06), (0.068, hzr + 0.065), (0.04, hzr + 0.025), (0.001, hzr + 0.02)], (hxr, hyr), JAR, segs=18))
@@ -671,7 +684,7 @@ TONES = [(0.62, 0.45, 0.34), (0.62, 0.45, 0.34), (0.58, 0.41, 0.3), (0.58, 0.41,
 def figure(name, kind, pose_name, seed, decimate=None, female=False, mat=None, mat2=None, prop=None):
     r = random.Random(seed)
     md = TargetService.get_default_macro_info_dict()
-    md.update(gender=0.0 if female else 1.0, age=r.uniform(0.42, 0.62), muscle=r.uniform(0.3, 0.55) if female else r.uniform(0.5, 0.82), weight=r.uniform(0.3, 0.5), height=r.uniform(0.3, 0.5) if args.set == "maya" else r.uniform(0.35, 0.6), proportions=r.uniform(0.4, 0.6))
+    md.update(gender=0.0 if female else 1.0, age=r.uniform(0.3, 0.75) if args.set == "maya" else r.uniform(0.42, 0.62), muscle=r.uniform(0.3, 0.55) if female else r.uniform(0.5, 0.82), weight=r.uniform(0.25, 0.65) if args.set == "maya" else r.uniform(0.3, 0.5), height=r.uniform(0.15, 0.6) if args.set == "maya" else r.uniform(0.35, 0.6), proportions=r.uniform(0.4, 0.6))
     w = [r.uniform(0.2, 1), r.uniform(0.2, 1), r.uniform(0.2, 1)]
     if args.set == "maya":  # a generic Indigenous Mesoamerican look: MakeHuman's "asian" slider is the nearest
         w = [r.uniform(0.7, 0.85), 0.05, r.uniform(0.08, 0.2)]
@@ -744,7 +757,7 @@ def figure(name, kind, pose_name, seed, decimate=None, female=False, mat=None, m
     def head_of(bone):
         return mw @ rig.pose.bones[bone].head
 
-    J = {"hip": head_of("upperleg01.L").z, "knee": min(head_of("lowerleg01.L").z, head_of("lowerleg01.R").z), "ankle": max(head_of("foot.L").z, head_of("foot.R").z), "neck": head_of("neck01").z, "top": float(co[:, 2].max()), "head_xy": tuple((mw @ rig.pose.bones["head"].tail)[:2]), "hand.R": tuple(mw @ rig.pose.bones["wrist.R"].tail)}
+    J = {"hip": head_of("upperleg01.L").z, "knee": min(head_of("lowerleg01.L").z, head_of("lowerleg01.R").z), "ankle": max(head_of("foot.L").z, head_of("foot.R").z), "neck": head_of("neck01").z, "top": float(co[:, 2].max()), "head_xy": tuple((mw @ rig.pose.bones["head"].tail)[:2]), "hand.R": tuple(mw @ rig.pose.bones["wrist.R"].tail), "hand.L": tuple(mw @ rig.pose.bones["wrist.L"].tail)}
     if pose_name == "write":  # where the pen meets the page, and the way it leans
         # The page lies just under his hands, tilted from side to side to meet both: they rest on it
         # and never sink in.
@@ -779,7 +792,7 @@ def figure(name, kind, pose_name, seed, decimate=None, female=False, mat=None, m
     # Cropped dark hair for figures without a hair mesh: the scalp takes a hair material.
     for m in body.data.materials:
         if m:
-            tint_skin(m, (0.62, 0.45, 0.34) if args.set == "maya" else TONES[si])
+            tint_skin(m, [(0.62, 0.45, 0.34), (0.54, 0.37, 0.26), (0.7, 0.52, 0.4)][seed % 3] if args.set == "maya" else TONES[si])
     if True:  # cropped dark hair: the scalp takes a hair material
         body.data.materials.append(HAIR)
         for poly in body.data.polygons:
@@ -829,19 +842,21 @@ SPECS.append(("traveller", "tunic", "staff", 52, None))
 SPECS.append(("writer", "writer", "write", 52, None))  # the same man, seated and writing: for the close shot
 SPECS = [(*sp, {}) for sp in SPECS]
 if args.set == "maya":  # (name, dress, pose, seed, decimate, extras); walkers come as four phases of one body
-    D = 0.3
+    D = 0.5  # seen as close as ~120 px tall
     SPECS = []
     WALK = ("walk", "pass", "walk_m", "pass_m")
-    for b, (fem, m1, m2) in enumerate([(False, None, None), (False, RED, None), (True, None, None), (True, BLUE, None), (True, None, RED)]):
+    for b, (fem, m1, m2) in enumerate([(False, None, None), (False, RED, None), (True, None, None), (True, BLUE, None), (True, None, RED), (False, None, None), (True, RED, None), (False, BLUE, None)]):
         SPECS += [(f"walker{b}_{i}", "woman" if fem else "hipcloth", ph, 100 + b, D, dict(female=fem, mat=m1, mat2=m2)) for i, ph in enumerate(WALK)]
-    for b, (fem, load) in enumerate([(False, "basket"), (True, "jar"), (False, "jar")]):
+    for b, (fem, load) in enumerate([(False, "basket"), (True, "jar"), (False, "jar"), (False, "basket"), (True, "basket")]):
         SPECS += [(f"porter{b}_{i}", "woman" if fem else "hipcloth", f"porter{i}", 120 + b, D, dict(female=fem, prop=load)) for i in range(4)]
     for b in range(2):
         SPECS += [(f"ball{b}_{i}", "yoke", ph, 140 + b, D, {}) for i, ph in enumerate(("ball", "ball_m"))]
     SPECS += [("seller0", "woman", "serve", 150, D, dict(female=True, prop="bowl")), ("seller1", "woman", "sit", 151, D, dict(female=True, mat2=BLUE)),
-              ("seller2", "hipcloth", "sit", 152, D, {}), ("seller3", "woman", "sit", 153, D, dict(female=True, mat=RED))]
+              ("seller2", "hipcloth", "sit", 152, D, {}), ("seller3", "woman", "sit", 153, D, dict(female=True, mat=RED)),
+              ("seller4", "woman", "sit", 154, D, dict(female=True, mat=BLUE)), ("seller5", "hipcloth", "serve", 155, D, dict(prop="bowl")),
+              ("pourer0", "woman", "pour", 156, D, dict(female=True, prop="pour")), ("pourer1", "hipcloth", "pour", 157, D, dict(prop="pour"))]
     SPECS += [("drinker0", "hipcloth", "drink", 160, D, dict(prop="bowl")), ("drinker1", "woman", "drink", 161, D, dict(female=True, prop="bowl"))]
-    SPECS += [(f"stander{i}", "woman" if i % 2 else "hipcloth", ps, 170 + i, D, dict(female=bool(i % 2), mat=(RED if i == 2 else None))) for i, ps in enumerate(("stand", "talk", "hips", "stand", "talk", "shade"))]
+    SPECS += [(f"stander{i}", "woman" if i % 2 else "hipcloth", ps, 170 + i, D, dict(female=bool(i % 2), mat=(RED if i == 2 else None))) for i, ps in enumerate(("stand", "talk", "hips", "stand", "talk", "shade", "hips", "stand", "talk", "drink"))]
 kept = {}
 if args.only:
     with bpy.data.libraries.load(str(OUT)) as (src, dst):
