@@ -50,6 +50,7 @@ p.add_argument("--aspect", choices=["v", "h"], default="v", help="thumb: vertica
 p.add_argument("--out", required=True)
 p.add_argument("--width", type=int, default=1080)
 p.add_argument("--samples", type=int, default=48)
+p.add_argument("--look", default="v8", choices=["v7", "v8"], help="v8: lower warmer sun, more haze, weathered stucco (the depth and texture pass)")
 p.add_argument("--only", type=int, nargs="*", help="render just these frames (stills for checking)")
 p.add_argument("--cpu", action="store_true")
 p.add_argument("--engine", choices=["cycles", "eevee"], default="cycles")
@@ -58,6 +59,7 @@ args = p.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv els
 
 T0 = time.time()
 FPS = 30
+V8 = args.look == "v8"
 CLIP = args.clip
 NAMED_CITY_BEATS = [720, 762, 804, 843, 862, 880, 898, 916, 934, 952, 970, 988, 1006, 1024, 1042, 1060, 1078, 1096, 1114, 1132, 1150, 1168]  # clip frames (VO v6)
 LEN = {"flight": 420, "through": 255, "hook": 540, "reveal": 480, "city": 737, "named": 1199, "thumb": 1}[CLIP]
@@ -1515,6 +1517,36 @@ else:
             nt.links.new(c, dmix.inputs["A"])
             dmix.inputs["B"].default_value = (0.42, 0.36, 0.28, 1)
             c = dmix.outputs["Result"]
+        if V8 and tid == "white_stucco":  # rain streaks down the walls, damp and a little moss where walls meet the ground
+            geo = nt.nodes.new("ShaderNodeNewGeometry")
+            sn = nt.nodes.new("ShaderNodeSeparateXYZ")
+            nt.links.new(geo.outputs["Normal"], sn.inputs[0])
+            wall = math_node(nt, "SUBTRACT", 1.0, math_node(nt, "ABSOLUTE", sn.outputs["Z"]), clamp=True)
+            mp_ = nt.nodes.new("ShaderNodeMapping")
+            mp_.inputs["Scale"].default_value = (2.2, 2.2, 0.12)  # long vertical streaks
+            nt.links.new(geo.outputs["Position"], mp_.inputs["Vector"])
+            sk_ = node(nt, "ShaderNodeTexNoise", Scale=1.6, Detail=3.0)
+            nt.links.new(mp_.outputs[0], sk_.inputs["Vector"])
+            streak = math_node(nt, "MULTIPLY", math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", sk_.outputs["Fac"], 0.5, clamp=True), 2.4), wall)
+            smix = nt.nodes.new("ShaderNodeMix")
+            smix.data_type = "RGBA"
+            smix.blend_type = "MULTIPLY"
+            nt.links.new(math_node(nt, "MINIMUM", streak, 0.6), smix.inputs["Factor"])
+            nt.links.new(c, smix.inputs["A"])
+            smix.inputs["B"].default_value = (0.5, 0.45, 0.38, 1)
+            ao2 = nt.nodes.new("ShaderNodeAmbientOcclusion")
+            ao2.samples = 4
+            ao2.inputs["Distance"].default_value = 2.5
+            damp = math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", 1.0, ao2.outputs["AO"]), 1.1)
+            mz = node(nt, "ShaderNodeTexNoise", Scale=1.2, Detail=6.0)
+            nt.links.new(tc.outputs["Object"], mz.inputs["Vector"])
+            dmix2 = nt.nodes.new("ShaderNodeMix")
+            dmix2.data_type = "RGBA"
+            dmix2.blend_type = "MULTIPLY"
+            nt.links.new(math_node(nt, "MINIMUM", math_node(nt, "MULTIPLY", damp, mz.outputs["Fac"]), 0.7), dmix2.inputs["Factor"])
+            nt.links.new(smix.outputs["Result"], dmix2.inputs["A"])
+            dmix2.inputs["B"].default_value = (0.36, 0.38, 0.24, 1)  # greenish: damp, a little moss
+            c = dmix2.outputs["Result"]
         nt.links.new(c, bs.inputs["Base Color"])
         nt.links.new(scanmap(nt, v, tid, "rough", True), bs.inputs["Roughness"])
         bp = node(nt, "ShaderNodeBump", Strength=bump, Distance=0.04)
@@ -2233,6 +2265,413 @@ else:
                 o.keyframe_insert("location", frame=f)
                 o.keyframe_insert("rotation_euler", frame=f)
 
+    def add_cars():
+        """Modern traffic on the highway at about 80 km/h, both ways, right-hand lanes: cars, a pickup, a bus.
+        Offsets are chosen so a vehicle is in shot most of the time the road is."""
+        import bisect
+        from bpy_extras.object_utils import world_to_camera_view
+        acc = [0.0]
+        for i in range(1, len(ROAD)):
+            acc.append(acc[-1] + (ROAD[i] - ROAD[i - 1]).length)
+        tot = acc[-1]
+
+        def at(s, side):  # point, heading and surface height on a lane (side -1: eastbound's right lane)
+            s = min(max(s, 0.0), tot - 0.01)
+            i = max(1, bisect.bisect_right(acc, s))
+            t = (s - acc[i - 1]) / (acc[i] - acc[i - 1])
+            q = ROAD[i - 1].lerp(ROAD[i], t)
+            d = (ROAD[i] - ROAD[i - 1]).normalized()
+            nrm = Vector((-d.y, d.x, 0))
+            zl = max(ground_z(q.x, q.y), ground_z(q.x - nrm.x * 5.2, q.y - nrm.y * 5.2)) + 0.35
+            zr = max(ground_z(q.x, q.y), ground_z(q.x + nrm.x * 5.2, q.y + nrm.y * 5.2)) + 0.35
+            p_ = q + nrm * (2.6 * side)
+            return Vector((p_.x, p_.y, lerp(zl, zr, (2.6 * side + 5.2) / 10.4))), d
+
+        def body_mat(name, col, metal=0.6):
+            m, nt, out = new_mat(name)
+            b = node(nt, "ShaderNodeBsdfPrincipled", Roughness=0.28, Metallic=metal)
+            b.inputs["Base Color"].default_value = (*col, 1)
+            if "Coat Weight" in b.inputs:
+                b.inputs["Coat Weight"].default_value = 0.6
+            nt.links.new(b.outputs[0], out.inputs["Surface"])
+            return m
+        glass = body_mat("car_glass", (0.02, 0.025, 0.03), 0.0)
+        tyre = body_mat("tyre", (0.02, 0.02, 0.02), 0.0)
+        hub = body_mat("hub", (0.6, 0.6, 0.62), 0.9)
+        spec = {  # length, width, (body height, cabin: front, back, top, inset), wheel radius
+            "sedan": (4.6, 1.8, 0.75, (1.3, -1.4, 1.45, 0.12), 0.32),
+            "hatch": (4.0, 1.75, 0.78, (1.1, -1.9, 1.5, 0.1), 0.31),
+            "pickup": (5.3, 1.9, 0.95, (1.4, -0.4, 1.85, 0.1), 0.38),
+            "bus": (11.5, 2.5, 1.0, (5.6, -5.6, 3.2, 0.02), 0.5)}
+
+        def vehicle(name, kind, col):
+            L, W, hb, (cf, cb, ct, ins), wr = spec[kind]
+            mb = MB()
+            mb.frustum(0, 0, wr * 0.55, W, L, hb, W, L - 0.15, mi=0, ang=math.pi / 2)  # the lower body, along +x
+            if kind == "pickup":
+                mb.box(-1.6, 0, hb, W, 2.1, 0.45, mi=0, ang=math.pi / 2)  # the bed's sides (a box, open look from the dark top)
+                mb.box(-1.6, 0, hb + 0.05, W - 0.12, 2.0, 0.41, mi=3, ang=math.pi / 2)
+            if kind == "bus":
+                mb.box(0, 0, hb, W, L, ct - hb - 0.15, mi=0, ang=math.pi / 2)
+                mb.box(0, 0, hb + 0.6, W + 0.02, L - 0.6, 0.9, mi=1, ang=math.pi / 2)  # window band
+                mb.box(0, 0, ct - 0.15, W - 0.1, L - 0.2, 0.15, mi=0, ang=math.pi / 2)
+            else:
+                mid, ln = (cf + cb) / 2, cf - cb
+                mb.frustum(mid, 0, hb, W - 2 * ins, ln, ct, W - 2 * ins - 0.25, ln * 0.62, mi=1, ang=math.pi / 2)
+                mb.frustum(mid - ln * 0.04, 0, ct - 0.03, W - 2 * ins - 0.3, ln * 0.58, ct + 0.02, W - 2 * ins - 0.34, ln * 0.55, mi=0, ang=math.pi / 2)
+            o = mb.obj(name, [body_mat(name + "_paint", col), glass, tyre, glass], bevel=0.07)
+            o.modifiers["bevel"].segments = 3
+            wheels = []
+            for wx in ((L / 2 - wr * 2.2, -L / 2 + wr * 2.4) if kind != "bus" else (L / 2 - 2.3, -L / 2 + 2.8)):
+                for wy in (-W / 2 + 0.12, W / 2 - 0.12):
+                    bpy.ops.mesh.primitive_cylinder_add(vertices=20, radius=wr, depth=0.24, location=(wx, wy, wr), rotation=(math.pi / 2, 0, 0))
+                    w = bpy.context.object
+                    w.data.materials.append(tyre)
+                    bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=wr * 0.55, depth=0.26, location=(wx + wr * 0.15, wy, wr), rotation=(math.pi / 2, 0, 0))
+                    h_ = bpy.context.object  # an off-centre hub cap, so the turning shows
+                    h_.data.materials.append(hub)
+                    h_.parent = w
+                    h_.matrix_parent_inverse = w.matrix_world.inverted()
+                    w.parent = o
+                    wheels.append(w)
+            bpy.ops.object.shade_smooth()
+            return o, wheels, wr, L
+
+        v = 80 / 3.6 / FPS  # metres per frame
+        beats = list(range(262, 561, 6))
+        cam_ = scene.camera
+        views = {}
+        for f in beats:
+            scene.frame_set(f)
+            views[f] = cam_.matrix_world.copy()
+        dg = bpy.context.evaluated_depsgraph_get()
+
+        def inview(side, s0):  # in frame, within 220 m and not hidden by the trees
+            hits = set()
+            for f in beats:
+                s = s0 + (v * f if side < 0 else -v * f)
+                p_, _ = at(s, side)
+                p_ = p_ + Vector((0, 0, 0.9))
+                cam_.matrix_world = views[f]
+                c_ = world_to_camera_view(scene, cam_, p_)
+                if 0.04 < c_.x < 0.96 and 0.04 < c_.y < 0.96 and 0 < c_.z < 220:
+                    o_ = views[f].translation
+                    hit, loc, *_ = scene.ray_cast(dg, o_, (p_ - o_).normalized(), distance=(p_ - o_).length - 1.0)
+                    if not hit:
+                        hits.add(f)
+            return hits
+        cand = [(side, s0, inview(side, s0)) for side in (-1, 1) for s0 in np.arange(0.0, tot, 6.0)]
+        chosen, covered = [], set()
+        for _ in range(7):  # greedy: each vehicle adds the most frames not yet covered, spaced from the others
+            best = max((c_ for c_ in cand if all(abs(c_[1] - o_[1]) > 60 or c_[0] != o_[0] for o_ in chosen)),
+                       key=lambda c_: len(c_[2] - covered) + 0.1 * len(c_[2]))
+            chosen.append(best)
+            covered |= best[2]
+        log("car frames:", sorted(covered))
+        log(f"cars: {len(covered)}/{len(beats)} beat frames with a vehicle in shot")
+        kinds = [("sedan", (0.75, 0.75, 0.74)), ("pickup", (0.5, 0.06, 0.04)), ("bus", (0.85, 0.8, 0.7)),
+                 ("hatch", (0.05, 0.12, 0.3)), ("sedan", (0.04, 0.04, 0.045)), ("hatch", (0.9, 0.9, 0.88)), ("sedan", (0.35, 0.36, 0.38))]
+        for k, ((side, s0, _), (kind, col)) in enumerate(zip(chosen, kinds)):
+            o, wheels, wr, L = vehicle(f"car{k}", kind, col)
+            for f in range(1, LEN + 1, 3):
+                s = s0 + (v * f if side < 0 else -v * f)
+                p_, d = at(s, side)
+                if side > 0:
+                    d = -d
+                o.location = p_
+                o.rotation_euler = (0, 0, math.atan2(d.y, d.x))
+                o.keyframe_insert("location", frame=f)
+                o.keyframe_insert("rotation_euler", frame=f)
+                for w in wheels:
+                    w.rotation_euler.y = -v * f / wr
+                    w.keyframe_insert("rotation_euler", index=1, frame=f)
+            set_interp(o, "LINEAR")
+            for w in wheels:
+                set_interp(w, "LINEAR")
+
+    def add_people(grow=None):
+        """Townspeople at work, after the Calakmul 'painted pyramid' murals (Carrasco Vargas et al. 2009): a small
+        market in the main plaza, porters with loads on a forehead strap, walkers on the plazas and the causeway,
+        ballplayers, people filling jars at the reservoir, people by the house hearths. MakeHuman bodies posed and
+        dressed by make_people.py (--set maya). grow: (f0, f1) frames over which they rise with the buildings."""
+        with bpy.data.libraries.load(str(ASSETS / "maya_people.blend")) as (src, dst):
+            dst.objects = list(src.objects)
+        P = {o.name: o for o in dst.objects}
+        prng = random.Random(23)
+        pcoll = bpy.data.collections.new("people")
+        scene.collection.children.link(pcoll)
+        scene.frame_set(LEN)  # buildings risen, ground levelled
+        solid = [o for o in BUILDINGS + [bpy.data.objects.get("plan_ground")] if o is not None]
+        keep = {o.name: o.hide_viewport for o in scene.objects}
+        for o in scene.objects:
+            o.hide_viewport = o not in solid
+        dg = bpy.context.evaluated_depsgraph_get()
+
+        def ground(x, y, what=False):
+            hit, loc, _n, _i, ob, _m = scene.ray_cast(dg, Vector((x, y, 400.0)), Vector((0, 0, -1)))
+            z = loc.z if hit else grid_sample(H_day, x, y)
+            return (z, ob.name if hit else "") if what else z
+
+        from bpy_extras.object_utils import world_to_camera_view
+        cam_ = scene.camera
+        views = {}
+
+        def seen(x, y, z, frames, dmax=110.0, m=0.06):
+            """Inside the frame (with a margin) and within dmax of the camera on any of these frames."""
+            for f in frames:
+                if f not in views:
+                    scene.frame_set(f)
+                    views[f] = (cam_.matrix_world.copy(), cam_.data.lens)
+                mw, lens = views[f]
+                cam_.matrix_world, cam_.data.lens = mw, lens
+                p_ = Vector((x, y, z + 0.8))
+                c_ = world_to_camera_view(scene, cam_, p_)
+                if m < c_.x < 1 - m and m < c_.y < 1 - m and 0 < c_.z < dmax:
+                    return True
+            return False
+
+        def pick(cands, n, gap, centre=None, radius=1e9):
+            out = []
+            for c_ in cands:
+                if centre and (c_[0] - centre[0]) ** 2 + (c_[1] - centre[1]) ** 2 > radius ** 2:
+                    continue
+                if all((c_[0] - o_[0]) ** 2 + (c_[1] - o_[1]) ** 2 > gap ** 2 for o_ in out):
+                    out.append(c_)
+                if len(out) >= n:
+                    break
+            return out
+
+        def flat(x, y, r=0.35, tol=0.12):  # level enough to stand on (not a stair, a wall top or a building edge)
+            zs = [ground(x + dx, y + dy) for dx, dy in ((0, 0), (r, 0), (-r, 0), (0, r), (0, -r))]
+            return max(zs) - min(zs) < tol, zs[0]
+
+        def put(name, x, y, z, yaw):
+            o = link(bpy.data.objects.new(name, P[name].data), pcoll)
+            o.location, o.rotation_euler.z = (x, y, z), yaw
+            return o
+
+        def still(name, x, y, yaw, sway=0.04, tol=0.12):
+            ok, z = flat(x, y, tol=tol)
+            if not ok:
+                return None
+            o = put(name, x, y, z, yaw)
+            ph = prng.uniform(0, 6.3)
+            for f in range(1, LEN + 1, 40):  # a slight shift of weight now and then
+                o.rotation_euler.z = yaw + sway * math.sin(f / 70 + ph)
+                o.keyframe_insert("rotation_euler", index=2, frame=f)
+            return o
+
+        def walker(body, pts, s0, speed=1.3 / FPS, stride=1.5):
+            """One figure along a polyline, four poses per stride (step, pass, other step, pass), each its own object
+            shown in turn. A walker that reaches the end turns round."""
+            P2 = [Vector((x, y)) for x, y in pts]
+            seg = [(P2[i + 1] - P2[i]).length for i in range(len(P2) - 1)]
+            tot = sum(seg)
+            phases = [f"{body}_{i}" for i in range(4)]
+            obs = [put(n, *pts[0], 0, 0) for n in phases]
+            last = None
+            for f in range(1, LEN + 1, 2):
+                s = (s0 + speed * f) % (2 * tot)
+                back = s > tot
+                s = 2 * tot - s if back else s
+                i, acc = 0, 0.0
+                while i < len(seg) - 1 and acc + seg[i] < s:
+                    acc += seg[i]
+                    i += 1
+                d = (P2[i + 1] - P2[i]).normalized() * (-1 if back else 1)
+                q = P2[i].lerp(P2[i + 1], (s - acc) / seg[i])
+                z = ground(q.x, q.y)
+                yaw = math.atan2(d.y, d.x) - math.pi / 2  # figures face +y
+                ph = int((speed * f) / (stride / 4)) % 4
+                for k, o in enumerate(obs):
+                    o.location = (q.x, q.y, z)
+                    o.rotation_euler.z = yaw
+                    o.keyframe_insert("location", frame=f)
+                    o.keyframe_insert("rotation_euler", index=2, frame=f)
+                    if ph != last:
+                        o.hide_render = o.hide_viewport = k != ph
+                        o.keyframe_insert("hide_render", frame=f)
+                        o.keyframe_insert("hide_viewport", frame=f)
+                last = ph
+            for o in obs:
+                set_interp(o, "LINEAR")
+                for fc in fcurves(o):
+                    if fc.data_path.startswith("hide"):
+                        for kp in fc.keyframe_points:
+                            kp.interpolation = "CONSTANT"
+            return obs
+
+        def prop_mat(name, col, rough=0.8):
+            m, nt, out = new_mat(name)
+            b = node(nt, "ShaderNodeBsdfPrincipled", Roughness=rough)
+            b.inputs["Base Color"].default_value = (*col, 1)
+            nz = node(nt, "ShaderNodeTexNoise", Scale=30.0, Detail=6.0)
+            bp = node(nt, "ShaderNodeBump", Strength=0.3, Distance=0.01)
+            nt.links.new(nz.outputs["Fac"], bp.inputs["Height"])
+            nt.links.new(bp.outputs[0], b.inputs["Normal"])
+            nt.links.new(b.outputs[0], out.inputs["Surface"])
+            return m
+        M_POT, M_MAT, M_MAIZE, M_AWN = (prop_mat("pot", (0.42, 0.2, 0.1)), prop_mat("mat", (0.55, 0.43, 0.24), 0.9),
+                                        prop_mat("maize_cobs", (0.72, 0.52, 0.12), 0.7), prop_mat("awning", (0.8, 0.75, 0.62), 0.9))
+        props = MB()
+
+        round_ = {"pot": [], "basket": []}  # (x, y, z, size): turned shapes, instanced below
+
+        def pot(x, y, z, r=0.22, h=0.32):
+            round_["pot"].append((x, y, z, r / 0.22, h / 0.32))
+
+        def stall(x, y, yaw, awning):
+            ok, z = flat(x, y, 1.0)
+            if not ok:
+                return False
+            c, s_ = math.cos(yaw), math.sin(yaw)
+            props.box(x, y, z, 1.6, 1.2, 0.02, mi=1, ang=yaw)  # a mat
+            for k in range(prng.randint(2, 4)):  # pots and baskets of maize on it
+                ox, oy = prng.uniform(-0.6, 0.6), prng.uniform(-0.35, 0.35)
+                px_, py_ = x + c * ox - s_ * oy, y + s_ * ox + c * oy
+                if k % 2:
+                    pot(px_, py_, z + 0.02)
+                else:
+                    round_["basket"].append((px_, py_, z + 0.02, 1.0, 1.0))
+            if awning:  # a cloth on four poles
+                for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                    ax, ay = x + c * sx * 1.1 - s_ * sy * 0.9, y + s_ * sx * 1.1 + c * sy * 0.9
+                    props.box(ax, ay, z, 0.06, 0.06, 2.1 + 0.15 * sy, mi=1)
+                props.box(x, y, z + 2.15, 2.4, 2.0, 0.03, mi=3, ang=yaw)
+            sp = put(prng.choice(["seller0", "seller1", "seller2", "seller3"]), x - s_ * 0.85, y + c * 0.85, z, yaw + math.pi)  # behind the mat, facing out
+            return True
+
+        # ---- the market: on the plaza paving round the central temple, where the temple beat (and the reveal's end) sees it
+        x0_, y0_ = px2w(820, 240)
+        x1_, y1_ = px2w(1010, 480)
+        cands = []
+        for xx in np.arange(x0_, x1_, 1.5):
+            for yy in np.arange(y1_, y0_, 1.5):
+                z_, ob_ = ground(xx, yy, True)
+                u_, v_ = xx / SPX + PU, PV - yy / SPX
+                on_plaza = any(a <= u_ <= c and b <= v_ <= d for a, b, c, d in ((830, 250, 1000, 340), (885, 340, 945, 470)))
+                if ob_ == "plan_ground" and on_plaza and flat(xx, yy, 0.8)[0] and seen(xx, yy, z_, (180, 210, 240), 120):
+                    cands.append((float(xx), float(yy)))
+        prng.shuffle(cands)
+        dens = lambda c_: sum((c_[0] - o_[0]) ** 2 + (c_[1] - o_[1]) ** 2 < 14 ** 2 for o_ in cands)
+        centre = max(cands, key=dens) if cands else px2w(870, 290)
+        n_st = 0
+        for k, (x, y) in enumerate(pick(cands, 16, 4.2, centre, 16)):
+            n_st += stall(x, y, prng.choice((0.0, math.pi / 2, math.pi, -math.pi / 2)) + prng.uniform(-0.2, 0.2), awning=k % 3 == 0)
+        for (x, y) in pick(cands[::-1], 22, 1.6, centre, 20):  # buyers standing about, some drinking from bowls
+            nm = prng.choice(["drinker0", "drinker1", "stander0", "stander1", "stander2", "stander3", "stander4", "stander5"])
+            still(nm, x + prng.uniform(-0.5, 0.5), y + prng.uniform(-0.5, 0.5), prng.uniform(0, 6.3))
+        # ---- walkers and porters: across the plaza, the south arm, the causeway, the E-group court
+        routes = [[px2w(830, 270), px2w(1000, 300)], [px2w(915, 470), px2w(915, 350), px2w(860, 300)],
+                  [px2w(460, 320), px2w(565, 320)], [px2w(470, 315), px2w(560, 325)],
+                  [px2w(1290, 300), px2w(1355, 360)], [px2w(1000, 320), px2w(1290, 330)],
+                  [px2w(700, 420), px2w(890, 480)], [px2w(400, 520), px2w(560, 430)]]
+        bodies = [f"walker{b}" for b in range(5)] + [f"porter{b}" for b in range(3)]
+        nw = 0
+        for r_ in routes:
+            L = sum((Vector(r_[i + 1]) - Vector(r_[i])).length for i in range(len(r_) - 1))
+            for k in range(max(2, int(L / 30))):
+                walker(prng.choice(bodies), r_, prng.uniform(0, 2 * L))
+                nw += 1
+        # ---- ballplayers and onlookers
+        bx, by = px2w(917, 568)
+        bz = ground(bx, by)
+        for k, (ox, oy) in enumerate(((-1.5, 6.0), (1.8, 9.0), (1.2, -6.5), (-1.6, -9.5))):
+            body = f"ball{k % 2}"
+            yaw = 0.0 if oy < 0 else math.pi  # facing down the alley
+            o1, o2 = put(f"{body}_0", bx + ox, by + oy, bz, yaw), put(f"{body}_1", bx + ox, by + oy, bz, yaw)
+            for f in range(1, LEN + 1, 9):  # shuffling from foot to foot, side to side
+                sw = (f // 9 + k) % 2
+                for o, show in ((o1, sw == 0), (o2, sw == 1)):
+                    o.location.x = bx + ox + 0.6 * math.sin(f / 23 + k)
+                    o.keyframe_insert("location", index=0, frame=f)
+                    o.hide_render = o.hide_viewport = not show
+                    o.keyframe_insert("hide_render", frame=f)
+                    o.keyframe_insert("hide_viewport", frame=f)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.13, location=(bx, by, bz + 0.5))
+        ball = bpy.context.object
+        ball.name = "ball"
+        ball.data.materials.append(prop_mat("rubber", (0.04, 0.035, 0.03), 0.5))
+        for f in range(1, LEN + 1, 3):  # back and forth down the alley, bouncing off hips and the floor
+            t = (f % 60) / 60
+            leg = (f // 60) % 2
+            y0_, y1_ = (by + 7.5, by - 8.0) if leg == 0 else (by - 8.0, by + 7.5)
+            ball.location = (bx + 0.4 * math.sin(f / 17), lerp(y0_, y1_, t), bz + 0.15 + 2.2 * abs(math.sin(t * math.pi * 2)) * (1 - 0.3 * t))
+            ball.keyframe_insert("location", frame=f)
+        for k in range(10):  # onlookers at the open ends of the alley and along its edges
+            end = 1 if k % 2 else -1
+            ox, oy = (prng.uniform(-3.5, 3.5), end * prng.uniform(17.5, 20)) if k < 6 else (end * 3.6, prng.uniform(-12, 12))
+            still(prng.choice(["stander0", "stander1", "stander3", "stander4", "drinker1"]), bx + ox, by + oy, math.atan2(-oy, -ox) - math.pi / 2)
+        # ---- the reservoir edge: filling jars, carrying them away
+        (rx, ry) = px2w(396, 560)
+        wl = bpy.data.objects["reservoir"].data.vertices[0].co.z
+        shore = []
+        for xx in np.arange(rx - 70, rx + 70, 2.0):
+            for yy in np.arange(ry + 4, ry + 100, 2.0):
+                g_ = ground(xx, yy)
+                if wl + 0.02 < g_ < wl + 1.5 and seen(xx, yy, g_, (430, 470, 510), 260, 0.03):
+                    shore.append((xx, yy))
+        prng.shuffle(shore)
+        log("shore points:", len(shore), "water at", round(wl, 2), "ground at the reservoir centre", round(ground(rx, ry + 40), 2))
+        shore = pick(shore, 12, 2.5)
+        for (xx, yy) in shore[:8]:
+            still(prng.choice(["stander0", "stander3", "stander5", "drinker1"]), xx, yy, prng.uniform(0, 6.3), tol=0.35)
+            pot(xx + 0.5, yy + 0.3, ground(xx + 0.5, yy + 0.3), 0.18, 0.4)
+        for (xx, yy) in shore[8:12]:  # porters walking off with full jars
+            walker(prng.choice(["porter1", "porter2"]), [(xx, yy), (xx + prng.uniform(-30, 30), yy - 40)], prng.uniform(0, 60))
+        # ---- at the houses: people by the hearth, pots and a woodpile
+        houses = [f_ for f_ in FEATS if f_[0] == "solid" and f_[4] < 16]
+        for k, (_, u, v, *_r) in enumerate(houses[:: max(1, len(houses) // 24)][:24]):
+            x, y = px2w(u, v)
+            x, y = x + prng.uniform(-6, 6), y + prng.uniform(-6, 6)
+            ok, z = flat(x, y, 0.8)
+            if not ok:
+                continue
+            pot(x + 1.2, y + 0.4, z)
+            pot(x + 1.5, y - 0.3, z, 0.16, 0.26)
+            for j in range(5):  # stacked firewood
+                props.box(x - 1.6, y + 0.8 + j * 0.0, z + j * 0.12, 1.2, 0.5 - j * 0.06, 0.11, mi=1, ang=0.3)
+            if k % 2 == 0:
+                still(prng.choice(["seller0", "seller1", "seller3"]), x + 0.9, y - 1.1, prng.uniform(0, 6.3))
+            if k % 3 == 0:
+                still(prng.choice(["stander1", "stander2", "stander4"]), x - 0.5, y - 1.8, prng.uniform(0, 6.3))
+        def turned(name, prof, mats, segs=20):
+            vs, fs = [], []
+            n = len(prof)
+            for k in range(segs):
+                a = k / segs * math.tau
+                vs += [(r * math.cos(a), r * math.sin(a), z) for r, z, _ in prof]
+            for k in range(segs):
+                for q in range(n - 1):
+                    a0, a1 = k * n + q, ((k + 1) % segs) * n + q
+                    fs.append((a0, a1, a1 + 1, a0 + 1))
+            me = bpy.data.meshes.new(name)
+            me.from_pydata(vs, [], fs)
+            for mm in mats:
+                me.materials.append(mm)
+            me.polygons.foreach_set("material_index", [prof[i % n][2] if (i % n) < n - 1 else 0 for i in range(len(fs))])
+            for p_ in me.polygons:
+                p_.use_smooth = True
+            return me
+        meshes = {"pot": turned("pot", [(0.001, 0.0, 0), (0.15, 0.01, 0), (0.26, 0.14, 0), (0.24, 0.26, 0), (0.13, 0.32, 0), (0.12, 0.36, 0), (0.09, 0.35, 0), (0.001, 0.2, 0)], [M_POT]),
+                  "basket": turned("basket", [(0.001, 0.0, 0), (0.2, 0.0, 0), (0.26, 0.17, 0), (0.24, 0.19, 1), (0.16, 0.27, 1), (0.001, 0.29, 1)], [M_MAT, M_MAIZE])}
+        for kind, lst in round_.items():
+            for j, (x, y, z, sr, sh) in enumerate(lst):
+                o = link(bpy.data.objects.new(f"{kind}{j}", meshes[kind]), pcoll)
+                o.location, o.scale, o.rotation_euler.z = (x, y, z), (sr, sr, sh), prng.uniform(0, 6.3)
+        po = props.obj("people_props", [M_POT, M_MAT, M_MAIZE, M_AWN], bevel=0.02)
+        po.users_collection[0].objects.unlink(po)
+        pcoll.objects.link(po)
+        for o in scene.objects:
+            if o.name in keep:
+                o.hide_viewport = keep[o.name]
+        log(len(pcoll.objects), "people objects,", n_st, "stalls,", nw, "walkers")
+        if grow:  # rise with the buildings in the reveal
+            for o in list(pcoll.objects):
+                for f, s in ((1, 0.001), (grow[0], 0.001), (grow[1], 1.0)):
+                    o.scale = (1, 1, s)
+                    o.keyframe_insert("scale", frame=f)
+
     FIELDS = [(1180, 640, 1330, 760), (1350, 700, 1480, 850), (60, 700, 200, 830), (1500, 920, 1640, 1040), (240, 1010, 390, 1110)]
 
     # ---- the scene for this state
@@ -2611,7 +3050,7 @@ else:
                     o.hide_render = True
             scene.render.film_transparent = True
     elif CLIP == "reveal":
-        world_and_light(sun_az=120, sun_el=22, haze=0.00006, energy=0.0, color=(1.0, 0.9, 0.78), cloud_sky="evening_road_01_puresky_4k.hdr")  # low, raking
+        world_and_light(sun_az=120, sun_el=15 if V8 else 22, haze=0.00014 if V8 else 0.00006, energy=0.0, color=(1.0, 0.8, 0.6) if V8 else (1.0, 0.9, 0.78), cloud_sky="evening_road_01_puresky_4k.hdr")  # low, raking
         sun = bpy.data.objects["sun"].data
         for f, val in [(1, 0.0), (204, 0.0), (235, 4.5), (306, 6.0), (376, 7.0)]:
             sun.energy = val
@@ -2693,7 +3132,7 @@ else:
             cam_data.lens = val
             cam_data.keyframe_insert("lens", frame=f)
     elif CLIP == "city":
-        world_and_light(sun_az=135, sun_el=24, haze=0.00008, energy=8.5, color=(1.0, 0.84, 0.64), sky_cols=((1.0, 0.86, 0.7), (0.34, 0.5, 0.82)), haze_col=(1.0, 0.9, 0.78), cloud_sky="evening_road_01_puresky_4k.hdr")
+        world_and_light(sun_az=135, sun_el=15 if V8 else 24, haze=0.00015 if V8 else 0.00008, energy=9.0 if V8 else 8.5, color=(1.0, 0.78, 0.56) if V8 else (1.0, 0.84, 0.64), sky_cols=((1.0, 0.86, 0.7), (0.34, 0.5, 0.82)), haze_col=(1.0, 0.9, 0.78), cloud_sky="evening_road_01_puresky_4k.hdr")
         for f, q, tg in eased_path(city_keys(pz)):
             key_cam(cam, f, q, tg)
             cam_data.dof.focus_distance = (tg - q).length
@@ -2730,6 +3169,12 @@ else:
         else:
             key_cam(cam, 1, (175, -45, 30), (100, 15, pz + 8))
         cam_data.lens = 32
+    if CLIP == "reveal":  # placed once the camera is keyed: they go where each beat looks
+        add_people(grow=(366, 398))
+    elif STATE == "day" and CLIP in ("city", "named"):
+        add_people()
+    if CLIP == "named" and STATE == "ruin" and ROAD:
+        add_cars()
 
 # ---------------------------------------------------------------- render
 if args.engine == "eevee":
