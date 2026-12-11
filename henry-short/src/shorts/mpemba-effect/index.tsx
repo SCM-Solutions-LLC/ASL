@@ -25,7 +25,7 @@ const edit = makeEdit({ alignment, outro: 110 });
 const at = edit.at;
 
 const F = {
-  nearly: at("nearly"),
+  nearly: at("scientists", 0),
   started: at("started"),
   y1963: at("1963"),
   erasto: at("erasto"),
@@ -535,7 +535,7 @@ const Ui: React.FC = () => {
           a={F.y1963}
           b={F.boiled}
           pins={[]}
-          tag={{ from: F.y1963 + 4, text: "TANGANYIKA, 1963", text2: "today part of Tanzania (today’s borders shown)" }}
+          tag={{ from: F.y1963 + 4, text: "MAGAMBA SCHOOL, 1963", text2: "Tanzania (today’s borders shown)" }}
         />
         <HighlightTag from={F.erasto} x={useP().W / 2} y={useP().H * (v ? 0.24 : 0.2)} text="ERASTO MPEMBA" />
       </Shot>
@@ -544,7 +544,7 @@ const Ui: React.FC = () => {
       <Shot a={F.hour - X} b={F.teacher - X}><Later /></Shot>
       <Shot a={F.teacher - X} b={F.next - X}>
         <Classroom a={F.teacher - X} b={F.next} board={BOARDS.heat} from={v ? [-1.2, 2.7, 7.6] : [-1.4, 2.8, 8]} to={v ? [-0.3, 2.5, 6.4] : [-0.3, 2.6, 7]} />
-        <Quote from={F.confused - 6} text="You were confused, that cannot happen." who="His physics teacher, 1963, as Mpemba told it" />
+        <Quote from={F.confused - 6} text="You were confused, that cannot happen." who="His physics teacher, as Mpemba told it" />
       </Shot>
       <Shot a={F.next - X} b={F.then - X}>
         <MapShot a={F.next} b={F.mpembas - 10} pins={[{ lon: 35.69, lat: -7.77, label: "Iringa", sub: "Mkwawa High School", from: F.next + 4, dx: -0.1, dy: 0.12 }]} />
@@ -580,13 +580,13 @@ const Ui: React.FC = () => {
 
       <FollowCard from={FOLLOW} />
       <HeadlineBox line1="One question," line2="and they laughed" from={0} to={F.nearly - X} />
-      <HeadlineBox line1="Nearly 60 years" line2="still no answer" from={F.nearly - X} to={F.started - X} />
+      <HeadlineBox line1="Decades later," line2="still no answer" from={F.nearly - X} to={F.started - X} />
       <HeadlineBox line1="It started with" line2="ice cream" from={F.started - X} to={F.y1963 - X} />
       <HeadlineBox line1="1963:" line2="a school freezer" from={F.y1963 - X} to={F.racing - X} />
       <HeadlineBox line1="The last tray" line2="so: in hot" from={F.racing - X} to={F.hour - X} />
       <HeadlineBox line1="The hot one" line2="froze first" from={F.hour - X} to={F.teacher - X} />
       <HeadlineBox line1="His teacher:" line2="can't happen" from={F.teacher - X} to={F.next - X} />
-      <HeadlineBox line1="Next school" line2="same answer" from={F.next - X} to={F.then - X} />
+      <HeadlineBox line1="High school" line2="same answer" from={F.next - X} to={F.then - X} />
       <HeadlineBox line1="A visitor" line2="from the university" from={F.then - X} to={F.asked - X} />
       <HeadlineBox line1="His question:" line2="hot vs cold" from={F.asked - X} to={F.technician - X} />
       <HeadlineBox line1="The lab test" line2="hot froze first" from={F.technician - X} to={F.y1969 - X} />

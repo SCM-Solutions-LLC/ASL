@@ -1,0 +1,527 @@
+{
+  "script": "script/mpemba-effect.txt",
+  "sha256": "6592fa08a6e5f3480ae82d98695010d51dc0f86f3716b587fecdc6d1a83c7c37",
+  "checked": "2026-12-11",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "A schoolboy in Tanzania asked a visiting physicist one question, and his classmates laughed.",
+      "where": "spoken (hook)",
+      "verdict": "confirmed",
+      "source_checked": "Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) sec. 1.1 (quotes Osborne's MO69 text verbatim); cool-1969-mac-check.md (owner's reading of MO69, Mpemba & Osborne, Phys. Educ. 4, 172-175 (1969), authors' scanned version; I could not open it myself: iopscience/crossref blocked, PDF host denied) item 7; Jeng, Am. J. Phys. 74, 514 (2006), arXiv:physics/0512262 (/tmp/mp/src/jeng.txt), sec. III",
+      "note": "T25 quotes Osborne: headmaster of Mkwawa High School invited him; 'One student raised a laugh from his colleagues with a question...'. Mkwawa is after Mpemba's O levels (post-1964), so 'Tanzania' is correct for when the question was asked. A viewer who swipes at second two learns only that a Tanzanian schoolboy's question was laughed at, which is true (A4)."
+    },
+    {
+      "n": 2,
+      "claim": "Scientists still can't agree on the answer.",
+      "where": "spoken (hook)",
+      "verdict": "confirmed",
+      "source_checked": "Kumar & Bechhoefer, Nature 584, 64 (2020), arXiv:2008.02373 full text (/tmp/mp/src/kbfull.txt) abstract; Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) sec. 1.2; Burridge & Linden, Sci. Rep. 6, 37665 (2016), nature.com full text (/tmp/mp/src/bl.txt)",
+      "note": "KB20: 'no general consensus exists as to the underlying cause'; T25: controversy and irreproducibility in water 'have persisted to this day', no single mechanism explains it; BL16 (null) vs Tang et al. (positive) still disputed."
+    },
+    {
+      "n": 3,
+      "claim": "It started with ice cream.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Jeng, Am. J. Phys. 74, 514 (2006), arXiv:physics/0512262 (/tmp/mp/src/jeng.txt), sec. III; Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) sec. 1.1; Burridge & Linden, Sci. Rep. 6, 37665 (2016), nature.com full text (/tmp/mp/src/bl.txt)",
+      "note": "All three: Mpemba and fellow students were making ice cream."
+    },
+    {
+      "n": 4,
+      "claim": "In 1963, Erasto Mpemba and his schoolmates made ice cream from boiled milk, left to cool before it went in the freezer.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Jeng, Am. J. Phys. 74, 514 (2006), arXiv:physics/0512262 (/tmp/mp/src/jeng.txt), sec. III; Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) sec. 1.1; cool-1969-mac-check.md (owner's reading of MO69, Mpemba & Osborne, Phys. Educ. 4, 172-175 (1969), authors' scanned version; I could not open it myself: iopscience/crossref blocked, PDF host denied) items 1-2",
+      "note": "Jeng: 1963, mixture with boiled milk, supposed to cool before going in. T25: Form 3 in 1963, boil, cool to room temperature, then freezer."
+    },
+    {
+      "n": 5,
+      "claim": "One day, racing for the last ice tray, he put his milk in while it was still hot.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "cool-1969-mac-check.md (owner's reading of MO69, Mpemba & Osborne, Phys. Educ. 4, 172-175 (1969), authors' scanned version; I could not open it myself: iopscience/crossref blocked, PDF host denied) item 3; Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) sec. 1.1; Burridge & Linden, Sci. Rep. 6, 37665 (2016), nature.com full text (/tmp/mp/src/bl.txt); Jeng, Am. J. Phys. 74, 514 (2006), arXiv:physics/0512262 (/tmp/mp/src/jeng.txt), sec. III",
+      "note": "MO69 (per reader): would lose the last available ice tray if he waited. T25/BL16/Jeng corroborate the space race and hot mixture."
+    },
+    {
+      "n": 6,
+      "claim": "An hour and a half later, his had frozen. Another boy's cooler mix was still a thick liquid.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Burridge & Linden, Sci. Rep. 6, 37665 (2016), nature.com full text (/tmp/mp/src/bl.txt) (history section); cool-1969-mac-check.md (owner's reading of MO69, Mpemba & Osborne, Phys. Educ. 4, 172-175 (1969), authors' scanned version; I could not open it myself: iopscience/crossref blocked, PDF host denied) item 4; Jeng, Am. J. Phys. 74, 514 (2006), arXiv:physics/0512262 (/tmp/mp/src/jeng.txt), sec. III",
+      "note": "BL16: 'Both pupils returned an hour and a half later to find Mpemba's mixture had frozen while the other had not'; the other boy's milk was not boiled (BL16, Jeng), hence cooler. 'Thick liquid' from MO69 via the reader's record only."
+    },
+    {
+      "n": 7,
+      "claim": "His teacher said, \"You were confused. That cannot happen.\"",
+      "where": "spoken (quote)",
+      "verdict": "confirmed",
+      "source_checked": "cool-1969-mac-check.md (owner's reading of MO69, Mpemba & Osborne, Phys. Educ. 4, 172-175 (1969), authors' scanned version; I could not open it myself: iopscience/crossref blocked, PDF host denied) item 5 (exact-match recorded); Jeng, Am. J. Phys. 74, 514 (2006), arXiv:physics/0512262 (/tmp/mp/src/jeng.txt), sec. III",
+      "note": "Exact wording 'You were confused, that cannot happen' recorded from the primary text by the owner's reader; Jeng corroborates ('his teacher said Mpemba must have been confused'). Only punctuation changed. Relies on the reader's exact quote for wording."
+    },
+    {
+      "n": 8,
+      "claim": "At his next school, another teacher called it \"Mpemba's physics, and not the universal physics.\"",
+      "where": "spoken (quote)",
+      "verdict": "confirmed",
+      "source_checked": "cool-1969-mac-check.md (owner's reading of MO69, Mpemba & Osborne, Phys. Educ. 4, 172-175 (1969), authors' scanned version; I could not open it myself: iopscience/crossref blocked, PDF host denied) item 6 and exact-match check (a); Jeng, Am. J. Phys. 74, 514 (2006), arXiv:physics/0512262 (/tmp/mp/src/jeng.txt), sec. III",
+      "note": "Exact match recorded: 'that is Mpemba's physics and not the universal physics' (Mkwawa, Newton's law of cooling lesson). Jeng quotes it (minor transcription variant 'Mpemba physics'). Next school = Mkwawa, none named in between (reader's record)."
+    },
+    {
+      "n": 9,
+      "claim": "Then a physicist named Denis Osborne came to visit, from the university in Dar es Salaam.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) sec. 1.1 and dedication; Burridge & Linden, Sci. Rep. 6, 37665 (2016), nature.com full text (/tmp/mp/src/bl.txt); cool-1969-mac-check.md (owner's reading of MO69, Mpemba & Osborne, Phys. Educ. 4, 172-175 (1969), authors' scanned version; I could not open it myself: iopscience/crossref blocked, PDF host denied) item 10 and acknowledgments; Jeng, Am. J. Phys. 74, 514 (2006), arXiv:physics/0512262 (/tmp/mp/src/jeng.txt), sec. III",
+      "note": "T25: 'visiting scientist, Denis Osborne'; BL16: 'visiting lecturer from the University of Dar es Salaam'; MO69 byline 'University College Dar es Salaam', acknowledgments Department of Physics."
+    },
+    {
+      "n": 10,
+      "claim": "Mpemba asked him why water at a hundred degrees would freeze before water at thirty-five.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) sec. 1.1 (Osborne quote); Jeng, Am. J. Phys. 74, 514 (2006), arXiv:physics/0512262 (/tmp/mp/src/jeng.txt), sec. III",
+      "note": "35 °C and 100 °C, 100 °C freezes first, 'Why?'."
+    },
+    {
+      "n": 11,
+      "claim": "The class laughed. Osborne promised to test it.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) sec. 1.1 (Osborne quote); cool-1969-mac-check.md (owner's reading of MO69, Mpemba & Osborne, Phys. Educ. 4, 172-175 (1969), authors' scanned version; I could not open it myself: iopscience/crossref blocked, PDF host denied) item 8",
+      "note": "'raised a laugh from his colleagues'; 'I promised I would put the claim to the test of experiment'."
+    },
+    {
+      "n": 12,
+      "claim": "At the university, a technician found the hot water did freeze first, then added, \"But we'll keep on repeating the experiment until we get the right result.\"",
+      "where": "spoken (quote)",
+      "verdict": "confirmed",
+      "source_checked": "Jeng, Am. J. Phys. 74, 514 (2006), arXiv:physics/0512262 (/tmp/mp/src/jeng.txt), sec. III (quotes MO69 verbatim); cool-1969-mac-check.md (owner's reading of MO69, Mpemba & Osborne, Phys. Educ. 4, 172-175 (1969), authors' scanned version; I could not open it myself: iopscience/crossref blocked, PDF host denied) item 9 and exact-match check (b)",
+      "note": "Jeng quotes Osborne: 'The technician reported that the water that started hot did indeed freeze first and added in a moment of unscientific enthusiasm \"But we'll keep on repeating the experiment until we get the right result\"'. Verbatim."
+    },
+    {
+      "n": 13,
+      "claim": "In 1969, the schoolboy and the physicist published it together. Today it's called the Mpemba effect.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) sec. 1 and ref [1]; Jeng, Am. J. Phys. 74, 514 (2006), arXiv:physics/0512262 (/tmp/mp/src/jeng.txt), sec. III ref 16; Kumar & Bechhoefer, Nature 584, 64 (2020), arXiv:2008.02373 full text (/tmp/mp/src/kbfull.txt) abstract",
+      "note": "'Cool?', Phys. Educ. 4, 172 (1969), Mpemba and Osborne. KB20: 'has become known as the Mpemba effect'. (By 1969 Mpemba was at the College of African Wildlife Management per MO69 byline; 'the schoolboy' is a narrative back-reference, not misleading.)"
+    },
+    {
+      "n": 14,
+      "claim": "So is it real? This is where it gets messy.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt); Burridge & Linden, Sci. Rep. 6, 37665 (2016), nature.com full text (/tmp/mp/src/bl.txt)",
+      "note": "Framing; supported by the disputed literature below."
+    },
+    {
+      "n": 15,
+      "claim": "In 2016, a careful British study found no meaningful sign of it in water",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Burridge & Linden, Sci. Rep. 6, 37665 (2016), nature.com full text (/tmp/mp/src/bl.txt) abstract, affiliations, conclusions",
+      "note": "Cambridge and Imperial College London. Abstract: 'no evidence to support meaningful observations of the Mpemba effect'; their experiments were on water under controlled conditions (cooling to 0 °C / 4 °C)."
+    },
+    {
+      "n": 16,
+      "claim": "...and showed that a thermometer just one centimetre off could make it look real.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Burridge & Linden, Sci. Rep. 6, 37665 (2016), nature.com full text (/tmp/mp/src/bl.txt) Fig. 3b caption and Results",
+      "note": "'if the vertical position of the temperature measurements were incorrect, by just 1 cm, then ... one could (again, quite incorrectly) conclude that the Mpemba had been observed'. They used thermocouples; 'thermometer' is an acceptable simplification."
+    },
+    {
+      "n": 17,
+      "claim": "But in 2020, physicists in Canada did see a hot system cool faster than a warm one",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Kumar & Bechhoefer, Nature 584, 64 (2020), arXiv:2008.02373 full text (/tmp/mp/src/kbfull.txt) abstract, affiliation, results",
+      "note": "Simon Fraser University, Burnaby, Canada; 'Here we demonstrate the Mpemba effect in a controlled setting'; hot/warm are KB20's own terms for initial temperatures."
+    },
+    {
+      "n": 18,
+      "claim": "...using a single tiny glass bead in water, pushed around by a laser.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Kumar & Bechhoefer, Nature 584, 64 (2020), arXiv:2008.02373 full text (/tmp/mp/src/kbfull.txt) Methods",
+      "note": "'silica bead, Ø1.5 µm ... diffusing in water'; forces from optical tweezers using a 532-nm laser. Silica bead = glass bead."
+    },
+    {
+      "n": 19,
+      "claim": "And in 2024, three teams reported a quantum version.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) sec. 10 and refs [8]-[10]",
+      "note": "'At the start of 2024, three experiments demonstrated a Mpemba effect in quantum systems [8, 10, 9]' (trapped ions; one is the inverse effect, one journal-published 2025, as T25 groups them)."
+    },
+    {
+      "n": 20,
+      "claim": "So the effect can happen.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Kumar & Bechhoefer, Nature 584, 64 (2020), arXiv:2008.02373 full text (/tmp/mp/src/kbfull.txt); Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt)",
+      "note": "Demonstrated in colloidal and quantum systems (KB20, T25 sec. 6)."
+    },
+    {
+      "n": 21,
+      "claim": "Whether it happens to water in your freezer is still argued over.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) sec. 1.2; Burridge & Linden, Sci. Rep. 6, 37665 (2016), nature.com full text (/tmp/mp/src/bl.txt); Kumar & Bechhoefer, Nature 584, 64 (2020), arXiv:2008.02373 full text (/tmp/mp/src/kbfull.txt)",
+      "note": "BL16 finds nothing meaningful; T25 reports criticism of BL16, Tang et al.'s contrary claim, and says controversy 'persisted to this day'. Note T25 itself sees 'strong evidence for at least some kinds' (evaporation, frost) in water, so 'argued over' (not 'unproven') is the right wording."
+    },
+    {
+      "n": 22,
+      "claim": "So, hot or cold: which do you think freezes first?",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "n/a",
+      "note": "Closing question, no factual claim."
+    },
+    {
+      "n": 23,
+      "claim": "One question, / and they laughed",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) sec. 1.1 (Osborne quote)",
+      "note": "As claim 1."
+    },
+    {
+      "n": 24,
+      "claim": "Decades later, / still no answer",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "Kumar & Bechhoefer, Nature 584, 64 (2020), arXiv:2008.02373 full text (/tmp/mp/src/kbfull.txt) abstract; Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) sec. 1.2",
+      "note": "Question asked c. 1965-68; 2026 is decades later. 'No answer' read as no agreed answer (KB20: no consensus on cause). Optional tightening: 'no agreed answer'."
+    },
+    {
+      "n": 25,
+      "claim": "It started with / ice cream",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "Jeng, Am. J. Phys. 74, 514 (2006), arXiv:physics/0512262 (/tmp/mp/src/jeng.txt), sec. III; Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt)",
+      "note": "As claim 3."
+    },
+    {
+      "n": 26,
+      "claim": "1963: / a school freezer",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "Jeng, Am. J. Phys. 74, 514 (2006), arXiv:physics/0512262 (/tmp/mp/src/jeng.txt), sec. III; Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) sec. 1.1",
+      "note": "1963, school freezer (MO69: freezing chamber of the refrigerator)."
+    },
+    {
+      "n": 27,
+      "claim": "The last tray / so: in hot",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "cool-1969-mac-check.md (owner's reading of MO69, Mpemba & Osborne, Phys. Educ. 4, 172-175 (1969), authors' scanned version; I could not open it myself: iopscience/crossref blocked, PDF host denied) item 3; Burridge & Linden, Sci. Rep. 6, 37665 (2016), nature.com full text (/tmp/mp/src/bl.txt)",
+      "note": "As claim 5."
+    },
+    {
+      "n": 28,
+      "claim": "The hot one / froze first",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "Burridge & Linden, Sci. Rep. 6, 37665 (2016), nature.com full text (/tmp/mp/src/bl.txt); Jeng, Am. J. Phys. 74, 514 (2006), arXiv:physics/0512262 (/tmp/mp/src/jeng.txt), sec. III; Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt)",
+      "note": "His hot mixture froze first."
+    },
+    {
+      "n": 29,
+      "claim": "His teacher: / can't happen",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "cool-1969-mac-check.md (owner's reading of MO69, Mpemba & Osborne, Phys. Educ. 4, 172-175 (1969), authors' scanned version; I could not open it myself: iopscience/crossref blocked, PDF host denied) item 5; Jeng, Am. J. Phys. 74, 514 (2006), arXiv:physics/0512262 (/tmp/mp/src/jeng.txt), sec. III",
+      "note": "As claim 7."
+    },
+    {
+      "n": 30,
+      "claim": "High school / same answer",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "cool-1969-mac-check.md (owner's reading of MO69, Mpemba & Osborne, Phys. Educ. 4, 172-175 (1969), authors' scanned version; I could not open it myself: iopscience/crossref blocked, PDF host denied) item 6 and further checks; Jeng, Am. J. Phys. 74, 514 (2006), arXiv:physics/0512262 (/tmp/mp/src/jeng.txt), sec. III",
+      "note": "Mkwawa teacher also dismissed it; reader records the Mkwawa teacher also said 'you were confused'."
+    },
+    {
+      "n": 31,
+      "claim": "A visitor / from the university",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "Burridge & Linden, Sci. Rep. 6, 37665 (2016), nature.com full text (/tmp/mp/src/bl.txt); Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt)",
+      "note": "As claim 9."
+    },
+    {
+      "n": 32,
+      "claim": "His question: / hot vs cold",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) sec. 1.1",
+      "note": "As claim 10."
+    },
+    {
+      "n": 33,
+      "claim": "The lab test / hot froze first",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "Jeng, Am. J. Phys. 74, 514 (2006), arXiv:physics/0512262 (/tmp/mp/src/jeng.txt), sec. III",
+      "note": "As claim 12."
+    },
+    {
+      "n": 34,
+      "claim": "1969: / published",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) ref [1]; Jeng, Am. J. Phys. 74, 514 (2006), arXiv:physics/0512262 (/tmp/mp/src/jeng.txt), sec. III ref 16",
+      "note": "Phys. Educ. 4, 172 (1969)."
+    },
+    {
+      "n": 35,
+      "claim": "So is it / real?",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "n/a",
+      "note": "Question, no claim."
+    },
+    {
+      "n": 36,
+      "claim": "2016, UK: / no clear effect",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "Burridge & Linden, Sci. Rep. 6, 37665 (2016), nature.com full text (/tmp/mp/src/bl.txt)",
+      "note": "As claim 15."
+    },
+    {
+      "n": 37,
+      "claim": "2020, Canada: / it showed up",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "Kumar & Bechhoefer, Nature 584, 64 (2020), arXiv:2008.02373 full text (/tmp/mp/src/kbfull.txt)",
+      "note": "KB20 demonstrated the effect (colloidal system); the spoken line at the same beat says so."
+    },
+    {
+      "n": 38,
+      "claim": "2024: / quantum versions",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt)",
+      "note": "As claim 19."
+    },
+    {
+      "n": 39,
+      "claim": "In your freezer? / still argued",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt); Burridge & Linden, Sci. Rep. 6, 37665 (2016), nature.com full text (/tmp/mp/src/bl.txt)",
+      "note": "As claim 21."
+    },
+    {
+      "n": 40,
+      "claim": "Physics and National Development / Questions?",
+      "where": "on-screen: chalkboard",
+      "verdict": "confirmed",
+      "source_checked": "Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) sec. 1.1 (Osborne quote); cool-1969-mac-check.md (owner's reading of MO69, Mpemba & Osborne, Phys. Educ. 4, 172-175 (1969), authors' scanned version; I could not open it myself: iopscience/crossref blocked, PDF host denied) item 7",
+      "note": "Title of Osborne's talk at Mkwawa."
+    },
+    {
+      "n": 41,
+      "claim": "1969: “Cool?” / 2026: still argued",
+      "where": "on-screen: chalkboard",
+      "verdict": "confirmed",
+      "source_checked": "Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt); Burridge & Linden, Sci. Rep. 6, 37665 (2016), nature.com full text (/tmp/mp/src/bl.txt)",
+      "note": "Paper title verified (T25 ref [1], Jeng ref 16); 'still argued' as claim 21."
+    },
+    {
+      "n": 42,
+      "claim": "HEAT / hot things cool down / before they freeze",
+      "where": "on-screen: chalkboard",
+      "verdict": "confirmed",
+      "source_checked": "Burridge & Linden, Sci. Rep. 6, 37665 (2016), nature.com full text (/tmp/mp/src/bl.txt) Introduction",
+      "note": "BL16: 'the hot water must take some time to cool to the initial temperature of the cooler sample'. Shown as the teachers' reasoning."
+    },
+    {
+      "n": 43,
+      "claim": "Newton’s law of cooling / the hotter it is, / the faster it loses heat",
+      "where": "on-screen: chalkboard",
+      "verdict": "confirmed",
+      "source_checked": "Burridge & Linden, Sci. Rep. 6, 37665 (2016), nature.com full text (/tmp/mp/src/bl.txt) Introduction; cool-1969-mac-check.md (owner's reading of MO69, Mpemba & Osborne, Phys. Educ. 4, 172-175 (1969), authors' scanned version; I could not open it myself: iopscience/crossref blocked, PDF host denied) item 6",
+      "note": "BL16: warmer water 'experiences a larger temperature difference and, therefore, a larger initial heat flux'. Simplified (strictly: relative to surroundings), acceptable. MO69 places the Newton's-law lesson at Mkwawa."
+    },
+    {
+      "n": 44,
+      "claim": "100 °C vs 35 °C / which freezes first?",
+      "where": "on-screen: chalkboard",
+      "verdict": "confirmed",
+      "source_checked": "Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) sec. 1.1",
+      "note": "Osborne's recollection of the question."
+    },
+    {
+      "n": 45,
+      "claim": "ERASTO MPEMBA",
+      "where": "on-screen: name tag",
+      "verdict": "confirmed",
+      "source_checked": "Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt); Jeng, Am. J. Phys. 74, 514 (2006), arXiv:physics/0512262 (/tmp/mp/src/jeng.txt), sec. III",
+      "note": "Erasto B. Mpemba."
+    },
+    {
+      "n": 46,
+      "claim": "MAGAMBA SCHOOL, 1963 / Tanzania (today’s borders shown)",
+      "where": "on-screen: map tag",
+      "verdict": "confirmed",
+      "source_checked": "cool-1969-mac-check.md (owner's reading of MO69, Mpemba & Osborne, Phys. Educ. 4, 172-175 (1969), authors' scanned version; I could not open it myself: iopscience/crossref blocked, PDF host denied) item 1",
+      "note": "Magamba Secondary School, 1963, from the reader's record of MO69 (not named in Jeng/T25/BL16). No historical country name claimed (Tanganyika in 1963); label says today's borders."
+    },
+    {
+      "n": 47,
+      "claim": "Iringa / Mkwawa High School",
+      "where": "on-screen: map pin",
+      "verdict": "confirmed",
+      "source_checked": "Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) sec. 1.1; cool-1969-mac-check.md (owner's reading of MO69, Mpemba & Osborne, Phys. Educ. 4, 172-175 (1969), authors' scanned version; I could not open it myself: iopscience/crossref blocked, PDF host denied) further checks (exact quote 'Mkwawa High School in Iringa')",
+      "note": "Mkwawa from T25; Iringa from reader's exact quote."
+    },
+    {
+      "n": 48,
+      "claim": "Dar es Salaam / University College",
+      "where": "on-screen: map pin",
+      "verdict": "confirmed",
+      "source_checked": "cool-1969-mac-check.md (owner's reading of MO69, Mpemba & Osborne, Phys. Educ. 4, 172-175 (1969), authors' scanned version; I could not open it myself: iopscience/crossref blocked, PDF host denied) items 9-10 and acknowledgments; Burridge & Linden, Sci. Rep. 6, 37665 (2016), nature.com full text (/tmp/mp/src/bl.txt)",
+      "note": "University College, Dar es Salaam (then the college's name)."
+    },
+    {
+      "n": 49,
+      "claim": "DENIS OSBORNE, PHYSICIST",
+      "where": "on-screen: name tag",
+      "verdict": "confirmed",
+      "source_checked": "Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) dedication and sec. 1.1; cool-1969-mac-check.md (owner's reading of MO69, Mpemba & Osborne, Phys. Educ. 4, 172-175 (1969), authors' scanned version; I could not open it myself: iopscience/crossref blocked, PDF host denied) acknowledgments",
+      "note": "Denis Osborne (1932-2014); spoke for the Department of Physics."
+    },
+    {
+      "n": 50,
+      "claim": "His: boiled, still hot / Another boy's not boiled",
+      "where": "on-screen: labels",
+      "verdict": "confirmed",
+      "source_checked": "Burridge & Linden, Sci. Rep. 6, 37665 (2016), nature.com full text (/tmp/mp/src/bl.txt); Jeng, Am. J. Phys. 74, 514 (2006), arXiv:physics/0512262 (/tmp/mp/src/jeng.txt), sec. III",
+      "note": "Other pupil did not boil his milk; Mpemba's was hot."
+    },
+    {
+      "n": 51,
+      "claim": "1 HOUR 30 MIN LATER",
+      "where": "on-screen: label",
+      "verdict": "confirmed",
+      "source_checked": "Burridge & Linden, Sci. Rep. 6, 37665 (2016), nature.com full text (/tmp/mp/src/bl.txt)",
+      "note": "'returned an hour and a half later'."
+    },
+    {
+      "n": 52,
+      "claim": "His: frozen / Other: liquid",
+      "where": "on-screen: labels",
+      "verdict": "confirmed",
+      "source_checked": "Burridge & Linden, Sci. Rep. 6, 37665 (2016), nature.com full text (/tmp/mp/src/bl.txt); cool-1969-mac-check.md (owner's reading of MO69, Mpemba & Osborne, Phys. Educ. 4, 172-175 (1969), authors' scanned version; I could not open it myself: iopscience/crossref blocked, PDF host denied) item 4",
+      "note": "Frozen vs not frozen (thick liquid)."
+    },
+    {
+      "n": 53,
+      "claim": "THE CLASS LAUGHED",
+      "where": "on-screen: label",
+      "verdict": "confirmed",
+      "source_checked": "Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) sec. 1.1",
+      "note": "'raised a laugh from his colleagues'."
+    },
+    {
+      "n": 54,
+      "claim": "HE PROMISED TO TEST IT",
+      "where": "on-screen: label",
+      "verdict": "confirmed",
+      "source_checked": "Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) sec. 1.1",
+      "note": "'I promised I would put the claim to the test of experiment'."
+    },
+    {
+      "n": 55,
+      "claim": "100°C / 35°C",
+      "where": "on-screen: labels",
+      "verdict": "confirmed",
+      "source_checked": "Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) sec. 1.1",
+      "note": "Temperatures in the question."
+    },
+    {
+      "n": 56,
+      "claim": "Physics Education · May 1969 / Cool? / E B Mpemba and D G Osborne",
+      "where": "on-screen: paper card",
+      "verdict": "confirmed",
+      "source_checked": "Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) ref [1]; Jeng, Am. J. Phys. 74, 514 (2006), arXiv:physics/0512262 (/tmp/mp/src/jeng.txt), sec. III refs 16, 18; Burridge & Linden, Sci. Rep. 6, 37665 (2016), nature.com full text (/tmp/mp/src/bl.txt); cool-1969-mac-check.md (owner's reading of MO69, Mpemba & Osborne, Phys. Educ. 4, 172-175 (1969), authors' scanned version; I could not open it myself: iopscience/crossref blocked, PDF host denied) citation line",
+      "note": "Journal, title, authors from T25/Jeng refs. 'May' from the reader's citation line; corroborated: BL16 and T25 say Kell's paper appeared the same month, and Jeng ref 18 gives Kell as Am. J. Phys. 37(5), the May 1969 issue."
+    },
+    {
+      "n": 57,
+      "claim": "THE MPEMBA EFFECT / IS IT REAL?",
+      "where": "on-screen: labels",
+      "verdict": "confirmed",
+      "source_checked": "Kumar & Bechhoefer, Nature 584, 64 (2020), arXiv:2008.02373 full text (/tmp/mp/src/kbfull.txt)",
+      "note": "Name per KB20; question, no claim."
+    },
+    {
+      "n": 58,
+      "claim": "Beaker section: warmer water on top, thermometer moved 1 cm, tag CAN LOOK LIKE THE EFFECT",
+      "where": "on-screen: diagram",
+      "verdict": "confirmed",
+      "source_checked": "Burridge & Linden, Sci. Rep. 6, 37665 (2016), nature.com full text (/tmp/mp/src/bl.txt) Fig. 3b, Methods, Results",
+      "note": "1 cm height error can mimic the effect (BL16). Warmer-on-top matches their stably stratified cooling from below (above 4 °C). Their 1 cm analysis used a 20 cm perspex tank, not a beaker; schematic simplification, not misleading."
+    },
+    {
+      "n": 59,
+      "claim": "Glass bead / 0.0015 mm wide",
+      "where": "on-screen: label",
+      "verdict": "confirmed",
+      "source_checked": "Kumar & Bechhoefer, Nature 584, 64 (2020), arXiv:2008.02373 full text (/tmp/mp/src/kbfull.txt) Methods",
+      "note": "Silica bead, diameter 1.5 µm = 0.0015 mm."
+    },
+    {
+      "n": 60,
+      "claim": "Laser",
+      "where": "on-screen: label",
+      "verdict": "confirmed",
+      "source_checked": "Kumar & Bechhoefer, Nature 584, 64 (2020), arXiv:2008.02373 full text (/tmp/mp/src/kbfull.txt) Methods",
+      "note": "532-nm trapping laser (optical tweezers)."
+    },
+    {
+      "n": 61,
+      "claim": "Trapped ions / single charged atoms",
+      "where": "on-screen: label",
+      "verdict": "confirmed",
+      "source_checked": "Teza et al., arXiv:2502.01758v3 review (/tmp/mp/src/rev.txt) sec. 6.3 / perspectives",
+      "note": "All three 2024 experiments used ions in a Paul trap (one ion or 12 ions); an ion is a single charged atom."
+    },
+    {
+      "n": 62,
+      "claim": "HOT / COLD / Which freezes first?",
+      "where": "on-screen: labels",
+      "verdict": "confirmed",
+      "source_checked": "n/a",
+      "note": "No factual claim."
+    },
+    {
+      "n": 63,
+      "claim": "Quote card: \"You were confused, that cannot happen.\" — His physics teacher, as Mpemba told it",
+      "where": "on-screen: quote card",
+      "verdict": "confirmed",
+      "source_checked": "cool-1969-mac-check.md (owner's reading of MO69, Mpemba & Osborne, Phys. Educ. 4, 172-175 (1969), authors' scanned version; I could not open it myself: iopscience/crossref blocked, PDF host denied) item 5; Jeng, Am. J. Phys. 74, 514 (2006), arXiv:physics/0512262 (/tmp/mp/src/jeng.txt), sec. III",
+      "note": "Exact wording per reader's record of the primary; attribution as Mpemba's account is correct and appropriately hedged (A5)."
+    },
+    {
+      "n": 64,
+      "claim": "Quote card: \"That is Mpemba’s physics and not the universal physics.\" — His teacher at Mkwawa High School",
+      "where": "on-screen: quote card",
+      "verdict": "confirmed",
+      "source_checked": "cool-1969-mac-check.md (owner's reading of MO69, Mpemba & Osborne, Phys. Educ. 4, 172-175 (1969), authors' scanned version; I could not open it myself: iopscience/crossref blocked, PDF host denied) exact-match check (a); Jeng, Am. J. Phys. 74, 514 (2006), arXiv:physics/0512262 (/tmp/mp/src/jeng.txt), sec. III",
+      "note": "Verbatim per exact-match check; Jeng places it at the Newton's-law lesson."
+    },
+    {
+      "n": 65,
+      "claim": "Quote card: \"But we’ll keep on repeating the experiment until we get the right result.\" — The technician, as Osborne recalled it",
+      "where": "on-screen: quote card",
+      "verdict": "confirmed",
+      "source_checked": "Jeng, Am. J. Phys. 74, 514 (2006), arXiv:physics/0512262 (/tmp/mp/src/jeng.txt), sec. III; cool-1969-mac-check.md (owner's reading of MO69, Mpemba & Osborne, Phys. Educ. 4, 172-175 (1969), authors' scanned version; I could not open it myself: iopscience/crossref blocked, PDF host denied) exact-match check (b)",
+      "note": "Verbatim in Jeng's quotation of MO69 and in the reader's check."
+    }
+  ]
+}

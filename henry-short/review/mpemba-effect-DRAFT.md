@@ -5,11 +5,12 @@ Status: **draft, not approved, nothing uploaded.** Made 11 Dec 2026 (ET) in the 
 - Script: `script/mpemba-effect.txt` (full SOURCES block). Short: `src/shorts/mpemba-effect/index.tsx`
   (3D in `three.tsx`), composition `mpemba-effect-Case` (9:16).
 - Hook: "A schoolboy in Tanzania asked a visiting physicist one question, and his classmates laughed.
-  Nearly sixty years later, scientists still can't agree on the answer." Holds back both the question
+  Scientists still can't agree on the answer." ("Nearly sixty years later" was cut: no source dates
+  the question to a year.) Holds back both the question
   and the answer; the question is revealed at about 0:55.
 - Ending (spoken last line): "So, hot or cold: which do you think freezes first?" Then the silent
   follow end card.
-- Length: 1:55 of voice plus the end card. Voice: Qwen3-TTS clone of the channel narrator,
+- Length: 1:53 of voice plus the end card. Voice: Qwen3-TTS clone of the channel narrator,
   `--tempo 1.0`, about 156 words a minute.
 - Honesty: told through Erasto Mpemba (his own 1969 account), and the second half says plainly that
   the effect is disputed for water: a careful 2016 study found no meaningful effect; it has been shown
@@ -18,6 +19,12 @@ Status: **draft, not approved, nothing uploaded.** Made 11 Dec 2026 (ET) in the 
   school freezer with two ice-cream trays, boiling milk, a classroom with chalkboard, a map with
   Tanzania and the two schools, beakers with thermometers, the 1969 paper card, a section diagram of
   the 1 cm thermometer error, the laser-held bead, trapped ions.
+
+- Fact-check: three independent passes (`factcheck/mpemba-effect.json`). Passes 1-2 found nothing
+  wrong but 7 details the checker could not source (year of the question, "physicist", "May 1969",
+  "next school", the teacher quote's year, Tanganyika); each was sourced from the 1969 paper read on
+  the Mac or reworded. Pass 3: 65 of 65 claims confirmed. `npm run lint` and `npm run publishable` pass.
+  The 1969 paper cannot be opened from the cloud (iopscience, crossref and its PDF host are blocked).
 
 ## Thumbnail / cover (asks, does not answer)
 
@@ -69,7 +76,7 @@ Hot or cold: which do you think freezes first?
 
 ## Needs Saawan
 
-1. **Length 1:55**, longer than most shorts. Easiest cuts: the second teacher ("At his next school...",
+1. **Length 1:53**, longer than most shorts. Easiest cuts: the second teacher ("At his next school...",
    about 6 s) or the quantum line (about 4 s).
 2. **No real photo of Mpemba.** Wikimedia and the paper's host are blocked from the cloud; the story is
    told in 3D. If you want his photo, it needs a licence check first.
