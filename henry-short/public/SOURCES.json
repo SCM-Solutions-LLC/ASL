@@ -568,7 +568,7 @@
     "source": "https://commons.wikimedia.org/wiki/File:ESOcast_52-Chile_Chill_2.webm (ESOcast 52, \"It's Raining Stars\", ESO, 2013)",
     "licence": "cc-by-4.0",
     "ship": true,
-    "note": "Time-lapse of the 2012 Geminids (14-16 Dec 2012) over ESO's Paranal Observatory, Chile, by ESO/Gianluca Lombardi. CC BY 4.0. 28.5 s cut from 1:43-2:12 of the episode (no captions or titles in this stretch), audio removed, re-encoded H.264. Processed with tools/meteor_hold.py: each single-frame meteor streak the camera recorded is held on screen for about half a second (decaying, 1.25x brightness) so it can be seen at phone size; nothing is drawn or added. Full episode in kit_src/geminids-footage/ (LICENCES.md). Credit in captions: ESO/Gianluca Lombardi (CC BY 4.0)."
+    "note": "Time-lapse of the 2012 Geminids (14-16 Dec 2012) over ESO's Paranal Observatory, Chile, by ESO/Gianluca Lombardi. CC BY 4.0. 38 s cut from 1:43-2:21 of the episode (no captions or titles in this stretch), audio removed, re-encoded H.264. Processed with tools/meteor_hold.py: each single-frame streak the camera recorded is held on screen for about a second (decaying) and brightened 2.4x so it can be seen at phone size; nothing is drawn or added. Full episode in kit_src/geminids-footage/ (LICENCES.md). Credit in captions: ESO/Gianluca Lombardi (CC BY 4.0)."
   },
   "public/img/geminids/black-marble-2016.jpg": {
     "source": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_3km.jpg (NASA Earth Observatory, Black Marble 2016 global city lights)",

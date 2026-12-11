@@ -28,7 +28,15 @@ const F = {
   nobody: at("nobody", 0),
   under: at("under"),
   hundred: at("under"), // the count runs up as "That's under perfect skies" is said
+  called: at("called"),
   yet: at("yet"),
+  why: at("growing") - 14, // "And they have been growing ever since"
+  drifting: at("drifting"),
+  stronger: at("stronger"),
+  then: at("then", 0),
+  anywhere: at("anywhere"),
+  streak: at("streak"),
+  burning: at("burning"),
   c1800: at("mid1800s"),
   most: at("most"),
   comets: at("comets"),
@@ -79,7 +87,7 @@ const F = {
   half: at("half", 2),
   end: edit.duration,
 };
-const FOLLOW = F.dawn + 18; // the card comes up as the last tip ends; nothing is spoken over it
+const FOLLOW = F.burning + 26; // the card comes up as the last line ends; nothing is spoken over it
 
 const X = 8; // shot transition, frames
 
@@ -310,7 +318,7 @@ const AllSky: React.FC = () => {
   const n = Math.round(interpolate(f, [F.hundred - 6, F.hundred + 16], [0, 150], { ...clamp, easing: Easing.out(Easing.cubic) }));
   return (
     <>
-      <Photo src={ALLSKY} aspect={4 / 3} a={F.under - X} b={F.yet} z0={v ? 1.0 : 1.0} z1={1.12} x0={0.45} x1={0.52} filter="contrast(1.15) brightness(1.15)" />
+      <Photo src={ALLSKY} aspect={4 / 3} a={F.under - X} b={F.called} z0={v ? 1.0 : 1.0} z1={1.12} x0={0.45} x1={0.52} filter="contrast(1.15) brightness(1.15)" />
       <HighlightTag from={F.hundred - 4} x={W / 2} y={H * (v ? 0.73 : 0.82)} text={`UP TO ${n} AN HOUR`} />
       <Fine text="Geminid meteors in one night, NASA all-sky camera. Photo: NASA/MSFC Meteoroid Environment Office" />
     </>
@@ -327,6 +335,57 @@ const Early: React.FC = () => {
   );
 };
 
+// "They're called Geminids": the drawn sky with the meteors fanning out of one point, Gemini.
+const Name: React.FC = () => {
+  const { W, H, v } = useP();
+  return (
+    <>
+      <Sky a={F.called - X} rate={2.2} seed="name" pan={[6, 0]} radiantLabel={F.called + 20} />
+      <HighlightTag from={at("gemini") - 2} x={W / 2} y={H * (v ? 0.66 : 0.74)} text="GEMINI = THE TWINS" />
+    </>
+  );
+};
+// "Still growing": a schematic, seen from above. The dust trail slides outward toward
+// Earth's orbit (Ryabova & Rendtel 2018, section 2.2); Earth then starts to plough through it.
+const DRIFT_DOTS = Array.from({ length: 420 }, (_, i) => ({ t: random(`gd-t-${i}`), o: (random(`gd-o-${i}`) + random(`gd-p-${i}`) + random(`gd-q-${i}`) - 1.5) * 0.9, r: 1.5 + random(`gd-r-${i}`) * 2.6, a: 0.35 + random(`gd-a-${i}`) * 0.6 }));
+const Drift: React.FC = () => {
+  const { W, H, v } = useP();
+  const f = useCurrentFrame();
+  const k = inOut(ramp(f, F.why + 10, F.stronger + 6));
+  const cx = W * 0.5;
+  const RE = W * 1.25; // Earth's orbit, a wide arc through the middle of the frame
+  const cy = H * (v ? 0.5 : 0.55) + RE;
+  const gap = W * (0.16 * (1 - k) + 0.03); // how far inside Earth's orbit the trail's core runs
+  const band = W * 0.07;
+  const ea = -Math.PI / 2 - 0.42 + 0.84 * ramp(f, F.why - X, F.then + X);
+  const ex = cx + RE * Math.cos(ea);
+  const ey = cy + RE * Math.sin(ea);
+  const hits = 0.25 + 0.75 * ramp(f, F.drifting, F.stronger + 10); // meteors from the start, more as the trail closes in
+  return (
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 120%, #1a2038 0%, #070912 60%)" }}>
+      <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+        {STARS.slice(0, 140).map((st, i) => <circle key={i} cx={st.x * W} cy={st.y * H} r={st.r * 0.8} fill="#fff" opacity={0.6 * st.o} />)}
+        <polyline points={Array.from({ length: 81 }, (_, i) => { const an = -Math.PI / 2 - 0.6 + (1.2 * i) / 80; return `${cx + RE * Math.cos(an)},${cy + RE * Math.sin(an)}`; }).join(" ")} fill="none" stroke="#6fa8ff" strokeWidth={5} opacity={0.9} />
+        {DRIFT_DOTS.map((d, i) => {
+          const ang = -Math.PI / 2 - 0.62 + 1.24 * d.t + 0.1;
+          const rr = RE - gap + d.o * band + (d.t - 0.5) * W * 0.5; // the trail crosses the orbit at an angle
+          return <circle key={i} cx={cx + rr * Math.cos(ang)} cy={cy + rr * Math.sin(ang)} r={d.r * 1.9} fill="#ffd9a0" opacity={Math.min(1, d.a + 0.25)} />;
+        })}
+        {Array.from({ length: 7 }, (_, i) => {
+          const ph = ((f + i * 9) % 30) / 30;
+          const ang = (i / 7) * Math.PI * 2;
+          return <line key={i} x1={ex + Math.cos(ang) * 26} y1={ey + Math.sin(ang) * 26} x2={ex + Math.cos(ang) * (26 + 34 * ph)} y2={ey + Math.sin(ang) * (26 + 34 * ph)} stroke="#fff3c4" strokeWidth={4} strokeLinecap="round" opacity={hits * (1 - ph)} />;
+        })}
+        <circle cx={ex} cy={ey} r={20} fill="#3f8cff" stroke="#bfe0ff" strokeWidth={3} />
+      </svg>
+      <Leader from={F.why + 6} x1={ex} y1={ey} x2={ex + (ex < W / 2 ? 1 : -1) * W * 0.1} y2={ey - H * 0.1} label="Earth" sub="on its orbit" />
+      <Leader from={F.why + 16} x1={cx + W * 0.22} y1={cy - RE + gap + W * 0.02} x2={cx + W * 0.2} y2={H * (v ? 0.68 : 0.78)} label="Geminid dust trail" sub="drifting outward" />
+      <HighlightTag from={F.stronger - 8} x={W / 2} y={H * (v ? 0.78 : 0.86)} text="STILL GETTING STRONGER" />
+    </AbsoluteFill>
+  );
+};
+// The last line plays over NASA's all-sky photo again: every streak in it is one grain burning up.
+const Streaks: React.FC = () => <Photo src={ALLSKY} aspect={4 / 3} a={F.streak - X} b={F.end + 40} z0={1.25} z1={1.05} x0={0.55} x1={0.48} filter="contrast(1.2) brightness(1.2)" />;
 const NEOWISE = "img/geminids/neowise-lone-pine-2020.jpg"; // 3356×2237; comet near x 0.37, y 0.12
 // The comet's head sits at about (0.366, 0.145) of the photo, its tail running up and to the left.
 // The shot opens on the whole sky and treeline, then pushes in about 2.6x onto the comet.
@@ -353,7 +412,7 @@ const Comet: React.FC = () => {
 const Trail: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v, fps } = useP();
-  const k = inOut(ramp(f, F.when - X, F.y1983));
+  const k = inOut(ramp(f, F.when - X, F.yet));
   const pos = mix3([0, 520, 260], [COMET_CROSS[0] * 1.9, 70, COMET_CROSS[2] * 1.9 + 60], k);
   const look = mix3([0, 0, 40], COMET_CROSS, k);
   const ea = Math.atan2(COMET_CROSS[2], COMET_CROSS[0]);
@@ -364,7 +423,7 @@ const Trail: React.FC = () => {
   const [ex, ey] = toScreen(W, H, pos, look, fov, earth);
   return (
     <>
-      <SpaceScene W={W} H={H} pos={pos} look={look} fov={fov} inner={0} comet={1} cometM={0.05 + 0.03 * ramp(f, F.when, F.y1983)} earth={earth} hit={hit} />
+      <SpaceScene W={W} H={H} pos={pos} look={look} fov={fov} inner={0} comet={1} cometM={0.05 + 0.03 * ramp(f, F.when, F.yet)} earth={earth} hit={hit} />
       <Leader from={F.when + 6} x1={ex} y1={ey} x2={ex - W * 0.2} y2={ey + H * 0.12} label="Earth" />
       <Leader from={F.when + 14} x1={ex + W * 0.06} y1={ey - H * 0.02} x2={ex + W * 0.2} y2={ey - H * 0.14} label="Comet dust trail" />
     </>
@@ -374,7 +433,7 @@ const Trail: React.FC = () => {
 const Found: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v, fps } = useP();
-  const k = inOut(ramp(f, F.y1983 - X, F.small));
+  const k = inOut(ramp(f, F.then - X, F.small));
   const pos = mix3([-90, 330, 330], [60, 360, 180], k);
   const look: V3 = [20, 0, 20];
   const draw = ramp(f, F.rock, F.matched + 6);
@@ -411,6 +470,38 @@ const Radar: React.FC = () => {
   );
 };
 
+// Blender (Cycles) renders of Phaethon, made by tools/blender/phaethon.py on the Mac: 9.5 s clips,
+// 1080x1920. Each plays from the start of its shot; `rate` slows a clip that must cover a longer shot.
+const BLENDER: boolean = false; // true once public/3d/geminids-*.mp4 are in the repo
+const Blend: React.FC<{ id: string; from: number; rate?: number }> = ({ id, from, rate = 1 }) => {
+  const { W, H, v } = useP();
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      <Sequence from={from} layout="none">
+        <OffthreadVideo src={staticFile(`3d/geminids-${id}.mp4`)} muted playbackRate={rate} style={{ position: "absolute", left: 0, top: 0, width: W, height: H, objectFit: v ? "cover" : "contain" }} />
+      </Sequence>
+    </AbsoluteFill>
+  );
+};
+const BlendShots: React.FC = () => {
+  const { W, H, v } = useP();
+  const y = H * (v ? 0.74 : 0.84);
+  return (
+    <>
+      <Shot a={F.named - X} b={F.lives - X}><Blend id="A" from={F.named - X} /></Shot>
+      <Shot a={F.surface - X} b={F.suspected - X}><Blend id="B" from={F.surface - X} /></Shot>
+      <Shot a={F.suspected - X} b={F.spacecraft - X}><Blend id="C" from={F.suspected - X} /></Shot>
+      <Shot a={F.spacecraft - X} b={F.y2023 - X}><Blend id="D1" from={F.spacecraft - X} /></Shot>
+      <Shot a={F.y2023 - X} b={F.parker - X}><Blend id="D2" from={F.y2023 - X} /></Shot>
+      <Shot a={F.some - X} b={F.japanese - X}><Blend id="E" from={F.some - X} rate={0.9} /></Shot>
+      <Shot a={F.japanese - X} b={F.until - X}><Blend id="F" from={F.japanese - X} /></Shot>
+      <HighlightTag from={F.seven - 2} to={F.suspected - X} x={W / 2} y={y} text="ABOUT 700 °C" />
+      <HighlightTag from={F.sodium} to={F.parker - X} x={W / 2} y={y} text="NOT DUST: SODIUM GAS" />
+      <HighlightTag from={F.thousand - 2} to={F.broke - X} x={W / 2} y={y} text="600–2,000 YEARS AGO?" />
+      <HighlightTag from={F.destiny} to={F.until - X} x={W / 2} y={y} text="DESTINY+: JAXA, PLANNED" />
+    </>
+  );
+};
 const Myth: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, fps } = useP();
@@ -575,9 +666,9 @@ const Tips: React.FC = () => {
   const bh = v ? H * 0.56 : H;
   const bw = (bh * 1280) / 720;
   const top = v ? H * 0.2 : 0;
-  const push = 1 + 0.06 * ramp(f, a, F.end);
+  const push = 1 + 0.06 * ramp(f, a, F.streak);
   const y = v ? top + bh + H * 0.06 : H * 0.8;
-  const place = interpolate(f, [a + 6, a + 14, F.night - 6, F.night + 2], [0, 1, 1, 0], clamp);
+  const place = interpolate(f, [a + 6, a + 14, F.anywhere - 14, F.anywhere - 6], [0, 1, 1, 0], clamp);
   return (
     <AbsoluteFill style={{ background: "#05070d" }}>
       <Sequence from={a} layout="none">
@@ -589,12 +680,13 @@ const Tips: React.FC = () => {
       <div style={{ position: "absolute", left: 0, right: 0, top: top + bh - (v ? 70 : 90), textAlign: "center", opacity: place, color: COLOR.white, fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 34 : 30, letterSpacing: 1, textShadow: "0 2px 10px rgba(0,0,0,0.9)" }}>
         REAL FOOTAGE: GEMINIDS 2012, CHILE
       </div>
+      <HighlightTag from={F.anywhere - 8} to={F.night - 8} x={W / 2} y={y} text="ALMOST ANYWHERE ON EARTH" />
       <HighlightTag from={F.night - 2} to={F.ten2 - 10} x={W / 2} y={y} text="NIGHT OF DEC 13" />
       <HighlightTag from={F.ten2 - 2} to={F.city - 10} x={W / 2} y={y} text="AFTER ~10 PM" />
       <HighlightTag from={F.city - 2} to={F.lie - 10} x={W / 2} y={y} text="FAR FROM CITY LIGHTS" />
       <HighlightTag from={F.half - 2} to={F.thin - 10} x={W / 2} y={y} text="30 MIN FOR YOUR EYES" />
       <HighlightTag from={F.thin} to={F.dawn - 16} x={W / 2} y={y} text="THIN MOON SETS EARLY" />
-      <HighlightTag from={F.dawn - 2} x={W / 2} y={y} text="UNTIL DAWN" />
+      <HighlightTag from={F.dawn - 2} to={F.streak - X} x={W / 2} y={y} text="UNTIL DAWN" />
     </AbsoluteFill>
   );
 };
@@ -606,31 +698,40 @@ void CROSS_E;
 const Ui: React.FC = () => (
   <AbsoluteFill>
     <Shot a={0} b={F.under - X}><Hook /></Shot>
-    <Shot a={F.under - X} b={F.yet - X}><AllSky /></Shot>
-    <Shot a={F.yet - X} b={F.most - X}><Early /></Shot>
+    <Shot a={F.under - X} b={F.called - X}><AllSky /></Shot>
+    <Shot a={F.called - X} b={F.most - X}><Name /></Shot>
     <Shot a={F.most - X} b={F.when - X}><Comet /></Shot>
-    <Shot a={F.when - X} b={F.y1983 - X}><Trail /></Shot>
-    <Shot a={F.y1983 - X} b={F.small - X}><Found /></Shot>
+    <Shot a={F.when - X} b={F.yet - X}><Trail /></Shot>
+    <Shot a={F.yet - X} b={F.why - X}><Early /></Shot>
+    <Shot a={F.why - X} b={F.then - X}><Drift /></Shot>
+    <Shot a={F.then - X} b={F.small - X}><Found /></Shot>
     <Shot a={F.small - X} b={F.named - X}><Radar /></Shot>
-    <Shot a={F.named - X} b={F.lives - X}><Myth /></Shot>
     <Shot a={F.lives - X} b={F.surface - X}><Orbit /></Shot>
-    <Shot a={F.surface - X} b={F.suspected - X}><Heat /></Shot>
-    <Shot a={F.suspected - X} b={F.spacecraft - X}><Cracks /></Shot>
-    <Shot a={F.spacecraft - X} b={F.y2023 - X}><TailShot /></Shot>
-    <Shot a={F.y2023 - X} b={F.parker - X}><Sodium /></Shot>
     <Shot a={F.parker - X} b={F.where - X}><Parker /></Shot>
     <Shot a={F.where - X} b={F.some - X}><Where /></Shot>
-    <Shot a={F.some - X} b={F.broke - X}><Breakup /></Shot>
-    <Shot a={F.broke - X} b={F.japanese - X}><Unknown /></Shot>
-    <Shot a={F.japanese - X} b={F.until - X}><Flyby /></Shot>
-    <Shot a={F.until - X} b={F.end + 30}><Tips /></Shot>
+    {BLENDER ? <BlendShots /> : (
+      <>
+        <Shot a={F.named - X} b={F.lives - X}><Myth /></Shot>
+        <Shot a={F.surface - X} b={F.suspected - X}><Heat /></Shot>
+        <Shot a={F.suspected - X} b={F.spacecraft - X}><Cracks /></Shot>
+        <Shot a={F.spacecraft - X} b={F.y2023 - X}><TailShot /></Shot>
+        <Shot a={F.y2023 - X} b={F.parker - X}><Sodium /></Shot>
+        <Shot a={F.some - X} b={F.broke - X}><Breakup /></Shot>
+        <Shot a={F.broke - X} b={F.japanese - X}><Unknown /></Shot>
+        <Shot a={F.japanese - X} b={F.until - X}><Flyby /></Shot>
+      </>
+    )}
+    <Shot a={F.until - X} b={F.streak - X}><Tips /></Shot>
+    <Shot a={F.streak - X} b={F.end + 40}><Streaks /></Shot>
 
     <FollowCard from={FOLLOW} />
     <HeadlineBox line1="Geminids 2026" line2="Still a mystery" from={0} to={F.under - X} />
-    <HeadlineBox line1="Peak: Dec 13–14" line2="up to 150 an hour" from={F.under - X} to={F.yet - X} />
-    <HeadlineBox line1="First seen" line2="mid-1800s" from={F.yet - X} to={F.most - X} />
-    <HeadlineBox line1="Most showers:" line2="comet dust" from={F.most - X} to={F.y1983 - X} />
-    <HeadlineBox line1="1983:" line2="no comet tail" from={F.y1983 - X} to={F.small - X} />
+    <HeadlineBox line1="Peak: Dec 13–14" line2="up to 150 an hour" from={F.under - X} to={F.called - X} />
+    <HeadlineBox line1="Why “Geminids”?" line2="From Gemini" from={F.called - X} to={F.most - X} />
+    <HeadlineBox line1="Most showers:" line2="comet dust" from={F.most - X} to={F.yet - X} />
+    <HeadlineBox line1="First seen" line2="mid-1800s" from={F.yet - X} to={F.why - X} />
+    <HeadlineBox line1="Still growing:" line2="trail is drifting" from={F.why - X} to={F.then - X} />
+    <HeadlineBox line1="1983:" line2="no comet tail" from={F.then - X} to={F.small - X} />
     <HeadlineBox line1="Phaethon" line2="a small asteroid" from={F.small - X} to={F.named - X} />
     <HeadlineBox line1="Named after" line2="a Greek myth" from={F.named - X} to={F.lives - X} />
     <HeadlineBox line1="Closer to the Sun" line2="than Mercury" from={F.lives - X} to={F.surface - X} />
@@ -641,8 +742,9 @@ const Ui: React.FC = () => (
     <HeadlineBox line1="So much dust" line2="from where?" from={F.where - X} to={F.some - X} />
     <HeadlineBox line1="One idea:" line2="a breakup" from={F.some - X} to={F.broke - X} />
     <HeadlineBox line1="What broke it?" line2="Nobody knows" from={F.broke - X} to={F.japanese - X} />
-    <HeadlineBox line1="DESTINY+" line2="going to look" from={F.japanese - X} to={F.until - X} />
-    <HeadlineBox line1="Geminids 2026" line2="how to watch" from={F.until - X} to={FOLLOW} />
+    <HeadlineBox line1="DESTINY+" line2="planned flyby" from={F.japanese - X} to={F.until - X} />
+    <HeadlineBox line1="Geminids 2026" line2="how to watch" from={F.until - X} to={F.streak - X} />
+    <HeadlineBox line1="Every streak:" line2="a grain of dust" from={F.streak - X} to={FOLLOW} />
   </AbsoluteFill>
 );
 
