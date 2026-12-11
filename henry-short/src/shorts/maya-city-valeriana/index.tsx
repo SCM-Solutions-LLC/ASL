@@ -283,14 +283,15 @@ const Features: React.FC = () => {
       <Render name="city" a={a} />
       <Light a={a} b={F.they} warm={0.14} />
       <Era from={a} to={F.they - X + 8} text="HOW IT MAY HAVE LOOKED" />
-      <HighlightTag from={F.temple} to={a + 240} x={W * 0.5} y={ty} text="TEMPLE PYRAMID" />
+      <HighlightTag from={F.temple} to={a + 226} x={W * 0.5} y={ty} text="TEMPLE PYRAMID" />
       <HighlightTag from={a + 248} to={a + 304} x={W * 0.5} y={ty} text="PLAZAS AND CAUSEWAY" />
       {/* These three follow the picture, not the word: the camera reaches each a moment after it is named
-          (v8 clip frames: market and temple held 172-236, the two plazas 248-310, ballcourt alley 330-386,
-          reservoir 408-514, early-style group 536-702; quick moves between them). */}
-      <HighlightTag from={Math.max(F.ballcourt, a + 330)} to={a + 386} x={W * 0.5} y={ty} text="BALLCOURT" />
-      <HighlightTag from={a + 408} to={a + 514} x={W * 0.5} y={ty} text="DAM: A RESERVOIR" />
-      <HighlightTag from={a + 536} to={a + 700} x={W * 0.5} y={ty} text="EARLY-STYLE BUILDINGS?" />
+          (v8 clip frames: market and temple held 172-236, the two plazas 248-310, ballcourt 326-388 (its east range from outside, then the alley),
+          reservoir 408-514, early-style group 536-702; quick moves between them). A tag fades out over the
+          frames after its `to`, so each `to` is set early enough that the fade ends while its picture is held. */}
+      <HighlightTag from={F.ballcourt} to={a + 382} x={W * 0.5} y={ty} text="BALLCOURT" />
+      <HighlightTag from={a + 410} to={a + 502} x={W * 0.5} y={ty} text="DAM: A RESERVOIR" />
+      <HighlightTag from={a + 538} to={a + 692} x={W * 0.5} y={ty} text="EARLY-STYLE BUILDINGS?" />
     </>
   );
 };
@@ -311,7 +312,8 @@ const Named: React.FC = () => {
       <HighlightTag from={F.they + 10} to={F.wild - X} x={W * 0.5} y={H * (v ? 0.5 : 0.55)} text="VALERIANA" />
       <Era from={F.wild + 22} to={F.why} text="TODAY" />
       <Distance />
-      <HighlightTag from={F.highway + 10} to={F.highway + 150} x={W * 0.5} y={H * (v ? 0.62 : 0.7)} text="THE HIGHWAY" />
+      {/* v8 clip: the road is in view on clip frames 266-376 (F.highway is clip frame 256). */}
+      <HighlightTag from={F.highway + 10} to={F.highway + 106} x={W * 0.5} y={H * (v ? 0.62 : 0.7)} text="THE HIGHWAY" />
       <Plate from={F.inah - 4} to={a + 712} name="INAH" sub="Mexico's heritage institute (2024)" />
     </>
   );
