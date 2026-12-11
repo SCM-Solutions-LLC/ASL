@@ -1,6 +1,6 @@
 {
   "script": "script/solar-storm-vikings.txt",
-  "sha256": "ad62354f95fd2707d433bc7bca1c9db69367015c8c8c8baf2d60846c586e9d60",
+  "sha256": "e110d06b9cbb1ca9b05beaa61dd53303bd6822347fa67486b1d0ffcb9afda114",
   "checked": "2026-12-11",
   "claims": [
     {
@@ -8,352 +8,304 @@
       "claim": "In 1859, a solar storm set telegraph paper on fire.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "https://science.nasa.gov/sun/facts/ (fetched with curl 2026-12-11)",
-      "note": "NASA: the Carrington Event, 'the strongest geomagnetic storm on record', triggered by the Sept. 1, 1859 flare; 'Spark discharges shocked telegraph operators and set their telegraph paper on fire.'"
+      "source_checked": "https://science.nasa.gov/sun/facts/",
+      "note": "NSUN: the Carrington Event, 'the strongest geomagnetic storm on record', triggered by the Sept. 1, 1859 solar flare; 'Spark discharges shocked telegraph operators and set their telegraph paper on fire.' A viewer who swipes at second two takes away a true statement (A4)."
     },
     {
       "n": 2,
-      "claim": "In 993, an even bigger blast hit Earth, and trees recorded it.",
-      "where": "spoken",
+      "claim": "1859: a storm / from the Sun",
+      "where": "on-screen: hook headline",
       "verdict": "confirmed",
-      "source_checked": "arXiv:2205.09265 / doi:10.1007/s41116-022-00033-8 (/tmp/src14/usoskin.pdf, .txt); doi:10.1038/ncomms2783 (full text /tmp/src14/miyake2013.txt); doi:10.1038/s41467-018-06036-0 (full text /tmp/src14/buentgen.txt)",
-      "note": "Supported as a particle (proton) event: C22 gives 993 AD F30 > 5x10^10 cm^-2 vs a worst-case ~10^10 cm^-2 (1-sigma 10^9-10^11) for Carrington, and no 36Cl evidence of a significant Carrington proton event; M13 finds no one-year 14C rise at 1859 but a 5.1-sigma rise at 993-994; B18 'global exposure to strong solar proton radiation'. The comparison is not of geomagnetic storm size (1859 stays 'strongest geomagnetic storm on record', NASA); 'blast' keeps it to the particle event, which the evidence supports."
+      "source_checked": "https://science.nasa.gov/sun/facts/",
+      "note": "NSUN: a geomagnetic storm triggered by a solar flare; auroras 'the result of energy and particles from the Sun'. The SDO footage underneath is from 2014 and stands in for the Sun (no film of 1859 exists). The SOURCES block and the description disclose this; there is no on-screen date on the footage."
     },
     {
       "n": 3,
-      "claim": "That tree-ring mark reveals an exact year Vikings were in America.",
+      "claim": "In 993, an even bigger blast hit Earth, and trees recorded it. (hook implication: in 993 a particle event larger than the 1859 one reached Earth and left a mark in tree rings)",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "doi:10.1038/s41586-021-03972-8 (full text /tmp/src14/kuitems.txt)",
-      "note": "K21 abstract: Vikings present in Newfoundland in AD 1021, dated using the AD 993 radiocarbon upsurge. 'An exact year' (not 'the') matches K21."
+      "source_checked": "arXiv:2205.09265 (Cliver et al. 2022, Living Rev. Sol. Phys. 19, 2; full PDF); doi:10.1038/ncomms2783 (nature.com/articles/ncomms2783, full text); doi:10.1038/s41467-018-06036-0 (nature.com, full text); doi:10.1038/s41586-021-03972-8 (nature.com/articles/s41586-021-03972-8, full text)",
+      "note": "The 993 event is in tree-ring 14C worldwide (M13 'rapid increase of 14C content from AD 993 to 994'; B18 44 records from five continents; K21 'appear synchronously ... all around the world'). 'Even bigger' holds as a particle (SEP) comparison: C22 lists 993 AD among five confirmed events with F30 > 5x10^10 cm^-2, against a worst-case Carrington F30 of ~10^10 cm^-2 (1-sigma ~10^9 to 10^11). C22 also says ice cores show no significant low-energy proton event for the Carrington flare, and M13 found no one-year 14C rise at 1859. M13 puts the 994 event at ~30x SPE 1956. 1859 stays the strongest geomagnetic storm on record, and the script never contradicts that. The 1-sigma upper bound for Carrington overlaps 5x10^10, but every central estimate and every non-detection points the same way."
     },
     {
       "n": 4,
-      "claim": "Hook as heard by a viewer who swipes at second two (A4): an 1859 solar storm set telegraph paper on fire; a bigger event hit Earth in 993 and trees recorded it.",
-      "where": "spoken (hook, A4)",
+      "claim": "993: an even / bigger blast; tag 'AN EVEN BIGGER BLAST'",
+      "where": "on-screen: hook",
       "verdict": "confirmed",
-      "source_checked": "https://science.nasa.gov/sun/facts/ (fetched with curl 2026-12-11); arXiv:2205.09265 / doi:10.1007/s41116-022-00033-8 (/tmp/src14/usoskin.pdf, .txt); doi:10.1038/ncomms2783 (full text /tmp/src14/miyake2013.txt)",
-      "note": "Both statements are true as stated in isolation. A viewer may take 'bigger' as bigger in the same sense as the 1859 storm; the sources support bigger as a particle event (C22 fluences, M13 null result at 1859), and nothing in the first two lines is false. Line 1 is the NASA wording almost verbatim."
+      "source_checked": "arXiv:2205.09265 (Cliver et al. 2022, Living Rev. Sol. Phys. 19, 2; full PDF); doi:10.1038/ncomms2783 (nature.com/articles/ncomms2783, full text)",
+      "note": "Same basis as claim 3. The 3D log with a glowing ring is illustrative and is disclosed in SOURCES."
     },
     {
       "n": 5,
-      "claim": "On September first, 1859, astronomer Richard Carrington saw brilliant white light flare up in a group of sunspots.",
+      "claim": "That tree-ring mark reveals an exact year Vikings were in America.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "https://science.nasa.gov/sun/facts/ (fetched with curl 2026-12-11); arXiv:2205.09265 / doi:10.1007/s41116-022-00033-8 (/tmp/src14/usoskin.pdf, .txt) Sect. 1.1, 3.1.3, Fig. 1",
-      "note": "C22: Carrington's discovery of the first solar flare on 1 September 1859; Fig. 1 'his sunspot group 520 ... positions of the white-light emission'; Sect. 3.1.3: observed in integrated light, the first 'white light flare'. NASA: British astronomer Richard Carrington observed the Sept. 1, 1859 flare."
+      "source_checked": "doi:10.1038/s41586-021-03972-8 (nature.com/articles/s41586-021-03972-8, full text)",
+      "note": "K21 abstract: 'the Vikings were present in Newfoundland in AD 1021. We overcome the imprecision of previous age estimates by making use of the cosmic-ray-induced upsurge in atmospheric radiocarbon concentrations in AD 993.' K21 title: 'European presence in the Americas in AD 1021'. Saying 'an exact year', not 'the', matches K21's caveat about overall Norse activity."
     },
     {
       "n": 6,
-      "claim": "Less than a day later, telegraph systems around the world went haywire.",
-      "where": "spoken",
+      "claim": "An exact year / Vikings were here; tag 'VIKINGS WERE HERE IN: ????'",
+      "where": "on-screen: hook over ASTER image of L'Anse aux Meadows",
       "verdict": "confirmed",
-      "source_checked": "arXiv:2205.09265 / doi:10.1007/s41116-022-00033-8 (/tmp/src14/usoskin.pdf, .txt) Table 5; https://science.nasa.gov/sun/facts/ (fetched with curl 2026-12-11)",
-      "note": "C22 Table 5: flare 1 Sep 1859 11:18 UT, storm sudden commencement 2 Sep 04:48 UT, transit 17.1 h. NASA: 'Telegraph systems worldwide went haywire.'"
+      "source_checked": "doi:10.1038/s41586-021-03972-8 (nature.com/articles/s41586-021-03972-8, full text)",
+      "note": "Same as claim 5. Whether the satellite image really is PIA24941 is covered in claim 37."
     },
     {
       "n": 7,
-      "claim": "Sparks shocked the operators, and auroras glowed as far south as Cuba and Hawaii.",
-      "where": "spoken",
+      "claim": "How are these / connected? / First: the storm; card labels '1859 STORM', '993 TREE RING', 'THE VIKINGS'",
+      "where": "on-screen + spoken ('So how are all three connected?' / 'Start with the storm.')",
       "verdict": "confirmed",
-      "source_checked": "https://science.nasa.gov/sun/facts/ (fetched with curl 2026-12-11)",
-      "note": "NASA: 'Spark discharges shocked telegraph operators'; auroras 'visible as far south as Cuba, the Bahamas, Jamaica, El Salvador, and Hawaii.' Two of the five named."
+      "source_checked": "doi:10.1038/s41586-021-03972-8 (nature.com/articles/s41586-021-03972-8, full text); doi:10.1038/ncomms2783 (nature.com/articles/ncomms2783, full text)",
+      "note": "These are a question and a transition, so they make no claim of their own. The three labels name events that M13, NSUN and K21 support."
     },
     {
       "n": 8,
-      "claim": "Yet in the rings of a Japanese cedar, this storm left no clear trace.",
+      "claim": "On September first, 1859, astronomer Richard Carrington saw brilliant white light flare up in a group of sunspots.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "doi:10.1038/ncomms2783 (full text /tmp/src14/miyake2013.txt)",
-      "note": "M13 Discussion: 'We also measured the 14C content around SN1054 and SPE1859 using another Japanese cedar tree (Tree-C) ... none of the 14C contents show rapid increases within 1 year.'"
+      "source_checked": "https://science.nasa.gov/sun/facts/; arXiv:2205.09265 (Cliver et al. 2022, Living Rev. Sol. Phys. 19, 2; full PDF)",
+      "note": "NSUN: 'British astronomer Richard Carrington who observed the Sept. 1, 1859, solar flare'. C22 Sect. 1.1: 'the transient bright emission patches he observed in the large spot group'. C22 Fig. 1 caption: 'the initial (A and B) and final (C and D) positions of the white-light emission'."
     },
     {
       "n": 9,
-      "claim": "It takes a far bigger burst of particles.",
-      "where": "spoken",
+      "claim": "1 Sept 1859 / a flash on the Sun; tag 'CARRINGTON'S DRAWING, 1859'; glows on points A and B",
+      "where": "on-screen: Carrington",
       "verdict": "confirmed",
-      "source_checked": "arXiv:2205.09265 / doi:10.1007/s41116-022-00033-8 (/tmp/src14/usoskin.pdf, .txt) Sect. 7; doi:10.1038/ncomms2783 (full text /tmp/src14/miyake2013.txt)",
-      "note": "C22: the confirmed 14C events (incl. 993 AD) have F30 > 5x10^10 cm^-2 vs ~10^10 cm^-2 worst case for Carrington; M13: large solar proton event a plausible cause, none at 1859."
+      "source_checked": "arXiv:2205.09265 (Cliver et al. 2022, Living Rev. Sol. Phys. 19, 2; full PDF)",
+      "note": "C22 Fig. 1 caption: 'Carrington's (1859) carefully executed drawing of his sunspot group 520 on 1 September 1859 ... The initial (A and B) ... positions of the white-light emission'. The glows sit on A and B, as the caption describes."
     },
     {
       "n": 10,
-      "claim": "High in the air, it makes extra carbon-14, and trees lock it into that year's ring.",
+      "claim": "Less than a day later, telegraph systems around the world went haywire.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "doi:10.1038/ncomms2783 (full text /tmp/src14/miyake2013.txt); doi:10.1038/s41467-018-06036-0 (full text /tmp/src14/buentgen.txt)",
-      "note": "M13: 14C produced in the atmosphere by cosmic-ray interactions, oxidizes to 14CO2, taken up by trees. B18: radiocarbon 'mostly produced' in the stratosphere; sharp enrichment in the 993 ring (boreal spring 993 event)."
+      "source_checked": "arXiv:2205.09265 (Cliver et al. 2022, Living Rev. Sol. Phys. 19, 2; full PDF) Table 5; https://science.nasa.gov/sun/facts/",
+      "note": "C22 Table 5: flare 1 Sep 1859 at 11:18 UT, storm sudden commencement 2 Sep at 04:48 UT, transit 17.1 h. NSUN: 'Telegraph systems worldwide went haywire.' NSUN gives no time for the telegraph trouble; the timing is inferred from the storm's arrival (C22), and NSUN describes the telegraph trouble as part of that storm."
     },
     {
       "n": 11,
-      "claim": "In 2013, scientists in Japan found one: a sudden jump in carbon-14, around the year 993.",
-      "where": "spoken",
+      "claim": "ABOUT 17 HOURS LATER; headline 'The storm / hits Earth'",
+      "where": "on-screen: storm globe",
       "verdict": "confirmed",
-      "source_checked": "doi:10.1038/ncomms2783 (full text /tmp/src14/miyake2013.txt)",
-      "note": "M13 (Nagoya University; published 23 April 2013): 'discovery of a second rapid increase of 14C content from AD 993 to 994' (dates as corrected Nov 2013). 'Around' covers the 993/994 two-year sampling."
+      "source_checked": "arXiv:2205.09265 (Cliver et al. 2022, Living Rev. Sol. Phys. 19, 2; full PDF) Table 5",
+      "note": "17.1 h from flare to storm sudden commencement. The particle streaks are illustrative."
     },
     {
       "n": 12,
-      "claim": "Trees in both hemispheres show it, in the same ring.",
+      "claim": "Sparks shocked the operators, and auroras glowed as far south as Cuba and Hawaii.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "doi:10.1038/s41467-018-06036-0 (full text /tmp/src14/buentgen.txt)",
-      "note": "B18: 'the sharp radiocarbon enrichment in 993, found in both hemispheres'; 'The intra-annual timing of the 14C event in 993 CE translates into a coherent signature across both hemispheres.' 990s subset: eight NH and two SH records."
+      "source_checked": "https://science.nasa.gov/sun/facts/",
+      "note": "NSUN: 'Spark discharges shocked telegraph operators'; auroras 'were visible as far south as Cuba, the Bahamas, Jamaica, El Salvador, and Hawaii.' The script names two of the five places NSUN lists."
     },
     {
       "n": 13,
-      "claim": "Most scientists think it came from the Sun.",
-      "where": "spoken",
+      "claim": "Auroras / far to the south; leaders 'Cuba', 'Hawaii'",
+      "where": "on-screen: storm globe",
       "verdict": "confirmed",
-      "source_checked": "arXiv:2205.09265 / doi:10.1007/s41116-022-00033-8 (/tmp/src14/usoskin.pdf, .txt); doi:10.1038/s41467-018-06036-0 (full text /tmp/src14/buentgen.txt); doi:10.1038/ncomms2783 (full text /tmp/src14/miyake2013.txt)",
-      "note": "C22 lists 993 AD among 'five confirmed SEP events' and says studies 'have provided strong evidence for the solar scenario'; B18 'strong solar proton radiation'; M13 'solar activity is a plausible cause'. Hedged as consensus, not proof."
+      "source_checked": "https://science.nasa.gov/sun/facts/",
+      "note": "As claim 12. The aurora band is illustrative and disclosed. I did not inspect where the leaders sit on the rendered globe."
     },
     {
       "n": 14,
-      "claim": "Around a thousand years ago, Norse sailors from Greenland built a camp at L'Anse aux Meadows, in Newfoundland, Canada.",
+      "claim": "Yet in the rings of a Japanese cedar, this storm left no clear trace.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "doi:10.1038/s41586-021-03972-8 (full text /tmp/src14/kuitems.txt)",
-      "note": "K21: 'the only confirmed Norse site in the Americas is L'Anse aux Meadows, Newfoundland'; 'a base camp'; Extended Data Fig. 1: 'the main settlements on Greenland from where the Norse embarked'; activity dated to 1021 (~1,005 years ago)."
+      "source_checked": "doi:10.1038/ncomms2783 (nature.com/articles/ncomms2783, full text)",
+      "note": "M13: 'We also measured the 14C content around SN1054 and SPE1859 using another Japanese cedar tree (Tree-C ...). However, none of the 14C contents show rapid increases within 1 year.' One cedar, no rapid rise: matches the script."
     },
     {
       "n": 15,
-      "claim": "But for decades, nobody could say exactly when. Older radiocarbon dates spread across the whole Viking Age.",
-      "where": "spoken",
+      "claim": "In tree rings: / no clear trace; tag '1859: NO CLEAR TRACE'",
+      "where": "on-screen: cedar",
       "verdict": "confirmed",
-      "source_checked": "doi:10.1038/s41586-021-03972-8 (full text /tmp/src14/kuitems.txt)",
-      "note": "K21: 'the precise age of the site has never been scientifically established'; 55 of >150 14C dates relate to the Norse occupation, their calibrated ranges 'extend across and beyond the entire Viking Age (AD 793-1066)'; most obtained in the 1960s-70s."
+      "source_checked": "doi:10.1038/ncomms2783 (nature.com/articles/ncomms2783, full text)",
+      "note": "As claim 14. The source is one cedar, not tree rings in general. The headline is slightly more general than the spoken line, but it does not mislead, because the spoken line names the single cedar at the same moment."
     },
     {
       "n": 16,
-      "claim": "So scientists dated three pieces of wood from the site, cut with metal tools the local people didn't make.",
+      "claim": "It takes a far bigger burst of particles. High in the air, it makes extra carbon-14, and trees lock it into that year's ring.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "doi:10.1038/s41586-021-03972-8 (full text /tmp/src14/kuitems.txt)",
-      "note": "K21: items 4A 59 E3-1, 4A 68 E2-2, 4A 68 J4-6 (a fourth was excluded, lacking the 993 ring); 'modified by metal tools ... Such implements were not manufactured by the Indigenous inhabitants of the area at the time.'"
+      "source_checked": "doi:10.1038/ncomms2783 (nature.com/articles/ncomms2783, full text); arXiv:2205.09265 (Cliver et al. 2022, Living Rev. Sol. Phys. 19, 2; full PDF)",
+      "note": "M13 Introduction: 14C 'is produced in the Earth's atmosphere by nuclear interactions with ... cosmic rays ... oxidizes in the atmosphere to form 14CO2 and is taken up by trees'. M13: 'the large SPE is a plausible cause of the 14C events'; the AD 994 event is 'about 30 times larger than SPE 1956'. C22: confirmed events have F30 > 5x10^10 against a ~10^10 worst case for 1859. 'Far bigger' is supported."
     },
     {
       "n": 17,
-      "claim": "In each one, they found the jump from 993.",
-      "where": "spoken",
+      "claim": "+ EXTRA CARBON-14; THAT YEAR'S RING",
+      "where": "on-screen: burst/lock",
       "verdict": "confirmed",
-      "source_checked": "doi:10.1038/s41586-021-03972-8 (full text /tmp/src14/kuitems.txt)",
-      "note": "K21: 'the ideal positioning for the precipitous drop in 14C years in each case is when ring -29 corresponds to AD 992' (Fig. 2)."
+      "source_checked": "doi:10.1038/ncomms2783 (nature.com/articles/ncomms2783, full text)",
+      "note": "As claim 16. Illustrative animation."
     },
     {
       "n": 18,
-      "claim": "Then they counted the rings out to the bark, to the year each tree was cut down.",
+      "claim": "In 2013, scientists in Japan found one: a sudden jump in carbon-14, around the year 993.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "doi:10.1038/s41586-021-03972-8 (full text /tmp/src14/kuitems.txt)",
-      "note": "K21: once the 993 ring is found 'it simply becomes a matter of counting the number of rings to the waney edge'; with the bark/waney edge 'it becomes possible to determine the exact felling year'; waney edge identified in all cases."
+      "source_checked": "doi:10.1038/ncomms2783 (nature.com/articles/ncomms2783, full text)",
+      "note": "Published 23 April 2013. Authors at Nagoya University, Japan. Abstract: 'discovery of a second rapid increase of 14C content from AD 993 to 994', a 9.1 per mil rise (5.1 sigma) in a Japanese cedar. 'Around 993' is fair, since B18 and K21 later put the onset in 993."
     },
     {
       "n": 19,
-      "claim": "All three gave the same year: 1021.",
-      "where": "spoken",
+      "claim": "2013: a jump / around 993; chart 'CARBON-14 IN TREE RINGS' 983-1003, flat wobble under ~2 per mil then ~9 per mil step tagged '993'",
+      "where": "on-screen: jump chart",
       "verdict": "confirmed",
-      "source_checked": "doi:10.1038/s41586-021-03972-8 (full text /tmp/src14/kuitems.txt)",
-      "note": "K21: 'The optimal chi-squared value ... for the waney edge in all three cases is AD 1021'; 'our results, on three different trees, converge on the same year'. (Other years also pass at 95% for each item; 1021 is the best fit, as in K21's title/abstract.)"
+      "source_checked": "doi:10.1038/ncomms2783 (nature.com/articles/ncomms2783, full text); doi:10.1038/s41586-021-03972-8 (nature.com/articles/s41586-021-03972-8, full text)",
+      "note": "K21: '14C production usually fluctuates by less than 2 per mil per year'; the increase in 'AD 993 by about ... 9 per mil'. M13: 9.1 per mil. The chart is a schematic, not plotted data, and SOURCES says so. Its shape and size match the sources."
     },
     {
       "n": 20,
-      "claim": "That's the earliest exact year we know Europeans were in the Americas",
+      "claim": "Trees in both hemispheres show it, at the same time.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "doi:10.1038/s41586-021-03972-8 (full text /tmp/src14/kuitems.txt)",
-      "note": "K21: 'AD 1021 ... constitutes the only secure calendar date for the presence of Europeans across the Atlantic before the voyages of Columbus'; title 'European presence in the Americas'. Follows K21's framing, which treats Greenland as outside 'the Americas' (a published reader comment on K21 disputes that framing; it is not a source, and no secure calendar date for Norse Greenland is offered there)."
+      "source_checked": "doi:10.1038/s41467-018-06036-0 (nature.com, full text); doi:10.1038/s41586-021-03972-8 (nature.com/articles/s41586-021-03972-8, full text)",
+      "note": "B18: '14C content of 110 tree rings from 990-1000 CE at eight and two sites in the NH and SH'; 'The intra-annual timing of the 14C event in 993 CE translates into a coherent signature across both hemispheres.' K21: 'appear synchronously in dendrochronological records all around the world'."
     },
     {
       "n": 21,
-      "claim": "four hundred and seventy-one years before Columbus.",
-      "where": "spoken",
-      "verdict": "unverified",
-      "source_checked": "/tmp/src14/mac-reads.txt (record of a Britannica read on another machine); britannica.com not reachable here; a Firecrawl fetch of the Britannica page was refused by the permission system",
-      "note": "1492 - 1021 = 471 is correct arithmetic, and K21 confirms 1021 predates Columbus's voyages, but no A2 source giving 1492 was opened in this pass: mac-reads.txt quotes 'on October 12 land was sighted from the Pinta' and gives the year 1492 only in its paraphrase. Needs a direct read of an A2 source for 1492 (e.g. Britannica, or a primary/academic source reachable here)."
+      "claim": "Around the / whole world; logs 'NORTH' / 'SOUTH'",
+      "where": "on-screen: hemispheres",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/s41467-018-06036-0 (nature.com, full text); doi:10.1038/s41586-021-03972-8 (nature.com/articles/s41586-021-03972-8, full text)",
+      "note": "B18: 44 records from five continents, sites between 42 S and 72 N. K21: 'all around the world'. The logs are a schematic."
     },
     {
       "n": 22,
-      "claim": "So do you think the Vikings got there even earlier?",
+      "claim": "Most scientists think it came from the Sun.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "doi:10.1038/s41586-021-03972-8 (full text /tmp/src14/kuitems.txt)",
-      "note": "Open question, no factual claim; K21: 'It is a matter for future research how the year AD 1021 relates to overall transatlantic activity by the Norse.'"
+      "source_checked": "arXiv:2205.09265 (Cliver et al. 2022, Living Rev. Sol. Phys. 19, 2; full PDF); doi:10.1038/s41467-018-06036-0 (nature.com, full text); doi:10.1038/ncomms2783 (nature.com/articles/ncomms2783, full text)",
+      "note": "C22 (a review) counts 993 AD among 'five confirmed SEP events'. B18: 'suggest a global exposure to strong solar proton radiation'. M13: 'a solar origin is a plausible cause'. Calling it a consensus, rather than a proven fact, matches the sources."
     },
     {
       "n": 23,
-      "claim": "'1859: a storm / from the Sun' (headline)",
-      "where": "on-screen: headline",
+      "claim": "Most likely / from the Sun",
+      "where": "on-screen: headline over 2014 SDO footage",
       "verdict": "confirmed",
-      "source_checked": "https://science.nasa.gov/sun/facts/ (fetched with curl 2026-12-11)",
-      "note": "Geomagnetic storm triggered by the 1 Sept 1859 solar flare (NASA)."
+      "source_checked": "arXiv:2205.09265 (Cliver et al. 2022, Living Rev. Sol. Phys. 19, 2; full PDF); doi:10.1038/s41467-018-06036-0 (nature.com, full text)",
+      "note": "As claim 22. The footage is a stand-in, disclosed in SOURCES and the description."
     },
     {
       "n": 24,
-      "claim": "'993: an even / bigger blast' (headline) and tag 'AN EVEN BIGGER BLAST'",
-      "where": "on-screen: headline + tag",
+      "claim": "That's the first link: the 993 ring works like a date stamp hidden in old wood. (on-screen 'Link 1: / a date stamp', tag 'THE 993 DATE STAMP')",
+      "where": "spoken + on-screen",
       "verdict": "confirmed",
-      "source_checked": "arXiv:2205.09265 / doi:10.1007/s41116-022-00033-8 (/tmp/src14/usoskin.pdf, .txt); doi:10.1038/ncomms2783 (full text /tmp/src14/miyake2013.txt)",
-      "note": "Same basis as claim 2 (particle event, C22 fluences; M13)."
+      "source_checked": "doi:10.1038/s41586-021-03972-8 (nature.com/articles/s41586-021-03972-8, full text); doi:10.1038/s41467-018-06036-0 (nature.com, full text)",
+      "note": "K21 section 'Cosmic radiation events as absolute time markers': 'By uncovering these features in tree-ring samples of unknown age, it is possible to effect precise pattern matching'. B18: the excursions 'ensure the precise dating' of tree-ring records. 'Date stamp' is a fair metaphor."
     },
     {
       "n": 25,
-      "claim": "'An exact year / Vikings were here' (headline) and tag 'VIKINGS WERE HERE IN: ????' over NASA ASTER image of L'Anse aux Meadows",
-      "where": "on-screen: headline + tag",
+      "claim": "Around a thousand years ago, Norse sailors from Greenland built a camp at L'Anse aux Meadows, in Newfoundland, Canada. (on-screen 'Norse sailors / from Greenland', 'Norse settlements', route from Greenland)",
+      "where": "spoken + on-screen: voyage",
       "verdict": "confirmed",
-      "source_checked": "doi:10.1038/s41586-021-03972-8 (full text /tmp/src14/kuitems.txt)",
-      "note": "K21 abstract (1021, Newfoundland)."
+      "source_checked": "doi:10.1038/s41586-021-03972-8 (nature.com/articles/s41586-021-03972-8, full text)",
+      "note": "K21: 'the only confirmed Norse site in the Americas is L'Anse aux Meadows, Newfoundland'; 'a base camp'. Extended Data Fig. 1: 'the main settlements on Greenland from where the Norse embarked'. 1021 is about 1,005 years ago. The route line is illustrative."
     },
     {
       "n": 26,
-      "claim": "'1 Sept 1859 / a flash on the Sun' (headline), tag 'CARRINGTON'S DRAWING, 1859', glows on his points A and B",
-      "where": "on-screen: headline + tag + picture",
+      "claim": "But for decades, nobody could say exactly when. Older radiocarbon dates spread across the whole Viking Age.",
+      "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "arXiv:2205.09265 / doi:10.1007/s41116-022-00033-8 (/tmp/src14/usoskin.pdf, .txt) Fig. 1; public/img/solar-storm-vikings/carrington-1859-drawing.jpg (viewed)",
-      "note": "Image is Carrington's drawing (letters A-D visible), matching C22 Fig. 1a; caption: A and B are the initial positions of the white-light emission."
+      "source_checked": "doi:10.1038/s41586-021-03972-8 (nature.com/articles/s41586-021-03972-8, full text)",
+      "note": "K21: 'the precise age of the site has never been scientifically established'; '55 relate to the Norse occupation. However, the calibrated age ranges ... extend across and beyond the entire Viking Age (AD 793-1066)'; most dates are from 'the 1960s and 1970s'."
     },
     {
       "n": 27,
-      "claim": "'The storm / hits Earth' (headline) and tag 'ABOUT 17 HOURS LATER'",
-      "where": "on-screen: headline + tag",
+      "claim": "But when, / exactly?; tags '55 OLDER DATES', 'GREY: THE VIKING AGE' (K21 Extended Data Fig. 3)",
+      "where": "on-screen: older dates",
       "verdict": "confirmed",
-      "source_checked": "arXiv:2205.09265 / doi:10.1007/s41116-022-00033-8 (/tmp/src14/usoskin.pdf, .txt) Table 5",
-      "note": "Flare 11:18 UT 1 Sep to storm onset 04:48 UT 2 Sep: 17.1 h."
+      "source_checked": "doi:10.1038/s41586-021-03972-8 (nature.com/articles/s41586-021-03972-8, full text)",
+      "note": "K21 Extended Data Fig. 3 caption: 'The 55 legacy 14C dates on Norse contexts at LAM'. The grey band in the shown image (public/img/solar-storm-vikings/legacy-dates-k21-edfig3.jpg) runs from about 793 to 1066, which is K21's stated Viking Age. The caption does not describe the grey band. I could not compare the image with the publisher's file because media.springernature.com is blocked, but it matches K21's text."
     },
     {
       "n": 28,
-      "claim": "'Auroras / far to the south' (headline); leaders 'Cuba', 'Hawaii' on the globe",
-      "where": "on-screen: headline + leaders",
+      "claim": "So scientists dated three pieces of wood from the site, cut with metal tools the local people didn't make. (on-screen 'Three pieces / of Viking wood', 'CUT WITH METAL TOOLS')",
+      "where": "spoken + on-screen: wood",
       "verdict": "confirmed",
-      "source_checked": "https://science.nasa.gov/sun/facts/ (fetched with curl 2026-12-11); src/shorts/solar-storm-vikings/index.tsx (CUBA -79.5,22.0; HAWAII -155.5,19.8)",
-      "note": "Named by NASA; marker coordinates are the real locations. Aurora band is illustrative (noted in SOURCES)."
+      "source_checked": "doi:10.1038/s41586-021-03972-8 (nature.com/articles/s41586-021-03972-8, full text)",
+      "note": "K21: four items were sampled and one (4A 70 B5-14) was excluded because it lacks the 993 ring, which leaves three. They 'had all been modified by metal tools ... Such implements were not manufactured by the Indigenous inhabitants of the area at the time.' Their Norse association comes from Parks Canada research cited in K21. The crops are from K21 Extended Data Fig. 5 (photos: M. Kuitems), which I did not view."
     },
     {
       "n": 29,
-      "claim": "'In tree rings: / no clear trace' (headline) and tag '1859: NO CLEAR TRACE'",
-      "where": "on-screen: headline + tag",
+      "claim": "In each one, they found the 993 date stamp.",
+      "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "doi:10.1038/ncomms2783 (full text /tmp/src14/miyake2013.txt)",
-      "note": "M13: no rapid one-year 14C increase around SPE1859 (Tree-C), and 'no 14C increase within 1 year ... from AD 1374 to 1954' in the cited series, so the general 'in tree rings' holds."
+      "source_checked": "doi:10.1038/s41586-021-03972-8 (nature.com/articles/s41586-021-03972-8, full text)",
+      "note": "K21: 'the ideal positioning for the precipitous drop in 14C years in each case is when ring -29 corresponds to AD 992', which puts the 993 rise in ring -28."
     },
     {
       "n": 30,
-      "claim": "'What trees / do record' (headline); tags '+ EXTRA CARBON-14', 'THAT YEAR'S RING'",
-      "where": "on-screen: headline + tags",
+      "claim": "Then they counted the rings out to the bark, to the year each tree was cut down. (on-screen 'Find 993, / count to the bark', counter 993 -> 1021, 'BARK EDGE = YEAR CUT')",
+      "where": "spoken + on-screen: count",
       "verdict": "confirmed",
-      "source_checked": "doi:10.1038/ncomms2783 (full text /tmp/src14/miyake2013.txt); doi:10.1038/s41467-018-06036-0 (full text /tmp/src14/buentgen.txt)",
-      "note": "As claim 10. Illustrative 3D log."
+      "source_checked": "doi:10.1038/s41586-021-03972-8 (nature.com/articles/s41586-021-03972-8, full text)",
+      "note": "K21: 'once the ring that contains the AD 993 anomaly has been detected, it simply becomes a matter of counting the number of rings to the waney edge'; with the bark (waney) edge present 'it becomes possible to determine the exact felling year'; 'the waney edge could be identified in all cases'. The 64-ring log is illustrative."
     },
     {
       "n": 31,
-      "claim": "Drawn chart 'CARBON-14 IN TREE RINGS', x-axis 985-1000, flat line then a step at 993; tag '993'; headline '2013: a jump / around 993'",
-      "where": "on-screen: chart + tag + headline",
+      "claim": "All three gave the same year: 1021. (on-screen 'All three / cut in 1021', '1021' / 'all three trees')",
+      "where": "spoken + on-screen",
       "verdict": "confirmed",
-      "source_checked": "doi:10.1038/s41586-021-03972-8 (full text /tmp/src14/kuitems.txt); doi:10.1038/ncomms2783 (full text /tmp/src14/miyake2013.txt); doi:10.1038/s41467-018-06036-0 (full text /tmp/src14/buentgen.txt); src/shorts/solar-storm-vikings/index.tsx Jump",
-      "note": "Schematic (noted in SOURCES): K21 usual fluctuation <2 per mil/yr, 993 rise ~9 per mil; B18 sharp rise in 993 then moderate rise to 994, which the drawing follows (85% of step at 993, rest at 994). M13 published 2013."
+      "source_checked": "doi:10.1038/s41586-021-03972-8 (nature.com/articles/s41586-021-03972-8, full text)",
+      "note": "K21: 'The optimal chi-squared value for goodness-of-fit for the waney edge in all three cases is AD 1021'; 'our results, on three different trees, converge on the same year'. Other years also pass at 95% (1019, 1020, 1022), but 1021 is the best fit and is the year K21 reports."
     },
     {
       "n": 32,
-      "claim": "'Around the / whole world' (headline); two logs tagged 'NORTH' and 'SOUTH' with the same ring lit",
-      "where": "on-screen: headline + tags",
+      "claim": "So that's how they connect. The 1859 storm left no clear mark in trees, the bigger blast of 993 did, and that mark dated the Vikings. (cards: 'NO CLEAR MARK', 'THE MARK', 'DATED 1021'; headline 'How they / connect')",
+      "where": "spoken + on-screen",
       "verdict": "confirmed",
-      "source_checked": "doi:10.1038/s41586-021-03972-8 (full text /tmp/src14/kuitems.txt); doi:10.1038/s41467-018-06036-0 (full text /tmp/src14/buentgen.txt)",
-      "note": "K21: increases 'appear synchronously in dendrochronological records all around the world'; B18: 993 enrichment in both hemispheres (8 NH, 2 SH records in the 990s)."
+      "source_checked": "doi:10.1038/ncomms2783 (nature.com/articles/ncomms2783, full text); doi:10.1038/s41586-021-03972-8 (nature.com/articles/s41586-021-03972-8, full text); arXiv:2205.09265 (Cliver et al. 2022, Living Rev. Sol. Phys. 19, 2; full PDF)",
+      "note": "This sums up claims 3, 14 and 31. 'No clear mark in trees' rests on M13's one cedar (no one-year rise). The line is general but repeats what was said earlier, so it does not mislead."
     },
     {
       "n": 33,
-      "claim": "'Most likely / from the Sun' (headline) over 2014 SDO flare footage",
-      "where": "on-screen: headline",
+      "claim": "And 1021 is the earliest exact year we know Europeans were in the Americas",
+      "where": "spoken + on-screen: 'the earliest exact year we know'",
       "verdict": "confirmed",
-      "source_checked": "arXiv:2205.09265 / doi:10.1007/s41116-022-00033-8 (/tmp/src14/usoskin.pdf, .txt); doi:10.1038/s41467-018-06036-0 (full text /tmp/src14/buentgen.txt)",
-      "note": "As claim 13. Footage is a disclosed stand-in."
+      "source_checked": "doi:10.1038/s41586-021-03972-8 (nature.com/articles/s41586-021-03972-8, full text)",
+      "note": "K21: 'Our result of AD 1021 for the cutting year constitutes the only secure calendar date for the presence of Europeans across the Atlantic before the voyages of Columbus.' The only secure date before Columbus is necessarily the earliest. The Norse in Greenland (geographically North American) are not dated to an exact year in K21, so the claim still holds."
     },
     {
       "n": 34,
-      "claim": "'Norse sailors / from Greenland' (headline); leaders 'Greenland / Norse settlements', 'Newfoundland'; route Greenland to L'Anse aux Meadows",
-      "where": "on-screen: headline + leaders",
-      "verdict": "confirmed",
-      "source_checked": "doi:10.1038/s41586-021-03972-8 (full text /tmp/src14/kuitems.txt) Extended Data Fig. 1; index.tsx (GREENLAND -45.5,61.2; LAM -55.53,51.6)",
-      "note": "K21 ED Fig. 1: 'the main settlements on Greenland from where the Norse embarked'. Route line illustrative."
+      "claim": "four hundred and seventy-one years before Columbus (Columbus = 1492)",
+      "where": "spoken",
+      "verdict": "unverified",
+      "source_checked": "COL: https://www.britannica.com/biography/Christopher-Columbus (blocked from this machine: proxy 403)",
+      "note": "1492 - 1021 = 471 is correct arithmetic, and K21 confirms 1021. The 1492 date rests only on Britannica, which I could not open. K21 says 'before the voyages of Columbus' but gives no year. To pass, cite a source reachable here that gives 1492 for Columbus's first landfall in the Americas."
     },
     {
       "n": 35,
-      "claim": "Leader 'L'Anse aux Meadows / from orbit, 2021' on the ASTER image",
-      "where": "on-screen: leader + picture",
-      "verdict": "confirmed",
-      "source_checked": "https://images-api.nasa.gov/search?nasa_id=PIA24941 and https://images-assets.nasa.gov/image/PIA24941/PIA24941~orig.jpg (fetched; 975x1043, same size as public/img/solar-storm-vikings/lanse-aux-meadows-aster-2021.jpg)",
-      "note": "NASA record: Terra/ASTER image of L'Anse aux Meadows 'acquired August 3, 2021'. (The Commons ASTER file in vikings-src, dated 2007, is a different image and is not the one used.)"
+      "claim": "Timeline '1021 VIKINGS IN NEWFOUNDLAND' to '1492 COLUMBUS', '471 YEARS'; headline 'Before / Columbus'",
+      "where": "on-screen: gap",
+      "verdict": "unverified",
+      "source_checked": "doi:10.1038/s41586-021-03972-8 (nature.com/articles/s41586-021-03972-8, full text); COL blocked",
+      "note": "'1021 Vikings in Newfoundland' and 'before Columbus' are confirmed by K21. '1492' and '471 YEARS' depend on COL, which I could not reach (see claim 34)."
     },
     {
       "n": 36,
-      "claim": "Tag 'RECREATED SOD HOUSES (PHOTO 2003)' on the sod-house photo",
-      "where": "on-screen: tag + picture",
+      "claim": "RECREATED SOD HOUSES (PHOTO 2003)",
+      "where": "on-screen: site photo",
       "verdict": "unverified",
-      "source_checked": "public/img/solar-storm-vikings/lanse-aux-meadows-sod-houses-2003.jpg and /tmp/vsrc/kit_src/vikings-src/commons_L_Anse_aux_Meadows.jpg (EXIF 2003:07:24); /tmp/src14/mac-reads.txt; K21 Supplementary Note 1 (MOESM1_ESM.pdf)",
-      "note": "Photo date 2003 confirmed by camera EXIF. 'Recreated' rests only on mac-reads.txt (record of a Parks Canada read elsewhere); parks.canada.ca is blocked here. K21 SI says the site was excavated in the 1960s, which is consistent but does not state that the standing buildings are recreations. Needs a direct read of Parks Canada (or another A2 source) for 'recreated'."
+      "source_checked": "PCA: https://parks.canada.ca/lhn-nhs/nl/meadows (blocked: proxy 403)",
+      "note": "Whether the sod houses are 'recreated' rests only on Parks Canada, which I could not open. K21 does not say whether the standing buildings are original or reconstructed. The photo date (24 July 2003) comes from a Commons file record, which is not an A2 source. To pass, read PCA or another A2 source that says the houses are reconstructions, and confirm the photo date from the photographer's record."
     },
     {
       "n": 37,
-      "claim": "'But when, / exactly?' (headline); K21 Extended Data Fig. 3 with tags '55 OLDER DATES', 'GREY: THE VIKING AGE'",
-      "where": "on-screen: headline + tags + figure",
-      "verdict": "confirmed",
-      "source_checked": "doi:10.1038/s41586-021-03972-8 (full text /tmp/src14/kuitems.txt); public/img/solar-storm-vikings/legacy-dates-k21-edfig3.jpg (viewed, rows counted)",
-      "note": "Figure has 55 rows (TO-116 to Beta-292106); grey band spans ~793-1066; K21: 55 dates relate to the Norse occupation, Viking Age AD 793-1066."
+      "claim": "L'Anse aux Meadows / from orbit, 2021 (NASA ASTER image PIA24941, 3 Aug 2021)",
+      "where": "on-screen: site leader",
+      "verdict": "unverified",
+      "source_checked": "https://photojournal.jpl.nasa.gov/catalog/PIA24941 (blocked: proxy 403)",
+      "note": "I could not open the NASA catalogue page, so the image's date, its identity as L'Anse aux Meadows and the arrow position are not confirmed. The picture is not cited in SOURCES beyond the PIA number. To pass, open PIA24941, or a NASA science.nasa.gov page for it, and confirm the date and place."
     },
     {
       "n": 38,
-      "claim": "'Three pieces / of Viking wood' (headline); tag 'CUT WITH METAL TOOLS'; photos of 4A 59 E3-1, 4A 68 E2-2, 4A 68 J4-6",
-      "where": "on-screen: headline + tag + photos",
+      "claim": "Does this change how you see history? / 'So does knowing that change how you see history?'",
+      "where": "spoken + on-screen: closing card",
       "verdict": "confirmed",
-      "source_checked": "doi:10.1038/s41586-021-03972-8 (full text /tmp/src14/kuitems.txt) Extended Data Fig. 5; public/img/solar-storm-vikings/wood-*.jpg",
-      "note": "K21: three dated items, modified by metal tools; ED Fig. 5 photos (white X = sample location, 5 cm bars) match the crops."
-    },
-    {
-      "n": 39,
-      "claim": "Ring counter 993 -> 1021 as rings are counted outward; headline 'Find 993, / count to the bark'; tag 'BARK EDGE = YEAR CUT'",
-      "where": "on-screen: counter + headline + tag",
-      "verdict": "confirmed",
-      "source_checked": "doi:10.1038/s41586-021-03972-8 (full text /tmp/src14/kuitems.txt)",
-      "note": "K21: 993 anomaly in ring -28 (ring -29 = 992), waney edge ring 0 = 1021, i.e. 28 rings counted; waney/bark edge gives the felling year. Log illustrative."
-    },
-    {
-      "n": 40,
-      "claim": "'All three / cut in 1021' (headline); '1021' with 'all three trees'",
-      "where": "on-screen: headline + card",
-      "verdict": "confirmed",
-      "source_checked": "doi:10.1038/s41586-021-03972-8 (full text /tmp/src14/kuitems.txt)",
-      "note": "K21: optimal fit for the waney edge in all three cases is AD 1021, three different trees."
-    },
-    {
-      "n": 41,
-      "claim": "Timeline '1021 / VIKINGS IN NEWFOUNDLAND' to '1492 / COLUMBUS', '471 YEARS'",
-      "where": "on-screen: timeline",
-      "verdict": "unverified",
-      "source_checked": "doi:10.1038/s41586-021-03972-8 (full text /tmp/src14/kuitems.txt); /tmp/src14/mac-reads.txt",
-      "note": "1021 in Newfoundland confirmed (K21). '1492' and so '471 YEARS' not read from an A2 source in this pass (as claim 21)."
-    },
-    {
-      "n": 42,
-      "claim": "Handwritten 'the earliest exact year we know'; headline 'Before / Columbus'",
-      "where": "on-screen: label + headline",
-      "verdict": "confirmed",
-      "source_checked": "doi:10.1038/s41586-021-03972-8 (full text /tmp/src14/kuitems.txt)",
-      "note": "K21: 'only secure calendar date for the presence of Europeans across the Atlantic before the voyages of Columbus'; 'Transatlantic exploration took place centuries before the crossing of Columbus.'"
-    },
-    {
-      "n": 43,
-      "claim": "Closing card 'Did they get there even earlier?'",
-      "where": "on-screen: card",
-      "verdict": "confirmed",
-      "source_checked": "doi:10.1038/s41586-021-03972-8 (full text /tmp/src14/kuitems.txt)",
-      "note": "Question, not a claim; K21 leaves Norse activity beyond 1021 to future research."
-    },
-    {
-      "n": 44,
-      "claim": "Thumbnail 'A TREE RING REVEALS / A YEAR VIKINGS WERE IN AMERICA' with '10??'",
-      "where": "on-screen: thumbnail",
-      "verdict": "confirmed",
-      "source_checked": "doi:10.1038/s41586-021-03972-8 (full text /tmp/src14/kuitems.txt)",
-      "note": "K21: 993 tree-ring anomaly dates Norse presence in Newfoundland to 1021 ('10??' is consistent)."
+      "source_checked": "n/a",
+      "note": "This is an opinion question and makes no factual claim. It does not say the Norse were first in the Americas."
     }
   ]
 }

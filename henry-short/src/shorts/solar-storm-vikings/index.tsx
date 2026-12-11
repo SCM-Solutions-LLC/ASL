@@ -32,6 +32,8 @@ const F = {
   and: at("that", 0), // hook line 3, "That tree-ring mark ..."
   exact: at("exact", 0),
   vikingsHook: at("vikings", 0),
+  connQ: at("so", 0), // "So how are all three connected?"
+  startStorm: at("start"), // "Start with the storm."
   september: at("september"),
   carrington: at("carrington"),
   brilliant: at("brilliant"),
@@ -59,6 +61,8 @@ const F = {
   same: at("same", 0),
   most: at("most"),
   sun: at("sun", 0),
+  link1: at("that's", 0), // "That's the first link: the 993 ring works like a date stamp ..."
+  stamp1: at("date", 0),
   now: at("now"),
   around: at("around", 2), // "Around a thousand years ago" (0: "around the world", 1: "around the year 993")
   greenland: at("greenland"),
@@ -67,26 +71,30 @@ const F = {
   decades: at("decades"),
   older: at("older"),
   viking: at("viking"),
-  so1: at("so", 0),
-  three: at("three", 0),
+  so1: at("so", 1),
+  three: at("three", 1),
   metal: at("metal"),
   local: at("local"),
   each: at("each", 0),
-  jump2: at("jump", 1),
+  jump2: at("993", 3), // "they found the 993 date stamp"
   counted: at("counted"),
   bark: at("bark"),
   cut: at("cut", 1),
-  all: at("all", 0),
-  y1021: at("1021"),
-  thats: at("that's"),
+  all: at("all", 1),
+  y1021: at("1021", 0),
+  connect: at("so", 2), // "So that's how they connect."
+  noMark: at("1859", 2),
+  markDid: at("blast", 1),
+  dated: at("dated", 1),
+  thats: at("and", 5), // "And 1021 is the earliest exact year ..."
   earliest: at("earliest"),
   four: at("four"),
   columbus: at("columbus"),
-  ask: at("so", 1),
-  earlier: at("earlier"),
+  ask: at("so", 3),
+  history: at("history"),
   end: edit.duration,
 };
-const FOLLOW = F.earlier + 18; // the card comes up as the closing question ends; nothing is spoken over it
+const FOLLOW = F.history + 18; // the card comes up as the closing question ends; nothing is spoken over it
 
 const X = 8; // shot transition, frames
 
@@ -554,7 +562,7 @@ const Hemis: React.FC = () => {
 };
 
 // 13. From the Sun: the SDO flare again.
-const FromSun: React.FC = () => <Clip src="video/solar-storm-vikings/sdo-flare-2014-a.mp4" a={F.most - X} skip={170} focus={0.62} z0={1.15} z1={1.3} dur={F.now - F.most} />;
+const FromSun: React.FC = () => <Clip src="video/solar-storm-vikings/sdo-flare-2014-a.mp4" a={F.most - X} skip={170} focus={0.62} z0={1.15} z1={1.3} dur={F.link1 - F.most} />;
 
 // 14. The Vikings: a flight from the Norse settlements in Greenland to Newfoundland.
 const GREENLAND: [number, number] = [-45.5, 61.2]; // the Eastern Settlement area (Brattahlíð)
@@ -701,7 +709,7 @@ const All: React.FC = () => {
   const { W, H, v, fps } = useP();
   const t = (f - F.all) / fps;
   const logs: LogSpec[] = [-1.6, 0, 1.6].map((x, i) => ({ seed: `log-v${i}`, at: [x, 0, 0], scale: 0.75, rot: i + t * 0.04, glow: 1, count: 28, bark: ramp(f, F.all, F.all + 10) }));
-  const k = inOut(ramp(f, F.all - X, F.thats));
+  const k = inOut(ramp(f, F.all - X, F.connect));
   return (
     <>
       <WoodScene W={W} H={H} t={t} pos={mix3([0, 6.0, 5.0], [0, 6.6, 5.6], k)} look={[0, 0, 0.3]} fov={v ? 52 : 34} logs={logs} />
@@ -780,9 +788,89 @@ const Ask: React.FC = () => {
             boxShadow: "0 20px 60px rgba(0,0,0,0.5)",
           }}
         >
-          Did they get there even earlier?
+          Does this change how you see history?
         </div>
       ) : null}
+    </>
+  );
+};
+
+
+// The three stories side by side: the 1859 storm (SDO flare footage as stand-in), a tree ring, the
+// Viking site from orbit. Used for "So how are all three connected?" (with a "?" between them) and
+// again for the payoff "So that's how they connect" (arrows and one tag per card).
+const TRIO_LABELS = ["1859 STORM", "993 TREE RING", "THE VIKINGS"];
+const Trio: React.FC<{ a: number; focus?: number; arrows?: number; tags?: { from: number; text: string }[] }> = ({ a, focus, arrows, tags }) => {
+  const f = useCurrentFrame();
+  const { W, H, v, fps } = useP();
+  const cw = Math.round(v ? W * 0.74 : W * 0.27);
+  const ch = Math.round(v ? H * 0.205 : H * 0.42);
+  const gap = v ? H * 0.05 : W * 0.06;
+  const boxes = [0, 1, 2].map((i) => (v ? { x: (W - cw) / 2, y: H * 0.235 + i * (ch + gap) } : { x: (W - 3 * cw - 2 * gap) / 2 + i * (cw + gap), y: H * 0.33 }));
+  const t = (f - a) / fps;
+  const fk = focus === undefined ? 0 : inOut(ramp(f, focus - 4, focus + 10));
+  const card = (i: number, child: React.ReactNode) => {
+    const k = spring({ frame: f - (a + 4 + i * 7), fps, config: { damping: 16 } });
+    const dim = i === 0 ? 1 : 1 - 0.65 * fk;
+    const grow = i === 0 ? 1 + 0.06 * fk : 1;
+    const b = boxes[i];
+    const tag = tags?.[i];
+    return (
+      <div key={i} style={{ position: "absolute", left: b.x, top: b.y + (1 - k) * 60, width: cw, height: ch, opacity: Math.min(1, k * 1.3) * dim, scale: `${grow}`, borderRadius: 22, overflow: "hidden", background: "#000", boxShadow: "0 24px 70px rgba(0,0,0,0.65)", outline: i === 0 && fk > 0.5 ? `6px solid ${COLOR.highlight}` : "none" }}>
+        {child}
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: v ? "10px 0" : "8px 0", background: "rgba(0,0,0,0.62)", textAlign: "center", fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 44 : 30, color: COLOR.white, letterSpacing: "0.02em" }}>{TRIO_LABELS[i]}</div>
+        {tag && f >= tag.from ? (
+          <div style={{ position: "absolute", left: 0, right: 0, top: v ? 18 : 14, display: "flex", justifyContent: "center" }}>
+            <div style={{ background: COLOR.highlight, color: COLOR.ink, fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 46 : 32, padding: "4px 18px", opacity: ramp(f, tag.from, tag.from + 6), boxShadow: "0 10px 30px rgba(0,0,0,0.5)" }}>{tag.text}</div>
+          </div>
+        ) : null}
+      </div>
+    );
+  };
+  // links between the cards: dashed while asking, solid arrows once they connect
+  const links = [0, 1].map((i) => {
+    const p0 = v ? [W / 2, boxes[i].y + ch] : [boxes[i].x + cw, boxes[i].y + ch / 2];
+    const p1 = v ? [W / 2, boxes[i + 1].y] : [boxes[i + 1].x, boxes[i + 1].y + ch / 2];
+    return { p0, p1 };
+  });
+  const q = ramp(f, a + 18, a + 30);
+  return (
+    <AbsoluteFill style={{ background: "radial-gradient(ellipse at 50% 45%, #1d2430 0%, #07090d 75%)" }}>
+      {card(0, <Sequence from={a} layout="none"><OffthreadVideo muted src={staticFile("video/solar-storm-vikings/sdo-flare-2014-a.mp4")} trimBefore={30} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "27% 50%", scale: "1.25" }} /></Sequence>)}
+      {card(1, <WoodScene W={cw} H={ch} t={t} pos={[0.2, 2.6, 2.2]} look={[0, 0, 0.1]} fov={v ? 40 : 46} logs={[{ ...LOG_A, rot: 0.3 + t * 0.05, glow: 1 }]} />)}
+      {card(2, <Img src={staticFile(SITE)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: `${SITE_AT[0] * 100}% ${SITE_AT[1] * 100}%`, scale: "1.6", transformOrigin: `${SITE_AT[0] * 100}% ${SITE_AT[1] * 100}%` }} />)}
+      <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+        {links.map(({ p0, p1 }, i) => {
+          const d = arrows === undefined ? 0 : inOut(ramp(f, arrows + i * 10, arrows + i * 10 + 12));
+          const mx = (p0[0] + p1[0]) / 2,
+            my = (p0[1] + p1[1]) / 2;
+          return (
+            <g key={i}>
+              {arrows === undefined ? (
+                <text x={mx} y={my + (v ? 26 : 24)} fill={COLOR.highlight} fontFamily={CAPTION} fontWeight={900} fontSize={v ? 76 : 64} textAnchor="middle" opacity={q * (1 - fk)}>?</text>
+              ) : (
+                <line x1={p0[0]} y1={p0[1] + (v ? 6 : 0)} x2={p0[0] + (p1[0] - p0[0]) * d} y2={p0[1] + (p1[1] - p0[1]) * d - (v ? 6 : 0)} stroke={COLOR.highlight} strokeWidth={10} strokeLinecap="round" />
+              )}
+            </g>
+          );
+        })}
+      </svg>
+    </AbsoluteFill>
+  );
+};
+const Connected: React.FC = () => <Trio a={F.connQ - X} focus={F.startStorm} />;
+const Connect: React.FC = () => <Trio a={F.connect - X} arrows={F.noMark} tags={[{ from: F.noMark - 2, text: "NO CLEAR MARK" }, { from: F.markDid - 2, text: "THE MARK" }, { from: F.dated - 2, text: "DATED 1021" }]} />;
+
+// The first link: the 993 ring as a date stamp in old wood.
+const Stamp: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, v, fps } = useP();
+  const t = (f - F.link1) / fps;
+  const k = inOut(ramp(f, F.link1 - X, F.now));
+  return (
+    <>
+      <WoodScene W={W} H={H} t={t} pos={mix3([0.3, 3.0, 2.8], [0.08, 1.9, 1.4], k)} look={[0, 0, 0.15]} fov={v ? 48 : 34} logs={[{ ...LOG_B, rot: 1.4 + t * 0.05, glow: ramp(f, F.link1 + 4, F.stamp1) }]} />
+      <HighlightTag from={F.stamp1 - 2} x={W / 2} y={H * (v ? 0.8 : 0.85)} text="THE 993 DATE STAMP" />
     </>
   );
 };
@@ -794,7 +882,8 @@ const Ui: React.FC = () => (
     <Shot a={0} b={F.telegraph - X}><Flare /></Shot>
     <Shot a={F.telegraph - X} b={F.but - X}><TelegraphDesk a={F.telegraph - X} /></Shot>
     <Shot a={F.but - X} b={F.and - X}><TreesHook /></Shot>
-    <Shot a={F.and - X} b={F.september - X}><VikingTease /></Shot>
+    <Shot a={F.and - X} b={F.connQ - X}><VikingTease /></Shot>
+    <Shot a={F.connQ - X} b={F.september - X}><Connected /></Shot>
     <Shot a={F.september - X} b={F.less - X}><Carrington /></Shot>
     <Shot a={F.less - X} b={F.sparks - X}><Arrival /></Shot>
     <Shot a={F.sparks - X} b={F.auroras - X}><SparksShot /></Shot>
@@ -804,20 +893,24 @@ const Ui: React.FC = () => (
     <Shot a={F.lock - X} b={F.y2013 - X}><Lock /></Shot>
     <Shot a={F.y2013 - X} b={F.trees2 - X}><Jump /></Shot>
     <Shot a={F.trees2 - X} b={F.most - X}><Hemis /></Shot>
-    <Shot a={F.most - X} b={F.now - X}><FromSun /></Shot>
+    <Shot a={F.most - X} b={F.link1 - X}><FromSun /></Shot>
+    <Shot a={F.link1 - X} b={F.now - X}><Stamp /></Shot>
     <Shot a={F.now - X} b={F.lanse - X}><Voyage /></Shot>
     <Shot a={F.lanse - X} b={F.decades - X}><Site /></Shot>
     <Shot a={F.decades - X} b={F.so1 - X}><Spread /></Shot>
     <Shot a={F.so1 - X} b={F.each - X}><Wood /></Shot>
     <Shot a={F.each - X} b={F.all - X}><Count /></Shot>
-    <Shot a={F.all - X} b={F.thats - X}><All /></Shot>
+    <Shot a={F.all - X} b={F.connect - X}><All /></Shot>
+    <Shot a={F.connect - X} b={F.thats - X}><Connect /></Shot>
     <Shot a={F.thats - X} b={F.ask - X}><Gap /></Shot>
     <Shot a={F.ask - X} b={F.end + 30}><Ask /></Shot>
 
     <FollowCard from={FOLLOW} />
     <HeadlineBox line1="1859: a storm" line2="from the Sun" from={0} to={F.but - X} />
     <HeadlineBox line1="993: an even" line2="bigger blast" from={F.but - X} to={F.and - X} />
-    <HeadlineBox line1="An exact year" line2="Vikings were here" from={F.and - X} to={F.september - X} />
+    <HeadlineBox line1="An exact year" line2="Vikings were here" from={F.and - X} to={F.connQ - X} />
+    <HeadlineBox line1="How are these" line2="connected?" from={F.connQ - X} to={F.startStorm - X} />
+    <HeadlineBox line1="First:" line2="the storm" from={F.startStorm - X} to={F.september - X} />
     <HeadlineBox line1="1 Sept 1859" line2="a flash on the Sun" from={F.september - X} to={F.less - X} />
     <HeadlineBox line1="The storm" line2="hits Earth" from={F.less - X} to={F.auroras - X} />
     <HeadlineBox line1="Auroras" line2="far to the south" from={F.auroras - X} to={F.yet - X} />
@@ -825,12 +918,14 @@ const Ui: React.FC = () => (
     <HeadlineBox line1="What trees" line2="do record" from={F.takes - X} to={F.y2013 - X} />
     <HeadlineBox line1="2013: a jump" line2="around 993" from={F.y2013 - X} to={F.trees2 - X} />
     <HeadlineBox line1="Around the" line2="whole world" from={F.trees2 - X} to={F.most - X} />
-    <HeadlineBox line1="Most likely" line2="from the Sun" from={F.most - X} to={F.now - X} />
+    <HeadlineBox line1="Most likely" line2="from the Sun" from={F.most - X} to={F.link1 - X} />
+    <HeadlineBox line1="Link 1:" line2="a date stamp" from={F.link1 - X} to={F.now - X} />
     <HeadlineBox line1="Norse sailors" line2="from Greenland" from={F.now - X} to={F.decades - X} />
     <HeadlineBox line1="But when," line2="exactly?" from={F.decades - X} to={F.so1 - X} />
     <HeadlineBox line1="Three pieces" line2="of Viking wood" from={F.so1 - X} to={F.each - X} />
     <HeadlineBox line1="Find 993," line2="count to the bark" from={F.each - X} to={F.all - X} />
-    <HeadlineBox line1="All three" line2="cut in 1021" from={F.all - X} to={F.thats - X} />
+    <HeadlineBox line1="All three" line2="cut in 1021" from={F.all - X} to={F.connect - X} />
+    <HeadlineBox line1="How they" line2="connect" from={F.connect - X} to={F.thats - X} />
     <HeadlineBox line1="Before" line2="Columbus" from={F.thats - X} to={F.ask - X} />
   </AbsoluteFill>
 );
@@ -853,7 +948,10 @@ export const solarStormVikings: Short = {
     { at: F.burst, name: "rumble", volume: 0.26 },
     { at: F.y993, name: "pop", volume: 0.2 },
     { at: F.greenland, name: "whoosh", volume: 0.18 },
+    { at: F.connQ, name: "pop", volume: 0.16 },
+    { at: F.stamp1, name: "pop", volume: 0.18 },
     { at: F.y1021, name: "thud", volume: 0.26 },
+    { at: F.connect, name: "whoosh", volume: 0.16 },
     { at: F.ask, name: "pop", volume: 0.2 },
   ],
 };
