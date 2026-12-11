@@ -587,5 +587,11 @@
     "licence": "public-domain",
     "ship": true,
     "note": "Sandy Island carousel. Cropped to 4:5 around the raft, brightness +8%. Slide 7."
+  },
+  "public/data/sandy-island-seafloor.json": {
+    "source": "Own work: depth grid sampled by tools/sandy_island_maps.py (heightfield) from the GEBCO 2026 Grid (GEBCO Compilation Group, doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa; public domain), read as Terrain-RGB tiles (zoom 10) from huggingface.co/datasets/markmclaren/global-bathymetry-pmtiles (CC0). 161 x 161 depths in metres over 159.74-160.12°E, 18.97-19.31°S (about 40 x 38 km; depths 1,461-2,786 m). File SHA-1 db05d136c86a879e2d44e2b2c7af43e1784de925.",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Sandy Island carousel, 3D seafloor block on slides 1 and 5 (src/carousel/sandy-island-3d.tsx). Drawn with heights x6 (seabed and tower alike); the crop leaves out a seamount to the south whose shallowest cell (-123 m) looks like an artefact."
   }
 }

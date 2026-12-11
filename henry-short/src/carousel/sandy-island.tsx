@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
 import { COLOR } from "../brand/tokens";
 import { CAPTION, MARKER, SERIF } from "../fonts";
+import { Diorama, ISLAND_WORLD, TOWER_TOP_WORLD, project } from "./sandy-island-3d";
 
 // "The island on the map that was never there" (Sandy Island): a 7-slide carousel for Sat 2026-12-19
 // (Instagram, TikTok photo post, Facebook; square copies for a YouTube Community post). 1080x1350 stills,
@@ -165,32 +166,71 @@ const Leader: React.FC<{ at: [number, number]; to: [number, number]; text: strin
 
 const MAP_CREDIT = "Seafloor: GEBCO grid (public domain) · land: Natural Earth";
 
-// 1. Hook: the island as the maps drew it. What the ship found is held back.
-const S1: React.FC = () => (
-  <Frame n={1}>
-    <Photo src="spot.jpg" />
-    <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
-      <path d={islandPath()} fill="#050505" stroke="rgba(255,255,255,0.25)" strokeWidth={2} />
-    </svg>
-    <div
-      style={{
-        position: "absolute",
-        left: ISLE.x + 52,
-        top: ISLE.y - 24,
-        fontFamily: CAPTION,
-        fontWeight: 700,
-        fontSize: 40,
-        color: COLOR.white,
-        textShadow: "0 1px 4px rgba(0,0,0,0.9)",
-      }}
-    >
-      Sandy Island
-    </div>
-    <Headline a="This 'island' was on Google Earth." b="Then a ship sailed past the spot." size={64} />
-    <Swipe />
-    <Small left={360} text="Island outline approximate (25 × 5 km, as reported) · seafloor: GEBCO grid" />
-  </Frame>
+// A yellow tag naming a panel ("ON THE MAP" / "IN REAL LIFE").
+const Tag: React.FC<{ text: string; x: number; y: number; tone?: "yellow" | "white" }> = ({ text, x, y, tone = "yellow" }) => (
+  <div
+    style={{
+      position: "absolute",
+      left: x,
+      top: y,
+      background: tone === "yellow" ? COLOR.highlight : COLOR.white,
+      color: COLOR.ink,
+      padding: "8px 18px",
+      fontFamily: CAPTION,
+      fontWeight: 900,
+      fontSize: 38,
+      letterSpacing: "0.03em",
+    }}
+  >
+    {text}
+  </div>
 );
+
+// 1. Hook: the same spot twice, as the maps drew it and as it really is. Why it was on the maps is held back.
+const A_TOP = 300;
+const A_H = 440;
+const B_TOP = A_TOP + A_H + 12;
+const B_H = H - B_TOP;
+const S1_CAM: [number, number, number] = [34, 21, 43];
+const S1_LOOK: [number, number, number] = [0, -7, 3];
+const S1_FOV = 36;
+const S1: React.FC = () => {
+  const [ox, oy] = project(ISLAND_WORLD, S1_CAM, S1_LOOK, S1_FOV, W, B_H);
+  const shift = A_H / 2 - ISLE.y; // centre the island in the top panel
+  return (
+    <Frame n={1}>
+      <div style={{ position: "absolute", left: 0, top: A_TOP, width: W, height: A_H, overflow: "hidden" }}>
+        <div style={{ position: "absolute", left: 0, top: shift, width: W, height: H }}>
+          <Img src={staticFile("img/sandy-island/spot.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+          <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+            <path d={islandPath()} fill="#050505" stroke="rgba(255,255,255,0.4)" strokeWidth={2} />
+          </svg>
+          <div style={{ position: "absolute", left: ISLE.x + 52, top: ISLE.y - 28, fontFamily: CAPTION, fontWeight: 900, fontSize: 44, color: COLOR.white, textShadow: "0 2px 8px rgba(0,0,0,0.9)" }}>
+            Sandy Island
+          </div>
+        </div>
+        <Tag text="ON THE MAP" x={40} y={24} />
+      </div>
+      <div style={{ position: "absolute", left: 0, top: B_TOP, width: W, height: B_H, overflow: "hidden", background: "radial-gradient(circle at 50% 40%, #22324d, #0b0f18 75%)" }}>
+        <Diorama width={W} height={B_H} cam={S1_CAM} look={S1_LOOK} fov={S1_FOV} isle="ghost" />
+        <svg width={W} height={B_H} style={{ position: "absolute", inset: 0 }}>
+          <line x1={ox + 40} y1={oy - 10} x2={ox + 150} y2={oy - 80} stroke={COLOR.white} strokeWidth={4} />
+        </svg>
+        <div style={{ position: "absolute", left: ox + 160, top: oy - 122, fontFamily: CAPTION, fontWeight: 900, fontSize: 36, lineHeight: 1.1, color: COLOR.white, textShadow: `0 2px 10px ${COLOR.labelShadow}` }}>
+          SAME SPOT:
+          <br />
+          <span style={{ color: COLOR.highlight }}>open ocean</span>
+        </div>
+        <Tag text="IN REAL LIFE" x={40} y={24} tone="white" />
+        <AbsoluteFill style={{ background: "linear-gradient(transparent 62%, rgba(0,0,0,0.85))" }} />
+      </div>
+      <Headline a="This island was on Google Earth." b="It doesn't exist." y={48} size={58} />
+      <Body text="So how did it stay on maps for *100+ years?*" bottom={104} size={44} />
+      <Swipe />
+      <Small left={420} text="Outline approximate · seafloor: GEBCO" />
+    </Frame>
+  );
+};
 
 // 2. Where it was.
 const S2: React.FC = () => (
@@ -201,8 +241,8 @@ const S2: React.FC = () => (
     <div style={{ position: "absolute", left: 40, top: 860, fontFamily: CAPTION, fontWeight: 900, fontSize: 40, letterSpacing: "0.02em", color: COLOR.white, textShadow: `0 2px 10px ${COLOR.labelShadow}` }}>
       AUSTRALIA
     </div>
-    <Headline a="25 km long, out" b="in the Coral Sea." />
-    <Body text="It sat about *500 km* northwest of New Caledonia, in the data sets scientists use to map the planet. Google Earth showed it too." bottom={110} size={40} />
+    <Headline a="25 km long, out" b="in the Coral Sea." size={74} />
+    <Body text="About 500 km from New Caledonia. Scientists' world maps showed it. So did *Google Earth*." bottom={110} size={46} />
     <Small text={MAP_CREDIT} />
   </Frame>
 );
@@ -218,7 +258,7 @@ const S3: React.FC = () => (
       Sandy I. <span style={{ fontStyle: "normal", fontSize: 34 }}>(E.D.)</span>
     </div>
     <Headline a="It began with" b="a whaling ship." />
-    <Body text="In 1876 the whaler Velocity reportedly sighted an island here. A British chart drew it in 1908. Later charts marked it E.D.: *existence doubtful*." bottom={110} size={40} />
+    <Body text="1876: a whaling ship reports an island here. 1908: a British chart draws it. Later charts add *existence doubtful*." bottom={110} size={46} />
     <Small text="Map in old-chart colours · seafloor: GEBCO · land: Natural Earth" />
   </Frame>
 );
@@ -228,98 +268,71 @@ const S4: React.FC = () => (
   <Frame n={4}>
     <Photo src="spot.jpg" />
     <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
-      <path d={islandPath()} fill="none" stroke={COLOR.white} strokeWidth={5} strokeDasharray="16 12" style={{ filter: "drop-shadow(0 1px 3px rgba(0,0,0,0.7))" }} />
+      <path d={islandPath()} fill="none" stroke={COLOR.white} strokeWidth={7} strokeDasharray="18 12" style={{ filter: "drop-shadow(0 1px 3px rgba(0,0,0,0.7))" }} />
     </svg>
-    <Leader at={[ISLE.x - 26, ISLE.y - 70]} to={[500, 450]} text="WHERE MAPS DREW IT" dot={false} align="right" />
+    <Leader at={[ISLE.x - 26, ISLE.y - 70]} to={[500, 450]} text="WHERE MAPS DREW IT" sub="nothing but water" dot={false} align="right" />
     <Headline a="October 2012:" b="nothing there." />
-    <Body text="The research ship Southern Surveyor passed about 5 km south of it. The crew looked out where the island should be: *open ocean*." bottom={110} size={40} />
+    <Body text="A research ship passed 5 km away. The crew looked where the island should be: *open ocean*." bottom={110} size={46} />
     <Small text="Seafloor: GEBCO grid (public domain)" />
   </Frame>
 );
 
-// 5. How deep: a simplified cross-section, depths to scale (0.5 px per metre).
-const SURF = 370;
-const PXM = 0.5;
-const SEABED = SURF + 1400 * PXM;
+// 5. How deep: the real seafloor under the spot (GEBCO, 3D, heights x6 for seabed and tower alike), with the
+// Burj Khalifa (828 m) standing on it under the outline.
+const S5_CAM: [number, number, number] = [44, 10, 62];
+const S5_LOOK: [number, number, number] = [0, -9, 2];
+const S5_FOV = 30;
 const S5: React.FC = () => {
-  const bx = 640; // Burj Khalifa centre
-  const top = SEABED - 828 * PXM;
-  const burj = `M ${bx - 46} ${SEABED} L ${bx - 40} ${top + 300} L ${bx - 28} ${top + 300} L ${bx - 24} ${top + 170} L ${bx - 14} ${top + 170} L ${bx - 10} ${top + 70} L ${bx - 3} ${top + 70} L ${bx} ${top} L ${bx + 3} ${top + 70} L ${bx + 10} ${top + 70} L ${bx + 14} ${top + 170} L ${bx + 24} ${top + 170} L ${bx + 28} ${top + 300} L ${bx + 40} ${top + 300} L ${bx + 46} ${SEABED} Z`;
-  const ticks = [0, 500, 1000, 1400];
+  const [ox, oy] = project(ISLAND_WORLD, S5_CAM, S5_LOOK, S5_FOV, W, H);
+  const [tx, ty] = project(TOWER_TOP_WORLD, S5_CAM, S5_LOOK, S5_FOV, W, H);
   return (
     <Frame n={5} bg={COLOR.night}>
-      <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
-        <defs>
-          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#2a74a8" />
-            <stop offset="1" stopColor="#0b2747" />
-          </linearGradient>
-        </defs>
-        <rect x={0} y={SURF} width={W} height={SEABED - SURF + 40} fill="url(#sea)" />
-        <path d={`M 0 ${SEABED + 8} Q 200 ${SEABED - 14} 420 ${SEABED + 2} T 820 ${SEABED - 6} T ${W} ${SEABED + 6} L ${W} ${H} L 0 ${H} Z`} fill="#3a2a22" />
-        <line x1={0} y1={SURF} x2={W} y2={SURF} stroke={COLOR.white} strokeWidth={3} />
-        {/* the island as drawn, on the surface, crossed out */}
-        <rect x={250} y={SURF - 18} width={260} height={18} fill="#050505" stroke="rgba(255,255,255,0.4)" />
-        <line x1={240} y1={SURF - 34} x2={520} y2={SURF + 16} stroke={COLOR.red} strokeWidth={7} />
-        <path d={burj} fill="#c9d3dc" opacity={0.92} />
-        {ticks.map((t) => (
-          <g key={t}>
-            <line x1={W - 120} y1={SURF + t * PXM} x2={W - 90} y2={SURF + t * PXM} stroke={COLOR.white} strokeWidth={3} />
-            <text x={W - 130} y={SURF + t * PXM + (t === 0 ? 40 : 11)} textAnchor="end" fill={COLOR.white} fontFamily={CAPTION} fontWeight={900} fontSize={30}>
-              {t === 0 ? "0 m" : `${t.toLocaleString("en-US")} m`}
-            </text>
-          </g>
-        ))}
-        <line x1={W - 90} y1={SURF} x2={W - 90} y2={SEABED} stroke={COLOR.white} strokeWidth={3} />
-      </svg>
-      <div style={{ position: "absolute", left: 250, top: SURF - 80, fontFamily: MARKER, fontSize: 32, color: COLOR.white }}>the island on the maps</div>
-      <div style={{ position: "absolute", left: bx + 60, top: top + 10, fontFamily: CAPTION, fontWeight: 900, fontSize: 32, lineHeight: 1.1, color: COLOR.white, textShadow: `0 1px 6px ${COLOR.labelShadow}` }}>
-        Burj Khalifa
-        <br />
-        <span style={{ fontSize: 28, opacity: 0.9 }}>828 m</span>
-      </div>
-      <Headline a="Under the 'island':" b="1,400 m of water." size={70} />
-      <Body text="Depths measured there are more than 1,400 m. Sink the Burj Khalifa on the spot and its tip would still be over *550 m* underwater." bottom={50} size={36} />
+      <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 50%, #22324d, #0b0f18 75%)" }} />
+      <Diorama width={W} height={H} cam={S5_CAM} look={S5_LOOK} fov={S5_FOV} isle="ghost" tower />
+      <AbsoluteFill style={{ background: "linear-gradient(transparent 72%, rgba(0,0,0,0.85) 90%)" }} />
+      <Leader at={[ox - 60, oy]} to={[ox - 200, oy - 90]} text="THE 'ISLAND'" sub="on the old maps" align="right" dot={false} />
+      <Leader at={[tx, ty - 6]} to={[tx + 120, ty - 90]} text="BURJ KHALIFA" sub="828 m tall" />
+      <Headline a="Under the 'island':" b="over 1,400 m of water." size={66} />
+      <Body text="Sink the Burj Khalifa here and its tip would still be over *550 m* underwater." bottom={110} size={46} />
+      <Small text="Real seafloor depths: GEBCO grid" />
     </Frame>
   );
 };
 
 // 6. The twist: sea charts had dropped it long before; the digital world map had not.
-const Box: React.FC<{ x: number; y: number; w: number; title: string; sub: string; tone: "plain" | "good" | "bad" }> = ({ x, y, w, title, sub, tone }) => (
+const Verdict: React.FC<{ y: number; title: string; sub: string; good: boolean }> = ({ y, title, sub, good }) => (
   <div
     style={{
       position: "absolute",
-      left: x,
+      left: 56,
+      right: 56,
       top: y,
-      width: w,
-      boxSizing: "border-box",
-      padding: "18px 22px",
-      background: tone === "good" ? "#1f4d36" : tone === "bad" ? "#5a1f17" : "#1d2738",
-      border: `3px solid ${tone === "good" ? "#5fd08f" : tone === "bad" ? COLOR.red : "rgba(255,255,255,0.5)"}`,
+      display: "flex",
+      alignItems: "center",
+      gap: 28,
+      padding: "26px 32px",
+      background: good ? "rgba(31,77,54,0.92)" : "rgba(90,31,23,0.92)",
+      border: `4px solid ${good ? "#5fd08f" : COLOR.red}`,
       fontFamily: CAPTION,
       color: COLOR.white,
     }}
   >
-    <div style={{ fontWeight: 900, fontSize: 32, lineHeight: 1.12 }}>{title}</div>
-    <div style={{ fontWeight: 600, fontSize: 26, lineHeight: 1.2, marginTop: 6, opacity: 0.92 }}>{sub}</div>
+    <div style={{ fontSize: 96, fontWeight: 900, lineHeight: 1, width: 90, textAlign: "center", color: good ? "#5fd08f" : COLOR.red }}>{good ? "✓" : "✗"}</div>
+    <div>
+      <div style={{ fontWeight: 900, fontSize: 50, lineHeight: 1.05 }}>{title}</div>
+      <div style={{ fontWeight: 700, fontSize: 36, lineHeight: 1.15, marginTop: 6 }}>{sub}</div>
+    </div>
   </div>
 );
 
 const S6: React.FC = () => (
-  <Frame n={6} bg={COLOR.night}>
-    <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
-      <g stroke={COLOR.highlight} strokeWidth={6} fill="none" strokeLinecap="round">
-        <path d="M 540 478 L 540 510 L 290 510 L 290 552 M 274 538 L 290 554 L 306 538" />
-        <path d="M 540 510 L 790 510 L 790 552 M 774 538 L 790 554 L 806 538" />
-        <path d="M 790 712 L 790 752 M 774 738 L 790 754 L 806 738" />
-      </g>
-    </svg>
-    <Box x={300} y={368} w={480} title="1908: a sea chart draws it" sub="from the 1876 sighting" tone="plain" />
-    <Box x={60} y={560} w={460} title="Sea charts" sub="France removed it in 1974, Australia in 1985" tone="good" />
-    <Box x={560} y={560} w={460} title="Digital world coastline" sub="made by digitising old paper charts: it stayed" tone="bad" />
-    <Box x={560} y={760} w={460} title="Copied into" sub="seafloor maps and satellite data sets" tone="bad" />
+  <Frame n={6}>
+    <Photo src="chart.jpg" dim={0.55} />
+    <Verdict y={400} good title="SEA CHARTS" sub="Deleted it: France 1974, Australia 1985" />
+    <Verdict y={640} good={false} title="DIGITAL MAPS" sub="Still had it in 2012" />
     <Headline a="Sailors already knew." b="Computers didn't." size={70} />
-    <Body text="Sea charts had dropped it decades earlier. But one error in a digital coastline spread into the data built on it. After 2012 they were *corrected*." bottom={60} size={36} />
+    <Body text="An old chart error was copied into a *digital coastline*, then spread into the data built on it." bottom={110} size={44} />
+    <Small text="Background: map in old-chart colours · GEBCO · Natural Earth" />
   </Frame>
 );
 
@@ -329,7 +342,7 @@ const S7: React.FC = () => (
     <Photo src="pumice-raft.jpg" dim={0.25} />
     <Leader at={[530, 656]} to={[640, 560]} text="PUMICE RAFT" sub="Havre volcano, 2012" />
     <Headline a="So what did" b="the whalers see?" />
-    <Body text="Maybe a navigation mistake. Or, one idea goes, a raft of floating volcanic rock like this one. Pumice from a 2001 eruption near Tonga drifted within *20 km* of the spot." bottom={420} size={36} />
+    <Body text="Maybe a navigation mistake. Or maybe *floating volcanic rock*, like this pumice raft." bottom={420} size={46} />
     <div
       style={{
         position: "absolute",

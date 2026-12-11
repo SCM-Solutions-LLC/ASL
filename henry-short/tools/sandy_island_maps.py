@@ -90,3 +90,25 @@ if __name__ == "__main__":
     p.save(OUT + "pumice-raft.jpg", quality=90)
     s = W / w
     print("pumice-raft.jpg", box, "raft at", [round((850 - box[0]) * s), round((880 - box[1]) * s)])
+
+
+def heightfield(out_json, lo0=159.74, lo1=160.12, la0=-18.97, la1=-19.31, n=161):
+    """GEBCO depths on a regular lon/lat grid for the 3D diorama (src/carousel/sandy-island-3d.tsx)."""
+    E, x0, y0, nt = stitch(10, lo0, lo1, la0, la1)
+    meta = {"n": nt, "x0": x0, "y0": y0}
+    los = np.linspace(lo0, lo1, n)
+    las = np.linspace(la0, la1, n)
+    g = []
+    for la in las:
+        row = []
+        for lo in los:
+            x, y = proj(meta, lo, la)
+            row.append(int(round(float(E[int(y), int(x)]))))
+        g.append(row)
+    km_x = (lo1 - lo0) * 111.32 * math.cos(math.radians((la0 + la1) / 2))
+    km_z = (la0 - la1) * 110.57
+    json.dump({"source": "GEBCO 2026 Grid (public domain), sampled by tools/sandy_island_maps.py", "lon": [lo0, lo1], "lat": [la0, la1],
+               "km": [round(km_x, 2), round(km_z, 2)], "island": {"lon": SANDY[0], "lat": SANDY[1], "km": [5, 25]}, "depth_m": g},
+              open(out_json, "w"), separators=(",", ":"))
+    a = np.array(g)
+    print("heightfield", out_json, a.shape, a.min(), a.max(), "km", km_x, km_z)
