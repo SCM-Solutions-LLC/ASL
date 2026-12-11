@@ -1,0 +1,600 @@
+import React from "react";
+import { AbsoluteFill, Easing, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { COLOR } from "../../brand/tokens";
+import { FollowCard, HeadlineBox, HighlightTag, Leader, SmallPrint } from "../../brand/ui";
+import { makeEdit } from "../../edit";
+import { CAPTION, MARKER } from "../../fonts";
+import alignment from "../../generated/geminids.alignment.json";
+import { ramp, ease } from "../altar-stone/shots";
+import type { Short } from "../types";
+import { AU, CROSS_E, COMET_CROSS, EARTH_CROSS, RockScene, SpaceScene, eccentric, phaethonAt, planetAt, toScreen, type V3 } from "./three";
+
+// Geminids 2026: the meteor shower nobody can fully explain. The idea (B3) is a cold case told
+// forwards: the shower you can watch this weekend, the suspect found in 1983 (an asteroid, not a
+// comet), the theory that the Sun's heat cracks it, the 2023 twist (its "dust" tail is sodium gas),
+// the Parker Solar Probe trail that holds far too much dust, and the open verdict.
+// Real pictures carry the proof beats (NASA's all-sky Geminid composite, comet NEOWISE, Arecibo's
+// radar images of Phaethon, Parker's WISPR trail); 3D carries what no camera can show (the orbit
+// past Mercury, the hot rock, the tail turning to sodium, a breakup). The night sky scenes are
+// drawn: the meteors are an illustration of a shower radiating from Gemini, not a recording.
+//
+// VO: Qwen3-TTS channel voice (`npm run tts:qwen -- geminids`), script/geminids.txt, fact-checked in
+// factcheck/geminids.json. No burned-in captions (E5). No on-screen "3D illustration" labels (A6).
+const edit = makeEdit({ alignment, outro: 110 });
+const at = edit.at;
+
+const F = {
+  start: 0,
+  nobody: at("nobody", 0),
+  under: at("under"),
+  hundred: at("hundred"),
+  yet: at("yet"),
+  c1800: at("mid1800s"),
+  most: at("most"),
+  comets: at("comets"),
+  when: at("when", 0),
+  shooting: at("shooting"),
+  y1983: at("1983"),
+  rock: at("rock", 0),
+  matched: at("matched"),
+  wasnt: at("wasn't"),
+  small: at("small"),
+  five: at("five"),
+  named: at("named"),
+  myth: at("myth"),
+  chariot: at("chariot"),
+  lives: at("lives"),
+  every: at("every"),
+  dives: at("dives"),
+  mercury: at("mercury's"),
+  surface: at("surface"),
+  seven: at("seven"),
+  suspected: at("suspected"),
+  cracking: at("cracking", 0),
+  shedding: at("shedding"),
+  spacecraft: at("spacecraft", 0),
+  tail: at("tail", 0),
+  y2023: at("2023"),
+  sodium: at("sodium"),
+  parker: at("parker"),
+  photographed: at("photographed"),
+  far: at("far"),
+  where: at("where"),
+  some: at("some"),
+  breakup: at("breakup"),
+  thousand: at("six"),
+  night: at("night"),
+  look: at("look", 1),
+  broke: at("broke"),
+  knows: at("knows"),
+  japanese: at("japanese"),
+  destiny: at("destiny"),
+  closer: at("closer"),
+  until: at("until", 0),
+  thirteenth: at("thirteenth"),
+  ten2: at("ten", 1),
+  thin: at("thin"),
+  dawn: at("dawn"),
+  ask: at("so", 2),
+  dead: at("dead"),
+  apart: at("apart"),
+  end: edit.duration,
+};
+const FOLLOW = F.apart + 14; // the card comes up as the closing question ends; nothing is spoken over it
+
+const X = 8; // shot transition, frames
+
+const useP = () => {
+  const { width: W, height: H, fps } = useVideoConfig();
+  return { W, H, v: H > W, fps };
+};
+const inOut = (t: number) => Easing.inOut(Easing.cubic)(Math.max(0, Math.min(1, t)));
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+const mix3 = (a: V3, b: V3, k: number): V3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+
+// A shot settles in from a slight zoom and keeps pushing as the next one comes over it.
+const Shot: React.FC<{ a: number; b: number; children: React.ReactNode }> = ({ a, b, children }) => {
+  const f = useCurrentFrame();
+  if (f < a || f > b + X) return null;
+  const i = a <= 0 ? 1 : ease(ramp(f, a, a + X));
+  const o = ease(ramp(f, b, b + X));
+  const s = (1.06 - 0.06 * i) * (1 + 0.08 * o);
+  return <AbsoluteFill style={{ opacity: i * (1 - o), scale: `${s}` }}>{children}</AbsoluteFill>;
+};
+
+// Credits: bottom left in 9:16 (above the platforms' own caption area), the brand spot in 16:9.
+// Owner, 2026-12-08 (Maya review): no on-screen credit lines, they cut into the picture; every
+// credit goes in the captions/description instead. Kept as a no-op so the credit text stays next
+// to each picture in the code for the upload kit.
+const Fine: React.FC<{ text: string }> = ({ text }) => {
+  const { v } = useP();
+  if (text) return null;
+  if (!v) return <SmallPrint text={text} />;
+  return <div style={{ position: "absolute", left: 56, right: 200, bottom: 330, fontFamily: MARKER, fontSize: 30, lineHeight: 1.15, color: COLOR.white, opacity: 0.9, textShadow: `0 1px 6px ${COLOR.labelShadow}, 0 0 2px ${COLOR.labelShadow}` }}>{text}</div>;
+};
+
+const Vignette: React.FC<{ k?: number }> = ({ k = 0.7 }) => <AbsoluteFill style={{ background: `radial-gradient(ellipse 75% 60% at 50% 48%, transparent 45%, rgba(0,0,0,${k}) 100%)` }} />;
+
+// A real photograph, full frame in 9:16 with a slow push and drift; in 16:9 a large print over a
+// blurred copy of itself.
+const Photo: React.FC<{ src: string; aspect: number; a: number; b: number; z0?: number; z1?: number; x0?: number; x1?: number; y0?: number; y1?: number; filter?: string; fit?: "cover" | "contain" }> = ({
+  src,
+  aspect,
+  a,
+  b,
+  z0 = 1,
+  z1 = 1.14,
+  x0 = 0.5,
+  x1 = 0.5,
+  y0 = 0.5,
+  y1 = 0.5,
+  filter = "contrast(1.08) brightness(1.08)",
+  fit = "cover",
+}) => {
+  const f = useCurrentFrame();
+  const { W, H, v } = useP();
+  const t = inOut(ramp(f, a, b));
+  const z = z0 + (z1 - z0) * t;
+  const w = v ? W : W * 0.66;
+  const h = v ? H : w / aspect;
+  return (
+    <AbsoluteFill style={{ background: "#05070d" }}>
+      <Img src={staticFile(src)} style={{ position: "absolute", inset: -60, width: W + 120, height: H + 120, objectFit: "cover", filter: `${filter} blur(34px) brightness(0.45)` }} />
+      <div style={{ position: "absolute", left: (W - w) / 2, top: (H - h) / 2, width: w, height: h, overflow: "hidden", boxShadow: v ? undefined : "0 30px 90px rgba(0,0,0,0.6)" }}>
+        <Img
+          src={staticFile(src)}
+          style={{ width: "100%", height: "100%", objectFit: fit, objectPosition: `${(x0 + (x1 - x0) * t) * 100}% ${(y0 + (y1 - y0) * t) * 100}%`, filter, scale: `${z}` }}
+        />
+      </div>
+      <Vignette k={0.45} />
+    </AbsoluteFill>
+  );
+};
+
+// ---------------------------------------------------------------- the night sky (drawn)
+
+// Stars in three depths (parallax), a faint Milky Way band, hills in silhouette, and meteors that
+// radiate from one point in Gemini. Meteors are drawn: an illustration of a shower, not a record.
+const STARS = Array.from({ length: 260 }, (_, i) => ({
+  x: random(`gs-x-${i}`),
+  y: random(`gs-y-${i}`) * 0.85,
+  r: 0.8 + 2.2 * Math.pow(random(`gs-r-${i}`), 4),
+  o: 0.35 + 0.65 * random(`gs-o-${i}`),
+  d: 0.3 + random(`gs-d-${i}`),
+  ph: random(`gs-p-${i}`) * 6.28,
+}));
+// A shower: one meteor every 1/rate seconds, each a streak away from the radiant.
+const meteorList = (seed: string, rate: number, seconds: number) =>
+  Array.from({ length: Math.ceil(rate * seconds) }, (_, i) => ({
+    t0: rate >= 3 && i < 5 ? 0.03 + i * 0.32 : (i + random(`${seed}-t-${i}`) * 0.8) / rate,
+    ang: random(`${seed}-a-${i}`) * Math.PI * 2,
+    d0: 0.04 + 0.22 * random(`${seed}-d-${i}`),
+    len: 0.1 + 0.14 * random(`${seed}-l-${i}`),
+    dur: 0.5 + 0.6 * random(`${seed}-u-${i}`),
+    b: 0.6 + 0.4 * random(`${seed}-b-${i}`),
+  }));
+
+const Sky: React.FC<{ a: number; rate: number; seed: string; pan?: [number, number]; moon?: number; radiantLabel?: number }> = ({ a, rate, seed, pan = [0, 0], moon = -1, radiantLabel = -1 }) => {
+  const f = useCurrentFrame();
+  const { W, H, fps, v } = useP();
+  const sec = (f - a) / fps;
+  const meteors = React.useMemo(() => meteorList(seed, rate, 40), [seed, rate]);
+  const px = pan[0] * sec;
+  const py = pan[1] * sec;
+  const R: [number, number] = [W * 0.62 + px * 0.6, H * (v ? 0.27 : 0.25) + py * 0.6];
+  const diag = Math.hypot(W, H);
+  const hill = (k: number, amp: number, base: number, shift: number) => {
+    const pts = Array.from({ length: 161 }, (_, i) => {
+      const u = i / 160;
+      const x = u * (W + 400) - 200 + shift;
+      const y = H * base - amp * (0.55 + 0.3 * Math.sin(u * 7 * k + k) + 0.12 * Math.sin(u * 23 * k + 2 * k) + 0.04 * Math.sin(u * 71 + k * 5));
+      return `${x},${y}`;
+    });
+    return `M-400,${H + 10} L${pts.join(" L")} L${W + 400},${H + 10} Z`;
+  };
+  const moonT = moon >= 0 ? (f - moon) / fps : 0;
+  return (
+    <AbsoluteFill style={{ background: "linear-gradient(to bottom, #04060f 0%, #0b1330 52%, #1b2a4f 78%, #2c3b5d 100%)" }}>
+      <AbsoluteFill style={{ background: "linear-gradient(120deg, transparent 30%, rgba(170,180,230,0.10) 45%, rgba(200,190,230,0.14) 52%, rgba(170,180,230,0.08) 60%, transparent 72%)", translate: `${px * 0.3}px ${py * 0.3}px` }} />
+      <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <linearGradient id={`m-${seed}`} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
+            <stop offset="0.85" stopColor="#fff6d0" stopOpacity="0.85" />
+            <stop offset="1" stopColor="#ffffff" stopOpacity="1" />
+          </linearGradient>
+        </defs>
+        {STARS.map((s, i) => (
+          <circle key={i} cx={(((s.x * W + px * s.d) % W) + W) % W} cy={s.y * H + py * s.d} r={s.r} fill="#fff" opacity={s.o * (0.75 + 0.25 * Math.sin(f * 0.15 + s.ph))} />
+        ))}
+        {meteors.map((m, i) => {
+          const u = (sec - m.t0) / m.dur;
+          if (u < 0 || u > 1) return null;
+          const head = m.d0 + m.len * ease(u);
+          const tailL = m.len * 0.6 * Math.min(1, u * 3);
+          const x2 = R[0] + Math.cos(m.ang) * head * diag;
+          const y2 = R[1] + Math.sin(m.ang) * head * diag;
+          const x1 = R[0] + Math.cos(m.ang) * (head - tailL) * diag;
+          const y1 = R[1] + Math.sin(m.ang) * (head - tailL) * diag;
+          const o = m.b * Math.sin(Math.PI * Math.min(1, u * 1.1));
+          const deg = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI;
+          const len = Math.hypot(x2 - x1, y2 - y1);
+          return (
+            <g key={i} transform={`translate(${x1},${y1}) rotate(${deg})`} opacity={o}>
+              <rect x={0} y={-3.5 * m.b} width={len} height={7 * m.b} rx={3.5} fill={`url(#m-${seed})`} />
+              <circle cx={len} cy={0} r={6 * m.b} fill="#fffbe8" />
+              <circle cx={len} cy={0} r={26 * m.b} fill="#fff1b8" opacity={0.22} />
+            </g>
+          );
+        })}
+        {moon >= 0 ? (
+          <g transform={`translate(${W * 0.16 + px * 0.5}, ${H * 0.62 + moonT * 18})`} opacity={interpolate(moonT, [0, 0.4], [0, 1], clamp)}>
+            <circle r={46} fill="#fff7dc" />
+            <circle r={46} cx={14} cy={-6} fill="#0b1330" />
+            <circle r={90} fill="#fff3c8" opacity={0.08} />
+          </g>
+        ) : null}
+        <path d={hill(1.3, H * 0.06, v ? 0.82 : 0.84, px * 1.2)} fill="#0c1324" />
+        <path d={hill(2.1, H * 0.045, v ? 0.88 : 0.9, px * 1.8)} fill="#070b16" />
+      </svg>
+      {radiantLabel >= 0 ? <Leader from={radiantLabel} x1={R[0]} y1={R[1]} x2={R[0] - W * 0.22} y2={R[1] + H * 0.12} label="Gemini" sub="where they seem to come from" /> : null}
+    </AbsoluteFill>
+  );
+};
+
+// ---------------------------------------------------------------- shots
+
+const Hook: React.FC = () => (
+  <>
+    <Sky a={0} rate={4.5} seed="hook" pan={[-14, 4]} />
+    <Vignette k={0.35} />
+  </>
+);
+
+const ALLSKY = "img/geminids/allsky-geminids-nasa-msfc.jpg"; // 1536×1152
+const AllSky: React.FC = () => {
+  const { W, H, v } = useP();
+  const f = useCurrentFrame();
+  const n = Math.round(interpolate(f, [F.hundred - 6, F.hundred + 16], [0, 150], { ...clamp, easing: Easing.out(Easing.cubic) }));
+  return (
+    <>
+      <Photo src={ALLSKY} aspect={4 / 3} a={F.under - X} b={F.yet} z0={v ? 1.0 : 1.0} z1={1.12} x0={0.45} x1={0.52} filter="contrast(1.15) brightness(1.15)" />
+      <HighlightTag from={F.hundred - 4} x={W / 2} y={H * (v ? 0.73 : 0.82)} text={`UP TO ${n} AN HOUR`} />
+      <Fine text="Geminid meteors in one night, NASA all-sky camera. Photo: NASA/MSFC Meteoroid Environment Office" />
+    </>
+  );
+};
+
+const Early: React.FC = () => {
+  const { W, H, v } = useP();
+  return (
+    <>
+      <Sky a={F.yet - X} rate={0.45} seed="early" pan={[-8, 0]} />
+      <HighlightTag from={at("ten", 0) - 3} x={W / 2} y={H * (v ? 0.62 : 0.7)} text="10–20 AN HOUR" />
+    </>
+  );
+};
+
+const NEOWISE = "img/geminids/neowise-lone-pine-2020.jpg"; // 3356×2237; comet near x 0.37, y 0.12
+const Comet: React.FC = () => {
+  const { W, H, v } = useP();
+  const [cx, cy] = v ? [W * 0.5, H * 0.3] : [W * 0.47, H * 0.28];
+  return (
+    <>
+      <Photo src={NEOWISE} aspect={3356 / 2237} a={F.most - X} b={F.when} z0={v ? 1.9 : 1.35} z1={v ? 2.2 : 1.55} x0={0.37} x1={0.36} y0={0.2} y1={0.16} filter="contrast(1.1) brightness(1.25) saturate(1.15)" />
+      <Leader from={F.comets} x1={cx} y1={cy} x2={cx + W * 0.16} y2={cy + H * 0.1} label="A comet" sub="NEOWISE, July 2020" />
+      <Fine text="Photo: NASA/Lauren Hughes" />
+    </>
+  );
+};
+
+// Space shots: one camera path per shot, fed to SpaceScene.
+const Trail: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, v, fps } = useP();
+  const k = inOut(ramp(f, F.when - X, F.y1983));
+  const pos = mix3([0, 520, 260], [COMET_CROSS[0] * 1.9, 70, COMET_CROSS[2] * 1.9 + 60], k);
+  const look = mix3([0, 0, 40], COMET_CROSS, k);
+  const ea = Math.atan2(COMET_CROSS[2], COMET_CROSS[0]);
+  const yrs = (f - F.shooting) / fps / 365; // Earth creeps along its orbit
+  const earth: V3 = [Math.cos(ea + yrs * 40) * AU, 0, Math.sin(ea + yrs * 40) * AU];
+  const hit = interpolate(f, [F.shooting - 4, F.shooting + 6, F.shooting + 40], [0, 1, 0.4], clamp);
+  const fov = v ? 52 : 38;
+  const [ex, ey] = toScreen(W, H, pos, look, fov, earth);
+  return (
+    <>
+      <SpaceScene W={W} H={H} pos={pos} look={look} fov={fov} inner={0} comet={1} cometM={0.05 + 0.03 * ramp(f, F.when, F.y1983)} earth={earth} hit={hit} />
+      <Leader from={F.when + 6} x1={ex} y1={ey} x2={ex - W * 0.2} y2={ey + H * 0.12} label="Earth" />
+      <Leader from={F.when + 14} x1={ex + W * 0.06} y1={ey - H * 0.02} x2={ex + W * 0.2} y2={ey - H * 0.14} label="Comet dust trail" />
+    </>
+  );
+};
+
+const Found: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, v, fps } = useP();
+  const k = inOut(ramp(f, F.y1983 - X, F.small));
+  const pos = mix3([-90, 330, 330], [60, 360, 180], k);
+  const look: V3 = [20, 0, 20];
+  const draw = ramp(f, F.rock, F.matched + 6);
+  const stream = ramp(f, F.matched - 2, F.matched + 18);
+  const M = 0.04 + ((f - F.y1983) / fps) * 0.01;
+  const ph = phaethonAt(eccentric(M));
+  const fov = v ? 50 : 36;
+  const [px, py] = toScreen(W, H, pos, look, fov, ph);
+  return (
+    <>
+      <SpaceScene W={W} H={H} pos={pos} look={look} fov={fov} phOrbit={draw} phE={eccentric(M)} stream={stream} earth={EARTH_CROSS} />
+      <Leader from={F.rock} x1={px} y1={py} x2={px + W * 0.18} y2={py - H * 0.1} label="A rock" sub="found 1983" />
+      <HighlightTag from={F.matched} x={W / 2} y={H * (v ? 0.74 : 0.84)} text="ITS ORBIT = THE GEMINIDS" />
+    </>
+  );
+};
+
+const ARECIBO = "img/geminids/phaethon-arecibo-2017.jpg"; // 1440×960, 2 panels of radar frames
+const Radar: React.FC = () => {
+  const { W, H, v } = useP();
+  return (
+    <>
+      <Photo src={ARECIBO} aspect={1.5} a={F.small - X} b={F.named} z0={v ? 3.0 : 2.0} z1={v ? 3.6 : 2.4} x0={0.07} x1={0.09} y0={0.1} y1={0.11} filter="contrast(1.25) brightness(1.15)" />
+      <HighlightTag from={F.five - 3} x={W / 2} y={H * (v ? 0.72 : 0.82)} text="ABOUT 5 KM WIDE" />
+      <Fine text="Phaethon by radar, 17 Dec 2017. Image: Arecibo Observatory/NASA/NSF" />
+    </>
+  );
+};
+
+const Myth: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, fps } = useP();
+  const t = (f - F.named) / fps;
+  const k = inOut(ramp(f, F.named - X, F.lives));
+  return <RockScene W={W} H={H} t={t} pos={mix3([0.8, 0.6, 7.2], [0.3, 0.4, 5.6], k)} look={mix3([-0.3, 0, 0], [-0.2, 0.1, 0], k)} fov={46} heat={0.15 * k} />;
+};
+
+const Orbit: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, v, fps } = useP();
+  const k = inOut(ramp(f, F.lives - X, F.surface));
+  const pos = mix3([0, 560, 40], [0, 175, 40], k);
+  const look: V3 = mix3([30, 0, 0], [0, 0, 0], k);
+  // Phaethon falls in from near Earth's orbit and whips around the Sun.
+  const M = interpolate(f, [F.every, F.surface], [0.9, 1.02], clamp);
+  const E = eccentric(((M % 1) + 1) % 1);
+  const yrs = (f - F.lives) / fps / 30;
+  const mer = planetAt("mercury", yrs, 1.2);
+  const fov = v ? 58 : 40;
+  const [mx, my] = toScreen(W, H, pos, look, fov, mer);
+  const [qx, qy] = toScreen(W, H, pos, look, fov, phaethonAt(0));
+  return (
+    <>
+      <SpaceScene W={W} H={H} pos={pos} look={look} fov={fov} phOrbit={1} phE={E} stream={0.4} mercury={mer} venus={planetAt("venus", yrs, 2.4)} earth={planetAt("earth", yrs, 0.4)} />
+      <Leader from={F.mercury - 4} x1={mx} y1={my} x2={mx - W * 0.18} y2={my - H * 0.1} label="Mercury" sub="0.4 AU from the Sun" />
+      <Leader from={F.mercury + 10} x1={qx} y1={qy} x2={qx + W * 0.16} y2={qy + H * 0.12} label="Phaethon" sub="0.14 AU" />
+      <HighlightTag from={F.every} x={W / 2} y={H * (v ? 0.76 : 0.86)} text="EVERY 1.4 YEARS" />
+    </>
+  );
+};
+
+const Heat: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, v, fps } = useP();
+  const t = (f - F.named) / fps;
+  const heat = inOut(ramp(f, F.surface, F.seven + 10));
+  return (
+    <>
+      <RockScene W={W} H={H} t={t} pos={[-0.6, 0.4, 8.6 - 0.8 * heat]} look={[0.2, 0, 0]} fov={40} heat={heat} />
+      <HighlightTag from={F.seven - 2} x={W / 2} y={H * (v ? 0.74 : 0.84)} text="ABOUT 700 °C" />
+    </>
+  );
+};
+
+const Cracks: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, fps } = useP();
+  const t = (f - F.named) / fps;
+  const c = inOut(ramp(f, F.cracking - 4, F.cracking + 14));
+  const d = ramp(f, F.shedding - 4, F.shedding + 20);
+  return <RockScene W={W} H={H} t={t} pos={[-1.6, 1, 7.6]} look={[-0.4, 0, 0]} fov={42} heat={0.75} cracks={c} dust={d * 0.6} />;
+};
+
+const TailShot: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, fps } = useP();
+  const t = (f - F.named) / fps;
+  const k = inOut(ramp(f, F.spacecraft - X, F.y2023));
+  return <RockScene W={W} H={H} t={t} pos={mix3([1, 1.6, 8], [-0.5, 2.2, 11], k)} look={[-2, 0, 0]} fov={46} heat={0.6} cracks={0.4} dust={1} />;
+};
+
+const Sodium: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, v, fps } = useP();
+  const t = (f - F.named) / fps;
+  const s = inOut(ramp(f, F.sodium - 10, F.sodium + 12));
+  return (
+    <>
+      <RockScene W={W} H={H} t={t} pos={[-0.5, 2.2, 11]} look={[-2, 0, 0]} fov={46} heat={0.6} dust={1 - s} sodium={s} />
+      <HighlightTag from={F.sodium} x={W / 2} y={H * (v ? 0.74 : 0.84)} text="NOT DUST: SODIUM GAS" />
+    </>
+  );
+};
+
+const WISPR = "img/geminids/parker-wispr-phaethon-trail-2018.jpg"; // 1392×729
+const Parker: React.FC = () => {
+  const { W, H, v } = useP();
+  const f = useCurrentFrame();
+  // The trail runs from about (0.21, 0.40) to (0.55, 0.31) of the picture; in 9:16 the crop sits on it.
+  const k = inOut(ramp(f, F.parker - X, F.where));
+  const [x1, y1] = v ? [W * (0.36 - 0.06 * k), H * 0.47] : [W * 0.42, H * 0.43];
+  return (
+    <>
+      <Photo src={WISPR} aspect={1392 / 729} a={F.parker - X} b={F.where} z0={v ? 1.0 : 1.0} z1={1.1} x0={0.2} x1={0.32} y0={0.45} y1={0.45} filter="contrast(1.5) brightness(1.15)" fit={v ? "cover" : "contain"} />
+      <Leader from={F.photographed} x1={x1} y1={y1} x2={x1 + W * 0.12} y2={y1 + H * 0.16} label="Geminid dust trail" sub="Parker Solar Probe, Nov 2018" />
+      <HighlightTag from={F.far - 2} x={W / 2} y={H * (v ? 0.74 : 0.86)} text="MORE THAN PHAETHON SHEDS" />
+      <Fine text="Image: NASA/NRL/Parker Solar Probe (B. Gallagher, K. Battams)" />
+    </>
+  );
+};
+
+const Where: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, v } = useP();
+  const k = inOut(ramp(f, F.where - X, F.some));
+  const pos = mix3([EARTH_CROSS[0] * 1.6, 40, EARTH_CROSS[2] * 1.6], [-200, 260, 300], k);
+  return <SpaceScene W={W} H={H} pos={pos} look={[0, 0, 0]} fov={v ? 56 : 40} phOrbit={1} phE={eccentric(0.3)} stream={1} earth={EARTH_CROSS} />;
+};
+
+const Breakup: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, v, fps } = useP();
+  const t = (f - F.named) / fps;
+  const b = inOut(ramp(f, F.breakup - 4, F.broke - 4)) * 0.75;
+  const k = inOut(ramp(f, F.some - X, F.japanese));
+  return (
+    <>
+      <RockScene W={W} H={H} t={t} pos={mix3([0, 1, 6.5], [1.5, 2.5, 11], k)} look={[0, 0, 0]} fov={44} heat={0.2} breakup={b} />
+      <HighlightTag from={F.thousand - 2} to={F.broke - X} x={W / 2} y={H * (v ? 0.74 : 0.84)} text="600–2,000 YEARS AGO?" />
+    </>
+  );
+};
+
+const Unknown: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, fps } = useP();
+  const t = (f - F.named) / fps;
+  const b = 0.75 + 0.1 * ramp(f, F.broke, F.japanese);
+  return <RockScene W={W} H={H} t={t} pos={[1.5, 2.5, 11]} look={[0, 0, 0]} fov={44} heat={0.1} breakup={b} />;
+};
+
+const Flyby: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, fps } = useP();
+  const t = (f - F.named) / fps;
+  const k = ramp(f, F.japanese - X, F.until + X);
+  const probe: V3 = [-6 + 10 * k, 1.4, 2.4 - 0.6 * k];
+  return (
+    <>
+      <RockScene W={W} H={H} t={t} pos={[-1.5, 0.8, 7]} look={mix3([-2, 0.6, 1], [2, 0.6, 1], k)} fov={44} heat={0.3} probe={probe} />
+      <Leader from={F.destiny} x1={toScreen(W, H, [-1.5, 0.8, 7], mix3([-2, 0.6, 1], [2, 0.6, 1], k), 44, probe)[0]} y1={toScreen(W, H, [-1.5, 0.8, 7], mix3([-2, 0.6, 1], [2, 0.6, 1], k), 44, probe)[1]} x2={W * 0.5} y2={H * 0.66} label="DESTINY+" sub="JAXA, in development" />
+    </>
+  );
+};
+
+const Tips: React.FC = () => {
+  const { W, H, v } = useP();
+  return (
+    <>
+      <Sky a={F.until - X} rate={2.2} seed="tips" pan={[-10, 0]} moon={F.thin - 6} radiantLabel={F.ten2} />
+      <HighlightTag from={F.night - 2} to={F.look - 10} x={W / 2} y={H * (v ? 0.62 : 0.7)} text="NIGHT OF DEC 13" />
+      <HighlightTag from={F.look} to={F.thin - 10} x={W / 2} y={H * (v ? 0.62 : 0.7)} text="AFTER ~10 PM" />
+      <HighlightTag from={F.thin} to={F.dawn - 16} x={W / 2} y={H * (v ? 0.62 : 0.7)} text="THIN MOON SETS EARLY" />
+      <HighlightTag from={F.dawn - 2} x={W / 2} y={H * (v ? 0.62 : 0.7)} text="UNTIL DAWN" />
+    </>
+  );
+};
+
+const Ask: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, v, fps } = useP();
+  const t = (f - F.named) / fps;
+  const k = spring({ frame: f - F.ask, fps, config: { damping: 12, mass: 0.8 } });
+  const orbit = ramp(f, F.ask - X, F.end);
+  return (
+    <>
+      <RockScene W={W} H={H} t={t} pos={[Math.sin(orbit * 0.8) * 7.5, 1.4, Math.cos(orbit * 0.8) * 7.5]} look={[0, 0, 0]} fov={40} heat={0.55} cracks={0.6} sodium={0.6} />
+      {f >= F.ask ? (
+        <div
+          style={{
+            position: "absolute",
+            left: v ? W * 0.08 : W * 0.25,
+            right: v ? W * 0.08 : W * 0.25,
+            top: v ? H * 0.68 : H * 0.68,
+            padding: v ? "30px 36px" : "22px 28px",
+            background: COLOR.highlight,
+            color: COLOR.ink,
+            borderRadius: v ? "34px 34px 34px 8px" : "26px 26px 26px 6px",
+            fontFamily: CAPTION,
+            fontWeight: 900,
+            fontSize: v ? 62 : 46,
+            lineHeight: 1.1,
+            textAlign: "center",
+            scale: `${0.85 + 0.15 * Math.min(1, k)}`,
+            opacity: Math.min(1, k * 1.5),
+            boxShadow: "0 20px 60px rgba(0,0,0,0.5)",
+          }}
+        >
+          Dead comet or cracking rock?
+        </div>
+      ) : null}
+    </>
+  );
+};
+
+void CROSS_E;
+
+// ---------------------------------------------------------------- the frame
+
+const Ui: React.FC = () => (
+  <AbsoluteFill>
+    <Shot a={0} b={F.under - X}><Hook /></Shot>
+    <Shot a={F.under - X} b={F.yet - X}><AllSky /></Shot>
+    <Shot a={F.yet - X} b={F.most - X}><Early /></Shot>
+    <Shot a={F.most - X} b={F.when - X}><Comet /></Shot>
+    <Shot a={F.when - X} b={F.y1983 - X}><Trail /></Shot>
+    <Shot a={F.y1983 - X} b={F.small - X}><Found /></Shot>
+    <Shot a={F.small - X} b={F.named - X}><Radar /></Shot>
+    <Shot a={F.named - X} b={F.lives - X}><Myth /></Shot>
+    <Shot a={F.lives - X} b={F.surface - X}><Orbit /></Shot>
+    <Shot a={F.surface - X} b={F.suspected - X}><Heat /></Shot>
+    <Shot a={F.suspected - X} b={F.spacecraft - X}><Cracks /></Shot>
+    <Shot a={F.spacecraft - X} b={F.y2023 - X}><TailShot /></Shot>
+    <Shot a={F.y2023 - X} b={F.parker - X}><Sodium /></Shot>
+    <Shot a={F.parker - X} b={F.where - X}><Parker /></Shot>
+    <Shot a={F.where - X} b={F.some - X}><Where /></Shot>
+    <Shot a={F.some - X} b={F.broke - X}><Breakup /></Shot>
+    <Shot a={F.broke - X} b={F.japanese - X}><Unknown /></Shot>
+    <Shot a={F.japanese - X} b={F.until - X}><Flyby /></Shot>
+    <Shot a={F.until - X} b={F.ask - X}><Tips /></Shot>
+    <Shot a={F.ask - X} b={F.end + 30}><Ask /></Shot>
+
+    <FollowCard from={FOLLOW} />
+    <HeadlineBox line1="Geminids 2026" line2="How was it made?" from={0} to={F.under - X} />
+    <HeadlineBox line1="Peak: Dec 13–14" line2="up to 150 an hour" from={F.under - X} to={F.yet - X} />
+    <HeadlineBox line1="First seen" line2="mid-1800s" from={F.yet - X} to={F.most - X} />
+    <HeadlineBox line1="Most showers:" line2="comet dust" from={F.most - X} to={F.y1983 - X} />
+    <HeadlineBox line1="1983:" line2="not a comet" from={F.y1983 - X} to={F.small - X} />
+    <HeadlineBox line1="Phaethon" line2="a small asteroid" from={F.small - X} to={F.named - X} />
+    <HeadlineBox line1="Named after" line2="a Greek myth" from={F.named - X} to={F.lives - X} />
+    <HeadlineBox line1="Closer to the Sun" line2="than Mercury" from={F.lives - X} to={F.surface - X} />
+    <HeadlineBox line1="At its closest" line2="baking hot" from={F.surface - X} to={F.suspected - X} />
+    <HeadlineBox line1="The old idea:" line2="heat cracks it" from={F.suspected - X} to={F.y2023 - X} />
+    <HeadlineBox line1="2023:" line2="the tail is gas" from={F.y2023 - X} to={F.parker - X} />
+    <HeadlineBox line1="Parker probe" line2="sees the trail" from={F.parker - X} to={F.where - X} />
+    <HeadlineBox line1="So much dust" line2="from where?" from={F.where - X} to={F.some - X} />
+    <HeadlineBox line1="One idea:" line2="a breakup" from={F.some - X} to={F.broke - X} />
+    <HeadlineBox line1="What broke it?" line2="Nobody knows" from={F.broke - X} to={F.japanese - X} />
+    <HeadlineBox line1="DESTINY+" line2="going to look" from={F.japanese - X} to={F.until - X} />
+    <HeadlineBox line1="Geminids 2026" line2="how to watch" from={F.until - X} to={F.ask - X} />
+  </AbsoluteFill>
+);
+
+export const geminids: Short = {
+  slug: "geminids",
+  title: "Geminids 2026: the meteor shower nobody can fully explain",
+  edit,
+  looks: [{ id: "Case", Set: () => null, cast: () => [] }],
+  ui: () => <Ui />,
+  music: "space",
+  sfx: [
+    { at: 0, name: "whoosh", volume: 0.2 },
+    { at: F.hundred, name: "pop", volume: 0.18 },
+    { at: F.shooting, name: "whoosh", volume: 0.18 },
+    { at: F.wasnt, name: "thud", volume: 0.22 },
+    { at: F.dives, name: "whoosh", volume: 0.22 },
+    { at: F.seven, name: "rumble", volume: 0.2 },
+    { at: F.sodium, name: "pop", volume: 0.2 },
+    { at: F.far, name: "thud", volume: 0.22 },
+    { at: F.breakup, name: "rumble", volume: 0.3 },
+    { at: F.destiny, name: "whoosh", volume: 0.18 },
+    { at: F.ask, name: "pop", volume: 0.2 },
+  ],
+};

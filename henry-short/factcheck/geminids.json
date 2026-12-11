@@ -1,0 +1,559 @@
+{
+  "script": "script/geminids.txt",
+  "sha256": "7153cd45c2ffbae9bdfe16b1a83fdae3536e5fdc84de5531bc4ad4550633f44b",
+  "checked": "2026-12-11",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "The Geminid meteor shower peaks this weekend",
+      "where": "spoken (hook)",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "NASA: 'Active Dec. 4 to Dec. 17, 2026 (Peak night Dec. 13-14)'. Today Fri 11 Dec 2026; peak night is Sunday 13 into Monday 14, so 'this weekend' holds only if posted on or before 13 Dec (after that it must read 'peaked')."
+    },
+    {
+      "n": 2,
+      "claim": "...and nobody can fully explain how it was made (hook implication: the shower's origin is not fully understood)",
+      "where": "spoken (hook)",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:1009.2710 PDF (Jewitt & Li 2010, AJ 140, 1519), fetched from arxiv.org; byte-identical to /tmp/gem/src/jl2010.pdf; arXiv:2504.00616 abstract (Battams, Ryabova et al. 2025, ApJ); https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "JL10: the PGC is 'presumably the product of disintegration of a precursor object but the mechanism behind the disintegration, and whether these are products of a catastrophic event or a continuing process, are both unknown'; B25: 'Phaethon's current orbit likely does not represent the orbit of the system parent'; NASA: 'scientists are not certain how to define Phaethon'. A viewer leaving at second two keeps a true impression (peak this weekend; formation open). 'Fully' fits since the parent is known."
+    },
+    {
+      "n": 3,
+      "claim": "Geminids 2026 / How was it made?",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html); arXiv:1009.2710 PDF (Jewitt & Li 2010, AJ 140, 1519), fetched from arxiv.org; byte-identical to /tmp/gem/src/jl2010.pdf",
+      "note": "Same as claims 1-2: 2026 peak per NASA; formation open per JL10/B25."
+    },
+    {
+      "n": 4,
+      "claim": "Under perfect skies, you could see up to a hundred and fifty meteors an hour",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "NASA: 'During its peak, 150 Geminids meteors can be seen per hour under perfect conditions'; Fast Facts: 'Observed Under Dark Skies About 150 meteors per hour'."
+    },
+    {
+      "n": 5,
+      "claim": "Peak: Dec 13–14 / up to 150 an hour",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "'Peak night Dec. 13-14' (2026) and 150/hr under perfect conditions."
+    },
+    {
+      "n": 6,
+      "claim": "UP TO 150 AN HOUR",
+      "where": "on-screen: tag",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "As claim 4."
+    },
+    {
+      "n": 7,
+      "claim": "The first Geminids were only seen in the mid-1800s",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html); arXiv:2306.11151 PDF (Cukier & Szalay 2023, PSJ 4, 109)",
+      "note": "NASA: 'The Geminids first began appearing in the mid-1800s.' CS23 also gives first well-documented observation in 1862."
+    },
+    {
+      "n": 8,
+      "claim": "First seen / mid-1800s",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "As claim 7."
+    },
+    {
+      "n": 9,
+      "claim": "...at just ten to twenty an hour",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "NASA: 'the first showers were not noteworthy with only 10 to 20 meteors seen per hour'."
+    },
+    {
+      "n": 10,
+      "claim": "10–20 AN HOUR",
+      "where": "on-screen: tag",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "As claim 9."
+    },
+    {
+      "n": 11,
+      "claim": "Most meteor showers come from comets",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "NASA: 'Unlike most meteor showers which originate from comets'."
+    },
+    {
+      "n": 12,
+      "claim": "Most showers: / comet dust",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "As claim 11."
+    },
+    {
+      "n": 13,
+      "claim": "Comets are icy balls that leave a trail of dust as they pass the Sun",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/comets/ (curl 2026-12-11); https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "NASA Comets: 'cosmic snowballs of frozen gases, rock, and dust'; Geminids page: 'As comets swing close to the Sun, heat releases dust and ice that forms a trail behind the comets.'"
+    },
+    {
+      "n": 14,
+      "claim": "When Earth crosses that trail, the grains burn up as shooting stars",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "NASA: 'When Earth passes through these debris trails, tiny pieces hit our atmosphere and burn up, creating bright streaks of light across the sky.'"
+    },
+    {
+      "n": 15,
+      "claim": "In 1983, a space telescope found a rock",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "NASA: '3200 Phaethon was discovered on Oct. 11, 1983, by the Infrared Astronomical Satellite' (IRAS, an orbiting infrared telescope). Script does not claim the telescope made the stream match."
+    },
+    {
+      "n": 16,
+      "claim": "...whose orbit matched the Geminids",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html); https://www.nasa.gov/science-research/heliophysics/revealing-the-physics-of-the-sun-with-parker-solar-probe/ (curl 2026-12-11)",
+      "note": "NASA: 'Fred Whipple who realized that Phaethon is the source of the Geminids'; NPSP: Earth 'intersects with Phaethon's orbit each December' producing the Geminids."
+    },
+    {
+      "n": 17,
+      "claim": "...and it wasn't a comet",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html); arXiv:1009.2710 PDF (Jewitt & Li 2010, AJ 140, 1519), fetched from arxiv.org; byte-identical to /tmp/gem/src/jl2010.pdf",
+      "note": "NASA: 'the Geminids originate from an asteroid: 3200 Phaethon'; 'does not develop a cometary tail, and its spectra look like a rocky asteroid'. JL10: 'the orbit of Phaethon is that of an asteroid' (T_J = 4.5). NASA allows it may be a 'dead comet', which the closing line raises; 'wasn't a comet' (not an active comet, classed an asteroid) is consistent with that."
+    },
+    {
+      "n": 18,
+      "claim": "1983: / not a comet",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "As claims 15 and 17."
+    },
+    {
+      "n": 19,
+      "claim": "ITS ORBIT = THE GEMINIDS",
+      "where": "on-screen: tag",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html); https://www.nasa.gov/science-research/heliophysics/revealing-the-physics-of-the-sun-with-parker-solar-probe/ (curl 2026-12-11)",
+      "note": "Whipple's identification; NPSP 'dust trail following the orbit of the asteroid Phaethon'. B25 notes the trail aligns imperfectly with Phaethon's orbit; '=' is a fair simplification of 'parent'."
+    },
+    {
+      "n": 20,
+      "claim": "A rock — found 1983",
+      "where": "on-screen: label",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "IRAS discovery 11 Oct 1983."
+    },
+    {
+      "n": 21,
+      "claim": "It was a small asteroid, about five kilometres wide",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html); arXiv:1009.2710 PDF (Jewitt & Li 2010, AJ 140, 1519), fetched from arxiv.org; byte-identical to /tmp/gem/src/jl2010.pdf",
+      "note": "NASA: 'Phaethon is a small asteroid — its diameter measures only 3.17 miles (5.10 kilometers) across.' JL10: 'roughly 5 km' (notes a 7 km alternative estimate); 'about' covers it."
+    },
+    {
+      "n": 22,
+      "claim": "Phaethon / a small asteroid",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "As claim 21."
+    },
+    {
+      "n": 23,
+      "claim": "ABOUT 5 KM WIDE",
+      "where": "on-screen: tag",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "5.10 km."
+    },
+    {
+      "n": 24,
+      "claim": "It was named Phaethon, after the boy in Greek myth who drove the Sun god's chariot",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html); https://www.britannica.com/topic/Phaethon-Greek-mythology (Firecrawl scrape 2026-12-11)",
+      "note": "NASA: 'named after the character of Greek myth who drove the Sun-god Helios' chariot'. Britannica (standard reference): Phaethon, 'the son of Helios, the sun god', asked 'to drive the chariot of the sun'. 'Boy' = son."
+    },
+    {
+      "n": 25,
+      "claim": "Named after / a Greek myth",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "As claim 24."
+    },
+    {
+      "n": 26,
+      "claim": "Every year and a half, it dives in [to the Sun]",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "NASA: 'takes 1.4 years to orbit the Sun once'. 1.4 rounded to 'a year and a half' is within A3 rounding."
+    },
+    {
+      "n": 27,
+      "claim": "EVERY 1.4 YEARS",
+      "where": "on-screen: tag",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "Exact NASA figure."
+    },
+    {
+      "n": 28,
+      "claim": "...to less than half of Mercury's distance from the Sun",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:1009.2710 PDF (Jewitt & Li 2010, AJ 140, 1519), fetched from arxiv.org; byte-identical to /tmp/gem/src/jl2010.pdf; https://science.nasa.gov/mercury/facts/ (curl 2026-12-11)",
+      "note": "JL10: perihelion 'q = 0.14 AU'; NASA: Mercury 'is 0.4 astronomical units away from the Sun' on average and comes 'as close as ... 47 million kilometers' (0.31 AU). 0.14 is under half of either."
+    },
+    {
+      "n": 29,
+      "claim": "Closer to the Sun / than Mercury",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:1009.2710 PDF (Jewitt & Li 2010, AJ 140, 1519), fetched from arxiv.org; byte-identical to /tmp/gem/src/jl2010.pdf; https://science.nasa.gov/mercury/facts/ (curl 2026-12-11)",
+      "note": "True at perihelion (0.14 AU vs Mercury 0.31-0.47 AU); shown over the orbit diagram as the VO says 'dives in'."
+    },
+    {
+      "n": 30,
+      "claim": "Mercury — 0.4 AU from the Sun",
+      "where": "on-screen: label",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mercury/facts/ (curl 2026-12-11)",
+      "note": "NASA: 'Mercury is 0.4 astronomical units away from the Sun' (average)."
+    },
+    {
+      "n": 31,
+      "claim": "Phaethon — 0.14 AU",
+      "where": "on-screen: label",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:1009.2710 PDF (Jewitt & Li 2010, AJ 140, 1519), fetched from arxiv.org; byte-identical to /tmp/gem/src/jl2010.pdf",
+      "note": "JL10: 'The perihelion distance is a remarkably small q = 0.14 AU'; orbit a = 1.271 AU, e = 0.890 as used for the diagram."
+    },
+    {
+      "n": 32,
+      "claim": "Earth",
+      "where": "on-screen: label",
+      "verdict": "confirmed",
+      "source_checked": "n/a (diagram label)",
+      "note": "Earth at 1 AU on the orbit diagram; trivially correct (AU definition, NASA Mercury page: 'One astronomical unit ... is the distance from the Sun to Earth')."
+    },
+    {
+      "n": 33,
+      "claim": "There, its surface can bake to around seven hundred degrees Celsius",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:1009.2710 PDF (Jewitt & Li 2010, AJ 140, 1519), fetched from arxiv.org; byte-identical to /tmp/gem/src/jl2010.pdf; arXiv:2303.17625 PDF (Zhang et al. 2023, PSJ 4, 70), fetched from arxiv.org; byte-identical to /tmp/gem/src/p2303.17625.pdf and zhang2023.pdf",
+      "note": "JL10: peak day-side temperatures at 0.14 AU 'contained in the range 746 < T < 1050 K' (473-777 C); Z23: surface 'can reach subsolar temperatures of ~1000 K' (~727 C) near perihelion. 'Can ... around 700 C' is supported."
+    },
+    {
+      "n": 34,
+      "claim": "At its closest / baking hot",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:1009.2710 PDF (Jewitt & Li 2010, AJ 140, 1519), fetched from arxiv.org; byte-identical to /tmp/gem/src/jl2010.pdf",
+      "note": "As claim 33."
+    },
+    {
+      "n": 35,
+      "claim": "ABOUT 700 °C",
+      "where": "on-screen: tag",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:1009.2710 PDF (Jewitt & Li 2010, AJ 140, 1519), fetched from arxiv.org; byte-identical to /tmp/gem/src/jl2010.pdf; arXiv:2303.17625 PDF (Zhang et al. 2023, PSJ 4, 70), fetched from arxiv.org; byte-identical to /tmp/gem/src/p2303.17625.pdf and zhang2023.pdf",
+      "note": "Shown with 'At its closest'; ~1000 K subsolar = ~730 C (Z23), within JL10's upper range."
+    },
+    {
+      "n": 36,
+      "claim": "So scientists suspected the heat was cracking the rock and shedding dust",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:1009.2710 PDF (Jewitt & Li 2010, AJ 140, 1519), fetched from arxiv.org; byte-identical to /tmp/gem/src/jl2010.pdf",
+      "note": "JL10: 'we suggest that Phaethon is essentially a rock comet, in which the small perihelion distance leads both to the production of dust (through thermal fracture and decomposition-cracking of hydrated minerals)'. 'Suspected' matches 'suggest'."
+    },
+    {
+      "n": 37,
+      "claim": "The old idea: / heat cracks it",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:1009.2710 PDF (Jewitt & Li 2010, AJ 140, 1519), fetched from arxiv.org; byte-identical to /tmp/gem/src/jl2010.pdf",
+      "note": "JL10 2010 proposal; 'old' = earlier. It is not refuted (closing line keeps it open), and the headline does not say it was disproved."
+    },
+    {
+      "n": 38,
+      "claim": "Spacecraft watching the Sun even caught it growing a short tail",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:2303.17625 PDF (Zhang et al. 2023, PSJ 4, 70), fetched from arxiv.org; byte-identical to /tmp/gem/src/p2303.17625.pdf and zhang2023.pdf; arXiv:1009.2710 PDF (Jewitt & Li 2010, AJ 140, 1519), fetched from arxiv.org; byte-identical to /tmp/gem/src/jl2010.pdf",
+      "note": "Z23: Phaethon 'repeatedly observed in STEREO HI1 imagery to anomalously brighten and produce an antisunward tail for a few days near each perihelion passage'; also SOHO LASCO. JL10: STEREO-A brightening in 2009. STEREO/SOHO are solar observatories."
+    },
+    {
+      "n": 39,
+      "claim": "In 2023, a team showed that tail was not dust at all. It was glowing sodium gas",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:2303.17625 PDF (Zhang et al. 2023, PSJ 4, 70), fetched from arxiv.org; byte-identical to /tmp/gem/src/p2303.17625.pdf and zhang2023.pdf; arXiv:2303.17625 abstract page (journal ref Planet.Sci.J. 4 (2023) 70)",
+      "note": "Z23: 'We used three distinct lines of evidence to demonstrate that this brightening is from Na I D emission rather than dust'; tail curvature 'consistent with Na I and inconsistent with dust'; sodium atoms 'resonantly fluoresce' (glow). Published 2023."
+    },
+    {
+      "n": 40,
+      "claim": "2023: / the tail is gas",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:2303.17625 PDF (Zhang et al. 2023, PSJ 4, 70), fetched from arxiv.org; byte-identical to /tmp/gem/src/p2303.17625.pdf and zhang2023.pdf",
+      "note": "As claim 39."
+    },
+    {
+      "n": 41,
+      "claim": "NOT DUST: SODIUM GAS",
+      "where": "on-screen: tag",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:2303.17625 PDF (Zhang et al. 2023, PSJ 4, 70), fetched from arxiv.org; byte-identical to /tmp/gem/src/p2303.17625.pdf and zhang2023.pdf",
+      "note": "As claim 39."
+    },
+    {
+      "n": 42,
+      "claim": "NASA's Parker Solar Probe photographed the Geminid trail",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:1912.08838 abstract page and PDF (Battams et al. 2020, ApJS 246, 64); https://www.nasa.gov/science-research/heliophysics/revealing-the-physics-of-the-sun-with-parker-solar-probe/ (curl 2026-12-11)",
+      "note": "B20: 'During PSP's first solar encounter in November 2018, a dust trail following Phaethon's orbit was visible' in WISPR white-light images; NPSP: 'first-ever view of a dust trail in the orbit of asteroid Phaethon. This dust trail creates the Geminids meteor shower'. B25: the WISPR trail 'almost certainly represents the true density core of the Geminid stream'."
+    },
+    {
+      "n": 43,
+      "claim": "...it held far more dust than Phaethon gives off today",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:1912.08838 abstract page and PDF (Battams et al. 2020, ApJS 246, 64); https://www.nasa.gov/science-research/heliophysics/revealing-the-physics-of-the-sun-with-parker-solar-probe/ (curl 2026-12-11)",
+      "note": "B20: mass '~(0.4-1.3)x10^12 kg ... far larger than the current dust production of Phaethon could support'; Battams in NPSP: 'much more than Phaethon produces near the Sun'."
+    },
+    {
+      "n": 44,
+      "claim": "Parker probe / sees the trail",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:1912.08838 abstract page and PDF (Battams et al. 2020, ApJS 246, 64); https://www.nasa.gov/science-research/heliophysics/revealing-the-physics-of-the-sun-with-parker-solar-probe/ (curl 2026-12-11)",
+      "note": "As claim 42."
+    },
+    {
+      "n": 45,
+      "claim": "Geminid dust trail — Parker Solar Probe, Nov 2018",
+      "where": "on-screen: label on NASA WISPR image",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:1912.08838 abstract page and PDF (Battams et al. 2020, ApJS 246, 64); https://www.nasa.gov/science-research/heliophysics/revealing-the-physics-of-the-sun-with-parker-solar-probe/ (curl 2026-12-11)",
+      "note": "B20: observed during 'PSP's first solar encounter in November 2018' by WISPR; NPSP image credit Brendan Gallagher/Karl Battams/NRL (credit to be shown per A6)."
+    },
+    {
+      "n": 46,
+      "claim": "MORE THAN PHAETHON SHEDS",
+      "where": "on-screen: tag",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:1912.08838 abstract page and PDF (Battams et al. 2020, ApJS 246, 64)",
+      "note": "As claim 43."
+    },
+    {
+      "n": 47,
+      "claim": "So much dust / from where?",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:1912.08838 abstract page and PDF (Battams et al. 2020, ApJS 246, 64)",
+      "note": "Question; premise (trail mass exceeds current production) supported by B20."
+    },
+    {
+      "n": 48,
+      "claim": "Some scientists now think it came from a sudden breakup",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:2306.11151 PDF (Cukier & Szalay 2023, PSJ 4, 109); arXiv:0805.2636 abstract (Kasuga & Jewitt 2008, AJ 136, 881)",
+      "note": "CS23: data-model comparisons 'more consistent with a catastrophic formation scenario'; 'the Geminids may have formed via a more violent, catastrophic destruction'. KJ08: 'the stream is the product of catastrophic, rather than steady-state, breakup of the parent object'. Hedged as a view of some scientists."
+    },
+    {
+      "n": 49,
+      "claim": "One idea: / a breakup",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:2306.11151 PDF (Cukier & Szalay 2023, PSJ 4, 109); arXiv:0805.2636 abstract (Kasuga & Jewitt 2008, AJ 136, 881)",
+      "note": "As claim 48; 'One idea' marks it as hypothesis."
+    },
+    {
+      "n": 50,
+      "claim": "...perhaps six hundred to two thousand years ago",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:1009.2710 PDF (Jewitt & Li 2010, AJ 140, 1519), fetched from arxiv.org; byte-identical to /tmp/gem/src/jl2010.pdf; arXiv:2306.11151 PDF (Cukier & Szalay 2023, PSJ 4, 109); arXiv:0805.2636 abstract (Kasuga & Jewitt 2008, AJ 136, 881)",
+      "note": "JL10: 'The age of the Geminid stream is uncertain ... models ... give ages in the 600 yr to 2000 yr range'; CS23: catastrophic event 'approximately 2000 years ago'; KJ08: '1000 yr age'. Caveat: JL10's range is the stream's age, and JL10 says the break-up of the larger Phaethon-Geminid complex 'probably pre-dates the stream formation'. The script ties the range to the dust-forming event (as CS23 does), hedged with 'perhaps'; acceptable."
+    },
+    {
+      "n": 51,
+      "claim": "600–2,000 YEARS AGO?",
+      "where": "on-screen: tag",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:1009.2710 PDF (Jewitt & Li 2010, AJ 140, 1519), fetched from arxiv.org; byte-identical to /tmp/gem/src/jl2010.pdf; arXiv:2306.11151 PDF (Cukier & Szalay 2023, PSJ 4, 109)",
+      "note": "As claim 50; question mark marks the hypothesis."
+    },
+    {
+      "n": 52,
+      "claim": "What broke it, nobody knows yet",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:1009.2710 PDF (Jewitt & Li 2010, AJ 140, 1519), fetched from arxiv.org; byte-identical to /tmp/gem/src/jl2010.pdf; arXiv:2504.00616 abstract (Battams, Ryabova et al. 2025, ApJ)",
+      "note": "JL10: 'the mechanism behind the disintegration ... [is] unknown'; B25: parent's orbit itself uncertain."
+    },
+    {
+      "n": 53,
+      "claim": "What broke it? / Nobody knows",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:1009.2710 PDF (Jewitt & Li 2010, AJ 140, 1519), fetched from arxiv.org; byte-identical to /tmp/gem/src/jl2010.pdf",
+      "note": "As claim 52."
+    },
+    {
+      "n": 54,
+      "claim": "A Japanese spacecraft, DESTINY+, is being built to fly past Phaethon and take a closer look",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.isas.jaxa.jp/en/missions/spacecraft/developing/destiny_plus.html (Firecrawl scrape 2026-12-11; jaxa.jp blocked by proxy for curl)",
+      "note": "JAXA/ISAS lists DESTINY+ under 'Developing': 'a science and technology demonstration mission to asteroid (3200) Phaethon ... It will explore the asteroid during a flyby'; two cameras will image the surface."
+    },
+    {
+      "n": 55,
+      "claim": "DESTINY+ / going to look",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "https://www.isas.jaxa.jp/en/missions/spacecraft/developing/destiny_plus.html (Firecrawl scrape 2026-12-11; jaxa.jp blocked by proxy for curl)",
+      "note": "As claim 54."
+    },
+    {
+      "n": 56,
+      "claim": "DESTINY+ — JAXA, in development",
+      "where": "on-screen: label",
+      "verdict": "confirmed",
+      "source_checked": "https://www.isas.jaxa.jp/en/missions/spacecraft/developing/destiny_plus.html (Firecrawl scrape 2026-12-11; jaxa.jp blocked by proxy for curl)",
+      "note": "Listed under ISAS 'Developing' missions."
+    },
+    {
+      "n": 57,
+      "claim": "The peak is the night of December thirteenth",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "NASA: 'Peak night Dec. 13-14' (2026)."
+    },
+    {
+      "n": 58,
+      "claim": "Geminids 2026 / how to watch",
+      "where": "on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "NASA viewing tips for 2026."
+    },
+    {
+      "n": 59,
+      "claim": "NIGHT OF DEC 13",
+      "where": "on-screen: tag",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "As claim 57."
+    },
+    {
+      "n": 60,
+      "claim": "Look up any time after about ten",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "NASA: 'this shower starts around 9 or 10 p.m.' (local time)."
+    },
+    {
+      "n": 61,
+      "claim": "AFTER ~10 PM",
+      "where": "on-screen: tag",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "As claim 60."
+    },
+    {
+      "n": 62,
+      "claim": "A thin Moon sets early",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.timeanddate.com/moon/usa/new-york?month=12&year=2026 and https://www.timeanddate.com/moon/phases/?year=2026 (curl 2026-12-11)",
+      "note": "timeanddate: new Moon 8 Dec 2026 (6:51 pm Omaha), first quarter 16 Dec; New York 13 Dec 2026: moonset 8:42 pm, 19.4% illuminated (waxing crescent). Sets before the ~10 pm start; set time varies by location but a 5-day crescent sets in the evening everywhere at mid-latitudes."
+    },
+    {
+      "n": 63,
+      "claim": "THIN MOON SETS EARLY",
+      "where": "on-screen: tag",
+      "verdict": "confirmed",
+      "source_checked": "https://www.timeanddate.com/moon/usa/new-york?month=12&year=2026 and https://www.timeanddate.com/moon/phases/?year=2026 (curl 2026-12-11)",
+      "note": "As claim 62."
+    },
+    {
+      "n": 64,
+      "claim": "...and the meteors keep coming until dawn",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "NASA: 'the show will last until dawn'; 'best viewed during the night and predawn hours'."
+    },
+    {
+      "n": 65,
+      "claim": "UNTIL DAWN",
+      "where": "on-screen: tag",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "As claim 64."
+    },
+    {
+      "n": 66,
+      "claim": "So is Phaethon a dead comet, or a rock the Sun is cracking apart?",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html); arXiv:1009.2710 PDF (Jewitt & Li 2010, AJ 140, 1519), fetched from arxiv.org; byte-identical to /tmp/gem/src/jl2010.pdf",
+      "note": "Open question naming ideas from the sources: NASA 'It is possible that Phaethon is a \"dead comet\" or ... a \"rock comet\"'; JL10 rock comet with thermal fracture."
+    },
+    {
+      "n": 67,
+      "claim": "A comet — NEOWISE, July 2020 (NASA photo)",
+      "where": "on-screen: label",
+      "verdict": "confirmed",
+      "source_checked": "https://images-api.nasa.gov/search?nasa_id=AFRC2020-0073-1 (NASA Image Library metadata)",
+      "note": "NASA Image Library AFRC2020-0073-1: 'Comet C/2020 F3 NEOWISE ... taken at 4:59 am on July 14, 2020', photographer NASA/Lauren Hughes."
+    },
+    {
+      "n": 68,
+      "claim": "Comet dust trail",
+      "where": "on-screen: label (illustration)",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html); https://science.nasa.gov/solar-system/comets/ (curl 2026-12-11)",
+      "note": "Generic illustration of a comet's dust trail as described by NASA; noted as illustration in SOURCES."
+    },
+    {
+      "n": 69,
+      "claim": "Gemini — where they seem to come from",
+      "where": "on-screen: label",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (curl 2026-12-11; identical to /tmp/gem/src/003628ba.html)",
+      "note": "NASA: 'The radiant — the point in the sky from which the Geminids appear to come — is the constellation Gemini'."
+    }
+  ]
+}
