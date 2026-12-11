@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, OffthreadVideo, random, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLOR } from "../../brand/tokens";
-import { FollowCard, HeadlineBox, HighlightTag, Leader, SmallPrint } from "../../brand/ui";
+import { FollowCard, HighlightTag, Leader, SmallPrint } from "../../brand/ui";
 import { makeEdit } from "../../edit";
 import { CAPTION, MARKER } from "../../fonts";
 import alignment from "../../generated/geminids.alignment.json";
@@ -718,26 +718,6 @@ const Ui: React.FC = () => (
     <Shot a={F.streak - X} b={F.end + 40}><Streaks /></Shot>
 
     <FollowCard from={FOLLOW} />
-    <HeadlineBox line1="Geminids 2026" line2="Still a mystery" from={0} to={F.under - X} />
-    <HeadlineBox line1="Peak: Dec 13–14" line2="up to 150 an hour" from={F.under - X} to={F.called - X} />
-    <HeadlineBox line1="Why “Geminids”?" line2="From Gemini" from={F.called - X} to={F.most - X} />
-    <HeadlineBox line1="Most showers:" line2="comet dust" from={F.most - X} to={F.yet - X} />
-    <HeadlineBox line1="First seen" line2="mid-1800s" from={F.yet - X} to={F.why - X} />
-    <HeadlineBox line1="Still growing:" line2="trail is drifting" from={F.why - X} to={F.then - X} />
-    <HeadlineBox line1="1983:" line2="no comet tail" from={F.then - X} to={F.small - X} />
-    <HeadlineBox line1="Phaethon" line2="a small asteroid" from={F.small - X} to={F.named - X} />
-    <HeadlineBox line1="Named after" line2="a Greek myth" from={F.named - X} to={F.lives - X} />
-    <HeadlineBox line1="Closer to the Sun" line2="than Mercury" from={F.lives - X} to={F.surface - X} />
-    <HeadlineBox line1="At its closest" line2="baking hot" from={F.surface - X} to={F.suspected - X} />
-    <HeadlineBox line1="The old idea:" line2="heat cracks it" from={F.suspected - X} to={F.y2023 - X} />
-    <HeadlineBox line1="2023:" line2="the tail is gas" from={F.y2023 - X} to={F.parker - X} />
-    <HeadlineBox line1="Parker probe" line2="sees the trail" from={F.parker - X} to={F.where - X} />
-    <HeadlineBox line1="So much dust" line2="from where?" from={F.where - X} to={F.some - X} />
-    <HeadlineBox line1="One idea:" line2="a breakup" from={F.some - X} to={F.broke - X} />
-    <HeadlineBox line1="What broke it?" line2="Nobody knows" from={F.broke - X} to={F.japanese - X} />
-    <HeadlineBox line1="DESTINY+" line2="planned flyby" from={F.japanese - X} to={F.until - X} />
-    <HeadlineBox line1="Geminids 2026" line2="how to watch" from={F.until - X} to={F.streak - X} />
-    <HeadlineBox line1="Every streak:" line2="a grain of dust" from={F.streak - X} to={FOLLOW} />
   </AbsoluteFill>
 );
 
