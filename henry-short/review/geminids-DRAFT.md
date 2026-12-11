@@ -22,7 +22,7 @@ Status: **draft, not approved, nothing uploaded.** Made 10–11 Dec 2026 (ET) at
 - v9 (11 Dec, Saawan: "the video of the geminids at the end needs to be replaced ... you don't really see much (if any) geminids ... and the ones you do see are in the corner"):
   - The ESO time-lapse is gone. The tips now play over a real photo: NOIRLab's "Geminids Over Kitt Peak National Observatory" (KPNO/NOIRLab/NSF/AURA/R. Sparks, CC BY 4.0), the 2023 peak night over Arizona, labelled "REAL PHOTO: GEMINIDS 2023, ARIZONA / 2 HOURS OF METEORS IN ONE FRAME" for the whole section. It is a stacked photo with a slow camera move, not video: no freely licensed Geminids video with clear, mid-frame meteors was found (ESO's time-lapses, NASA sky-camera videos and Wikimedia Commons were searched).
   - Script wording is unchanged from v8; only the SOURCES note for the ending picture changed.
-  - Fact-check on the v9 script: 76 of 77 confirmed. The one open item is the photo label: it matches NOIRLab's caption as copied on Wikimedia Commons and as read on the Mac, but the checker could not open noirlab.edu itself on 11 Dec (blocked from the cloud). The gate does not pass until that page is opened by a checker.
+  - Fact-check on the v9 script: first pass 76 of 77 (the checker could not open noirlab.edu); second fresh pass the same day opened NOIRLab's page and confirmed **53 of 53 claims**, gate passes.
 - v10 (11 Dec, Saawan: "use blender to fix the 3d animations"): same cut as v9 with the seven Phaethon beats (hero rock, heat, cracks, dust tail, sodium tail, breakup, flyby) replaced by Blender (Cycles) clips from `tools/blender/phaethon.py`, rendered on the Mac. Script and voice unchanged, so the v9 fact-check applies. Known weak spots: the hot rock reads red-orange, the dust tail is faint at phone size, and the scenes are dark with an empty lower third. v9 (code-built rock) is kept for comparison; `BLENDER` in index.tsx switches between them.
 - Video: `geminids-v10.mp4` (Blender) or `geminids-v9.mp4`. Length: 2:24.
 - Visuals: real NASA pictures (all-sky camera Geminids, Arecibo radar of Phaethon, comet NEOWISE, Parker Solar Probe's image of the Geminid trail) plus 3D: an orbit diagram drawn to Phaethon's real orbit (a = 1.271 AU, e = 0.890) with Mercury, Venus and Earth, and a 3D Phaethon for the heat, cracks, sodium tail, breakup and DESTINY+ beats. Sizes are not to scale (said in the description, not on screen).
@@ -92,5 +92,5 @@ Geminids 2023 photo: KPNO/NOIRLab/NSF/AURA/R. Sparks (CC BY 4.0). Other photos: 
 4. v10 uses Blender clips for the rock; v9 keeps the code-built rock. Pick whichever reads better on your phone.
 5. "Every year and a half" rounds NASA's 1.4 years (the tag shows 1.4).
 6. Viewing times are local; "a thin Moon sets early" was checked for New York (19% lit, sets 8:42 pm on Dec 13).
-7. **The ending is a real photo, not video.** It is a two-hour stack, which the label says. Its label is the one fact-check item still open (see v9 above).
+7. **The ending is a real photo, not video.** It is a two-hour stack, which the label says.
 8. The 16:9 cut (`geminids-CaseWide`) builds but was not reviewed frame by frame.
