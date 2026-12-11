@@ -8,7 +8,8 @@ Status: **draft, not approved, nothing uploaded.** Made 10–11 Dec 2026 (ET) at
   - Ending (Saawan's card choice, reworded for accuracy): "So what do you think broke apart to make all that dust?" Phaethon itself is intact; the sources say an earlier parent body broke up. Card: "What broke apart?", shown over the rock breaking up. Then the unvoiced follow end card.
   - Livelier visuals: cratered, side-lit 3D Phaethon with a heat glow, busier night skies with a tree line, breakup scene at the end.
   - Line 6 now says Phaethon "didn't look like a comet" (headline "1983: / no comet tail"); "wasn't a comet" overstated NASA, which calls it an asteroid or possible "rock comet".
-- Video: `geminids-v5.mp4`. Length: 1:58. Voice: Qwen3-TTS channel narrator cloned from `public/vo/voice/huhnestly-narrator.wav`, `--tempo 1.0`. Changed sentences were re-synthesised alone and spliced in at natural speed (no time-stretch). Machine transcript (faster-whisper) matches the script.
+- v6 (11 Dec, Saawan: comet dust not visible, radar hard to see, Parker pointer unclear): the NEOWISE photo now pushes in on the comet; the radar shows 9 clear frames of the rotating rock; the Parker image is cropped on NASA's red arrows with a dashed yellow line tracing the faint trail between them (NASA's own description: the arrows point to the ends of the streak). Fact-check: 68 of 68 confirmed.
+- Video: `geminids-v6.mp4`. Length: 1:58. Voice: Qwen3-TTS channel narrator cloned from `public/vo/voice/huhnestly-narrator.wav`, `--tempo 1.0`. Changed sentences were re-synthesised alone and spliced in at natural speed (no time-stretch). Machine transcript (faster-whisper) matches the script.
 - Visuals: real NASA pictures (all-sky camera Geminids, Arecibo radar of Phaethon, comet NEOWISE, Parker Solar Probe's image of the Geminid trail) plus 3D: an orbit diagram drawn to Phaethon's real orbit (a = 1.271 AU, e = 0.890) with Mercury, Venus and Earth, and a 3D Phaethon for the heat, cracks, sodium tail, breakup and DESTINY+ beats. Sizes are not to scale (said in the description, not on screen).
 - Fact-check (`factcheck/geminids.json`), independent passes by fresh agents. v5 final pass: **67 of 67 claims confirmed**. Earlier: pass 1: headline "Named after / the Sun's chariot" was wrong (named after the boy who drove it), now "a Greek myth". Pass 2: "around a thousand years ago" picked one end of a disputed range; now "six hundred to two thousand years ago" (Jewitt & Li 2010 range), tag "600–2,000 YEARS AGO?". `npm run lint` passes; `npm run publishable` passes for geminids (it still fails on the older Tunguska quote, unchanged here).
 
@@ -16,7 +17,7 @@ Status: **draft, not approved, nothing uploaded.** Made 10–11 Dec 2026 (ET) at
 
 - 9:16 cover (TikTok, Instagram, Facebook): `geminids-cover-1080x1920.png`, drawn meteor sky, "GEMINIDS 2026 / UP TO 150 AN HOUR", yellow block "WHAT MAKES THEM?".
 - YouTube 16:9 thumbnail: `geminids-youtube-1280x720.jpg` (JPG, 156 KB), NASA's real all-sky Geminid photo, same words.
-- YouTube subtitles: `geminids-v5.srt`.
+- YouTube subtitles: `geminids-v6.srt`.
 
 ## Captions, ready to paste
 

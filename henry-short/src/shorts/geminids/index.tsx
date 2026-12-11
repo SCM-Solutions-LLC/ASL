@@ -151,6 +151,33 @@ const Photo: React.FC<{ src: string; aspect: number; a: number; b: number; z0?: 
   );
 };
 
+// A crop of a photo placed in a box on screen, with a slow push-in about a focus point that stays put.
+// `pt` maps a point of the picture (fractions of its width and height) to the screen, so leaders and
+// traces land exactly on what they point at.
+type Crop = { x0: number; y0: number; x1: number; y1: number };
+const cropLayout = (aspect: number, c: Crop, box: { l: number; t: number; w: number }, focus: [number, number], z: number) => {
+  const iw = (box.w / (c.x1 - c.x0)) * z;
+  const ih = iw / aspect;
+  const h = (box.w * ((c.y1 - c.y0) / aspect)) / (c.x1 - c.x0);
+  const sx = box.l + ((focus[0] - c.x0) / (c.x1 - c.x0)) * box.w;
+  const sy = box.t + ((focus[1] - c.y0) / (c.y1 - c.y0)) * h;
+  const left = sx - focus[0] * iw;
+  const top = sy - focus[1] * ih;
+  return { iw, ih, h, left, top, pt: (x: number, y: number): [number, number] => [left + x * iw, top + y * ih] };
+};
+const CropPhoto: React.FC<{ src: string; L: ReturnType<typeof cropLayout>; box: { l: number; t: number; w: number }; filter?: string; frame?: boolean }> = ({ src, L, box, filter = "contrast(1.08) brightness(1.08)", frame }) => {
+  const { W, H } = useP();
+  return (
+    <AbsoluteFill style={{ background: "#05070d" }}>
+      <Img src={staticFile(src)} style={{ position: "absolute", inset: -60, width: W + 120, height: H + 120, objectFit: "cover", filter: `${filter} blur(34px) brightness(0.35)` }} />
+      <div style={{ position: "absolute", left: box.l, top: box.t, width: box.w, height: L.h, overflow: "hidden", boxShadow: frame ? "0 30px 90px rgba(0,0,0,0.6)" : undefined }}>
+        <Img src={staticFile(src)} style={{ position: "absolute", left: L.left - box.l, top: L.top - box.t, width: L.iw, height: L.ih, maxWidth: "none", filter }} />
+      </div>
+      <Vignette k={0.35} />
+    </AbsoluteFill>
+  );
+};
+
 // ---------------------------------------------------------------- the night sky (drawn)
 
 // Stars in three depths (parallax), a faint Milky Way band, hills in silhouette, and meteors that
@@ -302,13 +329,22 @@ const Early: React.FC = () => {
 };
 
 const NEOWISE = "img/geminids/neowise-lone-pine-2020.jpg"; // 3356×2237; comet near x 0.37, y 0.12
+// The comet's head sits at about (0.366, 0.145) of the photo, its tail running up and to the left.
+// The shot opens on the whole sky and treeline, then pushes in about 2.6x onto the comet.
+const COMET_AT: [number, number] = [0.366, 0.145]; // the head
 const Comet: React.FC = () => {
   const { W, H, v } = useP();
-  const [cx, cy] = v ? [W * 0.5, H * 0.3] : [W * 0.47, H * 0.28];
+  const f = useCurrentFrame();
+  const z = 1 + 1.6 * inOut(ramp(f, F.most - X, F.comets + 10));
+  // 9:16: a crop 0.2025 x 0.54 of the photo fills the screen at the start.
+  const c: Crop = v ? { x0: 0.257, y0: 0, x1: 0.4595, y1: 0.54 } : { x0: 0.12, y0: 0, x1: 0.84, y1: 0.72 };
+  const box = { l: 0, t: 0, w: W };
+  const L = cropLayout(3356 / 2237, c, box, COMET_AT, z);
+  const [cx, cy] = L.pt(COMET_AT[0] - 0.0035, COMET_AT[1] - 0.006); // on the tail, so the head stays visible
   return (
     <>
-      <Photo src={NEOWISE} aspect={3356 / 2237} a={F.most - X} b={F.when} z0={v ? 1.9 : 1.35} z1={v ? 2.2 : 1.55} x0={0.37} x1={0.36} y0={0.2} y1={0.16} filter="contrast(1.1) brightness(1.25) saturate(1.15)" />
-      <Leader from={F.comets} x1={cx} y1={cy} x2={cx + W * 0.16} y2={cy + H * 0.1} label="A comet" sub="NEOWISE, July 2020" />
+      <CropPhoto src={NEOWISE} L={L} box={box} filter="contrast(1.3) brightness(1.45) saturate(1.2)" />
+      <Leader from={F.comets} x1={cx} y1={cy} x2={cx + W * 0.14} y2={cy + H * 0.14} label="A comet" sub="NEOWISE, July 2020" />
       <Fine text="Photo: NASA/Lauren Hughes" />
     </>
   );
@@ -358,12 +394,19 @@ const Found: React.FC = () => {
 };
 
 const ARECIBO = "img/geminids/phaethon-arecibo-2017.jpg"; // 1440×960, 2 panels of radar frames
+// Nine of Arecibo's radar frames (3 x 3, top left of the published grid): the same rock as it turns.
 const Radar: React.FC = () => {
   const { W, H, v } = useP();
+  const f = useCurrentFrame();
+  const z = 1 + 0.06 * inOut(ramp(f, F.small - X, F.named));
+  const c: Crop = { x0: 0.033, y0: 0.05, x1: 0.5, y1: 0.75 };
+  const bw = v ? W * 0.94 : H * 0.62;
+  const box = { l: (W - bw) / 2, t: v ? H * 0.22 : H * 0.2, w: bw };
+  const L = cropLayout(1.5, c, box, [0.27, 0.4], z);
   return (
     <>
-      <Photo src={ARECIBO} aspect={1.5} a={F.small - X} b={F.named} z0={v ? 3.0 : 2.0} z1={v ? 3.6 : 2.4} x0={0.07} x1={0.09} y0={0.1} y1={0.11} filter="contrast(1.25) brightness(1.15)" />
-      <HighlightTag from={F.five - 3} x={W / 2} y={H * (v ? 0.72 : 0.82)} text="ABOUT 5 KM WIDE" />
+      <CropPhoto src={ARECIBO} L={L} box={box} frame filter="contrast(1.35) brightness(1.2) blur(0.6px)" />
+      <HighlightTag from={F.five - 3} x={W / 2} y={box.t + L.h + H * 0.05} text="ABOUT 5 KM WIDE" />
       <Fine text="Phaethon by radar, 17 Dec 2017. Image: Arecibo Observatory/NASA/NSF" />
     </>
   );
@@ -445,17 +488,33 @@ const Sodium: React.FC = () => {
 };
 
 const WISPR = "img/geminids/parker-wispr-phaethon-trail-2018.jpg"; // 1392×729
+// NASA's two red arrows point to the two ends of the faint trail (NASA's own image description), at
+// about (0.413, 0.482) and (0.581, 0.793) of the picture. The trail itself is too faint to see at
+// phone size, so a dashed yellow line traces it between the arrow tips.
+const TRAIL_A: [number, number] = [0.413, 0.482];
+const TRAIL_B: [number, number] = [0.581, 0.793];
 const Parker: React.FC = () => {
   const { W, H, v } = useP();
   const f = useCurrentFrame();
-  // The trail runs from about (0.21, 0.40) to (0.55, 0.31) of the picture; in 9:16 the crop sits on it.
-  const k = inOut(ramp(f, F.parker - X, F.where));
-  const [x1, y1] = v ? [W * (0.36 - 0.06 * k), H * 0.47] : [W * 0.42, H * 0.43];
+  const z = 1 + 0.08 * inOut(ramp(f, F.parker - X, F.where));
+  const c: Crop = v ? { x0: 0.3, y0: 0.3, x1: 0.7, y1: 0.86 } : { x0: 0.0, y0: 0.0, x1: 1, y1: 1 };
+  const bw = v ? W : H * 1.5;
+  const box = { l: (W - bw) / 2, t: v ? H * 0.23 : H * 0.12, w: bw };
+  const L = cropLayout(1392 / 729, c, box, [0.5, 0.62], z);
+  const [ax, ay] = L.pt(...TRAIL_A);
+  const [bx, by] = L.pt(...TRAIL_B);
+  const draw = interpolate(f, [F.photographed, F.photographed + 24], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const len = Math.hypot(bx - ax, by - ay);
+  const mx = ax + (bx - ax) * 0.55;
+  const my = ay + (by - ay) * 0.55;
   return (
     <>
-      <Photo src={WISPR} aspect={1392 / 729} a={F.parker - X} b={F.where} z0={v ? 1.0 : 1.0} z1={1.1} x0={0.2} x1={0.32} y0={0.45} y1={0.45} filter="contrast(1.5) brightness(1.15)" fit={v ? "cover" : "contain"} />
-      <Leader from={F.photographed} x1={x1} y1={y1} x2={x1 + W * 0.12} y2={y1 + H * 0.16} label="Geminid dust trail" sub="Parker Solar Probe, Nov 2018" />
-      <HighlightTag from={F.far - 2} x={W / 2} y={H * (v ? 0.74 : 0.86)} text="MORE THAN PHAETHON SHEDS" />
+      <CropPhoto src={WISPR} L={L} box={box} frame={!v} filter="contrast(1.4) brightness(1.15)" />
+      <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0 }}>
+        <line x1={ax} y1={ay} x2={ax + (bx - ax) * draw} y2={ay + (by - ay) * draw} stroke={COLOR.highlight} strokeWidth={v ? 9 : 7} strokeDasharray={`${len / 9} ${len / 18}`} strokeLinecap="round" style={{ filter: "drop-shadow(0 0 10px rgba(0,0,0,0.9))" }} />
+      </svg>
+      <Leader from={F.photographed + 20} x1={mx} y1={my} x2={mx - W * 0.2} y2={box.t + L.h + H * 0.07} label="Geminid dust trail" sub="Parker Solar Probe, Nov 2018" />
+      <HighlightTag from={F.far - 2} x={W / 2} y={box.t + L.h + H * 0.17} text="MORE THAN PHAETHON SHEDS" />
       <Fine text="Image: NASA/NRL/Parker Solar Probe (B. Gallagher, K. Battams)" />
     </>
   );
