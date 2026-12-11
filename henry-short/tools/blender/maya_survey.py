@@ -2471,13 +2471,13 @@ else:
 
         def body_mat(name, col, metal=0.6):
             m, nt, out = new_mat(name)
-            b = node(nt, "ShaderNodeBsdfPrincipled", Roughness=0.28, Metallic=metal)
+            b = node(nt, "ShaderNodeBsdfPrincipled", Roughness=0.4 if V8 else 0.28, Metallic=metal * (0.6 if V8 else 1))
             b.inputs["Base Color"].default_value = (*col, 1)
             if "Coat Weight" in b.inputs:
-                b.inputs["Coat Weight"].default_value = 0.6
+                b.inputs["Coat Weight"].default_value = 0.25 if V8 else 0.6
             nt.links.new(b.outputs[0], out.inputs["Surface"])
             return m
-        glass = body_mat("car_glass", (0.02, 0.025, 0.03), 0.0)
+        glass = body_mat("car_glass", (0.008, 0.009, 0.011) if V8 else (0.02, 0.025, 0.03), 0.0)
         tyre = body_mat("tyre", (0.02, 0.02, 0.02), 0.0)
         hub = body_mat("hub", (0.6, 0.6, 0.62), 0.9)
         def lamp(name, col, strength):
@@ -2491,7 +2491,7 @@ else:
             nt.links.new(e.outputs[0], a.inputs[1])
             nt.links.new(a.outputs[0], out.inputs["Surface"])
             return m
-        head_m, tail_m, trim = lamp("headlamp", (1.0, 0.95, 0.85), 3.0), lamp("taillamp", (0.7, 0.02, 0.01), 2.0), body_mat("trim", (0.015, 0.015, 0.015), 0.0)
+        head_m, tail_m, trim = lamp("headlamp", (1.0, 0.95, 0.85), 0.5 if V8 else 3.0), lamp("taillamp", (0.7, 0.02, 0.01), 0.35 if V8 else 2.0), body_mat("trim", (0.015, 0.015, 0.015), 0.0)  # v8 lamps dim: daytime
         # side profiles: (x along the length, roof/deck height) from the back to the front, plus beltline height and width
         PROF = {
             "sedan": ([(-2.35, 0.78), (-2.25, 0.95), (-1.65, 1.0), (-1.25, 1.06), (-0.55, 1.43), (0.3, 1.46), (1.15, 1.02), (1.8, 0.92), (2.3, 0.8), (2.38, 0.62)], 0.98, 1.82, 0.32),
@@ -2554,6 +2554,8 @@ else:
                 parts.box(xf - 0.04, sy * (W / 2 - 0.3), zl - 0.07, 0.1, 0.42, 0.12, mi=0)
                 parts.box(xr + 0.04, sy * (W / 2 - 0.25), float(np.interp(xr + 0.1, ptx, ptz)) - 0.22, 0.1, 0.38, 0.14, mi=1)
                 parts.box(0, sy * (W / 2 - 0.01), wr * 0.78, L * 0.62, 0.04, 0.08, mi=2)
+            if V8:  # a dark underside down to the road: the contact shadow the low sun alone does not give
+                parts.box(0, 0, 0.03, L * 0.86, W * 0.9, wr * 1.1, mi=2)
                 if kind != "bus":
                     for dx in ((-0.15, 1.0) if kind != "hatch" else (0.95,)):
                         parts.box(dx, sy * (W / 2 - 0.015), wr * 0.9, 0.012, 0.03, belt - wr * 0.9, mi=2)
@@ -2620,7 +2622,8 @@ else:
         kinds = [("sedan", (0.85, 0.85, 0.84)), ("pickup", (0.45, 0.04, 0.03)), ("bus", (0.82, 0.78, 0.66)),
                  ("hatch", (0.5, 0.05, 0.04)), ("sedan", (0.06, 0.065, 0.07)), ("hatch", (0.55, 0.56, 0.58)), ("sedan", (0.2, 0.21, 0.23))]
         if V8:
-            kinds = [kinds[3], kinds[1], kinds[0], kinds[2], kinds[4], kinds[5], kinds[6]]
+            kinds = [("hatch", (0.2, 0.045, 0.035)), ("pickup", (0.06, 0.1, 0.16)), ("sedan", (0.6, 0.6, 0.58)), ("bus", (0.55, 0.52, 0.45)),
+                     ("sedan", (0.05, 0.052, 0.055)), ("hatch", (0.4, 0.41, 0.42)), ("sedan", (0.17, 0.175, 0.18))]  # everyday road paint, not toy colours
         for k, ((side, s0, _), (kind, col)) in enumerate(zip(chosen, kinds)):
             o, wheels, wr, L = vehicle(f"car{k}", kind, col)
             for f in range(1, LEN + 1, 3):
@@ -3397,23 +3400,34 @@ else:
         link(bpy.data.objects.new("road", me))
         if V8:  # gravel shoulders, then a grass verge with roadside scrub; the mounds overgrown with grass, shrubs, saplings
             vs, fs = [], []
-            for i, q in enumerate(ROAD):
-                d = (ROAD[min(i + 1, len(ROAD) - 1)] - ROAD[max(i - 1, 0)]).normalized()
+            RF = [ROAD[j].lerp(ROAD[j + 1], k_ / 6) for j in range(len(ROAD) - 1) for k_ in range(6)] + [ROAD[-1]]  # ~2.5 m steps, for a ragged edge
+            rag = np.convolve(np.random.default_rng(29).uniform(-1, 1, (2, len(RF) + 4)).ravel(), np.array([1, 2, 3, 2, 1]) / 9, "same")  # smooth wobble
+            for i, q in enumerate(RF):
+                d = (RF[min(i + 1, len(RF) - 1)] - RF[max(i - 1, 0)]).normalized()
                 nrm = Vector((-d.y, d.x, 0))
-                for s_ in (-9.5, -6.6, -5.15, 5.15, 6.6, 9.5):  # road edge, gravel, then down into the grass: no vertical side
+                for s_ in (-7.6, -6.0, -5.15, 5.15, 6.0, 7.6):  # road edge, gravel, then down into the grass: no vertical side
                     sg = math.copysign(1, s_)
+                    if abs(s_) > 7:  # a ragged outer edge, grass creeping in
+                        s_ = sg * (7.3 + 1.3 * rag[i + (len(RF) + 4) * (sg > 0)])
                     edge_z = max(ground_z(q.x, q.y), ground_z(q.x + nrm.x * 5.2 * sg, q.y + nrm.y * 5.2 * sg)) + 0.35
-                    if abs(s_) > 9:
+                    if abs(s_) > 6.5:
                         zz = ground_z(q.x + nrm.x * s_, q.y + nrm.y * s_) - 0.08
                     else:
-                        zz = edge_z - (0.18 if abs(s_) > 6 else 0.02)
+                        zz = edge_z - (0.14 if abs(s_) > 5.5 else 0.02)
                     vs.append((q.x + nrm.x * s_, q.y + nrm.y * s_, zz))
                 if i:
                     a = 6 * (i - 1)
                     fs += [(a, a + 1, a + 7, a + 6), (a + 1, a + 2, a + 8, a + 7), (a + 3, a + 4, a + 10, a + 9), (a + 4, a + 5, a + 11, a + 10)]
             sme = bpy.data.meshes.new("shoulders")
             sme.from_pydata(vs, [], fs)
-            sme.materials.append(scan_mat("gravel", "sandy_gravel_02", 1.4, (0.85, 0.8, 0.72), 0.5, dirt=0.4))
+            gm = scan_mat("gravel", "sandy_gravel_02", 1.4, (0.75, 0.74, 0.72), 0.5, dirt=0.4)
+            gb = next(n_ for n_ in gm.node_tree.nodes if n_.type == "BSDF_PRINCIPLED")
+            if gb.inputs["Base Color"].links:  # grey-tan, not the scan's orange
+                src_ = gb.inputs["Base Color"].links[0].from_socket
+                hs = node(gm.node_tree, "ShaderNodeHueSaturation", Saturation=0.5)
+                gm.node_tree.links.new(src_, hs.inputs["Color"])
+                gm.node_tree.links.new(hs.outputs[0], gb.inputs["Base Color"])
+            sme.materials.append(gm)
             link(bpy.data.objects.new("shoulders", sme))
             sprot = [append_object("shrub_02", nm) for nm in ("shrub_02_a_LOD1", "shrub_02_b_LOD1", "shrub_02_c_LOD1")]
             for o_ in sprot:
