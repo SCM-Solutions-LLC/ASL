@@ -654,32 +654,25 @@ const Flyby: React.FC = () => {
   );
 };
 
-// How to watch, one tip per tag, over real footage of the Geminids: ESO's time-lapse of the 2012
-// shower over the Paranal Observatory domes in Chile (ESO/G. Lombardi, CC BY 4.0), at its own speed.
-// The 1280x720 clip is shown about 1.5x in a band under the headline, with a blurred copy behind it,
-// so the stars stay sharp instead of being blown up to fill a 9:16 screen.
-const ESO = "video/geminids/eso-geminids-paranal-2012.mp4";
+// How to watch, one tip per tag, over a real photo of the Geminids: NOIRLab's composite of the 2023
+// peak night over Kitt Peak, Arizona (KPNO/NOIRLab/NSF/AURA/R. Sparks, CC BY 4.0): two hours of
+// meteors stacked into one frame. The camera drifts across it; nothing is animated in the photo.
+const KITT = "img/geminids/geminids-2023-kitt-peak-noirlab.jpg"; // 3:2
 const Tips: React.FC = () => {
   const { W, H, v } = useP();
   const f = useCurrentFrame();
   const a = F.until - X;
-  const bh = v ? H * 0.56 : H;
-  const bw = (bh * 1280) / 720;
-  const top = v ? H * 0.2 : 0;
-  const push = 1 + 0.06 * ramp(f, a, F.streak);
-  const y = v ? top + bh + H * 0.06 : H * 0.8;
-  const place = interpolate(f, [a + 6, a + 14, F.anywhere - 14, F.anywhere - 6], [0, 1, 1, 0], clamp);
+  const y = H * (v ? 0.74 : 0.84);
+  const place = interpolate(f, [a + 6, a + 14, F.streak - X - 10, F.streak - X - 2], [0, 1, 1, 0], clamp);
   return (
     <AbsoluteFill style={{ background: "#05070d" }}>
-      <Sequence from={a} layout="none">
-        <OffthreadVideo src={staticFile(ESO)} muted style={{ position: "absolute", inset: -80, width: W + 160, height: H + 160, objectFit: "cover", filter: "blur(40px) brightness(0.4)" }} />
-        <div style={{ position: "absolute", left: (W - bw) / 2, top, width: bw, height: bh, overflow: "hidden" }}>
-          <OffthreadVideo src={staticFile(ESO)} muted style={{ width: "100%", height: "100%", scale: `${push}`, filter: "brightness(1.15) contrast(1.1)" }} />
-        </div>
-      </Sequence>
-      <div style={{ position: "absolute", left: 0, right: 0, top: top + bh - (v ? 70 : 90), textAlign: "center", opacity: place, color: COLOR.white, fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 34 : 30, letterSpacing: 1, textShadow: "0 2px 10px rgba(0,0,0,0.9)" }}>
-        REAL FOOTAGE: GEMINIDS 2012, CHILE
+      <Photo src={KITT} aspect={3 / 2} a={a} b={F.streak} z0={1.0} z1={1.18} x0={0.3} x1={0.68} y0={0.45} y1={0.5} filter="contrast(1.08) brightness(1.12)" />
+      <div style={{ position: "absolute", left: 0, right: 0, top: H * (v ? 0.2 : 0.16), textAlign: "center", opacity: place, color: COLOR.white, fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 34 : 30, letterSpacing: 1, lineHeight: 1.3, textShadow: "0 2px 10px rgba(0,0,0,0.95)" }}>
+        REAL PHOTO: GEMINIDS 2023, ARIZONA
+        <br />
+        2 HOURS OF METEORS IN ONE FRAME
       </div>
+      <Fine text="Photo: KPNO/NOIRLab/NSF/AURA/R. Sparks, CC BY 4.0" />
       <HighlightTag from={F.anywhere - 8} to={F.night - 8} x={W / 2} y={y} text="ALMOST ANYWHERE ON EARTH" />
       <HighlightTag from={F.night - 2} to={F.ten2 - 10} x={W / 2} y={y} text="NIGHT OF DEC 13" />
       <HighlightTag from={F.ten2 - 2} to={F.city - 10} x={W / 2} y={y} text="AFTER ~10 PM" />

@@ -277,13 +277,17 @@ On screen only (A6):
   resized to 8192x4096), with Geminid meteors drawn over North America. The meteors are drawn far
   larger and denser than real ones and their positions are illustrative; it shows where the shower is
   seen at night, not an observation.
-- Real footage (ending): label "REAL FOOTAGE: GEMINIDS 2012, CHILE" over ESO's time-lapse of the
-  2012 Geminids over the Paranal Observatory, Chile (ESOcast 52 "It's Raining Stars", ESO/Gianluca
-  Lombardi, CC BY 4.0; ESO's own caption in the episode: "On 14-16 December 2012 the Geminids meteor
-  shower made a spectacular appearance over ESO's Paranal Observatory"). Played at its own
-  (time-lapse) speed. In a time-lapse a meteor lasts one frame, so each streak the camera recorded
-  is held on screen for about a second (fading) and brightened 2.4x to be visible at phone
-  size; no meteor is drawn or added (tools/meteor_hold.py). Credited in the captions.
+- Real photo (ending): label "REAL PHOTO: GEMINIDS 2023, ARIZONA / 2 HOURS OF METEORS IN ONE FRAME"
+  over NOIRLab's Image of the Week iotw2352a, "Geminids Over Kitt Peak National Observatory"
+  (KPNO/NOIRLab/NSF/AURA/R. Sparks, CC BY 4.0; noirlab.edu/public/images/iotw2352a/): the Geminids on
+  the 2023 peak night, 14 December 2023, over the Mayall telescope at Kitt Peak National Observatory,
+  Arizona; NOIRLab's page says it was made by stacking photos taken within two hours. It is a
+  composite, which the label says ("in one frame"); the camera only drifts and pushes across the
+  still photo, nothing in it is animated or added. noirlab.edu cannot be reached from the cloud
+  runner; the page was read on the owner's Mac on 2026-12-11 and the notes are in
+  /tmp/gem/src/verbatim/noirlab-iotw2352a-2026-12-11.txt and kit_src/geminids-footage/LICENCES.md.
+  Its credit (KPNO/NOIRLab/NSF/AURA/R. Sparks, CC BY 4.0) is given in every caption, like the other photo credits.
+  (The ESO 2012 time-lapse used in v7-v8 was dropped at the owner's request: too few visible meteors.)
 - Photo framing: the NEOWISE photo pushes in on the comet (about 2.6x); the Arecibo radar shows 9 of
   the 24 published frames (top-left 3 x 3) at about 1.5x; the Parker WISPR image is cropped around
   NASA's two red arrows. On the Parker image a dashed yellow line traces the trail between the tips

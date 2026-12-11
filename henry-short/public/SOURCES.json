@@ -564,11 +564,11 @@
     "ship": true,
     "note": "Zealandia carousel. Cato Trough region off Queensland, zoom 8 tiles. Slide 5."
   },
-  "public/video/geminids/eso-geminids-paranal-2012.mp4": {
-    "source": "https://commons.wikimedia.org/wiki/File:ESOcast_52-Chile_Chill_2.webm (ESOcast 52, \"It's Raining Stars\", ESO, 2013)",
+  "public/img/geminids/geminids-2023-kitt-peak-noirlab.jpg": {
+    "source": "https://noirlab.edu/public/images/iotw2352a/ (NOIRLab Image of the Week, \"Geminids Over Kitt Peak National Observatory\")",
     "licence": "cc-by-4.0",
     "ship": true,
-    "note": "Time-lapse of the 2012 Geminids (14-16 Dec 2012) over ESO's Paranal Observatory, Chile, by ESO/Gianluca Lombardi. CC BY 4.0. 38 s cut from 1:43-2:21 of the episode (no captions or titles in this stretch), audio removed, re-encoded H.264. Processed with tools/meteor_hold.py: each single-frame streak the camera recorded is held on screen for about a second (decaying) and brightened 2.4x so it can be seen at phone size; nothing is drawn or added. Full episode in kit_src/geminids-footage/ (LICENCES.md). Credit in captions: ESO/Gianluca Lombardi (CC BY 4.0)."
+    "note": "Composite photo of the Geminids on the 2023 peak night (14 Dec 2023) over the Mayall telescope, Kitt Peak National Observatory, Arizona, by R. Sparks (NSF NOIRLab); made by stacking photos taken within two hours. CC BY 4.0 per NOIRLab's usage page. 6960x4640 original (kit_src/geminids-footage/, LICENCES.md) resized to 4200 wide, no other change. Credit in captions: KPNO/NOIRLab/NSF/AURA/R. Sparks (CC BY 4.0)."
   },
   "public/img/geminids/black-marble-2016.jpg": {
     "source": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_3km.jpg (NASA Earth Observatory, Black Marble 2016 global city lights)",
@@ -605,5 +605,11 @@
     "licence": "apache-2.0",
     "ship": true,
     "note": "Read of script/geminids.txt. Qwen3-TTS Base is Apache-2.0 per its model card; the cloned reference is itself synthetic (designed from a text description), not a real person (GUARDRAILS D3)."
+  },
+  "public/3d/geminids-*.mp4": {
+    "source": "Own work: rendered with Blender 5.3 (Cycles, Metal GPU) by tools/blender/phaethon.py on the owner's Mac. Fully procedural: no downloaded models, textures or images.",
+    "licence": "own-work",
+    "ship": true,
+    "note": "Illustrations of asteroid (3200) Phaethon for the Geminids short (scenes A-F as described at the top of the script). Blender is GPL; the GPL covers the program, not the images it renders. What is measured and what is illustrative is stated in script/geminids.txt (A6). Not yet used in the cut while BLENDER is false in src/shorts/geminids/index.tsx."
   }
 }
