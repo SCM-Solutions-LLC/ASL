@@ -5,6 +5,7 @@ import { useLayout } from "./layout";
 import { GRS, Planet } from "./shorts/great-red-spot/planet";
 import { ThreeOrbit, companionOnScreen } from "./shorts/betelgeuse/three";
 import { BURST_Y, Diorama, toScreen, type V3 } from "./shorts/tunguska/three";
+import { DayEarth, surfV } from "./shorts/dinosaurs-spring/three";
 
 // Custom 9:16 thumbnails for the uploaded shorts, rendered with `npx remotion still thumb-<slug> --scale=2`
 // (2160x3840, YouTube's recommended Shorts size). Every picture is one the short already ships and
@@ -405,6 +406,45 @@ const TunguskaYouTube: React.FC = () => (
   </AbsoluteFill>
 );
 
+// Dinosaurs-spring: the asteroid seconds before it hits the Yucatan, from the short's own globe (NASA Blue
+// Marble, today's coastlines, said in a small tag). The hook holds back the season and stays literally
+// true: the season is read from fossil fish.
+const DinoArt: React.FC<{ pos: V3; look: V3; fov: number }> = ({ pos, look, fov }) => {
+  const { width: W, height: H } = useVideoConfig();
+  return (
+    <AbsoluteFill style={{ filter: "contrast(1.08) saturate(1.2)" }}>
+      <DayEarth W={W} H={H} t={2} pos={pos} look={look} fov={fov} sunLon={-80} sunDecl={12} asteroid={0.9} />
+    </AbsoluteFill>
+  );
+};
+const smallTag: React.CSSProperties = { position: "absolute", fontFamily: CAPTION, fontWeight: 800, fontSize: 26, color: "#fff", opacity: 0.85, letterSpacing: "0.08em", textShadow: SHADOW };
+const DinosaursSpringCover: React.FC = () => (
+  <AbsoluteFill style={{ background: "#05070c", overflow: "hidden" }}>
+    <DinoArt pos={surfV(-82, 30, 152)} look={surfV(-88, 24, 96)} fov={56} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0) 32%, rgba(0,0,0,0) 64%, rgba(0,0,0,0.6) 100%)" }} />
+    <div style={{ ...word(60, "#fff3d6"), top: 300, letterSpacing: "0.08em" }}>66 MILLION YEARS AGO</div>
+    <div style={{ ...word(124), top: 380, whiteSpace: "nowrap" }}>IT HIT IN</div>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 1380, display: "flex", flexDirection: "column", alignItems: "center", gap: 28 }}>
+      <div style={{ background: "#f9d23c", color: "#121212", fontFamily: CAPTION, fontWeight: 900, fontSize: 100, padding: "6px 34px", lineHeight: 1.05, whiteSpace: "nowrap" }}>WHICH SEASON?</div>
+      <div style={{ ...word(56, "#fff"), position: "relative" }}>FOSSIL FISH KNOW</div>
+    </div>
+    <div style={{ ...smallTag, right: 40, top: 530 }}>TODAY&apos;S COASTLINES</div>
+  </AbsoluteFill>
+);
+const DinosaursSpringYouTube: React.FC = () => (
+  <AbsoluteFill style={{ background: "#05070c", overflow: "hidden" }}>
+    <DinoArt pos={surfV(-80, 30, 150)} look={surfV(-84, 23, 96)} fov={42} />
+    <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.75) 100%)" }} />
+    <div style={{ position: "absolute", left: 640, right: 36, top: 130, fontFamily: CAPTION, fontWeight: 900, color: "#fff", textShadow: SHADOW, lineHeight: 1.02, textAlign: "right" }}>
+      <div style={{ fontSize: 38, color: "#fff3d6", letterSpacing: "0.06em" }}>66 MILLION YEARS AGO</div>
+      <div style={{ fontSize: 84, marginTop: 14 }}>IT HIT IN</div>
+      <div style={{ display: "inline-block", marginTop: 18, background: "#f9d23c", color: "#121212", textShadow: "none", fontSize: 70, padding: "4px 18px", whiteSpace: "nowrap" }}>WHICH SEASON?</div>
+      <div style={{ fontSize: 40, marginTop: 22 }}>FOSSIL FISH KNOW</div>
+    </div>
+    <div style={{ ...smallTag, fontSize: 18, left: 24, bottom: 18 }}>TODAY&apos;S COASTLINES</div>
+  </AbsoluteFill>
+);
+
 export const THUMBS: { id: string; component: React.FC; width?: number; height?: number }[] = [
   { id: "thumb-altar-stone", component: AltarStone },
   { id: "thumb-deepest-hole-long", component: DeepestHole },
@@ -415,4 +455,6 @@ export const THUMBS: { id: string; component: React.FC; width?: number; height?:
   { id: "thumb-voyager-light-day", component: VoyagerCover },
   { id: "thumb-tunguska", component: TunguskaCover },
   { id: "thumb-tunguska-youtube", component: TunguskaYouTube, width: 1280, height: 720 },
+  { id: "thumb-dinosaurs-spring", component: DinosaursSpringCover },
+  { id: "thumb-dinosaurs-spring-youtube", component: DinosaursSpringYouTube, width: 1280, height: 720 },
 ];
