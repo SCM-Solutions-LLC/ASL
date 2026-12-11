@@ -1,0 +1,221 @@
+In 1897, three men flew off toward the North Pole in a balloon, and never came home.
+For thirty-three years, nobody knew what had happened to them.
+Then someone found their last camp, and their film, still waiting to be developed.
+It's July eleventh, 1897, on an island in the Arctic. Salomon Andrée, Nils Strindberg and Knut Frænkel climb into their balloon, the Eagle, and lift off.
+But almost right away, something goes wrong. They lose about two-thirds of the long ropes they were counting on to steer.
+They stay in the air for about sixty-five hours. Then the balloon comes down on the frozen sea, more than three hundred kilometres from the nearest land.
+Amazingly, all three are alive. So they do the only thing they can. They start walking.
+For weeks, they haul sledges loaded with up to two hundred kilos across the ice.
+But there's a problem they can't see. The ice under their feet is drifting.
+They march one way, and the ice quietly carries them back the other way, faster than they can walk.
+On October fifth, they finally reach land: a remote island called White Island.
+They set up camp. And less than two weeks later, their notes simply stop.
+Thirty-three years pass. Then, in the summer of 1930, the sea around the island is almost free of ice, something that rarely happens.
+A crew of Norwegian sealers goes ashore. They find a boat, sledges, and the bodies of two of the men.
+A month later, a second ship finds the third man, and more of their gear, including tins of film.
+In Stockholm, their film is developed.
+After thirty-three years in the ice, about twenty pictures come out clear.
+The men, hauling their sledges. Their tent. A polar bear they had shot.
+And their balloon, lying on the ice, right where their flight ended.
+So how did they die? To this day, nobody knows for sure. Here are three theories.
+One: parasites from the polar bear meat they ate. Two: poisonous fumes from carbon monoxide. Three: a polar bear attack.
+Which one do you think it was?
+
+---
+SOURCES (for approval: every claim in the script, with the source behind it)
+
+Sources. The build machine cannot reach archive.org or the museum sites; all three were read
+on the owner's Mac on 2026-12-11 and the quoted wording below was copied from them.
+- DIARIES: The Andrée Diaries, being the diaries and records of S. A. Andrée, Nils Strindberg
+  and Knut Frænkel written during their balloon expedition to the North Pole in 1897 and
+  discovered on White Island in 1930, together with a complete record of the expedition and
+  discovery (London: John Lane, The Bodley Head, 1931), the authorised English edition of
+  "Med Örnen mot polen" (Swedish Society for Anthropology and Geography, 1930). Primary
+  documents plus the official report. Full text: archive.org/details/in.ernet.dli.2015.80525.
+- SVALBARD: Svalbard Museum, "The Andrée expedition", svalbardmuseum.no/en/the-andre-expedition.
+- GRENNA: Grenna Museum – Andrée Expedition Polar Center (holds the expedition collection),
+  "The Andrée expedition", grennamuseum.se/en/the-andree-expedition/.
+- PHOTOS: Nils Strindberg's 1897 expedition photographs, developed by John Hertzberg in 1930
+  (Tekniska museet / Grenna Museum; Strindberg d. 1897, Hertzberg d. 1935, so public domain;
+  files and licences in kit_src/andree-photos/LICENCES.md).
+
+1. "In 1897, three men took off in a balloon to fly over the North Pole, and vanished":
+   GRENNA ("On July 11, 1897, the gas balloon "Örnen" takes off from Danskön, Spitsbergen");
+   DIARIES (title: "balloon expedition to the North Pole in 1897"; three men).
+2. "For thirty-three years, nobody knew what happened to them": 1897 to the 1930 find
+   (DIARIES foreword, 6 August 1930). The fate was unknown until then (DIARIES, title:
+   "discovered on White Island in 1930").
+3. "Then their last camp was found, with their film still undeveloped": DIARIES (Bratvaag
+   party "discovered the remains" on White Island, 6 Aug 1930; Hertzberg's chapter: exposed
+   rolls developed in 1930); SVALBARD ("quite a lot of film").
+4. "July eleventh, 1897 ... lift off from an island in the Arctic": GRENNA (11 July 1897,
+   Danskön, Spitsbergen); SVALBARD ("11 July 1897"). Names: DIARIES (p. 1: "Salomon August
+   Andrée"; title page "S. A. ANDRÉE, NILS STRINDBERG AND KNUT FRAENKEL").
+5. "They lose about two-thirds of the ropes they need to steer": DIARIES ("The weight of those
+   parts of the drag-ropes which were lost at the start amounted to 1,166 lbs., while the weight
+   of the remaining parts suspended from the balloon was 561 lbs."): 1,166 / 1,727 = 67.5% by
+   weight. SVALBARD: "Immediately after the launch, some of the drag-ropes were lost". The
+   drag-ropes were the balloon's steering system (they dragged on the surface so a sail
+   could steer it; DIARIES p. 108: the ropes "were first of all to have made possible a certain
+   steerability of the balloon").
+6. "After about sixty-five hours in the air ... comes down on the frozen sea, more than three
+   hundred kilometres from the nearest land": DIARIES ("the "Eagle" had remained afloat 65
+   hours 33 minutes"; "landed on the ice-floe just before 7.30 o'clock on the morning of the
+   14th July", 82° 56' N; "more than 360 km. (216 miles) from the nearest land").
+7. "All three are alive. So they start walking": DIARIES (diaries of the march; photos).
+8. "For three months, they drag sledges loaded with up to two hundred kilos": SVALBARD ("a
+   three-month, 400 kilometre long trek on foot across the ice"); DIARIES (sledges "each of
+   them being loaded with between 300 and 440 lbs."; 440 lb = 200 kg).
+9. "But the ice itself is drifting. They march one way, and the ice carries them the other
+   way, faster than they can walk": DIARIES ("the Expedition has drifted with the ice towards
+   the west more quickly than they have marched towards the east"; later "they had drifted
+   back towards the north"). Lantz, Polar Record 2019 (doi:10.1017/s0032247419000706, abstract
+   only) calls the drift "the indirect cause of death".
+10. "On October fifth, they reach land: a remote island called White Island": DIARIES
+   ("landing on White Island on the 5th October"; almanac 5 Oct "Moved to land"). "Remote":
+   DIARIES, Horn: "one of the most inaccessible places".
+11. "They set up camp. Within two weeks, their notes stop": DIARIES (last entry "the 17th
+   October ... the last memorandum any of the Expedition made"; 12 days after 5 October).
+12. "Thirty-three years later, in 1930, the sea around that island is almost free of ice,
+   which is rare": DIARIES, Horn ("As a rule the island is surrounded by pack-ice ... but when
+   we steered eastward on the 5th August, the sea was almost entirely free from ice").
+13. "Norwegian sealers land. They find a boat, sledges, and two of the men": DIARIES (Bratvaag
+   of Aalesund, a sealer; "On landing, on the 6th August, the sealers of the party discovered the
+   remains of the Andrée Expedition"; "the "Bratvaag's" people found Andrée's body"; a Bratvaag
+   crewman found Strindberg's body, identified by "Nils Strindberg's engagement ring"; boat and
+   sledges found). "A month later, a second ship finds the third man, and tins of film": DIARIES
+   (the Isbjørn party under Knut Stubbendorff landed on 5 September and found Frænkel's body: "Of
+   Fraenkel's body there remained only the upper part"; Stubbendorff, p. 277: "the 5th September —
+   we had found the sledge … tin boxes with films"). (The camera, with one roll in it, lay in the
+   boat, p. 304 and p. ~292; not said in the script.)
+14. "In Stockholm, the film is developed": DIARIES (Hertzberg's chapter; photo caption facing
+   p. 176: "Film taken by Andrée in 1897 and developed in Stockholm").
+15. "After thirty-three years in the ice, about twenty frames come out clear": DIARIES,
+   Hertzberg: "from the 192 exposures contained by the four rolls or ribbons of film, some 50
+   films which showed more or less evident traces of pictures. Of these, 20 were so clear…".
+   (A later re-study is often quoted as 93 images; not used, because it was not read.)
+16. "The men hauling their sledges. Their tent. A polar bear they shot. And their balloon,
+   lying on the ice": PHOTOS (02-sledge-over-ridge, 03-camp-tent-gondola,
+   05-polar-bear-fraenkel-strindberg, 01-eagle-down-*), each shown as named.
+   "where their flight ended": the photo shows the landing site (see 6; DIARIES).
+17. "To this day, nobody knows exactly how they died": SVALBARD ("The cause remains a
+   mystery"); GRENNA ("The cause of death still eludes us").
+18. "Parasites from polar bear meat? Poisonous fumes? A polar bear attack?": SVALBARD
+   ("One theory is that they contracted trichinosis from eating polar bear meat; another that
+   they died of carbon monoxide poisoning. More recent research suggests that they may have
+   died after a polar bear attack."). Trichinosis is caused by a parasitic worm. "Poisonous fumes"
+   = carbon monoxide, a poisonous gas (where it came from is not stated, so not said).
+19. Closing question: a question, not a claim.
+
+ON-SCREEN TEXT AND DRAWINGS (src/shorts/andree-balloon/index.tsx)
+20. Headlines and dates ("1897 / Bound for the North Pole", "11 July 1897 / Lift-off",
+   "65 hours in the air", "5 October / Land at last", "33 years later", "UP TO 200 KG PER
+   SLEDGE", "6 AUG: NORWEGIAN SEALERS LAND", "5 SEPT: TINS OF FILM", "1930: THE SEA IS ALMOST
+   ICE-FREE", "300+ KM FROM LAND", "14 July · 82°56′N"): same sources as 1, 4, 6, 8, 10, 12,
+   13 above. The years counter runs 1897 to 1930 with "NO TRACE" (2).
+21. "2/3 OF THE STEERING ROPES: LOST": see 5 (1,166 of 1,727 lb by weight). The three ropes
+   are drawn over the launch photo as a diagram; they are not traced from the photo.
+22. "Their last dated note: 17 Oct 1897 / Then nothing.": see 11 (DIARIES, "the 17th October
+   ... the last memorandum any of the Expedition made").
+23. "192 FRAMES · ABOUT 20 CLEAR": see 15 (Hertzberg: 192 exposures, 20 clear).
+24. Maps: GEBCO 2026 sea floor and Natural Earth land, made by tools/andree_maps.py.
+   - Danes Island (launch) and White Island (Kvitøya) are placed at their Natural Earth outlines.
+   - Flight line: Danes Island, then the becalmed position 12-13 July (about 82° N 16° E,
+     DIARIES p. 88), then the landing 82°56′ N 29°52′ E (DIARIES pp. 96, 125). The real track
+     wandered between these points; the line is drawn straight between the known points. The
+     hours counter runs up to 65 (6).
+   - March line ("WHERE THE ICE TOOK THEM"): straight segments between the dated position
+     fixes in DIARIES (21 July p. 65; ~1 Aug p. 142; ~3 Aug p. 146; mid-Aug pp. 157 and 374;
+     31° E, 81° 50′ N p. 377). The leg from the last fix to White Island is dashed because no
+     fix with a longitude exists for it (September latitudes only, p. ~401).
+   - "THEY WALK TOWARD LAND →": an arrow showing direction only, toward their first goal, Cape
+     Flora in Franz Josef Land (DIARIES p. 125). Its length means nothing.
+25. Photo labels: "PHOTO TAKEN ON THE ICE, 1897", "Before the flight" (the studio portrait of
+   the three, taken before the launch), "Their boat and sledge" (the 1897 photo of the sledge
+   with the boat, shown while the 1930 find of a boat and sledges is described), "WHERE THE
+   FLIGHT ENDED" (01-eagle-down, the landing site, 14 July 1897). Credits per PHOTOS and
+   kit_src/andree-photos/LICENCES.md. The launch photo is "Örnens affärd 11 juli 1897" by
+   G. V. E. Swedenborg (reserve crew member).
+26. Closing tags "Parasites in bear meat?", "Poisonous fumes?", "A polar bear attack?",
+   "How did they die?", "What killed them?": see 17-18.
+
+DRAFT 3 WORDING (2026-12-11, storyteller rewrite at the owner's request; facts unchanged)
+27. Line-by-line map to the items above: "flew off toward the North Pole in a balloon, and never
+   came home" = 1 (the men died on White Island, 13; they were never seen alive again).
+   "nobody knew what had happened to them" = 2, with DIARIES foreword p. v ("the remains of the
+   Andrée Expedition, which had been lost thirty-three years before"), p. 86 ("After a silence of
+   thirty-three years there is heard the reply to all these questions"), Horn p. 263 ("for
+   thirty-three years, had concealed Andrée and his comrades from an expectant world"). Pigeon and
+   buoy messages found 1897-1900 (pp. 76-90) gave positions from the first days of the flight
+   only, not the men's fate. "their film, still waiting to be developed" = 3.
+   "a small island in the Arctic" = 4 (Danskön/Danes Island, Spitsbergen). "the Eagle" = DIARIES
+   (the balloon is called the "Eagle" throughout; Swedish Örnen). "the long ropes they were
+   counting on to steer" = 5 (drag-ropes, p. 108). "They stay in the air for about sixty-five
+   hours" = 6. "they haul sledges loaded with up to two hundred kilos" = 8. "The ice under their
+   feet is drifting ... quietly carries them back the other way" = 9 (p. 142). "less than two
+   weeks later, their notes simply stop" = 11 (5 Oct to 17 Oct). "something that rarely happens"
+   = 12 ("As a rule the island is surrounded by pack-ice"). "the bodies of two of the men" = 13.
+   "with him, tins of film" = 13 (Isbjørn party, 5 Sept: Frænkel's body; "tin boxes with
+   films"). "about twenty pictures come out clear" = 15. "A polar bear they had shot" = DIARIES
+   diary p. ~160 ("I dropped her on the spot ... My fourth shot dropped one cub ... dropped by
+   Strindberg"); plates "Andrée and a Shot Bear" (facing p. 160), "A Welcome Kill" (facing
+   p. 176). "right where their journey ended" = 16.
+28. "There are three main theories. One: parasites from the polar bear meat they ate. Two:
+   poisonous fumes from carbon monoxide. Three: a polar bear attack." = 18: SVALBARD gives
+   exactly these three ("One theory is that they contracted trichinosis from eating polar bear
+   meat; another that they died of carbon monoxide poisoning. More recent research suggests that
+   they may have died after a polar bear attack."). Trichinosis is caused by parasitic worms
+   (Trichinella) eaten in undercooked meat. "Main" = the three the museum names.
+29. On screen (updated): years counter label "FATE UNKNOWN" (replaces "NO TRACE"); "ABOUT 2/3 OF
+   THE STEERING ROPES: LOST" over one rope drawn as a diagram (one rope, its lower two-thirds
+   falling away; it shows the share by weight, item 5, not the number of ropes); credit
+   "Strindberg's notes, as printed in The Andrée Diaries (1931)" (p. 219: "Strindberg notes a
+   return to "Home" at 7.5 in the morning — the last memorandum any of the Expedition made";
+   almanac p. ~435 "17 S. home 7.5 o'cl. a.m."); "How did they die?", "3 main theories",
+   "1. Parasites in bear meat", "2. Carbon monoxide fumes", "3. A polar bear attack", "Which one
+   was it?" (28). Photo credits say "the Andrée expedition" (Strindberg was the expedition's
+   photographer, p. 53, but the plate facing p. 176 says "Film taken by Andrée").
+   Portrait: Tekniska museet B5120, "Portrait of Knut Fraenkel, Salomon August Andrée and Nils
+   Strindberg before the polar expedition 1897. Photograph taken on Flormans studio in Stockholm,
+   3 May 1897" (Commons file 6509725001 description); label "Studio portrait, 3 May 1897".
+   Launch photo: Grenna Museum record gm.saa1068 (DigitaltMuseum), "Örnens affärd 11 juli 1897",
+   photographer G. V. E. Swedenborg (marked certain), Danskön, licence CC0 1.0.
+30. Map positions, DIARIES verbatim: becalmed 12-13 July "the balloon was lying at 82° N. lat. and
+   16° E. long." (p. 88); landing "82° 56' N. lat. and 29° 52' E. long., Gr." (p. 96; p. 125
+   "corrected"); goal "starting for Cape Flora" (p. 125); fixes "21st July in 82° 38' 7" N. lat.
+   and 29° 40' E." (p. 65), "82° 22' N. lat. and 29° 12' E." (p. 142), "82° 27' N. lat. and
+   28° 30' E." (p. 146), "81° 56' 5 N. lat. and 29° 5' E." (p. 157), "our longitude was 30° E.
+   At midday our latitude was 81° 54'" (p. 374), "Our long. to-day 31° E and probably latitude
+   81° 50" (p. 377); September latitudes only, "81° 21'" (12 Sept) and "80° 45'" (15 Sept),
+   "Longitude in the latter case is I am certain considerably more easterly" (p. ~401).
+
+31. Fact-check pass 3 changes (2026-12-11): "For weeks, they haul sledges" (was "For three months"):
+   the march starts 22 July (p. 125, "starting for Cape Flora") and the diary's dated positions
+   show hauling through August (pp. 142-157, 374-377); by 12-15 September the entries describe
+   drifting (p. ~401), and they reach White Island on 5 October. Headline "On foot / across the
+   ice". "right where their flight ended" (was "journey"): the photo shows the landing site,
+   14 July (6, 16). Portrait label reads left to right as the men sit: "FRÆNKEL · ANDRÉE ·
+   STRINDBERG" (museum description order; Andrée seated in the middle). The portrait's credit is
+   "Studio portrait, 3 May 1897" (item 25's "Before the flight" label was replaced). The map's
+   flight line (item 24) is a smooth curve through the three known points (Danes Island, the
+   becalmed position, the landing); the real track between them is not known and the curve does
+   not claim to show it.
+
+32. Fact-check pass 4 changes: "on an island in the Arctic" (size not sourced, "small" dropped).
+   "a second ship finds the third man, and more of their gear, including tins of film" (p. 277:
+   Isbjørn party, 5 Sept, "we had found the sledge … tin boxes with films"). "In Stockholm, their
+   film is developed": the developed rolls came from both finds (p. 304: seven rolls "in the camp",
+   one in the camera, which lay in the boat found by the Bratvaag party, and "another roll lay
+   among the Isbjørn find"), so the script says "their film", not which find. On screen "5 SEPT:
+   MORE GEAR, INCLUDING FILM". The names label under the studio portrait was removed (the
+   museum's caption does not say who stands where); the names are spoken, not tied to faces.
+
+33. Fact-check pass 5 changes: "Here are three theories." (was "three main theories"; SVALBARD
+   names three, without ranking them); headline "3 theories / for how they died". Drift map:
+   the "WHERE THE ICE TOOK THEM" trail now runs only through the first three fixes (21 July,
+   ~1 Aug, ~3 Aug; pp. 65, 142, 146), when they were marching east-south-east toward Cape Flora
+   (p. 125) and the ice carried them west and then north ("drifted with the ice towards the west
+   more quickly than they have marched towards the east", p. 142). The mid-August fixes are
+   left off this beat because their goal changed after early August. Item 24's "drawn straight"
+   is superseded by item 31 (smooth curve). Portrait credit is "Studio portrait · Tekniska museet"
+   (no date on screen).

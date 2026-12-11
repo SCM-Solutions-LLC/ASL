@@ -1,0 +1,407 @@
+{
+  "script": "script/andree-balloon.txt",
+  "sha256": "a3264a8052b9ed154a9cd289f25cf83c942bd4303db41bacc0ce4d9108458b0f",
+  "checked": "2026-12-11",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "In 1897, three men flew off toward the North Pole in a balloon, and never came home. (Hook; a viewer who swipes at 2 s leaves believing three men left by balloon for the Pole in 1897 and did not return: true.)",
+      "where": "spoken (hook)",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403); GRENNA (grennamuseum.se/en/the-andree-expedition/) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "GRENNA: 'On July 11, 1897, the gas balloon \"Örnen\" takes off from Danskön'; DIARIES title: 'balloon expedition to the North Pole in 1897', three men; remains found on White Island 1930, so never came home."
+    },
+    {
+      "n": 2,
+      "claim": "1897 / Bound for the North Pole",
+      "where": "on-screen: headline over launch photo",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403); GRENNA (grennamuseum.se/en/the-andree-expedition/) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "Same as claim 1."
+    },
+    {
+      "n": 3,
+      "claim": "For thirty-three years, nobody knew what had happened to them.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "Foreword p. v: 'lost thirty-three years before'; p. 86 'After a silence of thirty-three years'; Horn p. 263 'for thirty-three years, had concealed Andrée and his comrades from an expectant world'. Pigeon/buoy messages (pp. 76-90) gave only early-flight positions, not their fate."
+    },
+    {
+      "n": 4,
+      "claim": "Years counter 1897 to 1930 with 'FATE UNKNOWN'",
+      "where": "on-screen: years counter",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "As claim 3; 1897 + 33 = 1930."
+    },
+    {
+      "n": 5,
+      "claim": "Then someone found their last camp, and their film, still waiting to be developed.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "Foreword p. v: Bratvaag party 'discovered the remains' 6 Aug 1930; p. 304: rolls found in the camp, four certainly exposed; p. 277 Isbjørn 'tin boxes with films'; caption facing p. 176 'developed in Stockholm'. 'Someone' covers both finds."
+    },
+    {
+      "n": 6,
+      "claim": "UNDEVELOPED FILM",
+      "where": "on-screen: film strip tag",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "p. 304 (exposed rolls in brass cylinders); Hertzberg's chapter (developed after the find)."
+    },
+    {
+      "n": 7,
+      "claim": "It's July eleventh, 1897, on an island in the Arctic.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "GRENNA (grennamuseum.se/en/the-andree-expedition/) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403); SVALBARD (svalbardmuseum.no/en/the-andre-expedition) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "GRENNA: 'July 11, 1897 ... Danskön, Spitsbergen'; SVALBARD '11 July 1897'."
+    },
+    {
+      "n": 8,
+      "claim": "11 July 1897 / Lift-off; 'DANES ISLAND 11 July 1897' map label",
+      "where": "on-screen: headline and map label",
+      "verdict": "confirmed",
+      "source_checked": "GRENNA (grennamuseum.se/en/the-andree-expedition/) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403); tools/andree_maps.py",
+      "note": "Danskön = Danes Island (Danskøya), placed at 10.85 E 79.70 N on its Natural Earth outline."
+    },
+    {
+      "n": 9,
+      "claim": "Salomon Andrée, Nils Strindberg and Knut Frænkel climb into their balloon, the Eagle, and lift off.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "p. 1 'Salomon August Andrée'; title page 'S. A. ANDRÉE, NILS STRINDBERG AND KNUT FRAENKEL'; the balloon is the 'Eagle' throughout (Örnen in GRENNA)."
+    },
+    {
+      "n": 10,
+      "claim": "Three men, one balloon (over studio portrait of the three, no names on it)",
+      "where": "on-screen: headline over portrait",
+      "verdict": "confirmed",
+      "source_checked": "Tekniska museet B5120 description (Commons 6509725001) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403); image viewed in public/img/andree-balloon/portrait-trio.jpg",
+      "note": "Museum description: portrait of Fraenkel, Andrée and Strindberg before the 1897 expedition, Florman studio, 3 May 1897. Image shows three men. No names tied to faces, so no seating claim."
+    },
+    {
+      "n": 11,
+      "claim": "Studio portrait · Tekniska museet (CC BY 2.0)",
+      "where": "on-screen: credit",
+      "verdict": "confirmed",
+      "source_checked": "kit_src/andree-photos/LICENCES.md, public/SOURCES.json, Commons description via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "Studio portrait (Florman studio) per museum description; licence as tagged on Commons per LICENCES.md (Commons metadata not re-read here)."
+    },
+    {
+      "n": 12,
+      "claim": "But almost right away, something goes wrong. / 'Something goes wrong'",
+      "where": "spoken + on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "SVALBARD (svalbardmuseum.no/en/the-andre-expedition) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403); DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "SVALBARD: 'Immediately after the launch, some of the drag-ropes were lost'; DIARIES: drag-rope parts 'lost at the start'."
+    },
+    {
+      "n": 13,
+      "claim": "They lose about two-thirds of the long ropes they were counting on to steer.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "Lost 1,166 lb vs remaining 561 lb: 1,166/1,727 = 67.5% by weight, so 'about two-thirds'. p. 108: the ropes 'were first of all to have made possible a certain steerability of the balloon'; p. ~25 sail + drag-lines deviated the balloon 27° from the wind. 'Long ropes' = drag-ropes."
+    },
+    {
+      "n": 14,
+      "claim": "ABOUT 2/3 OF THE STEERING ROPES: LOST (one rope diagram, lower two-thirds falling away, over the launch photo)",
+      "where": "on-screen: rope diagram",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403); image public/img/andree-balloon/launch-1897.jpg viewed",
+      "note": "Share by weight as claim 13; the drawing is a single schematic rope, not a count, disclosed in SOURCES items 21/29. A6 side note (not a factual error): the launch photo is on screen in this beat with no credit line (credit only shows 0 to 'thirty'; the map credit returns at 'stay'). CC0 needs no credit, but A6 says photo credits stay on screen."
+    },
+    {
+      "n": 15,
+      "claim": "They stay in the air for about sixty-five hours. / '65 hours in the air' with hours counter to 65",
+      "where": "spoken + on-screen: headline and counter",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "p. ~126: 'the \"Eagle\" had remained afloat 65 hours 33 minutes'."
+    },
+    {
+      "n": 16,
+      "claim": "Map flight line: smooth curve from Danes Island through the becalmed point to the landing",
+      "where": "on-screen: flight map",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403); src/shorts/andree-balloon/index.tsx P/curve(); tools/andree_maps.py",
+      "note": "Points: becalmed 82° N 16° E (p. 88; consistent with the pigeon message 13 July, 82° 2' N 15° 5' E, pp. 89-90); landing 82° 56' N 29° 52' E (pp. 96, 125). Pixel positions recomputed and match. The curve between points is not sourced and is declared schematic in SOURCES item 31; it makes no claim about the real track. Suggest the post description says so too (A6)."
+    },
+    {
+      "n": 17,
+      "claim": "Then the balloon comes down on the frozen sea, more than three hundred kilometres from the nearest land.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "'landed on the ice-floe just before 7.30 ... on the morning of the 14th July'; 'more than 360 km. (216 miles) from the nearest land'. 'More than 300' is the narrower, true claim."
+    },
+    {
+      "n": 18,
+      "claim": "DOWN ON THE ICE 14 July · 82°56′N",
+      "where": "on-screen: map label",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "14 July; 82° 56' N (pp. 96, 125). Dot placed at 29.87 E 82.933 N."
+    },
+    {
+      "n": 19,
+      "claim": "300+ KM FROM LAND",
+      "where": "on-screen: map label",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "'more than 360 km ... from the nearest land'."
+    },
+    {
+      "n": 20,
+      "claim": "Amazingly, all three are alive. / 'All three alive'",
+      "where": "spoken + on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "All three kept diaries/notes on the ice and appear in the ice photos (e.g. plate 'A Welcome Kill': Fraenkel and Strindberg, 'Film taken by Andrée'); march from 22 July (p. 125)."
+    },
+    {
+      "n": 21,
+      "claim": "So they do the only thing they can. They start walking. / 'On foot / across the ice'",
+      "where": "spoken + on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "p. 125: Strindberg's notes for 22 July 'starting for Cape Flora'. 'The only thing they can' is narration, not a factual claim."
+    },
+    {
+      "n": 22,
+      "claim": "For weeks, they haul sledges loaded with up to two hundred kilos across the ice.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "Sledges 'each of them being loaded with between 300 and 440 lbs.' (440 lb = 199.6 kg). March from 22 July with dated fixes through mid-August (pp. 142-157, 374-377): weeks."
+    },
+    {
+      "n": 23,
+      "claim": "UP TO 200 KG PER SLEDGE",
+      "where": "on-screen: tag",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "440 lb max per sledge ≈ 200 kg."
+    },
+    {
+      "n": 24,
+      "claim": "But there's a problem they can't see. The ice under their feet is drifting. / 'The ice is moving'",
+      "where": "spoken + on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "p. 142: 'the Expedition has drifted with the ice towards the west more quickly than they have marched towards the east'. 'Can't see' = the drift was only found from position fixes; narrative framing, not contradicted."
+    },
+    {
+      "n": 25,
+      "claim": "They march one way, and the ice quietly carries them back the other way, faster than they can walk.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "p. 142 as above; later 'they had drifted back towards the north'."
+    },
+    {
+      "n": 26,
+      "claim": "THEY WALK TOWARD LAND → (direction arrow toward Cape Flora) and 'LANDING' label",
+      "where": "on-screen: drift map",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403); index.tsx P.flora",
+      "note": "p. 125: goal Cape Flora, Franz Josef Land. Recomputed: Cape Flora (~79.95 N 50.05 E) is at map px ~(4374, 3249), bearing 45° below horizontal from the landing; the arrow points at (3900, 3150), ~52°. Direction only, ~7° off, not misleading."
+    },
+    {
+      "n": 27,
+      "claim": "WHERE THE ICE TOOK THEM → (trail landing → 21 July → ~1 Aug → ~3 Aug)",
+      "where": "on-screen: drift map",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403); index.tsx P.march",
+      "note": "Fixes verbatim: 82° 38' 7\" N 29° 40' E (21 July, p. 65), 82° 22' N 29° 12' E (p. 142), 82° 27' N 28° 30' E (p. 146); pixel positions match. Note: the trail is their net position (march + drift), not drift alone; first leg (14-21 July) is pure drift while camped. Net result after the three fixes is about as far from Cape Flora as the landing, matching the narration."
+    },
+    {
+      "n": 28,
+      "claim": "On October fifth, they finally reach land: a remote island called White Island.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "'landing on White Island on the 5th October'; almanac 5 Oct 'Moved to land'; Horn: 'one of the most inaccessible places'."
+    },
+    {
+      "n": 29,
+      "claim": "5 October / Land at last; 'WHITE ISLAND 5 October 1897' with dashed leg to the island",
+      "where": "on-screen: headline and map",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403); index.tsx Island scene",
+      "note": "Date as above; Kvitøya placed at its Natural Earth position. The dashed leg starts at the last mid-August fix (31° E, 81° 50' N, p. 377), a dot not shown on the earlier trail, and its shape is schematic (no longitudes after mid-Aug, p. ~401); disclosed in SOURCES item 24. Not misleading."
+    },
+    {
+      "n": 30,
+      "claim": "They set up camp. And less than two weeks later, their notes simply stop.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "p. 219: 'the 17th October, when Strindberg notes a return to \"Home\" ... the last memorandum any of the Expedition made'; 5 to 17 Oct = 12 days."
+    },
+    {
+      "n": 31,
+      "claim": "Their last dated note: 17 Oct 1897 / Then nothing. — credit 'Strindberg's notes, as printed in The Andrée Diaries (1931)'",
+      "where": "on-screen: last-note card",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "p. 219 and almanac p. ~435 '17 S. home 7.5 o'cl. a.m.'; the note is Strindberg's."
+    },
+    {
+      "n": 32,
+      "claim": "Thirty-three years pass. Then, in the summer of 1930, the sea around the island is almost free of ice, something that rarely happens.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "Horn: 'As a rule the island is surrounded by pack-ice ... but when we steered eastward on the 5th August, the sea was almost entirely free from ice'."
+    },
+    {
+      "n": 33,
+      "claim": "33 years later; 1930: THE SEA IS ALMOST ICE-FREE",
+      "where": "on-screen: headline and tag",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "As claim 32."
+    },
+    {
+      "n": 34,
+      "claim": "A crew of Norwegian sealers goes ashore. They find a boat, sledges, and the bodies of two of the men.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "Bratvaag of Aalesund; foreword p. v 'On landing, on the 6th August, the sealers of the party discovered the remains'; Andrée's body (p. ~210) and Strindberg's (p. ~217) found by Bratvaag people; boat and sledges found."
+    },
+    {
+      "n": 35,
+      "claim": "6 AUG: NORWEGIAN SEALERS LAND",
+      "where": "on-screen: tag",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "Foreword p. v, 6 August."
+    },
+    {
+      "n": 36,
+      "claim": "Their boat and sledge + 'PHOTO TAKEN ON THE ICE, 1897' (over the 1897 photo of the sledge carrying the boat)",
+      "where": "on-screen: headline and tag over photo",
+      "verdict": "confirmed",
+      "source_checked": "public/img/andree-balloon/sledge-boat.jpg viewed; kit_src/andree-photos/LICENCES.md",
+      "note": "Image shows two men hauling the boat on a sledge across ice. The '1897' tag appears with the headline, so the photo is not passed off as the 1930 find."
+    },
+    {
+      "n": 37,
+      "claim": "A month later, a second ship finds the third man, and more of their gear, including tins of film.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "Isbjørn (Stubbendorff) landed 5 Sept (6 Aug + ~1 month); 'Of Fraenkel's body there remained only the upper part'; p. 277 'we had found the sledge ... tin boxes with films'."
+    },
+    {
+      "n": 38,
+      "claim": "5 SEPT: MORE GEAR, INCLUDING FILM",
+      "where": "on-screen: tag over film strip",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "p. 277, 5 September."
+    },
+    {
+      "n": 39,
+      "claim": "In Stockholm, their film is developed. / 'The film, developed'",
+      "where": "spoken + on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "Caption facing p. 176: 'Film taken by Andrée in 1897 and developed in Stockholm'; p. 304 rolls from both finds, so 'their film' is right."
+    },
+    {
+      "n": 40,
+      "claim": "After thirty-three years in the ice, about twenty pictures come out clear.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "Hertzberg: 'from the 192 exposures ... some 50 ... Of these, 20 were so clear'. 1897 to 1930 = 33 years."
+    },
+    {
+      "n": 41,
+      "claim": "192 FRAMES · ABOUT 20 CLEAR",
+      "where": "on-screen: tag",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "Hertzberg: 192 exposures on the four exposed rolls; 20 clear. 'Frames' = exposures."
+    },
+    {
+      "n": 42,
+      "claim": "The men, hauling their sledges. Their tent. A polar bear they had shot.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403); PHOTOS per kit_src/andree-photos/LICENCES.md",
+      "note": "Bear: diary p. ~160 ('I dropped her on the spot ... dropped by Strindberg'); plates 'Andrée and a Shot Bear', 'A Welcome Kill'. Photo identities (sledge-ridge, camp-tent, polar-bear) per Commons/museum metadata recorded in LICENCES.md; not re-read here."
+    },
+    {
+      "n": 43,
+      "claim": "And their balloon, lying on the ice, right where their flight ended. / 'WHERE THE FLIGHT ENDED'",
+      "where": "spoken + on-screen: tag over eagle-down photo",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403); public/img/andree-balloon/eagle-down.jpg viewed",
+      "note": "Image shows the balloon down on the ice with two men by the gondola. p. 116: 'Strindberg's photographs, taken immediately after the landing'. The scan shows faint book text bleeding through; not a factual issue."
+    },
+    {
+      "n": 44,
+      "claim": "Photos: the Andrée expedition, 1897 / ..., developed 1930 · Tekniska museet (CC BY 2.0) and public domain",
+      "where": "on-screen: photo credits",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403); kit_src/andree-photos/LICENCES.md; public/SOURCES.json",
+      "note": "p. 53 Strindberg the photographer, plate says 'Film taken by Andrée': 'the Andrée expedition' covers both. 'Developed 1930': film found Aug/Sept 1930, printed in the 1930 Swedish edition. Licences per LICENCES.md (Commons metadata, not re-read here)."
+    },
+    {
+      "n": 45,
+      "claim": "Örnen leaves Danes Island, 11 July 1897 · photo: G. V. E. Swedenborg · Grenna Museum (CC0)",
+      "where": "on-screen: launch photo credit",
+      "verdict": "confirmed",
+      "source_checked": "DigitaltMuseum gm.saa1068 via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403); image viewed",
+      "note": "Museum record: 'Örnens affärd 11 juli 1897', photographer Swedenborg (certain), Danskön, CC0 1.0. Image shows the balloon airborne over water with ropes trailing."
+    },
+    {
+      "n": 46,
+      "claim": "Map: GEBCO seafloor, Natural Earth land · positions from the men's own notes (The Andrée Diaries, 1931)",
+      "where": "on-screen: map credit",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403); tools/andree_maps.py; public/SOURCES.json",
+      "note": "Every plotted fix comes from positions the men observed, as given in DIARIES (pp. 65, 88, 96/125, 142, 146, 157, 374, 377). Islands from Natural Earth; seafloor GEBCO."
+    },
+    {
+      "n": 47,
+      "claim": "So how did they die? To this day, nobody knows for sure. / 'How did they die?'",
+      "where": "spoken + on-screen: headline",
+      "verdict": "confirmed",
+      "source_checked": "SVALBARD (svalbardmuseum.no/en/the-andre-expedition) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403); GRENNA (grennamuseum.se/en/the-andree-expedition/) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "SVALBARD 'The cause remains a mystery'; GRENNA 'The cause of death still eludes us'."
+    },
+    {
+      "n": 48,
+      "claim": "Here are three theories. One: parasites from the polar bear meat they ate. Two: poisonous fumes from carbon monoxide. Three: a polar bear attack.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "SVALBARD (svalbardmuseum.no/en/the-andre-expedition) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "SVALBARD: 'trichinosis from eating polar bear meat; another that they died of carbon monoxide poisoning ... may have died after a polar bear attack'. Trichinosis = infection by Trichinella worms (a definition, not in the extract). 'Here are three theories' does not say these are the only ones."
+    },
+    {
+      "n": 49,
+      "claim": "3 theories / for how they died; '1. Parasites in bear meat', '2. Carbon monoxide fumes', '3. A polar bear attack'; 'Which one was it?'",
+      "where": "on-screen: headline, tags, closing question",
+      "verdict": "confirmed",
+      "source_checked": "SVALBARD (svalbardmuseum.no/en/the-andre-expedition) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "As claim 48. 'Which one was it?' is a question; it hints that the answer is one of the three, but the narration said nobody knows for sure."
+    },
+    {
+      "n": 50,
+      "claim": "Thumbnail: ARCTIC, 1897 / 3 MEN VANISHED / FOR 33 YEARS / THEN THEIR FILM WAS FOUND",
+      "where": "on-screen: thumbnail (src/thumbnails.tsx)",
+      "verdict": "confirmed",
+      "source_checked": "DIARIES (The Andrée Diaries, 1931) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403); GRENNA (grennamuseum.se/en/the-andree-expedition/) via /tmp/andree-src/quotes.md (owner's verbatim extracts; archive.org, svalbardmuseum.no, grennamuseum.se, digitaltmuseum.se refused by this machine's proxy, HTTP 403)",
+      "note": "1897 launch; remains and film found 1930 (foreword p. v; p. 277; p. 304)."
+    }
+  ]
+}

@@ -405,6 +405,43 @@ const TunguskaYouTube: React.FC = () => (
   </AbsoluteFill>
 );
 
+// Andrée 1897: the real launch photo (the Eagle lifting off over the water at Danes Island). The hook is
+// literally true and holds back what the film showed.
+const ANDREE_IMG = { w: 1200, h: 853, balloonX: 0.515 };
+const ANDREE_TONE = "sepia(0.3) contrast(1.15) brightness(1.02)";
+const AndreeCover: React.FC = () => {
+  const h = 1920;
+  const w = (h * ANDREE_IMG.w) / ANDREE_IMG.h;
+  return (
+    <AbsoluteFill style={{ background: "#0b0a09", overflow: "hidden" }}>
+      <Img src={staticFile("img/andree-balloon/launch-1897.jpg")} style={{ position: "absolute", height: h, width: w, top: 0, left: 540 - w * ANDREE_IMG.balloonX, filter: ANDREE_TONE }} />
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.05) 34%, rgba(0,0,0,0.05) 62%, rgba(0,0,0,0.75) 100%)" }} />
+      <div style={{ ...word(64, "#fff3d6"), top: 300, letterSpacing: "0.08em" }}>ARCTIC, 1897</div>
+      <div style={{ ...word(112), top: 380, whiteSpace: "nowrap" }}>3 MEN VANISHED</div>
+      <div style={{ ...word(112), top: 500, whiteSpace: "nowrap" }}>FOR 33 YEARS</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1380, display: "flex", justifyContent: "center" }}>
+        <div style={{ background: "#f9d23c", color: "#121212", fontFamily: CAPTION, fontWeight: 900, fontSize: 96, padding: "10px 34px", lineHeight: 1.05, textAlign: "center", boxShadow: "0 20px 60px rgba(0,0,0,0.5)" }}>
+          THEN THEIR
+          <br />
+          FILM WAS FOUND
+        </div>
+      </div>
+      <div style={{ ...word(30, "#ccc"), top: 1660, letterSpacing: "0.04em", textTransform: "none" }}>Photo: G. V. E. Swedenborg, 11 July 1897 · Grenna Museum (CC0)</div>
+    </AbsoluteFill>
+  );
+};
+const AndreeYouTube: React.FC = () => (
+  <AbsoluteFill style={{ background: "#0b0a09", overflow: "hidden" }}>
+    <Img src={staticFile("img/andree-balloon/launch-1897.jpg")} style={{ position: "absolute", width: 1500, height: 1066, top: -230, left: -230, filter: ANDREE_TONE }} />
+    <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(0,0,0,0) 38%, rgba(0,0,0,0.75) 100%)" }} />
+    <div style={{ position: "absolute", left: 640, right: 36, top: 150, fontFamily: CAPTION, fontWeight: 900, color: "#fff", textShadow: SHADOW, lineHeight: 1.02, textAlign: "right" }}>
+      <div style={{ fontSize: 40, color: "#fff3d6", letterSpacing: "0.06em" }}>ARCTIC, 1897</div>
+      <div style={{ fontSize: 76, marginTop: 14 }}>3 MEN VANISHED FOR 33 YEARS</div>
+      <div style={{ display: "inline-block", marginTop: 26, background: "#f9d23c", color: "#121212", textShadow: "none", fontSize: 62, padding: "6px 18px" }}>THEN THEIR FILM WAS FOUND</div>
+    </div>
+  </AbsoluteFill>
+);
+
 export const THUMBS: { id: string; component: React.FC; width?: number; height?: number }[] = [
   { id: "thumb-altar-stone", component: AltarStone },
   { id: "thumb-deepest-hole-long", component: DeepestHole },
@@ -415,4 +452,6 @@ export const THUMBS: { id: string; component: React.FC; width?: number; height?:
   { id: "thumb-voyager-light-day", component: VoyagerCover },
   { id: "thumb-tunguska", component: TunguskaCover },
   { id: "thumb-tunguska-youtube", component: TunguskaYouTube, width: 1280, height: 720 },
+  { id: "thumb-andree-balloon", component: AndreeCover },
+  { id: "thumb-andree-balloon-youtube", component: AndreeYouTube, width: 1280, height: 720 },
 ];
