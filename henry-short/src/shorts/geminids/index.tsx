@@ -472,7 +472,7 @@ const Radar: React.FC = () => {
 
 // Blender (Cycles) renders of Phaethon, made by tools/blender/phaethon.py on the Mac: 9.5 s clips,
 // 1080x1920. Each plays from the start of its shot; `rate` slows a clip that must cover a longer shot.
-const BLENDER: boolean = false; // true once public/3d/geminids-*.mp4 are in the repo
+const BLENDER: boolean = true; // true once public/3d/geminids-*.mp4 are in the repo
 const Blend: React.FC<{ id: string; from: number; rate?: number }> = ({ id, from, rate = 1 }) => {
   const { W, H, v } = useP();
   return (
@@ -488,13 +488,13 @@ const BlendShots: React.FC = () => {
   const y = H * (v ? 0.74 : 0.84);
   return (
     <>
-      <Shot a={F.named - X} b={F.lives - X}><Blend id="A" from={F.named - X} /></Shot>
+      <Shot a={F.named - X} b={F.lives - X}><Blend id="A" from={F.named - X} rate={1.6} /></Shot>
       <Shot a={F.surface - X} b={F.suspected - X}><Blend id="B" from={F.surface - X} /></Shot>
-      <Shot a={F.suspected - X} b={F.spacecraft - X}><Blend id="C" from={F.suspected - X} /></Shot>
+      <Shot a={F.suspected - X} b={F.spacecraft - X}><Blend id="C" from={F.suspected - X} rate={2.1} /></Shot>
       <Shot a={F.spacecraft - X} b={F.y2023 - X}><Blend id="D1" from={F.spacecraft - X} /></Shot>
       <Shot a={F.y2023 - X} b={F.parker - X}><Blend id="D2" from={F.y2023 - X} /></Shot>
       <Shot a={F.some - X} b={F.japanese - X}><Blend id="E" from={F.some - X} rate={0.9} /></Shot>
-      <Shot a={F.japanese - X} b={F.until - X}><Blend id="F" from={F.japanese - X} /></Shot>
+      <Shot a={F.japanese - X} b={F.until - X}><Blend id="F" from={F.japanese - X} rate={1.4} /></Shot>
       <HighlightTag from={F.seven - 2} to={F.suspected - X} x={W / 2} y={y} text="ABOUT 700 °C" />
       <HighlightTag from={F.sodium} to={F.parker - X} x={W / 2} y={y} text="NOT DUST: SODIUM GAS" />
       <HighlightTag from={F.thousand - 2} to={F.broke - X} x={W / 2} y={y} text="600–2,000 YEARS AGO?" />
