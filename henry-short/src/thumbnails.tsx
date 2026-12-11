@@ -418,7 +418,7 @@ const VikingsCover: React.FC = () => (
     </AbsoluteFill>
     <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 36%, rgba(0,0,0,0) 66%, rgba(0,0,0,0.6) 100%)" }} />
     <div style={{ ...word(58, "#fff3d6"), top: 300, letterSpacing: "0.06em" }}>A TREE RING REVEALS</div>
-    <div style={{ ...word(112), top: 380, whiteSpace: "nowrap" }}>THE YEAR</div>
+    <div style={{ ...word(112), top: 380, whiteSpace: "nowrap" }}>A YEAR</div>
     <div style={{ ...word(112), top: 494, whiteSpace: "nowrap" }}>VIKINGS WERE</div>
     <div style={{ ...word(112), top: 608, whiteSpace: "nowrap" }}>IN AMERICA</div>
     <div style={{ position: "absolute", left: 0, right: 0, top: 1440, display: "flex", justifyContent: "center" }}>
@@ -432,7 +432,7 @@ const VikingsYouTube: React.FC = () => (
     <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.78) 100%)" }} />
     <div style={{ position: "absolute", left: 620, right: 40, top: 130, fontFamily: CAPTION, fontWeight: 900, color: "#fff", textShadow: SHADOW, lineHeight: 1.04, textAlign: "right" }}>
       <div style={{ fontSize: 38, color: "#fff3d6", letterSpacing: "0.05em" }}>A TREE RING REVEALS</div>
-      <div style={{ fontSize: 66, marginTop: 14 }}>THE YEAR VIKINGS</div>
+      <div style={{ fontSize: 66, marginTop: 14 }}>A YEAR VIKINGS</div>
       <div style={{ fontSize: 66 }}>WERE IN AMERICA</div>
       <div style={{ display: "inline-block", marginTop: 26, background: "#f9d23c", color: "#121212", textShadow: "none", fontSize: 84, padding: "4px 26px" }}>1 0 ? ?</div>
     </div>

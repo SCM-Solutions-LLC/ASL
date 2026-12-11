@@ -27,9 +27,9 @@ const F = {
   start: 0,
   telegraph: at("telegraph", 0),
   fire: at("fire"),
-  but: at("but", 0),
+  but: at("in", 1), // hook line 2, "In 993, ..."
   bigger: at("bigger", 0),
-  and: at("and", 0),
+  and: at("that", 0), // hook line 3, "That tree-ring mark ..."
   exact: at("exact", 0),
   vikingsHook: at("vikings", 0),
   september: at("september"),
@@ -53,14 +53,14 @@ const F = {
   ring1: at("ring", 0),
   y2013: at("2013"),
   sudden: at("sudden"),
-  y993: at("993", 0),
+  y993: at("993", 1),
   trees2: at("trees", 2),
   hemispheres: at("hemispheres"),
   same: at("same", 0),
   most: at("most"),
-  sun: at("sun", 1),
+  sun: at("sun", 0),
   now: at("now"),
-  around: at("around"),
+  around: at("around", 2), // "Around a thousand years ago" (0: "around the world", 1: "around the year 993")
   greenland: at("greenland"),
   lanse: at("l'anse"),
   newfoundland: at("newfoundland"),
@@ -816,14 +816,14 @@ const Ui: React.FC = () => (
 
     <FollowCard from={FOLLOW} />
     <HeadlineBox line1="1859: a storm" line2="from the Sun" from={0} to={F.but - X} />
-    <HeadlineBox line1="Trees recorded" line2="a bigger blast" from={F.but - X} to={F.and - X} />
-    <HeadlineBox line1="The exact year" line2="Vikings were here" from={F.and - X} to={F.september - X} />
+    <HeadlineBox line1="993: an even" line2="bigger blast" from={F.but - X} to={F.and - X} />
+    <HeadlineBox line1="An exact year" line2="Vikings were here" from={F.and - X} to={F.september - X} />
     <HeadlineBox line1="1 Sept 1859" line2="a flash on the Sun" from={F.september - X} to={F.less - X} />
     <HeadlineBox line1="The storm" line2="hits Earth" from={F.less - X} to={F.auroras - X} />
     <HeadlineBox line1="Auroras" line2="far to the south" from={F.auroras - X} to={F.yet - X} />
     <HeadlineBox line1="In tree rings:" line2="no clear trace" from={F.yet - X} to={F.takes - X} />
     <HeadlineBox line1="What trees" line2="do record" from={F.takes - X} to={F.y2013 - X} />
-    <HeadlineBox line1="2013:" line2="a jump in 993" from={F.y2013 - X} to={F.trees2 - X} />
+    <HeadlineBox line1="2013: a jump" line2="around 993" from={F.y2013 - X} to={F.trees2 - X} />
     <HeadlineBox line1="Around the" line2="whole world" from={F.trees2 - X} to={F.most - X} />
     <HeadlineBox line1="Most likely" line2="from the Sun" from={F.most - X} to={F.now - X} />
     <HeadlineBox line1="Norse sailors" line2="from Greenland" from={F.now - X} to={F.decades - X} />
