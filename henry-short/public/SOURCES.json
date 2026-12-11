@@ -563,5 +563,47 @@
     "licence": "public-domain",
     "ship": true,
     "note": "Zealandia carousel. Cato Trough region off Queensland, zoom 8 tiles. Slide 5."
+  },
+  "public/img/dinosaurs-spring/during2022-fig1.png": {
+    "source": "During, M. A. D., et al. (2022). 'The Mesozoic terminated in boreal spring.' Nature 603, 91-94. doi:10.1038/s41586-022-04446-1. CC BY 4.0. Credit: 'During et al. 2022, Nature, CC BY 4.0'. Figure 1, https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-022-04446-1/MediaObjects/41586_2022_4446_Fig1_HTML.png (downloaded via the Mac 2026-12-11, original bytes).",
+    "licence": "cc-by-4.0",
+    "ship": true,
+    "note": "Dinosaurs-spring short: Tanis fish fossils, spherules in the gills. Cropped on screen; credit in captions/description."
+  },
+  "public/img/dinosaurs-spring/during2022-fig2.png": {
+    "source": "During, M. A. D., et al. (2022). 'The Mesozoic terminated in boreal spring.' Nature 603, 91-94. doi:10.1038/s41586-022-04446-1. CC BY 4.0. Credit: 'During et al. 2022, Nature, CC BY 4.0'. Figure 2, https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-022-04446-1/MediaObjects/41586_2022_4446_Fig2_HTML.png.",
+    "licence": "cc-by-4.0",
+    "ship": true,
+    "note": "Dinosaurs-spring short: bone thin sections (growth record). Cropped on screen."
+  },
+  "public/img/dinosaurs-spring/during2022-fig3.png": {
+    "source": "During, M. A. D., et al. (2022). 'The Mesozoic terminated in boreal spring.' Nature 603, 91-94. doi:10.1038/s41586-022-04446-1. CC BY 4.0. Credit: 'During et al. 2022, Nature, CC BY 4.0'. Figure 3, https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs41586-022-04446-1/MediaObjects/41586_2022_4446_Fig3_HTML.png.",
+    "licence": "cc-by-4.0",
+    "ship": true,
+    "note": "Dinosaurs-spring short: carbon isotope series + synchrotron scan. Cropped on screen."
+  },
+  "public/img/dinosaurs-spring/during2022-extfig1.jpg": {
+    "source": "During, M. A. D., et al. (2022). 'The Mesozoic terminated in boreal spring.' Nature 603, 91-94. doi:10.1038/s41586-022-04446-1. CC BY 4.0. Credit: 'During et al. 2022, Nature, CC BY 4.0'. Extended Data Fig. 1, https://media.springernature.com/full/springer-static/esm/art%3A10.1038%2Fs41586-022-04446-1/MediaObjects/41586_2022_4446_Fig4_ESM.jpg.",
+    "licence": "cc-by-4.0",
+    "ship": true,
+    "note": "Dinosaurs-spring short: fish fossils in the Tanis deposit."
+  },
+  "public/video/dinosaurs-spring/during2022-sv1-gills.mp4": {
+    "source": "During, M. A. D., et al. (2022). 'The Mesozoic terminated in boreal spring.' Nature 603, 91-94. doi:10.1038/s41586-022-04446-1. CC BY 4.0. Credit: 'During et al. 2022, Nature, CC BY 4.0'. Supplementary Video 1, https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-022-04446-1/MediaObjects/41586_2022_4446_MOESM4_ESM.mp4. Trimmed from 0:26, 38 s, audio removed, re-encoded x264 CRF 18 (adaptation noted under CC BY).",
+    "licence": "cc-by-4.0",
+    "ship": true,
+    "note": "Dinosaurs-spring short: synchrotron scan of spherules in a fish's gill rakers."
+  },
+  "public/img/dinosaurs-spring/earth-bluemarble-apr.jpg": {
+    "source": "NASA Earth Observatory / Blue Marble Next Generation (Reto Stöckli), topography + bathymetry, April 2004, https://assets.science.nasa.gov/content/dam/science/esd/eo/images/bmng/bmng-topography-bathymetry/april/world.topo.bathy.200404.3x5400x2700.jpg. NASA imagery is not copyrighted.",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Dinosaurs-spring short: Earth texture for the globe (today's coastlines, labelled on screen)."
+  },
+  "public/img/dinosaurs-spring/paddlefish-usfws.jpg": {
+    "source": "U.S. Fish and Wildlife Service, 'Paddlefish', https://commons.wikimedia.org/wiki/File:Paddlefish-USFWS-Fish-and-Aquatic-Conservation-2160x1440.jpg. Work of the US federal government.",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Dinosaurs-spring short: a living paddlefish (labelled 'A PADDLEFISH TODAY')."
   }
 }

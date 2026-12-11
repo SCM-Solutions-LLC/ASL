@@ -1,0 +1,1498 @@
+{
+ "generated_by": "tools/tts.py --engine qwen3 --seed 0 --tempo 1.0 (sentences 10, 16, 17 re-synthesised alone with the same seed and spliced in, 2026-12-11)",
+ "script": "script/dinosaurs-spring.txt",
+ "audio": "public/vo/dinosaurs-spring.wav",
+ "sha256": "f926edbc5a0129d8d75abaa7043997de8597c4ab9d601c90d2240173e198a33c",
+ "words": [
+  {
+   "text": "The",
+   "start": 0.0,
+   "end": 0.274
+  },
+  {
+   "text": "asteroid",
+   "start": 0.274,
+   "end": 0.68
+  },
+  {
+   "text": "that",
+   "start": 0.68,
+   "end": 0.98
+  },
+  {
+   "text": "ended",
+   "start": 0.98,
+   "end": 1.307
+  },
+  {
+   "text": "the",
+   "start": 1.307,
+   "end": 1.58
+  },
+  {
+   "text": "age",
+   "start": 1.58,
+   "end": 1.854
+  },
+  {
+   "text": "of",
+   "start": 1.854,
+   "end": 2.101
+  },
+  {
+   "text": "dinosaurs",
+   "start": 2.101,
+   "end": 2.534
+  },
+  {
+   "text": "struck",
+   "start": 2.534,
+   "end": 2.887
+  },
+  {
+   "text": "sixty-six",
+   "start": 2.887,
+   "end": 3.293
+  },
+  {
+   "text": "million",
+   "start": 3.293,
+   "end": 3.673
+  },
+  {
+   "text": "years",
+   "start": 3.673,
+   "end": 3.999
+  },
+  {
+   "text": "ago.",
+   "start": 3.999,
+   "end": 4.273
+  },
+  {
+   "text": "Scientists",
+   "start": 4.64,
+   "end": 5.145
+  },
+  {
+   "text": "think",
+   "start": 5.145,
+   "end": 5.506
+  },
+  {
+   "text": "they",
+   "start": 5.506,
+   "end": 5.838
+  },
+  {
+   "text": "know",
+   "start": 5.838,
+   "end": 6.17
+  },
+  {
+   "text": "what",
+   "start": 6.17,
+   "end": 6.502
+  },
+  {
+   "text": "season",
+   "start": 6.502,
+   "end": 6.892
+  },
+  {
+   "text": "it",
+   "start": 6.892,
+   "end": 7.165
+  },
+  {
+   "text": "was.",
+   "start": 7.165,
+   "end": 7.468
+  },
+  {
+   "text": "And",
+   "start": 7.76,
+   "end": 8.079
+  },
+  {
+   "text": "that",
+   "start": 8.079,
+   "end": 8.43
+  },
+  {
+   "text": "season",
+   "start": 8.43,
+   "end": 8.842
+  },
+  {
+   "text": "may",
+   "start": 8.842,
+   "end": 9.161
+  },
+  {
+   "text": "help",
+   "start": 9.161,
+   "end": 9.511
+  },
+  {
+   "text": "explain",
+   "start": 9.511,
+   "end": 9.954
+  },
+  {
+   "text": "who",
+   "start": 9.954,
+   "end": 10.273
+  },
+  {
+   "text": "survived.",
+   "start": 10.273,
+   "end": 10.747
+  },
+  {
+   "text": "The",
+   "start": 10.96,
+   "end": 11.197
+  },
+  {
+   "text": "clue",
+   "start": 11.197,
+   "end": 11.457
+  },
+  {
+   "text": "comes",
+   "start": 11.457,
+   "end": 11.74
+  },
+  {
+   "text": "from",
+   "start": 11.74,
+   "end": 12.001
+  },
+  {
+   "text": "fish",
+   "start": 12.001,
+   "end": 12.261
+  },
+  {
+   "text": "that",
+   "start": 12.261,
+   "end": 12.521
+  },
+  {
+   "text": "died",
+   "start": 12.521,
+   "end": 12.781
+  },
+  {
+   "text": "the",
+   "start": 12.781,
+   "end": 13.018
+  },
+  {
+   "text": "day",
+   "start": 13.018,
+   "end": 13.255
+  },
+  {
+   "text": "it",
+   "start": 13.255,
+   "end": 13.47
+  },
+  {
+   "text": "hit.",
+   "start": 13.47,
+   "end": 13.707
+  },
+  {
+   "text": "In",
+   "start": 13.92,
+   "end": 14.194
+  },
+  {
+   "text": "North",
+   "start": 14.194,
+   "end": 14.555
+  },
+  {
+   "text": "Dakota,",
+   "start": 14.555,
+   "end": 14.946
+  },
+  {
+   "text": "about",
+   "start": 14.946,
+   "end": 15.308
+  },
+  {
+   "text": "three",
+   "start": 15.308,
+   "end": 15.669
+  },
+  {
+   "text": "thousand",
+   "start": 15.669,
+   "end": 16.119
+  },
+  {
+   "text": "kilometres",
+   "start": 16.119,
+   "end": 16.624
+  },
+  {
+   "text": "from",
+   "start": 16.624,
+   "end": 16.956
+  },
+  {
+   "text": "the",
+   "start": 16.956,
+   "end": 17.259
+  },
+  {
+   "text": "crater,",
+   "start": 17.259,
+   "end": 17.65
+  },
+  {
+   "text": "there's",
+   "start": 17.65,
+   "end": 18.07
+  },
+  {
+   "text": "a",
+   "start": 18.07,
+   "end": 18.315
+  },
+  {
+   "text": "fossil",
+   "start": 18.315,
+   "end": 18.706
+  },
+  {
+   "text": "site",
+   "start": 18.706,
+   "end": 19.038
+  },
+  {
+   "text": "called",
+   "start": 19.038,
+   "end": 19.429
+  },
+  {
+   "text": "Tanis.",
+   "start": 19.429,
+   "end": 19.79
+  },
+  {
+   "text": "Minutes",
+   "start": 20.0,
+   "end": 20.443
+  },
+  {
+   "text": "after",
+   "start": 20.443,
+   "end": 20.824
+  },
+  {
+   "text": "the",
+   "start": 20.824,
+   "end": 21.143
+  },
+  {
+   "text": "impact,",
+   "start": 21.143,
+   "end": 21.555
+  },
+  {
+   "text": "a",
+   "start": 21.555,
+   "end": 21.813
+  },
+  {
+   "text": "surge",
+   "start": 21.813,
+   "end": 22.194
+  },
+  {
+   "text": "of",
+   "start": 22.194,
+   "end": 22.482
+  },
+  {
+   "text": "water",
+   "start": 22.482,
+   "end": 22.864
+  },
+  {
+   "text": "swept",
+   "start": 22.864,
+   "end": 23.245
+  },
+  {
+   "text": "up",
+   "start": 23.245,
+   "end": 23.533
+  },
+  {
+   "text": "a",
+   "start": 23.533,
+   "end": 23.791
+  },
+  {
+   "text": "river",
+   "start": 23.791,
+   "end": 24.172
+  },
+  {
+   "text": "there,",
+   "start": 24.172,
+   "end": 24.553
+  },
+  {
+   "text": "while",
+   "start": 24.553,
+   "end": 24.934
+  },
+  {
+   "text": "tiny",
+   "start": 24.934,
+   "end": 25.284
+  },
+  {
+   "text": "beads",
+   "start": 25.284,
+   "end": 25.665
+  },
+  {
+   "text": "of",
+   "start": 25.665,
+   "end": 25.954
+  },
+  {
+   "text": "glass,",
+   "start": 25.954,
+   "end": 26.335
+  },
+  {
+   "text": "made",
+   "start": 26.335,
+   "end": 26.685
+  },
+  {
+   "text": "from",
+   "start": 26.685,
+   "end": 27.035
+  },
+  {
+   "text": "melted",
+   "start": 27.035,
+   "end": 27.447
+  },
+  {
+   "text": "rock,",
+   "start": 27.447,
+   "end": 27.798
+  },
+  {
+   "text": "rained",
+   "start": 27.798,
+   "end": 28.21
+  },
+  {
+   "text": "down",
+   "start": 28.21,
+   "end": 28.56
+  },
+  {
+   "text": "from",
+   "start": 28.56,
+   "end": 28.91
+  },
+  {
+   "text": "the",
+   "start": 28.91,
+   "end": 29.229
+  },
+  {
+   "text": "sky.",
+   "start": 29.229,
+   "end": 29.549
+  },
+  {
+   "text": "Paddlefish",
+   "start": 29.84,
+   "end": 30.308
+  },
+  {
+   "text": "and",
+   "start": 30.308,
+   "end": 30.588
+  },
+  {
+   "text": "sturgeon",
+   "start": 30.588,
+   "end": 31.004
+  },
+  {
+   "text": "were",
+   "start": 31.004,
+   "end": 31.312
+  },
+  {
+   "text": "buried",
+   "start": 31.312,
+   "end": 31.673
+  },
+  {
+   "text": "alive,",
+   "start": 31.673,
+   "end": 32.008
+  },
+  {
+   "text": "with",
+   "start": 32.008,
+   "end": 32.316
+  },
+  {
+   "text": "those",
+   "start": 32.316,
+   "end": 32.65
+  },
+  {
+   "text": "beads",
+   "start": 32.65,
+   "end": 32.985
+  },
+  {
+   "text": "caught",
+   "start": 32.985,
+   "end": 33.347
+  },
+  {
+   "text": "in",
+   "start": 33.347,
+   "end": 33.6
+  },
+  {
+   "text": "their",
+   "start": 33.6,
+   "end": 33.935
+  },
+  {
+   "text": "gills.",
+   "start": 33.935,
+   "end": 34.269
+  },
+  {
+   "text": "Paddlefish",
+   "start": 34.88,
+   "end": 35.332
+  },
+  {
+   "text": "feed",
+   "start": 35.332,
+   "end": 35.629
+  },
+  {
+   "text": "by",
+   "start": 35.629,
+   "end": 35.874
+  },
+  {
+   "text": "straining",
+   "start": 35.874,
+   "end": 36.302
+  },
+  {
+   "text": "water",
+   "start": 36.302,
+   "end": 36.625
+  },
+  {
+   "text": "through",
+   "start": 36.625,
+   "end": 37.001
+  },
+  {
+   "text": "their",
+   "start": 37.001,
+   "end": 37.325
+  },
+  {
+   "text": "gills.",
+   "start": 37.325,
+   "end": 37.648
+  },
+  {
+   "text": "So",
+   "start": 38.24,
+   "end": 38.514
+  },
+  {
+   "text": "the",
+   "start": 38.514,
+   "end": 38.816
+  },
+  {
+   "text": "beads",
+   "start": 38.816,
+   "end": 39.178
+  },
+  {
+   "text": "show",
+   "start": 39.178,
+   "end": 39.51
+  },
+  {
+   "text": "these",
+   "start": 39.51,
+   "end": 39.871
+  },
+  {
+   "text": "fish",
+   "start": 39.871,
+   "end": 40.204
+  },
+  {
+   "text": "were",
+   "start": 40.204,
+   "end": 40.536
+  },
+  {
+   "text": "still",
+   "start": 40.536,
+   "end": 40.897
+  },
+  {
+   "text": "alive,",
+   "start": 40.897,
+   "end": 41.259
+  },
+  {
+   "text": "and",
+   "start": 41.259,
+   "end": 41.561
+  },
+  {
+   "text": "feeding,",
+   "start": 41.561,
+   "end": 41.981
+  },
+  {
+   "text": "as",
+   "start": 41.981,
+   "end": 42.255
+  },
+  {
+   "text": "it",
+   "start": 42.255,
+   "end": 42.529
+  },
+  {
+   "text": "all",
+   "start": 42.529,
+   "end": 42.831
+  },
+  {
+   "text": "came",
+   "start": 42.831,
+   "end": 43.164
+  },
+  {
+   "text": "down.",
+   "start": 43.164,
+   "end": 43.496
+  },
+  {
+   "text": "Their",
+   "start": 43.84,
+   "end": 44.223
+  },
+  {
+   "text": "bones",
+   "start": 44.223,
+   "end": 44.607
+  },
+  {
+   "text": "held",
+   "start": 44.607,
+   "end": 44.959
+  },
+  {
+   "text": "another",
+   "start": 44.959,
+   "end": 45.404
+  },
+  {
+   "text": "clue:",
+   "start": 45.404,
+   "end": 45.757
+  },
+  {
+   "text": "a",
+   "start": 45.757,
+   "end": 46.016
+  },
+  {
+   "text": "calendar.",
+   "start": 46.016,
+   "end": 46.492
+  },
+  {
+   "text": "Like",
+   "start": 46.96,
+   "end": 47.255
+  },
+  {
+   "text": "tree",
+   "start": 47.255,
+   "end": 47.55
+  },
+  {
+   "text": "rings,",
+   "start": 47.55,
+   "end": 47.871
+  },
+  {
+   "text": "these",
+   "start": 47.871,
+   "end": 48.192
+  },
+  {
+   "text": "bones",
+   "start": 48.192,
+   "end": 48.512
+  },
+  {
+   "text": "grow",
+   "start": 48.512,
+   "end": 48.807
+  },
+  {
+   "text": "a",
+   "start": 48.807,
+   "end": 49.024
+  },
+  {
+   "text": "thick",
+   "start": 49.024,
+   "end": 49.345
+  },
+  {
+   "text": "band",
+   "start": 49.345,
+   "end": 49.64
+  },
+  {
+   "text": "each",
+   "start": 49.64,
+   "end": 49.935
+  },
+  {
+   "text": "year",
+   "start": 49.935,
+   "end": 50.23
+  },
+  {
+   "text": "when",
+   "start": 50.23,
+   "end": 50.525
+  },
+  {
+   "text": "food",
+   "start": 50.525,
+   "end": 50.82
+  },
+  {
+   "text": "is",
+   "start": 50.82,
+   "end": 51.062
+  },
+  {
+   "text": "plentiful,",
+   "start": 51.062,
+   "end": 51.487
+  },
+  {
+   "text": "then",
+   "start": 51.487,
+   "end": 51.782
+  },
+  {
+   "text": "pause",
+   "start": 51.782,
+   "end": 52.103
+  },
+  {
+   "text": "and",
+   "start": 52.103,
+   "end": 52.372
+  },
+  {
+   "text": "leave",
+   "start": 52.372,
+   "end": 52.693
+  },
+  {
+   "text": "a",
+   "start": 52.693,
+   "end": 52.91
+  },
+  {
+   "text": "thin",
+   "start": 52.91,
+   "end": 53.205
+  },
+  {
+   "text": "line",
+   "start": 53.205,
+   "end": 53.5
+  },
+  {
+   "text": "over",
+   "start": 53.5,
+   "end": 53.795
+  },
+  {
+   "text": "the",
+   "start": 53.795,
+   "end": 54.063
+  },
+  {
+   "text": "winter.",
+   "start": 54.063,
+   "end": 54.41
+  },
+  {
+   "text": "The",
+   "start": 54.96,
+   "end": 55.248
+  },
+  {
+   "text": "team",
+   "start": 55.248,
+   "end": 55.563
+  },
+  {
+   "text": "studied",
+   "start": 55.563,
+   "end": 55.962
+  },
+  {
+   "text": "six",
+   "start": 55.962,
+   "end": 56.25
+  },
+  {
+   "text": "of",
+   "start": 56.25,
+   "end": 56.51
+  },
+  {
+   "text": "these",
+   "start": 56.51,
+   "end": 56.854
+  },
+  {
+   "text": "fish",
+   "start": 56.854,
+   "end": 57.169
+  },
+  {
+   "text": "under",
+   "start": 57.169,
+   "end": 57.513
+  },
+  {
+   "text": "the",
+   "start": 57.513,
+   "end": 57.8
+  },
+  {
+   "text": "microscope,",
+   "start": 57.8,
+   "end": 58.28
+  },
+  {
+   "text": "and",
+   "start": 58.28,
+   "end": 58.568
+  },
+  {
+   "text": "scanned",
+   "start": 58.568,
+   "end": 58.967
+  },
+  {
+   "text": "some",
+   "start": 58.967,
+   "end": 59.283
+  },
+  {
+   "text": "with",
+   "start": 59.283,
+   "end": 59.598
+  },
+  {
+   "text": "X-rays",
+   "start": 59.598,
+   "end": 59.942
+  },
+  {
+   "text": "from",
+   "start": 59.942,
+   "end": 60.257
+  },
+  {
+   "text": "a",
+   "start": 60.257,
+   "end": 60.489
+  },
+  {
+   "text": "particle",
+   "start": 60.489,
+   "end": 60.916
+  },
+  {
+   "text": "accelerator",
+   "start": 60.916,
+   "end": 61.396
+  },
+  {
+   "text": "in",
+   "start": 61.396,
+   "end": 61.656
+  },
+  {
+   "text": "France.",
+   "start": 61.656,
+   "end": 62.027
+  },
+  {
+   "text": "In",
+   "start": 62.24,
+   "end": 62.482
+  },
+  {
+   "text": "all",
+   "start": 62.482,
+   "end": 62.749
+  },
+  {
+   "text": "six,",
+   "start": 62.749,
+   "end": 63.017
+  },
+  {
+   "text": "a",
+   "start": 63.017,
+   "end": 63.233
+  },
+  {
+   "text": "winter",
+   "start": 63.233,
+   "end": 63.578
+  },
+  {
+   "text": "line",
+   "start": 63.578,
+   "end": 63.871
+  },
+  {
+   "text": "had",
+   "start": 63.871,
+   "end": 64.139
+  },
+  {
+   "text": "just",
+   "start": 64.139,
+   "end": 64.432
+  },
+  {
+   "text": "formed,",
+   "start": 64.432,
+   "end": 64.777
+  },
+  {
+   "text": "and",
+   "start": 64.777,
+   "end": 65.045
+  },
+  {
+   "text": "the",
+   "start": 65.045,
+   "end": 65.312
+  },
+  {
+   "text": "new",
+   "start": 65.312,
+   "end": 65.58
+  },
+  {
+   "text": "band",
+   "start": 65.58,
+   "end": 65.873
+  },
+  {
+   "text": "after",
+   "start": 65.873,
+   "end": 66.193
+  },
+  {
+   "text": "it",
+   "start": 66.193,
+   "end": 66.434
+  },
+  {
+   "text": "was",
+   "start": 66.434,
+   "end": 66.702
+  },
+  {
+   "text": "still",
+   "start": 66.702,
+   "end": 67.021
+  },
+  {
+   "text": "thin.",
+   "start": 67.021,
+   "end": 67.315
+  },
+  {
+   "text": "Chemistry",
+   "start": 67.84,
+   "end": 68.371
+  },
+  {
+   "text": "in",
+   "start": 68.371,
+   "end": 68.674
+  },
+  {
+   "text": "one",
+   "start": 68.674,
+   "end": 69.01
+  },
+  {
+   "text": "jawbone",
+   "start": 69.01,
+   "end": 69.476
+  },
+  {
+   "text": "agreed:",
+   "start": 69.476,
+   "end": 69.91
+  },
+  {
+   "text": "that",
+   "start": 69.91,
+   "end": 70.278
+  },
+  {
+   "text": "year's",
+   "start": 70.278,
+   "end": 70.712
+  },
+  {
+   "text": "feeding",
+   "start": 70.712,
+   "end": 71.178
+  },
+  {
+   "text": "season",
+   "start": 71.178,
+   "end": 71.611
+  },
+  {
+   "text": "hadn't",
+   "start": 71.611,
+   "end": 72.045
+  },
+  {
+   "text": "peaked",
+   "start": 72.045,
+   "end": 72.478
+  },
+  {
+   "text": "yet.",
+   "start": 72.478,
+   "end": 72.814
+  },
+  {
+   "text": "So",
+   "start": 73.04,
+   "end": 73.377
+  },
+  {
+   "text": "the",
+   "start": 73.377,
+   "end": 73.75
+  },
+  {
+   "text": "asteroid",
+   "start": 73.75,
+   "end": 74.304
+  },
+  {
+   "text": "struck",
+   "start": 74.304,
+   "end": 74.785
+  },
+  {
+   "text": "in",
+   "start": 74.785,
+   "end": 75.122
+  },
+  {
+   "text": "spring.",
+   "start": 75.122,
+   "end": 75.604
+  },
+  {
+   "text": "That's",
+   "start": 75.84,
+   "end": 76.119
+  },
+  {
+   "text": "spring",
+   "start": 76.119,
+   "end": 76.399
+  },
+  {
+   "text": "in",
+   "start": 76.399,
+   "end": 76.594
+  },
+  {
+   "text": "the",
+   "start": 76.594,
+   "end": 76.811
+  },
+  {
+   "text": "north.",
+   "start": 76.811,
+   "end": 77.069
+  },
+  {
+   "text": "South",
+   "start": 77.28,
+   "end": 77.786
+  },
+  {
+   "text": "of",
+   "start": 77.786,
+   "end": 78.169
+  },
+  {
+   "text": "the",
+   "start": 78.169,
+   "end": 78.592
+  },
+  {
+   "text": "equator,",
+   "start": 78.592,
+   "end": 79.18
+  },
+  {
+   "text": "it",
+   "start": 79.18,
+   "end": 79.563
+  },
+  {
+   "text": "was",
+   "start": 79.563,
+   "end": 79.987
+  },
+  {
+   "text": "autumn.",
+   "start": 79.987,
+   "end": 80.534
+  },
+  {
+   "text": "And",
+   "start": 81.04,
+   "end": 81.332
+  },
+  {
+   "text": "that",
+   "start": 81.332,
+   "end": 81.652
+  },
+  {
+   "text": "timing",
+   "start": 81.652,
+   "end": 82.029
+  },
+  {
+   "text": "may",
+   "start": 82.029,
+   "end": 82.321
+  },
+  {
+   "text": "have",
+   "start": 82.321,
+   "end": 82.642
+  },
+  {
+   "text": "mattered.",
+   "start": 82.642,
+   "end": 83.075
+  },
+  {
+   "text": "Spring",
+   "start": 83.44,
+   "end": 83.857
+  },
+  {
+   "text": "is",
+   "start": 83.857,
+   "end": 84.149
+  },
+  {
+   "text": "when",
+   "start": 84.149,
+   "end": 84.504
+  },
+  {
+   "text": "many",
+   "start": 84.504,
+   "end": 84.858
+  },
+  {
+   "text": "animals",
+   "start": 84.858,
+   "end": 85.306
+  },
+  {
+   "text": "breed,",
+   "start": 85.306,
+   "end": 85.692
+  },
+  {
+   "text": "and",
+   "start": 85.692,
+   "end": 86.016
+  },
+  {
+   "text": "the",
+   "start": 86.016,
+   "end": 86.339
+  },
+  {
+   "text": "scientists",
+   "start": 86.339,
+   "end": 86.878
+  },
+  {
+   "text": "argue",
+   "start": 86.878,
+   "end": 87.264
+  },
+  {
+   "text": "that",
+   "start": 87.264,
+   "end": 87.618
+  },
+  {
+   "text": "most",
+   "start": 87.618,
+   "end": 87.973
+  },
+  {
+   "text": "dinosaurs,",
+   "start": 87.973,
+   "end": 88.484
+  },
+  {
+   "text": "with",
+   "start": 88.484,
+   "end": 88.838
+  },
+  {
+   "text": "their",
+   "start": 88.838,
+   "end": 89.224
+  },
+  {
+   "text": "slow-hatching",
+   "start": 89.224,
+   "end": 89.763
+  },
+  {
+   "text": "eggs,",
+   "start": 89.763,
+   "end": 90.117
+  },
+  {
+   "text": "were",
+   "start": 90.117,
+   "end": 90.472
+  },
+  {
+   "text": "especially",
+   "start": 90.472,
+   "end": 91.011
+  },
+  {
+   "text": "vulnerable.",
+   "start": 91.011,
+   "end": 91.55
+  },
+  {
+   "text": "In",
+   "start": 92.32,
+   "end": 92.577
+  },
+  {
+   "text": "the",
+   "start": 92.577,
+   "end": 92.862
+  },
+  {
+   "text": "south,",
+   "start": 92.862,
+   "end": 93.202
+  },
+  {
+   "text": "they",
+   "start": 93.202,
+   "end": 93.514
+  },
+  {
+   "text": "suggest,",
+   "start": 93.514,
+   "end": 93.91
+  },
+  {
+   "text": "some",
+   "start": 93.91,
+   "end": 94.222
+  },
+  {
+   "text": "mammals",
+   "start": 94.222,
+   "end": 94.617
+  },
+  {
+   "text": "may",
+   "start": 94.617,
+   "end": 94.902
+  },
+  {
+   "text": "already",
+   "start": 94.902,
+   "end": 95.297
+  },
+  {
+   "text": "have",
+   "start": 95.297,
+   "end": 95.609
+  },
+  {
+   "text": "been",
+   "start": 95.609,
+   "end": 95.922
+  },
+  {
+   "text": "tucked",
+   "start": 95.922,
+   "end": 96.289
+  },
+  {
+   "text": "into",
+   "start": 96.289,
+   "end": 96.601
+  },
+  {
+   "text": "burrows",
+   "start": 96.601,
+   "end": 96.996
+  },
+  {
+   "text": "for",
+   "start": 96.996,
+   "end": 97.281
+  },
+  {
+   "text": "the",
+   "start": 97.281,
+   "end": 97.566
+  },
+  {
+   "text": "winter.",
+   "start": 97.566,
+   "end": 97.934
+  },
+  {
+   "text": "And",
+   "start": 98.16,
+   "end": 98.519
+  },
+  {
+   "text": "in",
+   "start": 98.519,
+   "end": 98.843
+  },
+  {
+   "text": "Patagonia,",
+   "start": 98.843,
+   "end": 99.409
+  },
+  {
+   "text": "one",
+   "start": 99.409,
+   "end": 99.768
+  },
+  {
+   "text": "study",
+   "start": 99.768,
+   "end": 100.196
+  },
+  {
+   "text": "found,",
+   "start": 100.196,
+   "end": 100.624
+  },
+  {
+   "text": "plant-eating",
+   "start": 100.624,
+   "end": 101.222
+  },
+  {
+   "text": "insects",
+   "start": 101.222,
+   "end": 101.719
+  },
+  {
+   "text": "bounced",
+   "start": 101.719,
+   "end": 102.217
+  },
+  {
+   "text": "back",
+   "start": 102.217,
+   "end": 102.61
+  },
+  {
+   "text": "in",
+   "start": 102.61,
+   "end": 102.934
+  },
+  {
+   "text": "about",
+   "start": 102.934,
+   "end": 103.362
+  },
+  {
+   "text": "four",
+   "start": 103.362,
+   "end": 103.755
+  },
+  {
+   "text": "million",
+   "start": 103.755,
+   "end": 104.253
+  },
+  {
+   "text": "years.",
+   "start": 104.253,
+   "end": 104.681
+  },
+  {
+   "text": "In",
+   "start": 104.96,
+   "end": 105.299
+  },
+  {
+   "text": "North",
+   "start": 105.299,
+   "end": 105.747
+  },
+  {
+   "text": "America,",
+   "start": 105.747,
+   "end": 106.268
+  },
+  {
+   "text": "it",
+   "start": 106.268,
+   "end": 106.608
+  },
+  {
+   "text": "took",
+   "start": 106.608,
+   "end": 107.02
+  },
+  {
+   "text": "nine.",
+   "start": 107.02,
+   "end": 107.431
+  },
+  {
+   "text": "So",
+   "start": 107.92,
+   "end": 108.21
+  },
+  {
+   "text": "if",
+   "start": 108.21,
+   "end": 108.499
+  },
+  {
+   "text": "the",
+   "start": 108.499,
+   "end": 108.82
+  },
+  {
+   "text": "asteroid",
+   "start": 108.82,
+   "end": 109.295
+  },
+  {
+   "text": "had",
+   "start": 109.295,
+   "end": 109.616
+  },
+  {
+   "text": "struck",
+   "start": 109.616,
+   "end": 110.03
+  },
+  {
+   "text": "in",
+   "start": 110.03,
+   "end": 110.319
+  },
+  {
+   "text": "winter,",
+   "start": 110.319,
+   "end": 110.733
+  },
+  {
+   "text": "would",
+   "start": 110.733,
+   "end": 111.116
+  },
+  {
+   "text": "different",
+   "start": 111.116,
+   "end": 111.622
+  },
+  {
+   "text": "animals",
+   "start": 111.622,
+   "end": 112.067
+  },
+  {
+   "text": "have",
+   "start": 112.067,
+   "end": 112.418
+  },
+  {
+   "text": "survived?",
+   "start": 112.418,
+   "end": 112.894
+  }
+ ]
+}
