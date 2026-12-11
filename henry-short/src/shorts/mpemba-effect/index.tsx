@@ -560,7 +560,7 @@ const Ui: React.FC = () => {
       <Shot a={F.asked - X} b={F.laughed - X}><Lab a={F.asked} b={F.laughed} ice={null} labels /></Shot>
       <Shot a={F.laughed - X} b={F.technician - X}>
         <Classroom a={F.laughed - X} b={F.technician} board={BOARDS.laugh} from={cls(7.8, 2.8)} to={cls(6.4, 2.5)} />
-        <HighlightTag from={F.laughed} to={F.promised - 4} x={useP().W / 2} y={useP().H * (v ? 0.72 : 0.8)} text="THE CLASS LAUGHED" />
+        <HighlightTag from={F.laughed} to={F.promised - 14} x={useP().W / 2} y={useP().H * (v ? 0.72 : 0.8)} text="THE CLASS LAUGHED" />
         <HighlightTag from={F.promised} x={useP().W / 2} y={useP().H * (v ? 0.72 : 0.8)} text="HE PROMISED TO TEST IT" />
       </Shot>
       <Shot a={F.technician - X} b={F.y1969 - X}>

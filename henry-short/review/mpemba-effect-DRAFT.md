@@ -31,7 +31,7 @@ Status: **draft, not approved, nothing uploaded.** Made 11 Dec 2026 (ET) in the 
 - 9:16 cover: `mpemba-effect-cover-1080x1920.png`, two trays labelled COLD / HOT, "INTO THE FREEZER /
   WHICH ONE FREEZES FIRST?".
 - YouTube 16:9: `mpemba-effect-youtube-1280x720.jpg`.
-- YouTube subtitles: `mpemba-effect-v1.srt`.
+- YouTube subtitles: `mpemba-effect-v2.srt`.
 
 ## Captions, ready to paste
 
