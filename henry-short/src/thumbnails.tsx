@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Img, getInputProps, staticFile, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, getInputProps, random, staticFile, useVideoConfig } from "remotion";
 import { CAPTION } from "./fonts";
 import { useLayout } from "./layout";
 import { GRS, Planet } from "./shorts/great-red-spot/planet";
@@ -405,6 +405,78 @@ const TunguskaYouTube: React.FC = () => (
   </AbsoluteFill>
 );
 
+// Geminids: a night sky full of meteors streaming from one point in Gemini, drawn like the short's own
+// sky, with the real NASA all-sky photo on the 16:9 card. The hook asks what makes them; the answer
+// (an asteroid, not a comet) stays in the video.
+const GemSky: React.FC<{ rx: number; ry: number; n?: number }> = ({ rx, ry, n = 26 }) => {
+  const { width: W, height: H } = useVideoConfig();
+  const diag = Math.hypot(W, H);
+  const stars = Array.from({ length: 420 }, (_, i) => ({ x: random(`gt-x${i}`) * W, y: random(`gt-y${i}`) * H * 0.85, r: 0.6 + 1.8 * random(`gt-r${i}`) ** 3, o: 0.3 + 0.7 * random(`gt-o${i}`) }));
+  const hill = (k: number, amp: number, base: number) => {
+    const pts = Array.from({ length: 161 }, (_, i) => {
+      const u = i / 160;
+      return `${u * W},${H * base - amp * (0.55 + 0.3 * Math.sin(u * 7 * k + k) + 0.12 * Math.sin(u * 23 * k + 2 * k))}`;
+    });
+    return `M0,${H} L${pts.join(" L")} L${W},${H} Z`;
+  };
+  return (
+    <AbsoluteFill style={{ background: "linear-gradient(to bottom, #04060f 0%, #0b1330 55%, #1d2c52 80%, #33446a 100%)" }}>
+      <AbsoluteFill style={{ background: "linear-gradient(120deg, transparent 30%, rgba(170,180,230,0.12) 45%, rgba(200,190,230,0.16) 52%, rgba(170,180,230,0.09) 60%, transparent 72%)" }} />
+      <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <linearGradient id="gt-m" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
+            <stop offset="0.85" stopColor="#fff6d0" stopOpacity="0.9" />
+            <stop offset="1" stopColor="#ffffff" stopOpacity="1" />
+          </linearGradient>
+        </defs>
+        {stars.map((st, i) => <circle key={i} cx={st.x} cy={st.y} r={st.r} fill="#fff" opacity={st.o} />)}
+        {Array.from({ length: n }, (_, i) => {
+          const ang = (i / n) * Math.PI * 2 + random(`gt-a${i}`) * 0.4;
+          const d0 = (0.05 + 0.3 * random(`gt-d${i}`)) * diag;
+          const len = (0.06 + 0.12 * random(`gt-l${i}`)) * diag;
+          const b = 0.55 + 0.45 * random(`gt-b${i}`);
+          return (
+            <g key={i} transform={`translate(${rx + Math.cos(ang) * d0},${ry + Math.sin(ang) * d0}) rotate(${(ang * 180) / Math.PI})`} opacity={b}>
+              <rect x={0} y={-4 * b} width={len} height={8 * b} rx={4} fill="url(#gt-m)" />
+              <circle cx={len} cy={0} r={7 * b} fill="#fffbe8" />
+              <circle cx={len} cy={0} r={28 * b} fill="#fff1b8" opacity={0.2} />
+            </g>
+          );
+        })}
+        <path d={hill(1.3, H * 0.06, 0.86)} fill="#0c1324" />
+        <path d={hill(2.1, H * 0.045, 0.92)} fill="#070b16" />
+      </svg>
+    </AbsoluteFill>
+  );
+};
+const GeminidsCover: React.FC = () => (
+  <AbsoluteFill style={{ background: "#04060f", overflow: "hidden" }}>
+    <GemSky rx={640} ry={1000} n={30} />
+    <div style={{ ...word(64, "#fff3d6"), top: 300, letterSpacing: "0.08em" }}>GEMINIDS 2026</div>
+    <div style={{ ...word(120), top: 380, whiteSpace: "nowrap" }}>UP TO 150</div>
+    <div style={{ ...word(120), top: 500, whiteSpace: "nowrap" }}>AN HOUR</div>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 1420, display: "flex", justifyContent: "center" }}>
+      <div style={{ background: "#f9d23c", color: "#121212", fontFamily: CAPTION, fontWeight: 900, fontSize: 104, padding: "10px 34px", lineHeight: 1.05, textAlign: "center", boxShadow: "0 20px 60px rgba(0,0,0,0.5)" }}>
+        WHAT MAKES
+        <br />
+        THEM?
+      </div>
+    </div>
+  </AbsoluteFill>
+);
+const GeminidsYouTube: React.FC = () => (
+  <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
+    <Img src={staticFile("img/geminids/allsky-geminids-nasa-msfc.jpg")} style={{ position: "absolute", left: -330, top: -300, width: 1700, filter: "contrast(1.15) brightness(1.1)" }} />
+    <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(0,0,0,0) 20%, rgba(0,0,0,0.85) 100%)" }} />
+    <div style={{ position: "absolute", left: 420, right: 40, top: 170, fontFamily: CAPTION, fontWeight: 900, color: "#fff", textShadow: SHADOW, lineHeight: 1.02, textAlign: "right" }}>
+      <div style={{ fontSize: 40, color: "#fff3d6", letterSpacing: "0.06em" }}>GEMINIDS 2026</div>
+      <div style={{ fontSize: 76, marginTop: 14, whiteSpace: "nowrap" }}>UP TO 150 AN HOUR</div>
+      <div style={{ display: "inline-block", marginTop: 26, background: "#f9d23c", color: "#121212", textShadow: "none", fontSize: 68, padding: "6px 20px", whiteSpace: "nowrap" }}>WHAT MAKES THEM?</div>
+    </div>
+  </AbsoluteFill>
+);
+
 export const THUMBS: { id: string; component: React.FC; width?: number; height?: number }[] = [
   { id: "thumb-altar-stone", component: AltarStone },
   { id: "thumb-deepest-hole-long", component: DeepestHole },
@@ -415,4 +487,6 @@ export const THUMBS: { id: string; component: React.FC; width?: number; height?:
   { id: "thumb-voyager-light-day", component: VoyagerCover },
   { id: "thumb-tunguska", component: TunguskaCover },
   { id: "thumb-tunguska-youtube", component: TunguskaYouTube, width: 1280, height: 720 },
+  { id: "thumb-geminids", component: GeminidsCover },
+  { id: "thumb-geminids-youtube", component: GeminidsYouTube, width: 1280, height: 720 },
 ];
