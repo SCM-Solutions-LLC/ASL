@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Easing, Img, interpolate, random, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, Img, interpolate, OffthreadVideo, random, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLOR } from "../../brand/tokens";
 import { FollowCard, HeadlineBox, HighlightTag, Leader, SmallPrint } from "../../brand/ui";
 import { makeEdit } from "../../edit";
@@ -64,7 +64,6 @@ const F = {
   breakup: at("breakup"),
   thousand: at("six"),
   night: at("night"),
-  look: at("look", 2),
   broke: at("broke"),
   knows: at("knows"),
   japanese: at("japanese"),
@@ -75,12 +74,12 @@ const F = {
   ten2: at("ten", 1),
   thin: at("thin"),
   dawn: at("dawn"),
-  ask: at("so", 2),
-  apart: at("apart"),
-  lastDust: at("dust", 4), // last word of the closing question
+  city: at("city"),
+  lie: at("lie"),
+  half: at("half", 2),
   end: edit.duration,
 };
-const FOLLOW = F.lastDust + 14; // the card comes up as the closing question ends; nothing is spoken over it
+const FOLLOW = F.dawn + 18; // the card comes up as the last tip ends; nothing is spoken over it
 
 const X = 8; // shot transition, frames
 
@@ -559,59 +558,44 @@ const Flyby: React.FC = () => {
   return (
     <>
       <RockScene W={W} H={H} t={t} pos={[-1.5, 0.8, 7]} look={mix3([-2, 0.6, 1], [2, 0.6, 1], k)} fov={44} heat={0.3} probe={probe} />
-      <Leader from={F.destiny} x1={toScreen(W, H, [-1.5, 0.8, 7], mix3([-2, 0.6, 1], [2, 0.6, 1], k), 44, probe)[0]} y1={toScreen(W, H, [-1.5, 0.8, 7], mix3([-2, 0.6, 1], [2, 0.6, 1], k), 44, probe)[1]} x2={W * 0.5} y2={H * 0.66} label="DESTINY+" sub="JAXA, in development" />
+      <Leader from={F.destiny} x1={toScreen(W, H, [-1.5, 0.8, 7], mix3([-2, 0.6, 1], [2, 0.6, 1], k), 44, probe)[0]} y1={toScreen(W, H, [-1.5, 0.8, 7], mix3([-2, 0.6, 1], [2, 0.6, 1], k), 44, probe)[1]} x2={W * 0.5} y2={H * 0.66} label="DESTINY+" sub="JAXA, planned" />
     </>
   );
 };
 
+// How to watch, one tip per tag, over real footage of the Geminids: ESO's time-lapse of the 2012
+// shower over the Paranal Observatory domes in Chile (ESO/G. Lombardi, CC BY 4.0), at its own speed.
+// The 1280x720 clip is shown about 1.5x in a band under the headline, with a blurred copy behind it,
+// so the stars stay sharp instead of being blown up to fill a 9:16 screen.
+const ESO = "video/geminids/eso-geminids-paranal-2012.mp4";
 const Tips: React.FC = () => {
   const { W, H, v } = useP();
-  return (
-    <>
-      <Sky a={F.until - X} rate={2.2} seed="tips" pan={[-10, 0]} moon={F.thin - 6} radiantLabel={F.ten2} />
-      <HighlightTag from={F.night - 2} to={F.look - 10} x={W / 2} y={H * (v ? 0.62 : 0.7)} text="NIGHT OF DEC 13" />
-      <HighlightTag from={F.look} to={F.thin - 10} x={W / 2} y={H * (v ? 0.62 : 0.7)} text="AFTER ~10 PM" />
-      <HighlightTag from={F.thin} to={F.dawn - 16} x={W / 2} y={H * (v ? 0.62 : 0.7)} text="THIN MOON SETS EARLY" />
-      <HighlightTag from={F.dawn - 2} x={W / 2} y={H * (v ? 0.62 : 0.7)} text="UNTIL DAWN" />
-    </>
-  );
-};
-
-const Ask: React.FC = () => {
   const f = useCurrentFrame();
-  const { W, H, v, fps } = useP();
-  const t = (f - F.named) / fps;
-  const k = spring({ frame: f - F.ask, fps, config: { damping: 12, mass: 0.8 } });
-  const orbit = ramp(f, F.ask - X, F.end);
+  const a = F.until - X;
+  const bh = v ? H * 0.56 : H;
+  const bw = (bh * 1280) / 720;
+  const top = v ? H * 0.2 : 0;
+  const push = 1 + 0.06 * ramp(f, a, F.end);
+  const y = v ? top + bh + H * 0.06 : H * 0.8;
+  const place = interpolate(f, [a + 6, a + 14, F.night - 6, F.night + 2], [0, 1, 1, 0], clamp);
   return (
-    <>
-      {/* the open question: the parent body coming apart, frozen mid-break */}
-      <RockScene W={W} H={H} t={t} pos={[Math.sin(orbit * 0.8) * 9, 1.6, Math.cos(orbit * 0.8) * 9]} look={[0, 0, 0]} fov={42} heat={0.2} cracks={0.7 * (1 - orbit)} breakup={0.08 + 0.22 * orbit} />
-      {f >= F.ask ? (
-        <div
-          style={{
-            position: "absolute",
-            left: v ? W * 0.08 : W * 0.25,
-            right: v ? W * 0.08 : W * 0.25,
-            top: v ? H * 0.68 : H * 0.68,
-            padding: v ? "30px 36px" : "22px 28px",
-            background: COLOR.highlight,
-            color: COLOR.ink,
-            borderRadius: v ? "34px 34px 34px 8px" : "26px 26px 26px 6px",
-            fontFamily: CAPTION,
-            fontWeight: 900,
-            fontSize: v ? 62 : 46,
-            lineHeight: 1.1,
-            textAlign: "center",
-            scale: `${0.85 + 0.15 * Math.min(1, k)}`,
-            opacity: Math.min(1, k * 1.5),
-            boxShadow: "0 20px 60px rgba(0,0,0,0.5)",
-          }}
-        >
-          What broke apart?
+    <AbsoluteFill style={{ background: "#05070d" }}>
+      <Sequence from={a} layout="none">
+        <OffthreadVideo src={staticFile(ESO)} muted style={{ position: "absolute", inset: -80, width: W + 160, height: H + 160, objectFit: "cover", filter: "blur(40px) brightness(0.4)" }} />
+        <div style={{ position: "absolute", left: (W - bw) / 2, top, width: bw, height: bh, overflow: "hidden" }}>
+          <OffthreadVideo src={staticFile(ESO)} muted style={{ width: "100%", height: "100%", scale: `${push}`, filter: "brightness(1.15) contrast(1.1)" }} />
         </div>
-      ) : null}
-    </>
+      </Sequence>
+      <div style={{ position: "absolute", left: 0, right: 0, top: top + bh - (v ? 70 : 90), textAlign: "center", opacity: place, color: COLOR.white, fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 34 : 30, letterSpacing: 1, textShadow: "0 2px 10px rgba(0,0,0,0.9)" }}>
+        REAL FOOTAGE: GEMINIDS 2012, CHILE
+      </div>
+      <HighlightTag from={F.night - 2} to={F.ten2 - 10} x={W / 2} y={y} text="NIGHT OF DEC 13" />
+      <HighlightTag from={F.ten2 - 2} to={F.city - 10} x={W / 2} y={y} text="AFTER ~10 PM" />
+      <HighlightTag from={F.city - 2} to={F.lie - 10} x={W / 2} y={y} text="FAR FROM CITY LIGHTS" />
+      <HighlightTag from={F.half - 2} to={F.thin - 10} x={W / 2} y={y} text="30 MIN FOR YOUR EYES" />
+      <HighlightTag from={F.thin} to={F.dawn - 16} x={W / 2} y={y} text="THIN MOON SETS EARLY" />
+      <HighlightTag from={F.dawn - 2} x={W / 2} y={y} text="UNTIL DAWN" />
+    </AbsoluteFill>
   );
 };
 
@@ -639,8 +623,7 @@ const Ui: React.FC = () => (
     <Shot a={F.some - X} b={F.broke - X}><Breakup /></Shot>
     <Shot a={F.broke - X} b={F.japanese - X}><Unknown /></Shot>
     <Shot a={F.japanese - X} b={F.until - X}><Flyby /></Shot>
-    <Shot a={F.until - X} b={F.ask - X}><Tips /></Shot>
-    <Shot a={F.ask - X} b={F.end + 30}><Ask /></Shot>
+    <Shot a={F.until - X} b={F.end + 30}><Tips /></Shot>
 
     <FollowCard from={FOLLOW} />
     <HeadlineBox line1="Geminids 2026" line2="Still a mystery" from={0} to={F.under - X} />
@@ -659,7 +642,7 @@ const Ui: React.FC = () => (
     <HeadlineBox line1="One idea:" line2="a breakup" from={F.some - X} to={F.broke - X} />
     <HeadlineBox line1="What broke it?" line2="Nobody knows" from={F.broke - X} to={F.japanese - X} />
     <HeadlineBox line1="DESTINY+" line2="going to look" from={F.japanese - X} to={F.until - X} />
-    <HeadlineBox line1="Geminids 2026" line2="how to watch" from={F.until - X} to={F.ask - X} />
+    <HeadlineBox line1="Geminids 2026" line2="how to watch" from={F.until - X} to={FOLLOW} />
   </AbsoluteFill>
 );
 
@@ -681,6 +664,5 @@ export const geminids: Short = {
     { at: F.far, name: "thud", volume: 0.22 },
     { at: F.breakup, name: "rumble", volume: 0.3 },
     { at: F.destiny, name: "whoosh", volume: 0.18 },
-    { at: F.ask, name: "pop", volume: 0.2 },
   ],
 };

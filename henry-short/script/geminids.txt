@@ -5,7 +5,7 @@ Most meteor showers come from comets, icy balls that leave a trail of dust as th
 When Earth crosses that trail, the grains burn up as shooting stars.
 But in 1983, a space telescope found a rock whose orbit matched the Geminids, and it didn't look like a comet.
 It was a small asteroid, about five kilometres wide.
-It was named Phaethon, after the boy in Greek myth who drove the Sun god's chariot.
+It was named Phaethon, after the character in Greek myth who drove the Sun god's chariot.
 And it lives up to the name. Every year and a half, it dives in to less than half of Mercury's distance from the Sun.
 There, its surface can bake to around seven hundred degrees Celsius.
 So scientists suspected the heat was cracking the rock and shedding dust.
@@ -15,9 +15,12 @@ And when NASA's Parker Solar Probe photographed the Geminid trail, it held far m
 So where did it all come from?
 Some scientists now think it came from a sudden breakup, perhaps six hundred to two thousand years ago.
 What broke it, nobody knows yet.
-A Japanese spacecraft, DESTINY+, is being built to fly past Phaethon and take a closer look.
-Until then, the peak is the night of December thirteenth. Look up any time after about ten. A thin Moon sets early, and the meteors keep coming until dawn.
-So what do you think broke apart to make all that dust?
+A Japanese spacecraft, DESTINY+, is planned to fly past Phaethon and take a closer look.
+Until then, here's how to catch them this weekend.
+Head out on the night of December thirteenth, any time after about ten.
+Find a spot far from city lights, and dress for the cold.
+Lie back, take in as much sky as you can, and give your eyes about half an hour to adjust.
+A thin Moon sets early, and the meteors keep coming until dawn.
 ---
 SOURCES (for approval — every claim in the script, with the number behind it)
 
@@ -43,9 +46,9 @@ Sources, read on 2026-12-11 (UTC) by direct fetch (curl) unless marked otherwise
   Meteoroid Stream", Planetary Science Journal 4, 109 (arXiv:2306.11151; abstract read).
 - B25: Battams K., Ryabova G. O. et al. (2025), "A Comparison of Geminid Models with the
   PSP/WISPR-observed Phaethon Dust Trail", ApJ (accepted March 2025; arXiv:2504.00616; abstract read).
-- JAXA: ISAS/JAXA, "Deep Space Exploration Technology Demonstrator DESTINY+",
-  www.isas.jaxa.jp/en/missions/spacecraft/developing/destiny_plus.html (read via Firecrawl scrape,
-  2026-12-11; the cloud runner cannot reach jaxa.jp).
+- NWU26: NASA/JPL-Caltech, "What's Up: December 2026 Skywatching Tips from NASA" (video,
+  images.nasa.gov id JPL-20261130-WHATSUf-0001-Whats_Up_December_2026; transcript .srt read
+  2026-12-11).
 
 1. "Up to a hundred and fifty shooting stars an hour this weekend, and scientists still can't say
    how this shower was made."
@@ -106,10 +109,9 @@ Sources, read on 2026-12-11 (UTC) by direct fetch (curl) unless marked otherwise
    NGEM: "Phaethon is a small asteroid — its diameter measures only 3.17 miles (5.10 kilometers)
    across." (Other estimates run to about 6 km; NASA's figure is used.)
 
-9. "It was named Phaethon, after the boy in Greek myth who drove the Sun god's chariot."
+9. "It was named Phaethon, after the character in Greek myth who drove the Sun god's chariot."
    NGEM: "Due to its close approach to the Sun, Phaethon is named after the character of Greek myth
-   who drove the Sun-god Helios' chariot." "Boy": in the myth Phaethon is Helios' young son
-   (Encyclopaedia Britannica, "Phaethon": "the son of Helios"; NASA says "the character"). G4: the famous name gets its context.
+   who drove the Sun-god Helios' chariot." G4: the famous name gets its context.
 
 10. "And it lives up to the name. Every year and a half, it dives in to less than half of Mercury's
     distance from the Sun."
@@ -185,39 +187,50 @@ Sources, read on 2026-12-11 (UTC) by direct fetch (curl) unless marked otherwise
     Items 1 and 17: the breakup is a model inference; no source read names a confirmed cause. B25:
     the parent "most probably had a larger semi-major axis" than Phaethon today, an open question.
 
-20. "A Japanese spacecraft, DESTINY+, is being built to fly past Phaethon and take a closer look."
-    JAXA: "DESTINY+ is a science and technology demonstration mission to asteroid (3200) Phaethon,
-    the parent body of the Geminids meteor shower. It will explore the asteroid during a flyby";
-    listed under ISAS "Developing" missions; launch on "H3 Launch Vehicle ... as a rideshare with
-    RAMSES". No launch date is spoken (a secondary page gives April 2028; not used).
+20. "A Japanese spacecraft, DESTINY+, is planned to fly past Phaethon and take a closer look."
+    CS23 (section 3.3.2): "The JAXA/DESTINY+ mission is planned to rendezvous with (3200) Phaethon".
+    Z23 (section 4.3): "The upcoming DESTINY+ flyby mission aims to provide resolved imaging of
+    Phaethon's surface". "Japanese": JAXA is the Japan Aerospace Exploration Agency. "Fly past":
+    Z23 calls it a flyby mission. "Planned" is the papers' own word; no launch date or build status
+    is spoken or shown.
 
-21. "Until then, the peak is the night of December thirteenth. Look up any time after about ten. A
-    thin Moon sets early, and the meteors keep coming until dawn."
-    Peak night: NGEM, "Peak night Dec. 13-14" (2026). Moon: item 3 (TAD); "thin Moon" = a 19% crescent.
-    "After about ten" (at night, local time): NGEM: "this shower starts around 9 or 10 p.m."; "the show will last until dawn"; "best viewed
-    during the night and predawn hours and are visible across the globe due to a nearly 24-hour
-    broad maximum". The caption adds NASA's tips (dark place away from lights, 30 minutes for eyes
-    to adapt).
-
-22. "So what do you think broke apart to make all that dust?"
-    Closing open question (G2). It asks for a guess about item 17's hypothesis, not a fact: the
-    breakup is "one idea" in the video. What broke up was an earlier parent body, not today's intact
-    Phaethon (KJ08: catastrophic breakup of "the parent object"; JL10: break-up of an earlier body
-    that left Phaethon, 2005 UD and 1999 YC; B25: the parent "most probably" had a different orbit;
-    CS23: a catastrophic event that shed a large mass), so the question names no body. JL10: the
-    break-up "is not observationally constrained", its cause unknown; the question does not claim it
-    is settled. Closing card: "What broke apart?".
-    Not engagement bait (E2): it asks about the subject, not for likes or shares.
+21. "Until then, here's how to catch them this weekend. Head out on the night of December
+    thirteenth, any time after about ten. Find a spot far from city lights, and dress for the cold.
+    Lie back, take in as much sky as you can, and give your eyes about half an hour to adjust. A thin
+    Moon sets early, and the meteors keep coming until dawn."
+    The owner asked (2026-12-11) to end on how to see the shower instead of a closing question; the
+    question for comments moves to the captions.
+    "This weekend" / peak night: NGEM, "Peak night Dec. 13-14" (2026); posted Fri 11 Dec (item 1).
+    "After about ten" (at night, local time): NGEM, "this shower starts around 9 or 10 p.m."
+    "Far from city lights": NGEM, "find an area well away from the city lights or street lights";
+    NWU26, "For the best view, get away from city lights".
+    "Dress for the cold": NGEM, "Come prepared for winter temperatures with a sleeping bag,
+    blanket, or lawn chair." (Northern-hemisphere framing, as NASA's.)
+    "Lie back, take in as much sky as you can": NGEM, "Lie flat on your back with your feet facing
+    south and look up, taking in as much of the sky as possible"; NWU26, "you don't have to look
+    straight at Gemini to see them. Just find a wide view of the sky."
+    "About half an hour to adjust": NGEM, "After about 30 minutes in the dark, your eyes will adapt";
+    NWU26, "give your eyes around a half an hour to adjust to the dark".
+    "A thin Moon sets early": item 3 (TAD, 19% crescent, sets 8:42 pm in New York on 13 Dec); NWU26,
+    "This year, the crescent Moon sets early in the evening".
+    "Until dawn": NGEM, "the show will last until dawn".
 
 On screen only (A6):
-- Headlines: "Geminids 2026 / Still a mystery" (hook; item 1: how the stream formed is unsettled, B20, JL10); "Peak: Dec 13–14 / up to 150 an hour" (NGEM); "First seen / mid-1800s" (NGEM); "Most showers: / comet dust" (NGEM "Unlike most meteor showers which originate from comets"); "1983: / no comet tail" (NGEM, IRAS discovery 11 Oct 1983; "does not develop a cometary tail"); "Phaethon / a small asteroid" (NGEM 5.10 km); "Named after / a Greek myth" (NGEM); "Closer to the Sun / than Mercury" (JL10 perihelion 0.14 AU vs NMER Mercury 0.4 AU average, 47 million km = 0.31 AU at closest); "At its closest / baking hot" (JL10 746-1050 K; Z23 ~1000 K); "The old idea: / heat cracks it" (JL10 thermal fracture); "2023: / the tail is gas" (Z23); "Parker probe / sees the trail" (B20, NPSP); "So much dust / from where?" (B20); "One idea: / a breakup" (KJ08, CS23); "What broke it? / Nobody knows" (item 17); "DESTINY+ / going to look" (JAXA); "Geminids 2026 / how to watch" (NGEM, TAD).
-- Tags: "UP TO 150 AN HOUR" and "10–20 AN HOUR" (NGEM); "ITS ORBIT = THE GEMINIDS" (NGEM, Whipple); "ABOUT 5 KM WIDE" (NGEM 5.10 km); "EVERY 1.4 YEARS" (NGEM); "ABOUT 700 °C" (JL10 day side up to ~1000 K at perihelion, i.e. ~730 °C); "NOT DUST: SODIUM GAS" (Z23); "MORE THAN PHAETHON SHEDS" (B20 "far larger than the current dust production of Phaethon could support"; NPSP Battams); "600–2,000 YEARS AGO?" (JL10 stream-age range 600-2000 yr; item 17; question mark marks it as a hypothesis); "NIGHT OF DEC 13", "AFTER ~10 PM", "UNTIL DAWN" (NGEM peak night Dec 13-14, "starts around 9 or 10 p.m.", "until dawn"; local time); "THIN MOON SETS EARLY" (TAD: new Moon 8 Dec 2026; New York 13 Dec moonset 8:42 pm, 19% lit).
-- Leaders: "Mercury, 0.4 AU from the Sun" (NMER); "Phaethon, 0.14 AU" (JL10); "Earth"; "A comet, NEOWISE, July 2020" (photo AFRC2020-0073-1); "A rock, found 1983" (NGEM); "Comet dust trail" (generic illustration of item 4); "Geminid dust trail, Parker Solar Probe, Nov 2018" (B20, NPSP image); "Gemini, where they seem to come from" (NGEM radiant in Gemini); "DESTINY+, JAXA, in development" (JAXA).
+- Headlines: "Geminids 2026 / Still a mystery" (hook; item 1: how the stream formed is unsettled, B20, JL10); "Peak: Dec 13–14 / up to 150 an hour" (NGEM); "First seen / mid-1800s" (NGEM); "Most showers: / comet dust" (NGEM "Unlike most meteor showers which originate from comets"); "1983: / no comet tail" (NGEM, IRAS discovery 11 Oct 1983; "does not develop a cometary tail"); "Phaethon / a small asteroid" (NGEM 5.10 km); "Named after / a Greek myth" (NGEM); "Closer to the Sun / than Mercury" (JL10 perihelion 0.14 AU vs NMER Mercury 0.4 AU average, 47 million km = 0.31 AU at closest); "At its closest / baking hot" (JL10 746-1050 K; Z23 ~1000 K); "The old idea: / heat cracks it" (JL10 thermal fracture); "2023: / the tail is gas" (Z23); "Parker probe / sees the trail" (B20, NPSP); "So much dust / from where?" (B20); "One idea: / a breakup" (KJ08, CS23); "What broke it? / Nobody knows" (item 17); "DESTINY+ / going to look" (item 20, Z23); "Geminids 2026 / how to watch" (NGEM, TAD, NWU26).
+- Tags: "UP TO 150 AN HOUR" and "10–20 AN HOUR" (NGEM); "ITS ORBIT = THE GEMINIDS" (NGEM, Whipple); "ABOUT 5 KM WIDE" (NGEM 5.10 km); "EVERY 1.4 YEARS" (NGEM); "ABOUT 700 °C" (JL10 day side up to ~1000 K at perihelion, i.e. ~730 °C); "NOT DUST: SODIUM GAS" (Z23); "MORE THAN PHAETHON SHEDS" (B20 "far larger than the current dust production of Phaethon could support"; NPSP Battams); "600–2,000 YEARS AGO?" (JL10 stream-age range 600-2000 yr; item 17; question mark marks it as a hypothesis); "NIGHT OF DEC 13", "AFTER ~10 PM", "UNTIL DAWN" (NGEM peak night Dec 13-14, "starts around 9 or 10 p.m.", "until dawn"; local time); "FAR FROM CITY LIGHTS" (NGEM, NWU26); "30 MIN FOR YOUR EYES" (NGEM "After about 30 minutes in the dark, your eyes will adapt"); "THIN MOON SETS EARLY" (TAD: new Moon 8 Dec 2026; New York 13 Dec moonset 8:42 pm, 19% lit).
+- Leaders: "Mercury, 0.4 AU from the Sun" (NMER); "Phaethon, 0.14 AU" (JL10); "Earth"; "A comet, NEOWISE, July 2020" (photo AFRC2020-0073-1); "A rock, found 1983" (NGEM); "Comet dust trail" (generic illustration of item 4); "Geminid dust trail, Parker Solar Probe, Nov 2018" (B20, NPSP image); "DESTINY+ / JAXA, planned" (item 20: CS23 "The JAXA/DESTINY+ mission is planned").
 - Opening picture: a 3D illustration of Earth's night side, textured with NASA Earth Observatory's
   "Black Marble 2016" city-lights map (public domain; assets.science.nasa.gov BlackMarble_2016_3km.jpg,
   resized to 8192x4096), with Geminid meteors drawn over North America. The meteors are drawn far
   larger and denser than real ones and their positions are illustrative; it shows where the shower is
   seen at night, not an observation.
+- Real footage (ending): label "REAL FOOTAGE: GEMINIDS 2012, CHILE" over ESO's time-lapse of the
+  2012 Geminids over the Paranal Observatory, Chile (ESOcast 52 "It's Raining Stars", ESO/Gianluca
+  Lombardi, CC BY 4.0; ESO's own caption in the episode: "On 14-16 December 2012 the Geminids meteor
+  shower made a spectacular appearance over ESO's Paranal Observatory"). Played at its own
+  (time-lapse) speed. In a time-lapse a meteor lasts one frame, so each streak the camera recorded
+  is held on screen for about half a second (fading, slightly brightened) to be visible at phone
+  size; no meteor is drawn or added (tools/meteor_hold.py). Credited in the captions.
 - Photo framing: the NEOWISE photo pushes in on the comet (about 2.6x); the Arecibo radar shows 9 of
   the 24 published frames (top-left 3 x 3) at about 1.5x; the Parker WISPR image is cropped around
   NASA's two red arrows. On the Parker image a dashed yellow line traces the trail between the tips
