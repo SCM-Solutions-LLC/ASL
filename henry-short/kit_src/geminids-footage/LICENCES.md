@@ -63,3 +63,48 @@ checked on 2026-12-11. Each licence allows commercial use and editing with attri
 - Perseid Meteor Shower Time-Lapse (Daugherty), Perseids - Ojito Wilderness (Fowler): licence fine, weaker shots than the picks.
 - Fireball 2023 March 17 (Slovenia), Chelyabinsk meteor, Bolide Over Georgia (GOES): single bolides, not a meteor shower.
 - Space Station Live: The Stuff of Meteors: talk show, no shower footage.
+
+## Added 2026-12-11 (end-footage replacement): composite photos
+
+No freely licensed Geminids *video* was found where meteors are clearly visible and central. Checked
+and rejected on 2026-12-11: ESO's 13 separate Paranal time-lapses (Geminidstimelapse1-13, CC BY 4.0,
+the source of ESOcast 52; meteors are thin specks even at 1080p and mostly near the edges); NASA's All
+Sky Fireball Network event videos for the 2023 and 2024 peaks (fireballs.ndc.nasa.gov; 640x480
+fisheye, meteors tiny, tracking boxes burned in, and the 2024 sky is washed out by the Moon); every
+Geminid video on Wikimedia Commons. So these are stacked photos: each shows the meteors of one night
+together. They must be labelled as a composite on screen. Each has a 10 s 1080x1920 slow push-in
+(`*-push-9x16.mp4`, H.264 CRF 18, no audio, nothing added or removed from the picture).
+
+### 5. `geminids-2021-china-dai-jianfeng-iau.jpg` (Geminids, composite)
+- Commons: https://commons.wikimedia.org/wiki/File:Meteor_showers,_First_Place_(ann21047j).jpg
+- Licence: CC BY 4.0 (as Commons gives it; source IAU image ann21047j. The IAU page did not load on
+  2026-12-11, so the licence was not confirmed at the source. Check before publishing.)
+- Author: Dai Jianfeng / IAU OAE
+- Date: 2021 Geminids. Place: China.
+- Shows: first place, 2021 IAU OAE Astrophotography Contest, meteor showers category. About 50 Geminid
+  streaks over a tree in snow, several bright fireballs in the middle of the frame. Stacked composite.
+- Resolution: 5472x3648, original file, 9.6 MB. 9:16 crop centred at 57% of the width.
+- Credit line: Dai Jianfeng/IAU OAE, CC BY 4.0
+
+### 6. `geminids-2023-kitt-peak-noirlab-sparks.jpg` (Geminids, composite)
+- Source: https://noirlab.edu/public/images/iotw2352a/ (Commons:
+  https://commons.wikimedia.org/wiki/File:Geminids_Over_Kitt_Peak_National_Observatory_(iotw2352a).jpg)
+- Licence: CC BY 4.0. NOIRLab usage page: "Unless specifically noted, the images, and videos
+  distributed on the public NOIRLab website ... are licensed under a Creative Commons Attribution 4.0
+  International License".
+- Author: KPNO/NOIRLab/NSF/AURA/R. Sparks (NSF NOIRLab)
+- Date: peak night, 14 December 2023. Place: Kitt Peak National Observatory, Arizona, USA (Mayall telescope).
+- Shows: dozens of Geminids across the Milky Way, radiant in Gemini at the right. Page says it was made
+  by stacking photos taken within two hours. Meteors fill the upper two-thirds of the 9:16 crop.
+- Resolution: 6960x4640, original file, 6.9 MB. 9:16 crop centred.
+- Credit line: KPNO/NOIRLab/NSF/AURA/R. Sparks, CC BY 4.0
+
+### 7. `geminids-kitt-peak-mcmath-noirlab-sparks.jpg` (Geminids, composite)
+- Source: https://noirlab.edu/public/images/iotw2514a/ (Commons:
+  https://commons.wikimedia.org/wiki/File:Cascading_Meteors_Over_KPNO_(iotw2514a).jpg)
+- Licence: CC BY 4.0 (NOIRLab usage page, as above)
+- Author: KPNO/NOIRLab/NSF/AURA/R. Sparks
+- Date: Geminids, year not stated (released 2 April 2025). Place: McMath-Pierce Solar Telescope, Kitt Peak.
+- Shows: Geminid streaks along the Milky Way over the McMath-Pierce telescope. Streaks are thinner than in 5 and 6.
+- Resolution: 5985x3990, original file, 5.8 MB. 9:16 crop centred at 45% of the width.
+- Credit line: KPNO/NOIRLab/NSF/AURA/R. Sparks, CC BY 4.0
