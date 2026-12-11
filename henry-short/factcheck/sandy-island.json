@@ -1,0 +1,295 @@
+{
+  "script": "script/sandy-island.txt",
+  "sha256": "9898713ba02ec1ec5a26c9c1e32e4921116202d975725d270ec0973f98135871",
+  "checked": "2026-12-11",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "This 'island' was on Google Earth.",
+      "where": "on-screen: S1 headline",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013, Eos 94(15):141-142, doi:10.1002/2013EO150001, read as the verbatim extract of the authors' PDF at /tmp/sandy-src/eos2013.md (doi.org/wiley/earthbyte blocked from this machine)",
+      "note": "Eos: the island 'appeared in numerous scientific data sets and in Google Earth with the label \"Sandy Island\"'; Google Earth displayed it 'as an elongated black polygon'."
+    },
+    {
+      "n": 2,
+      "claim": "Then a ship sailed past the spot.",
+      "where": "on-screen: S1 headline",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract)",
+      "note": "Eos: 'the ship passed near a purported island'; 'the ship tracked 5 kilometers to the south of the purported island'."
+    },
+    {
+      "n": 3,
+      "claim": "A4 hook takeaway: a viewer who swipes away after slide 1 believes an 'island' (scare-quoted) appeared on Google Earth and a ship later went past the place.",
+      "where": "on-screen: S1 (hook as a whole)",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract)",
+      "note": "Both halves are true as stated. The quotation marks round 'island' signal it was not real, so the viewer is not left believing a real island existed. The hook holds back what the ship found (G1) without stating anything false."
+    },
+    {
+      "n": 4,
+      "claim": "Black elongated outline labelled 'Sandy Island', about 25 x 5 km to scale over the seafloor, credit 'Island outline approximate (25 × 5 km, as reported)'",
+      "where": "on-screen: S1 map outline, label and credit",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract); src/carousel/sandy-island.tsx (ISLE pxPerKm 10.87, half-axes 12.5 km and 2.5 km); tools/sandy_island_maps.py (SANDY = 159.93E 19.15S); rendered out-carousel/sandy-island/01.png",
+      "note": "Eos: 'an elongated black polygon, approximately 25 kilometers long and 5 kilometers wide'. Rendered outline is ~272 x 54 px at 10.87 px/km, i.e. 25 x 5 km. Shape and north-south orientation are not given by Eos; the on-screen credit says 'approximate', which covers that. Location fits Eos 'around 19°S, 160°E'."
+    },
+    {
+      "n": 5,
+      "claim": "Seafloor credit: GEBCO grid (public domain); land: Natural Earth",
+      "where": "on-screen: S1, S2, S3, S4 credits",
+      "verdict": "confirmed",
+      "source_checked": "public/SOURCES.json entries for public/img/sandy-island/*.jpg; tools/sandy_island_maps.py header",
+      "note": "Picture credits match the recorded provenance of the map images (GEBCO grid, Natural Earth land, both public domain)."
+    },
+    {
+      "n": 6,
+      "claim": "25 km long",
+      "where": "on-screen: S2 headline and leader sub-line 'SANDY ISLAND / 25 km long'",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract)",
+      "note": "Eos: 'this 25-kilometer-long and 5-kilometer-wide feature'. In context (slide 1 already scare-quotes 'island') this is the size of the feature as mapped."
+    },
+    {
+      "n": 7,
+      "claim": "out in the Coral Sea",
+      "where": "on-screen: S2 headline",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract)",
+      "note": "Eos: voyage 'investigating the tectonic evolution of the eastern Coral Sea'; island 'between the Chesterfield Islands and Nereus Reef' at ~19°S 160°E, which lies within the Coral Sea west of New Caledonia."
+    },
+    {
+      "n": 8,
+      "claim": "It sat about 500 km northwest of New Caledonia",
+      "where": "on-screen: S2 body",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract)",
+      "note": "Eos: 'approximately 500 kilometers northwest of New Caledonia at around 19°S, 160°E'. Wording matches."
+    },
+    {
+      "n": 9,
+      "claim": "in the data sets scientists use to map the planet",
+      "where": "on-screen: S2 body",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract)",
+      "note": "Eos: 'remained in global coastline and bathymetry compilations used by the scientific community'; 'appeared in numerous scientific data sets'."
+    },
+    {
+      "n": 10,
+      "claim": "Google Earth showed it too.",
+      "where": "on-screen: S2 body",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract)",
+      "note": "See claim 1."
+    },
+    {
+      "n": 11,
+      "claim": "Map positions: SANDY ISLAND dot at ~19.15°S 159.93°E, NEW CALEDONIA leader on Grande Terre, AUSTRALIA label on the Queensland coast",
+      "where": "on-screen: S2 map labels",
+      "verdict": "confirmed",
+      "source_checked": "tools/sandy_island_maps.py (SANDY 159.93,-19.15; nc 165.4,-21.2; aus 149.6,-23.0, projected Web Mercator); rendered 02.png; Seton et al. 2013 location 'around 19°S, 160°E'",
+      "note": "Dot is at the Eos location; the New Caledonia dot sits on the land strip of Grande Terre; AUSTRALIA sits on Queensland land. Relative placement (island WNW of New Caledonia, east of Australia) matches."
+    },
+    {
+      "n": 12,
+      "claim": "It began with a whaling ship.",
+      "where": "on-screen: S3 headline",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract)",
+      "note": "Eos: 'an island reportedly sighted by the whaling ship Velocity in 1876'; 'from its initial erroneous sighting in 1876'."
+    },
+    {
+      "n": 13,
+      "claim": "In 1876 the whaler Velocity reportedly sighted an island here.",
+      "where": "on-screen: S3 body",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract)",
+      "note": "Eos wording 'reportedly sighted by the whaling ship Velocity in 1876'; 'reportedly' keeps the A5 record/story distinction."
+    },
+    {
+      "n": 14,
+      "claim": "A British chart drew it in 1908.",
+      "where": "on-screen: S3 body; S6 box '1908: a sea chart draws it / from the 1876 sighting'",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract)",
+      "note": "Eos: 'The first recorded map showing the existence of an island ... is a British admiralty chart from 1908. The chart shows an island reportedly sighted by the whaling ship Velocity in 1876.'"
+    },
+    {
+      "n": 15,
+      "claim": "Later charts marked it E.D.: existence doubtful.",
+      "where": "on-screen: S3 body and chart label 'Sandy I. (E.D.)'",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract)",
+      "note": "Eos: 'Hydrographic charts later placed the internationally recognized abbreviation ED (existence doubtful) next to Sandy Island'. Note for the author: the chart-style ellipse marker on S3 (40 px tall on a map of roughly 0.6 px/km) is about 2.5x the reported 25 km; it reads as a chart symbol, not a scale claim, so not a fix."
+    },
+    {
+      "n": 16,
+      "claim": "Credit 'Map in old-chart colours' (the S3 map is a recoloured modern map, not the 1908 chart)",
+      "where": "on-screen: S3 credit",
+      "verdict": "confirmed",
+      "source_checked": "public/SOURCES.json (chart.jpg), tools/sandy_island_maps.py, rendered 03.png",
+      "note": "The credit discloses that the chart look is styling over GEBCO/Natural Earth, so the slide does not pass itself off as the historical chart."
+    },
+    {
+      "n": 17,
+      "claim": "October 2012: nothing there.",
+      "where": "on-screen: S4 headline",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract)",
+      "note": "Eos: 'In October 2012 ... aboard the R/V Southern Surveyor'; crew saw 'open ocean where the island was supposed to be'."
+    },
+    {
+      "n": 18,
+      "claim": "The research ship Southern Surveyor passed about 5 km south of it.",
+      "where": "on-screen: S4 body",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract)",
+      "note": "Eos: 'the ship tracked 5 kilometers to the south of the purported island'."
+    },
+    {
+      "n": 19,
+      "claim": "The crew looked out where the island should be: open ocean.",
+      "where": "on-screen: S4 body",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract)",
+      "note": "Eos: 'The crew looked out over the expanse of open ocean where the island was supposed to be.'"
+    },
+    {
+      "n": 20,
+      "claim": "Dashed outline labelled 'WHERE MAPS DREW IT'",
+      "where": "on-screen: S4 map label",
+      "verdict": "confirmed",
+      "source_checked": "src/carousel/sandy-island.tsx (same islandPath as S1), rendered 04.png; Seton et al. 2013",
+      "note": "Same 25 x 5 km outline as S1 at the Eos location, now dashed; consistent with claim 4."
+    },
+    {
+      "n": 21,
+      "claim": "Under the 'island': 1,400 m of water. / Depths measured there are more than 1,400 m.",
+      "where": "on-screen: S5 headline and body; diagram seabed and depth ticks 0 / 500 / 1,000 / 1,400 m",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract)",
+      "note": "Eos: 'the measured depths over Sandy Island are greater than 1400 meters'; AHS minimum depths 'around and over the island ranging from 1488 to 2353 meters'. 1,400 m is the floor of the measurements and the body says 'more than', so the headline understates rather than overstates. (The ship's own swath minimum of ~1300 m was along its track 5 km south, not under the island.) Diagram ticks are to scale (0.5 px/m, checked in the tsx and in 05.png)."
+    },
+    {
+      "n": 22,
+      "claim": "Burj Khalifa 828 m",
+      "where": "on-screen: S5 diagram label and tower height",
+      "verdict": "unverified",
+      "source_checked": "None reachable: ctbuh.org, skyscrapercenter.com, emaar.com, burjkhalifa.ae blocked (skyscrapercenter.com refused by the network proxy, HTTP 403); SOURCES block itself cites CTBUH only via a KHL news report, which A2 does not accept on its own; no local copy of a CTBUH record exists",
+      "note": "The figure is very likely right, but no A2-grade source was read. Fix the sourcing, not the slide: get the CTBUH Skyscraper Center record (or the CTBUH 2010 height ratification) read on a machine that can reach it and record it in SOURCES. The diagram itself draws the tower at 828 m to scale (414 px at 0.5 px/m)."
+    },
+    {
+      "n": 23,
+      "claim": "Sink the Burj Khalifa on the spot and its tip would still be over 550 m underwater.",
+      "where": "on-screen: S5 body",
+      "verdict": "unverified",
+      "source_checked": "Seton et al. 2013 (depth > 1400 m); Burj height not verified (see claim 22)",
+      "note": "Arithmetic: 1,400 - 828 = 572 m, so 'over 550 m' holds, and it holds for any tower height under 850 m. It depends on claim 22, so it clears as soon as 828 m is sourced to CTBUH; no wording change needed."
+    },
+    {
+      "n": 24,
+      "claim": "the island on the maps (black bar on the surface, crossed out)",
+      "where": "on-screen: S5 diagram label",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract)",
+      "note": "Data sets drew it at the surface (GEBCO and Smith & Sandwell '1 meter above sea level'); the cross-out matches 'nothing there'. The bar's width is not to scale with the depth axis; it is a symbol and makes no size claim."
+    },
+    {
+      "n": 25,
+      "claim": "Sailors already knew. Computers didn't.",
+      "where": "on-screen: S6 headline",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract)",
+      "note": "Eos: removed from official hydrographic charts in 1974 (France) and 1985 (AHS); the feature 'was absent from the hydrographic charts used by the master onboard the ship for navigation', while it stayed in digital coastline and bathymetry compilations. 'Computers' is a fair shorthand for those digital data sets."
+    },
+    {
+      "n": 26,
+      "claim": "Sea charts / France removed it in 1974, Australia in 1985; Sea charts had dropped it decades earlier.",
+      "where": "on-screen: S6 green box and body",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract)",
+      "note": "Eos: 'removed from the official hydrographic charts by the French Hydrographic Service in 1974 and by AHS in 1985'. 1974/1985 to 2012 is 27-38 years: 'decades earlier' holds."
+    },
+    {
+      "n": 27,
+      "claim": "Digital world coastline / made by digitising old paper charts: it stayed (with the arrow from the 1908 chart box)",
+      "where": "on-screen: S6 red box and diagram arrow",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract)",
+      "note": "Eos: the World Vector Shoreline Database was developed by the US NIMA 'during the conversion from hard-copy charts to digital formats', with errors from 'human digitizing errors and errors in the original maps from which the digitizing took place'; 'The shape, size, and location of Sandy Island from this 1908 chart are similar to what appears in some present-day scientific data sets'. Eos does not name the exact chart WVS digitised, but the arrow from the chart lineage to WVS is a fair simplification of what Eos says."
+    },
+    {
+      "n": 28,
+      "claim": "Copied into seafloor maps and satellite data sets; one error in a digital coastline spread into the data built on it.",
+      "where": "on-screen: S6 lower red box and body",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract)",
+      "note": "Eos: GEBCO and Smith & Sandwell satellite-derived bathymetry showed 1 m above sea level; sea surface temperature products also showed it; 'errors that existed in WVS propagated into data sets that use a land mask'; the appearance 'sprang from spurious digitized geometries in the WVS database'."
+    },
+    {
+      "n": 29,
+      "claim": "After 2012 they were corrected.",
+      "where": "on-screen: S6 body",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract)",
+      "note": "Eos: removed from GSHHS 2.2.2 and Smith & Sandwell v15.1; 'Google Earth has deleted the big black polygon'; GEBCO 'will be removed in the next GEBCO release'; 'Within a few months, data sets were updated'. GEBCO's later removal (SOURCES: GEBCO 2026 grid ~2,330 m at the spot) was not independently re-read here (point-query host blocked); the Eos statement is enough for the general wording."
+    },
+    {
+      "n": 30,
+      "claim": "So what did the whalers see? Maybe a navigation mistake.",
+      "where": "on-screen: S7 headline and body",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract)",
+      "note": "Eos: 'the answer ... may lie in a simple navigational and/or transcription error'. 'Maybe' matches 'may'."
+    },
+    {
+      "n": 31,
+      "claim": "Or, one idea goes, a raft of floating volcanic rock like this one.",
+      "where": "on-screen: S7 body",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract); NASA Earth Observatory 78863 (live page science.nasa.gov, fetched 2026-12-11, and /tmp/sandy-src/nasa-eo-78863.md)",
+      "note": "Eos: 'one intriguing possibility is that they spotted a pumice raft'; hedged as 'one idea goes'. NASA: 'a tightly-packed raft of floating pumice' from the Havre Seamount volcano, so 'floating volcanic rock' is accurate."
+    },
+    {
+      "n": 32,
+      "claim": "Pumice from a 2001 eruption near Tonga drifted within 20 km of the spot.",
+      "where": "on-screen: S7 body",
+      "verdict": "confirmed",
+      "source_checked": "Seton et al. 2013 (eos2013.md extract), citing Bryan et al. 2004, EPSL 227:135-154 (Bryan not opened; read only as cited in Eos, as the SOURCES block says)",
+      "note": "Eos: 'the 2001-2002 eruption of a volcano along the Tofua Arc off Tonga'; 'An analysis of the pumice trajectory reveals that rafts passed within 20 kilometers of Sandy Island'. 'A 2001 eruption' is fine (the eruption began in 2001). Eos states it as a finding of the trajectory analysis, and the slide's wording does not go beyond that."
+    },
+    {
+      "n": 33,
+      "claim": "PUMICE RAFT / Havre volcano, 2012 (satellite photo)",
+      "where": "on-screen: S7 leader",
+      "verdict": "confirmed",
+      "source_checked": "NASA Earth Observatory 78863, live page https://science.nasa.gov/earth/earth-observatory/pumice-from-undersea-eruption-spreads-across-south-pacific-78863/ (fetched 2026-12-11); public/SOURCES.json entry for pumice-raft.jpg (kermadecIsland_amo_2012207_lrg.jpg)",
+      "note": "NASA: 'The Havre Seamount volcano erupted a tightly-packed raft of floating pumice on July 19 and 20, 2012'. The image file is the one the page offers for the Aqua MODIS view, and the slide does not claim it is the 2001 Tonga raft ('like this one')."
+    },
+    {
+      "n": 34,
+      "claim": "Pumice raft near the Kermadec Islands, 28 July 2012 · NASA Earth Observatory (MODIS)",
+      "where": "on-screen: S7 credit",
+      "verdict": "confirmed",
+      "source_checked": "NASA Earth Observatory 78863, live page (fetched 2026-12-11)",
+      "note": "NASA: pumice dispersed 'among the remote Kermadec Islands'; images 'acquired by ... MODIS aboard the Aqua (July 28)'. Minor inconsistency on NASA's side, not the slide's: the file name kermadecIsland_amo_2012207 encodes day-of-year 207 (25 July 2012), whereas the caption and download label say 28 July. The credit follows NASA's caption, which is the citable statement."
+    },
+    {
+      "n": 35,
+      "claim": "What else on our maps might not exist?",
+      "where": "on-screen: S7 closing question",
+      "verdict": "confirmed",
+      "source_checked": "GUARDRAILS.md G2",
+      "note": "A genuine, topic-specific question, not a factual claim; meets G2."
+    },
+    {
+      "n": 36,
+      "claim": "Rendered slides match src/carousel/sandy-island.tsx and the script lines",
+      "where": "on-screen: S1-S7 (01.png-07.png)",
+      "verdict": "confirmed",
+      "source_checked": "out-carousel/sandy-island/01.png ... 07.png viewed; src/carousel/sandy-island.tsx; script/sandy-island.txt",
+      "note": "Every headline, body, label, leader, box and credit in the PNGs matches the tsx strings and the script lines word for word; PNGs were rendered at the same time as the last tsx edit (04:42)."
+    }
+  ]
+}

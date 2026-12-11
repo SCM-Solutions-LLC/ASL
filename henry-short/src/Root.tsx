@@ -10,6 +10,7 @@ import { BRAND_STILLS } from "./brand/preview";
 import { ROMAN_CONCRETE_SLIDES } from "./carousel/roman-concrete";
 import { DANCING_PLAGUE_SLIDES } from "./carousel/dancing-plague";
 import { ZEALANDIA_SLIDES } from "./carousel/zealandia";
+import { SANDY_ISLAND_SLIDES } from "./carousel/sandy-island";
 
 // 9:16 is what gets posted; 16:9 is the same staged scene framed wider, for the monthly long-form.
 const FORMATS = [
@@ -68,6 +69,9 @@ export const RemotionRoot: React.FC = () => (
       <Still key={s.id} id={s.id} component={s.component} width={s.width} height={s.height} />
     ))}
     {ZEALANDIA_SLIDES.map((s) => (
+      <Still key={s.id} id={s.id} component={s.component} width={s.width} height={s.height} />
+    ))}
+    {SANDY_ISLAND_SLIDES.map((s) => (
       <Still key={s.id} id={s.id} component={s.component} width={s.width} height={s.height} />
     ))}
     {ENTRIES.map((e) => (

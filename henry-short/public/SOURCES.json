@@ -563,5 +563,29 @@
     "licence": "public-domain",
     "ship": true,
     "note": "Zealandia carousel. Cato Trough region off Queensland, zoom 8 tiles. Slide 5."
+  },
+  "public/img/sandy-island/region.jpg": {
+    "source": "Own work: seafloor map made by tools/sandy_island_maps.py (reusing tools/zealandia_maps.py) from the GEBCO 2026 Grid (GEBCO Compilation Group, doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa; public domain, 'may be used free of charge'), read as Mapbox Terrain-RGB tiles from huggingface.co/datasets/markmclaren/global-bathymetry-pmtiles (CC0). Land: Natural Earth 1:10m land + minor islands (public domain, github.com/nvkelso/natural-earth-vector). Hill-shaded, own colour ramp, Web Mercator. File SHA-1 a058f3d4713c40acd390bc6bb41cf985c88f7634.",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Sandy Island carousel. Eastern Australia to New Caledonia, zoom 7 tiles. Slide 2."
+  },
+  "public/img/sandy-island/chart.jpg": {
+    "source": "Own work: seafloor map made by tools/sandy_island_maps.py (reusing tools/zealandia_maps.py) from the GEBCO 2026 Grid (GEBCO Compilation Group, doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa; public domain, 'may be used free of charge'), read as Mapbox Terrain-RGB tiles from huggingface.co/datasets/markmclaren/global-bathymetry-pmtiles (CC0). Land: Natural Earth 1:10m land + minor islands (public domain, github.com/nvkelso/natural-earth-vector). Same map as region.jpg recoloured in old-chart (sepia) tones, own work; not a copy of any historical chart. File SHA-1 04804044517534d1eb7ba7015ff86e7c4bf8d80b.",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Sandy Island carousel. Slide 3."
+  },
+  "public/img/sandy-island/spot.jpg": {
+    "source": "Own work: seafloor map made by tools/sandy_island_maps.py (reusing tools/zealandia_maps.py) from the GEBCO 2026 Grid (GEBCO Compilation Group, doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa; public domain, 'may be used free of charge'), read as Mapbox Terrain-RGB tiles from huggingface.co/datasets/markmclaren/global-bathymetry-pmtiles (CC0). Land: Natural Earth 1:10m land + minor islands (public domain, github.com/nvkelso/natural-earth-vector). Hill-shaded, own colour ramp, Gaussian blur 2.5 px to soften the ~450 m grid cells, Web Mercator. The island outline is drawn on top in the carousel code, not in this file. File SHA-1 49e8ec749a0c12bea115b27201b0b5e10abc5c42.",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Sandy Island carousel. About 95 km across, centred near 19.2°S 159.93°E, zoom 10 tiles. Slides 1 and 4."
+  },
+  "public/img/sandy-island/pumice-raft.jpg": {
+    "source": "NASA Earth Observatory image 78863, 'Pumice from Undersea Eruption Spreads across South Pacific' (MODIS, Aqua, 28 July 2012; NASA image courtesy Jeff Schmaltz, LANCE/EOSDIS MODIS Rapid Response Team, GSFC), https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/78000/78863/kermadecIsland_amo_2012207_lrg.jpg. NASA imagery is not copyrighted (public domain). File SHA-1 be00c9b71c7bf92c67fe62db2d0ca68ffdffdac2.",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Sandy Island carousel. Cropped to 4:5 around the raft, brightness +8%. Slide 7."
   }
 }

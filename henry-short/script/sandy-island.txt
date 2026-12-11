@@ -1,0 +1,127 @@
+This 'island' was on Google Earth. Then a ship sailed past the spot.
+25 km long, out in the Coral Sea. It sat about 500 km northwest of New Caledonia, in the data sets scientists use to map the planet. Google Earth showed it too.
+It began with a whaling ship. In 1876 the whaler Velocity reportedly sighted an island here. A British chart drew it in 1908. Later charts marked it E.D.: existence doubtful.
+October 2012: nothing there. The research ship Southern Surveyor passed about 5 km south of it. The crew looked out where the island should be: open ocean.
+Under the 'island': 1,400 m of water. Depths measured there are more than 1,400 m. Sink the Burj Khalifa on the spot and its tip would still be over 550 m underwater.
+Sailors already knew. Computers didn't. Sea charts had dropped it decades earlier. But one error in a digital coastline spread into the data built on it. After 2012 they were corrected.
+So what did the whalers see? Maybe a navigation mistake. Or, one idea goes, a raft of floating volcanic rock like this one. Pumice from a 2001 eruption near Tonga drifted within 20 km of the spot. What else on our maps might not exist?
+---
+SOURCES (for approval: every claim on the slides, with the source behind it)
+
+FORMAT: Carousel for Sat 2026-12-19 (Instagram, TikTok photo post, Facebook;
+square copies for a YouTube Community post), 7 slides at 1080x1350, no
+voice-over, short-hook style. Each line above is one slide (headline first,
+then body). Subject not covered by any earlier Huhnestly post or script (B1).
+Slide 6 diagram boxes and slide labels are on-screen claims too (A6); their
+wording is listed under each slide.
+
+- "EOS2013": Seton, M., Williams, S., Zahirovic, S., and Micklethwaite, S.,
+  2013, "Obituary: Sandy Island (1876-2012)", Eos, Transactions AGU 94(15):
+  141-142, doi:10.1002/2013EO150001 (read in full 2026-12-11; authors were on
+  the voyage's science team, EarthByte Group, University of Sydney).
+- "EO78863": NASA Earth Observatory, "Pumice from Undersea Eruption Spreads
+  across South Pacific", 15 Aug 2012, image 78863 (MODIS, Aqua, 28 July
+  2012; NASA image by Jeff Schmaltz, LANCE/EOSDIS MODIS Rapid Response Team),
+  science.nasa.gov/earth/earth-observatory/pumice-from-undersea-eruption-spreads-across-south-pacific-78863/.
+- "CTBUH": Council on Tall Buildings and Urban Habitat, Burj Khalifa official
+  height 828 m (architectural top), ratified 2010 (read via KHL news report
+  "CTBUH ratifies height of Burj Khalifa", 6 Apr 2010; the CTBUH site itself
+  was not reachable from the build machine).
+- "GEBCO": GEBCO Compilation Group (2026) GEBCO 2026 Grid,
+  doi:10.5285/4f68d5c7-45eb-f999-e063-7086abc036fa (public domain), read as
+  Terrain-RGB tiles from huggingface.co/datasets/markmclaren/global-bathymetry-pmtiles
+  (CC0). Land: Natural Earth 1:10m land and minor islands (public domain).
+  The current GEBCO grid no longer contains Sandy Island (EOS2013: "It will be
+  removed in the next GEBCO release"); at the outline's centre it reads
+  about 2,330 m deep.
+
+1. Headline "This 'island' was on Google Earth. Then a ship sailed past the
+   spot." EOS2013: the island "appeared in numerous scientific data sets and in
+   Google Earth with the label 'Sandy Island'"; "Sandy Island was displayed as
+   an elongated black polygon, approximately 25 kilometers long and 5
+   kilometers wide". "Then a ship sailed past the spot": "While on a transit
+   leg between dredge sites, the ship passed near a purported island"; "the
+   ship tracked 5 kilometers to the south of the purported island". (A4: a
+   viewer who swipes away keeps "there was an island on Google Earth", which
+   is true; the quotation marks round 'island' flag that it was not a real
+   one, and the hook still holds back what the ship found.)
+   Visual: black elongated outline, about 25 x 5 km to scale, centred near
+   19.15°S 159.93°E, over the real GEBCO seafloor; label "Sandy Island". The
+   outline's exact shape and north-south orientation are approximate (only
+   its size and location "around 19°S, 160°E" are from EOS2013); the credit
+   line says "Island outline approximate (25 × 5 km, as reported)".
+2. "25 km long": EOS2013 ("25-kilometer-long and 5-kilometer-wide feature").
+   "in the Coral Sea": EOS2013 (voyage "investigating the tectonic evolution
+   of the eastern Coral Sea"; island "between the Chesterfield Islands and
+   Nereus Reef"). "about 500 km northwest of New Caledonia": EOS2013
+   ("approximately 500 kilometers northwest of New Caledonia at around 19°S,
+   160°E"). "in the data sets scientists use to map the planet": EOS2013
+   ("remained in global coastline and bathymetry compilations used by the
+   scientific community"). "Google Earth showed it too": see 1.
+   Map: GEBCO seafloor + Natural Earth land, Web Mercator; Sandy Island dot at
+   159.93°E 19.15°S, New Caledonia leader on Grande Terre, Australia label on
+   the Queensland coast. Leader sub-line "25 km long" as above.
+3. "In 1876 the whaler Velocity reportedly sighted an island here. A British
+   chart drew it in 1908": EOS2013 ("a British admiralty chart from 1908. The
+   chart shows an island reportedly sighted by the whaling ship Velocity in
+   1876"). "Later charts marked it E.D.: existence doubtful": EOS2013
+   ("Hydrographic charts later placed the internationally recognized
+   abbreviation ED (existence doubtful) next to Sandy Island"). Headline "It
+   began with a whaling ship": same source. Visual: the slide 2 map recoloured
+   in old-chart colours (own work, not the 1908 chart); credit says "Map in
+   old-chart colours". "Sandy I. (E.D.)" label is styled like a chart label.
+4. "October 2012": EOS2013 ("In October 2012 ... aboard the R/V Southern
+   Surveyor"; "set sail toward the Coral Sea in October 2012"). "passed about
+   5 km south of it": EOS2013 ("the ship tracked 5 kilometers to the south of
+   the purported island"). "The crew looked out where the island should be:
+   open ocean": EOS2013 ("The crew looked out over the expanse of open ocean
+   where the island was supposed to be"). Headline "nothing there": same.
+   Visual: same map, outline dashed, label "WHERE MAPS DREW IT".
+5. "Depths measured there are more than 1,400 m": EOS2013 ("the measured
+   depths over Sandy Island are greater than 1400 meters"; AHS minimum depths
+   "around and over the island ranging from 1488 to 2353 meters"). Headline
+   "1,400 m of water" is the minimum of those measurements ("more than" in the
+   body). Burj Khalifa 828 m: CTBUH. 1,400 - 828 = 572 m, so "still be over 550 m
+   underwater" understates slightly (the tip would be at least ~570 m down); "over 550 m" is true.
+   Diagram: simplified cross-section with depths to scale (0.5 px per metre):
+   surface 0 m, seabed 1,400 m, tower 828 m; the tower outline is simplified.
+   Not-to-scale details (island bar, seabed line) noted in the description.
+6. "Sea charts had dropped it decades earlier": EOS2013 ("removed from the
+   official hydrographic charts by the French Hydrographic Service in 1974 and
+   by AHS in 1985"); 2012 - 1985 = 27 years. Box "France removed it in 1974,
+   Australia in 1985": same. Box "1908: a sea chart draws it / from the 1876
+   sighting": see 3. "one error in a digital coastline": EOS2013, World Vector
+   Shoreline Database, "developed by the U.S. National Imagery and Mapping
+   Agency ... during the conversion from hard-copy charts to digital formats";
+   errors from "human digitizing errors and errors in the original maps from
+   which the digitizing took place". Box "made by digitising old paper charts:
+   it stayed": same. "spread into the data built on it" and box "Copied into
+   seafloor maps and satellite data sets": EOS2013 ("errors that existed in
+   WVS propagated into data sets that use a land mask"; GEBCO and Smith &
+   Sandwell bathymetry showed it 1 m above sea level; sea surface temperature
+   products). Google Earth is deliberately not in the box: EOS2013 says only
+   that it "also uses coastlines to distinguish between land and ocean", not
+   which coastline. Headline "Sailors already knew.
+   Computers didn't.": navigation charts (used by ship masters) had dropped
+   it; EOS2013 says the feature "was absent from the hydrographic charts used
+   by the master onboard the ship for navigation"; "Computers" = the digital
+   data sets. "After 2012 they were corrected": EOS2013 (removed from GSHHS
+   2.2.2 and Smith & Sandwell v15.1; GEBCO to follow; "Google Earth has
+   deleted the big black polygon over Sandy Island, as well as its name";
+   "Within a few months, data sets were updated").
+7. "Maybe a navigation mistake": EOS2013 ("may lie in a simple navigational
+   and/or transcription error"). "Or, one idea goes, a raft of floating
+   volcanic rock": EOS2013 ("one intriguing possibility is that they spotted
+   a pumice raft"); pumice is volcanic rock that floats (EO78863: "floating
+   pumice" from a volcano). "like this one": photo is the 2012 Havre raft,
+   EO78863 ("The Havre Seamount volcano erupted a tightly-packed raft of
+   floating pumice on July 19 and 20, 2012"; image "acquired by MODIS aboard
+   the Aqua (July 28)"); leader "PUMICE RAFT / Havre volcano, 2012"; credit
+   "Pumice raft near the Kermadec Islands, 28 July 2012 · NASA Earth
+   Observatory (MODIS)" (EO78863: pumice "among the remote Kermadec
+   Islands"). "Pumice from a 2001 eruption near Tonga drifted within 20 km of
+   the spot": EOS2013 ("the 2001-2002 eruption of a volcano along the Tofua
+   Arc off Tonga ... rafts passed within 20 kilometers of Sandy Island,
+   approximately 200 days after the initial eruption", citing Bryan et al.,
+   2004, EPSL 227:135-154; read only as cited in EOS2013). Closing question
+   is a question, not a claim.
