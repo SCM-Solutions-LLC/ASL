@@ -564,6 +564,12 @@
     "ship": true,
     "note": "Zealandia carousel. Cato Trough region off Queensland, zoom 8 tiles. Slide 5."
   },
+  "public/img/geminids/black-marble-2016.jpg": {
+    "source": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_3km.jpg (NASA Earth Observatory, Black Marble 2016 global city lights)",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "NASA Earth Observatory image (Suomi NPP VIIRS data). NASA work, public domain. 13500x6750 fetched 2026-12-11, resized to 8192x4096 (Lanczos, no AI) and used as the texture of the 3D night-side Earth in the opening. Credited in captions."
+  },
   "public/img/geminids/allsky-geminids-nasa-msfc.jpg": {
     "source": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/ (NASA Science, Geminids page, image geminids_main.jpg)",
     "licence": "public-domain",

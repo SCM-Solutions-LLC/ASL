@@ -1,7 +1,7 @@
-import React, { useLayoutEffect, useMemo, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useThree } from "@react-three/fiber";
 import { ThreeCanvas } from "@remotion/three";
-import { random } from "remotion";
+import { continueRender, delayRender, random, staticFile } from "remotion";
 import * as THREE from "three";
 import { mergeVertices } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
@@ -297,26 +297,44 @@ const rockGeometry = (seed: string, detail = 5, lump = 0.12) => {
     a: (lump * (0.4 + random(`${seed}-wa${i}`))) / (1 + i * 0.4),
     ph: random(`${seed}-wp${i}`) * 6.28,
   }));
-  const craters = Array.from({ length: 22 }, (_, i) => ({
+  const craters = Array.from({ length: detail >= 6 ? 150 : 22 }, (_, i) => ({
     c: new THREE.Vector3(random(`${seed}-cx${i}`) - 0.5, random(`${seed}-cy${i}`) - 0.5, random(`${seed}-cz${i}`) - 0.5).normalize(),
-    r: 0.08 + 0.22 * Math.pow(random(`${seed}-cr${i}`), 2),
+    r: 0.05 + 0.26 * Math.pow(random(`${seed}-cr${i}`), 2.2),
+  }));
+  const fine = Array.from({ length: 16 }, (_, i) => ({
+    d: new THREE.Vector3(random(`${seed}-fx${i}`) - 0.5, random(`${seed}-fy${i}`) - 0.5, random(`${seed}-fz${i}`) - 0.5).normalize(),
+    f: 14 + 30 * random(`${seed}-ff${i}`),
+    a: 0.004 + 0.007 * random(`${seed}-fa${i}`),
+    ph: random(`${seed}-fp${i}`) * 6.28,
+  }));
+  const boulders = Array.from({ length: detail >= 6 ? 260 : 0 }, (_, i) => ({
+    c: new THREE.Vector3(random(`${seed}-bx${i}`) - 0.5, random(`${seed}-by${i}`) - 0.5, random(`${seed}-bz${i}`) - 0.5).normalize(),
+    r: 0.015 + 0.04 * Math.pow(random(`${seed}-br${i}`), 2),
   }));
   const v = new THREE.Vector3();
   const cols = new Float32Array(p.count * 3);
   for (let i = 0; i < p.count; i++) {
     v.fromBufferAttribute(p, i).normalize();
     let h = 1;
+    let pit = 0;
     for (const w of waves) h += w.a * Math.sin(v.dot(w.d) * w.f * 3 + w.ph);
     for (const c of craters) {
       const d = v.distanceTo(c.c) / c.r;
-      if (d < 1.25) h += d < 1 ? -0.05 * c.r * 4 * (1 - d * d) : 0.03 * c.r * 4 * (1.25 - d) * 4 * (d - 1);
+      if (d < 1.3) { h += d < 1 ? -0.55 * c.r * (1 - d * d) + 0.16 * c.r * d ** 6 : 0.16 * c.r * (1 - (d - 1) / 0.3); if (d < 0.8) pit += 0.12; }
+    }
+    // Fine relief: many small ridges and pits so the surface catches the light like rock, not clay.
+    for (const w of fine) h += w.a * Math.sin(v.dot(w.d) * w.f + w.ph);
+    let rough = -pit;
+    for (const b of boulders) {
+      const d = v.distanceTo(b.c) / b.r;
+      if (d < 1) { const bump = Math.sqrt(1 - d * d) * b.r * 0.9; h += bump; rough += bump * 6; }
     }
     h += (random(`${seed}-n${i}`) - 0.5) * 0.006;
     // A slight equatorial bulge, illustrative only (radar shows a roughly round body).
     h *= 1 + 0.07 * (1 - Math.abs(v.y)) ** 2;
     p.setXYZ(i, v.x * h, v.y * h * 0.9, v.z * h);
     // Mottled albedo: darker in hollows, a little lighter on rims, never two-tone.
-    const m = 0.78 + 0.22 * Math.sin(v.x * 9 + v.y * 5) * Math.cos(v.z * 7 - v.y * 3) + (h - 1) * 1.6;
+    const m = 0.74 + 0.18 * Math.sin(v.x * 9 + v.y * 5) * Math.cos(v.z * 7 - v.y * 3) + 0.08 * Math.sin(v.x * 31 + v.z * 23) + (h - 1) * 1.6 + rough;
     cols[i * 3] = cols[i * 3 + 1] = cols[i * 3 + 2] = Math.max(0.45, Math.min(1.15, m));
   }
   g.setAttribute("color", new THREE.BufferAttribute(cols, 3));
@@ -475,8 +493,10 @@ export const RockScene: React.FC<{
   /** probe position, or null */
   probe?: V3 | null;
   sun?: number;
-}> = ({ W, H, t, pos = [0, 0.6, 5.2], look = [0, 0, 0], fov = 40, heat = 0, cracks = 0, dust = 0, sodium = 0, breakup = 0, probe = null, sun = 1 }) => {
-  const geos = useMemo(() => PIECES.map((pc) => rockGeometry(pc.seed, 5, 0.06)), []);
+  /** where the Sun sits; put it behind the rock for a rim-lit, glaring shot */
+  sunAt?: V3;
+}> = ({ W, H, t, pos = [0, 0.6, 5.2], look = [0, 0, 0], fov = 40, heat = 0, cracks = 0, dust = 0, sodium = 0, breakup = 0, probe = null, sun = 1, sunAt = [60, 8, 10] }) => {
+  const geos = useMemo(() => PIECES.map((pc) => rockGeometry(pc.seed, 6, 0.06)), []);
   const curves = useMemo(() => crackCurves("gm-ck", 9), []);
   const tubes = useMemo(() => curves.map((c) => new THREE.TubeGeometry(c, 24, 0.012, 5, false)), [curves]);
   const spin = t * 0.25;
@@ -486,13 +506,17 @@ export const RockScene: React.FC<{
     <ThreeCanvas width={W} height={H} dpr={1} style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 80% 40%, #2a2030 0%, #0a0c16 55%, #05060c 100%)" }}>
       <Rig pos={pos} look={look} fov={fov} far={8000} />
       <StarField r={3000} />
-      <ambientLight intensity={0.12} />
-      <directionalLight position={[10, 2, 3]} intensity={3.2 * sun} color="#fff3dc" />
+      <ambientLight intensity={0.05} />
+      <directionalLight position={sunAt} intensity={3.4 * sun * (1 - 0.5 * heat)} color="#fff3dc" />
+      {/* Heat shows on the sunward face only: an orange-red wash from the Sun's side. */}
+      {heat > 0 ? <directionalLight position={sunAt} intensity={4.5 * heat} color="#ff5a1c" /> : null}
+      <directionalLight position={[-sunAt[0], 4, -sunAt[2]]} intensity={0.18} color="#8aa0d8" />
       <directionalLight position={[-6, -2, -4]} intensity={0.25} color="#5a78c8" />
       {sun > 0 ? (
         <>
-          <Glow p={[60, 8, 10]} s={60} color="#ffcf6b" o={0.9 * sun} />
-          <Glow p={[60, 8, 10]} s={20} color="#ffffff" o={sun} />
+          <Glow p={sunAt} s={120} color="#ff9a3c" o={0.22 * sun} />
+          <Glow p={sunAt} s={70} color="#ffcf6b" o={0.9 * sun} />
+          <Glow p={sunAt} s={24} color="#ffffff" o={sun} />
         </>
       ) : null}
       {PIECES.map((pc, i) => {
@@ -503,7 +527,7 @@ export const RockScene: React.FC<{
         return (
           <group key={i} position={off} rotation={[0.3 + spin * (i + 1) * 0.6, spin * (1 + i * 0.3), 0.1 * i]} scale={s}>
             <mesh geometry={geos[i]}>
-              <meshStandardMaterial color="#7d756d" vertexColors roughness={0.95} metalness={0} emissive={hot} emissiveIntensity={0.2 * heat} />
+              <meshStandardMaterial color="#7d756d" vertexColors roughness={0.95} metalness={0} emissive={hot} emissiveIntensity={0.06 * heat} />
             </mesh>
             {i === 0 && cracks > 0
               ? tubes.map((tb, j) => (
@@ -525,3 +549,87 @@ export const RockScene: React.FC<{
     </ThreeCanvas>
   );
 };
+
+// ---------------------------------------------------------------- Earth at night, meteors arriving
+
+const useTex = (file: string) => {
+  const [tex, setTex] = useState<THREE.Texture | null>(null);
+  const [handle] = useState(() => delayRender(`texture ${file}`));
+  useEffect(() => {
+    new THREE.TextureLoader().load(staticFile(file), (t) => {
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 8;
+      setTex(t);
+      continueRender(handle);
+    });
+  }, [file, handle]);
+  return tex;
+};
+
+const ATMO_VERT = `varying vec3 vN; varying vec3 vV;
+void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`;
+const ATMO_FRAG = `uniform vec3 c; uniform float k; varying vec3 vN; varying vec3 vV;
+void main(){ float f = pow(1.0 - abs(dot(vN, vV)), 3.2); gl_FragColor = vec4(c * f * k, f * k); }`;
+
+/** Meteors seen from orbit: parallel streaks (they share one radiant) that light up as they hit the air. */
+const EARTH_R = 100;
+const METEORS = Array.from({ length: 140 }, (_, i) => ({
+  lon: -112 + 50 * random(`gm-ml-${i}`),
+  lat: 22 + 34 * random(`gm-mt-${i}`),
+  t0: random(`gm-m0-${i}`) * 9,
+  dur: 0.5 + 0.6 * random(`gm-md-${i}`),
+  b: 0.5 + 0.5 * random(`gm-mb-${i}`),
+}));
+const surf = (lon: number, lat: number, r: number): THREE.Vector3 => {
+  const la = (lat * Math.PI) / 180, lo = (lon * Math.PI) / 180;
+  return new THREE.Vector3(r * Math.cos(la) * Math.sin(lo), r * Math.sin(la), r * Math.cos(la) * Math.cos(lo));
+};
+
+export const NightEarth: React.FC<{ W: number; H: number; t: number; pos: V3; look: V3; fov?: number; rate?: number; spin?: number }> = ({ W, H, t, pos, look, fov = 40, rate = 1, spin = 0 }) => {
+  const tex = useTex("img/geminids/black-marble-2016.jpg");
+  const atmo = useMemo(() => new THREE.ShaderMaterial({ vertexShader: ATMO_VERT, fragmentShader: ATMO_FRAG, uniforms: { c: { value: new THREE.Color("#5aa0ff") }, k: { value: 1.25 } }, transparent: true, blending: THREE.AdditiveBlending, side: THREE.BackSide, depthWrite: false }), []);
+  const rim = useMemo(() => new THREE.ShaderMaterial({ vertexShader: ATMO_VERT, fragmentShader: ATMO_FRAG, uniforms: { c: { value: new THREE.Color("#3f7fe0") }, k: { value: 0.55 } }, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), []);
+  // All streaks travel along one direction, as a shower's meteors do.
+  const dir = new THREE.Vector3(-0.55, -0.62, -0.56).normalize();
+  return (
+    <ThreeCanvas width={W} height={H} dpr={1} style={{ position: "absolute", inset: 0, background: "#000" }}>
+      <Rig pos={pos} look={look} fov={fov} far={20000} />
+      <StarField r={6000} />
+      {/* Texture longitude 0 sits at u = 0.5; rotate so lon 0 faces +z. */}
+      <group rotation={[0, -Math.PI / 2 + spin, 0]}>
+        <mesh>
+          <sphereGeometry args={[EARTH_R, 160, 120]} />
+          {tex ? <meshBasicMaterial map={tex} color="#d8dcff" /> : <meshBasicMaterial color="#000" />}
+        </mesh>
+      </group>
+      <mesh material={rim}>
+        <sphereGeometry args={[EARTH_R * 1.002, 96, 72]} />
+      </mesh>
+      <mesh material={atmo}>
+        <sphereGeometry args={[EARTH_R * 1.035, 96, 72]} />
+      </mesh>
+      {METEORS.map((m, i) => {
+        const tt = ((t * rate - m.t0) % 9 + 9) % 9;
+        const u = tt / m.dur;
+        if (u < 0 || u > 1) return null;
+        const head = surf(m.lon, m.lat, EARTH_R * 1.012).add(dir.clone().multiplyScalar(-4 * (1 - u)));
+        const len = 3 + 5 * Math.min(1, u * 2);
+        const o = m.b * Math.sin(Math.PI * u);
+        const tail = head.clone().add(dir.clone().multiplyScalar(-len));
+        const mid = head.clone().add(tail).multiplyScalar(0.5);
+        const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+        return (
+          <group key={i}>
+            <mesh position={[mid.x, mid.y, mid.z]} quaternion={q}>
+              <cylinderGeometry args={[0.16, 0.02, len, 6, 1, true]} />
+              <meshBasicMaterial color="#fff2c8" transparent opacity={o} blending={THREE.AdditiveBlending} depthWrite={false} />
+            </mesh>
+            <Glow p={[head.x, head.y, head.z]} s={2.6 * m.b} color="#fff6dc" o={o} />
+            <Glow p={[head.x, head.y, head.z]} s={7 * m.b} color="#9fd4ff" o={0.35 * o} />
+          </group>
+        );
+      })}
+    </ThreeCanvas>
+  );
+};
+export const earthSurf = surf;

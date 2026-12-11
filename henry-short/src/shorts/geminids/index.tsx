@@ -7,7 +7,7 @@ import { CAPTION, MARKER } from "../../fonts";
 import alignment from "../../generated/geminids.alignment.json";
 import { ramp, ease } from "../altar-stone/shots";
 import type { Short } from "../types";
-import { AU, CROSS_E, COMET_CROSS, EARTH_CROSS, RockScene, SpaceScene, eccentric, phaethonAt, planetAt, toScreen, type V3 } from "./three";
+import { AU, CROSS_E, NightEarth, earthSurf, COMET_CROSS, EARTH_CROSS, RockScene, SpaceScene, eccentric, phaethonAt, planetAt, toScreen, type V3 } from "./three";
 
 // Geminids 2026: the meteor shower nobody can fully explain. The idea (B3) is a cold case told
 // forwards: the shower you can watch this weekend, the suspect found in 1983 (an asteroid, not a
@@ -27,17 +27,17 @@ const F = {
   start: 0,
   nobody: at("nobody", 0),
   under: at("under"),
-  hundred: at("hundred"),
+  hundred: at("under"), // the count runs up as "That's under perfect skies" is said
   yet: at("yet"),
   c1800: at("mid1800s"),
   most: at("most"),
   comets: at("comets"),
   when: at("when", 0),
-  shooting: at("shooting"),
+  shooting: at("shooting", 1),
   y1983: at("1983"),
   rock: at("rock", 0),
   matched: at("matched"),
-  wasnt: at("wasn't"),
+  wasnt: at("didn't"), // "and it didn't look like a comet"
   small: at("small"),
   five: at("five"),
   named: at("named"),
@@ -64,7 +64,7 @@ const F = {
   breakup: at("breakup"),
   thousand: at("six"),
   night: at("night"),
-  look: at("look", 1),
+  look: at("look", 2),
   broke: at("broke"),
   knows: at("knows"),
   japanese: at("japanese"),
@@ -76,11 +76,11 @@ const F = {
   thin: at("thin"),
   dawn: at("dawn"),
   ask: at("so", 2),
-  dead: at("dead"),
   apart: at("apart"),
+  lastDust: at("dust", 4), // last word of the closing question
   end: edit.duration,
 };
-const FOLLOW = F.apart + 14; // the card comes up as the closing question ends; nothing is spoken over it
+const FOLLOW = F.lastDust + 14; // the card comes up as the closing question ends; nothing is spoken over it
 
 const X = 8; // shot transition, frames
 
@@ -174,6 +174,8 @@ const meteorList = (seed: string, rate: number, seconds: number) =>
     b: 0.6 + 0.4 * random(`${seed}-b-${i}`),
   }));
 
+const TREES = Array.from({ length: 46 }, (_, i) => ({ x: random(`gm-tr-${i}`), h: 0.5 + random(`gm-th-${i}`) }));
+
 const Sky: React.FC<{ a: number; rate: number; seed: string; pan?: [number, number]; moon?: number; radiantLabel?: number }> = ({ a, rate, seed, pan = [0, 0], moon = -1, radiantLabel = -1 }) => {
   const f = useCurrentFrame();
   const { W, H, fps, v } = useP();
@@ -236,6 +238,20 @@ const Sky: React.FC<{ a: number; rate: number; seed: string; pan?: [number, numb
         ) : null}
         <path d={hill(1.3, H * 0.06, v ? 0.82 : 0.84, px * 1.2)} fill="#0c1324" />
         <path d={hill(2.1, H * 0.045, v ? 0.88 : 0.9, px * 1.8)} fill="#070b16" />
+        {/* a ragged line of conifers on the near ridge, in silhouette */}
+        {TREES.map((tr, i) => {
+          const x = ((tr.x * (W + 300) + px * 1.8) % (W + 300)) - 150;
+          const base = H * (v ? 0.885 : 0.905) - H * 0.02 * Math.sin(tr.x * 9);
+          const h = H * (v ? 0.05 : 0.08) * tr.h;
+          const w = h * 0.32;
+          const tiers = 6;
+          const d = Array.from({ length: tiers }, (_, k) => {
+            const y0 = base - (h * k) / tiers;
+            const ww = w * (1 - k / tiers) + w * 0.12;
+            return `M${x - ww},${y0} L${x},${y0 - h / tiers * 1.9} L${x + ww},${y0} Z`;
+          }).join(" ");
+          return <path key={i} d={`${d} M${x - 2},${base} h4 v${H * 0.03} h-4 Z`} fill="#05080f" />;
+        })}
       </svg>
       {radiantLabel >= 0 ? <Leader from={radiantLabel} x1={R[0]} y1={R[1]} x2={R[0] - W * 0.22} y2={R[1] + H * 0.12} label="Gemini" sub="where they seem to come from" /> : null}
     </AbsoluteFill>
@@ -244,12 +260,22 @@ const Sky: React.FC<{ a: number; rate: number; seed: string; pan?: [number, numb
 
 // ---------------------------------------------------------------- shots
 
-const Hook: React.FC = () => (
-  <>
-    <Sky a={0} rate={4.5} seed="hook" pan={[-14, 4]} />
-    <Vignette k={0.35} />
-  </>
-);
+// Hook: Earth's night side from orbit, city lights below, Geminids streaking into the air.
+const Hook: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, v, fps } = useP();
+  const t = f / fps;
+  const k = inOut(ramp(f, 0, F.under));
+  const target = earthSurf(-82, 36, 100);
+  const pos = mix3(earthSurf(-70, 6, 232).toArray() as V3, earthSurf(-76, 14, 168).toArray() as V3, k);
+  const look = mix3(earthSurf(-84, 44, 100).toArray() as V3, target.toArray() as V3, k);
+  return (
+    <>
+      <NightEarth W={W} H={H} t={t + 3} pos={pos} look={look} fov={v ? 52 : 38} rate={1.4} />
+      <Vignette k={0.3} />
+    </>
+  );
+};
 
 const ALLSKY = "img/geminids/allsky-geminids-nasa-msfc.jpg"; // 1536×1152
 const AllSky: React.FC = () => {
@@ -269,7 +295,7 @@ const Early: React.FC = () => {
   const { W, H, v } = useP();
   return (
     <>
-      <Sky a={F.yet - X} rate={0.45} seed="early" pan={[-8, 0]} />
+      <Sky a={F.yet - X} rate={0.8} seed="early" pan={[-8, 0]} />
       <HighlightTag from={at("ten", 0) - 3} x={W / 2} y={H * (v ? 0.62 : 0.7)} text="10–20 AN HOUR" />
     </>
   );
@@ -348,7 +374,7 @@ const Myth: React.FC = () => {
   const { W, H, fps } = useP();
   const t = (f - F.named) / fps;
   const k = inOut(ramp(f, F.named - X, F.lives));
-  return <RockScene W={W} H={H} t={t} pos={mix3([0.8, 0.6, 7.2], [0.3, 0.4, 5.6], k)} look={mix3([-0.3, 0, 0], [-0.2, 0.1, 0], k)} fov={46} heat={0.15 * k} />;
+  return <RockScene W={W} H={H} t={t} pos={mix3([0.8, 0.6, 7.2], [0.3, 0.4, 5.6], k)} look={mix3([-0.3, 0, 0], [-0.2, 0.1, 0], k)} fov={46} heat={0.15 * k} sunAt={[55, 12, -8]} />;
 };
 
 const Orbit: React.FC = () => {
@@ -382,7 +408,7 @@ const Heat: React.FC = () => {
   const heat = inOut(ramp(f, F.surface, F.seven + 10));
   return (
     <>
-      <RockScene W={W} H={H} t={t} pos={[-0.6, 0.4, 8.6 - 0.8 * heat]} look={[0.2, 0, 0]} fov={40} heat={heat} />
+      <RockScene W={W} H={H} t={t} pos={[-0.6, 0.4, 8.6 - 0.8 * heat]} look={[0.2, 0, 0]} fov={40} heat={heat} sunAt={[55, 10, -4]} />
       <HighlightTag from={F.seven - 2} x={W / 2} y={H * (v ? 0.74 : 0.84)} text="ABOUT 700 °C" />
     </>
   );
@@ -394,7 +420,7 @@ const Cracks: React.FC = () => {
   const t = (f - F.named) / fps;
   const c = inOut(ramp(f, F.cracking - 4, F.cracking + 14));
   const d = ramp(f, F.shedding - 4, F.shedding + 20);
-  return <RockScene W={W} H={H} t={t} pos={[-1.6, 1, 7.6]} look={[-0.4, 0, 0]} fov={42} heat={0.75} cracks={c} dust={d * 0.6} />;
+  return <RockScene W={W} H={H} t={t} pos={[-1.6, 1, 7.6]} look={[-0.4, 0, 0]} fov={42} heat={0.75} cracks={c} dust={d * 0.6} sunAt={[55, 12, -6]} />;
 };
 
 const TailShot: React.FC = () => {
@@ -500,7 +526,8 @@ const Ask: React.FC = () => {
   const orbit = ramp(f, F.ask - X, F.end);
   return (
     <>
-      <RockScene W={W} H={H} t={t} pos={[Math.sin(orbit * 0.8) * 7.5, 1.4, Math.cos(orbit * 0.8) * 7.5]} look={[0, 0, 0]} fov={40} heat={0.55} cracks={0.6} sodium={0.6} />
+      {/* the open question: the parent body coming apart, frozen mid-break */}
+      <RockScene W={W} H={H} t={t} pos={[Math.sin(orbit * 0.8) * 9, 1.6, Math.cos(orbit * 0.8) * 9]} look={[0, 0, 0]} fov={42} heat={0.2} cracks={0.7 * (1 - orbit)} breakup={0.08 + 0.22 * orbit} />
       {f >= F.ask ? (
         <div
           style={{
@@ -522,7 +549,7 @@ const Ask: React.FC = () => {
             boxShadow: "0 20px 60px rgba(0,0,0,0.5)",
           }}
         >
-          Dead comet or cracking rock?
+          What broke apart?
         </div>
       ) : null}
     </>
@@ -557,11 +584,11 @@ const Ui: React.FC = () => (
     <Shot a={F.ask - X} b={F.end + 30}><Ask /></Shot>
 
     <FollowCard from={FOLLOW} />
-    <HeadlineBox line1="Geminids 2026" line2="How was it made?" from={0} to={F.under - X} />
+    <HeadlineBox line1="Geminids 2026" line2="Still a mystery" from={0} to={F.under - X} />
     <HeadlineBox line1="Peak: Dec 13–14" line2="up to 150 an hour" from={F.under - X} to={F.yet - X} />
     <HeadlineBox line1="First seen" line2="mid-1800s" from={F.yet - X} to={F.most - X} />
     <HeadlineBox line1="Most showers:" line2="comet dust" from={F.most - X} to={F.y1983 - X} />
-    <HeadlineBox line1="1983:" line2="not a comet" from={F.y1983 - X} to={F.small - X} />
+    <HeadlineBox line1="1983:" line2="no comet tail" from={F.y1983 - X} to={F.small - X} />
     <HeadlineBox line1="Phaethon" line2="a small asteroid" from={F.small - X} to={F.named - X} />
     <HeadlineBox line1="Named after" line2="a Greek myth" from={F.named - X} to={F.lives - X} />
     <HeadlineBox line1="Closer to the Sun" line2="than Mercury" from={F.lives - X} to={F.surface - X} />
