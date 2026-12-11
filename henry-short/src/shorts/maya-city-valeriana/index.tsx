@@ -286,8 +286,9 @@ const Features: React.FC = () => {
       <HighlightTag from={F.temple} to={a + 240} x={W * 0.5} y={ty} text="TEMPLE PYRAMID" />
       <HighlightTag from={a + 248} to={a + 304} x={W * 0.5} y={ty} text="PLAZAS AND CAUSEWAY" />
       {/* These three follow the picture, not the word: the camera reaches each a moment after it is named
-          (clip frames: ballcourt held 332-392, reservoir 418-516, early-style group 546-702). */}
-      <HighlightTag from={F.ballcourt} to={a + 390} x={W * 0.5} y={ty} text="BALLCOURT" />
+          (v8 clip frames: market and temple held 172-236, the two plazas 248-310, ballcourt alley 330-386,
+          reservoir 408-514, early-style group 536-702; quick moves between them). */}
+      <HighlightTag from={Math.max(F.ballcourt, a + 330)} to={a + 386} x={W * 0.5} y={ty} text="BALLCOURT" />
       <HighlightTag from={a + 408} to={a + 514} x={W * 0.5} y={ty} text="DAM: A RESERVOIR" />
       <HighlightTag from={a + 536} to={a + 700} x={W * 0.5} y={ty} text="EARLY-STYLE BUILDINGS?" />
     </>
