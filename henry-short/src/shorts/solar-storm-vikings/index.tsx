@@ -90,11 +90,11 @@ const F = {
   earliest: at("earliest"),
   four: at("four"),
   columbus: at("columbus"),
-  ask: at("so", 3),
-  history: at("history"),
+  ask: at("if"),
+  past: at("past"),
   end: edit.duration,
 };
-const FOLLOW = F.history + 18; // the card comes up as the closing question ends; nothing is spoken over it
+const FOLLOW = F.past + 18; // the card comes up as the closing question ends; nothing is spoken over it
 
 const X = 8; // shot transition, frames
 
@@ -788,7 +788,7 @@ const Ask: React.FC = () => {
             boxShadow: "0 20px 60px rgba(0,0,0,0.5)",
           }}
         >
-          Does this change how you see history?
+          What else will we learn about our past?
         </div>
       ) : null}
     </>

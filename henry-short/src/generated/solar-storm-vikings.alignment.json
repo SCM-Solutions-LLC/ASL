@@ -1,8 +1,8 @@
 {
- "generated_by": "tools/tts.py --engine qwen3 --seed 0 --tempo 1.0 ; 'Trees in...' re-recorded (seed 0) and spliced in after fact-check ; hook (lines 1-3, same words) taken from the v2 recording, which was tighter (all hook lines within 10 s)",
+ "generated_by": "tools/tts.py --engine qwen3 --seed 0 --tempo 1.0 ; 'Trees in...' re-recorded (seed 0) and spliced in after fact-check ; hook (lines 1-3, same words) taken from the v2 recording, which was tighter (all hook lines within 10 s) ; v4 closing question (Saawan's pick) re-recorded alone (seed 1) and spliced in",
  "script": "script/solar-storm-vikings.txt",
  "audio": "public/vo/solar-storm-vikings.wav",
- "sha256": "391847432b4120cdc654013842d685c653ed38ee85537ba262c0b7402d352624",
+ "sha256": "12467e90b0fdc12986ab5fddeaf72e4e20313c64b3fdaff2245db17a298fecf7",
  "words": [
   {
    "text": "In",
@@ -1570,49 +1570,104 @@
    "end": 126.519
   },
   {
-   "text": "So",
-   "start": 126.763,
-   "end": 127.028
+   "text": "If",
+   "start": 127.373,
+   "end": 127.6
   },
   {
-   "text": "does",
-   "start": 127.028,
-   "end": 127.349
+   "text": "one",
+   "start": 127.6,
+   "end": 127.852
   },
   {
-   "text": "knowing",
-   "start": 127.349,
-   "end": 127.756
+   "text": "tree",
+   "start": 127.852,
+   "end": 128.128
   },
   {
-   "text": "that",
-   "start": 127.756,
-   "end": 128.078
+   "text": "ring",
+   "start": 128.128,
+   "end": 128.404
   },
   {
-   "text": "change",
-   "start": 128.078,
-   "end": 128.456
+   "text": "can",
+   "start": 128.404,
+   "end": 128.656
   },
   {
-   "text": "how",
-   "start": 128.456,
-   "end": 128.749
+   "text": "pin",
+   "start": 128.656,
+   "end": 128.908
+  },
+  {
+   "text": "down",
+   "start": 128.908,
+   "end": 129.184
+  },
+  {
+   "text": "history",
+   "start": 129.184,
+   "end": 129.533
+  },
+  {
+   "text": "this",
+   "start": 129.533,
+   "end": 129.809
+  },
+  {
+   "text": "exactly,",
+   "start": 129.809,
+   "end": 130.158
+  },
+  {
+   "text": "what",
+   "start": 130.158,
+   "end": 130.435
+  },
+  {
+   "text": "else",
+   "start": 130.435,
+   "end": 130.711
+  },
+  {
+   "text": "do",
+   "start": 130.711,
+   "end": 130.938
   },
   {
    "text": "you",
-   "start": 128.749,
-   "end": 129.042
+   "start": 130.938,
+   "end": 131.19
   },
   {
-   "text": "see",
-   "start": 129.042,
-   "end": 129.336
+   "text": "think",
+   "start": 131.19,
+   "end": 131.491
   },
   {
-   "text": "history?",
-   "start": 129.336,
-   "end": 129.742
+   "text": "we'll",
+   "start": 131.491,
+   "end": 131.791
+  },
+  {
+   "text": "learn",
+   "start": 131.791,
+   "end": 132.092
+  },
+  {
+   "text": "about",
+   "start": 132.092,
+   "end": 132.392
+  },
+  {
+   "text": "our",
+   "start": 132.392,
+   "end": 132.644
+  },
+  {
+   "text": "past?",
+   "start": 132.644,
+   "end": 132.92
   }
  ]
 }

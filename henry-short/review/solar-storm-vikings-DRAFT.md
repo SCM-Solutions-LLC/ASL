@@ -5,7 +5,7 @@ Status: **draft, not approved, nothing uploaded.** Made 10-11 Dec 2026 (ET) duri
 - Script: `script/solar-storm-vikings.txt` (full SOURCES block). Short: `src/shorts/solar-storm-vikings/index.tsx` (+ `three.tsx`), compositions `solar-storm-vikings-Case` (9:16) and `solar-storm-vikings-CaseWide`.
 - Hook (rewritten 11 Dec after Saawan found the first one confusing; option B of the card, all three lines start within 10 s, holds back the year): "In 1859, a solar storm set telegraph paper on fire. In 993, an even bigger blast hit Earth, and trees recorded it. That tree-ring mark reveals an exact year Vikings were in America."
 - v3 (11 Dec, after Saawan: "hard to follow ... the three stories need to be clearer in how they are connected"): after the hook, "So how are all three connected?" (13 s) over three cards (storm, tree ring, Vikings); "Start with the storm."; "That's the first link: the 993 ring works like a date stamp hidden in old wood."; payoff "So that's how they connect. The 1859 storm left no clear mark in trees, the bigger blast of 993 did, and that mark dated the Vikings." over the same three cards joined by arrows.
-- Ending (last spoken line): "So does knowing that change how you see history?" (card option 1, recommended; no answer yet). Then the unvoiced Follow end card.
+- Ending (last spoken line): "If one tree ring can pin down history this exactly, what else do you think we'll learn about our past?" (Saawan's pick, 11 Dec; v4). Then the unvoiced Follow end card.
 - Length: 130 s (v2 was 108 s; the link lines add about 20 s). Voice: Qwen3-TTS 1.7B Base, cloned from `public/vo/voice/huhnestly-narrator.wav` (A1), `--tempo 1.0`, about 150 words a minute. v3: full re-record; the hook audio (same words) is kept from v2 because it was tighter, and "at the same time" was re-recorded alone after the fact-check. No time-stretch.
 - Real pictures: NASA SDO flare footage (2014, stands in for the Sun), Carrington's own 1859 drawing with his flare points A and B lit, NASA ASTER image of the site (2021), photo of the recreated sod houses (2003), the paper's chart of the 55 older radiocarbon dates, and the paper's photos of the three dated pieces of wood. 3D: globe (NASA Blue Marble), tree-ring logs, aurora. Drawn: telegraph, carbon-14 chart (schematic), 1021 to 1492 timeline.
 
@@ -20,17 +20,17 @@ Four independent passes by fresh agents (`factcheck/solar-storm-vikings.json`).
 ## Thumbnail / cover (asks, does not answer)
 - 9:16 cover: `solar-storm-vikings-cover-1080x1920.png`: "A TREE RING REVEALS / A YEAR VIKINGS WERE IN AMERICA", yellow "10??", over the short's own log with one glowing ring.
 - YouTube 16:9: `solar-storm-vikings-youtube-1280x720.jpg` (JPG, about 110 KB).
-- YouTube subtitles: `solar-storm-vikings-v3.srt`.
+- YouTube subtitles: `solar-storm-vikings-v4.srt`.
 
 ## Captions, ready to paste
-Closing question (same everywhere; spoken version "So does knowing that change how you see history?"): **Does this change how you see history?**
+Closing question (same everywhere; spoken version "If one tree ring can pin down history this exactly, what else do you think we'll learn about our past?"): **If one tree ring can pin down history this exactly, what else will we learn about our past?**
 
 Credits line (every platform): Flare footage: NASA/Goddard/SDO (2014). Earth: NASA Blue Marble. Site from orbit: NASA/METI/AIST/Japan Space Systems, U.S./Japan ASTER Science Team. Carrington's 1859 drawing (public domain). Older dates chart and wood photos (M. Kuitems), cropped: Kuitems et al. 2021, Nature, CC BY 4.0. Sod houses photo: Dylan Kereluk, CC BY 2.0. 3D scenes, the aurora and the drawn charts are illustrations.
 
 ### TikTok
 In 1859 a solar storm set telegraph paper on fire. In 993 an even bigger blast hit Earth, and trees recorded it. That mark in the rings tells us an exact year Vikings were in America. 🌲☀️
 
-Does this change how you see history?
+If one tree ring can pin down history this exactly, what else will we learn about our past?
 
 #vikings #history #science #space #treerings #huhnestly
 
@@ -40,7 +40,7 @@ Title: **A Blast From Space, Locked in Tree Rings, Dated the Vikings**
 Description:
 In 1859 the Carrington Event set telegraph paper on fire. Tree rings record an even bigger burst of particles around the year 993. Scientists found that same jump in three pieces of Viking wood from L'Anse aux Meadows, Newfoundland, then counted the rings out to the bark.
 
-Does this change how you see history?
+If one tree ring can pin down history this exactly, what else will we learn about our past?
 
 Sources:
 - NASA Science, "Sun: Facts" (Carrington Event)
@@ -56,7 +56,7 @@ Sources:
 ### Instagram
 A solar storm in 1859 set telegraph paper on fire. Trees recorded an even bigger blast in 993, and it gave us an exact year Vikings were in America. 🌲
 
-Does this change how you see history?
+If one tree ring can pin down history this exactly, what else will we learn about our past?
 
 [credits line]
 
@@ -65,7 +65,7 @@ Does this change how you see history?
 ### Facebook
 In 1859 a solar storm set telegraph paper on fire. Tree rings hold the mark of an even bigger burst of particles from the year 993, and scientists found it in three pieces of wood the Vikings cut in Newfoundland. Counting the rings out to the bark gave the year each tree was cut.
 
-Does this change how you see history?
+If one tree ring can pin down history this exactly, what else will we learn about our past?
 
 [credits line]
 
