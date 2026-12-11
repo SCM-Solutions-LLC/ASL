@@ -563,5 +563,65 @@
     "licence": "public-domain",
     "ship": true,
     "note": "Zealandia carousel. Cato Trough region off Queensland, zoom 8 tiles. Slide 5."
+  },
+  "public/img/andree-balloon/launch-1897.jpg": {
+    "source": "\"Örnens affärd 11 juli 1897\" (the Eagle lifting off, 11 July 1897) by Gustaf Vilhelm Emanuel Swedenborg, Holding archive: Grenna Museum – Andréexpeditionen Polarcenter, DigitaltMuseum gm.saa1068 (digitaltmuseum.se/021016290471/ornens-affard-11-juli-1897), photographer marked certain, licence CC0 1.0; also on Wikimedia Commons. https://commons.wikimedia.org/wiki/File:%C3%96rnens_aff%C3%A4rd_11_juli_1897.jpg. File SHA-1 798c3d139b9217fc4f0cab3a57dcad103f3669e9.",
+    "licence": "cc0-1.0",
+    "ship": true,
+    "note": "Andrée short, opening shot and the rope diagram; thumbnails. Commons tags the file CC BY-SA 4.0, but the holding museum's own record releases it under CC0 1.0, which governs (and Swedenborg died 1943, so it is public domain in Sweden anyway). Credited on screen. Fetched 2026-12-11 via the Mac (kit_src/andree-photos/LICENCES.md)."
+  },
+  "public/img/andree-balloon/portrait-trio.jpg": {
+    "source": "\"S.A. Andrées polarexpedition\", Tekniska museet, via Flickr/Wikimedia Commons, Tekniska museet B5120: \"Portrait of Knut Fraenkel, Salomon August Andrée and Nils Strindberg before the polar expedition 1897. Photograph taken on Flormans studio in Stockholm, 3 May 1897.\" Photo: Gösta Florman (d. 1909), public domain; Commons tags the museum copy CC BY 2.0. https://commons.wikimedia.org/wiki/File:S.A._Andr%C3%A9es_polarexpedition_(6509725001).jpg. File SHA-1 a5fb56ed1c817c547a9f5293dff2a44c16412853.",
+    "licence": "cc-by-2.0",
+    "ship": true,
+    "note": "Andrée short: the three men under the headline \"Three men, one balloon\"; no names on the photo; credit \"Studio portrait · Tekniska museet (CC BY 2.0)\"."
+  },
+  "public/img/andree-balloon/camp-breaking.jpg": {
+    "source": "\"S.A. Andrées polarexpedition\", Tekniska museet, via Flickr/Wikimedia Commons, camp on the ice. Strindberg expedition photo, 1897, developed by John Hertzberg in 1930 (The Andrée Diaries, 1931). Strindberg died 1897 and Hertzberg 1935, so the photo is public domain; Commons tags the Tekniska museet copy CC BY 2.0 and we credit it as asked.. https://commons.wikimedia.org/wiki/File:S.A._Andr%C3%A9es_polarexpedition_(6509720025).jpg. File SHA-1 c741cbff8f35cacbf0094a23942801a1c12b7335.",
+    "licence": "cc-by-2.0",
+    "ship": true,
+    "note": "Andrée short: start of the march. Fetched 2026-12-11 via the Mac (kit_src/andree-photos/LICENCES.md)."
+  },
+  "public/img/andree-balloon/sledge-ridge.jpg": {
+    "source": "\"S.A. Andrées polarexpedition\", Tekniska museet, via Flickr/Wikimedia Commons, hauling a sledge over an ice ridge. Strindberg expedition photo, 1897, developed by John Hertzberg in 1930 (The Andrée Diaries, 1931). Strindberg died 1897 and Hertzberg 1935, so the photo is public domain; Commons tags the Tekniska museet copy CC BY 2.0 and we credit it as asked.. https://commons.wikimedia.org/wiki/File:S.A._Andr%C3%A9es_polarexpedition_(6509721115).jpg. File SHA-1 a060d7dfc6596dc787adfb987bf281ac3ae3225b.",
+    "licence": "cc-by-2.0",
+    "ship": true,
+    "note": "Andrée short: the march and the photo reveal. Fetched 2026-12-11 via the Mac (kit_src/andree-photos/LICENCES.md)."
+  },
+  "public/img/andree-balloon/camp-tent.jpg": {
+    "source": "\"S.A. Andrées polarexpedition\", Tekniska museet, via Flickr/Wikimedia Commons, tent on the ice. Strindberg expedition photo, 1897, developed by John Hertzberg in 1930 (The Andrée Diaries, 1931). Strindberg died 1897 and Hertzberg 1935, so the photo is public domain; Commons tags the Tekniska museet copy CC BY 2.0 and we credit it as asked.. https://commons.wikimedia.org/wiki/File:S.A._Andr%C3%A9es_polarexpedition_(6509719471).jpg. File SHA-1 4e813c7d721e34cf42dfcdd4e6fe5e043b6ae95e.",
+    "licence": "cc-by-2.0",
+    "ship": true,
+    "note": "Andrée short: \"Their tent.\" Fetched 2026-12-11 via the Mac (kit_src/andree-photos/LICENCES.md)."
+  },
+  "public/img/andree-balloon/polar-bear.jpg": {
+    "source": "Frænkel and Strindberg with a shot polar bear, 1897 expedition photo, via Wikimedia Commons. Strindberg expedition photo, 1897, developed by John Hertzberg in 1930 (The Andrée Diaries, 1931). Strindberg died 1897 and Hertzberg 1935, so the photo is public domain;. https://commons.wikimedia.org/wiki/File:Fr%C3%A6nkel_and_Strindberg_with_polar_bear.jpg. File SHA-1 9ad97cef12e4b8f9df4f7ab0432841609207fdd9.",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Andrée short: \"A polar bear they shot.\" Fetched 2026-12-11 via the Mac (kit_src/andree-photos/LICENCES.md)."
+  },
+  "public/img/andree-balloon/sledge-boat.jpg": {
+    "source": "\"S.A. Andrées polarexpedition\", Tekniska museet, via Flickr/Wikimedia Commons, sledge carrying the boat. Strindberg expedition photo, 1897, developed by John Hertzberg in 1930 (The Andrée Diaries, 1931). Strindberg died 1897 and Hertzberg 1935, so the photo is public domain; Commons tags the Tekniska museet copy CC BY 2.0 and we credit it as asked.. https://commons.wikimedia.org/wiki/File:S.A._Andr%C3%A9es_polarexpedition_(6509719583).jpg. File SHA-1 82488bdc13f53e4229fed2e03b405731f42b7157.",
+    "licence": "cc-by-2.0",
+    "ship": true,
+    "note": "Andrée short: 1930 find (the boat) beat. Shown as an 1897 photo of the boat, not the 1930 find. Fetched 2026-12-11 via the Mac (kit_src/andree-photos/LICENCES.md)."
+  },
+  "public/img/andree-balloon/eagle-down.jpg": {
+    "source": "Nils Strindberg, the Eagle (Örnen) down on the ice, 14 July 1897, via Wikimedia Commons (public domain).. https://commons.wikimedia.org/wiki/File:Eagle-crashed.jpg. File SHA-1 f0a1e1e69359a9dedc1ff2e1ae133d2f15ee8b4a.",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Andrée short: final reveal \"their balloon, lying on the ice\". Fetched 2026-12-11 via the Mac (kit_src/andree-photos/LICENCES.md)."
+  },
+  "public/img/andree-balloon/polar-bear-andree.jpg": {
+    "source": "\"S.A. Andrées polarexpedition\", Tekniska museet, via Flickr/Wikimedia Commons, Andrée with a shot polar bear. Strindberg expedition photo, 1897, developed by John Hertzberg in 1930 (The Andrée Diaries, 1931). Strindberg died 1897 and Hertzberg 1935, so the photo is public domain; Commons tags the Tekniska museet copy CC BY 2.0 and we credit it as asked.. https://commons.wikimedia.org/wiki/File:S.A._Andr%C3%A9es_polarexpedition_(6509720809).jpg. File SHA-1 90721e159dc3addcfa9556619fc50099e164668c.",
+    "licence": "cc-by-2.0",
+    "ship": true,
+    "note": "Andrée short: closing question background. Fetched 2026-12-11 via the Mac (kit_src/andree-photos/LICENCES.md)."
+  },
+  "public/img/andree-balloon/arctic.jpg": {
+    "source": "Own work: Arctic sea-floor map made by tools/andree_maps.py from the GEBCO 2025/2026 Grid (GEBCO Compilation Group, doi:10.5285/37c52e96-24ea-67ce-e063-7086abc05f29; public domain), read as Terrain-RGB tiles from huggingface.co/datasets/markmclaren/global-bathymetry-pmtiles (CC0). Land: Natural Earth 1:10m land + minor islands (public domain). Web Mercator, zoom 7, lon 2-48 E, lat 77-84.6 N. File SHA-1 d19c6da41177b97dd11cd199fd04f90d276765d3.",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Andrée short: route map. Launch at Danskøya (Natural Earth outline), landing 82°56′N 29°52′E and drift fixes from The Andrée Diaries (1931); the leg from the last fix to Kvitøya is dashed and schematic."
   }
 }
