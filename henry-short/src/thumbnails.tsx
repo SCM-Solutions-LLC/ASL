@@ -5,6 +5,7 @@ import { useLayout } from "./layout";
 import { GRS, Planet } from "./shorts/great-red-spot/planet";
 import { ThreeOrbit, companionOnScreen } from "./shorts/betelgeuse/three";
 import { BURST_Y, Diorama, toScreen, type V3 } from "./shorts/tunguska/three";
+import { FreezerScene, toScreen as fzScreen } from "./shorts/mpemba-effect/three";
 
 // Custom 9:16 thumbnails for the uploaded shorts, rendered with `npx remotion still thumb-<slug> --scale=2`
 // (2160x3840, YouTube's recommended Shorts size). Every picture is one the short already ships and
@@ -405,6 +406,65 @@ const TunguskaYouTube: React.FC = () => (
   </AbsoluteFill>
 );
 
+// Mpemba effect: the two trays side by side in the freezer, one steaming hot, one cool, both still
+// liquid. The hook asks the viewer to pick and holds back the answer (and the answer is disputed).
+const MpembaArt: React.FC<{ pos: V3; look: V3; fov: number }> = ({ pos, look, fov }) => {
+  const { width: W, height: H } = useVideoConfig();
+  return (
+    <AbsoluteFill style={{ filter: "contrast(1.08) saturate(1.15)" }}>
+      <FreezerScene W={W} H={H} t={1.2} pos={pos} look={look} fov={fov} hot={{ frozen: 0, steam: 1, rimFrost: 0 }} cold={{ frozen: 0, rimFrost: 0.4 }} />
+    </AbsoluteFill>
+  );
+};
+const MpembaTag: React.FC<{ x: number; y: number; text: string; bg: string; size: number }> = ({ x, y, text, bg, size }) => (
+  <div style={{ position: "absolute", left: x, top: y, transform: "translate(-50%, -50%)", background: bg, color: "#fff", fontFamily: CAPTION, fontWeight: 900, fontSize: size, padding: "4px 22px", boxShadow: "0 12px 40px rgba(0,0,0,0.55)" }}>{text}</div>
+);
+const MPEMBA_V = { pos: [0, 1.8, 5.6] as V3, look: [0, -0.05, 0] as V3, fov: 56 };
+const MpembaCover: React.FC = () => {
+  const { width: W, height: H } = useVideoConfig();
+  const { pos, look, fov } = MPEMBA_V;
+  const UP = 150; // lift the freezer so the headline sits in the dark below it
+  const hot = fzScreen(W, H, pos, look, fov, [0.95, 0.3, 0.1]);
+  const cold = fzScreen(W, H, pos, look, fov, [-0.95, 0.3, 0.1]);
+  return (
+    <AbsoluteFill style={{ background: "#05080d", overflow: "hidden" }}>
+      <AbsoluteFill style={{ transform: `translateY(${-UP}px)` }}>
+        <MpembaArt pos={pos} look={look} fov={fov} />
+      </AbsoluteFill>
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(5,8,13,0.9) 60%, #05080d 66%)" }} />
+      <MpembaTag x={cold[0]} y={cold[1] - UP - 120} text="COLD" bg="#2f7fd1" size={96} />
+      <MpembaTag x={hot[0]} y={hot[1] - UP - 120} text="HOT" bg="#d8452b" size={96} />
+      <div style={{ ...word(60, "#fff3d6"), top: 1160, letterSpacing: "0.08em" }}>INTO THE FREEZER</div>
+      <div style={{ ...word(124), top: 1240, whiteSpace: "nowrap" }}>WHICH ONE</div>
+      <div style={{ ...word(124), top: 1370, whiteSpace: "nowrap" }}>FREEZES</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1510, display: "flex", justifyContent: "center" }}>
+        <div style={{ background: "#f9d23c", color: "#121212", fontFamily: CAPTION, fontWeight: 900, fontSize: 112, padding: "8px 36px", lineHeight: 1.05, boxShadow: "0 20px 60px rgba(0,0,0,0.5)" }}>FIRST?</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+const MpembaYouTube: React.FC = () => {
+  const { width: W, height: H } = useVideoConfig();
+  const pos: V3 = [0.55, 1.75, 4.6];
+  const look: V3 = [1.45, 0.05, 0];
+  const fov = 44;
+  const hot = fzScreen(W, H, pos, look, fov, [0.95, 0.3, 0.1]);
+  const cold = fzScreen(W, H, pos, look, fov, [-0.95, 0.3, 0.1]);
+  return (
+    <AbsoluteFill style={{ background: "#05080d", overflow: "hidden" }}>
+      <MpembaArt pos={pos} look={look} fov={fov} />
+      <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(0,0,0,0) 45%, rgba(0,0,0,0.75) 100%)" }} />
+      <MpembaTag x={hot[0]} y={hot[1] - 95} text="HOT" bg="#d8452b" size={50} />
+      <MpembaTag x={cold[0]} y={cold[1] - 95} text="COLD" bg="#2f7fd1" size={50} />
+      <div style={{ position: "absolute", left: 740, right: 36, top: 170, fontFamily: CAPTION, fontWeight: 900, color: "#fff", textShadow: SHADOW, lineHeight: 1.02, textAlign: "right" }}>
+        <div style={{ fontSize: 40, color: "#fff3d6", letterSpacing: "0.06em" }}>INTO THE FREEZER</div>
+        <div style={{ fontSize: 84, marginTop: 14 }}>WHICH ONE FREEZES</div>
+        <div style={{ display: "inline-block", marginTop: 26, background: "#f9d23c", color: "#121212", textShadow: "none", fontSize: 76, padding: "6px 18px" }}>FIRST?</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export const THUMBS: { id: string; component: React.FC; width?: number; height?: number }[] = [
   { id: "thumb-altar-stone", component: AltarStone },
   { id: "thumb-deepest-hole-long", component: DeepestHole },
@@ -415,4 +475,6 @@ export const THUMBS: { id: string; component: React.FC; width?: number; height?:
   { id: "thumb-voyager-light-day", component: VoyagerCover },
   { id: "thumb-tunguska", component: TunguskaCover },
   { id: "thumb-tunguska-youtube", component: TunguskaYouTube, width: 1280, height: 720 },
+  { id: "thumb-mpemba-effect", component: MpembaCover },
+  { id: "thumb-mpemba-effect-youtube", component: MpembaYouTube, width: 1280, height: 720 },
 ];
