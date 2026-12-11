@@ -1,0 +1,287 @@
+{
+  "script": "script/solar-storm-vikings.txt",
+  "sha256": "77bd39f11cc7e08b4686ec41994c15bb24d2c836c6cd134518d75a6196977b17",
+  "checked": "2026-12-11",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "In 1859, a solar storm set telegraph paper on fire.",
+      "where": "spoken (hook)",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/sun/facts/ (NSUN)",
+      "note": "NSUN: Carrington Event, 'the strongest geomagnetic storm on record', triggered by the Sept. 1, 1859 flare; 'Spark discharges shocked telegraph operators and set their telegraph paper on fire.' A4: a viewer who leaves here believes something NASA states."
+    },
+    {
+      "n": 2,
+      "claim": "1859: a storm / from the Sun",
+      "where": "on-screen: hook headline",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/sun/facts/ (NSUN)",
+      "note": "NSUN: storm triggered by a solar flare; auroras from 'energy and particles from the Sun'."
+    },
+    {
+      "n": 3,
+      "claim": "In 993, an even bigger blast hit Earth, and trees recorded it. (A4 implication: the 993 event was bigger than the 1859 storm.)",
+      "where": "spoken (hook)",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:2205.09265 PDF, Cliver et al. 2022, Living Rev. Sol. Phys. 19, 2 (C22); https://www.nature.com/articles/ncomms2783 (doi:10.1038/ncomms2783, M13, incl. 7 Nov 2013 corrigendum); https://www.nature.com/articles/s41467-018-06036-0 (doi:10.1038/s41467-018-06036-0, B18)",
+      "note": "Trees recorded it: M13 (rise 993-994, 5.1 sigma), B18 ('boreal spring of 993', 44 records, five continents). Hit Earth: B18 'global exposure to strong solar proton radiation'. Bigger: C22 lists 993 AD among five confirmed events with F30 > 5x10^10 cm^-2 vs worst-case Carrington ~10^10 (1-sigma 10^9-10^11); C22 ice cores show no significant proton event for the Carrington flare; M13 no one-year 14C rise around 1859. Confirmed as a particle-blast comparison. Note: 1859's geomagnetic size is not compared (no 993 magnetic record); the wording 'blast' rather than 'storm' keeps the swipe-away impression within what C22 supports."
+    },
+    {
+      "n": 4,
+      "claim": "993: an even / bigger blast; tag AN EVEN BIGGER BLAST",
+      "where": "on-screen: hook headline + tag",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:2205.09265 PDF, Cliver et al. 2022, Living Rev. Sol. Phys. 19, 2 (C22); https://www.nature.com/articles/ncomms2783 (doi:10.1038/ncomms2783, M13, incl. 7 Nov 2013 corrigendum)",
+      "note": "As claim 3."
+    },
+    {
+      "n": 5,
+      "claim": "That tree-ring mark reveals an exact year Vikings were in America.",
+      "where": "spoken (hook)",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nature.com/articles/s41586-021-03972-8 (doi:10.1038/s41586-021-03972-8, K21)",
+      "note": "K21 abstract: 'the Vikings were present in Newfoundland in AD 1021 ... making use of the cosmic-ray-induced upsurge in atmospheric radiocarbon concentrations in AD 993'. 'An exact year' (not 'the') matches K21's statement that how 1021 relates to overall Norse activity is for future research."
+    },
+    {
+      "n": 6,
+      "claim": "An exact year / Vikings were here; tag VIKINGS WERE HERE IN: ????",
+      "where": "on-screen: hook headline + tag over ASTER image",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nature.com/articles/s41586-021-03972-8 (doi:10.1038/s41586-021-03972-8, K21)",
+      "note": "As claim 5; the image is the site itself (see claim 26)."
+    },
+    {
+      "n": 7,
+      "claim": "On September first, 1859, astronomer Richard Carrington saw brilliant white light flare up in a group of sunspots.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/sun/facts/ (NSUN); arXiv:2205.09265 PDF, Cliver et al. 2022, Living Rev. Sol. Phys. 19, 2 (C22)",
+      "note": "NSUN: 'British astronomer Richard Carrington who observed the Sept. 1, 1859, solar flare'. C22 Fig. 1: drawing of 'sunspot group 520 on 1 September 1859, the first visual record of a solar flare ... white-light emission'; text: 'transient bright emission patches he observed in the large spot group'."
+    },
+    {
+      "n": 8,
+      "claim": "1 Sept 1859 / a flash on the Sun; tag CARRINGTON'S DRAWING, 1859",
+      "where": "on-screen",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:2205.09265 PDF, Cliver et al. 2022, Living Rev. Sol. Phys. 19, 2 (C22)",
+      "note": "C22 Fig. 1 caption: Carrington's drawing of 1 September 1859, initial positions A and B of the white-light emission (glows placed on A and B per SOURCES)."
+    },
+    {
+      "n": 9,
+      "claim": "Less than a day later, telegraph systems around the world went haywire.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:2205.09265 PDF, Cliver et al. 2022, Living Rev. Sol. Phys. 19, 2 (C22); https://science.nasa.gov/sun/facts/ (NSUN)",
+      "note": "C22 Table 5 and text: September 1859 eruption, storm sudden commencement 2 Sep 04:48 UT, transit time ~17.1 h. NSUN: 'Telegraph systems worldwide went haywire' as an effect of that storm. NSUN does not itself time the telegraph failures; the timing rests on the storm onset (C22)."
+    },
+    {
+      "n": 10,
+      "claim": "ABOUT 17 HOURS LATER; The storm / hits Earth",
+      "where": "on-screen: tag + headline",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:2205.09265 PDF, Cliver et al. 2022, Living Rev. Sol. Phys. 19, 2 (C22)",
+      "note": "C22: 'September 1859 eruption (transit time ~17.1 h)', Table 5 SC 2 Sep 0448."
+    },
+    {
+      "n": 11,
+      "claim": "Sparks shocked the operators, and auroras glowed as far south as Cuba and Hawaii.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/sun/facts/ (NSUN)",
+      "note": "NSUN: 'Spark discharges shocked telegraph operators'; auroras 'visible as far south as Cuba, the Bahamas, Jamaica, El Salvador, and Hawaii'."
+    },
+    {
+      "n": 12,
+      "claim": "Auroras / far to the south; leaders Cuba, Hawaii",
+      "where": "on-screen",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/sun/facts/ (NSUN)",
+      "note": "As claim 11. Aurora band is illustrative (noted in SOURCES)."
+    },
+    {
+      "n": 13,
+      "claim": "Yet in the rings of a Japanese cedar, this storm left no clear trace.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nature.com/articles/ncomms2783 (doi:10.1038/ncomms2783, M13, incl. 7 Nov 2013 corrigendum)",
+      "note": "M13 Discussion: 'We also measured the 14C content around SN1054 and SPE1859 using another Japanese cedar tree (Tree-C ...). However, none of the 14C contents show rapid increases within 1 year.'"
+    },
+    {
+      "n": 14,
+      "claim": "In tree rings: / no clear trace; tag 1859: NO CLEAR TRACE",
+      "where": "on-screen",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nature.com/articles/ncomms2783 (doi:10.1038/ncomms2783, M13, incl. 7 Nov 2013 corrigendum)",
+      "note": "M13 as above, plus 'There is no 14C increase within 1 year during other periods, from AD 1374 to 1954' (refs), so the general 'in tree rings' wording is also supported."
+    },
+    {
+      "n": 15,
+      "claim": "It takes a far bigger burst of particles. High in the air, it makes extra carbon-14, and trees lock it into that year's ring.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nature.com/articles/ncomms2783 (doi:10.1038/ncomms2783, M13, incl. 7 Nov 2013 corrigendum); arXiv:2205.09265 PDF, Cliver et al. 2022, Living Rev. Sol. Phys. 19, 2 (C22); https://www.nature.com/articles/s41467-018-06036-0 (doi:10.1038/s41467-018-06036-0, B18)",
+      "note": "M13: 14C 'produced in the Earth's atmosphere by nuclear interactions with ... cosmic rays ... taken up by trees'; 'the large SPE is a plausible cause'. 'Far bigger': C22 F30 > 5x10^10 for 993 vs ~10^10 worst case for 1859. B18: 14C 'mostly produced' in the stratosphere and tree rings record it during wood formation; B18 models the 993 rise within the 993 growth season."
+    },
+    {
+      "n": 16,
+      "claim": "What trees / do record; tag + EXTRA CARBON-14; tag THAT YEAR'S RING",
+      "where": "on-screen",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nature.com/articles/ncomms2783 (doi:10.1038/ncomms2783, M13, incl. 7 Nov 2013 corrigendum); https://www.nature.com/articles/s41467-018-06036-0 (doi:10.1038/s41467-018-06036-0, B18)",
+      "note": "As claim 15 (illustrative animation)."
+    },
+    {
+      "n": 17,
+      "claim": "In 2013, scientists in Japan found one: a sudden jump in carbon-14, around the year 993.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nature.com/articles/ncomms2783 (doi:10.1038/ncomms2783, M13, incl. 7 Nov 2013 corrigendum)",
+      "note": "M13 published 23 April 2013, Nagoya University authors, Japanese cedar from Yaku Island: 'discovery of a second rapid increase of 14C content from AD 993 to 994' (dates per the Nov 2013 corrigendum), 9.1 per mil, 5.1 sigma."
+    },
+    {
+      "n": 18,
+      "claim": "2013: a jump / around 993; chart CARBON-14 IN TREE RINGS with tag 993 (flat wobble under 2 per mil, step ~9 per mil)",
+      "where": "on-screen",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nature.com/articles/ncomms2783 (doi:10.1038/ncomms2783, M13, incl. 7 Nov 2013 corrigendum); https://www.nature.com/articles/s41586-021-03972-8 (doi:10.1038/s41586-021-03972-8, K21)",
+      "note": "K21: production 'usually fluctuates by less than 2 per mil per year'; rose in AD 993 'by about 9 per mil'. Chart is schematic (noted in SOURCES)."
+    },
+    {
+      "n": 19,
+      "claim": "Trees in both hemispheres show it, at the same time.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nature.com/articles/s41467-018-06036-0 (doi:10.1038/s41467-018-06036-0, B18); https://www.nature.com/articles/s41586-021-03972-8 (doi:10.1038/s41586-021-03972-8, K21)",
+      "note": "B18: 'the sharp radiocarbon enrichment in 993, found in both hemispheres'; 'translates into a coherent signature across both hemispheres'; 110 rings from 8 NH and 2 SH sites. K21: 'appear synchronously in dendrochronological records all around the world'."
+    },
+    {
+      "n": 20,
+      "claim": "Around the / whole world; NORTH / SOUTH logs",
+      "where": "on-screen",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nature.com/articles/s41467-018-06036-0 (doi:10.1038/s41467-018-06036-0, B18); https://www.nature.com/articles/s41586-021-03972-8 (doi:10.1038/s41586-021-03972-8, K21)",
+      "note": "As claim 19; B18 44 records on five continents."
+    },
+    {
+      "n": 21,
+      "claim": "Most scientists think it came from the Sun. / Most likely / from the Sun",
+      "where": "spoken + on-screen headline",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:2205.09265 PDF, Cliver et al. 2022, Living Rev. Sol. Phys. 19, 2 (C22); https://www.nature.com/articles/s41467-018-06036-0 (doi:10.1038/s41467-018-06036-0, B18); https://www.nature.com/articles/ncomms2783 (doi:10.1038/ncomms2783, M13, incl. 7 Nov 2013 corrigendum)",
+      "note": "C22 (review): 993 AD among 'five confirmed SEP events', evidence has 'established the SEP paradigm'; B18: 'suggest a global exposure to strong solar proton radiation'; M13: 'solar activity is a plausible cause'. Hedged wording matches."
+    },
+    {
+      "n": 22,
+      "claim": "That's the first link: the 993 ring works like a date stamp hidden in old wood. / Link 1: a date stamp; tag THE 993 DATE STAMP",
+      "where": "spoken + on-screen",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nature.com/articles/s41586-021-03972-8 (doi:10.1038/s41586-021-03972-8, K21)",
+      "note": "K21 section 'Cosmic radiation events as absolute time markers'; 'once the ring that contains the AD 993 anomaly has been detected, it simply becomes a matter of counting the number of rings to the waney edge'. Metaphor faithful."
+    },
+    {
+      "n": 23,
+      "claim": "Around a thousand years ago, Norse sailors from Greenland built a camp at L'Anse aux Meadows, in Newfoundland, Canada.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nature.com/articles/s41586-021-03972-8 (doi:10.1038/s41586-021-03972-8, K21)",
+      "note": "K21: L'Anse aux Meadows, Newfoundland, 'a base camp'; Norse buildings/structures A-J; Extended Data Fig. 1: 'main settlements on Greenland from where the Norse embarked'; activity dated 1021 (1,005 years ago)."
+    },
+    {
+      "n": 24,
+      "claim": "Norse sailors / from Greenland; label Norse settlements; route Greenland to L'Anse aux Meadows",
+      "where": "on-screen",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nature.com/articles/s41586-021-03972-8 (doi:10.1038/s41586-021-03972-8, K21)",
+      "note": "K21 Extended Data Fig. 1 caption as above. Route line illustrative."
+    },
+    {
+      "n": 25,
+      "claim": "But for decades, nobody could say exactly when. Older radiocarbon dates spread across the whole Viking Age. / But when, exactly?",
+      "where": "spoken + on-screen headline",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nature.com/articles/s41586-021-03972-8 (doi:10.1038/s41586-021-03972-8, K21)",
+      "note": "K21: 'the precise age of the site has never been scientifically established'; 55 dates relate to the Norse occupation; 'calibrated age ranges ... extend across and beyond the entire Viking Age (AD 793-1066)'; most obtained 'in the 1960s and 1970s'."
+    },
+    {
+      "n": 26,
+      "claim": "L'Anse aux Meadows / from orbit, 2021 (NASA ASTER image)",
+      "where": "on-screen: leader",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/photojournal/lanse-aux-meadows-newfoundland-2/ (PIA24941)",
+      "note": "NASA Photojournal PIA24941: Terra/ASTER image of L'Anse aux Meadows, 'acquired August 3, 2021'."
+    },
+    {
+      "n": 27,
+      "claim": "RECREATED SOD HOUSES (PHOTO 2003)",
+      "where": "on-screen: tag on site photo",
+      "verdict": "unverified",
+      "source_checked": "Not reached: parks.canada.ca (PCA) blocked from this machine (HTTP 403 at proxy). K21 and NASA PIA24941/PIA11083 do not say the standing buildings are recreations.",
+      "note": "Cited source PCA could not be opened, and the 2003 photo date rests on a Wikimedia Commons file record, which is not an A2 source. Needs a check on a machine that can reach parks.canada.ca (or another A2 source for 'recreated'), or drop the word/date from the tag."
+    },
+    {
+      "n": 28,
+      "claim": "55 OLDER DATES; GREY: THE VIKING AGE (K21 Extended Data Fig. 3)",
+      "where": "on-screen: tags",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nature.com/articles/s41586-021-03972-8 (doi:10.1038/s41586-021-03972-8, K21); figure viewed from the project's copy public/img/solar-storm-vikings/legacy-dates-k21-edfig3.jpg (media.springernature.com blocked)",
+      "note": "K21 ED Fig. 3 caption: 'The 55 legacy 14C dates on Norse contexts at LAM'. K21 text defines the Viking Age as AD 793-1066; the grey band in the figure runs from about 793 to about 1066 on its axis. The caption does not itself label the band; the reading rests on the axis matching K21's stated range."
+    },
+    {
+      "n": 29,
+      "claim": "So scientists dated three pieces of wood from the site, cut with metal tools the local people didn't make. / Three pieces / of Viking wood; tag CUT WITH METAL TOOLS",
+      "where": "spoken + on-screen",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nature.com/articles/s41586-021-03972-8 (doi:10.1038/s41586-021-03972-8, K21)",
+      "note": "K21: items 4A 59 E3-1, 4A 68 E2-2, 4A 68 J4-6 from different trees (4A 70 B5-14 excluded, no 993 ring); 'modified by metal tools ... Such implements were not manufactured by the Indigenous inhabitants of the area at the time.' Photos are K21 ED Fig. 5 (M. Kuitems)."
+    },
+    {
+      "n": 30,
+      "claim": "In each one, they found the 993 date stamp.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nature.com/articles/s41586-021-03972-8 (doi:10.1038/s41586-021-03972-8, K21)",
+      "note": "K21: 'the ideal positioning for the precipitous drop in 14C years in each case is when ring -29 corresponds to AD 992' (so the 993 jump appears in each)."
+    },
+    {
+      "n": 31,
+      "claim": "Then they counted the rings out to the bark, to the year each tree was cut down. / Find 993, count to the bark; tag BARK EDGE = YEAR CUT; counter 993 -> 1021",
+      "where": "spoken + on-screen",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nature.com/articles/s41586-021-03972-8 (doi:10.1038/s41586-021-03972-8, K21)",
+      "note": "K21: 'if the bark edge (or more specifically, the waney edge) is also present, it becomes possible to determine the exact felling year'; 'counting the number of rings to the waney edge'; 'the waney edge could be identified in all cases'. 993 + 28 rings = 1021 consistent with ring -29 = 992."
+    },
+    {
+      "n": 32,
+      "claim": "All three gave the same year: 1021. / All three / cut in 1021; '1021' / 'all three trees'",
+      "where": "spoken + on-screen",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nature.com/articles/s41586-021-03972-8 (doi:10.1038/s41586-021-03972-8, K21)",
+      "note": "K21: 'The optimal chi-squared value ... for the waney edge in all three cases is AD 1021'; 'our results, on three different trees, converge on the same year'. Other years also pass at 95% (1022; 1022; 1019/1020/1022), but 1021 is K21's own stated result."
+    },
+    {
+      "n": 33,
+      "claim": "So that's how they connect. The 1859 storm left no clear mark in trees, the bigger blast of 993 did, and that mark dated the Vikings. / cards 1859 STORM, 993 TREE RING, THE VIKINGS with tags NO CLEAR MARK, THE MARK, DATED 1021; How they / connect",
+      "where": "spoken + on-screen",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nature.com/articles/ncomms2783 (doi:10.1038/ncomms2783, M13, incl. 7 Nov 2013 corrigendum); arXiv:2205.09265 PDF, Cliver et al. 2022, Living Rev. Sol. Phys. 19, 2 (C22); https://www.nature.com/articles/s41586-021-03972-8 (doi:10.1038/s41586-021-03972-8, K21)",
+      "note": "Summary of claims 3, 13, 17 and 29-31; each part confirmed above."
+    },
+    {
+      "n": 34,
+      "claim": "And 1021 is the earliest exact year we know Europeans were in the Americas. / timeline text 'the earliest exact year we know'; '1021 VIKINGS IN NEWFOUNDLAND'",
+      "where": "spoken + on-screen",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nature.com/articles/s41586-021-03972-8 (doi:10.1038/s41586-021-03972-8, K21)",
+      "note": "K21: 'Our result of AD 1021 for the cutting year constitutes the only secure calendar date for the presence of Europeans across the Atlantic before the voyages of Columbus.' Caveat for the owner: a reader comment on the K21 page (G. Campbell, not an A2 source) argues Greenland is geologically part of North America and Norse were there from the late 10th century; no exact year exists for that, so 'earliest exact year' still holds."
+    },
+    {
+      "n": 35,
+      "claim": "four hundred and seventy-one years before Columbus / timeline end '1492 COLUMBUS', '471 YEARS', headline 'Before / Columbus'",
+      "where": "spoken + on-screen",
+      "verdict": "unverified",
+      "source_checked": "Not reached: britannica.com (COL) blocked from this machine (HTTP 403 at proxy). K21 mentions 'the voyages of Columbus' but gives no year.",
+      "note": "1492 - 1021 = 471 is correct arithmetic, but the 1492 date could not be read in an A2 source here. Confirm against COL (or another A2 source) on a machine that can reach it."
+    }
+  ]
+}
