@@ -1,0 +1,1348 @@
+{
+ "generated_by": "tools/tts.py --engine qwen3 --seed 0 --tempo 1.0 ; sentence 14 re-recorded alone (seed 1) and spliced in",
+ "script": "script/solar-storm-vikings.txt",
+ "audio": "public/vo/solar-storm-vikings.wav",
+ "sha256": "d61746d32110026dcee7a29a51f15dd1406b7aad9d35b7711ec0c4470ffec800",
+ "words": [
+  {
+   "text": "In",
+   "start": 0.0,
+   "end": 0.337
+  },
+  {
+   "text": "1859,",
+   "start": 0.337,
+   "end": 0.747
+  },
+  {
+   "text": "a",
+   "start": 0.747,
+   "end": 1.048
+  },
+  {
+   "text": "storm",
+   "start": 1.048,
+   "end": 1.494
+  },
+  {
+   "text": "from",
+   "start": 1.494,
+   "end": 1.904
+  },
+  {
+   "text": "the",
+   "start": 1.904,
+   "end": 2.277
+  },
+  {
+   "text": "Sun",
+   "start": 2.277,
+   "end": 2.651
+  },
+  {
+   "text": "set",
+   "start": 2.651,
+   "end": 3.024
+  },
+  {
+   "text": "telegraph",
+   "start": 3.024,
+   "end": 3.614
+  },
+  {
+   "text": "paper",
+   "start": 3.614,
+   "end": 4.06
+  },
+  {
+   "text": "on",
+   "start": 4.06,
+   "end": 4.398
+  },
+  {
+   "text": "fire.",
+   "start": 4.398,
+   "end": 4.807
+  },
+  {
+   "text": "But",
+   "start": 5.36,
+   "end": 5.695
+  },
+  {
+   "text": "trees",
+   "start": 5.695,
+   "end": 6.096
+  },
+  {
+   "text": "recorded",
+   "start": 6.096,
+   "end": 6.593
+  },
+  {
+   "text": "an",
+   "start": 6.593,
+   "end": 6.896
+  },
+  {
+   "text": "even",
+   "start": 6.896,
+   "end": 7.264
+  },
+  {
+   "text": "bigger",
+   "start": 7.264,
+   "end": 7.696
+  },
+  {
+   "text": "blast,",
+   "start": 7.696,
+   "end": 8.096
+  },
+  {
+   "text": "long",
+   "start": 8.096,
+   "end": 8.464
+  },
+  {
+   "text": "before",
+   "start": 8.464,
+   "end": 8.897
+  },
+  {
+   "text": "that.",
+   "start": 8.897,
+   "end": 9.265
+  },
+  {
+   "text": "And",
+   "start": 9.92,
+   "end": 10.204
+  },
+  {
+   "text": "it",
+   "start": 10.204,
+   "end": 10.461
+  },
+  {
+   "text": "reveals",
+   "start": 10.461,
+   "end": 10.856
+  },
+  {
+   "text": "the",
+   "start": 10.856,
+   "end": 11.14
+  },
+  {
+   "text": "exact",
+   "start": 11.14,
+   "end": 11.48
+  },
+  {
+   "text": "year",
+   "start": 11.48,
+   "end": 11.792
+  },
+  {
+   "text": "Vikings",
+   "start": 11.792,
+   "end": 12.186
+  },
+  {
+   "text": "were",
+   "start": 12.186,
+   "end": 12.498
+  },
+  {
+   "text": "in",
+   "start": 12.498,
+   "end": 12.755
+  },
+  {
+   "text": "America.",
+   "start": 12.755,
+   "end": 13.15
+  },
+  {
+   "text": "On",
+   "start": 14.0,
+   "end": 14.305
+  },
+  {
+   "text": "September",
+   "start": 14.305,
+   "end": 14.839
+  },
+  {
+   "text": "first,",
+   "start": 14.839,
+   "end": 15.241
+  },
+  {
+   "text": "1859,",
+   "start": 15.241,
+   "end": 15.612
+  },
+  {
+   "text": "astronomer",
+   "start": 15.612,
+   "end": 16.175
+  },
+  {
+   "text": "Richard",
+   "start": 16.175,
+   "end": 16.643
+  },
+  {
+   "text": "Carrington",
+   "start": 16.643,
+   "end": 17.206
+  },
+  {
+   "text": "saw",
+   "start": 17.206,
+   "end": 17.544
+  },
+  {
+   "text": "brilliant",
+   "start": 17.544,
+   "end": 18.077
+  },
+  {
+   "text": "white",
+   "start": 18.077,
+   "end": 18.48
+  },
+  {
+   "text": "light",
+   "start": 18.48,
+   "end": 18.883
+  },
+  {
+   "text": "flare",
+   "start": 18.883,
+   "end": 19.286
+  },
+  {
+   "text": "up",
+   "start": 19.286,
+   "end": 19.591
+  },
+  {
+   "text": "in",
+   "start": 19.591,
+   "end": 19.896
+  },
+  {
+   "text": "a",
+   "start": 19.896,
+   "end": 20.168
+  },
+  {
+   "text": "group",
+   "start": 20.168,
+   "end": 20.571
+  },
+  {
+   "text": "of",
+   "start": 20.571,
+   "end": 20.876
+  },
+  {
+   "text": "sunspots.",
+   "start": 20.876,
+   "end": 21.377
+  },
+  {
+   "text": "Less",
+   "start": 21.6,
+   "end": 21.979
+  },
+  {
+   "text": "than",
+   "start": 21.979,
+   "end": 22.358
+  },
+  {
+   "text": "a",
+   "start": 22.358,
+   "end": 22.637
+  },
+  {
+   "text": "day",
+   "start": 22.637,
+   "end": 22.983
+  },
+  {
+   "text": "later,",
+   "start": 22.983,
+   "end": 23.396
+  },
+  {
+   "text": "telegraph",
+   "start": 23.396,
+   "end": 23.942
+  },
+  {
+   "text": "systems",
+   "start": 23.942,
+   "end": 24.422
+  },
+  {
+   "text": "around",
+   "start": 24.422,
+   "end": 24.868
+  },
+  {
+   "text": "the",
+   "start": 24.868,
+   "end": 25.213
+  },
+  {
+   "text": "world",
+   "start": 25.213,
+   "end": 25.626
+  },
+  {
+   "text": "went",
+   "start": 25.626,
+   "end": 26.005
+  },
+  {
+   "text": "haywire.",
+   "start": 26.005,
+   "end": 26.485
+  },
+  {
+   "text": "Sparks",
+   "start": 26.96,
+   "end": 27.388
+  },
+  {
+   "text": "shocked",
+   "start": 27.388,
+   "end": 27.848
+  },
+  {
+   "text": "the",
+   "start": 27.848,
+   "end": 28.179
+  },
+  {
+   "text": "operators,",
+   "start": 28.179,
+   "end": 28.704
+  },
+  {
+   "text": "and",
+   "start": 28.704,
+   "end": 29.035
+  },
+  {
+   "text": "auroras",
+   "start": 29.035,
+   "end": 29.495
+  },
+  {
+   "text": "glowed",
+   "start": 29.495,
+   "end": 29.923
+  },
+  {
+   "text": "as",
+   "start": 29.923,
+   "end": 30.223
+  },
+  {
+   "text": "far",
+   "start": 30.223,
+   "end": 30.554
+  },
+  {
+   "text": "south",
+   "start": 30.554,
+   "end": 30.95
+  },
+  {
+   "text": "as",
+   "start": 30.95,
+   "end": 31.25
+  },
+  {
+   "text": "Cuba",
+   "start": 31.25,
+   "end": 31.613
+  },
+  {
+   "text": "and",
+   "start": 31.613,
+   "end": 31.945
+  },
+  {
+   "text": "Hawaii.",
+   "start": 31.945,
+   "end": 32.373
+  },
+  {
+   "text": "Yet",
+   "start": 32.56,
+   "end": 32.885
+  },
+  {
+   "text": "in",
+   "start": 32.885,
+   "end": 33.179
+  },
+  {
+   "text": "the",
+   "start": 33.179,
+   "end": 33.504
+  },
+  {
+   "text": "rings",
+   "start": 33.504,
+   "end": 33.892
+  },
+  {
+   "text": "of",
+   "start": 33.892,
+   "end": 34.186
+  },
+  {
+   "text": "a",
+   "start": 34.186,
+   "end": 34.448
+  },
+  {
+   "text": "Japanese",
+   "start": 34.448,
+   "end": 34.931
+  },
+  {
+   "text": "cedar,",
+   "start": 34.931,
+   "end": 35.319
+  },
+  {
+   "text": "this",
+   "start": 35.319,
+   "end": 35.675
+  },
+  {
+   "text": "storm",
+   "start": 35.675,
+   "end": 36.063
+  },
+  {
+   "text": "left",
+   "start": 36.063,
+   "end": 36.42
+  },
+  {
+   "text": "no",
+   "start": 36.42,
+   "end": 36.714
+  },
+  {
+   "text": "clear",
+   "start": 36.714,
+   "end": 37.102
+  },
+  {
+   "text": "trace.",
+   "start": 37.102,
+   "end": 37.49
+  },
+  {
+   "text": "It",
+   "start": 37.76,
+   "end": 38.081
+  },
+  {
+   "text": "takes",
+   "start": 38.081,
+   "end": 38.504
+  },
+  {
+   "text": "a",
+   "start": 38.504,
+   "end": 38.79
+  },
+  {
+   "text": "far",
+   "start": 38.79,
+   "end": 39.145
+  },
+  {
+   "text": "bigger",
+   "start": 39.145,
+   "end": 39.603
+  },
+  {
+   "text": "burst",
+   "start": 39.603,
+   "end": 40.026
+  },
+  {
+   "text": "of",
+   "start": 40.026,
+   "end": 40.347
+  },
+  {
+   "text": "particles.",
+   "start": 40.347,
+   "end": 40.907
+  },
+  {
+   "text": "High",
+   "start": 41.28,
+   "end": 41.619
+  },
+  {
+   "text": "in",
+   "start": 41.619,
+   "end": 41.898
+  },
+  {
+   "text": "the",
+   "start": 41.898,
+   "end": 42.208
+  },
+  {
+   "text": "air,",
+   "start": 42.208,
+   "end": 42.517
+  },
+  {
+   "text": "it",
+   "start": 42.517,
+   "end": 42.796
+  },
+  {
+   "text": "makes",
+   "start": 42.796,
+   "end": 43.165
+  },
+  {
+   "text": "extra",
+   "start": 43.165,
+   "end": 43.534
+  },
+  {
+   "text": "carbon-14,",
+   "start": 43.534,
+   "end": 43.993
+  },
+  {
+   "text": "and",
+   "start": 43.993,
+   "end": 44.302
+  },
+  {
+   "text": "trees",
+   "start": 44.302,
+   "end": 44.671
+  },
+  {
+   "text": "lock",
+   "start": 44.671,
+   "end": 45.011
+  },
+  {
+   "text": "it",
+   "start": 45.011,
+   "end": 45.29
+  },
+  {
+   "text": "into",
+   "start": 45.29,
+   "end": 45.629
+  },
+  {
+   "text": "that",
+   "start": 45.629,
+   "end": 45.968
+  },
+  {
+   "text": "year's",
+   "start": 45.968,
+   "end": 46.367
+  },
+  {
+   "text": "ring.",
+   "start": 46.367,
+   "end": 46.706
+  },
+  {
+   "text": "In",
+   "start": 47.04,
+   "end": 47.456
+  },
+  {
+   "text": "2013,",
+   "start": 47.456,
+   "end": 47.962
+  },
+  {
+   "text": "scientists",
+   "start": 47.962,
+   "end": 48.73
+  },
+  {
+   "text": "in",
+   "start": 48.73,
+   "end": 49.146
+  },
+  {
+   "text": "Japan",
+   "start": 49.146,
+   "end": 49.696
+  },
+  {
+   "text": "found",
+   "start": 49.696,
+   "end": 50.246
+  },
+  {
+   "text": "one:",
+   "start": 50.246,
+   "end": 50.707
+  },
+  {
+   "text": "a",
+   "start": 50.707,
+   "end": 51.079
+  },
+  {
+   "text": "sudden",
+   "start": 51.079,
+   "end": 51.673
+  },
+  {
+   "text": "jump",
+   "start": 51.673,
+   "end": 52.179
+  },
+  {
+   "text": "in",
+   "start": 52.179,
+   "end": 52.595
+  },
+  {
+   "text": "carbon-14,",
+   "start": 52.595,
+   "end": 53.278
+  },
+  {
+   "text": "in",
+   "start": 53.278,
+   "end": 53.695
+  },
+  {
+   "text": "the",
+   "start": 53.695,
+   "end": 54.155
+  },
+  {
+   "text": "year",
+   "start": 54.155,
+   "end": 54.661
+  },
+  {
+   "text": "993.",
+   "start": 54.661,
+   "end": 55.122
+  },
+  {
+   "text": "Trees",
+   "start": 55.44,
+   "end": 55.808
+  },
+  {
+   "text": "in",
+   "start": 55.808,
+   "end": 56.086
+  },
+  {
+   "text": "both",
+   "start": 56.086,
+   "end": 56.423
+  },
+  {
+   "text": "hemispheres",
+   "start": 56.423,
+   "end": 56.937
+  },
+  {
+   "text": "show",
+   "start": 56.937,
+   "end": 57.275
+  },
+  {
+   "text": "it,",
+   "start": 57.275,
+   "end": 57.553
+  },
+  {
+   "text": "in",
+   "start": 57.553,
+   "end": 57.831
+  },
+  {
+   "text": "the",
+   "start": 57.831,
+   "end": 58.139
+  },
+  {
+   "text": "same",
+   "start": 58.139,
+   "end": 58.477
+  },
+  {
+   "text": "ring.",
+   "start": 58.477,
+   "end": 58.815
+  },
+  {
+   "text": "Most",
+   "start": 59.12,
+   "end": 59.461
+  },
+  {
+   "text": "scientists",
+   "start": 59.461,
+   "end": 59.98
+  },
+  {
+   "text": "think",
+   "start": 59.98,
+   "end": 60.352
+  },
+  {
+   "text": "it",
+   "start": 60.352,
+   "end": 60.633
+  },
+  {
+   "text": "came",
+   "start": 60.633,
+   "end": 60.974
+  },
+  {
+   "text": "from",
+   "start": 60.974,
+   "end": 61.315
+  },
+  {
+   "text": "the",
+   "start": 61.315,
+   "end": 61.627
+  },
+  {
+   "text": "Sun.",
+   "start": 61.627,
+   "end": 61.938
+  },
+  {
+   "text": "Now,",
+   "start": 62.24,
+   "end": 62.909
+  },
+  {
+   "text": "the",
+   "start": 62.909,
+   "end": 63.578
+  },
+  {
+   "text": "Vikings.",
+   "start": 63.578,
+   "end": 64.506
+  },
+  {
+   "text": "Around",
+   "start": 64.72,
+   "end": 65.126
+  },
+  {
+   "text": "a",
+   "start": 65.126,
+   "end": 65.38
+  },
+  {
+   "text": "thousand",
+   "start": 65.38,
+   "end": 65.847
+  },
+  {
+   "text": "years",
+   "start": 65.847,
+   "end": 66.222
+  },
+  {
+   "text": "ago,",
+   "start": 66.222,
+   "end": 66.537
+  },
+  {
+   "text": "Norse",
+   "start": 66.537,
+   "end": 66.913
+  },
+  {
+   "text": "sailors",
+   "start": 66.913,
+   "end": 67.349
+  },
+  {
+   "text": "from",
+   "start": 67.349,
+   "end": 67.694
+  },
+  {
+   "text": "Greenland",
+   "start": 67.694,
+   "end": 68.191
+  },
+  {
+   "text": "built",
+   "start": 68.191,
+   "end": 68.567
+  },
+  {
+   "text": "a",
+   "start": 68.567,
+   "end": 68.821
+  },
+  {
+   "text": "camp",
+   "start": 68.821,
+   "end": 69.166
+  },
+  {
+   "text": "at",
+   "start": 69.166,
+   "end": 69.45
+  },
+  {
+   "text": "L'Anse",
+   "start": 69.45,
+   "end": 69.856
+  },
+  {
+   "text": "aux",
+   "start": 69.856,
+   "end": 70.171
+  },
+  {
+   "text": "Meadows,",
+   "start": 70.171,
+   "end": 70.607
+  },
+  {
+   "text": "in",
+   "start": 70.607,
+   "end": 70.892
+  },
+  {
+   "text": "Newfoundland,",
+   "start": 70.892,
+   "end": 71.416
+  },
+  {
+   "text": "Canada.",
+   "start": 71.416,
+   "end": 71.822
+  },
+  {
+   "text": "But",
+   "start": 72.08,
+   "end": 72.355
+  },
+  {
+   "text": "for",
+   "start": 72.355,
+   "end": 72.63
+  },
+  {
+   "text": "decades,",
+   "start": 72.63,
+   "end": 73.012
+  },
+  {
+   "text": "nobody",
+   "start": 73.012,
+   "end": 73.367
+  },
+  {
+   "text": "could",
+   "start": 73.367,
+   "end": 73.695
+  },
+  {
+   "text": "say",
+   "start": 73.695,
+   "end": 73.97
+  },
+  {
+   "text": "exactly",
+   "start": 73.97,
+   "end": 74.352
+  },
+  {
+   "text": "when.",
+   "start": 74.352,
+   "end": 74.653
+  },
+  {
+   "text": "Older",
+   "start": 74.88,
+   "end": 75.283
+  },
+  {
+   "text": "radiocarbon",
+   "start": 75.283,
+   "end": 75.847
+  },
+  {
+   "text": "dates",
+   "start": 75.847,
+   "end": 76.25
+  },
+  {
+   "text": "spread",
+   "start": 76.25,
+   "end": 76.686
+  },
+  {
+   "text": "across",
+   "start": 76.686,
+   "end": 77.122
+  },
+  {
+   "text": "the",
+   "start": 77.122,
+   "end": 77.46
+  },
+  {
+   "text": "whole",
+   "start": 77.46,
+   "end": 77.864
+  },
+  {
+   "text": "Viking",
+   "start": 77.864,
+   "end": 78.3
+  },
+  {
+   "text": "Age.",
+   "start": 78.3,
+   "end": 78.637
+  },
+  {
+   "text": "So",
+   "start": 79.429,
+   "end": 79.673
+  },
+  {
+   "text": "scientists",
+   "start": 79.673,
+   "end": 80.123
+  },
+  {
+   "text": "dated",
+   "start": 80.123,
+   "end": 80.445
+  },
+  {
+   "text": "three",
+   "start": 80.445,
+   "end": 80.768
+  },
+  {
+   "text": "pieces",
+   "start": 80.768,
+   "end": 81.116
+  },
+  {
+   "text": "of",
+   "start": 81.116,
+   "end": 81.36
+  },
+  {
+   "text": "wood",
+   "start": 81.36,
+   "end": 81.656
+  },
+  {
+   "text": "from",
+   "start": 81.656,
+   "end": 81.952
+  },
+  {
+   "text": "the",
+   "start": 81.952,
+   "end": 82.222
+  },
+  {
+   "text": "site,",
+   "start": 82.222,
+   "end": 82.518
+  },
+  {
+   "text": "cut",
+   "start": 82.518,
+   "end": 82.788
+  },
+  {
+   "text": "with",
+   "start": 82.788,
+   "end": 83.084
+  },
+  {
+   "text": "metal",
+   "start": 83.084,
+   "end": 83.406
+  },
+  {
+   "text": "tools",
+   "start": 83.406,
+   "end": 83.728
+  },
+  {
+   "text": "the",
+   "start": 83.728,
+   "end": 83.998
+  },
+  {
+   "text": "local",
+   "start": 83.998,
+   "end": 84.321
+  },
+  {
+   "text": "people",
+   "start": 84.321,
+   "end": 84.669
+  },
+  {
+   "text": "didn't",
+   "start": 84.669,
+   "end": 85.017
+  },
+  {
+   "text": "make.",
+   "start": 85.017,
+   "end": 85.313
+  },
+  {
+   "text": "In",
+   "start": 85.6,
+   "end": 85.92
+  },
+  {
+   "text": "each",
+   "start": 85.92,
+   "end": 86.309
+  },
+  {
+   "text": "one,",
+   "start": 86.309,
+   "end": 86.664
+  },
+  {
+   "text": "they",
+   "start": 86.664,
+   "end": 87.052
+  },
+  {
+   "text": "found",
+   "start": 87.052,
+   "end": 87.475
+  },
+  {
+   "text": "the",
+   "start": 87.475,
+   "end": 87.83
+  },
+  {
+   "text": "jump",
+   "start": 87.83,
+   "end": 88.219
+  },
+  {
+   "text": "from",
+   "start": 88.219,
+   "end": 88.607
+  },
+  {
+   "text": "993.",
+   "start": 88.607,
+   "end": 88.962
+  },
+  {
+   "text": "Then",
+   "start": 89.28,
+   "end": 89.516
+  },
+  {
+   "text": "they",
+   "start": 89.516,
+   "end": 89.752
+  },
+  {
+   "text": "counted",
+   "start": 89.752,
+   "end": 90.051
+  },
+  {
+   "text": "the",
+   "start": 90.051,
+   "end": 90.266
+  },
+  {
+   "text": "rings",
+   "start": 90.266,
+   "end": 90.523
+  },
+  {
+   "text": "out",
+   "start": 90.523,
+   "end": 90.739
+  },
+  {
+   "text": "to",
+   "start": 90.739,
+   "end": 90.933
+  },
+  {
+   "text": "the",
+   "start": 90.933,
+   "end": 91.148
+  },
+  {
+   "text": "bark,",
+   "start": 91.148,
+   "end": 91.385
+  },
+  {
+   "text": "to",
+   "start": 91.385,
+   "end": 91.579
+  },
+  {
+   "text": "the",
+   "start": 91.579,
+   "end": 91.794
+  },
+  {
+   "text": "year",
+   "start": 91.794,
+   "end": 92.031
+  },
+  {
+   "text": "each",
+   "start": 92.031,
+   "end": 92.267
+  },
+  {
+   "text": "tree",
+   "start": 92.267,
+   "end": 92.503
+  },
+  {
+   "text": "was",
+   "start": 92.503,
+   "end": 92.718
+  },
+  {
+   "text": "cut",
+   "start": 92.718,
+   "end": 92.933
+  },
+  {
+   "text": "down.",
+   "start": 92.933,
+   "end": 93.17
+  },
+  {
+   "text": "All",
+   "start": 93.44,
+   "end": 93.855
+  },
+  {
+   "text": "three",
+   "start": 93.855,
+   "end": 94.35
+  },
+  {
+   "text": "gave",
+   "start": 94.35,
+   "end": 94.805
+  },
+  {
+   "text": "the",
+   "start": 94.805,
+   "end": 95.22
+  },
+  {
+   "text": "same",
+   "start": 95.22,
+   "end": 95.676
+  },
+  {
+   "text": "year:",
+   "start": 95.676,
+   "end": 96.131
+  },
+  {
+   "text": "1021.",
+   "start": 96.131,
+   "end": 96.586
+  },
+  {
+   "text": "That's",
+   "start": 96.96,
+   "end": 97.352
+  },
+  {
+   "text": "the",
+   "start": 97.352,
+   "end": 97.656
+  },
+  {
+   "text": "earliest",
+   "start": 97.656,
+   "end": 98.107
+  },
+  {
+   "text": "exact",
+   "start": 98.107,
+   "end": 98.47
+  },
+  {
+   "text": "year",
+   "start": 98.47,
+   "end": 98.804
+  },
+  {
+   "text": "we",
+   "start": 98.804,
+   "end": 99.078
+  },
+  {
+   "text": "know",
+   "start": 99.078,
+   "end": 99.412
+  },
+  {
+   "text": "Europeans",
+   "start": 99.412,
+   "end": 99.892
+  },
+  {
+   "text": "were",
+   "start": 99.892,
+   "end": 100.225
+  },
+  {
+   "text": "in",
+   "start": 100.225,
+   "end": 100.5
+  },
+  {
+   "text": "the",
+   "start": 100.5,
+   "end": 100.804
+  },
+  {
+   "text": "Americas,",
+   "start": 100.804,
+   "end": 101.255
+  },
+  {
+   "text": "four",
+   "start": 101.255,
+   "end": 101.589
+  },
+  {
+   "text": "hundred",
+   "start": 101.589,
+   "end": 102.01
+  },
+  {
+   "text": "and",
+   "start": 102.01,
+   "end": 102.314
+  },
+  {
+   "text": "seventy-one",
+   "start": 102.314,
+   "end": 102.821
+  },
+  {
+   "text": "years",
+   "start": 102.821,
+   "end": 103.184
+  },
+  {
+   "text": "before",
+   "start": 103.184,
+   "end": 103.576
+  },
+  {
+   "text": "Columbus.",
+   "start": 103.576,
+   "end": 104.027
+  },
+  {
+   "text": "So",
+   "start": 104.64,
+   "end": 104.906
+  },
+  {
+   "text": "do",
+   "start": 104.906,
+   "end": 105.171
+  },
+  {
+   "text": "you",
+   "start": 105.171,
+   "end": 105.465
+  },
+  {
+   "text": "think",
+   "start": 105.465,
+   "end": 105.816
+  },
+  {
+   "text": "the",
+   "start": 105.816,
+   "end": 106.11
+  },
+  {
+   "text": "Vikings",
+   "start": 106.11,
+   "end": 106.517
+  },
+  {
+   "text": "got",
+   "start": 106.517,
+   "end": 106.811
+  },
+  {
+   "text": "there",
+   "start": 106.811,
+   "end": 107.162
+  },
+  {
+   "text": "even",
+   "start": 107.162,
+   "end": 107.485
+  },
+  {
+   "text": "earlier?",
+   "start": 107.485,
+   "end": 107.892
+  }
+ ]
+}

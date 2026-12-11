@@ -5,6 +5,7 @@ import { useLayout } from "./layout";
 import { GRS, Planet } from "./shorts/great-red-spot/planet";
 import { ThreeOrbit, companionOnScreen } from "./shorts/betelgeuse/three";
 import { BURST_Y, Diorama, toScreen, type V3 } from "./shorts/tunguska/three";
+import { WoodScene } from "./shorts/solar-storm-vikings/three";
 
 // Custom 9:16 thumbnails for the uploaded shorts, rendered with `npx remotion still thumb-<slug> --scale=2`
 // (2160x3840, YouTube's recommended Shorts size). Every picture is one the short already ships and
@@ -405,6 +406,39 @@ const TunguskaYouTube: React.FC = () => (
   </AbsoluteFill>
 );
 
+// Solar storm + Vikings: the short's own log with the 993 ring lit. The year stays hidden (open loop).
+const VikingLog: React.FC<{ pos: V3; look: V3; fov: number }> = ({ pos, look, fov }) => {
+  const { width, height } = useVideoConfig();
+  return <WoodScene W={width} H={height} t={0.4} pos={pos} look={look} fov={fov} logs={[{ seed: "log-a", at: [0, 0, 0], scale: 1, rot: 0.32, glow: 1 }]} />;
+};
+const VikingsCover: React.FC = () => (
+  <AbsoluteFill style={{ background: "#0d0a08", overflow: "hidden" }}>
+    <AbsoluteFill style={{ translate: "0 280px" }}>
+      <VikingLog pos={[0.25, 3.3, 2.6]} look={[0, 0, 0.35]} fov={50} />
+    </AbsoluteFill>
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 36%, rgba(0,0,0,0) 66%, rgba(0,0,0,0.6) 100%)" }} />
+    <div style={{ ...word(58, "#fff3d6"), top: 300, letterSpacing: "0.06em" }}>A TREE RING REVEALS</div>
+    <div style={{ ...word(112), top: 380, whiteSpace: "nowrap" }}>THE YEAR</div>
+    <div style={{ ...word(112), top: 494, whiteSpace: "nowrap" }}>VIKINGS WERE</div>
+    <div style={{ ...word(112), top: 608, whiteSpace: "nowrap" }}>IN AMERICA</div>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 1440, display: "flex", justifyContent: "center" }}>
+      <div style={{ background: "#f9d23c", color: "#121212", fontFamily: CAPTION, fontWeight: 900, fontSize: 120, padding: "8px 40px", lineHeight: 1.05, boxShadow: "0 20px 60px rgba(0,0,0,0.5)" }}>1 0 ? ?</div>
+    </div>
+  </AbsoluteFill>
+);
+const VikingsYouTube: React.FC = () => (
+  <AbsoluteFill style={{ background: "#0d0a08", overflow: "hidden" }}>
+    <VikingLog pos={[-0.9, 2.9, 2.5]} look={[0.55, 0, 0.3]} fov={40} />
+    <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.78) 100%)" }} />
+    <div style={{ position: "absolute", left: 620, right: 40, top: 130, fontFamily: CAPTION, fontWeight: 900, color: "#fff", textShadow: SHADOW, lineHeight: 1.04, textAlign: "right" }}>
+      <div style={{ fontSize: 38, color: "#fff3d6", letterSpacing: "0.05em" }}>A TREE RING REVEALS</div>
+      <div style={{ fontSize: 66, marginTop: 14 }}>THE YEAR VIKINGS</div>
+      <div style={{ fontSize: 66 }}>WERE IN AMERICA</div>
+      <div style={{ display: "inline-block", marginTop: 26, background: "#f9d23c", color: "#121212", textShadow: "none", fontSize: 84, padding: "4px 26px" }}>1 0 ? ?</div>
+    </div>
+  </AbsoluteFill>
+);
+
 export const THUMBS: { id: string; component: React.FC; width?: number; height?: number }[] = [
   { id: "thumb-altar-stone", component: AltarStone },
   { id: "thumb-deepest-hole-long", component: DeepestHole },
@@ -415,4 +449,6 @@ export const THUMBS: { id: string; component: React.FC; width?: number; height?:
   { id: "thumb-voyager-light-day", component: VoyagerCover },
   { id: "thumb-tunguska", component: TunguskaCover },
   { id: "thumb-tunguska-youtube", component: TunguskaYouTube, width: 1280, height: 720 },
+  { id: "thumb-solar-storm-vikings", component: VikingsCover },
+  { id: "thumb-solar-storm-vikings-youtube", component: VikingsYouTube, width: 1280, height: 720 },
 ];
