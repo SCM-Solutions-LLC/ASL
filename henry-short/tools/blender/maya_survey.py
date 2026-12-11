@@ -55,6 +55,7 @@ p.add_argument("--only", type=int, nargs="*", help="render just these frames (st
 p.add_argument("--cpu", action="store_true")
 p.add_argument("--engine", choices=["cycles", "eevee"], default="cycles")
 p.add_argument("--save", help="also save the built scene to this .blend")
+p.add_argument("--motion", action="store_true", help="city/named: print camera speeds and tag-window visibility, render nothing")
 args = p.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else None)
 
 T0 = time.time()
@@ -1380,6 +1381,14 @@ else:
         _wx, _wy = GX0 + (_ii + 0.5) * GS, GY1 - (_jj + 0.5) * GS
         _bank = (np.abs(_wx - _dx) < 70) & (_wy > _dy + 2) & (_wy < _dy + 160) & (H_day > _wl - 0.3) & (H_day < _wl + 0.9)
         WORN = np.where(_bank, 1.0, WORN)
+        # a trodden path down the east bank to the water, where the jar-fillers stand: follow the slope down from the top
+        _j, _i = int((GY1 - (-50.0)) / GS), int((-84.0 - GX0) / GS)
+        for _ in range(80):
+            WORN[max(_j - 1, 0):_j + 2, max(_i - 1, 0):_i + 2] = 1.0
+            if H_day[_j, _i] < _wl + 0.2:
+                break
+            nb = [(H_day[_j + dj, _i + di], _j + dj, _i + di) for dj in (-1, 0, 1) for di in (-1, 0, 1) if (dj or di)]
+            _j, _i = min(nb)[1:]
 
     STATE = args.state if CLIP == "named" else {"hook": "ruin", "reveal": "ruin", "city": "day", "thumb": "day"}[CLIP]
     H_now = H_day if STATE == "day" else H_ruin
@@ -1728,7 +1737,18 @@ else:
         nt.links.new(scanmap(nt, ev.outputs[0], "dry_ground_01", "diff"), etint.inputs["A"])
         etint.inputs["B"].default_value = (0.95, 0.78, 0.58, 1)
         nt.links.new(etint.outputs["Result"], ge.inputs["B"])
-        nt.links.new(ge.outputs["Result"], grass.inputs["Base Color"])
+        if V8:  # tonal variation: broad drier, yellower patches through the grass
+            dn = node(nt, "ShaderNodeTexNoise", Scale=0.035, Detail=3.0)
+            nt.links.new(tc.outputs["Object"], dn.inputs["Vector"])
+            dry = nt.nodes.new("ShaderNodeMix")
+            dry.data_type = "RGBA"
+            dry.blend_type = "MULTIPLY"
+            nt.links.new(math_node(nt, "MULTIPLY", math_node(nt, "SUBTRACT", dn.outputs["Fac"], 0.45, clamp=True), 3.0), dry.inputs["Factor"])
+            nt.links.new(ge.outputs["Result"], dry.inputs["A"])
+            dry.inputs["B"].default_value = (1.35, 1.15, 0.7, 1)
+            nt.links.new(dry.outputs["Result"], grass.inputs["Base Color"])
+        else:
+            nt.links.new(ge.outputs["Result"], grass.inputs["Base Color"])
         gh = nt.nodes.new("ShaderNodeMix")
         nt.links.new(wr.outputs[0], gh.inputs["Factor"])
         nt.links.new(scanmap(nt, gv.outputs[0], "grass_ground", "disp", True), gh.inputs["A"])
@@ -2586,15 +2606,21 @@ else:
             return hits
         cand = [(side, s0, inview(side, s0)) for side in (-1, 1) for s0 in np.arange(0.0, tot, 6.0)]
         chosen, covered = [], set()
-        for _ in range(7):  # greedy: each vehicle adds the most frames not yet covered, spaced from the others
+        W = {f for f in beats if 298 <= f <= 365}  # v8: the low pass beside the road
+        for n_ in range(7):  # greedy: each vehicle adds the most frames not yet covered, spaced from the others
+            win = V8 and n_ < 3  # the first three (red hatch, pickup, white sedan) are placed to pass during the low pass
             best = max((c_ for c_ in cand if all(abs(c_[1] - o_[1]) > 60 or c_[0] != o_[0] for o_ in chosen)),
-                       key=lambda c_: len(c_[2] - covered) + 0.1 * len(c_[2]))
+                       key=(lambda c_: len((c_[2] & W) - covered) + 0.1 * len(c_[2] & W)) if win else (lambda c_: len(c_[2] - covered) + 0.1 * len(c_[2])))
             chosen.append(best)
             covered |= best[2]
         log("car frames:", sorted(covered))
+        if V8:
+            log("low-pass frames per vehicle:", [sorted(c_[2] & W) for c_ in chosen[:3]])
         log(f"cars: {len(covered)}/{len(beats)} beat frames with a vehicle in shot")
         kinds = [("sedan", (0.85, 0.85, 0.84)), ("pickup", (0.45, 0.04, 0.03)), ("bus", (0.82, 0.78, 0.66)),
                  ("hatch", (0.5, 0.05, 0.04)), ("sedan", (0.06, 0.065, 0.07)), ("hatch", (0.55, 0.56, 0.58)), ("sedan", (0.2, 0.21, 0.23))]
+        if V8:
+            kinds = [kinds[3], kinds[1], kinds[0], kinds[2], kinds[4], kinds[5], kinds[6]]
         for k, ((side, s0, _), (kind, col)) in enumerate(zip(chosen, kinds)):
             o, wheels, wr, L = vehicle(f"car{k}", kind, col)
             for f in range(1, LEN + 1, 3):
@@ -2613,7 +2639,7 @@ else:
             for w in wheels:
                 set_interp(w, "LINEAR")
 
-    def add_people(grow=None):
+    def add_people(grow=None, fade=None):
         """Townspeople at work, after the Calakmul 'painted pyramid' murals (Carrasco Vargas et al. 2009): a small
         market in the main plaza, porters with loads on a forehead strap, walkers on the plazas and the causeway,
         ballplayers, people filling jars at the reservoir, people by the house hearths. MakeHuman bodies posed and
@@ -2901,6 +2927,31 @@ else:
             still(fillers[j], xx, yy, math.atan2(-80 - yy, -113 - xx) - math.pi / 2 + prng.uniform(-0.5, 0.5), tol=0.3)
             pot(xx - 0.6, yy + 0.3, ground(xx - 0.6, yy + 0.3), 0.18, 0.4)
             pot(xx - 0.3, yy - 0.5, ground(xx - 0.3, yy - 0.5), 0.15, 0.34)
+        if V8:  # a few low shrubs and stones on the bank around them
+            sh_ = [o_ for o_ in bpy.data.objects if o_.name.startswith(("cs0", "cs1", "cs2"))]
+            st_m = bpy.data.materials.get("dam_stone")
+            for j in range(26):
+                xx, yy = prng.uniform(-104, -84), prng.uniform(-75, -40)
+                if math.hypot(xx - c470.x, yy - c470.y) < 6 or any(math.hypot(xx - a_, yy - b_) < 2.5 for a_, b_ in edge_ + bank_):
+                    continue
+                g_ = ground(xx, yy)
+                if g_ < wl + 0.3:
+                    continue
+                if j % 3 == 0 or not sh_:
+                    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=1.0, location=(xx, yy, g_ - 0.05))
+                    st = bpy.context.object
+                    k_ = prng.uniform(0.15, 0.45)
+                    st.scale = (k_ * prng.uniform(0.9, 1.6), k_ * prng.uniform(0.8, 1.3), k_ * 0.6)
+                    st.rotation_euler.z = prng.uniform(0, 6.3)
+                    if st_m:
+                        st.data.materials.append(st_m)
+                    for c__ in list(st.users_collection):
+                        c__.objects.unlink(st)
+                    pcoll.objects.link(st)
+                else:
+                    o_ = link(bpy.data.objects.new("bank_shrub", sh_[j % len(sh_)].data), pcoll)
+                    k_ = prng.uniform(0.35, 0.7)
+                    o_.location, o_.scale, o_.rotation_euler.z = (xx, yy, g_ - 0.1), (k_, k_, k_ * 0.8), prng.uniform(0, 6.3)
         for j, (xx, yy) in enumerate(bank_):  # porters carrying full jars up the bank (on the back, by the forehead strap)
             walker(["porter1", "porter2", "porter1", "porter2"][j], [(xx - 3.0, yy - 2.0), (xx + 6.0, yy + 4.0)], 3.0 * j)
         # ---- at the houses: people by the hearth, pots and a woodpile
@@ -2951,6 +3002,40 @@ else:
             if o.name in keep:
                 o.hide_viewport = keep[o.name]
         log(len(pcoll.objects), "people objects,", n_st, "stalls,", nw, "walkers")
+        if fade:  # appear only once the buildings stand: every material of theirs fades in from transparent
+            fobs = list(pcoll.objects) + [o_ for o_ in (bpy.data.objects.get("people_props"), bpy.data.objects.get("ball")) if o_]
+            copies = {}
+            for o in fobs:
+                for sl in o.material_slots:
+                    m0 = sl.material
+                    if m0 is None:
+                        continue
+                    if m0 not in copies:
+                        m1 = m0.copy()  # a copy, so the buildings sharing thatch or wood never fade
+                        nt_ = m1.node_tree
+                        out_ = next(n for n in nt_.nodes if n.type == "OUTPUT_MATERIAL")
+                        if out_.inputs["Surface"].links:
+                            src_ = out_.inputs["Surface"].links[0].from_socket
+                            val = nt_.nodes.new("ShaderNodeValue")
+                            for f, a_ in ((1, 0.0), (fade[0], 0.0), (fade[1], 1.0)):
+                                val.outputs[0].default_value = a_
+                                val.outputs[0].keyframe_insert("default_value", frame=f)
+                            tr_ = nt_.nodes.new("ShaderNodeBsdfTransparent")
+                            mx_ = nt_.nodes.new("ShaderNodeMixShader")
+                            nt_.links.new(val.outputs[0], mx_.inputs[0])
+                            nt_.links.new(tr_.outputs[0], mx_.inputs[1])
+                            nt_.links.new(src_, mx_.inputs[2])
+                            nt_.links.new(mx_.outputs[0], out_.inputs["Surface"])
+                            set_interp(nt_, "LINEAR")
+                        copies[m0] = m1
+                    sl.material = copies[m0]
+            for o in fobs:  # and out of every render until the fade starts (walkers keep their own step toggles)
+                ad_ = o.animation_data
+                if ad_ and ad_.action and any(fc.data_path == "hide_render" for fc in fcurves(o)):
+                    continue
+                for f, h_ in ((1, True), (fade[0] - 1, True), (fade[0], False)):
+                    o.hide_render = h_
+                    o.keyframe_insert("hide_render", frame=f)
         if grow:  # rise with the buildings in the reveal
             for o in list(pcoll.objects):
                 for f, s in ((1, 0.001), (grow[0], 0.001), (grow[1], 1.0)):
@@ -2980,15 +3065,15 @@ else:
         (tx, ty), (wx, wy), (qx, qy) = px2w(890, 340), px2w(394, 290), px2w(662, 383)
         if V8:  # lower and closer at each stop, so the townspeople read
             g = lambda x, y: grid_sample(H_day, x, y)
-            keys += orbit(127.0, 18.0, 70, g(126, -50) + 9, -101.0, -82.0, g(126, 0) + 5, 172, 242)  # the market in front of the temple stair
-            keys += [(264, (150, -38, pz + 85), (-62, 24, pz)),  # high and east: the big compound in front, the causeway, the west compound beyond
-                     (308, (138, -48, pz + 78), (-48, 18, pz))]
+            keys += orbit(127.0, 18.0, 70, g(126, -50) + 9, -101.0, -82.0, g(126, 0) + 5, 172, 238)  # the market in front of the temple stair
+            keys += [(251, (150, -38, pz + 85), (-62, 24, pz)),  # high and east: the big compound in front, the causeway, the west compound beyond
+                     (301, (138, -48, pz + 78), (-48, 18, pz))]
             keys += [(332, (129.3, -75.5, g(bx, by) + 2.7), (bx - 0.3, by - 10, g(bx, by) + 1.3)),  # low at the north end, the players filling the alley
-                     (392, (128.6, -76.3, g(bx, by) + 2.5), (bx - 0.2, by - 11, g(bx, by) + 1.3))]
+                     (393, (128.6, -76.3, g(bx, by) + 2.5), (bx - 0.2, by - 11, g(bx, by) + 1.3))]
             wl_ = g(-121, -87.4) + 3.3
-            keys += [(418, (-89.0, -42.0, max(g(-89, -42), wl_) + 2.4), (-119, -82, wl_ + 1.2)),  # low on the east bank: the jar-fillers, the water and the dam behind
-                     (516, (-90.0, -44.0, max(g(-90, -44), wl_) + 2.2), (-120, -83, wl_ + 1.2))]
-            keys += orbit(ex, ey, 80, g(ex, ey) + 36, -126.0, -98.0, g(ex, ey) + 2, 546, 702, n=4)
+            keys += [(405, (-89.0, -42.0, max(g(-89, -42), wl_) + 2.4), (-119, -82, wl_ + 1.2)),  # low on the east bank: the jar-fillers, the water and the dam behind
+                     (517, (-90.0, -44.0, max(g(-90, -44), wl_) + 2.2), (-120, -83, wl_ + 1.2))]
+            keys += orbit(ex, ey, 80, g(ex, ey) + 36, -126.0, -98.0, g(ex, ey) + 2, 539, 702, n=4)
         else:
             keys += orbit(tx, ty, 68, 40, -150.0, -125.0, pz + 8, 172, 242)  # central temple, from the south-west ("temple pyramids" ~172)
             keys += [(264, (40, -95, 62), (wx, wy, pz)), (308, (-5, -85, 56), (qx, qy, pz))]  # from the west compound along the causeway to the big one
@@ -2997,6 +3082,32 @@ else:
             keys += orbit(ex, ey, 125, 82, -128.0, -96.0, pz + 2, 546, 702, n=4)  # E-group: west pyramid facing the long east platform
         keys += [(LEN, (180, -330, 250), (150, -40, pz))]  # ease up and wider, toward the named clip's orbit
         return keys
+
+    def smooth_path(path, sp=4.0, sd=4.0):
+        """v8: Gaussian-smooth the positions and look directions frame to frame, so the turns between stops spread
+        into the holds on either side instead of whipping round in a few frames. Frame 1 (the reveal's last pose) and
+        the last frame (the named clip's first) are pinned."""
+        P_ = np.array([tuple(q) for _, q, _ in path])
+        T_ = np.array([tuple(t) for _, _, t in path])
+        D_ = T_ - P_
+        L_ = np.linalg.norm(D_, axis=1)
+        U_ = D_ / L_[:, None]
+
+        def g(a, sg):
+            r = int(3 * sg)
+            k = np.exp(-0.5 * (np.arange(-r, r + 1) / sg) ** 2)
+            k /= k.sum()
+            pad = np.concatenate([np.repeat(a[:1], r, 0), a, np.repeat(a[-1:], r, 0)])
+            return np.stack([np.convolve(pad[:, c], k, mode="valid") for c in range(a.shape[1])], 1)
+        Ps, Us, Ls = g(P_, sp), g(U_, sd), g(L_[:, None], sd)[:, 0]
+        Us /= np.linalg.norm(Us, axis=1)[:, None]
+        n_ = len(path)
+        w = np.clip(np.minimum(np.arange(n_), n_ - 1 - np.arange(n_)) / 12.0, 0, 1)[:, None]  # pin both ends
+        Pf = P_ * (1 - w) + Ps * w
+        Uf = U_ * (1 - w) + Us * w
+        Uf /= np.linalg.norm(Uf, axis=1)[:, None]
+        Lf = L_ * (1 - w[:, 0]) + Ls * w[:, 0]
+        return [(f, Vector(Pf[i]), Vector(Pf[i] + Uf[i] * Lf[i])) for i, (f, _, _) in enumerate(path)]
 
     def eased_path(keys):
         """Per-frame (position, target): smoothstep between keys, so every key is a gentle stop, never a whip."""
@@ -3110,6 +3221,16 @@ else:
             rg = grid_mesh("road_ground", *RG, 5.0)
             rg.location.z = -0.3
             rg.data.materials.append(day_mat if V8 else g_in.data.materials[0])  # v8: grass and worn earth, untiled
+            if V8:  # dry, worn patches and a footworn track along the verge, so the ground is not a flat carpet
+                wv = []
+                for vt in rg.data.vertices:
+                    co_ = rg.matrix_world @ vt.co
+                    w_ = 0.55 + 0.5 * noise.noise(Vector((co_.x * 0.03, co_.y * 0.03, 3.1)))
+                    dq = road_dist(co_.x, co_.y)
+                    if 12.0 < dq < 14.5:
+                        w_ = max(w_, 0.95)
+                    wv.append(float(w_))
+                rg.data.attributes.new("worn", "FLOAT", "POINT").data.foreach_set("value", wv)
             for k, (mx, my, mr, mh) in enumerate(ROAD_MOUNDS):  # low, grassed-over mounds right beside the road
                 bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=1.0, location=(mx, my, ground_z(mx, my) - 0.4))
                 mo = bpy.context.object
@@ -3279,12 +3400,17 @@ else:
             for i, q in enumerate(ROAD):
                 d = (ROAD[min(i + 1, len(ROAD) - 1)] - ROAD[max(i - 1, 0)]).normalized()
                 nrm = Vector((-d.y, d.x, 0))
-                for s_ in (-6.8, -5.15, 5.15, 6.8):
-                    edge_z = max(ground_z(q.x, q.y), ground_z(q.x + nrm.x * 5.2 * math.copysign(1, s_), q.y + nrm.y * 5.2 * math.copysign(1, s_))) + 0.35
-                    vs.append((q.x + nrm.x * s_, q.y + nrm.y * s_, edge_z - (0.25 if abs(s_) > 6 else 0.02)))
+                for s_ in (-9.5, -6.6, -5.15, 5.15, 6.6, 9.5):  # road edge, gravel, then down into the grass: no vertical side
+                    sg = math.copysign(1, s_)
+                    edge_z = max(ground_z(q.x, q.y), ground_z(q.x + nrm.x * 5.2 * sg, q.y + nrm.y * 5.2 * sg)) + 0.35
+                    if abs(s_) > 9:
+                        zz = ground_z(q.x + nrm.x * s_, q.y + nrm.y * s_) - 0.08
+                    else:
+                        zz = edge_z - (0.18 if abs(s_) > 6 else 0.02)
+                    vs.append((q.x + nrm.x * s_, q.y + nrm.y * s_, zz))
                 if i:
-                    a = 4 * (i - 1)
-                    fs += [(a, a + 1, a + 5, a + 4), (a + 2, a + 3, a + 7, a + 6)]
+                    a = 6 * (i - 1)
+                    fs += [(a, a + 1, a + 7, a + 6), (a + 1, a + 2, a + 8, a + 7), (a + 3, a + 4, a + 10, a + 9), (a + 4, a + 5, a + 11, a + 10)]
             sme = bpy.data.meshes.new("shoulders")
             sme.from_pydata(vs, [], fs)
             sme.materials.append(scan_mat("gravel", "sandy_gravel_02", 1.4, (0.85, 0.8, 0.72), 0.5, dirt=0.4))
@@ -3490,7 +3616,7 @@ else:
                                                       (bx0 - 4000, bx0, by0, by1), (bx1, bx1 + 4000, by0, by1)]):
                     mist_layer(f"mist{i}_{j}", zc + dz, ((x1 - x0) / 2, (y1 - y0) / 2, (x0 + x1) / 2, (y0 + y1) / 2), op, sc)
         world_and_light(sun_az=135, sun_el=15 if V8 else 24, haze=0.00015 if V8 else 0.00008, energy=9.0 if V8 else 8.5, color=(1.0, 0.78, 0.56) if V8 else (1.0, 0.84, 0.64), sky_cols=((1.0, 0.86, 0.7), (0.34, 0.5, 0.82)), haze_col=(1.0, 0.9, 0.78), cloud_sky="evening_road_01_puresky_4k.hdr")
-        for f, q, tg in eased_path(city_keys(pz)):
+        for f, q, tg in (smooth_path(eased_path(city_keys(pz))) if V8 else eased_path(city_keys(pz))):
             key_cam(cam, f, q, tg)
             cam_data.dof.focus_distance = (tg - q).length
             cam_data.dof.keyframe_insert("focus_distance", frame=f)
@@ -3511,8 +3637,8 @@ else:
                  (150, (175, -680, 255), (160, -1750, pz)),
                  (215, (160, -1500, 190), (170, -2700, gr)),  # crossing the forest from the centre toward the road
                  (262, (175, -2620, 120), (195, -2960, gr)),  # the road appears ("highway" at 248)
-                 *([(285, (188, -2908, gr + 28), (212, -2966, gr + 1)),  # v8: low in the clearing, a mound beside the road, cars passing close
-                    (360, (196, -2906, gr + 27), (222, -2967, gr + 1))] if V8 else
+                 *([(298, (188, -2908, gr + 28), (212, -2966, gr + 1)),  # v8: low in the clearing, a mound beside the road, cars passing close
+                    (365, (196, -2906, gr + 27), (222, -2967, gr + 1))] if V8 else
                    [(300, (150, -2880, 48), (200, -2955, gr))]),  # low mounds right beside the road (at 269)
                  (420, (300, -2850, 60), (420, -2960, gr)),  # farm clearings among the mounds
                  (540, (470, -2840, 80), (640, -2975, gr)),  # toward the town edge
@@ -3528,8 +3654,46 @@ else:
         else:
             key_cam(cam, 1, (175, -45, 30), (100, 15, pz + 8))
         cam_data.lens = 32
+    if args.motion and CLIP in ("city", "named"):
+        from bpy_extras.object_utils import world_to_camera_view
+        prev, rows = None, []
+        for f in range(1, LEN + 1):
+            scene.frame_set(f)
+            m_ = cam.matrix_world.copy()
+            if prev is not None:
+                v_ = (m_.translation - prev.translation).length * FPS
+                c_ = max(-1.0, min(1.0, m_.col[2].xyz.dot(prev.col[2].xyz)))
+                rows.append((f, v_, math.degrees(math.acos(c_)) * FPS))
+            prev = m_
+        seg = [r for r in rows if CLIP == "city" or 262 <= r[0] <= 420]
+        pv, pw = max(seg, key=lambda r: r[1]), max(seg, key=lambda r: r[2])
+        log(f"MOTION peak speed {pv[1]:.0f} m/s at {pv[0]}; peak turn {pw[2]:.1f} deg/s at {pw[0]}; frames over 25 deg/s: {sum(r[2] > 25 for r in seg)}")
+        log("MOTION turn by 30-frame block:", [round(max(r[2] for r in seg if b_ <= r[0] < b_ + 30)) for b_ in range(seg[0][0], seg[-1][0], 30)])
+        if CLIP == "city":
+            (bx_, by_), (ex_, ey_) = px2w(917, 568), px2w(1320, 322)
+            TAGS = [("temple", 172, 240, [(116.6, 18.2, pz + 6)]), ("plazas", 248, 304, [(6.7, -2.4, pz + 2), (-122, 42, pz + 2)]),
+                    ("ballcourt", 330, 390, [(bx_, by_, pz)]), ("reservoir", 408, 514, [(-121, -87.4, pz - 2), (-112, -60, pz - 3)]),
+                    ("E-group", 536, 700, [(ex_, ey_, pz + 2)])]
+            for nm_, f0_, f1_, pts_ in TAGS:
+                miss = []
+                for f in range(f0_, f1_ + 1):
+                    scene.frame_set(f)
+                    for q_ in pts_:
+                        c_ = world_to_camera_view(scene, cam, Vector(q_))
+                        if not (0.0 < c_.x < 1.0 and 0.0 < c_.y < 1.0 and c_.z > 0):
+                            miss.append(f)
+                            break
+                log(f"MOTION tag {nm_} {f0_}-{f1_}: {'in view throughout' if not miss else 'out of view at ' + str(miss[:12]) + (' ...' if len(miss) > 12 else '') + f' ({len(miss)} frames)'}")
+            for f in (408, 440, 470, 500, 514):
+                scene.frame_set(f)
+                ok_ = [0.0 < c_.x < 1.0 and 0.0 < c_.y < 1.0 and c_.z > 0 for c_ in (world_to_camera_view(scene, cam, Vector(q_)) for q_ in TAGS[3][3])]
+                log(f"MOTION reservoir frame {f}: dam {'in' if ok_[0] else 'OUT'}, water {'in' if ok_[1] else 'OUT'}")
+        sys.exit(0)
     if CLIP == "reveal":  # placed once the camera is keyed: they go where each beat looks
-        add_people(grow=(366, 398))
+        if V8:  # v8: nobody rises out of the ground; they fade in once the buildings stand (all up by 398)
+            add_people(fade=(440, 476))
+        else:
+            add_people(grow=(366, 398))
     elif STATE == "day" and CLIP in ("city", "named"):
         add_people()
     if CLIP == "named" and STATE == "ruin" and ROAD:
