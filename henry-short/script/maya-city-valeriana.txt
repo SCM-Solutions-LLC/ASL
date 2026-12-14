@@ -260,7 +260,14 @@ counts and density comparison cut; one place name only, Campeche, Mexico).
    dense past"; BBC, Auld-Thomas, on "discovering lots of new Maya cities in
    the era of Lidar" (item 12).
 
-On screen only (A6), revision 8:
+On screen only (A6), revision 9:
+- Revision 9 (owner, 2026-12-13): the white headline box at the top of the
+  frame is switched off (HEADLINES = false in the short's index.tsx), as on
+  the Geminids short. Every "Headline" line named below is NOT on screen in
+  this cut; the notes are kept for the record. Still on screen: the yellow
+  tags, the two name plates, the pager chip, the distance readout, the globe
+  labels, "HOW IT MAY HAVE LOOKED" / "TODAY", the closing question card and
+  the follow card.
 - Every picture except the globe is a Blender render made for the short
   (tools/blender/maya_survey.py; own procedural work plus CC0 Poly Haven assets
   listed in public/SOURCES.json). The forest, aircraft and laser are generic

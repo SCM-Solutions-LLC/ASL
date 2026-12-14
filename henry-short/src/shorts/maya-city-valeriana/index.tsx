@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLOR } from "../../brand/tokens";
-import { FollowCard, HeadlineBox, HighlightTag, Leader } from "../../brand/ui";
+import { FollowCard, HeadlineBox as BrandHeadlineBox, HighlightTag, Leader } from "../../brand/ui";
 import { makeEdit } from "../../edit";
 import { CAPTION } from "../../fonts";
 import { Earth } from "../../geo/earth";
@@ -64,6 +64,11 @@ const F = {
 };
 
 const X = 8; // shot transition, frames
+
+// The headline box at the top of the frame is switched off (owner, 2026-12-13, as on the Geminids short: it takes
+// space and platform captions cover it). The lines stay in the code so the cut can be read; tags and plates remain.
+const HEADLINES: boolean = false;
+const HeadlineBox: React.FC<React.ComponentProps<typeof BrandHeadlineBox>> = (p) => (HEADLINES ? <BrandHeadlineBox {...p} /> : null);
 
 const useP = () => {
   const { width: W, height: H, fps } = useVideoConfig();
@@ -161,12 +166,31 @@ const Render: React.FC<{ name: Clip; a: number; skip?: number }> = ({ name, a, s
 // Dawn mist over unbroken forest, an overgrown temple mound just breaking the canopy. The clip starts
 // 96 frames in, so its faint pyramid outline (clip frames 280 to about 360) draws while the question
 // "So how do you map a city you have never seen?" is asked. What found it stays the hook's question.
-const Hook: React.FC = () => (
-  <>
-    <Render name="hook" a={0} skip={96} />
-    <Light a={0} b={F.tease} warm={0.12} />
-  </>
-);
+// COLD_OPEN (a proposal, off until the owner chooses it): open on the temple and its market, then the whole city
+// dissolving into today's forest (the same pictures as later in the cut, under the same label), and only then the mist
+// and the outline, which still draws on the question.
+const COLD_OPEN: boolean = false;
+const Hook: React.FC = () => {
+  const c1 = 58; // the temple and market hold, then the wide city
+  const c2 = F.so - X; // the question
+  if (!COLD_OPEN) {
+    return (
+      <>
+        <Render name="hook" a={0} skip={96} />
+        <Light a={0} b={F.tease} warm={0.12} />
+      </>
+    );
+  }
+  return (
+    <>
+      <Shot a={0} b={c1}><Render name="city" a={0} skip={176} /></Shot>
+      <Shot a={c1} b={c2}><Render name="named" a={c1} skip={34} /></Shot>
+      <Shot a={c2} b={F.tease}><Render name="hook" a={c2} skip={96 + c2} /></Shot>
+      <Light a={0} b={F.tease} warm={0.12} />
+      <Era from={0} to={c1 + 56} text="HOW IT MAY HAVE LOOKED" />
+    </>
+  );
+};
 
 // ---------------------------------------------------------------- 2. where: one place, held
 
