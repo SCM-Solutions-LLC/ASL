@@ -60,7 +60,8 @@ Sources, read 2026-12-07:
   only the ballplayers drawn in the ballcourt; nothing spoken.
 - GRAHAM: The Naked Scientists, "Lost Mayan city serendipitously discovered
   under jungle", 1 Nov 2024, interview transcript with Elizabeth Graham,
-  emeritus professor of Mesoamerican archaeology, UCL.
+  emeritus professor of Mesoamerican archaeology, UCL. (History only: her
+  line was cut in revision 3 and this entry backs nothing in the current cut.)
 - FERNANDEZ-DIAZ: Fernandez-Diaz, J.C. et al. 2014. "Now you see it... now you
   don't: understanding airborne mapping LiDAR collection and data product
   generation for archaeological research in Mesoamerica". Remote Sensing 6:
@@ -259,7 +260,7 @@ counts and density comparison cut; one place name only, Campeche, Mexico).
    dense past"; BBC, Auld-Thomas, on "discovering lots of new Maya cities in
    the era of Lidar" (item 12).
 
-On screen only (A6), revision 6:
+On screen only (A6), revision 8:
 - Every picture except the globe is a Blender render made for the short
   (tools/blender/maya_survey.py; own procedural work plus CC0 Poly Haven assets
   listed in public/SOURCES.json). The forest, aircraft and laser are generic
@@ -268,11 +269,12 @@ On screen only (A6), revision 6:
   6), and the trees stripped to bare ground (how ground returns show the land).
 - Opening (items 1-3): unbroken forest in morning mist, with a white
   outline of a complete stepped pyramid (tiers, stair, temple on top) drawing
-  itself over the trees on "mapped its pyramids". It
+  itself over the trees during item 3's question ("So how do you map a city
+  you have never seen?"). It
   is an illustration with no place claimed; in the model the outline stands
   over the steep west mound of the E-Group, a mound PAPER Figure 4 shows.
   Nothing says what found it (the hook holds back "how").
-- "THE REAL LASER SCAN" (items 8-9): PAPER Figure 4 (the authors' hillshade of
+- "THE REAL LASER SCAN" (items 8-9): PAPER Figure 4 (the authors' relief image of
   Valeriana's core, CC BY 4.0) used as the colour of the 3D ground, with a
   gentle relief computed from the image alone (its brightness, with the
   red-outlined shapes raised slightly; not measured heights), for about 2.5
@@ -320,7 +322,8 @@ On screen only (A6), revision 6:
   reconstruction is peopled so that it reads as a living town. Every figure is
   illustrative; none is a claim about a person, a day or a custom at
   Valeriana, where nothing has been excavated. What they do is taken from
-  Classic Maya evidence elsewhere. A market on the open plaza in front of the
+  evidence elsewhere in Mesoamerica (Classic Maya murals for the plaza; older
+  ballplayer figurines for the ballcourt). A market on the open plaza in front of the
   central temple: sellers on mats under palm-thatch shades with pots, baskets
   of maize and jars, people pouring and drinking from bowls, a woman with
   cylinder vessels in a basket, and porters carrying a jar or basket on the
@@ -376,7 +379,15 @@ On screen only (A6), revision 6:
   Kulen plateau, north-east of Angkor) and on to "Llanos de Mojos / Bolivia"
   (PRUMERS: the Llanos de Mojos, Figure 1), each country lit as it is named.
   Pins are placed at globe scale only (about 13.6 N 104.1 E, and about 14.9 S
-  64.6 W). Headlines "Not only / the Maya", "Cambodia: an early / Khmer
+  64.6 W). The Bolivian pin is a department-level marker, not a site: PRUMERS
+  places the Llanos de Mojos in Beni (its reference list: "habitation sites in
+  the Llanos de Mojos, Beni, Bolivia", "Loma Alta de Casarabe, Llanos de
+  Moxos, Departamento del Beni, Bolivia"; its acknowledgements: "the
+  Departmental Autonomous Government of Beni"), and the pin lies inside the
+  outline of El Beni department in Natural Earth (public domain;
+  ne_10m_admin_1_states_provinces, which spans about 10.4 to 16.5 S and 61.6
+  to 67.6 W and has its own label point at 14.0 S 64.6 W), the same map data
+  the globe is drawn from. No position within Beni is claimed. Headlines "Not only / the Maya", "Cambodia: an early / Khmer
   capital" (CHEVANCE: "an early Angkorian capital city and one of the first
   capitals of the Khmer Empire") and "Amazon: pyramids / up to 22 m tall"
   (PRUMERS: conical pyramids "up to 22 m tall", "southwest Amazonia"). After it, the forest clip resumes for the closing question.
@@ -388,11 +399,13 @@ On screen only (A6), revision 6:
 - Disclosure in every description (captions in
   review/maya-city-valeriana-DRAFT.md): the 3D scenes are illustrations, not
   to scale; the city is a reconstruction of how it may have looked, laid out
-  on the authors' scan; the scan's 3D relief is computed from the published
-  image's shading, not measured heights; the outlines at the end are
-  imagined, not real sites.
-- Short title (metadata): "The lost Maya city its discoverers had never set
-  foot in". INAH Boletín 676 (30 Oct 2024, inah.gob.mx): staff were still
+  on the authors' scan; the people in it are illustrative, based on daily
+  life painted at Calakmul, another Maya city, and on ancient ballplayer
+  figurines, not on finds at Valeriana; the scan's 3D relief is computed from
+  the published image's shading, not measured heights; the outlines at the
+  end are imagined, not real sites.
+- Short title (metadata and upload title): "Scientists Mapped a Lost Maya
+  City They Had Never Set Foot In". INAH Boletín 676 (30 Oct 2024, inah.gob.mx): staff were still
   arranging a first field reconnaissance.
 - Globe snippet: Natural Earth outlines (public domain), Mexico highlighted,
   label "Campeche / Mexico".

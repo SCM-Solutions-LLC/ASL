@@ -484,7 +484,7 @@ const Ui: React.FC = () => (
 
 export const mayaCityValeriana: Short = {
   slug: "maya-city-valeriana",
-  title: "The lost Maya city its discoverers had never set foot in",
+  title: "Scientists Mapped a Lost Maya City They Had Never Set Foot In",
   edit,
   looks: [{ id: "Lidar", Set: () => null, cast: () => [] }],
   ui: () => <Ui />,

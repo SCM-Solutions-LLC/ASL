@@ -25,7 +25,9 @@ Not approved, not uploaded. Nothing in this branch posts anywhere (GUARDRAILS F1
 
 **Revision 7 (Dec 10, Saawan's notes on v6):** the highway sentence had a doubled, alien-sounding voice (my splice had sped it up 3% with a tool that smears speech); it is now laid in at natural speed. The farming quote ended on a rising pitch like a question; a new take that falls is used, with a pause before "So would scientists go?". New line before the closing question, at Saawan's request (where else the method has found things): "And it isn't only the Maya. The same kind of scan has mapped one of the Khmer Empire's first capitals in Cambodia, and pyramids up to twenty-two metres tall in the Bolivian Amazon." (Chevance et al. 2019, Antiquity; Prümers et al. 2022, Nature; both open access), shown on a turning globe. Length is now 2:15.
 
-**Revision 8 (Dec 10, Saawan's notes on v7):** the tease "And where it was hiding is even stranger" came about 20 seconds in, too late for a hook. Two hook lines are cut ("Not one known photo of it existed." and "Yet they had mapped its pyramids, its plazas, even its ballcourt."), so the tease lands at about 9 seconds and the video is about 8 seconds shorter; nothing was re-recorded. The city scenes now have people (a market in front of the temple, a ballgame, people fetching water, walkers), the highway has cars, and the buildings, ground and air have more texture and depth. The people are illustrative and sourced to Calakmul's market murals and ballplayer figurines (see the script's SOURCES).
+**Revision 8 (Dec 10, Saawan's notes on v7):** the tease "And where it was hiding is even stranger" came about 20 seconds in, too late for a hook. Two hook lines are cut ("Not one known photo of it existed." and "Yet they had mapped its pyramids, its plazas, even its ballcourt."), so the tease lands at about 9 seconds and the video is about 8 seconds shorter; nothing was re-recorded. The city scenes now have people (a market in front of the temple, a ballgame, people fetching water, walkers), the highway has cars, and the buildings, ground and air have more texture and depth. The people are illustrative and sourced to Calakmul's murals of daily life and to ballplayer figurines (see the script's SOURCES). Render: `maya-city-valeriana-v8.mp4`, 2:07.
+
+- **Fact-check (A7), revision 8:** gate passes, 79 of 79 claims confirmed (`factcheck/maya-city-valeriana.json`, Dec 11-14). Three wording fixes on the way, all in captions or SOURCES, none in the video: the people are credited to Calakmul's murals of daily life (the paper as read does not call them market scenes) and to ballplayer figurines; captions now say "the researchers said no known pictures of it existed" (it rests on one BBC sentence); and the YouTube credit line names Poly Haven and MakeHuman without a licence claim. The Bolivia globe pin is documented as a department-level marker inside Beni (Natural Earth). BBC, Tulane, INAH, Woodwell and the two PNAS papers were checked from saved copies because the cloud cannot open those sites.
 
 ## Title
 
@@ -34,16 +36,16 @@ Scientists Mapped a Lost Maya City They Had Never Set Foot In
 ## Thumbnails
 
 In the drafts folder:
-- `cover-v6-1080x1920.png` (TikTok/Reels/Shorts cover) and `youtube-v6-1280x720.jpg` (JPG): "THEY MAPPED A LOST CITY… NONE OF THEM HAD SET FOOT IN IT / SO HOW?" over a render of the central temple from the reconstruction, tagged "HOW IT MAY HAVE LOOKED". The method is held back.
+- `cover-v8-1080x1920.png` (TikTok/Reels/Shorts cover) and `youtube-v8-1280x720.jpg` (JPG), re-rendered from the revision 8 city: "THEY MAPPED A LOST CITY… NONE OF THEM HAD SET FOOT IN IT / SO HOW?" over a render of the central temple from the reconstruction, tagged "HOW IT MAY HAVE LOOKED". The method is held back.
 
-## Structure and visuals (revision 6, 2:03)
+## Structure and visuals (revision 8, 2:07)
 
-1. Hook: misty dawn forest; a white outline of a complete stepped pyramid draws itself over the trees. Then the tease ("And where / it was hiding?") over the globe.
+1. Hook: misty dawn forest under "A lost Maya city / unknown to science"; on the question ("Map a city / you've never seen?") a white outline of a complete stepped pyramid draws itself over the trees. Then the tease ("And where / it was hiding?") over the globe at about 9 seconds.
 2. Survey aircraft at low level; its laser sweeps the canopy and a scanned strip grows behind it.
 3. Through the leaves: the canopy dissolves into a point cloud ("FREE ONLINE").
 4. The real laser scan (the paper's Figure 4 relief, "THE REAL LASER SCAN"), then the city rises from it: "HOW IT MAY HAVE LOOKED".
-5. The city in its day, one structure at a time: "TEMPLE PYRAMID", "PLAZAS AND CAUSEWAY", "BALLCOURT", "DAM: A RESERVOIR", "EARLY-STYLE BUILDINGS?".
-6. "VALERIANA"; it dissolves to "TODAY": a flight across the forest with a distance counter running from "CITY CENTRE" to "HIGHWAY" (ending on "within about 3 km"), then "THE HIGHWAY", mounds beside the road, farm clearings.
+5. The city in its day, one structure at a time, now with people (a market in front of the temple, a ballgame, people fetching water, walkers): "TEMPLE PYRAMID", "PLAZAS AND CAUSEWAY", "BALLCOURT", "DAM: A RESERVOIR", "EARLY-STYLE BUILDINGS?".
+6. "VALERIANA"; it dissolves to "TODAY": a flight across the forest with a distance counter running from "CITY CENTRE" to "HIGHWAY" (ending on "within about 3 km"), then "THE HIGHWAY" with cars, a pickup and a bus driving on it, mounds beside the road, farm clearings.
 7. Rise over the forest: "2024: a visit / was planned" with a name plate for INAH, Mexico's heritage institute; glowing outlines of imagined cities light up one by one; the globe turns to "Phnom Kulen / Cambodia" and "Llanos de Mojos / Bolivia" ("Not only / the Maya"); back to the forest for the closing question card; follow card (not voiced).
 
 ## Captions
@@ -51,10 +53,10 @@ In the drafts folder:
 ### TikTok
 
 ```
-In 2024 scientists revealed a lost Maya city none of them had ever set foot in. Not one known photo existed 🌳
+In 2024 scientists revealed a lost Maya city none of them had ever set foot in. The researchers said no known pictures of it existed 🌳
 So how did they map it? And where it was hiding is even stranger.
 How many more cities do you think are still hiding under the trees?
-Source: Auld-Thomas et al. 2024, Antiquity (open access). Lidar images: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0. The 3D scenes are illustrations, not to scale. The city is a reconstruction of how it may have looked, laid out on the authors' scan; the people in it are illustrative, drawn from daily life painted at Calakmul, another Maya city; the scan's 3D relief is computed from the published image's shading, not measured heights; the glowing outlines at the end are imagined, not real sites. Synthetic narration.
+Source: Auld-Thomas et al. 2024, Antiquity (open access). Lidar images: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0. The 3D scenes are illustrations, not to scale. The city is a reconstruction of how it may have looked, laid out on the authors' scan; the people in it are illustrative, based on daily life painted at Calakmul, another Maya city, and on ancient ballplayer figurines, not on finds at Valeriana; the scan's 3D relief is computed from the published image's shading, not measured heights; the glowing outlines at the end are imagined, not real sites. Synthetic narration.
 #maya #archaeology #lidar #history #mexico
 ```
 
@@ -64,7 +66,7 @@ Title: Scientists Mapped a Lost Maya City They Had Never Set Foot In
 
 Description:
 ```
-In 2024, scientists revealed a lost Maya city in Campeche, Mexico, that none of them had ever set foot in. Not one known photo of it existed. So how did they map it, and where had it been hiding?
+In 2024, scientists revealed a lost Maya city in Campeche, Mexico, that none of them had ever set foot in. The researchers said no known pictures of it existed. So how did they map it, and where had it been hiding?
 
 How many more cities do you think are still hiding under the trees?
 
@@ -76,9 +78,9 @@ Sources:
 - INAH Boletín 676 (2024): planned visit
 - Chevance et al. 2019, Antiquity 93(371): 1303-1321, doi:10.15184/aqy.2019.133 (Cambodia: an early Khmer capital mapped by laser scanning)
 - Prümers et al. 2022, Nature 606: 325-328, doi:10.1038/s41586-022-04780-4 (Bolivian Amazon: pyramids up to 22 m tall)
-- Carrasco Vargas, Vázquez López & Martin 2009, PNAS 106(46): 19245-19249, doi:10.1073/pnas.0904374106 (market and daily-life murals at Calakmul; basis for the people shown)
+- Carrasco Vargas, Vázquez López & Martin 2009, PNAS 106(46): 19245-19249, doi:10.1073/pnas.0904374106 (murals of daily life at Calakmul: people serving, carrying and exchanging food and goods; basis for the people shown)
 - Blomster 2012, PNAS 109(21): 8020-8025, doi:10.1073/pnas.1203483109 (the Mesoamerican ballgame; basis for the ballplayers shown)
-All 3D scenes are illustrations made in Blender, not to scale (the aircraft, the visible laser, the point clouds and the opening pyramid outline included). The city in its day is a reconstruction of how it may have looked, laid out on the authors' lidar plan (Figure 4); the people in it are illustrative, drawn from market scenes painted at Calakmul (Carrasco Vargas et al. 2009) and ballplayer figurines (Blomster 2012), not from finds at Valeriana; the cars on the highway are generic; the scan's 3D relief is computed from the published image's shading, not measured heights; the glowing city outlines at the end are imagined shapes, not real sites. The highway distance (within about 3 km of the city centre) is measured on the paper's Figure 3, where the road runs off the edge of the map. Textures and sky: Poly Haven (CC0). Synthetic narration.
+All 3D scenes are illustrations made in Blender, not to scale (the aircraft, the visible laser, the point clouds and the opening pyramid outline included). The city in its day is a reconstruction of how it may have looked, laid out on the authors' lidar plan (Figure 4); the people in it are illustrative, drawn from scenes of daily life painted at Calakmul (Carrasco Vargas et al. 2009) and ballplayer figurines (Blomster 2012), not from finds at Valeriana; the cars on the highway are generic; the scan's 3D relief is computed from the published image's shading, not measured heights; the glowing city outlines at the end are imagined shapes, not real sites. The highway distance (within about 3 km of the city centre) is measured on the paper's Figure 3, where the road runs off the edge of the map. Trees, surface textures and sky: Poly Haven. Figures: MakeHuman. Synthetic narration.
 
 #maya #archaeology #shorts
 ```
@@ -86,25 +88,25 @@ All 3D scenes are illustrations made in Blender, not to scale (the aircraft, the
 ### Instagram Reels
 
 ```
-A lost Maya city that, as of 2024, none of the scientists who revealed it had ever set foot in. No known photo. Mapped anyway.
+A lost Maya city that, as of 2024, none of the scientists who revealed it had ever set foot in. No known pictures of it, the researchers said. Mapped anyway.
 So how? And where it was hiding is even stranger.
 How many more cities are still hiding?
-Source: Auld-Thomas et al. 2024, Antiquity. Lidar images: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0. The 3D scenes are illustrations, not to scale. The city is a reconstruction of how it may have looked, laid out on the authors' scan; the people in it are illustrative, drawn from daily life painted at Calakmul, another Maya city; the scan's 3D relief is computed from the published image's shading, not measured heights; the glowing outlines at the end are imagined, not real sites. Synthetic narration.
+Source: Auld-Thomas et al. 2024, Antiquity. Lidar images: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0. The 3D scenes are illustrations, not to scale. The city is a reconstruction of how it may have looked, laid out on the authors' scan; the people in it are illustrative, based on daily life painted at Calakmul, another Maya city, and on ancient ballplayer figurines, not on finds at Valeriana; the scan's 3D relief is computed from the published image's shading, not measured heights; the glowing outlines at the end are imagined, not real sites. Synthetic narration.
 #maya #archaeology #lidar #history #science
 ```
 
 ### Facebook Reels
 
 ```
-In 2024 scientists revealed a lost Maya city that none of them had ever set foot in, with no known photo of it. Here's how they mapped it anyway, and how close to a highway it was all along. How many more cities do you think are still hiding under the trees? Source: Auld-Thomas et al. 2024, Antiquity. Lidar images: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0. The 3D scenes are illustrations, not to scale. The city is a reconstruction of how it may have looked, laid out on the authors' scan; the people in it are illustrative, drawn from daily life painted at Calakmul, another Maya city; the scan's 3D relief is computed from the published image's shading, not measured heights; the glowing outlines at the end are imagined, not real sites. Synthetic narration.
+In 2024 scientists revealed a lost Maya city that none of them had ever set foot in; the researchers said no known pictures of it existed. Here's how they mapped it anyway, and how close to a highway it was all along. How many more cities do you think are still hiding under the trees? Source: Auld-Thomas et al. 2024, Antiquity. Lidar images: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0. The 3D scenes are illustrations, not to scale. The city is a reconstruction of how it may have looked, laid out on the authors' scan; the people in it are illustrative, based on daily life painted at Calakmul, another Maya city, and on ancient ballplayer figurines, not on finds at Valeriana; the scan's 3D relief is computed from the published image's shading, not measured heights; the glowing outlines at the end are imagined, not real sites. Synthetic narration.
 ```
 
 No engagement bait (E2). Every caption fact is in the script and the fact-check. The TikTok, Instagram and YouTube openings hold back the method and the place (owner rule, Dec 4); the YouTube source list necessarily names them further down. Turn on TikTok's AI-generated content label for the synthetic voice. Mark it not made for kids (E1).
 
 ## Needs Saawan
 
-1. **Watch the v6 render** (`maya-city-valeriana-v6.mp4`). Nothing is approved; F1 approval goes on that exact MP4's hash.
-2. **Length:** v4 was 1:27, v6 is 2:03. The additions were all requested, but it is the longest cut so far. The slowest stretch is 0:21-0:41 (the aircraft and the forest project).
+1. **Watch the v8 render** (`maya-city-valeriana-v8.mp4`). Nothing is approved; F1 approval goes on that exact MP4's hash.
+2. **Length:** v4 was 1:27, v7 was 2:15, v8 is 2:07. The additions were all requested, but it is still long for a short. The first 6 seconds are plain misty forest before the outline draws.
 3. **"Never set foot in" and the visit are dated to 2024** on purpose; no later visit was found, but one can't be ruled out.
 4. **Shared code copied from the unmerged Tunguska PR** (follow card).
 5. **Listen for:** "Auld-Thomas" pronunciation, the two added pauses in the structures list, and the closing question's pitch.
