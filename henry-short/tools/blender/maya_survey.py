@@ -55,6 +55,7 @@ p.add_argument("--only", type=int, nargs="*", help="render just these frames (st
 p.add_argument("--cpu", action="store_true")
 p.add_argument("--engine", choices=["cycles", "eevee"], default="cycles")
 p.add_argument("--save", help="also save the built scene to this .blend")
+p.add_argument("--people", choices=["v8", "still"], default="v8", help="v8: walkers and swaying figures; still: a frozen moment, nobody moves along or turns on the ground")
 p.add_argument("--motion", action="store_true", help="city/named: print camera speeds and tag-window visibility, render nothing")
 args = p.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else None)
 
@@ -2729,16 +2730,43 @@ else:
                 dress(o, prng.choice(CLOTHS) if cloth == "random" else cloth)
             return o
 
+        STILL = args.people == "still"
+        stood = []  # where the frozen figures stand, so no two share a spot
+
         def still(name, x, y, yaw, sway=0.04, tol=0.12):
             ok, z = flat(x, y, tol=tol)
             if not ok:
                 return None
+            if STILL and any(math.hypot(x - a_, y - b_) < 0.75 for a_, b_ in stood):
+                return None
             o = put(name, x, y, z, yaw)
+            if STILL:
+                stood.append((x, y))
+                return o
             ph = prng.uniform(0, 6.3)
             for f in range(1, LEN + 1, 40):  # a slight shift of weight now and then
                 o.rotation_euler.z = yaw + sway * math.sin(f / 70 + ph)
                 o.keyframe_insert("rotation_euler", index=2, frame=f)
             return o
+
+        def face(x, y, tx, ty):
+            """The yaw that turns a figure at (x, y) toward (tx, ty); figures face +y."""
+            return math.atan2(ty - y, tx - x) - math.pi / 2
+
+        TALK = [("stander1", "stander0"), ("stander4", "stander7"), ("stander8", "stander2"), ("stander3", "stander6"), ("stander4", "porter0_1"), ("stander1", "porter3_1"), ("stander8", "porter1_1")]
+
+        def group(x, y, n=2, names=None, tol=0.12):
+            """Two or three people standing in conversation round (x, y), each turned to the middle."""
+            a0 = prng.uniform(0, math.tau)
+            who = list(names or prng.choice(TALK))
+            if len(who) < n:
+                who.append(prng.choice(["stander0", "stander7", "stander9", "porter4_1"]))
+            at_ = [(x + 0.62 * math.cos(a), y + 0.62 * math.sin(a)) for a in (a0 + k * math.tau / n + prng.uniform(-0.2, 0.2) for k in range(n))]
+            if not all(flat(*q, tol=tol)[0] and all(math.hypot(q[0] - a_, q[1] - b_) >= 0.75 for a_, b_ in stood) for q in at_):
+                return False  # all of them or nobody: no one left talking to the air
+            for k, (gx, gy) in enumerate(at_):
+                still(who[k], gx, gy, face(gx, gy, x, y) + prng.uniform(-0.2, 0.2), tol=tol)
+            return True
 
         def walker(body, pts, s0, speed=1.3 / FPS, stride=1.5):
             """One figure along a polyline, four poses per stride (step, pass, other step, pass), each its own object
@@ -2850,14 +2878,25 @@ else:
         n_st = 0
         sellers = ["seller4", "pourer0", "seller0", "pourer1", "seller1", "seller3", "seller2", "seller5"]
         spots = pick(cands, 14, 4.0)
+        yaws = []
         for k, (x, y) in enumerate(spots):
-            ok_ = stall(x, y, prng.choice((0.0, math.pi / 2, math.pi, -math.pi / 2)) + prng.uniform(-0.2, 0.2), awning=k % 3 == 1,
-                        seller=sellers[k % len(sellers)], vessels=k in (0, 5))
+            yaws.append(prng.choice((0.0, math.pi / 2, math.pi, -math.pi / 2)) + prng.uniform(-0.2, 0.2))
+            ok_ = stall(x, y, yaws[-1], awning=k % 3 == 1, seller=sellers[k % len(sellers)], vessels=k in (0, 5))
             n_st += ok_
         taken = list(spots)
         crowd = [c_ for c_ in cands if all((c_[0] - t_[0]) ** 2 + (c_[1] - t_[1]) ** 2 > 2.2 ** 2 for t_ in taken)]
         buyers = ["drinker0", "drinker1"] + [f"stander{i}" for i in range(10)]
-        for j, (x, y) in enumerate(pick(crowd, 26, 1.7)):  # buyers standing about, some drinking from bowls
+        if STILL:  # buyers stand at the front of a mat, turned to the seller; the rest talk in twos and threes
+            lone = ["stander3", "stander4", "stander0", "stander5", "stander1", "stander7", "stander8", "porter0_1", "stander2"]
+            for k, ((x, y), w_) in enumerate(zip(spots, yaws)):
+                for j in range(1 + (k % 3 == 0)):
+                    ox, oy = (-0.45, 0.45)[j] if k % 3 == 0 else prng.uniform(-0.3, 0.3), -1.5 - prng.uniform(0, 0.25)
+                    bx_, by_ = x + math.cos(w_) * ox - math.sin(w_) * oy, y + math.sin(w_) * ox + math.cos(w_) * oy
+                    still(lone[(2 * k + j) % len(lone)], bx_, by_, w_ + 0.35 * ox + prng.uniform(-0.15, 0.15))
+            free = [c_ for c_ in crowd if all(math.hypot(c_[0] - a_, c_[1] - b_) > 2.0 for a_, b_ in stood)]
+            for j, (x, y) in enumerate(pick(free, 7, 3.4)):
+                group(x, y, 3 if j % 3 == 2 else 2, names=TALK[j % len(TALK)])
+        for j, (x, y) in enumerate([] if STILL else pick(crowd, 26, 1.7)):  # buyers standing about, some drinking from bowls
             still(buyers[j % len(buyers)], x + prng.uniform(-0.4, 0.4), y + prng.uniform(-0.4, 0.4), prng.uniform(0, 6.3))
         # ---- walkers and porters: through the market's foreground, across the plaza, the causeway, the E-group court
         routes = [([(104, -46), (150, -38)], 2, True), ([(150, -28), (108, -44)], 2, True), ([(121, -50), (133, -10)], 1, True),
@@ -2867,6 +2906,13 @@ else:
         walkers_ = [f"walker{b}" for b in range(8)]
         porters_ = [f"porter{b}" for b in range(5)]
         nw = 0
+        if STILL:  # nobody walks: small groups stand where the routes ran
+            for r_, n_, porter in routes[3:]:  # the market has its own crowd
+                for k in range(max(1, n_ // 2)):
+                    t_ = (k + prng.uniform(0.35, 0.65)) / max(1, n_ // 2)
+                    q_ = Vector(r_[0]).lerp(Vector(r_[1]), t_)
+                    any(group(q_.x + prng.uniform(-4, 4) * (i_ > 0), q_.y + prng.uniform(-4, 4) * (i_ > 0), 3 if k % 2 else 2, tol=0.2) for i_ in range(12))
+            routes = []
         for r_, n_, porter in routes:
             L = sum((Vector(r_[i + 1]) - Vector(r_[i])).length for i in range(len(r_) - 1))
             for k in range(n_):
@@ -2877,7 +2923,11 @@ else:
         bz = ground(bx, by)
         players = [("ball0_0", -1.3, 5.0, math.pi - 1.1), ("ball1_0", 1.9, 2.6, math.pi + 0.9), ("ball0_1", 1.2, -6.5, 0.15), ("ball1_1", -1.6, -9.8, -0.2)]
         for k, (nm, ox, oy, yaw) in enumerate(players):  # a hip strike, a turn, two crouched and ready; a slight sway of weight
+            if STILL and nm != "ball1_0":  # eyes on the ball
+                yaw = face(bx + ox, by + oy, bx - 0.75, by + 3.4)
             o1 = put(nm, bx + ox, by + oy, bz, yaw, cloth=None)
+            if STILL:
+                continue
             for f in range(1, LEN + 1, 6):
                 o1.location.x = bx + ox + 0.25 * math.sin(f / 19 + k)
                 o1.keyframe_insert("location", index=0, frame=f)
@@ -2887,7 +2937,10 @@ else:
         ball.data.materials.append(prop_mat("rubber", (0.04, 0.035, 0.03), 0.5))
         STRIKE = [(338, (bx + 0.3, by - 5.0, bz + 1.9)), (350, (bx - 0.5, by + 1.5, bz + 1.5)), (358, (bx - 0.95, by + 4.4, bz + 0.95)),
                   (362, (bx - 0.85, by + 4.0, bz + 1.1)), (376, (bx - 0.3, by - 3.0, bz + 2.0)), (392, (bx, by - 8.0, bz + 0.25))]
-        for f in range(1, LEN + 1, 3):  # back and forth down the alley, bouncing off hips and the floor
+        if STILL:  # held in the air, about to meet the striker's hip
+            ball.location = (bx - 0.75, by + 3.4, bz + 1.15)
+            STRIKE = []
+        for f in range(1, 1 if STILL else LEN + 1, 3):  # back and forth down the alley, bouncing off hips and the floor
             if STRIKE[0][0] - 3 < f < STRIKE[-1][0] + 3:
                 continue
             t = (f % 60) / 60
@@ -2925,7 +2978,7 @@ else:
         near_ = lambda q: (q[0] - c470.x) ** 2 + (q[1] - c470.y) ** 2
         edge_ = pick(sorted([q[:2] for q in shore if q[2] < 0.9], key=near_), 5, 2.0)
         bank_ = pick(sorted([q[:2] for q in shore if q[2] > 1.0], key=near_), 4, 2.5)
-        fillers = ["stander0", "stander3", "pourer0", "stander7", "drinker1", "stander9"]
+        fillers = ["stander0", "stander3", "stander6" if STILL else "pourer0", "stander7", "stander2" if STILL else "drinker1", "stander9"]
         for j, (xx, yy) in enumerate(edge_):  # at the water's edge, jars beside them
             still(fillers[j], xx, yy, math.atan2(-80 - yy, -113 - xx) - math.pi / 2 + prng.uniform(-0.5, 0.5), tol=0.3)
             pot(xx - 0.6, yy + 0.3, ground(xx - 0.6, yy + 0.3), 0.18, 0.4)
@@ -2956,6 +3009,12 @@ else:
                     k_ = prng.uniform(0.35, 0.7)
                     o_.location, o_.scale, o_.rotation_euler.z = (xx, yy, g_ - 0.1), (k_, k_, k_ * 0.8), prng.uniform(0, 6.3)
         for j, (xx, yy) in enumerate(bank_):  # porters carrying full jars up the bank (on the back, by the forehead strap)
+            if STILL:  # loaded and waiting, or standing with a friend
+                if j < 1:
+                    still("porter2_1", xx, yy, face(xx, yy, *(edge_[j] if edge_ else (xx, yy + 1))) + 0.5, tol=0.4)
+                elif j == 2:
+                    group(xx, yy, 2, names=("stander4", "stander0"), tol=0.4)
+                continue
             walker(["porter1", "porter2", "porter1", "porter2"][j], [(xx - 3.0, yy - 2.0), (xx + 6.0, yy + 4.0)], 3.0 * j)
         # ---- at the houses: people by the hearth, pots and a woodpile
         houses = [f_ for f_ in FEATS if f_[0] == "solid" and f_[4] < 16]
@@ -3005,6 +3064,8 @@ else:
             if o.name in keep:
                 o.hide_viewport = keep[o.name]
         log(len(pcoll.objects), "people objects,", n_st, "stalls,", nw, "walkers")
+        if STILL:
+            assert not any(fc.data_path in ("location", "rotation_euler") for o in list(pcoll.objects) + [ball] for fc in fcurves(o)), "a still figure is keyed to move"
         if fade:  # appear only once the buildings stand: every material of theirs fades in from transparent
             fobs = list(pcoll.objects) + [o_ for o_ in (bpy.data.objects.get("people_props"), bpy.data.objects.get("ball")) if o_]
             copies = {}
