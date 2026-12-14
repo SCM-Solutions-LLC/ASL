@@ -33,6 +33,7 @@ HDRIs/hdr/4k/). Everything else (terrain, plane, laser, mist, points) is procedu
 import argparse
 import math
 import random
+import re
 import sys
 import time
 from pathlib import Path
@@ -55,7 +56,8 @@ p.add_argument("--only", type=int, nargs="*", help="render just these frames (st
 p.add_argument("--cpu", action="store_true")
 p.add_argument("--engine", choices=["cycles", "eevee"], default="cycles")
 p.add_argument("--save", help="also save the built scene to this .blend")
-p.add_argument("--people", choices=["v8", "still"], default="v8", help="v8: walkers and swaying figures; still: a frozen moment, nobody moves along or turns on the ground")
+p.add_argument("--people", choices=["v8", "still", "walk"], default="v8", help="v8: walkers and swaying figures; still: a frozen moment, nobody moves along or turns on the ground; walk: real steps and gestures (make_people.py --move)")
+p.add_argument("--cam", type=float, nargs="+", help="motion tests: hold the camera at its place on this frame, or at x y z, looking at x y z")
 p.add_argument("--motion", action="store_true", help="city/named: print camera speeds and tag-window visibility, render nothing")
 args = p.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else None)
 
@@ -2649,8 +2651,9 @@ else:
         ballplayers, people filling jars at the reservoir, people by the house hearths. MakeHuman bodies posed and
         dressed by make_people.py (--set maya). With --people still nobody walks, turns or drifts: buyers stand at the
         stalls, others in twos and threes where the walkers' routes ran, a loaded porter waits at the reservoir, and the
-        ballplayers crouch ready with the ball on the floor between them. grow: (f0, f1) frames over which they rise with the buildings."""
-        with bpy.data.libraries.load(str(ASSETS / "maya_people.blend")) as (src, dst):
+        ballplayers crouch ready with the ball on the floor between them. --people walk keeps those places, gives everyone
+        a looping action of their own (baked as shape keys), and sends walkers and porters through the gaps. grow: (f0, f1) frames over which they rise with the buildings."""
+        with bpy.data.libraries.load(str(ASSETS / ("maya_people_move.blend" if args.people == "walk" else "maya_people.blend"))) as (src, dst):
             dst.objects = list(src.objects)
         P = {o.name: o for o in dst.objects}
         prng = random.Random(23)
@@ -2726,13 +2729,25 @@ else:
                     sl.material = cloth
 
         def put(name, x, y, z, yaw, cloth="random"):
-            o = link(bpy.data.objects.new(name, P[name].data), pcoll)
+            if WALK:  # each with a mesh, and so a moment in the loop, of their own
+                name = re.sub(r"^porter(\d)_\d$", r"porterstand\1", re.sub(r"^ball(\d)_(\d)$", lambda m_: f"ball{2 * int(m_[1]) + int(m_[2])}", name))
+            o = link(bpy.data.objects.new(name, P[name].data.copy() if WALK else P[name].data), pcoll)
+            if WALK:
+                key, me_ = o.data.shape_keys, o.data
+                f0_ = -prng.uniform(0, me_["frames"])
+                for f, v_ in ((f0_, me_["t0"]), (f0_ + me_["frames"], me_["t1"])):
+                    key.eval_time = v_
+                    key.keyframe_insert("eval_time", frame=f)
+                set_interp(key, "LINEAR")
+                for fc in fcurves(key):
+                    fc.modifiers.new("CYCLES")
             o.location, o.rotation_euler.z = (x, y, z), yaw
             if V8:
                 dress(o, prng.choice(CLOTHS) if cloth == "random" else cloth)
             return o
 
-        STILL = args.people == "still"
+        WALK = args.people == "walk"
+        STILL = args.people == "still" or WALK  # the same places; with walk, the walkers are added at the end
         stood = []  # where the frozen figures stand, so no two share a spot
 
         def still(name, x, y, yaw, sway=0.04, tol=0.12):
@@ -2914,7 +2929,7 @@ else:
                     t_ = (k + prng.uniform(0.35, 0.65)) / max(1, n_ // 2)
                     q_ = Vector(r_[0]).lerp(Vector(r_[1]), t_)
                     any(group(q_.x + prng.uniform(-4, 4) * (i_ > 0), q_.y + prng.uniform(-4, 4) * (i_ > 0), 3 if k % 2 else 2, tol=0.2) for i_ in range(12))
-            routes = []
+            go_, routes = routes, []
         for r_, n_, porter in routes:
             L = sum((Vector(r_[i + 1]) - Vector(r_[i])).length for i in range(len(r_) - 1))
             for k in range(n_):
@@ -3035,6 +3050,91 @@ else:
                 still(prng.choice(["seller0", "seller1", "seller3"]), x + 0.9, y - 1.1, prng.uniform(0, 6.3))
             if k % 3 == 0:
                 still(prng.choice(["stander1", "stander2", "stander4"]), x - 0.5, y - 1.8, prng.uniform(0, 6.3))
+        if WALK:
+            blocks = [(x, y, 1.45) for x, y in spots] + [(x, y, 0.45) for x, y in stood] + [(q[0], q[1], 0.45) for l_ in round_.values() for q in l_]
+            blocks += [(t.pos.x, t.pos.y, 1.0) for t in globals().get("trees", []) if in_city(t.pos.x, t.pos.y)]
+            tracks, OFF = [], 0.35
+            free_ = {}
+
+            def clear(x, y, z0):
+                """The ground height if a walker coming from height z0 fits here, else None."""
+                k_ = (round(x * 5), round(y * 5))
+                if k_ not in free_:
+                    ok_, z_ = flat(x, y, 0.4, 0.2)
+                    free_[k_] = z_ if ok_ and all(math.hypot(x - a_, y - b_) > r_ + OFF for a_, b_, r_ in blocks) else None
+                z_ = free_[k_]
+                return z_ if z_ is not None and (z0 is None or abs(z_ - z0) < 0.12) else None
+
+            def plan(a, b, length):
+                """A path from near a toward b and back, steered round what stands in the way in curves no tighter than
+                2.8 m: (x, y, heading) every 0.1 m, or None if it runs into a corner."""
+                x, y = a
+                goal, h, turn_ = Vector(b), math.atan2(b[1] - a[1], b[0] - a[0]), 0.0
+                z = clear(x, y, None)
+                if z is None:
+                    return None
+                out = [(x, y, h)]
+                while len(out) * 0.1 < length:
+                    if (goal - Vector((x, y))).length < 3.0:
+                        goal = Vector(a) if goal == Vector(b) else Vector(b)
+                    best = None
+                    for c_ in np.linspace(-0.36, 0.36, 13):
+                        px_, py_, ph_, pz_, far = x, y, h, z, 0.0
+                        while far < 4.5:
+                            ph_ += c_ * 0.3 * (far < 2.4)
+                            px_, py_ = px_ + 0.3 * math.cos(ph_), py_ + 0.3 * math.sin(ph_)
+                            q_ = clear(px_, py_, pz_)
+                            if q_ is None:
+                                break
+                            pz_, far = q_, far + 0.3
+                        off_ = abs((math.atan2(goal.y - py_, goal.x - px_) - ph_ + math.pi) % math.tau - math.pi)
+                        sc = min(far, 4.5) * 2.0 - 0.7 * off_ - 1.2 * abs(c_ - turn_) - 0.4 * abs(c_)
+                        if best is None or sc > best[0]:
+                            best = (sc, c_, far)
+                    if best[2] < 0.9:
+                        return None
+                    for _ in range(3):
+                        turn_ += max(-0.06, min(0.06, best[1] - turn_))  # into and out of a curve gradually
+                        h += turn_ * 0.1
+                        x, y = x + 0.1 * math.cos(h), y + 0.1 * math.sin(h)
+                        z_ = clear(x, y, z)
+                        if z_ is None:
+                            return None
+                        z = z_
+                        out.append((x, y, h))
+                return out
+
+            def send(body, r_, tries=150):
+                me_ = P[body].data
+                v_ = me_["stride"] / me_["frames"]  # exactly the ground one stride covers
+                for _ in range(tries):
+                    a, b = (Vector(r_[0]), Vector(r_[1])) if prng.random() < 0.5 else (Vector(r_[1]), Vector(r_[0]))
+                    side = (b - a).normalized().orthogonal() * prng.uniform(-3.0, 3.0)
+                    st_ = a.lerp(b, prng.uniform(0.0, 0.85)) + side
+                    path = plan(tuple(st_), tuple(b + side), v_ * LEN + 0.5)
+                    if path is None:
+                        continue
+                    at_ = [path[min(len(path) - 1, int(v_ * f / 0.1))][:2] for f in range(0, LEN + 1, 4)]
+                    if all(min(math.hypot(p_[0] - q_[0], p_[1] - q_[1]) for p_, q_ in zip(at_, t_)) > 1.0 for t_ in tracks):
+                        break
+                else:
+                    return None
+                tracks.append(at_)
+                zs_ = np.array([ground(q_[0], q_[1]) for q_ in path])
+                zs_ = np.convolve(np.pad(zs_, 4, mode="edge"), np.ones(9) / 9, mode="valid")
+                o = put(body, 0, 0, 0, 0)
+                o.name = f"go_{o.name}"
+                s_ = np.arange(LEN + 1) * v_ / 0.1
+                co_ = [np.interp(s_, np.arange(len(path)), c_) for c_ in ([q_[0] for q_ in path], [q_[1] for q_ in path], zs_, np.unwrap([q_[2] for q_ in path]) - math.pi / 2)]
+                for f in range(1, LEN + 1, 3 if LEN > 1 else 1):
+                    o.location, o.rotation_euler.z = [c_[f] for c_ in co_[:3]], co_[3][f]
+                    o.keyframe_insert("location", frame=f)
+                    o.keyframe_insert("rotation_euler", index=2, frame=f)
+                set_interp(o, "LINEAR")
+                return o
+            for (r_, n_, porter), more in zip(go_, (2, 2, 2) + (0,) * 20):
+                for k in range(n_ + more):
+                    nw += send(porters_[nw % 5] if (porter and k < n_) or k % 3 == 2 else walkers_[nw % 8], r_) is not None
         def turned(name, prof, mats, segs=20):
             vs, fs = [], []
             n = len(prof)
@@ -3068,7 +3168,7 @@ else:
                 o.hide_viewport = keep[o.name]
         log(len(pcoll.objects), "people objects,", n_st, "stalls,", nw, "walkers")
         if STILL:
-            assert not any(fc.data_path in ("location", "rotation_euler") for o in list(pcoll.objects) + [ball] for fc in fcurves(o)), "a still figure is keyed to move"
+            assert not any(fc.data_path in ("location", "rotation_euler") for o in list(pcoll.objects) + [ball] if not o.name.startswith("go_") for fc in fcurves(o)), "a still figure is keyed to move"
         if fade:  # appear only once the buildings stand: every material of theirs fades in from transparent
             fobs = list(pcoll.objects) + [o_ for o_ in (bpy.data.objects.get("people_props"), bpy.data.objects.get("ball")) if o_]
             copies = {}
@@ -3776,6 +3876,19 @@ else:
         add_people()
     if CLIP == "named" and STATE == "ruin" and ROAD:
         add_cars()
+
+if args.cam:
+    if len(args.cam) == 1:
+        scene.frame_set(int(args.cam[0]))
+        held = scene.camera.matrix_world.copy()
+    else:
+        held = Matrix.Translation(args.cam[:3]) @ (Vector(args.cam[3:6]) - Vector(args.cam[:3])).to_track_quat("-Z", "Y").to_matrix().to_4x4()
+    lens_ = scene.camera.data.lens
+    scene.camera.animation_data_clear()
+    scene.camera.data.animation_data_clear()
+    scene.camera.constraints.clear()
+    scene.camera.parent = None
+    scene.camera.matrix_world, scene.camera.data.lens = held, lens_
 
 # ---------------------------------------------------------------- render
 if args.engine == "eevee":

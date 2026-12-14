@@ -27,11 +27,12 @@ p = argparse.ArgumentParser()
 p.add_argument("--sheet", help="also render a contact sheet of every figure to this PNG")
 p.add_argument("--only", nargs="*", help="rebuild only these figures; the others are kept from the existing people.blend")
 p.add_argument("--set", default="cleopatra", choices=["cleopatra", "maya"], help="which cast: cleopatra (people.blend) or maya (maya_people.blend)")
+p.add_argument("--move", action="store_true", help="maya: the moving cast (maya_people_move.blend): one mesh per figure with a looping action baked as shape keys")
 args = p.parse_args(sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else [])
 
 HERE = Path(__file__).resolve().parent
 MH = HERE / "assets" / "makehuman" / "data"
-OUT = HERE / "assets" / ("people.blend" if args.set == "cleopatra" else "maya_people.blend")
+OUT = HERE / "assets" / ("people.blend" if args.set == "cleopatra" else "maya_people_move.blend" if args.move else "maya_people.blend")
 TAU = math.tau
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -216,6 +217,320 @@ def curl(rig, side, angle):
     for f, a in zip((2, 3, 4, 5), each):
         for j in (1, 2, 3):
             turn(rig, f"finger{f}-{j}.{side}", axis, sign * a * (0.8 if j == 1 else 1.0))
+
+
+# ---------------------------------------------------------------- moving figures
+# Every action is a function of t (0..1, looping) that returns a body state: where the pelvis is, where each foot
+# is, which way the trunk, head and arms point. Legs are solved from the feet up (two-bone IK), so a foot on the
+# ground stays where it is. Distances in metres, angles in radians; "fwd" is the way the figure faces.
+POSES["drape"] = {"upperarm01.L": (0.42, 0.04, -1), "lowerarm01.L": (0.3, 0.15, -1), "upperarm01.R": (0.42, 0.04, -1), "lowerarm01.R": (0.3, 0.15, -1), "upperleg01.L": (0.1, 0.0, -1), "upperleg01.R": (0.1, 0.0, -1)}
+STANCE = 0.62  # the share of a stride one foot spends on the ground
+
+
+def smooth(a, b, x):
+    x = min(1.0, max(0.0, (x - a) / (b - a)))
+    return x * x * (3 - 2 * x)
+
+
+def step(p_, stride):
+    """One foot through a stride: (how far ahead of the body, toe-up pitch, pivot, lift). On the ground it moves
+    back at exactly the body's speed: rolling over the heel, flat, then up over the ball of the foot."""
+    strike, off = 0.3, -0.75
+    s0 = stride * STANCE * 0.5
+    if p_ < STANCE:
+        if p_ < 0.12:
+            return s0 - stride * p_, strike * (1 - smooth(0, 0.12, p_)), "heel", 0.0
+        return s0 - stride * p_, off * smooth(0.36, STANCE + 0.06, p_), "ball", 0.0
+    u = (p_ - STANCE) / (1 - STANCE)
+    v = -stride * (1 - STANCE)  # leaves and meets the ground at the ground's speed
+    h00, h10, h01, h11 = 2 * u**3 - 3 * u**2 + 1, u**3 - 2 * u**2 + u, -2 * u**3 + 3 * u**2, u**3 - u**2
+    a0 = off * smooth(0.36, STANCE + 0.06, STANCE)
+    return h00 * (s0 - stride * STANCE) + h10 * v + h01 * s0 + h11 * v, a0 + (strike - a0) * smooth(0.05, 0.9, u), u, 0.05 * math.sin(math.pi * u) ** 2
+
+
+def walk_state(stride, width, load=False, arms=1.0):
+    def state(t):
+        c = math.cos(TAU * t)  # +1: the left foot has just struck, well ahead
+        st = {"feet": {"L": (*step(t % 1, stride), width, 0.1), "R": (*step((t + 0.5) % 1, stride), width, 0.1)},
+              "bob": 0.0, "shift": 0.018 * math.sin(TAU * (t + 0.02)), "yaw": 0.09 * c, "twist": -0.16 * c, "roll": 0.035 * math.sin(TAU * t), "lean": 0.05}
+        if load:
+            st.update(lean=0.3, twist=-0.1 * c, arms={k: _STRAP[k] for k in _STRAP if "arm" in k}, nod=0.0)
+        else:
+            a = 0.42 * arms
+            sw = {"L": -math.cos(TAU * (t - 0.03)), "R": math.cos(TAU * (t - 0.03))}
+            st["arms"] = {}
+            for sd in "LR":
+                st["arms"][f"upperarm01.{sd}"] = (0.17, 0.05 + a * sw[sd], -1)
+                st["arms"][f"lowerarm01.{sd}"] = (0.06, 0.32 + a * (1.15 * sw[sd] + 0.25), -1)
+        return st
+    return state
+
+
+def lerp_arms(a, b, k):
+    return {n: tuple(x + (y - x) * k for x, y in zip(a[n], b[n])) for n in a}
+
+
+def arms_of(name):
+    return {k: v for k, v in POSES[name].items() if "arm" in k}
+
+
+def beats(t, *windows):
+    """1 inside each (from, to) window of the loop, easing in and out over 0.06."""
+    return max(smooth(a - 0.06, a, t) * (1 - smooth(b, b + 0.06, t)) for a, b in windows)
+
+
+def stand_state(base="stand", second=None, windows=((0.12, 0.2), (0.3, 0.42)), feet=(0.1, 0.03), nod=0.0, lean=0.0, load=False, seed=0):
+    """Standing: the weight goes from one leg to the other over planted feet, the chest breathes, the head looks
+    about; with `second`, the arms go to that pose and back (talking, drinking, pointing)."""
+    A = {k: _STRAP[k] for k in _STRAP if "arm" in k} if load else arms_of(base)
+    B = arms_of(second) if second else A
+    q = seed * 0.37
+
+    def state(t):
+        w = math.sin(TAU * t + q)
+        k = beats(t, *windows) if second else 0.0
+        jig = 0.12 * k * math.sin(TAU * 5 * t)  # the hand beats time with the words
+        arms = lerp_arms(A, B, k)
+        arms = {n: (v[0], v[1], v[2] + (jig if "lowerarm" in n and second == "talk" else 0.015 * math.sin(TAU * 2 * t))) for n, v in arms.items()}
+        return {"feet": {"L": (feet[1], 0.0, "ball", 0.0, feet[0], 0.22), "R": (-feet[1], 0.0, "ball", 0.0, feet[0], 0.16)}, "bob": -0.006 * abs(w), "shift": 0.035 * w, "roll": -0.05 * w, "yaw": 0.05 * math.sin(TAU * t + 1 + q),
+                "twist": 0.05 * math.sin(TAU * t + 2 + q), "lean": (0.3 if load else lean) + 0.012 * math.sin(TAU * 2 * t), "head": 0.28 * math.sin(TAU * t + 0.8 + q) + 0.1 * math.sin(TAU * 2 * t + q),
+                "nod": nod + 0.05 * math.sin(TAU * 3 * t) * (1 - k) + (-0.25 * k if second == "drink" else 0.0), "arms": arms}
+    return state
+
+
+def seat_state(base="sit", second=None, windows=((0.15, 0.4),), pour=False, seed=0):
+    """Sitting or bent to a task: the legs stay as they are; trunk, head and arms move."""
+    A = arms_of(base)
+    B = arms_of(second) if second else A
+    q = seed * 0.61
+
+    def state(t):
+        k = beats(t, *windows) if second else 0.0
+        g = 0.0 if pour else 1.0
+        arms = {n: (v[0], v[1], v[2] + g * 0.06 * math.sin(TAU * 2 * t + q + i)) for i, (n, v) in enumerate(lerp_arms(A, B, k).items())}
+        return {"legs": base, "lean": POSES[base].get("lean", 0.0) + 0.03 * g * math.sin(TAU * t + q) + 0.06 * k, "twist": 0.08 * g * math.sin(TAU * t + 1 + q), "head": 0.3 * g * math.sin(TAU * t + q) + 0.1 * math.sin(TAU * 2 * t),
+                "nod": POSES[base].get("nod", 0.0) + 0.06 * math.sin(TAU * 3 * t + q), "arms": arms}
+    return state
+
+
+def ball_state(seed):
+    """A ballplayer before play: crouched and ready, the weight going from foot to foot over planted feet."""
+    A = arms_of("ready")
+
+    def state(t):
+        w = math.sin(TAU * 3 * t + seed)
+        arms = {n: (v[0], v[1] + 0.05 * w, v[2] + 0.05 * math.sin(TAU * 3 * t + i)) for i, (n, v) in enumerate(A.items())}
+        return {"feet": {"L": (0.14, 0.0, "ball", 0.0, 0.27, 0.35), "R": (-0.14, 0.0, "ball", 0.0, 0.27, 0.3)}, "bob": -0.13 - 0.02 * abs(w), "shift": 0.06 * w,
+                "yaw": 0.1 * w, "twist": -0.07 * w, "roll": -0.05 * w, "lean": 0.38, "head": 0.12 * math.sin(TAU * t + seed), "nod": -0.12, "arms": arms}
+    return state
+
+
+def rest_feet(rig, co, foot_flag, fwd):
+    """Each foot as it stands at rest: ankle, heel and ball pivots on the sole, and the sole's height."""
+    out = {}
+    for sd, n in (("L", 1.0), ("R", 2.0)):
+        v = co[np.abs(foot_flag - n) < 0.1]
+        a = v[:, 1] * fwd
+        z0 = float(v[:, 2].min())
+        x = float(rig.data.bones[f"foot.{sd}"].head_local.x)
+        out[sd] = {"ankle": Vector(rig.data.bones[f"foot.{sd}"].head_local), "heel": Vector((x, (a.min() + 0.02) * fwd, z0)), "ball": Vector((x, (a.min() + 0.72 * (a.max() - a.min())) * fwd, z0)), "z0": z0}
+    return out
+
+
+def set_state(rig, st, feet, fwd, drop):
+    """Put the rig into one body state. Returns by how much the legs fall short of the feet (0 when they reach)."""
+    pb = rig.pose.bones
+    for b in pb:
+        if not b.name.startswith("finger"):  # the hands keep the loose curl bake_action gave them
+            b.matrix_basis = Matrix.Identity(4)
+    bpy.context.view_layer.update()
+    c = Vector(rig.data.bones["spine05"].head_local)
+    move = Vector((st.get("shift", 0.0), st.get("ahead", 0.0) * fwd, st.get("bob", 0.0) - drop))
+    if "legs" not in st:
+        pb["root"].matrix = Matrix.Translation(move + c) @ Matrix.Rotation(st.get("yaw", 0.0), 4, "Z") @ Matrix.Rotation(st.get("roll", 0.0), 4, "Y") @ Matrix.Translation(-c) @ rig.data.bones["root"].matrix_local
+        bpy.context.view_layer.update()
+    lean = st.get("lean", 0.0)
+    turn(rig, "spine05", (1, 0, 0), -lean * fwd)
+    turn(rig, "spine03", (0, 0, 1), st.get("twist", 0.0))
+    turn(rig, "neck01", (0, 0, 1), st.get("head", 0.0) - st.get("yaw", 0.0) - st.get("twist", 0.0))
+    turn(rig, "head", (1, 0, 0), (0.6 * lean - st.get("nod", 0.0)) * fwd)
+    short = 0.0
+    if "legs" in st:
+        for k, d in {"lowerleg01.L": (0, 0, -1), "lowerleg01.R": (0, 0, -1), **{k: v for k, v in POSES[st["legs"]].items() if "leg" in k}}.items():
+            st_ = 1 if k.endswith(".L") else -1
+            st.setdefault("legdirs", {})[k] = (d[0] * st_, d[1] * fwd, d[2])
+        for k in ("upperleg01.L", "upperleg01.R", "lowerleg01.L", "lowerleg01.R"):
+            aim(rig, k, st["legdirs"][k])
+    for sd, (ahead, pitch, pivot, lift, width, out) in st.get("feet", {}).items():
+        sx = 1 if sd == "L" else -1
+        fr = feet[sd]
+
+        def ankle_at(piv, ang):
+            return fr[piv] + Matrix.Rotation(ang * fwd, 3, "X") @ (fr["ankle"] - fr[piv])
+        if isinstance(pivot, str):
+            A = ankle_at(pivot, pitch)
+        else:  # in the air: from where it left the ball of the foot to where the heel will land
+            A = ankle_at("ball", pitch).lerp(ankle_at("heel", pitch), smooth(0.0, 1.0, pivot))
+            lift += 0.075 * math.sin(max(0.0, -pitch)) * smooth(0.0, 0.25, pivot)  # the toes clear the ground as they straighten
+        A = A + Vector((sx * width - fr["ankle"].x, ahead * fwd, lift))
+        H, K0, A0 = pb[f"upperleg01.{sd}"].head.copy(), pb[f"lowerleg01.{sd}"].head.copy(), pb[f"foot.{sd}"].head.copy()
+        l1, l2 = (K0 - H).length, (A0 - K0).length
+        d = (A - H).length
+        short = max(short, d - 0.9985 * (l1 + l2))
+        d = min(d, 0.9985 * (l1 + l2))
+        ax = (A - H).normalized()
+        pole = Vector((sx * (0.05 + 0.6 * out), fwd, 0))
+        pole = (pole - ax * pole.dot(ax)).normalized()
+        along = (l1 * l1 - l2 * l2 + d * d) / (2 * d)
+        K = H + ax * along + pole * math.sqrt(max(0.0, l1 * l1 - along * along))
+        for bone, frm, to in ((f"upperleg01.{sd}", None, K), (f"lowerleg01.{sd}", None, A)):
+            b = pb[bone]
+            end = pb[f"lowerleg01.{sd}"].head if "upper" in bone else pb[f"foot.{sd}"].head
+            r = (end - b.head).rotation_difference(to - b.head).to_matrix().to_4x4()
+            b.matrix = Matrix.Translation(b.head) @ r @ b.matrix.to_3x3().to_4x4()
+            bpy.context.view_layer.update()
+        b = pb[f"foot.{sd}"]
+        yaw = Matrix.Rotation(sx * out * -fwd, 4, "Z")
+        b.matrix = Matrix.Translation(b.head) @ yaw @ Matrix.Rotation(pitch * fwd, 4, "X") @ rig.data.bones[b.name].matrix_local.to_3x3().to_4x4()
+        bpy.context.view_layer.update()
+        bent = 1.0 if pivot == "ball" else 1 - smooth(0.0, 0.3, pivot) if not isinstance(pivot, str) else 0.0
+        if pitch < 0 and bent:  # the toes stay flat while the heel comes up, and straighten in the air
+            for q in range(1, 6):
+                if f"toe{q}-1.{sd}" in pb:
+                    turn(rig, f"toe{q}-1.{sd}", (1, 0, 0), -pitch * fwd * bent)
+    for part in ("upperarm01", "lowerarm01"):
+        for sd, sx in (("L", 1), ("R", -1)):
+            d = st["arms"][f"{part}.{sd}"]
+            aim(rig, f"{part}.{sd}", (d[0] * sx, d[1] * fwd, d[2]))
+    return short
+
+
+def bone_deforms(rig, names):
+    return np.array([np.array(rig.pose.bones[n].matrix @ rig.data.bones[n].matrix_local.inverted()) for n in names], np.float64)
+
+
+def add_groups(o, names, W):
+    """Vertex groups from a weight table (vertices x bones), the strongest six per vertex."""
+    vg = [o.vertex_groups.new(name=n) for n in names]
+    for i, row in enumerate(W):
+        for j in np.argsort(row)[-6:]:
+            if row[j] > 0.004:
+                vg[j].add([i], float(row[j]), "REPLACE")
+
+
+def weights_of(o, names):
+    idx = {g.index: names.index(g.name) for g in o.vertex_groups if g.name in names}
+    W = np.zeros((len(o.data.vertices), len(names)))
+    for v in o.data.vertices:
+        for g in v.groups:
+            if g.group in idx:
+                W[v.index, idx[g.group]] += g.weight
+    t = W.sum(1, keepdims=True)
+    W[t[:, 0] < 1e-6, names.index("root")] = 1.0
+    return W / np.maximum(W.sum(1, keepdims=True), 1e-9)
+
+
+def cloth_weights(me, body_co, body_W, rounds=30):
+    """Cloth follows the skin under it: the average of the nearest body points, then evened out along the weave so
+    a skirt swings between the legs instead of splitting into trousers."""
+    from mathutils.kdtree import KDTree
+    kd = KDTree(len(body_co))
+    for i, c in enumerate(body_co):
+        kd.insert(c, i)
+    kd.balance()
+    W = np.zeros((len(me.vertices), body_W.shape[1]))
+    for v in me.vertices:
+        for _c, i, d in kd.find_n(v.co, 8):
+            W[v.index] += body_W[i] / (d + 0.01)
+    W /= W.sum(1, keepdims=True)
+    e = np.array([x.vertices[:] for x in me.edges])
+    deg = np.bincount(e.ravel(), minlength=len(W))[:, None]
+    for _ in range(rounds):
+        N = np.zeros_like(W)
+        np.add.at(N, e[:, 0], W[e[:, 1]])
+        np.add.at(N, e[:, 1], W[e[:, 0]])
+        W = 0.4 * W + 0.6 * N / np.maximum(deg, 1)
+    return W
+
+
+def bake_action(o, rig, names, state, keys, frames, feet, fwd, place, stride=0.0):
+    """The figure's action as absolute shape keys (one loop over eval_time 0..10*keys)."""
+    W = weights_of(o, names)
+    n = len(o.data.vertices)
+    co = np.empty(n * 3)
+    o.data.vertices.foreach_get("co", co)
+    co = np.c_[co.reshape(-1, 3), np.ones(n)]
+    bound = np.einsum("vb,bij->vij", W, bone_deforms(rig, names))  # the pose the clothes were hung in
+    rest = np.einsum("vij,vj->vi", np.linalg.inv(bound), co)
+    for b in rig.pose.bones:
+        b.matrix_basis = Matrix.Identity(4)
+    bpy.context.view_layer.update()
+    for sd in "LR":
+        curl(rig, sd, 0.3)
+    low_by = 0.0 if state(0.0).get("bob", 0.0) < -0.1 else -0.06  # a crouch stays a crouch; everyone else stands up as tall as the legs reach
+    need = np.full(keys, low_by)
+    for k in range(keys):
+        for _ in range(8):
+            short = set_state(rig, state(k / keys), feet, fwd, need[k])
+            if short <= 0:
+                break
+            need[k] += short * 1.1 + 0.001
+    drop = np.full(keys, need.max())
+    if stride:  # the pelvis rides up over the standing leg and sinks as the feet part, evened out over the stride
+        top = np.max([np.roll(need, d) for d in range(-3, 4)], axis=0)
+        drop = np.maximum(np.mean([np.roll(top, d) for d in range(-3, 4)], axis=0), need.max() - 0.04)
+    cg = o.vertex_groups.get("cloth")
+    cloth_v = np.array([v.index for v in o.data.vertices if cg and any(g.group == cg.index and g.weight > 0.5 for g in v.groups)], int)
+    legs = W[:, [names.index(q) for q in names if q.startswith(("upperleg", "lowerleg", "pelvis", "foot"))]].sum(1) > 0.5
+    legs[cloth_v] = False
+    leg_f = [f.vertices[:] for f in o.data.polygons if all(legs[v] for v in f.vertices)]
+
+    def clearance(pts):
+        """For each cloth point: the nearest skin, the way out from it, and how far out the point is."""
+        from mathutils.bvhtree import BVHTree
+        tree = BVHTree.FromPolygons(pts.tolist(), leg_f)
+        hits = [tree.find_nearest(pts[v]) for v in cloth_v]
+        at, nor = np.array([h[0] for h in hits]), np.array([h[1] for h in hits])
+        return at, nor, ((pts[cloth_v] - at) * nor).sum(1)
+    if len(cloth_v):
+        gap = np.clip(clearance(co[:, :3])[2], 0.004, 0.016)
+    M = np.array(place)
+    shapes = []
+    for k in range(keys):
+        short = set_state(rig, state(k / keys), feet, fwd, drop[k])
+        D = np.einsum("vb,bij->vij", W, bone_deforms(rig, names))
+        pts = np.einsum("vij,vj->vi", D, rest)
+        if len(cloth_v):  # cloth a leg has gone through is pushed out onto it
+            for _ in range(2):
+                _at, nor, out = clearance(pts[:, :3])
+                into = (out < gap) & (out > -0.14)
+                pts[cloth_v[into], :3] += nor[into] * (gap - out)[into][:, None]
+        shapes.append((pts @ M.T)[:, :3])
+    shapes.append(shapes[0])
+    slip = 0.0
+    if stride:  # points of the sole that touch the ground on two keys running must not move over it
+        for a in range(keys):
+            p0, p1 = shapes[a], shapes[a + 1]
+            for sx, off in ((-1, 0.0), (1, 0.5)):  # turned round, the left foot is at -x
+                q0, q1 = (a / keys + off) % 1, ((a + 1) / keys + off) % 1
+                if not q0 < q1 < STANCE:
+                    continue
+                on = (p0[:, 2] < 0.012) & (p1[:, 2] < 0.012) & (p0[:, 0] * sx > 0)
+                if on.any():
+                    d = p1[on] - p0[on]
+                    slip = max(slip, float(np.median(np.hypot(d[:, 0], d[:, 1] + stride / keys))))
+    for k, sh in enumerate(shapes):
+        kb = o.shape_key_add(name=f"k{k}", from_mix=False)
+        kb.data.foreach_set("co", sh.astype(np.float32).ravel())
+        kb.interpolation = "KEY_LINEAR"
+    o.data.vertices.foreach_set("co", shapes[0].astype(np.float32).ravel())
+    key = o.data.shape_keys
+    key.use_relative = False
+    bpy.context.view_layer.objects.active = o
+    bpy.ops.object.shape_key_retime()
+    o.data["t0"], o.data["t1"], o.data["frames"], o.data["stride"] = key.key_blocks[0].frame, key.key_blocks[-1].frame, frames, stride
+    low = min(float(s_[:, 2].min()) for s_ in shapes)
+    print(f"ACTION {o.name}: {keys} keys over {frames} frames, stride {stride}, drop {drop.min():.3f}..{drop.max():.3f}, short {short:.4f}, slip per key {slip * 1000:.1f} mm, lowest {low:.3f}, eval {o.data['t0']}..{o.data['t1']}")
 
 
 # ---------------------------------------------------------------- materials
@@ -693,7 +1008,8 @@ SKINS = ["young_asian_male", "middleage_asian_male", "young_caucasian_male", "mi
 TONES = [(0.62, 0.45, 0.34), (0.62, 0.45, 0.34), (0.58, 0.41, 0.3), (0.58, 0.41, 0.3), (1.0, 0.98, 0.95), (1.0, 0.98, 0.95)]  # light skins pulled to mid brown; dark ones left
 
 
-def figure(name, kind, pose_name, seed, decimate=None, female=False, mat=None, mat2=None, prop=None):
+def figure(name, kind, pose_name, seed, decimate=None, female=False, mat=None, mat2=None, prop=None, action=None):
+    """action (--move): (state function, keys, frames in the loop, stride); pose_name is then the pose the clothes are hung in."""
     r = random.Random(seed)
     md = TargetService.get_default_macro_info_dict()
     md.update(gender=0.0 if female else 1.0, age=r.uniform(0.3, 0.75) if args.set == "maya" else r.uniform(0.42, 0.62), muscle=r.uniform(0.3, 0.55) if female else r.uniform(0.5, 0.82), weight=r.uniform(0.25, 0.65) if args.set == "maya" else r.uniform(0.3, 0.5), height=r.uniform(0.15, 0.6) if args.set == "maya" else r.uniform(0.35, 0.6), proportions=r.uniform(0.4, 0.6))
@@ -736,6 +1052,10 @@ def figure(name, kind, pose_name, seed, decimate=None, female=False, mat=None, m
     bm.data.attributes.new("is_scalp", "FLOAT", "POINT").data.foreach_set("value", scalp_flag)
     foot = rig.pose.bones["foot.L"]
     fwd = 1.0 if (foot.tail - foot.head).y > 0 else -1.0
+    if action:
+        rest_co = np.empty(len(bm.data.vertices) * 3, np.float32)
+        bm.data.vertices.foreach_get("co", rest_co)
+        feet = rest_feet(rig, rest_co.reshape(-1, 3), foot_flag, fwd)
     pose(rig, pose_name, fwd)
 
     # Bake every part (body, eyes, hair) to a plain mesh in its posed shape.
@@ -747,6 +1067,10 @@ def figure(name, kind, pose_name, seed, decimate=None, female=False, mat=None, m
         me.transform(o.matrix_world)
         b = bpy.data.objects.new(o.name + "_baked", me)
         scene.collection.objects.link(b)
+        if action:
+            for g in o.vertex_groups:  # the weights come along in the mesh; their names live on the object
+                if g.name not in b.vertex_groups:
+                    b.vertex_groups.new(name=g.name)
         baked.append(b)
     body = baked[0]
     if decimate is None:  # figures seen close get a finer body: smoother skin, a cleaner hairline
@@ -797,6 +1121,7 @@ def figure(name, kind, pose_name, seed, decimate=None, female=False, mat=None, m
     if pose_name == "row":  # seated: the kilt covers the lap
         J["knee"] = J["hip"] - 0.16
     garments = dress(kind, body, co, ~is_arm, np.ones(len(co), bool), J, fwd, mat=mat, mat2=mat2)
+    worn = len(garments)
     garments += props(prop, co, ~is_arm, J, fwd, female)
     if kind in ("tunic", "writer"):  # a traveller on the road wears sandals
         body.data.attributes["is_foot"].data.foreach_get("value", flag)
@@ -813,10 +1138,37 @@ def figure(name, kind, pose_name, seed, decimate=None, female=False, mat=None, m
     # One object, feet on the ground at the origin, facing +y.
     dg = bpy.context.evaluated_depsgraph_get()
     final = []
-    for g in garments:  # apply each garment's thickness
+    if action:
+        names = [b.name for b in rig.data.bones]
+        bW = weights_of(body, names)
+        near = np.nonzero(~is_arm)[0]
+    for gi, g in enumerate(garments):  # apply each garment's thickness
         gm = bpy.data.meshes.new_from_object(g.evaluated_get(dg))
         gob = bpy.data.objects.new("g", gm)
         scene.collection.objects.link(gob)
+        if action:
+            nv = len(gm.vertices)
+            if gi < worn:
+                cw = cloth_weights(gm, co[near].tolist(), bW[near])
+                kind_ = g.name.split(".")[0]
+                if kind_ == "skirt":  # a skirt hangs from the hips and thighs: the shins mostly push it (bake_action)
+                    for sd in "LR":
+                        for low in (f"lowerleg01.{sd}", f"lowerleg02.{sd}", f"foot.{sd}"):
+                            cw[:, names.index(f"upperleg02.{sd}")] += 0.3 * cw[:, names.index(low)]
+                            cw[:, names.index("root")] += 0.3 * cw[:, names.index(low)]
+                            cw[:, names.index(low)] *= 0.4
+                add_groups(gob, names, cw)
+                if kind_ in ("skirt", "kilt"):
+                    gob.vertex_groups.new(name="cloth").add(list(range(nv)), 1.0, "REPLACE")
+            else:  # a load rides on the back, a strap runs from it to the brow, a bowl goes with the hand
+                kind_ = g.name.split(".")[0]
+                hold = {"knot": "head", "brow": "head", "bowl": "wrist.R", "pjar": "wrist.R", "stream": "root", "pbowl": "root"}.get(kind_, "spine02")
+                gw = np.zeros((nv, len(names)))
+                gw[:, names.index(hold)] = 1.0
+                if kind_ == "strap":  # its second ring is the end at the forehead
+                    gw[nv // 2:] = 0.0
+                    gw[nv // 2:, names.index("head")] = 1.0
+                add_groups(gob, names, gw)
         final.append(gob)
     bpy.ops.object.select_all(action="DESELECT")
     for o in baked + final:
@@ -824,12 +1176,19 @@ def figure(name, kind, pose_name, seed, decimate=None, female=False, mat=None, m
     bpy.context.view_layer.objects.active = body
     bpy.ops.object.join()
     body.name = body.data.name = name
-    body.vertex_groups.clear()
+    if not action:
+        body.vertex_groups.clear()
     zmin = min(v.co.z for v in body.data.vertices)
     cx = sum(head_of(b).x for b in ("upperleg01.L", "upperleg01.R")) / 2
     cy = sum(head_of(b).y for b in ("upperleg01.L", "upperleg01.R")) / 2
     turnround = Matrix.Rotation(math.pi, 4, "Z") if fwd < 0 else Matrix.Identity(4)
-    body.data.transform(turnround @ Matrix.Translation((-cx, -cy, -zmin)))
+    if action:  # in place and on the ground by its own feet
+        state, nkeys, nframes, stride = action
+        if "legs" not in state(0.0):
+            cy, zmin = float(rig.data.bones["spine05"].head_local.y), min(f_["z0"] for f_ in feet.values())
+            cx = 0.0
+    else:
+        body.data.transform(turnround @ Matrix.Translation((-cx, -cy, -zmin)))
     for poly in body.data.polygons:
         poly.use_smooth = True
     if decimate:
@@ -837,6 +1196,9 @@ def figure(name, kind, pose_name, seed, decimate=None, female=False, mat=None, m
         d.ratio = decimate
         bpy.context.view_layer.objects.active = body
         bpy.ops.object.modifier_apply(modifier="lite")
+    if action:
+        bake_action(body, rig, names, state, nkeys, nframes, feet, fwd, turnround @ Matrix.Translation((-cx, -cy, -zmin)), stride)
+        body.vertex_groups.clear()
     for o in list(bpy.data.objects):  # drop the rig and the unbaked parts
         if o is not body and o.name not in KEEP:
             bpy.data.objects.remove(o, do_unlink=True)
@@ -871,6 +1233,29 @@ if args.set == "maya":  # (name, dress, pose, seed, decimate, extras); walkers c
               ("pourer0", "woman", "pour", 156, D, dict(female=True, prop="pour")), ("pourer1", "hipcloth", "pour", 157, D, dict(prop="pour"))]
     SPECS += [("drinker0", "hipcloth", "drink", 160, D, dict(prop="bowl")), ("drinker1", "woman", "drink", 161, D, dict(female=True, prop="bowl"))]
     SPECS += [(f"stander{i}", "woman" if i % 2 else "hipcloth", ps, 170 + i, D, dict(female=bool(i % 2), mat=(RED if i == 2 else None))) for i, ps in enumerate(("stand", "talk", "hips", "stand", "talk", "point", "hips", "stand", "talk", "drink"))]
+    if args.move:  # the same people, each with something to do: (state, keys, frames in the loop, stride in metres)
+        looks = {sp[0]: sp for sp in SPECS}
+        cast = []
+        for b in range(8):
+            fem = looks[f"walker{b}_0"][5].get("female")
+            cast.append((f"walker{b}", f"walker{b}_0", "drape", (walk_state(0.94 if fem else 1.02, 0.07, arms=0.8 + 0.1 * (b % 4)), 24, 30, 0.94 if fem else 1.02)))
+        for b in range(5):
+            fem = looks[f"porter{b}_0"][5].get("female")
+            cast.append((f"porter{b}", f"porter{b}_0", "porter1", (walk_state(0.84 if fem else 0.9, 0.08, load=True), 24, 31, 0.84 if fem else 0.9)))
+            cast.append((f"porterstand{b}", f"porter{b}_0", "porter1", (stand_state(load=True, seed=b), 24, 200, 0.0)))
+        TALKS = {"second": "talk", "windows": ((0.06, 0.2), (0.3, 0.44))}
+        for i, ps in enumerate(("stand", "talk", "hips", "stand", "talk", "point", "hips", "stand", "talk", "drink")):
+            kw = TALKS if ps == "talk" else dict(second="drink", windows=((0.3, 0.45),)) if ps == "drink" else dict(second="point", windows=((0.2, 0.45),)) if ps == "point" else dict(base="hips") if ps == "hips" else {}
+            cast.append((f"stander{i}", f"stander{i}", "drape", (stand_state(seed=i, **kw), 48, 180 + 6 * i, 0.0)))
+        for i in range(2):
+            cast.append((f"drinker{i}", f"drinker{i}", "drape", (stand_state(second="drink", windows=((0.3, 0.45),), seed=i + 3), 48, 200, 0.0)))
+            cast.append((f"pourer{i}", f"pourer{i}", "pour", (seat_state("pour", pour=True, seed=i), 24, 150, 0.0)))
+            cast += [(f"ball{2 * i + j}", f"ball{i}_{j}", "drape", (ball_state(2 * i + j), 64, 192, 0.0)) for j in range(2)]
+        for i in range(6):
+            cast.append((f"seller{i}", f"seller{i}", looks[f"seller{i}"][2], (seat_state("sit", "serve", seed=i), 32, 170 + 8 * i, 0.0)))
+        cast += [("onlook0", "onlook0", "drape", (stand_state(second="point", windows=((0.2, 0.4),), seed=5), 48, 190, 0.0))]
+        cast += [(f"onlook{i}", f"onlook{i}", "kneel_watch", (seat_state("kneel_watch", seed=i), 32, 180, 0.0)) for i in (1, 2)]
+        SPECS = [(n, looks[src][1], hang, looks[src][3], looks[src][4], {**looks[src][5], "action": act}) for n, src, hang, act in cast]
 kept = {}
 if args.only:
     with bpy.data.libraries.load(str(OUT)) as (src, dst):
