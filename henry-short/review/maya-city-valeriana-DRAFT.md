@@ -61,7 +61,7 @@ In the drafts folder:
 
 ```
 In 2024 scientists revealed a lost Maya city none of them had ever set foot in. The researchers said no known pictures of it existed 🌳
-So how did they map it? And where it was hiding is even stranger.
+So how did they map it? And the strangest part is what was right next to it.
 How many more cities do you think are still hiding under the trees?
 Source: Auld-Thomas et al. 2024, Antiquity (open access). Lidar images: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0. The 3D scenes are illustrations, not to scale. The city is a reconstruction of how it may have looked, laid out on the authors' scan; the people in it are illustrative, based on daily life painted at Calakmul, another Maya city, and on ancient ballplayer figurines, not on finds at Valeriana; the scan's 3D relief is computed from the published image's shading, not measured heights; the glowing outlines at the end are imagined, not real sites. Synthetic narration.
 #maya #archaeology #lidar #history #mexico
@@ -96,7 +96,7 @@ All 3D scenes are illustrations made in Blender, not to scale (the aircraft, the
 
 ```
 A lost Maya city that, as of 2024, none of the scientists who revealed it had ever set foot in. No known pictures of it, the researchers said. Mapped anyway.
-So how? And where it was hiding is even stranger.
+So how? And the strangest part is what was right next to it.
 How many more cities are still hiding?
 Source: Auld-Thomas et al. 2024, Antiquity. Lidar images: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0. The 3D scenes are illustrations, not to scale. The city is a reconstruction of how it may have looked, laid out on the authors' scan; the people in it are illustrative, based on daily life painted at Calakmul, another Maya city, and on ancient ballplayer figurines, not on finds at Valeriana; the scan's 3D relief is computed from the published image's shading, not measured heights; the glowing outlines at the end are imagined, not real sites. Synthetic narration.
 #maya #archaeology #lidar #history #science

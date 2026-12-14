@@ -26,7 +26,7 @@ const at = edit.at;
 
 const F = {
   so: at("so"),
-  tease: at("where") - 6, // "And where it was hiding is even stranger."
+  tease: at("and") - 6, // "And the strangest part is what was right next to it."
   lies: at("lies") - 8, // "It lies under forest"
   y2013: at("2013") - 14, // "In 2013"
   laser: at("laser"),
@@ -164,20 +164,22 @@ const Render: React.FC<{ name: Clip; a: number; skip?: number }> = ({ name, a, s
 // ---------------------------------------------------------------- 1. hook: a temple under the forest (Blender)
 
 // Dawn mist over unbroken forest, an overgrown temple mound just breaking the canopy. The clip starts
-// 96 frames in; its pyramid outline (clip frames 279 to about 314) starts to draw in the pause before the question
-// "So how do you map a city you have never seen?" and holds through it. What found it stays the hook's question.
+// 76 frames in, so its pyramid outline (clip frames 279 to about 314) draws as the question
+// "So how do you map a city you have never seen?" starts, and holds through it. What found it stays the hook's question.
 // COLD_OPEN (v10, calm): the first six seconds are ONE picture, a single frame of the temple and its market from the
 // city clip (frame 216 of its hold), pushed in very slowly under the reconstruction label. It dissolves once, slowly,
 // into the mist, where the outline starts to draw in the pause before the question and holds through it. No cuts and no camera moves (owner, 2026-12-14: the v9
 // opening, three shots in six seconds, had "too much movement"). false brings back the v8 opening (mist only).
-const COLD_OPEN: boolean = true;
+// v11 (owner, 2026-12-14): "keep the panning of the forest and then add the outline": the cold open is off again.
+const COLD_OPEN: boolean = false;
 const Hook: React.FC = () => {
   const f = useCurrentFrame();
   const c = F.so - 22; // the dissolve into the mist, over by the time the question starts
   if (!COLD_OPEN) {
     return (
       <>
-        <Render name="hook" a={0} skip={96} />
+        {/* skip 76: the outline's first stroke (clip frame 279) lands on frame 203, as "So" is heard (6.74 s, measured) */}
+        <Render name="hook" a={0} skip={76} />
         <Light a={0} b={F.tease} warm={0.12} />
       </>
     );
@@ -492,7 +494,7 @@ const Ui: React.FC = () => (
 
     <HeadlineBox line1="A lost Maya city" line2="unknown to science" from={0} to={F.so} />
     <HeadlineBox line1="Map a city" line2="you've never seen?" from={F.so} to={F.tease - X} />
-    <HeadlineBox line1="And where" line2="it was hiding?" from={F.tease - X} to={F.lies - X} />
+    <HeadlineBox line1="And what was" line2="right next to it?" from={F.tease - X} to={F.lies - X} />
     <HeadlineBox line1="Under forest in" line2="Campeche, Mexico" from={F.lies - X} to={F.y2013 - X} />
     <HeadlineBox line1="2013: an aircraft" line2="firing a laser" from={F.y2013 - X} to={F.wasnt} />
     <HeadlineBox line1="Not looking" line2="for ruins" from={F.wasnt} to={F.but - X} />
