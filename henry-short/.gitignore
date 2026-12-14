@@ -15,3 +15,7 @@ __pycache__
 
 # Scanned textures for the Blender scenes: fetched by tools/blender/fetch_assets.sh
 tools/blender/assets
+
+# C++ river clip: build cache and raw renders (the finished clip is in public/video)
+tools/cpp-river/.build
+tools/cpp-river/renders
