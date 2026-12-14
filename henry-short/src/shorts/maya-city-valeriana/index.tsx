@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Easing, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, Freeze, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLOR } from "../../brand/tokens";
 import { FollowCard, HeadlineBox as BrandHeadlineBox, HighlightTag, Leader } from "../../brand/ui";
 import { makeEdit } from "../../edit";
@@ -164,16 +164,16 @@ const Render: React.FC<{ name: Clip; a: number; skip?: number }> = ({ name, a, s
 // ---------------------------------------------------------------- 1. hook: a temple under the forest (Blender)
 
 // Dawn mist over unbroken forest, an overgrown temple mound just breaking the canopy. The clip starts
-// 96 frames in, so its faint pyramid outline (clip frames 280 to about 360) draws while the question
-// "So how do you map a city you have never seen?" is asked. What found it stays the hook's question.
-// COLD_OPEN: open on the temple and its market, then the whole city dissolving into today's forest (the same pictures
-// as later in the cut, under the same label), and only then the mist and the outline, which still draws on the
-// question. On in v9 as the recommended option (without the headline box the old opening was six seconds of fog); the
-// owner's card was still open when v9 was rendered, so false brings the v8 opening back.
+// 96 frames in; its pyramid outline (clip frames 279 to about 314) starts to draw in the pause before the question
+// "So how do you map a city you have never seen?" and holds through it. What found it stays the hook's question.
+// COLD_OPEN (v10, calm): the first six seconds are ONE picture, a single frame of the temple and its market from the
+// city clip (frame 216 of its hold), pushed in very slowly under the reconstruction label. It dissolves once, slowly,
+// into the mist, where the outline starts to draw in the pause before the question and holds through it. No cuts and no camera moves (owner, 2026-12-14: the v9
+// opening, three shots in six seconds, had "too much movement"). false brings back the v8 opening (mist only).
 const COLD_OPEN: boolean = true;
 const Hook: React.FC = () => {
-  const c1 = 58; // the temple and market hold, then the wide city
-  const c2 = F.so - X; // the question
+  const f = useCurrentFrame();
+  const c = F.so - 22; // the dissolve into the mist, over by the time the question starts
   if (!COLD_OPEN) {
     return (
       <>
@@ -184,11 +184,17 @@ const Hook: React.FC = () => {
   }
   return (
     <>
-      <Shot a={0} b={c1}><Render name="city" a={0} skip={176} /></Shot>
-      <Shot a={c1} b={c2}><Render name="named" a={c1} skip={34} /></Shot>
-      <Shot a={c2} b={F.tease}><Render name="hook" a={c2} skip={96 + c2} /></Shot>
+      <AbsoluteFill style={{ scale: `${1 + 0.05 * ramp(f, 0, c + 26)}`, transformOrigin: "34% 42%" }}>
+        <Freeze frame={0}><Render name="city" a={0} skip={216} /></Freeze>
+      </AbsoluteFill>
+      <AbsoluteFill style={{ opacity: ease(ramp(f, c, c + 26)) }}>
+        <Render name="hook" a={0} skip={96} />
+      </AbsoluteFill>
       <Light a={0} b={F.tease} warm={0.12} />
-      <Era from={0} to={c1 + 56} text="HOW IT MAY HAVE LOOKED" />
+      {/* the label is on from the first frame and fades exactly as the picture does */}
+      <AbsoluteFill style={{ opacity: 1 - ease(ramp(f, c, c + 26)) }}>
+        <Era from={-8} to={c + 40} text="HOW IT MAY HAVE LOOKED" />
+      </AbsoluteFill>
     </>
   );
 };
@@ -201,9 +207,10 @@ const Globe: React.FC = () => {
   const a0 = F.tease - X; // the globe turns in under the tease; the place is named at "It lies"
   const a = F.lies - X;
   const t = inOut(ramp(f, a0, a + 34));
-  const lon = lerp(-70, -90, t);
-  const lat = lerp(12, 19, t);
-  const r = (v ? W * 0.62 : H * 0.42) * lerp(0.95, 1.6, inOut(ramp(f, a0, F.y2013)));
+  // v10 (calmer opening): the globe arrives almost in place, a short turn and a small push, not a swing and a zoom
+  const lon = lerp(-82, -90, t);
+  const lat = lerp(16, 19, t);
+  const r = (v ? W * 0.62 : H * 0.42) * lerp(1.25, 1.45, inOut(ramp(f, a0, F.y2013)));
   const cx = W / 2;
   const cy = v ? H * 0.56 : H * 0.55;
   // Campeche, Valeriana's state, about 18.9 N, 89.4 W (PAPER Figure 1)
@@ -218,7 +225,8 @@ const Globe: React.FC = () => {
       <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
         <Earth id="vgl" cx={cx} cy={cy} r={r} lon={lon} lat={lat} hi="Mexico" hiO={ramp(f, a + 2, a + 12)} />
       </svg>
-      <Leader from={a + 8} x1={px} y1={py} x2={px + (v ? W * 0.2 : W * 0.12)} y2={py + (v ? H * 0.12 : H * 0.14)} label="Campeche" sub="Mexico" />
+      {/* nothing marks the place before it is named (the leader left a dot at the pin during the tease) */}
+      {f >= a + 8 ? <Leader from={a + 8} x1={px} y1={py} x2={px + (v ? W * 0.2 : W * 0.12)} y2={py + (v ? H * 0.12 : H * 0.14)} label="Campeche" sub="Mexico" /> : null}
     </>
   );
 };
