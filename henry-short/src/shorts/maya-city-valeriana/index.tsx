@@ -166,10 +166,11 @@ const Render: React.FC<{ name: Clip; a: number; skip?: number }> = ({ name, a, s
 // Dawn mist over unbroken forest, an overgrown temple mound just breaking the canopy. The clip starts
 // 96 frames in, so its faint pyramid outline (clip frames 280 to about 360) draws while the question
 // "So how do you map a city you have never seen?" is asked. What found it stays the hook's question.
-// COLD_OPEN (a proposal, off until the owner chooses it): open on the temple and its market, then the whole city
-// dissolving into today's forest (the same pictures as later in the cut, under the same label), and only then the mist
-// and the outline, which still draws on the question.
-const COLD_OPEN: boolean = false;
+// COLD_OPEN: open on the temple and its market, then the whole city dissolving into today's forest (the same pictures
+// as later in the cut, under the same label), and only then the mist and the outline, which still draws on the
+// question. On in v9 as the recommended option (without the headline box the old opening was six seconds of fog); the
+// owner's card was still open when v9 was rendered, so false brings the v8 opening back.
+const COLD_OPEN: boolean = true;
 const Hook: React.FC = () => {
   const c1 = 58; // the temple and market hold, then the wide city
   const c2 = F.so - X; // the question

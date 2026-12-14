@@ -29,6 +29,10 @@ Not approved, not uploaded. Nothing in this branch posts anywhere (GUARDRAILS F1
 
 - **Fact-check (A7), revision 8:** gate passes, 79 of 79 claims confirmed (`factcheck/maya-city-valeriana.json`, Dec 11-14). Three wording fixes on the way, all in captions or SOURCES, none in the video: the people are credited to Calakmul's murals of daily life (the paper as read does not call them market scenes) and to ballplayer figurines; captions now say "the researchers said no known pictures of it existed" (it rests on one BBC sentence); and the YouTube credit line names Poly Haven and MakeHuman without a licence claim. The Bolivia globe pin is documented as a department-level marker inside Beni (Natural Earth). BBC, Tulane, INAH, Woodwell and the two PNAS papers were checked from saved copies because the cloud cannot open those sites.
 
+**Revision 9 (Dec 13-14, Saawan's notes on v8):** "The people in the video look very awkward and some are actually sliding." The walkers were frozen poses pushed along the ground, the ballplayers drifted sideways and standing figures swivelled. Saawan chose "Keep only people who stay in place": every figure now holds one pose (a frozen moment), the walkers are gone, people stand in small groups, and the ballplayers crouch ready with the ball on the court floor (no frozen strike, nothing hanging in the air). The white headline box is switched off at Saawan's choice, as on the Geminids short; the yellow tags, name plates and cards stay. The opening now starts on the city (temple and market, then the whole city fading back to forest) before the misty forest and outline, because without the headline box the old opening was six seconds of fog; this was my recommended option on a card that was still open when v9 was rendered, and it is one switch (`COLD_OPEN`) to undo. Render: `maya-city-valeriana-v9.mp4`, 2:07.
+
+- **Fact-check (A7), revision 9:** gate passes, 78 of 78 claims confirmed on a fresh full pass of the v9 frames (`factcheck/maya-city-valeriana.json`, Dec 14). No wording had to change.
+
 ## Title
 
 Scientists Mapped a Lost Maya City They Had Never Set Foot In
@@ -36,15 +40,15 @@ Scientists Mapped a Lost Maya City They Had Never Set Foot In
 ## Thumbnails
 
 In the drafts folder:
-- `cover-v8-1080x1920.png` (TikTok/Reels/Shorts cover) and `youtube-v8-1280x720.jpg` (JPG), re-rendered from the revision 8 city: "THEY MAPPED A LOST CITY… NONE OF THEM HAD SET FOOT IN IT / SO HOW?" over a render of the central temple from the reconstruction, tagged "HOW IT MAY HAVE LOOKED". The method is held back.
+- `cover-v8-1080x1920.png` (TikTok/Reels/Shorts cover) and `youtube-v8-1280x720.jpg` (JPG), from the revision 8 city (no people in the frame, so unchanged for v9): "THEY MAPPED A LOST CITY… NONE OF THEM HAD SET FOOT IN IT / SO HOW?" over a render of the central temple from the reconstruction, tagged "HOW IT MAY HAVE LOOKED". The method is held back.
 
-## Structure and visuals (revision 8, 2:07)
+## Structure and visuals (revision 9, 2:07; no headline box, so the quoted headlines below are no longer on screen)
 
-1. Hook: misty dawn forest under "A lost Maya city / unknown to science"; on the question ("Map a city / you've never seen?") a white outline of a complete stepped pyramid draws itself over the trees. Then the tease ("And where / it was hiding?") over the globe at about 9 seconds.
+1. Hook: the temple with its market, then the whole city from the air fading back to forest (both tagged "HOW IT MAY HAVE LOOKED"); on the question, misty forest where a white outline of a complete stepped pyramid draws itself over the trees. Then the tease over the globe at about 9 seconds.
 2. Survey aircraft at low level; its laser sweeps the canopy and a scanned strip grows behind it.
 3. Through the leaves: the canopy dissolves into a point cloud ("FREE ONLINE").
 4. The real laser scan (the paper's Figure 4 relief, "THE REAL LASER SCAN"), then the city rises from it: "HOW IT MAY HAVE LOOKED".
-5. The city in its day, one structure at a time, now with people (a market in front of the temple, a ballgame, people fetching water, walkers): "TEMPLE PYRAMID", "PLAZAS AND CAUSEWAY", "BALLCOURT", "DAM: A RESERVOIR", "EARLY-STYLE BUILDINGS?".
+5. The city in its day, one structure at a time, with people who each hold one pose (a market in front of the temple, ballplayers crouched ready, people at the reservoir, small groups talking): "TEMPLE PYRAMID", "PLAZAS AND CAUSEWAY", "BALLCOURT", "DAM: A RESERVOIR", "EARLY-STYLE BUILDINGS?".
 6. "VALERIANA"; it dissolves to "TODAY": a flight across the forest with a distance counter running from "CITY CENTRE" to "HIGHWAY" (ending on "within about 3 km"), then "THE HIGHWAY" with cars, a pickup and a bus driving on it, mounds beside the road, farm clearings.
 7. Rise over the forest: "2024: a visit / was planned" with a name plate for INAH, Mexico's heritage institute; glowing outlines of imagined cities light up one by one; the globe turns to "Phnom Kulen / Cambodia" and "Llanos de Mojos / Bolivia" ("Not only / the Maya"); back to the forest for the closing question card; follow card (not voiced).
 
@@ -105,8 +109,8 @@ No engagement bait (E2). Every caption fact is in the script and the fact-check.
 
 ## Needs Saawan
 
-1. **Watch the v8 render** (`maya-city-valeriana-v8.mp4`). Nothing is approved; F1 approval goes on that exact MP4's hash.
-2. **Length:** v4 was 1:27, v7 was 2:15, v8 is 2:07. The additions were all requested, but it is still long for a short. The first 6 seconds are plain misty forest before the outline draws.
+1. **Watch the v9 render** (`maya-city-valeriana-v9.mp4`). Nothing is approved; F1 approval goes on that exact MP4's hash.
+2. **Length:** v4 was 1:27, v7 was 2:15, v8 and v9 are 2:07. The additions were all requested, but it is still long for a short.
 3. **"Never set foot in" and the visit are dated to 2024** on purpose; no later visit was found, but one can't be ruled out.
 4. **Shared code copied from the unmerged Tunguska PR** (follow card).
 5. **Listen for:** "Auld-Thomas" pronunciation, the two added pauses in the structures list, and the closing question's pitch.
