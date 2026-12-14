@@ -2647,7 +2647,9 @@ else:
         """Townspeople at work, after the Calakmul 'painted pyramid' murals (Carrasco Vargas et al. 2009): a small
         market in the main plaza, porters with loads on a forehead strap, walkers on the plazas and the causeway,
         ballplayers, people filling jars at the reservoir, people by the house hearths. MakeHuman bodies posed and
-        dressed by make_people.py (--set maya). grow: (f0, f1) frames over which they rise with the buildings."""
+        dressed by make_people.py (--set maya). With --people still nobody walks, turns or drifts: buyers stand at the
+        stalls, others in twos and threes where the walkers' routes ran, a loaded porter waits at the reservoir, and the
+        ballplayers crouch ready with the ball on the floor between them. grow: (f0, f1) frames over which they rise with the buildings."""
         with bpy.data.libraries.load(str(ASSETS / "maya_people.blend")) as (src, dst):
             dst.objects = list(src.objects)
         P = {o.name: o for o in dst.objects}
@@ -2922,9 +2924,10 @@ else:
         bx, by = px2w(917, 568)
         bz = ground(bx, by)
         players = [("ball0_0", -1.3, 5.0, math.pi - 1.1), ("ball1_0", 1.9, 2.6, math.pi + 0.9), ("ball0_1", 1.2, -6.5, 0.15), ("ball1_1", -1.6, -9.8, -0.2)]
-        for k, (nm, ox, oy, yaw) in enumerate(players):  # a hip strike, a turn, two crouched and ready; a slight sway of weight
-            if STILL and nm != "ball1_0":  # eyes on the ball
-                yaw = face(bx + ox, by + oy, bx - 0.75, by + 3.4)
+        if STILL:  # two against two, all crouched and ready before play, the ball on the floor between them
+            players = [(nm, ox, oy, face(ox, oy, 0.1, -0.8) + tw) for nm, ox, oy, tw in
+                       (("ball0_1", -1.5, 4.4, 0.12), ("ball1_1", 1.7, 3.3, -0.1), ("ball1_1", -1.4, -5.6, 0.1), ("ball0_1", 1.5, -6.6, -0.12))]
+        for k, (nm, ox, oy, yaw) in enumerate(players):  # v8: a hip strike, a turn, two crouched and ready; a slight sway of weight
             o1 = put(nm, bx + ox, by + oy, bz, yaw, cloth=None)
             if STILL:
                 continue
@@ -2937,8 +2940,8 @@ else:
         ball.data.materials.append(prop_mat("rubber", (0.04, 0.035, 0.03), 0.5))
         STRIKE = [(338, (bx + 0.3, by - 5.0, bz + 1.9)), (350, (bx - 0.5, by + 1.5, bz + 1.5)), (358, (bx - 0.95, by + 4.4, bz + 0.95)),
                   (362, (bx - 0.85, by + 4.0, bz + 1.1)), (376, (bx - 0.3, by - 3.0, bz + 2.0)), (392, (bx, by - 8.0, bz + 0.25))]
-        if STILL:  # held in the air, about to meet the striker's hip
-            ball.location = (bx - 0.75, by + 3.4, bz + 1.15)
+        if STILL:
+            ball.location = (bx + 0.1, by - 0.8, bz + 0.13)
             STRIKE = []
         for f in range(1, 1 if STILL else LEN + 1, 3):  # back and forth down the alley, bouncing off hips and the floor
             if STRIKE[0][0] - 3 < f < STRIKE[-1][0] + 3:
