@@ -605,5 +605,11 @@
     "licence": "public-domain",
     "ship": true,
     "note": "Dinosaurs-spring short: a living paddlefish (labelled 'A PADDLEFISH TODAY')."
+  },
+  "public/video/dinosaurs-spring/river-cpp.mp4": {
+    "source": "Rendered for this short by tools/cpp-river/films/river/film.cpp, an adaptation of cpp-motion-guide (Chase AI, MIT, https://github.com/cth9191/cpp-motion-guide). All geometry and shading are generated in code; no third-party pictures.",
+    "licence": "own-work",
+    "ship": true,
+    "note": "Dinosaurs-spring short: the river surge under falling impact beads (3D illustration), 304 frames at 30 fps, no audio."
   }
 }

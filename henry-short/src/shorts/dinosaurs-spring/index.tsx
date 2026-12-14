@@ -7,7 +7,7 @@ import { CAPTION } from "../../fonts";
 import alignment from "../../generated/dinosaurs-spring.alignment.json";
 import { ramp, ease } from "../altar-stone/shots";
 import type { Short } from "../types";
-import { BoneDisc, BurrowScene, CRATER, DayEarth, NestScene, RiverScene, TANIS, YEARS, discPoint, ringFrac, surf, surfV, toScreen, type V3 } from "./three";
+import { BoneDisc, BurrowScene, CRATER, DayEarth, NestScene, TANIS, YEARS, discPoint, ringFrac, surf, surfV, toScreen, type V3 } from "./three";
 
 // The dinosaurs died in spring. The idea (B3) is a detective story told through one fossil site:
 // the asteroid and the open question (what season?), the clue (fish at Tanis, North Dakota, killed
@@ -266,19 +266,17 @@ const Where: React.FC = () => {
 };
 
 // Minutes later: the surge runs up the river under a sky of falling glass beads.
+// The clip is rendered by tools/cpp-river with this shot's frame numbers baked in (its film.cpp): if the
+// voice-over is re-timed, update them there and render it again.
+const RIVER = "video/dinosaurs-spring/river-cpp.mp4";
 const River: React.FC = () => {
-  const f = useCurrentFrame();
-  const { W, H, v, fps } = useP();
-  const t = f / fps;
-  const k = ramp(f, F.minutes - X, F.paddlefish);
-  // the camera hovers low over the water, looking downstream at the surge coming towards it
-  const z0 = 40 - 30 * k;
-  const pos: V3 = [8 + 4 * k, 22 - 6 * k, z0];
-  const look: V3 = [0, 0, z0 + 80];
-  const front = 170 - 120 * inOut(ramp(f, F.surge - 10, F.paddlefish));
+  const { W, H, v } = useP();
   return (
     <>
-      <RiverScene W={W} H={H} t={t} pos={pos} look={look} fov={v ? 62 : 46} front={front + z0 - 40} height={4.5} beads={ramp(f, F.beads - 12, F.rained)} />
+      {/* Cover fit; on the wide frame the crop keeps the horizon and the surge. */}
+      <Sequence from={F.minutes - X} layout="none">
+        <OffthreadVideo src={staticFile(RIVER)} muted style={{ position: "absolute", width: W, height: H, objectFit: "cover", objectPosition: v ? "50% 50%" : "50% 30%" }} />
+      </Sequence>
       <Vignette k={0.35} />
       <HighlightTag from={F.surge + 4} x={W / 2} y={H * (v ? 0.62 : 0.7)} text="A SURGE OF WATER" />
       <HighlightTag from={F.beads + 6} x={W / 2} y={H * (v ? 0.7 : 0.82)} text="GLASS BEADS FALLING" />

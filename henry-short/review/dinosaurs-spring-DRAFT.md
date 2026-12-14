@@ -1,6 +1,6 @@
 # DRAFT — The dinosaur asteroid struck in spring (post Fri 18 Dec 2026)
 
-Status: **draft, not approved, nothing uploaded.** Made on 10-11 Dec 2026 (ET) when Saawan asked to draft the next four calendar posts early. **v2 (14 Dec):** fact-check passes 3 and 4 fixes, white headline boxes removed (Saawan's 11 Dec choice).
+Status: **draft, not approved, nothing uploaded.** Made on 10-11 Dec 2026 (ET) when Saawan asked to draft the next four calendar posts early. **v2 (14 Dec):** fact-check passes 3 and 4 fixes, white headline boxes removed (Saawan's 11 Dec choice). **v3 (14 Dec):** the river shot is now our own C++ render (`tools/cpp-river`, adapted from cpp-motion-guide, MIT), dropped in as a clip with the same labels and timing; script and voice unchanged.
 
 - Script: `script/dinosaurs-spring.txt` (full SOURCES block). Short: `src/shorts/dinosaurs-spring/index.tsx` and `three.tsx`, composition `dinosaurs-spring-Case` (9:16) and `dinosaurs-spring-CaseWide`.
 - Hook (all within 10 s): "The asteroid that ended the age of dinosaurs struck sixty-six million years ago. Scientists think they know what season it was. And that season may help explain who survived." It holds back the season (given at 1:16) and opens on the asteroid coming in over the Gulf of Mexico.
