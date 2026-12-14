@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Easing, Img, OffthreadVideo, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLOR } from "../../brand/tokens";
 import { FollowCard, HeadlineBox, HighlightTag, Leader } from "../../brand/ui";
 import { makeEdit } from "../../edit";
@@ -144,7 +144,7 @@ const CropPhoto: React.FC<{ src: string; L: ReturnType<typeof cropLayout>; box: 
 // Sizes and the points the leaders use were measured on the files in public/img/dinosaurs-spring/.
 // Fig. 1 (1049×1372): a, the 3D scan of paddlefish FAU.DGS.ND.161.4559.T (top 46%); b, its gills
 // (green) with the impact spherules (yellow) (bottom half). A spherule cluster sits at (0.625, 0.767).
-const FIG1 = { src: "img/dinosaurs-spring/during2022-fig1.png", aspect: 1049 / 1372, bead: [0.625, 0.767] as [number, number], skull: [0.42, 0.22] as [number, number] };
+const FIG1 = { src: "img/dinosaurs-spring/during2022-fig1.png", aspect: 1049 / 1372, bead: [0.632, 0.739] as [number, number], skull: [0.42, 0.22] as [number, number] };
 // Fig. 2 (1051×591): thin sections of five fish, outer (last-formed) bone at the top, red arrows on the growth lines.
 const FIG2 = { src: "img/dinosaurs-spring/during2022-fig2.png", aspect: 1051 / 591 };
 // Fig. 3 (1047×514): a, the carbon record (0 mm = the bone's surface at death, top); c, the synchrotron cell-density map.
@@ -153,6 +153,8 @@ const FIG3 = { src: "img/dinosaurs-spring/during2022-fig3.png", aspect: 1047 / 5
 const EXT1 = { src: "img/dinosaurs-spring/during2022-extfig1.jpg", aspect: 1860 / 2518, fossil: [0.796, 0.158] as [number, number] };
 // A living American paddlefish (USFWS, public domain), 2160×1440.
 const LIVE = { src: "img/dinosaurs-spring/paddlefish-usfws.jpg", aspect: 1.5, mouth: [0.44, 0.47] as [number, number] };
+// Saawan, Dec 11: no white headline box (platform captions carry the words).
+const HEADLINES = false;
 const SCAN = "video/dinosaurs-spring/during2022-sv1-gills.mp4"; // Supplementary Video 1 from 0:26: gills (green) and spherules (yellow)
 
 // ---------------------------------------------------------------- shots
@@ -291,11 +293,12 @@ const Gills: React.FC = () => {
   const z = 1.25 + 0.15 * inOut(ramp(f, F.gills - 12 - X, F.feed));
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <OffthreadVideo src={staticFile(SCAN)} muted startFrom={150} playbackRate={1} style={{ position: "absolute", left: 0, top: v ? H * 0.28 : 0, width: W, height: v ? (W * 9) / 16 : H, objectFit: "cover", scale: `${z}` }} />
+      <Sequence from={F.gills - 12 - X} layout="none">
+        <OffthreadVideo src={staticFile(SCAN)} muted startFrom={12 * fps} playbackRate={1} style={{ position: "absolute", left: 0, top: v ? H * 0.28 : 0, width: W, height: v ? (W * 9) / 16 : H, objectFit: "cover", scale: `${z}` }} />
+      </Sequence>
       <Vignette k={0.35} />
-      <HighlightTag from={F.gills + 2} x={W / 2} y={v ? H * 0.28 + (W * 9) / 16 + 90 : H * 0.84} text="GLASS BEADS IN ITS GILLS" />
-      {void fps}
-    </AbsoluteFill>
+      <HighlightTag from={F.gills + 2} x={W / 2} y={v ? H * 0.28 + (W * 9) / 16 + 90 : H * 0.84} text="IMPACT BEADS IN ITS GILLS" />
+          </AbsoluteFill>
   );
 };
 
@@ -327,7 +330,7 @@ const Live: React.FC = () => {
     <>
       <CropPhoto src={LIVE.src} L={L} box={box} filter="contrast(1.08) brightness(1.1) saturate(1.05)" />
       <Tagline text="A PADDLEFISH TODAY" from={F.feed - X} />
-      <Leader from={F.straining} x1={mx} y1={my} x2={mx + W * 0.1} y2={box.t + L.h + 80} label="Mouth open" sub="straining food from the water" />
+      <Leader from={F.straining} x1={mx} y1={my} x2={mx + W * 0.1} y2={box.t + L.h + 80} label="Mouth open" sub="how it strains food" />
     </>
   );
 };
@@ -525,7 +528,7 @@ const Recovery: React.FC = () => {
         PLANT-EATING INSECTS: TIME TO BOUNCE BACK
       </div>
       {row(v ? H * 0.38 : H * 0.38, a, "Patagonia (south)", COLOR.highlight, F.forests + 10)}
-      {row(v ? H * 0.52 : H * 0.6, b, "North America", COLOR.red, F.forests + 20)}
+      {row(v ? H * 0.52 : H * 0.6, b, "Western North America", COLOR.red, F.forests + 20)}
     </AbsoluteFill>
   );
 };
@@ -596,18 +599,22 @@ const Ui: React.FC = () => (
     <Shot a={F.ask - X} b={F.end + 30}><Ask /></Shot>
 
     <FollowCard from={FOLLOW} />
-    <HeadlineBox line1="66 million years ago" line2="What season?" from={0} to={F.clue - X} />
-    <HeadlineBox line1="The clue:" line2="a fossil fish" from={F.clue - X} to={F.dakota - X} />
-    <HeadlineBox line1="Tanis," line2="North Dakota" from={F.dakota - X} to={F.minutes - X} />
-    <HeadlineBox line1="Minutes after" line2="the impact" from={F.minutes - X} to={F.paddlefish - X} />
-    <HeadlineBox line1="Buried alive" line2="beads in the gills" from={F.paddlefish - X} to={F.bones - X} />
-    <HeadlineBox line1="Their bones:" line2="a calendar" from={F.bones - X} to={F.team - X} />
-    <HeadlineBox line1="Six fish" line2="checked" from={F.team - X} to={F.inAll - X} />
-    <HeadlineBox line1="Every one:" line2="just after winter" from={F.inAll - X} to={F.so2 - X} />
-    <HeadlineBox line1="It struck" line2="in spring" from={F.so2 - X} to={F.timing - X} />
-    <HeadlineBox line1="North:" line2="breeding season" from={F.timing - X} to={F.south1 - X} />
-    <HeadlineBox line1="South:" line2="ready for winter" from={F.south1 - X} to={F.forests - X} />
-    <HeadlineBox line1="Patagonia" line2="bounced back faster" from={F.forests - X} to={F.ask - X} />
+    {HEADLINES ? (
+      <>
+      <HeadlineBox line1="66 million years ago" line2="What season?" from={0} to={F.clue - X} />
+      <HeadlineBox line1="The clue:" line2="a fossil fish" from={F.clue - X} to={F.dakota - X} />
+      <HeadlineBox line1="Tanis," line2="North Dakota" from={F.dakota - X} to={F.minutes - X} />
+      <HeadlineBox line1="Minutes after" line2="the impact" from={F.minutes - X} to={F.paddlefish - X} />
+      <HeadlineBox line1="Buried alive" line2="beads in the gills" from={F.paddlefish - X} to={F.bones - X} />
+      <HeadlineBox line1="Their bones:" line2="a calendar" from={F.bones - X} to={F.team - X} />
+      <HeadlineBox line1="Six fish" line2="checked" from={F.team - X} to={F.inAll - X} />
+      <HeadlineBox line1="Every one:" line2="just after winter" from={F.inAll - X} to={F.so2 - X} />
+      <HeadlineBox line1="Their verdict:" line2="spring" from={F.so2 - X} to={F.timing - X} />
+      <HeadlineBox line1="North:" line2="breeding season" from={F.timing - X} to={F.south1 - X} />
+      <HeadlineBox line1="South:" line2="ready for winter" from={F.south1 - X} to={F.forests - X} />
+      <HeadlineBox line1="Patagonia" line2="bounced back faster" from={F.forests - X} to={F.ask - X} />
+      </>
+    ) : null}
   </AbsoluteFill>
 );
 

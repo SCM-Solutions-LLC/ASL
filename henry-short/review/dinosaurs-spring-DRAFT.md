@@ -1,11 +1,11 @@
 # DRAFT — The dinosaur asteroid struck in spring (post Fri 18 Dec 2026)
 
-Status: **draft, not approved, nothing uploaded.** Made on 10-11 Dec 2026 (ET) when Saawan asked to draft the next four calendar posts early.
+Status: **draft, not approved, nothing uploaded.** Made on 10-11 Dec 2026 (ET) when Saawan asked to draft the next four calendar posts early. **v2 (14 Dec):** fact-check passes 3 and 4 fixes, white headline boxes removed (Saawan's 11 Dec choice).
 
 - Script: `script/dinosaurs-spring.txt` (full SOURCES block). Short: `src/shorts/dinosaurs-spring/index.tsx` and `three.tsx`, composition `dinosaurs-spring-Case` (9:16) and `dinosaurs-spring-CaseWide`.
-- Hook (all within 10 s): "The asteroid that ended the age of dinosaurs struck sixty-six million years ago. Scientists think they know what season it was. And that season may help explain who survived." It holds back the season (given at 1:14) and opens on the asteroid coming in over the Gulf of Mexico.
+- Hook (all within 10 s): "The asteroid that ended the age of dinosaurs struck sixty-six million years ago. Scientists think they know what season it was. And that season may help explain who survived." It holds back the season (given at 1:16) and opens on the asteroid coming in over the Gulf of Mexico.
 - Ending: "So if the asteroid had struck in winter, would different animals have survived?" then the unvoiced follow card.
-- Length: 117 s (VO 113 s). Voice: Qwen3-TTS channel narrator cloned from `public/vo/voice/huhnestly-narrator.wav`, `--tempo 1.0`. Three sentences were re-made alone after fact-check pass 1 and spliced in at natural speed (no time-stretch); a machine transcript of each matched the script.
+- Length: about 1:58 (VO 115 s). Voice: Qwen3-TTS channel narrator cloned from `public/vo/voice/huhnestly-narrator.wav`, `--tempo 1.0`. Three sentences were re-made alone after fact-check pass 1 and spliced in at natural speed (no time-stretch); a machine transcript of each matched the script.
 - Story: one paper, During et al. 2022 (Nature, CC BY 4.0). Fish at the Tanis site in North Dakota died within the hour of the impact with impact beads in their gills; their bone growth bands and one jawbone's carbon record show they died just after winter. So the impact came in northern spring and southern autumn, which the authors suggest may explain some of who survived.
 - Real pictures: the paper's own scans and thin sections (Figs 1-3, Extended Data Fig. 1, Supplementary Video 1 of beads in a paddlefish's gill rakers), a USFWS photo of a living paddlefish, NASA Blue Marble for the globe. Drawn 3D: the impact, the river surge with falling beads, a bone disc showing yearly bands, a nest of eggs, a burrow cutaway.
 
@@ -15,11 +15,15 @@ Pass 1 (fresh agent): 50 of 58 confirmed. Fixed: "studied six ... and scanned so
 
 Pass 2 (fresh agent): 57 of 62 confirmed, 0 to fix, 5 unverified. All five rest on DePalma 2019 (the ~3,000 km distance, spoken and on screen, and "glass" in one spoken line and two tags). The cloud cannot open pnas.org or PMC, and the checker would not count the Mac's verbatim copy. A third pass with Firecrawl (credits reset 1 PM ET today) is scheduled to open PMC directly. Until it passes, `npm run publishable` fails on this short.
 
+Pass 3 (14 Dec, approved by Saawan): the distance and "glass" now pass from the PMC copy. Fixed: "particle accelerator" cut (unverified), "North America" made "western North America" (spoken and chart bar), spring worded as the team's conclusion ("So, the team concluded, the asteroid struck in spring"), gill-scan tag "IMPACT BEADS IN ITS GILLS", the gill clip now plays from its 0:12 so beads show inside the gills, the "Caught in the gills" pointer moved onto the beads, "Mouth open / how it strains food". Three sentences re-made alone and spliced at natural speed; machine transcripts matched.
+
+Pass 4 (fresh agent): 32 of 32 confirmed after one fix: title and thumbnail "Fossil Fish Know" became "Fossil Fish Hold a Clue" (the old wording stated the season as settled). Gate passes.
+
 ## Thumbnail / cover (asks, does not answer)
 
-- 9:16 cover: `dinosaurs-spring-cover-1080x1920.png`: the asteroid seconds before impact, "66 MILLION YEARS AGO / IT HIT IN", yellow "WHICH SEASON?", "FOSSIL FISH KNOW", small "TODAY'S COASTLINES".
-- YouTube 16:9: `dinosaurs-spring-youtube-1280x720.jpg`.
-- YouTube subtitles: `dinosaurs-spring-v1.srt`.
+- 9:16 cover: `dinosaurs-spring-cover-v2-1080x1920.png`: the asteroid seconds before impact, "66 MILLION YEARS AGO / IT HIT IN", yellow "WHICH SEASON?", "FOSSIL FISH HOLD A CLUE", small "TODAY'S COASTLINES".
+- YouTube 16:9: `dinosaurs-spring-youtube-v2-1280x720.jpg`.
+- YouTube subtitles: `dinosaurs-spring-v2.srt`.
 
 ## Captions, ready to paste
 
@@ -33,7 +37,7 @@ If the asteroid had struck in winter, would different animals have survived?
 #dinosaurs #asteroid #fossils #science #paleontology #huhnestly
 
 ### YouTube Shorts
-Title: **The Dinosaur Asteroid Hit in Which Season? Fossil Fish Know**
+Title: **The Dinosaur Asteroid Hit in Which Season? Fossil Fish Hold a Clue**
 
 Description:
 Fish at the Tanis fossil site in North Dakota died within an hour of the Chicxulub impact, with impact beads still caught in their gills. Their bones kept a yearly growth record, and it shows when in the year they died.
@@ -69,5 +73,5 @@ Sources: During et al. 2022 (Nature, CC BY 4.0); DePalma et al. 2019 (PNAS); Don
 1. **The 3D scenes are code-built, not Blender.** The nest, burrow and river read better than earlier drafts (real leaf cards, a proper cutaway) but are not Blender quality. If you want them polished, the Mac can redo those three in Blender (about 3-4 hours of renders, best overnight).
 2. **One team, one site.** The spring finding comes from one paper; the script says "Scientists think" and marks the survival link as the authors' suggestion. Tanis and its first describer (DePalma) have been the subject of public disputes; During et al. is an independent team, which is why the video leans on their work.
 3. **Fact-check pass 3** (see above) is pending on the DePalma source.
-4. **Length 117 s**, longer than most shorts. The easiest cut is the chemistry line ("Chemistry in one jawbone agreed...", about 5 s).
+4. **Length about 1:58**, longer than most shorts. The easiest cut is the chemistry line ("Chemistry in one jawbone agreed...", about 5 s).
 5. The 16:9 cut builds but was not reviewed frame by frame.

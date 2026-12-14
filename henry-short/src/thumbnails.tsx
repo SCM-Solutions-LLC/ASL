@@ -426,7 +426,7 @@ const DinosaursSpringCover: React.FC = () => (
     <div style={{ ...word(124), top: 380, whiteSpace: "nowrap" }}>IT HIT IN</div>
     <div style={{ position: "absolute", left: 0, right: 0, top: 1380, display: "flex", flexDirection: "column", alignItems: "center", gap: 28 }}>
       <div style={{ background: "#f9d23c", color: "#121212", fontFamily: CAPTION, fontWeight: 900, fontSize: 100, padding: "6px 34px", lineHeight: 1.05, whiteSpace: "nowrap" }}>WHICH SEASON?</div>
-      <div style={{ ...word(56, "#fff"), position: "relative" }}>FOSSIL FISH KNOW</div>
+      <div style={{ ...word(56, "#fff"), position: "relative" }}>FOSSIL FISH HOLD A CLUE</div>
     </div>
     <div style={{ ...smallTag, right: 40, top: 530 }}>TODAY&apos;S COASTLINES</div>
   </AbsoluteFill>
@@ -439,7 +439,7 @@ const DinosaursSpringYouTube: React.FC = () => (
       <div style={{ fontSize: 38, color: "#fff3d6", letterSpacing: "0.06em" }}>66 MILLION YEARS AGO</div>
       <div style={{ fontSize: 84, marginTop: 14 }}>IT HIT IN</div>
       <div style={{ display: "inline-block", marginTop: 18, background: "#f9d23c", color: "#121212", textShadow: "none", fontSize: 70, padding: "4px 18px", whiteSpace: "nowrap" }}>WHICH SEASON?</div>
-      <div style={{ fontSize: 40, marginTop: 22 }}>FOSSIL FISH KNOW</div>
+      <div style={{ fontSize: 40, marginTop: 22 }}>FOSSIL FISH HOLD A CLUE</div>
     </div>
     <div style={{ ...smallTag, fontSize: 18, left: 24, bottom: 18 }}>TODAY&apos;S COASTLINES</div>
   </AbsoluteFill>

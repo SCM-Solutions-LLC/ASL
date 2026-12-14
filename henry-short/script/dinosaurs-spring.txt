@@ -7,14 +7,14 @@ Paddlefish and sturgeon were buried alive, with those beads caught in their gill
 Paddlefish feed by straining water through their gills. So the beads show these fish were still alive, and feeding, as it all came down.
 Their bones held another clue: a calendar.
 Like tree rings, these bones grow a thick band each year when food is plentiful, then pause and leave a thin line over the winter.
-The team studied six of these fish under the microscope, and scanned some with X-rays from a particle accelerator in France.
+The team studied six of these fish under the microscope, and scanned some with X-rays in France.
 In all six, a winter line had just formed, and the new band after it was still thin.
 Chemistry in one jawbone agreed: that year's feeding season hadn't peaked yet.
-So the asteroid struck in spring. That's spring in the north. South of the equator, it was autumn.
+So, the team concluded, the asteroid struck in spring. That's spring in the north. South of the equator, it was autumn.
 And that timing may have mattered.
 Spring is when many animals breed, and the scientists argue that most dinosaurs, with their slow-hatching eggs, were especially vulnerable.
 In the south, they suggest, some mammals may already have been tucked into burrows for the winter.
-And in Patagonia, one study found, plant-eating insects bounced back in about four million years. In North America, it took nine.
+And in Patagonia, one study found, plant-eating insects bounced back in about four million years. In western North America, it took about nine.
 So if the asteroid had struck in winter, would different animals have survived?
 ---
 SOURCES (for approval — every claim in the script, with the number behind it)
@@ -67,9 +67,9 @@ Sources, read on 2026-12-11 (UTC) by direct fetch (curl) unless marked otherwise
    is spoken. "Surge of water" = seiche (DP19 title: "onshore surge deposit"). "Tiny beads of glass,
    made from melted rock" = impact spherules. DP19 (verbatim, kit_src/dinosaurs-spring/
    quotes-depalma2019-glass.txt): "the arrival of impact-melt spherules from the ejecta curtain";
-   "ejecta-curtain material ... seen as the glassy or altered-glass spherules at Tanis"; spherules
-   in the fishes' gills are "preserved as unaltered glassy spherules embedded in amber" and "Those
-   spherules are completely unaltered impact glass". (Most have since turned to clay, DP19, which
+   "ejecta-curtain material ... seen as the glassy or altered-glass spherules at Tanis"; and of the
+   rare beads sealed in amber, "Those spherules are completely unaltered impact glass". (The amber
+   quotes describe beads in amber, not the beads in the gills.) (Most have since turned to clay, DP19, which
    is why the script says what they were when they fell.)
 
 6. "Paddlefish and sturgeon were buried alive, with those beads caught in their gills."
@@ -97,13 +97,13 @@ Sources, read on 2026-12-11 (UTC) by direct fetch (curl) unless marked otherwise
    during ... winter". The tree-ring comparison is ours (D22 itself cites Cretaceous tree rings for
    the four seasons); the annulus (slow band) is folded into "pause".
 
-10. "The team studied six of these fish under the microscope, and scanned some with X-rays from a
-    particle accelerator in France."
+10. "The team studied six of these fish under the microscope, and scanned some with X-rays in
+    France."
     D22: "three paddlefish dentaries and three sturgeon pectoral fin spines that were excavated at
     the Tanis site in 2017"; "We prepared dermal bone slices of six acipenseriform specimens as
     microscopic slides"; 3D volumes "produced with propagation phase-contrast synchrotron radiation
-    micro-computed tomography ... of the European Synchrotron Radiation Facility, France". A
-    synchrotron is a particle accelerator (electrons) that produces X-rays. All six were sliced for
+    micro-computed tomography ... of the European Synchrotron Radiation Facility, France". "From
+    a particle accelerator" was cut in fact-check pass 3 (no A2 source reachable for it). All six were sliced for
     the microscope; only some were synchrotron-scanned (D22 Methods), hence "scanned some"
     (fact-check pass 1, #35).
 
@@ -118,9 +118,10 @@ Sources, read on 2026-12-11 (UTC) by direct fetch (curl) unless marked otherwise
     that peak annual growth rate was not yet attained and the feeding season had thus not yet
     climaxed - corroborating a boreal spring death." The sample is a paddlefish dentary (jawbone).
 
-13. "So the asteroid struck in spring. That's spring in the north. South of the equator, it was autumn."
+13. "So, the team concluded, the asteroid struck in spring. That's spring in the north. South of the equator, it was autumn."
     D22 title and conclusion: "Seasonal timing of the Chicxulub impact in boreal spring and austral
-    autumn". Boreal = Northern Hemisphere, austral = Southern.
+    autumn". Boreal = Northern Hemisphere, austral = Southern. Worded as the team's conclusion (one
+    team, one site; fact-check pass 3), as the hook's "Scientists think" already does.
 
 14. "And that timing may have mattered."
     D22 "We postulate ... a major influence on selective biotic survival" (item 2).
@@ -140,11 +141,12 @@ Sources, read on 2026-12-11 (UTC) by direct fetch (curl) unless marked otherwise
     (#53): D22 does not say it.
 
 17. "And in Patagonia, one study found, plant-eating insects bounced back in about four
-    million years. In North America, it took nine."
+    million years. In western North America, it took about nine."
     DN16 abstract: Patagonia (Chubut, Argentina, palaeolatitude about 50 S), insect-feeding damage on
     3,646 fossil leaves: "recovery to pre-extinction levels occurred within approximately 4 Myr
-    compared with approximately 9 Myr in WINA [western interior North America]". "Plant-eating
-    insects" = insect herbivores measured by leaf damage; "Patagonia" = the study's region (Chubut;
+    compared with approximately 9 Myr in WINA [western interior North America]". "Western North
+    America" = WINA, the study's only North American record (fact-check pass 3); "about nine" =
+    "approximately 9 Myr". "Plant-eating insects" = insect herbivores measured by leaf damage; "Patagonia" = the study's region (Chubut;
     "southern forests" was dropped in fact-check pass 1, #56, as wider than one region). D22 cites this as "Southern Hemisphere ecosystems ... appear to have recovered up to
     twice as fast". The link to the season is D22's suggestion, which item 14 marks with "may".
 
@@ -153,18 +155,21 @@ Sources, read on 2026-12-11 (UTC) by direct fetch (curl) unless marked otherwise
     engagement bait (E2).
 
 On screen only (A6). Everything shown that is not spoken, and what it rests on:
-- Headline boxes: "66 million years ago / What season?" (item 1); "The clue: / a fossil fish"
+- Headline boxes: none on screen (switched off, HEADLINES = false, Saawan Dec 11). Kept in the
+  code, if switched back on: "66 million years ago / What season?" (item 1); "The clue: / a fossil fish"
   (item 3); "Tanis, / North Dakota" (item 4); "Minutes after / the impact" (item 5); "Buried alive /
   beads in the gills" (item 6); "Their bones: / a calendar" (item 8); "Six fish / checked" (item 10,
-  D22: "six acipenseriform specimens"); "Every one: / just after winter" (item 11); "It struck /
-  in spring" (item 13); "North: / breeding season" (item 15); "South: / ready for winter" (item 16,
+  D22: "six acipenseriform specimens"); "Every one: / just after winter" (item 11); "Their verdict: /
+  spring" (item 13); "North: / breeding season" (item 15); "South: / ready for winter" (item 16,
   shown with the "THEIR SUGGESTION" tag); "Patagonia / bounced back faster" (item 17, DN16).
 - Tags: "TODAY'S COASTLINES" / "TODAY'S MAP" on every globe shot: the Earth texture is NASA Blue
   Marble (2004), and the continents sat differently 66 million years ago. "WHAT TIME OF YEAR?";
   "A SURGE OF WATER" and "GLASS BEADS FALLING" over the river scene (item 5);
   "A FOSSIL FISH, SCANNED" (D22 Fig. 1a, a CT/synchrotron rendering of a Tanis paddlefish);
-  "ABOUT 3,000 KM" (item 4); "GLASS BEADS IN ITS GILLS" (D22 Supplementary Video 1, trimmed from
-  0:26); "A PADDLEFISH TODAY" (USFWS photo of a living American paddlefish, item 7);
+  "ABOUT 3,000 KM" (item 4); "IMPACT BEADS IN ITS GILLS" (D22 Supplementary Video 1, trimmed from
+  0:26 of the original, played from 0:12 of the trimmed clip, where gills and beads both show;
+  D22: "impact spherules trapped in its gill rakers"; "impact" not "glass" because most Tanis
+  spherules have since turned to clay, DP19); "A PADDLEFISH TODAY" (USFWS photo of a living American paddlefish, item 7);
   "UNDER THE MICROSCOPE" (D22 Fig. 2 thin sections); "X-RAY SCAN, FRANCE" (D22 Fig. 3c,
   synchrotron at the European Synchrotron Radiation Facility, item 10); "FEEDING NOT YET PEAKED" (D22 Fig. 3a carbon isotope series,
   item 12); "SLOW-HATCHING EGGS"; "THEIR SUGGESTION" (item 16 is D22's hypothesis); closing card
@@ -172,13 +177,14 @@ On screen only (A6). Everything shown that is not spoken, and what it rests on:
 - Leaders: "Tanis / North Dakota" and "The crater / Yucatán, Mexico" on the globe (Chicxulub
   crater, Yucatán Peninsula: D22 "Chicxulub asteroid impact"; DP19 "Chicxulub") (CRATER 21.3 N 89.5 W; TANIS placed at 46 N
   103.5 W, south-western North Dakota, as an approximate marker: the exact site is not published);
-  "Fish fossils / in the Tanis rock" (D22 Extended Data Fig. 1); "Mouth open / straining food
-  from the water" on the living paddlefish (item 7: filter feeders); "Caught in the gills / not swallowed: still feeding"
+  "Fish fossils / in the Tanis rock" (D22 Extended Data Fig. 1); "Mouth open / how it strains
+  food" on the living paddlefish (item 7: filter feeders; the photo shows an open mouth, the
+  label names the feeding method, not what this fish is doing); "Caught in the gills / not swallowed: still feeding"
   (D22 Fig. 1b, spherules in the gill rakers; D22: "present exclusively in its gill rakers ...
   had not yet proceeded into the oral cavity", item 7); "Thick band" / "Thin line" on the drawn bone (item 9); "Last winter line" /
   "New band only just started" (item 11); "Its last growth" on Fig. 3a (the final points of the
   isotope series, item 12).
-- Bars: "~4 million yrs" Patagonia (south) vs "~9 million yrs" North America (DN16 abstract, item
+- Bars: "~4 million yrs" Patagonia (south) vs "~9 million yrs" Western North America (DN16 abstract, item
   17), bar lengths in that 4:9 ratio.
 - Drawn 3D scenes (illustrations; disclosed in the description, no on-screen label per Saawan,
   Dec 7): the globe with the asteroid strike and debris (the crater site is correct; the strike

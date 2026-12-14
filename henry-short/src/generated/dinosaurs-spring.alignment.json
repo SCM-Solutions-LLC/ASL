@@ -1,8 +1,8 @@
 {
- "generated_by": "tools/tts.py --engine qwen3 --seed 0 --tempo 1.0 (sentences 10, 16, 17 re-synthesised alone with the same seed and spliced in, 2026-12-11)",
+ "generated_by": "tools/tts.py --engine qwen3 --seed 0 --tempo 1.0 (sentences changed after fact-checks re-synthesised alone with the same seed and spliced in at natural speed, 2026-12-11 and 2026-12-14)",
  "script": "script/dinosaurs-spring.txt",
  "audio": "public/vo/dinosaurs-spring.wav",
- "sha256": "f926edbc5a0129d8d75abaa7043997de8597c4ab9d601c90d2240173e198a33c",
+ "sha256": "f94f0d2c42e0c561611434a25bdd741d4633dfe6d76f827a91de5abc19d99ef2",
  "words": [
   {
    "text": "The",
@@ -772,727 +772,732 @@
   {
    "text": "team",
    "start": 55.248,
-   "end": 55.563
+   "end": 55.564
   },
   {
    "text": "studied",
-   "start": 55.563,
-   "end": 55.962
+   "start": 55.564,
+   "end": 55.963
   },
   {
    "text": "six",
-   "start": 55.962,
-   "end": 56.25
+   "start": 55.963,
+   "end": 56.251
   },
   {
    "text": "of",
-   "start": 56.25,
-   "end": 56.51
+   "start": 56.251,
+   "end": 56.512
   },
   {
    "text": "these",
-   "start": 56.51,
-   "end": 56.854
+   "start": 56.512,
+   "end": 56.855
   },
   {
    "text": "fish",
-   "start": 56.854,
-   "end": 57.169
+   "start": 56.855,
+   "end": 57.171
   },
   {
    "text": "under",
-   "start": 57.169,
-   "end": 57.513
+   "start": 57.171,
+   "end": 57.515
   },
   {
    "text": "the",
-   "start": 57.513,
-   "end": 57.8
+   "start": 57.515,
+   "end": 57.803
   },
   {
    "text": "microscope,",
-   "start": 57.8,
-   "end": 58.28
+   "start": 57.803,
+   "end": 58.283
   },
   {
    "text": "and",
-   "start": 58.28,
-   "end": 58.568
+   "start": 58.283,
+   "end": 58.571
   },
   {
    "text": "scanned",
-   "start": 58.568,
-   "end": 58.967
+   "start": 58.571,
+   "end": 58.971
   },
   {
    "text": "some",
-   "start": 58.967,
-   "end": 59.283
+   "start": 58.971,
+   "end": 59.287
   },
   {
    "text": "with",
-   "start": 59.283,
-   "end": 59.598
+   "start": 59.287,
+   "end": 59.603
   },
   {
    "text": "X-rays",
-   "start": 59.598,
-   "end": 59.942
-  },
-  {
-   "text": "from",
-   "start": 59.942,
-   "end": 60.257
-  },
-  {
-   "text": "a",
-   "start": 60.257,
-   "end": 60.489
-  },
-  {
-   "text": "particle",
-   "start": 60.489,
-   "end": 60.916
-  },
-  {
-   "text": "accelerator",
-   "start": 60.916,
-   "end": 61.396
+   "start": 59.603,
+   "end": 59.947
   },
   {
    "text": "in",
-   "start": 61.396,
-   "end": 61.656
+   "start": 59.947,
+   "end": 60.207
   },
   {
    "text": "France.",
-   "start": 61.656,
-   "end": 62.027
+   "start": 60.207,
+   "end": 60.578
   },
   {
    "text": "In",
-   "start": 62.24,
-   "end": 62.482
+   "start": 60.8,
+   "end": 61.042
   },
   {
    "text": "all",
-   "start": 62.482,
-   "end": 62.749
+   "start": 61.042,
+   "end": 61.309
   },
   {
    "text": "six,",
-   "start": 62.749,
-   "end": 63.017
+   "start": 61.309,
+   "end": 61.577
   },
   {
    "text": "a",
-   "start": 63.017,
-   "end": 63.233
+   "start": 61.577,
+   "end": 61.793
   },
   {
    "text": "winter",
-   "start": 63.233,
-   "end": 63.578
+   "start": 61.793,
+   "end": 62.138
   },
   {
    "text": "line",
-   "start": 63.578,
-   "end": 63.871
+   "start": 62.138,
+   "end": 62.431
   },
   {
    "text": "had",
-   "start": 63.871,
-   "end": 64.139
+   "start": 62.431,
+   "end": 62.699
   },
   {
    "text": "just",
-   "start": 64.139,
-   "end": 64.432
+   "start": 62.699,
+   "end": 62.992
   },
   {
    "text": "formed,",
-   "start": 64.432,
-   "end": 64.777
+   "start": 62.992,
+   "end": 63.337
   },
   {
    "text": "and",
-   "start": 64.777,
-   "end": 65.045
+   "start": 63.337,
+   "end": 63.605
   },
   {
    "text": "the",
-   "start": 65.045,
-   "end": 65.312
+   "start": 63.605,
+   "end": 63.872
   },
   {
    "text": "new",
-   "start": 65.312,
-   "end": 65.58
+   "start": 63.872,
+   "end": 64.14
   },
   {
    "text": "band",
-   "start": 65.58,
-   "end": 65.873
+   "start": 64.14,
+   "end": 64.433
   },
   {
    "text": "after",
-   "start": 65.873,
-   "end": 66.193
+   "start": 64.433,
+   "end": 64.753
   },
   {
    "text": "it",
-   "start": 66.193,
-   "end": 66.434
+   "start": 64.753,
+   "end": 64.994
   },
   {
    "text": "was",
-   "start": 66.434,
-   "end": 66.702
+   "start": 64.994,
+   "end": 65.262
   },
   {
    "text": "still",
-   "start": 66.702,
-   "end": 67.021
+   "start": 65.262,
+   "end": 65.581
   },
   {
    "text": "thin.",
-   "start": 67.021,
-   "end": 67.315
+   "start": 65.581,
+   "end": 65.875
   },
   {
    "text": "Chemistry",
-   "start": 67.84,
-   "end": 68.371
+   "start": 66.4,
+   "end": 66.931
   },
   {
    "text": "in",
-   "start": 68.371,
-   "end": 68.674
+   "start": 66.931,
+   "end": 67.234
   },
   {
    "text": "one",
-   "start": 68.674,
-   "end": 69.01
+   "start": 67.234,
+   "end": 67.57
   },
   {
    "text": "jawbone",
-   "start": 69.01,
-   "end": 69.476
+   "start": 67.57,
+   "end": 68.036
   },
   {
    "text": "agreed:",
-   "start": 69.476,
-   "end": 69.91
+   "start": 68.036,
+   "end": 68.47
   },
   {
    "text": "that",
-   "start": 69.91,
-   "end": 70.278
+   "start": 68.47,
+   "end": 68.838
   },
   {
    "text": "year's",
-   "start": 70.278,
-   "end": 70.712
+   "start": 68.838,
+   "end": 69.272
   },
   {
    "text": "feeding",
-   "start": 70.712,
-   "end": 71.178
+   "start": 69.272,
+   "end": 69.738
   },
   {
    "text": "season",
-   "start": 71.178,
-   "end": 71.611
+   "start": 69.738,
+   "end": 70.171
   },
   {
    "text": "hadn't",
-   "start": 71.611,
-   "end": 72.045
+   "start": 70.171,
+   "end": 70.605
   },
   {
    "text": "peaked",
-   "start": 72.045,
-   "end": 72.478
+   "start": 70.605,
+   "end": 71.038
   },
   {
    "text": "yet.",
-   "start": 72.478,
-   "end": 72.814
+   "start": 71.038,
+   "end": 71.374
   },
   {
-   "text": "So",
-   "start": 73.04,
-   "end": 73.377
+   "text": "So,",
+   "start": 71.6,
+   "end": 72.004
   },
   {
    "text": "the",
-   "start": 73.377,
-   "end": 73.75
+   "start": 72.004,
+   "end": 72.452
+  },
+  {
+   "text": "team",
+   "start": 72.452,
+   "end": 72.943
+  },
+  {
+   "text": "concluded,",
+   "start": 72.943,
+   "end": 73.65
+  },
+  {
+   "text": "the",
+   "start": 73.65,
+   "end": 74.098
   },
   {
    "text": "asteroid",
-   "start": 73.75,
-   "end": 74.304
+   "start": 74.098,
+   "end": 74.762
   },
   {
    "text": "struck",
-   "start": 74.304,
-   "end": 74.785
+   "start": 74.762,
+   "end": 75.34
   },
   {
    "text": "in",
-   "start": 74.785,
-   "end": 75.122
+   "start": 75.34,
+   "end": 75.744
   },
   {
    "text": "spring.",
-   "start": 75.122,
-   "end": 75.604
+   "start": 75.744,
+   "end": 76.322
   },
   {
    "text": "That's",
-   "start": 75.84,
-   "end": 76.119
+   "start": 76.56,
+   "end": 76.839
   },
   {
    "text": "spring",
-   "start": 76.119,
-   "end": 76.399
+   "start": 76.839,
+   "end": 77.119
   },
   {
    "text": "in",
-   "start": 76.399,
-   "end": 76.594
+   "start": 77.119,
+   "end": 77.314
   },
   {
    "text": "the",
-   "start": 76.594,
-   "end": 76.811
+   "start": 77.314,
+   "end": 77.531
   },
   {
    "text": "north.",
-   "start": 76.811,
-   "end": 77.069
+   "start": 77.531,
+   "end": 77.789
   },
   {
    "text": "South",
-   "start": 77.28,
-   "end": 77.786
+   "start": 78.0,
+   "end": 78.506
   },
   {
    "text": "of",
-   "start": 77.786,
-   "end": 78.169
+   "start": 78.506,
+   "end": 78.889
   },
   {
    "text": "the",
-   "start": 78.169,
-   "end": 78.592
+   "start": 78.889,
+   "end": 79.312
   },
   {
    "text": "equator,",
-   "start": 78.592,
-   "end": 79.18
+   "start": 79.312,
+   "end": 79.9
   },
   {
    "text": "it",
-   "start": 79.18,
-   "end": 79.563
+   "start": 79.9,
+   "end": 80.283
   },
   {
    "text": "was",
-   "start": 79.563,
-   "end": 79.987
+   "start": 80.283,
+   "end": 80.707
   },
   {
    "text": "autumn.",
-   "start": 79.987,
-   "end": 80.534
+   "start": 80.707,
+   "end": 81.254
   },
   {
    "text": "And",
-   "start": 81.04,
-   "end": 81.332
+   "start": 81.76,
+   "end": 82.052
   },
   {
    "text": "that",
-   "start": 81.332,
-   "end": 81.652
+   "start": 82.052,
+   "end": 82.372
   },
   {
    "text": "timing",
-   "start": 81.652,
-   "end": 82.029
+   "start": 82.372,
+   "end": 82.749
   },
   {
    "text": "may",
-   "start": 82.029,
-   "end": 82.321
+   "start": 82.749,
+   "end": 83.041
   },
   {
    "text": "have",
-   "start": 82.321,
-   "end": 82.642
+   "start": 83.041,
+   "end": 83.362
   },
   {
    "text": "mattered.",
-   "start": 82.642,
-   "end": 83.075
+   "start": 83.362,
+   "end": 83.795
   },
   {
    "text": "Spring",
-   "start": 83.44,
-   "end": 83.857
+   "start": 84.16,
+   "end": 84.577
   },
   {
    "text": "is",
-   "start": 83.857,
-   "end": 84.149
+   "start": 84.577,
+   "end": 84.869
   },
   {
    "text": "when",
-   "start": 84.149,
-   "end": 84.504
+   "start": 84.869,
+   "end": 85.224
   },
   {
    "text": "many",
-   "start": 84.504,
-   "end": 84.858
+   "start": 85.224,
+   "end": 85.578
   },
   {
    "text": "animals",
-   "start": 84.858,
-   "end": 85.306
+   "start": 85.578,
+   "end": 86.026
   },
   {
    "text": "breed,",
-   "start": 85.306,
-   "end": 85.692
+   "start": 86.026,
+   "end": 86.412
   },
   {
    "text": "and",
-   "start": 85.692,
-   "end": 86.016
+   "start": 86.412,
+   "end": 86.736
   },
   {
    "text": "the",
-   "start": 86.016,
-   "end": 86.339
+   "start": 86.736,
+   "end": 87.059
   },
   {
    "text": "scientists",
-   "start": 86.339,
-   "end": 86.878
+   "start": 87.059,
+   "end": 87.598
   },
   {
    "text": "argue",
-   "start": 86.878,
-   "end": 87.264
+   "start": 87.598,
+   "end": 87.984
   },
   {
    "text": "that",
-   "start": 87.264,
-   "end": 87.618
+   "start": 87.984,
+   "end": 88.338
   },
   {
    "text": "most",
-   "start": 87.618,
-   "end": 87.973
+   "start": 88.338,
+   "end": 88.693
   },
   {
    "text": "dinosaurs,",
-   "start": 87.973,
-   "end": 88.484
+   "start": 88.693,
+   "end": 89.204
   },
   {
    "text": "with",
-   "start": 88.484,
-   "end": 88.838
+   "start": 89.204,
+   "end": 89.558
   },
   {
    "text": "their",
-   "start": 88.838,
-   "end": 89.224
+   "start": 89.558,
+   "end": 89.944
   },
   {
    "text": "slow-hatching",
-   "start": 89.224,
-   "end": 89.763
+   "start": 89.944,
+   "end": 90.483
   },
   {
    "text": "eggs,",
-   "start": 89.763,
-   "end": 90.117
+   "start": 90.483,
+   "end": 90.837
   },
   {
    "text": "were",
-   "start": 90.117,
-   "end": 90.472
+   "start": 90.837,
+   "end": 91.192
   },
   {
    "text": "especially",
-   "start": 90.472,
-   "end": 91.011
+   "start": 91.192,
+   "end": 91.731
   },
   {
    "text": "vulnerable.",
-   "start": 91.011,
-   "end": 91.55
+   "start": 91.731,
+   "end": 92.27
   },
   {
    "text": "In",
-   "start": 92.32,
-   "end": 92.577
+   "start": 93.04,
+   "end": 93.297
   },
   {
    "text": "the",
-   "start": 92.577,
-   "end": 92.862
+   "start": 93.297,
+   "end": 93.582
   },
   {
    "text": "south,",
-   "start": 92.862,
-   "end": 93.202
+   "start": 93.582,
+   "end": 93.922
   },
   {
    "text": "they",
-   "start": 93.202,
-   "end": 93.514
+   "start": 93.922,
+   "end": 94.234
   },
   {
    "text": "suggest,",
-   "start": 93.514,
-   "end": 93.91
+   "start": 94.234,
+   "end": 94.63
   },
   {
    "text": "some",
-   "start": 93.91,
-   "end": 94.222
+   "start": 94.63,
+   "end": 94.942
   },
   {
    "text": "mammals",
-   "start": 94.222,
-   "end": 94.617
+   "start": 94.942,
+   "end": 95.337
   },
   {
    "text": "may",
-   "start": 94.617,
-   "end": 94.902
+   "start": 95.337,
+   "end": 95.622
   },
   {
    "text": "already",
-   "start": 94.902,
-   "end": 95.297
+   "start": 95.622,
+   "end": 96.017
   },
   {
    "text": "have",
-   "start": 95.297,
-   "end": 95.609
+   "start": 96.017,
+   "end": 96.329
   },
   {
    "text": "been",
-   "start": 95.609,
-   "end": 95.922
+   "start": 96.329,
+   "end": 96.642
   },
   {
    "text": "tucked",
-   "start": 95.922,
-   "end": 96.289
+   "start": 96.642,
+   "end": 97.009
   },
   {
    "text": "into",
-   "start": 96.289,
-   "end": 96.601
+   "start": 97.009,
+   "end": 97.321
   },
   {
    "text": "burrows",
-   "start": 96.601,
-   "end": 96.996
+   "start": 97.321,
+   "end": 97.716
   },
   {
    "text": "for",
-   "start": 96.996,
-   "end": 97.281
+   "start": 97.716,
+   "end": 98.001
   },
   {
    "text": "the",
-   "start": 97.281,
-   "end": 97.566
+   "start": 98.001,
+   "end": 98.286
   },
   {
    "text": "winter.",
-   "start": 97.566,
-   "end": 97.934
+   "start": 98.286,
+   "end": 98.654
   },
   {
    "text": "And",
-   "start": 98.16,
-   "end": 98.519
+   "start": 98.88,
+   "end": 99.239
   },
   {
    "text": "in",
-   "start": 98.519,
-   "end": 98.843
+   "start": 99.239,
+   "end": 99.563
   },
   {
    "text": "Patagonia,",
-   "start": 98.843,
-   "end": 99.409
+   "start": 99.563,
+   "end": 100.129
   },
   {
    "text": "one",
-   "start": 99.409,
-   "end": 99.768
+   "start": 100.129,
+   "end": 100.488
   },
   {
    "text": "study",
-   "start": 99.768,
-   "end": 100.196
+   "start": 100.488,
+   "end": 100.916
   },
   {
    "text": "found,",
-   "start": 100.196,
-   "end": 100.624
+   "start": 100.916,
+   "end": 101.344
   },
   {
    "text": "plant-eating",
-   "start": 100.624,
-   "end": 101.222
+   "start": 101.344,
+   "end": 101.942
   },
   {
    "text": "insects",
-   "start": 101.222,
-   "end": 101.719
+   "start": 101.942,
+   "end": 102.439
   },
   {
    "text": "bounced",
-   "start": 101.719,
-   "end": 102.217
+   "start": 102.439,
+   "end": 102.937
   },
   {
    "text": "back",
-   "start": 102.217,
-   "end": 102.61
+   "start": 102.937,
+   "end": 103.33
   },
   {
    "text": "in",
-   "start": 102.61,
-   "end": 102.934
+   "start": 103.33,
+   "end": 103.654
   },
   {
    "text": "about",
-   "start": 102.934,
-   "end": 103.362
+   "start": 103.654,
+   "end": 104.082
   },
   {
    "text": "four",
-   "start": 103.362,
-   "end": 103.755
+   "start": 104.082,
+   "end": 104.475
   },
   {
    "text": "million",
-   "start": 103.755,
-   "end": 104.253
+   "start": 104.475,
+   "end": 104.973
   },
   {
    "text": "years.",
-   "start": 104.253,
-   "end": 104.681
+   "start": 104.973,
+   "end": 105.401
   },
   {
    "text": "In",
-   "start": 104.96,
-   "end": 105.299
+   "start": 105.68,
+   "end": 105.995
+  },
+  {
+   "text": "western",
+   "start": 105.995,
+   "end": 106.478
   },
   {
    "text": "North",
-   "start": 105.299,
-   "end": 105.747
+   "start": 106.478,
+   "end": 106.893
   },
   {
    "text": "America,",
-   "start": 105.747,
-   "end": 106.268
+   "start": 106.893,
+   "end": 107.376
   },
   {
    "text": "it",
-   "start": 106.268,
-   "end": 106.608
+   "start": 107.376,
+   "end": 107.691
   },
   {
    "text": "took",
-   "start": 106.608,
-   "end": 107.02
+   "start": 107.691,
+   "end": 108.073
+  },
+  {
+   "text": "about",
+   "start": 108.073,
+   "end": 108.489
   },
   {
    "text": "nine.",
-   "start": 107.02,
-   "end": 107.431
+   "start": 108.489,
+   "end": 108.871
   },
   {
    "text": "So",
-   "start": 107.92,
-   "end": 108.21
+   "start": 109.36,
+   "end": 109.65
   },
   {
    "text": "if",
-   "start": 108.21,
-   "end": 108.499
+   "start": 109.65,
+   "end": 109.939
   },
   {
    "text": "the",
-   "start": 108.499,
-   "end": 108.82
+   "start": 109.939,
+   "end": 110.26
   },
   {
    "text": "asteroid",
-   "start": 108.82,
-   "end": 109.295
+   "start": 110.26,
+   "end": 110.735
   },
   {
    "text": "had",
-   "start": 109.295,
-   "end": 109.616
+   "start": 110.735,
+   "end": 111.056
   },
   {
    "text": "struck",
-   "start": 109.616,
-   "end": 110.03
+   "start": 111.056,
+   "end": 111.47
   },
   {
    "text": "in",
-   "start": 110.03,
-   "end": 110.319
+   "start": 111.47,
+   "end": 111.759
   },
   {
    "text": "winter,",
-   "start": 110.319,
-   "end": 110.733
+   "start": 111.759,
+   "end": 112.173
   },
   {
    "text": "would",
-   "start": 110.733,
-   "end": 111.116
+   "start": 112.173,
+   "end": 112.556
   },
   {
    "text": "different",
-   "start": 111.116,
-   "end": 111.622
+   "start": 112.556,
+   "end": 113.062
   },
   {
    "text": "animals",
-   "start": 111.622,
-   "end": 112.067
+   "start": 113.062,
+   "end": 113.507
   },
   {
    "text": "have",
-   "start": 112.067,
-   "end": 112.418
+   "start": 113.507,
+   "end": 113.858
   },
   {
    "text": "survived?",
-   "start": 112.418,
-   "end": 112.894
+   "start": 113.858,
+   "end": 114.334
   }
  ]
 }
