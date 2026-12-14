@@ -2,7 +2,7 @@
  "generated_by": "tools/tts.py --engine qwen3 --seed 0 --tempo 1.0",
  "script": "script/aztec-oxford.txt",
  "audio": "public/vo/aztec-oxford.wav",
- "sha256": "c987b9e8672aee851c77526946d340dd61088b6b8934c44e745a7182a08aa64e",
+ "sha256": "bc3253224b8161b79791e26f710df54358b899a5ada25f2f4484fb7e36e4f5ff",
  "words": [
   {
    "text": "In",
@@ -1291,143 +1291,143 @@
   },
   {
    "text": "So",
-   "start": 102.0,
-   "end": 102.293
+   "start": 105.2,
+   "end": 105.493
   },
   {
    "text": "which",
-   "start": 102.293,
-   "end": 102.68
+   "start": 105.493,
+   "end": 105.88
   },
   {
    "text": "breaks",
-   "start": 102.68,
-   "end": 103.099
+   "start": 105.88,
+   "end": 106.299
   },
   {
    "text": "your",
-   "start": 103.099,
-   "end": 103.454
+   "start": 106.299,
+   "end": 106.654
   },
   {
    "text": "brain",
-   "start": 103.454,
-   "end": 103.842
+   "start": 106.654,
+   "end": 107.042
   },
   {
    "text": "more?",
-   "start": 103.842,
-   "end": 104.197
+   "start": 107.042,
+   "end": 107.397
   },
   {
    "text": "A,",
-   "start": 104.4,
-   "end": 104.711
+   "start": 107.6,
+   "end": 107.911
   },
   {
    "text": "Oxford",
-   "start": 104.711,
-   "end": 105.208
+   "start": 107.911,
+   "end": 108.408
   },
   {
    "text": "was",
-   "start": 105.208,
-   "end": 105.593
+   "start": 108.408,
+   "end": 108.793
   },
   {
    "text": "teaching",
-   "start": 105.593,
-   "end": 106.165
+   "start": 108.793,
+   "end": 109.365
   },
   {
    "text": "before",
-   "start": 106.165,
-   "end": 106.662
+   "start": 109.365,
+   "end": 109.862
   },
   {
    "text": "the",
-   "start": 106.662,
-   "end": 107.048
+   "start": 109.862,
+   "end": 110.248
   },
   {
    "text": "Aztec",
-   "start": 107.048,
-   "end": 107.508
+   "start": 110.248,
+   "end": 110.708
   },
   {
    "text": "capital",
-   "start": 107.508,
-   "end": 108.042
+   "start": 110.708,
+   "end": 111.242
   },
   {
    "text": "existed.",
-   "start": 108.042,
-   "end": 108.577
+   "start": 111.242,
+   "end": 111.777
   },
   {
    "text": "Or",
-   "start": 108.8,
-   "end": 109.084
+   "start": 112.0,
+   "end": 112.284
   },
   {
    "text": "B,",
-   "start": 109.084,
-   "end": 109.337
+   "start": 112.284,
+   "end": 112.537
   },
   {
    "text": "the",
-   "start": 109.337,
-   "end": 109.652
+   "start": 112.537,
+   "end": 112.852
   },
   {
    "text": "Roman",
-   "start": 109.652,
-   "end": 110.027
+   "start": 112.852,
+   "end": 113.227
   },
   {
    "text": "Empire",
-   "start": 110.027,
-   "end": 110.432
+   "start": 113.227,
+   "end": 113.632
   },
   {
    "text": "was",
-   "start": 110.432,
-   "end": 110.746
+   "start": 113.632,
+   "end": 113.946
   },
   {
    "text": "still",
-   "start": 110.746,
-   "end": 111.121
+   "start": 113.946,
+   "end": 114.321
   },
   {
    "text": "standing",
-   "start": 111.121,
-   "end": 111.588
+   "start": 114.321,
+   "end": 114.788
   },
   {
    "text": "when",
-   "start": 111.588,
-   "end": 111.932
+   "start": 114.788,
+   "end": 115.132
   },
   {
    "text": "the",
-   "start": 111.932,
-   "end": 112.246
+   "start": 115.132,
+   "end": 115.446
   },
   {
    "text": "Aztec",
-   "start": 112.246,
-   "end": 112.622
+   "start": 115.446,
+   "end": 115.822
   },
   {
    "text": "Empire",
-   "start": 112.622,
-   "end": 113.027
+   "start": 115.822,
+   "end": 116.227
   },
   {
    "text": "began?",
-   "start": 113.027,
-   "end": 113.402
+   "start": 116.227,
+   "end": 116.602
   }
  ]
 }

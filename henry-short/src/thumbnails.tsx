@@ -442,6 +442,36 @@ const AndreeYouTube: React.FC = () => (
   </AbsoluteFill>
 );
 
+// Aztec capital vs Oxford: the Codex Mendoza founding page (eagle on the cactus). Holds back what is older (G1).
+const AZTEC_TONE = "sepia(0.15) contrast(1.12) brightness(1.04)";
+const AztecCover: React.FC = () => (
+  <AbsoluteFill style={{ background: "#0b0a09", overflow: "hidden" }}>
+    <Img src={staticFile("img/aztec-oxford/mendoza-2r.jpg")} style={{ position: "absolute", width: 2200, height: 3208, left: 540 - 2200 * 0.5, top: 960 - 3208 * 0.3, filter: AZTEC_TONE }} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.05) 30%, rgba(0,0,0,0.05) 62%, rgba(0,0,0,0.8) 100%)" }} />
+    <div style={{ ...word(64, "#fff3d6"), top: 300, letterSpacing: "0.08em" }}>FOUNDED 1325</div>
+    <div style={{ ...word(94), top: 380, whiteSpace: "nowrap" }}>THE AZTEC CAPITAL</div>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 1360, display: "flex", justifyContent: "center" }}>
+      <div style={{ background: "#f9d23c", color: "#121212", fontFamily: CAPTION, fontWeight: 900, fontSize: 104, padding: "10px 34px", lineHeight: 1.05, textAlign: "center", boxShadow: "0 20px 60px rgba(0,0,0,0.5)" }}>
+        IS YOUNGER
+        <br />
+        THAN... ?
+      </div>
+    </div>
+    <div style={{ ...word(30, "#ccc"), top: 1660, letterSpacing: "0.04em", textTransform: "none" }}>Codex Mendoza, about 1541 · Bodleian Libraries · public domain</div>
+  </AbsoluteFill>
+);
+const AztecYouTube: React.FC = () => (
+  <AbsoluteFill style={{ background: "#0b0a09", overflow: "hidden" }}>
+    <Img src={staticFile("img/aztec-oxford/mendoza-2r.jpg")} style={{ position: "absolute", width: 1300, height: 1896, top: -1896 * 0.3 + 360, left: -260, filter: AZTEC_TONE }} />
+    <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(0,0,0,0) 38%, rgba(0,0,0,0.8) 100%)" }} />
+    <div style={{ position: "absolute", left: 640, right: 36, top: 170, fontFamily: CAPTION, fontWeight: 900, color: "#fff", textShadow: SHADOW, lineHeight: 1.02, textAlign: "right" }}>
+      <div style={{ fontSize: 40, color: "#fff3d6", letterSpacing: "0.06em" }}>FOUNDED 1325</div>
+      <div style={{ fontSize: 84, marginTop: 14 }}>THE AZTEC CAPITAL</div>
+      <div style={{ display: "inline-block", marginTop: 26, background: "#f9d23c", color: "#121212", textShadow: "none", fontSize: 76, padding: "6px 18px" }}>IS YOUNGER THAN... ?</div>
+    </div>
+  </AbsoluteFill>
+);
+
 export const THUMBS: { id: string; component: React.FC; width?: number; height?: number }[] = [
   { id: "thumb-altar-stone", component: AltarStone },
   { id: "thumb-deepest-hole-long", component: DeepestHole },
@@ -454,4 +484,6 @@ export const THUMBS: { id: string; component: React.FC; width?: number; height?:
   { id: "thumb-tunguska-youtube", component: TunguskaYouTube, width: 1280, height: 720 },
   { id: "thumb-andree-balloon", component: AndreeCover },
   { id: "thumb-andree-balloon-youtube", component: AndreeYouTube, width: 1280, height: 720 },
+  { id: "thumb-aztec-oxford", component: AztecCover },
+  { id: "thumb-aztec-oxford-youtube", component: AztecYouTube, width: 1280, height: 720 },
 ];
