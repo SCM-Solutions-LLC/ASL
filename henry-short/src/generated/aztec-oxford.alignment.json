@@ -2,7 +2,7 @@
  "generated_by": "tools/tts.py --engine qwen3 --seed 0 --tempo 1.0",
  "script": "script/aztec-oxford.txt",
  "audio": "public/vo/aztec-oxford.wav",
- "sha256": "bc3253224b8161b79791e26f710df54358b899a5ada25f2f4484fb7e36e4f5ff",
+ "sha256": "7754d447b31b3cff874dbc1a1ebb4150001504926c1a76035a221d500bd6daf5",
  "words": [
   {
    "text": "In",
@@ -222,1212 +222,1232 @@
   {
    "text": "Their",
    "start": 17.6,
-   "end": 17.911
+   "end": 17.93
   },
   {
    "text": "own",
-   "start": 17.911,
-   "end": 18.172
+   "start": 17.93,
+   "end": 18.207
   },
   {
    "text": "tradition",
-   "start": 18.172,
-   "end": 18.584
+   "start": 18.207,
+   "end": 18.644
   },
   {
    "text": "says",
-   "start": 18.584,
-   "end": 18.87
+   "start": 18.644,
+   "end": 18.948
   },
   {
    "text": "their",
-   "start": 18.87,
-   "end": 19.181
+   "start": 18.948,
+   "end": 19.278
   },
   {
    "text": "god",
-   "start": 19.181,
-   "end": 19.442
+   "start": 19.278,
+   "end": 19.554
   },
   {
    "text": "sent",
-   "start": 19.442,
-   "end": 19.728
+   "start": 19.554,
+   "end": 19.858
   },
   {
    "text": "them",
-   "start": 19.728,
-   "end": 20.014
+   "start": 19.858,
+   "end": 20.161
   },
   {
    "text": "looking",
-   "start": 20.014,
-   "end": 20.376
+   "start": 20.161,
+   "end": 20.545
   },
   {
    "text": "for",
-   "start": 20.376,
-   "end": 20.637
+   "start": 20.545,
+   "end": 20.822
   },
   {
    "text": "one",
-   "start": 20.637,
-   "end": 20.897
+   "start": 20.822,
+   "end": 21.098
   },
   {
    "text": "sign:",
-   "start": 20.897,
-   "end": 21.183
+   "start": 21.098,
+   "end": 21.402
   },
   {
    "text": "an",
-   "start": 21.183,
-   "end": 21.419
+   "start": 21.402,
+   "end": 21.652
   },
   {
    "text": "eagle",
-   "start": 21.419,
-   "end": 21.73
+   "start": 21.652,
+   "end": 21.982
   },
   {
    "text": "perched",
-   "start": 21.73,
-   "end": 22.092
+   "start": 21.982,
+   "end": 22.366
   },
   {
    "text": "on",
-   "start": 22.092,
-   "end": 22.327
+   "start": 22.366,
+   "end": 22.615
   },
   {
    "text": "a",
-   "start": 22.327,
-   "end": 22.538
-  },
-  {
-   "text": "cactus,",
-   "start": 22.538,
-   "end": 22.874
-  },
-  {
-   "text": "with",
-   "start": 22.874,
-   "end": 23.16
-  },
-  {
-   "text": "a",
-   "start": 23.16,
-   "end": 23.371
-  },
-  {
-   "text": "snake",
-   "start": 23.371,
-   "end": 23.682
-  },
-  {
-   "text": "in",
-   "start": 23.682,
-   "end": 23.917
-  },
-  {
-   "text": "its",
-   "start": 23.917,
-   "end": 24.178
-  },
-  {
-   "text": "beak.",
-   "start": 24.178,
-   "end": 24.464
-  },
-  {
-   "text": "They",
-   "start": 24.64,
-   "end": 24.93
-  },
-  {
-   "text": "had",
-   "start": 24.93,
-   "end": 25.194
-  },
-  {
-   "text": "wandered",
-   "start": 25.194,
-   "end": 25.586
-  },
-  {
-   "text": "for",
-   "start": 25.586,
-   "end": 25.85
-  },
-  {
-   "text": "generations.",
-   "start": 25.85,
-   "end": 26.291
-  },
-  {
-   "text": "By",
-   "start": 26.48,
-   "end": 26.733
-  },
-  {
-   "text": "the",
-   "start": 26.733,
-   "end": 27.013
-  },
-  {
-   "text": "time",
-   "start": 27.013,
-   "end": 27.321
-  },
-  {
-   "text": "they",
-   "start": 27.321,
-   "end": 27.628
-  },
-  {
-   "text": "reached",
-   "start": 27.628,
-   "end": 28.017
-  },
-  {
-   "text": "the",
-   "start": 28.017,
-   "end": 28.297
-  },
-  {
-   "text": "Valley",
-   "start": 28.297,
-   "end": 28.658
-  },
-  {
-   "text": "of",
-   "start": 28.658,
-   "end": 28.912
-  },
-  {
-   "text": "Mexico,",
-   "start": 28.912,
-   "end": 29.273
-  },
-  {
-   "text": "they",
-   "start": 29.273,
-   "end": 29.58
-  },
-  {
-   "text": "could",
-   "start": 29.58,
-   "end": 29.915
-  },
-  {
-   "text": "only",
-   "start": 29.915,
-   "end": 30.222
-  },
-  {
-   "text": "find",
-   "start": 30.222,
-   "end": 30.53
-  },
-  {
-   "text": "temporary",
-   "start": 30.53,
-   "end": 30.972
-  },
-  {
-   "text": "homes.",
-   "start": 30.972,
-   "end": 31.307
-  },
-  {
-   "text": "A",
-   "start": 31.52,
-   "end": 31.814
-  },
-  {
-   "text": "forest",
-   "start": 31.814,
-   "end": 32.284
-  },
-  {
-   "text": "here.",
-   "start": 32.284,
-   "end": 32.683
-  },
-  {
-   "text": "A",
-   "start": 32.88,
-   "end": 33.12
-  },
-  {
-   "text": "field",
-   "start": 33.12,
-   "end": 33.474
-  },
-  {
-   "text": "of",
-   "start": 33.474,
-   "end": 33.742
-  },
-  {
-   "text": "old",
-   "start": 33.742,
-   "end": 34.039
-  },
-  {
-   "text": "lava",
-   "start": 34.039,
-   "end": 34.365
-  },
-  {
-   "text": "there.",
-   "start": 34.365,
-   "end": 34.719
-  },
-  {
-   "text": "Then,",
-   "start": 34.96,
-   "end": 35.259
-  },
-  {
-   "text": "on",
-   "start": 35.259,
-   "end": 35.506
-  },
-  {
-   "text": "a",
-   "start": 35.506,
-   "end": 35.726
-  },
-  {
-   "text": "small",
-   "start": 35.726,
-   "end": 36.052
-  },
-  {
-   "text": "island",
-   "start": 36.052,
-   "end": 36.404
-  },
-  {
-   "text": "at",
-   "start": 36.404,
-   "end": 36.651
-  },
-  {
-   "text": "the",
-   "start": 36.651,
-   "end": 36.924
-  },
-  {
-   "text": "western",
-   "start": 36.924,
-   "end": 37.302
-  },
-  {
-   "text": "edge",
-   "start": 37.302,
-   "end": 37.601
-  },
-  {
-   "text": "of",
-   "start": 37.601,
-   "end": 37.848
-  },
-  {
-   "text": "Lake",
-   "start": 37.848,
-   "end": 38.147
-  },
-  {
-   "text": "Texcoco,",
-   "start": 38.147,
-   "end": 38.526
-  },
-  {
-   "text": "it",
-   "start": 38.526,
-   "end": 38.772
-  },
-  {
-   "text": "is",
-   "start": 38.772,
-   "end": 39.019
-  },
-  {
-   "text": "said",
-   "start": 39.019,
-   "end": 39.318
-  },
-  {
-   "text": "their",
-   "start": 39.318,
-   "end": 39.644
-  },
-  {
-   "text": "elders",
-   "start": 39.644,
-   "end": 39.996
-  },
-  {
-   "text": "finally",
-   "start": 39.996,
-   "end": 40.375
-  },
-  {
-   "text": "saw",
-   "start": 40.375,
-   "end": 40.648
-  },
-  {
-   "text": "it.",
-   "start": 40.648,
-   "end": 40.894
-  },
-  {
-   "text": "The",
-   "start": 41.12,
-   "end": 41.387
-  },
-  {
-   "text": "eagle",
-   "start": 41.387,
-   "end": 41.707
-  },
-  {
-   "text": "on",
-   "start": 41.707,
-   "end": 41.948
-  },
-  {
-   "text": "the",
-   "start": 41.948,
-   "end": 42.216
+   "start": 22.615,
+   "end": 22.839
   },
   {
    "text": "cactus.",
-   "start": 42.216,
-   "end": 42.561
+   "start": 22.839,
+   "end": 23.196
   },
   {
-   "text": "That",
-   "start": 42.8,
-   "end": 43.126
+   "text": "Their",
+   "start": 23.599,
+   "end": 23.943
   },
   {
-   "text": "sign",
-   "start": 43.126,
-   "end": 43.451
+   "text": "stories",
+   "start": 23.943,
+   "end": 24.342
   },
   {
-   "text": "is",
-   "start": 43.451,
-   "end": 43.72
-  },
-  {
-   "text": "still",
-   "start": 43.72,
-   "end": 44.074
-  },
-  {
-   "text": "on",
-   "start": 44.074,
-   "end": 44.343
-  },
-  {
-   "text": "Mexico's",
-   "start": 44.343,
-   "end": 44.783
-  },
-  {
-   "text": "flag",
-   "start": 44.783,
-   "end": 45.109
-  },
-  {
-   "text": "today.",
-   "start": 45.109,
-   "end": 45.463
-  },
-  {
-   "text": "They",
-   "start": 45.76,
-   "end": 46.034
-  },
-  {
-   "text": "built",
-   "start": 46.034,
-   "end": 46.331
-  },
-  {
-   "text": "a",
-   "start": 46.331,
-   "end": 46.532
-  },
-  {
-   "text": "temple,",
-   "start": 46.532,
-   "end": 46.854
-  },
-  {
-   "text": "and",
-   "start": 46.854,
-   "end": 47.104
-  },
-  {
-   "text": "then",
-   "start": 47.104,
-   "end": 47.377
+   "text": "say",
+   "start": 24.342,
+   "end": 24.63
   },
   {
    "text": "they",
-   "start": 47.377,
-   "end": 47.651
-  },
-  {
-   "text": "started",
-   "start": 47.651,
-   "end": 47.997
-  },
-  {
-   "text": "building",
-   "start": 47.997,
-   "end": 48.367
-  },
-  {
-   "text": "their",
-   "start": 48.367,
-   "end": 48.664
-  },
-  {
-   "text": "city",
-   "start": 48.664,
-   "end": 48.938
-  },
-  {
-   "text": "out",
-   "start": 48.938,
-   "end": 49.187
-  },
-  {
-   "text": "of",
-   "start": 49.187,
-   "end": 49.413
-  },
-  {
-   "text": "the",
-   "start": 49.413,
-   "end": 49.662
-  },
-  {
-   "text": "lake",
-   "start": 49.662,
-   "end": 49.935
-  },
-  {
-   "text": "itself,",
-   "start": 49.935,
-   "end": 50.257
-  },
-  {
-   "text": "piling",
-   "start": 50.257,
-   "end": 50.579
-  },
-  {
-   "text": "up",
-   "start": 50.579,
-   "end": 50.804
-  },
-  {
-   "text": "new",
-   "start": 50.804,
-   "end": 51.054
-  },
-  {
-   "text": "islands",
-   "start": 51.054,
-   "end": 51.4
-  },
-  {
-   "text": "in",
-   "start": 51.4,
-   "end": 51.625
-  },
-  {
-   "text": "the",
-   "start": 51.625,
-   "end": 51.874
-  },
-  {
-   "text": "marsh.",
-   "start": 51.874,
-   "end": 52.172
-  },
-  {
-   "text": "They",
-   "start": 52.48,
-   "end": 52.82
-  },
-  {
-   "text": "called",
-   "start": 52.82,
-   "end": 53.221
-  },
-  {
-   "text": "it",
-   "start": 53.221,
-   "end": 53.501
-  },
-  {
-   "text": "Tenochtitlan.",
-   "start": 53.501,
-   "end": 54.019
-  },
-  {
-   "text": "Now,",
-   "start": 54.32,
-   "end": 54.782
-  },
-  {
-   "text": "that",
-   "start": 54.782,
-   "end": 55.289
-  },
-  {
-   "text": "place",
-   "start": 55.289,
-   "end": 55.841
-  },
-  {
-   "text": "across",
-   "start": 55.841,
-   "end": 56.437
-  },
-  {
-   "text": "the",
-   "start": 56.437,
-   "end": 56.9
-  },
-  {
-   "text": "ocean?",
-   "start": 56.9,
-   "end": 57.452
-  },
-  {
-   "text": "Oxford.",
-   "start": 57.68,
-   "end": 58.588
-  },
-  {
-   "text": "There's",
-   "start": 58.8,
-   "end": 59.158
-  },
-  {
-   "text": "no",
-   "start": 59.158,
-   "end": 59.391
-  },
-  {
-   "text": "clear",
-   "start": 59.391,
-   "end": 59.699
-  },
-  {
-   "text": "founding",
-   "start": 59.699,
-   "end": 60.082
-  },
-  {
-   "text": "date.",
-   "start": 60.082,
-   "end": 60.365
-  },
-  {
-   "text": "But",
-   "start": 60.56,
-   "end": 60.907
-  },
-  {
-   "text": "teaching",
-   "start": 60.907,
-   "end": 61.422
-  },
-  {
-   "text": "was",
-   "start": 61.422,
-   "end": 61.768
-  },
-  {
-   "text": "already",
-   "start": 61.768,
-   "end": 62.249
-  },
-  {
-   "text": "happening",
-   "start": 62.249,
-   "end": 62.798
-  },
-  {
-   "text": "there",
-   "start": 62.798,
-   "end": 63.212
-  },
-  {
-   "text": "by",
-   "start": 63.212,
-   "end": 63.525
-  },
-  {
-   "text": "1096.",
-   "start": 63.525,
-   "end": 63.905
-  },
-  {
-   "text": "In",
-   "start": 64.4,
-   "end": 64.778
-  },
-  {
-   "text": "1325,",
-   "start": 64.778,
-   "end": 65.237
-  },
-  {
-   "text": "while",
-   "start": 65.237,
-   "end": 65.736
-  },
-  {
-   "text": "the",
-   "start": 65.736,
-   "end": 66.155
-  },
-  {
-   "text": "Mexica",
-   "start": 66.155,
-   "end": 66.694
-  },
-  {
-   "text": "were",
-   "start": 66.694,
-   "end": 67.153
-  },
-  {
-   "text": "building",
-   "start": 67.153,
-   "end": 67.774
-  },
-  {
-   "text": "islands,",
-   "start": 67.774,
-   "end": 68.354
-  },
-  {
-   "text": "Oxford",
-   "start": 68.354,
-   "end": 68.894
-  },
-  {
-   "text": "already",
-   "start": 68.894,
-   "end": 69.474
+   "start": 24.63,
+   "end": 24.946
   },
   {
    "text": "had",
-   "start": 69.474,
-   "end": 69.893
+   "start": 24.946,
+   "end": 25.234
   },
   {
-   "text": "colleges.",
-   "start": 69.893,
-   "end": 70.514
+   "text": "wandered",
+   "start": 25.234,
+   "end": 25.661
   },
   {
-   "text": "And",
-   "start": 71.04,
-   "end": 71.45
+   "text": "for",
+   "start": 25.661,
+   "end": 25.949
   },
   {
-   "text": "one",
-   "start": 71.45,
-   "end": 71.86
+   "text": "generations.",
+   "start": 25.949,
+   "end": 26.429
   },
   {
-   "text": "more,",
-   "start": 71.86,
-   "end": 72.31
-  },
-  {
-   "text": "Oriel,",
-   "start": 72.31,
-   "end": 72.799
-  },
-  {
-   "text": "got",
-   "start": 72.799,
-   "end": 73.209
-  },
-  {
-   "text": "its",
-   "start": 73.209,
-   "end": 73.619
-  },
-  {
-   "text": "royal",
-   "start": 73.619,
-   "end": 74.108
-  },
-  {
-   "text": "charter",
-   "start": 74.108,
-   "end": 74.677
-  },
-  {
-   "text": "in",
-   "start": 74.677,
-   "end": 75.047
-  },
-  {
-   "text": "1326.",
-   "start": 75.047,
-   "end": 75.497
-  },
-  {
-   "text": "The",
-   "start": 76.08,
-   "end": 76.349
-  },
-  {
-   "text": "island",
-   "start": 76.349,
-   "end": 76.696
-  },
-  {
-   "text": "city",
-   "start": 76.696,
-   "end": 76.992
-  },
-  {
-   "text": "kept",
-   "start": 76.992,
-   "end": 77.287
-  },
-  {
-   "text": "growing.",
-   "start": 77.287,
-   "end": 77.66
-  },
-  {
-   "text": "In",
-   "start": 77.84,
-   "end": 78.184
-  },
-  {
-   "text": "1428,",
-   "start": 78.184,
-   "end": 78.603
-  },
-  {
-   "text": "it",
-   "start": 78.603,
-   "end": 78.947
-  },
-  {
-   "text": "joined",
-   "start": 78.947,
-   "end": 79.439
-  },
-  {
-   "text": "forces",
-   "start": 79.439,
-   "end": 79.931
-  },
-  {
-   "text": "with",
-   "start": 79.931,
-   "end": 80.349
-  },
-  {
-   "text": "two",
-   "start": 80.349,
-   "end": 80.73
-  },
-  {
-   "text": "neighbouring",
-   "start": 80.73,
-   "end": 81.366
-  },
-  {
-   "text": "cities,",
-   "start": 81.366,
-   "end": 81.858
-  },
-  {
-   "text": "and",
-   "start": 81.858,
-   "end": 82.239
-  },
-  {
-   "text": "became",
-   "start": 82.239,
-   "end": 82.731
+   "text": "By",
+   "start": 26.719,
+   "end": 26.972
   },
   {
    "text": "the",
-   "start": 82.731,
-   "end": 83.112
+   "start": 26.972,
+   "end": 27.252
   },
   {
-   "text": "main",
-   "start": 83.112,
-   "end": 83.53
+   "text": "time",
+   "start": 27.252,
+   "end": 27.56
   },
   {
-   "text": "power",
-   "start": 83.53,
-   "end": 83.985
+   "text": "they",
+   "start": 27.56,
+   "end": 27.867
   },
   {
-   "text": "in",
-   "start": 83.985,
-   "end": 84.33
-  },
-  {
-   "text": "central",
-   "start": 84.33,
-   "end": 84.859
-  },
-  {
-   "text": "Mexico.",
-   "start": 84.859,
-   "end": 85.351
-  },
-  {
-   "text": "The",
-   "start": 86.0,
-   "end": 86.325
-  },
-  {
-   "text": "Aztec",
-   "start": 86.325,
-   "end": 86.713
-  },
-  {
-   "text": "Empire",
-   "start": 86.713,
-   "end": 87.132
-  },
-  {
-   "text": "was",
-   "start": 87.132,
-   "end": 87.457
-  },
-  {
-   "text": "born.",
-   "start": 87.457,
-   "end": 87.813
-  },
-  {
-   "text": "When",
-   "start": 88.08,
-   "end": 88.426
+   "text": "reached",
+   "start": 27.867,
+   "end": 28.256
   },
   {
    "text": "the",
-   "start": 88.426,
-   "end": 88.742
+   "start": 28.256,
+   "end": 28.536
   },
   {
-   "text": "Spanish",
-   "start": 88.742,
-   "end": 89.18
-  },
-  {
-   "text": "arrived",
-   "start": 89.18,
-   "end": 89.619
-  },
-  {
-   "text": "in",
-   "start": 89.619,
-   "end": 89.904
-  },
-  {
-   "text": "1519,",
-   "start": 89.904,
-   "end": 90.25
-  },
-  {
-   "text": "more",
-   "start": 90.25,
-   "end": 90.597
-  },
-  {
-   "text": "than",
-   "start": 90.597,
-   "end": 90.943
-  },
-  {
-   "text": "a",
-   "start": 90.943,
-   "end": 91.198
-  },
-  {
-   "text": "hundred",
-   "start": 91.198,
-   "end": 91.636
-  },
-  {
-   "text": "thousand",
-   "start": 91.636,
-   "end": 92.105
-  },
-  {
-   "text": "people",
-   "start": 92.105,
-   "end": 92.512
-  },
-  {
-   "text": "lived",
-   "start": 92.512,
-   "end": 92.889
-  },
-  {
-   "text": "there.",
-   "start": 92.889,
-   "end": 93.266
-  },
-  {
-   "text": "Two",
-   "start": 93.52,
-   "end": 94.011
-  },
-  {
-   "text": "years",
-   "start": 94.011,
-   "end": 94.597
-  },
-  {
-   "text": "later,",
-   "start": 94.597,
-   "end": 95.184
-  },
-  {
-   "text": "it",
-   "start": 95.184,
-   "end": 95.627
-  },
-  {
-   "text": "fell.",
-   "start": 95.627,
-   "end": 96.166
-  },
-  {
-   "text": "Mexico",
-   "start": 96.64,
-   "end": 97.052
-  },
-  {
-   "text": "City",
-   "start": 97.052,
-   "end": 97.402
-  },
-  {
-   "text": "stands",
-   "start": 97.402,
-   "end": 97.814
-  },
-  {
-   "text": "on",
-   "start": 97.814,
-   "end": 98.102
-  },
-  {
-   "text": "top",
-   "start": 98.102,
-   "end": 98.422
+   "text": "Valley",
+   "start": 28.536,
+   "end": 28.897
   },
   {
    "text": "of",
-   "start": 98.422,
-   "end": 98.71
+   "start": 28.897,
+   "end": 29.151
+  },
+  {
+   "text": "Mexico,",
+   "start": 29.151,
+   "end": 29.512
+  },
+  {
+   "text": "they",
+   "start": 29.512,
+   "end": 29.819
+  },
+  {
+   "text": "could",
+   "start": 29.819,
+   "end": 30.154
+  },
+  {
+   "text": "only",
+   "start": 30.154,
+   "end": 30.461
+  },
+  {
+   "text": "find",
+   "start": 30.461,
+   "end": 30.769
+  },
+  {
+   "text": "temporary",
+   "start": 30.769,
+   "end": 31.211
+  },
+  {
+   "text": "homes.",
+   "start": 31.211,
+   "end": 31.546
+  },
+  {
+   "text": "A",
+   "start": 31.759,
+   "end": 32.053
+  },
+  {
+   "text": "forest",
+   "start": 32.053,
+   "end": 32.523
+  },
+  {
+   "text": "here.",
+   "start": 32.523,
+   "end": 32.922
+  },
+  {
+   "text": "A",
+   "start": 33.119,
+   "end": 33.359
+  },
+  {
+   "text": "field",
+   "start": 33.359,
+   "end": 33.713
+  },
+  {
+   "text": "of",
+   "start": 33.713,
+   "end": 33.981
+  },
+  {
+   "text": "old",
+   "start": 33.981,
+   "end": 34.278
+  },
+  {
+   "text": "lava",
+   "start": 34.278,
+   "end": 34.604
+  },
+  {
+   "text": "there.",
+   "start": 34.604,
+   "end": 34.958
+  },
+  {
+   "text": "Then,",
+   "start": 35.199,
+   "end": 35.498
+  },
+  {
+   "text": "on",
+   "start": 35.498,
+   "end": 35.745
+  },
+  {
+   "text": "a",
+   "start": 35.745,
+   "end": 35.965
+  },
+  {
+   "text": "small",
+   "start": 35.965,
+   "end": 36.291
+  },
+  {
+   "text": "island",
+   "start": 36.291,
+   "end": 36.643
+  },
+  {
+   "text": "at",
+   "start": 36.643,
+   "end": 36.89
+  },
+  {
+   "text": "the",
+   "start": 36.89,
+   "end": 37.163
+  },
+  {
+   "text": "western",
+   "start": 37.163,
+   "end": 37.541
+  },
+  {
+   "text": "edge",
+   "start": 37.541,
+   "end": 37.84
+  },
+  {
+   "text": "of",
+   "start": 37.84,
+   "end": 38.087
+  },
+  {
+   "text": "Lake",
+   "start": 38.087,
+   "end": 38.386
+  },
+  {
+   "text": "Texcoco,",
+   "start": 38.386,
+   "end": 38.765
   },
   {
    "text": "it",
-   "start": 98.71,
-   "end": 98.998
-  },
-  {
-   "text": "today.",
-   "start": 98.998,
-   "end": 99.379
-  },
-  {
-   "text": "And",
-   "start": 99.76,
-   "end": 100.109
-  },
-  {
-   "text": "Oxford",
-   "start": 100.109,
-   "end": 100.56
+   "start": 38.765,
+   "end": 39.011
   },
   {
    "text": "is",
-   "start": 100.56,
-   "end": 100.875
+   "start": 39.011,
+   "end": 39.258
+  },
+  {
+   "text": "said",
+   "start": 39.258,
+   "end": 39.557
+  },
+  {
+   "text": "their",
+   "start": 39.557,
+   "end": 39.883
+  },
+  {
+   "text": "elders",
+   "start": 39.883,
+   "end": 40.235
+  },
+  {
+   "text": "finally",
+   "start": 40.235,
+   "end": 40.614
+  },
+  {
+   "text": "saw",
+   "start": 40.614,
+   "end": 40.887
+  },
+  {
+   "text": "it.",
+   "start": 40.887,
+   "end": 41.133
+  },
+  {
+   "text": "The",
+   "start": 41.359,
+   "end": 41.626
+  },
+  {
+   "text": "eagle",
+   "start": 41.626,
+   "end": 41.946
+  },
+  {
+   "text": "on",
+   "start": 41.946,
+   "end": 42.187
+  },
+  {
+   "text": "the",
+   "start": 42.187,
+   "end": 42.455
+  },
+  {
+   "text": "cactus.",
+   "start": 42.455,
+   "end": 42.8
+  },
+  {
+   "text": "That",
+   "start": 43.039,
+   "end": 43.365
+  },
+  {
+   "text": "sign",
+   "start": 43.365,
+   "end": 43.69
+  },
+  {
+   "text": "is",
+   "start": 43.69,
+   "end": 43.959
   },
   {
    "text": "still",
-   "start": 100.875,
-   "end": 101.292
+   "start": 43.959,
+   "end": 44.313
   },
   {
-   "text": "teaching.",
-   "start": 101.292,
-   "end": 101.809
+   "text": "on",
+   "start": 44.313,
+   "end": 44.582
   },
   {
-   "text": "So",
-   "start": 105.2,
-   "end": 105.493
+   "text": "Mexico's",
+   "start": 44.582,
+   "end": 45.022
   },
   {
-   "text": "which",
-   "start": 105.493,
-   "end": 105.88
+   "text": "flag",
+   "start": 45.022,
+   "end": 45.348
   },
   {
-   "text": "breaks",
-   "start": 105.88,
-   "end": 106.299
+   "text": "today.",
+   "start": 45.348,
+   "end": 45.702
   },
   {
-   "text": "your",
-   "start": 106.299,
-   "end": 106.654
+   "text": "They",
+   "start": 45.999,
+   "end": 46.273
   },
   {
-   "text": "brain",
-   "start": 106.654,
-   "end": 107.042
+   "text": "built",
+   "start": 46.273,
+   "end": 46.57
   },
   {
-   "text": "more?",
-   "start": 107.042,
-   "end": 107.397
+   "text": "a",
+   "start": 46.57,
+   "end": 46.771
   },
   {
-   "text": "A,",
-   "start": 107.6,
-   "end": 107.911
+   "text": "temple,",
+   "start": 46.771,
+   "end": 47.093
   },
   {
-   "text": "Oxford",
-   "start": 107.911,
-   "end": 108.408
+   "text": "and",
+   "start": 47.093,
+   "end": 47.343
   },
   {
-   "text": "was",
-   "start": 108.408,
-   "end": 108.793
+   "text": "then",
+   "start": 47.343,
+   "end": 47.616
+  },
+  {
+   "text": "they",
+   "start": 47.616,
+   "end": 47.89
+  },
+  {
+   "text": "started",
+   "start": 47.89,
+   "end": 48.236
+  },
+  {
+   "text": "building",
+   "start": 48.236,
+   "end": 48.606
+  },
+  {
+   "text": "their",
+   "start": 48.606,
+   "end": 48.903
+  },
+  {
+   "text": "city",
+   "start": 48.903,
+   "end": 49.177
+  },
+  {
+   "text": "out",
+   "start": 49.177,
+   "end": 49.426
+  },
+  {
+   "text": "of",
+   "start": 49.426,
+   "end": 49.652
+  },
+  {
+   "text": "the",
+   "start": 49.652,
+   "end": 49.901
+  },
+  {
+   "text": "lake",
+   "start": 49.901,
+   "end": 50.174
+  },
+  {
+   "text": "itself,",
+   "start": 50.174,
+   "end": 50.496
+  },
+  {
+   "text": "piling",
+   "start": 50.496,
+   "end": 50.818
+  },
+  {
+   "text": "up",
+   "start": 50.818,
+   "end": 51.043
+  },
+  {
+   "text": "new",
+   "start": 51.043,
+   "end": 51.293
+  },
+  {
+   "text": "islands",
+   "start": 51.293,
+   "end": 51.639
+  },
+  {
+   "text": "in",
+   "start": 51.639,
+   "end": 51.864
+  },
+  {
+   "text": "the",
+   "start": 51.864,
+   "end": 52.113
+  },
+  {
+   "text": "marsh.",
+   "start": 52.113,
+   "end": 52.411
+  },
+  {
+   "text": "They",
+   "start": 52.719,
+   "end": 53.059
+  },
+  {
+   "text": "called",
+   "start": 53.059,
+   "end": 53.46
+  },
+  {
+   "text": "it",
+   "start": 53.46,
+   "end": 53.74
+  },
+  {
+   "text": "Tenochtitlan.",
+   "start": 53.74,
+   "end": 54.258
+  },
+  {
+   "text": "Now,",
+   "start": 54.559,
+   "end": 55.021
+  },
+  {
+   "text": "that",
+   "start": 55.021,
+   "end": 55.528
+  },
+  {
+   "text": "place",
+   "start": 55.528,
+   "end": 56.08
+  },
+  {
+   "text": "across",
+   "start": 56.08,
+   "end": 56.676
+  },
+  {
+   "text": "the",
+   "start": 56.676,
+   "end": 57.139
+  },
+  {
+   "text": "ocean?",
+   "start": 57.139,
+   "end": 57.691
+  },
+  {
+   "text": "Oxford.",
+   "start": 57.919,
+   "end": 58.827
+  },
+  {
+   "text": "There's",
+   "start": 59.039,
+   "end": 59.397
+  },
+  {
+   "text": "no",
+   "start": 59.397,
+   "end": 59.63
+  },
+  {
+   "text": "clear",
+   "start": 59.63,
+   "end": 59.938
+  },
+  {
+   "text": "founding",
+   "start": 59.938,
+   "end": 60.321
+  },
+  {
+   "text": "date.",
+   "start": 60.321,
+   "end": 60.604
+  },
+  {
+   "text": "But",
+   "start": 60.799,
+   "end": 61.146
   },
   {
    "text": "teaching",
-   "start": 108.793,
-   "end": 109.365
-  },
-  {
-   "text": "before",
-   "start": 109.365,
-   "end": 109.862
-  },
-  {
-   "text": "the",
-   "start": 109.862,
-   "end": 110.248
-  },
-  {
-   "text": "Aztec",
-   "start": 110.248,
-   "end": 110.708
-  },
-  {
-   "text": "capital",
-   "start": 110.708,
-   "end": 111.242
-  },
-  {
-   "text": "existed.",
-   "start": 111.242,
-   "end": 111.777
-  },
-  {
-   "text": "Or",
-   "start": 112.0,
-   "end": 112.284
-  },
-  {
-   "text": "B,",
-   "start": 112.284,
-   "end": 112.537
-  },
-  {
-   "text": "the",
-   "start": 112.537,
-   "end": 112.852
-  },
-  {
-   "text": "Roman",
-   "start": 112.852,
-   "end": 113.227
-  },
-  {
-   "text": "Empire",
-   "start": 113.227,
-   "end": 113.632
+   "start": 61.146,
+   "end": 61.661
   },
   {
    "text": "was",
-   "start": 113.632,
-   "end": 113.946
+   "start": 61.661,
+   "end": 62.007
   },
   {
-   "text": "still",
-   "start": 113.946,
-   "end": 114.321
+   "text": "already",
+   "start": 62.007,
+   "end": 62.488
   },
   {
-   "text": "standing",
-   "start": 114.321,
-   "end": 114.788
+   "text": "happening",
+   "start": 62.488,
+   "end": 63.037
   },
   {
-   "text": "when",
-   "start": 114.788,
-   "end": 115.132
+   "text": "there",
+   "start": 63.037,
+   "end": 63.451
+  },
+  {
+   "text": "by",
+   "start": 63.451,
+   "end": 63.764
+  },
+  {
+   "text": "1096.",
+   "start": 63.764,
+   "end": 64.144
+  },
+  {
+   "text": "In",
+   "start": 64.639,
+   "end": 65.017
+  },
+  {
+   "text": "1325,",
+   "start": 65.017,
+   "end": 65.476
+  },
+  {
+   "text": "while",
+   "start": 65.476,
+   "end": 65.975
   },
   {
    "text": "the",
-   "start": 115.132,
-   "end": 115.446
+   "start": 65.975,
+   "end": 66.394
+  },
+  {
+   "text": "Mexica",
+   "start": 66.394,
+   "end": 66.933
+  },
+  {
+   "text": "were",
+   "start": 66.933,
+   "end": 67.392
+  },
+  {
+   "text": "building",
+   "start": 67.392,
+   "end": 68.013
+  },
+  {
+   "text": "islands,",
+   "start": 68.013,
+   "end": 68.593
+  },
+  {
+   "text": "Oxford",
+   "start": 68.593,
+   "end": 69.133
+  },
+  {
+   "text": "already",
+   "start": 69.133,
+   "end": 69.713
+  },
+  {
+   "text": "had",
+   "start": 69.713,
+   "end": 70.132
+  },
+  {
+   "text": "colleges.",
+   "start": 70.132,
+   "end": 70.753
+  },
+  {
+   "text": "And",
+   "start": 71.279,
+   "end": 71.689
+  },
+  {
+   "text": "one",
+   "start": 71.689,
+   "end": 72.099
+  },
+  {
+   "text": "more,",
+   "start": 72.099,
+   "end": 72.549
+  },
+  {
+   "text": "Oriel,",
+   "start": 72.549,
+   "end": 73.038
+  },
+  {
+   "text": "got",
+   "start": 73.038,
+   "end": 73.448
+  },
+  {
+   "text": "its",
+   "start": 73.448,
+   "end": 73.858
+  },
+  {
+   "text": "royal",
+   "start": 73.858,
+   "end": 74.347
+  },
+  {
+   "text": "charter",
+   "start": 74.347,
+   "end": 74.916
+  },
+  {
+   "text": "in",
+   "start": 74.916,
+   "end": 75.286
+  },
+  {
+   "text": "1326.",
+   "start": 75.286,
+   "end": 75.736
+  },
+  {
+   "text": "The",
+   "start": 76.319,
+   "end": 76.588
+  },
+  {
+   "text": "island",
+   "start": 76.588,
+   "end": 76.935
+  },
+  {
+   "text": "city",
+   "start": 76.935,
+   "end": 77.231
+  },
+  {
+   "text": "kept",
+   "start": 77.231,
+   "end": 77.526
+  },
+  {
+   "text": "growing.",
+   "start": 77.526,
+   "end": 77.899
+  },
+  {
+   "text": "Under",
+   "start": 78.079,
+   "end": 78.478
+  },
+  {
+   "text": "a",
+   "start": 78.478,
+   "end": 78.747
+  },
+  {
+   "text": "ruler",
+   "start": 78.747,
+   "end": 79.145
+  },
+  {
+   "text": "who",
+   "start": 79.145,
+   "end": 79.479
+  },
+  {
+   "text": "took",
+   "start": 79.479,
+   "end": 79.846
+  },
+  {
+   "text": "power",
+   "start": 79.846,
+   "end": 80.244
+  },
+  {
+   "text": "in",
+   "start": 80.244,
+   "end": 80.546
+  },
+  {
+   "text": "1428,",
+   "start": 80.546,
+   "end": 80.912
+  },
+  {
+   "text": "it",
+   "start": 80.912,
+   "end": 81.214
+  },
+  {
+   "text": "joined",
+   "start": 81.214,
+   "end": 81.645
+  },
+  {
+   "text": "forces",
+   "start": 81.645,
+   "end": 82.075
+  },
+  {
+   "text": "with",
+   "start": 82.075,
+   "end": 82.442
+  },
+  {
+   "text": "two",
+   "start": 82.442,
+   "end": 82.776
+  },
+  {
+   "text": "neighbouring",
+   "start": 82.776,
+   "end": 83.332
+  },
+  {
+   "text": "cities,",
+   "start": 83.332,
+   "end": 83.763
+  },
+  {
+   "text": "and",
+   "start": 83.763,
+   "end": 84.097
+  },
+  {
+   "text": "became",
+   "start": 84.097,
+   "end": 84.528
+  },
+  {
+   "text": "the",
+   "start": 84.528,
+   "end": 84.862
+  },
+  {
+   "text": "main",
+   "start": 84.862,
+   "end": 85.228
+  },
+  {
+   "text": "power",
+   "start": 85.228,
+   "end": 85.627
+  },
+  {
+   "text": "in",
+   "start": 85.627,
+   "end": 85.928
+  },
+  {
+   "text": "central",
+   "start": 85.928,
+   "end": 86.392
+  },
+  {
+   "text": "Mexico.",
+   "start": 86.392,
+   "end": 86.822
+  },
+  {
+   "text": "The",
+   "start": 87.039,
+   "end": 87.364
   },
   {
    "text": "Aztec",
-   "start": 115.446,
-   "end": 115.822
+   "start": 87.364,
+   "end": 87.752
   },
   {
    "text": "Empire",
-   "start": 115.822,
-   "end": 116.227
+   "start": 87.752,
+   "end": 88.171
+  },
+  {
+   "text": "was",
+   "start": 88.171,
+   "end": 88.496
+  },
+  {
+   "text": "born.",
+   "start": 88.496,
+   "end": 88.852
+  },
+  {
+   "text": "When",
+   "start": 89.119,
+   "end": 89.465
+  },
+  {
+   "text": "the",
+   "start": 89.465,
+   "end": 89.781
+  },
+  {
+   "text": "Spanish",
+   "start": 89.781,
+   "end": 90.219
+  },
+  {
+   "text": "arrived",
+   "start": 90.219,
+   "end": 90.658
+  },
+  {
+   "text": "in",
+   "start": 90.658,
+   "end": 90.943
+  },
+  {
+   "text": "1519,",
+   "start": 90.943,
+   "end": 91.289
+  },
+  {
+   "text": "more",
+   "start": 91.289,
+   "end": 91.636
+  },
+  {
+   "text": "than",
+   "start": 91.636,
+   "end": 91.982
+  },
+  {
+   "text": "a",
+   "start": 91.982,
+   "end": 92.237
+  },
+  {
+   "text": "hundred",
+   "start": 92.237,
+   "end": 92.675
+  },
+  {
+   "text": "thousand",
+   "start": 92.675,
+   "end": 93.144
+  },
+  {
+   "text": "people",
+   "start": 93.144,
+   "end": 93.551
+  },
+  {
+   "text": "lived",
+   "start": 93.551,
+   "end": 93.928
+  },
+  {
+   "text": "there.",
+   "start": 93.928,
+   "end": 94.305
+  },
+  {
+   "text": "Two",
+   "start": 94.559,
+   "end": 95.05
+  },
+  {
+   "text": "years",
+   "start": 95.05,
+   "end": 95.636
+  },
+  {
+   "text": "later,",
+   "start": 95.636,
+   "end": 96.223
+  },
+  {
+   "text": "it",
+   "start": 96.223,
+   "end": 96.666
+  },
+  {
+   "text": "fell.",
+   "start": 96.666,
+   "end": 97.205
+  },
+  {
+   "text": "Mexico",
+   "start": 97.679,
+   "end": 98.091
+  },
+  {
+   "text": "City",
+   "start": 98.091,
+   "end": 98.441
+  },
+  {
+   "text": "stands",
+   "start": 98.441,
+   "end": 98.853
+  },
+  {
+   "text": "on",
+   "start": 98.853,
+   "end": 99.141
+  },
+  {
+   "text": "top",
+   "start": 99.141,
+   "end": 99.461
+  },
+  {
+   "text": "of",
+   "start": 99.461,
+   "end": 99.749
+  },
+  {
+   "text": "it",
+   "start": 99.749,
+   "end": 100.037
+  },
+  {
+   "text": "today.",
+   "start": 100.037,
+   "end": 100.418
+  },
+  {
+   "text": "And",
+   "start": 100.799,
+   "end": 101.148
+  },
+  {
+   "text": "Oxford",
+   "start": 101.148,
+   "end": 101.599
+  },
+  {
+   "text": "is",
+   "start": 101.599,
+   "end": 101.914
+  },
+  {
+   "text": "still",
+   "start": 101.914,
+   "end": 102.331
+  },
+  {
+   "text": "teaching.",
+   "start": 102.331,
+   "end": 102.848
+  },
+  {
+   "text": "So",
+   "start": 106.239,
+   "end": 106.532
+  },
+  {
+   "text": "which",
+   "start": 106.532,
+   "end": 106.919
+  },
+  {
+   "text": "breaks",
+   "start": 106.919,
+   "end": 107.338
+  },
+  {
+   "text": "your",
+   "start": 107.338,
+   "end": 107.693
+  },
+  {
+   "text": "brain",
+   "start": 107.693,
+   "end": 108.081
+  },
+  {
+   "text": "more?",
+   "start": 108.081,
+   "end": 108.436
+  },
+  {
+   "text": "A,",
+   "start": 108.639,
+   "end": 108.95
+  },
+  {
+   "text": "Oxford",
+   "start": 108.95,
+   "end": 109.447
+  },
+  {
+   "text": "was",
+   "start": 109.447,
+   "end": 109.832
+  },
+  {
+   "text": "teaching",
+   "start": 109.832,
+   "end": 110.404
+  },
+  {
+   "text": "before",
+   "start": 110.404,
+   "end": 110.901
+  },
+  {
+   "text": "the",
+   "start": 110.901,
+   "end": 111.287
+  },
+  {
+   "text": "Aztec",
+   "start": 111.287,
+   "end": 111.747
+  },
+  {
+   "text": "capital",
+   "start": 111.747,
+   "end": 112.281
+  },
+  {
+   "text": "existed.",
+   "start": 112.281,
+   "end": 112.816
+  },
+  {
+   "text": "Or",
+   "start": 113.039,
+   "end": 113.331
+  },
+  {
+   "text": "B,",
+   "start": 113.331,
+   "end": 113.592
+  },
+  {
+   "text": "the",
+   "start": 113.592,
+   "end": 113.916
+  },
+  {
+   "text": "Eastern",
+   "start": 113.916,
+   "end": 114.365
+  },
+  {
+   "text": "Roman",
+   "start": 114.365,
+   "end": 114.751
+  },
+  {
+   "text": "Empire",
+   "start": 114.751,
+   "end": 115.168
+  },
+  {
+   "text": "was",
+   "start": 115.168,
+   "end": 115.492
+  },
+  {
+   "text": "still",
+   "start": 115.492,
+   "end": 115.878
+  },
+  {
+   "text": "standing",
+   "start": 115.878,
+   "end": 116.358
+  },
+  {
+   "text": "when",
+   "start": 116.358,
+   "end": 116.713
+  },
+  {
+   "text": "the",
+   "start": 116.713,
+   "end": 117.037
+  },
+  {
+   "text": "Aztec",
+   "start": 117.037,
+   "end": 117.423
+  },
+  {
+   "text": "Empire",
+   "start": 117.423,
+   "end": 117.84
   },
   {
    "text": "began?",
-   "start": 116.227,
-   "end": 116.602
+   "start": 117.84,
+   "end": 118.227
   }
  ]
 }

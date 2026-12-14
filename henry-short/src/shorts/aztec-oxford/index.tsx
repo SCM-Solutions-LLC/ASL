@@ -25,7 +25,7 @@ const F = {
   they0: at("they", 0),
   their0: at("their", 0),
   eagle0: at("eagle", 0),
-  had0: at("had", 1),
+  had0: at("stories", 0),
   forest: at("forest"),
   lava: at("lava"),
   then0: at("then", 0),
@@ -210,16 +210,16 @@ const OLD = "sepia(0.15) contrast(1.12) brightness(1.06)";
 const NOW = "contrast(1.06) saturate(1.08) brightness(1.02)";
 
 const CREDIT = {
-  marsh: "Xochimilco canal, Mexico City, today · photo: Gael Simon (CC BY-SA 3.0)",
-  boturini: "Codex Boturini, 1500s · public domain",
-  mendoza: "Codex Mendoza, fol. 2r, about 1541 · Bodleian Libraries · public domain",
+  marsh: "Xochimilco canal, Mexico City, 2006 · photo: Gael Simon (CC BY-SA 3.0, cropped)",
+  boturini: "Codex Boturini, probably 1500s · public domain",
+  mendoza: "Codex Mendoza, fol. 2r, about 1541 · scan: Bodleian Libraries · public domain",
   map1524: "Map of Tenochtitlan, Nuremberg, 1524 · Newberry Library · public domain",
-  flag: "Zócalo, Mexico City · photo: Cvmontuy (CC BY 4.0)",
-  canal: "Xochimilco · photo: LBM1948 (CC BY-SA 4.0)",
-  templo: "Templo Mayor and the Metropolitan Cathedral · photo: Luisalvaz (CC BY-SA 4.0)",
-  merton: "Mob Quad, Merton College · photo: Hadrianus1959 (CC BY-SA 4.0)",
-  oriel: "Oriel College · photo: Andrew Shiva / Wikipedia (CC BY-SA 4.0)",
-  walls: "Theodosian Walls, Istanbul · photo: Carole Raddato (CC BY-SA 2.0)",
+  flag: "Zócalo, Mexico City · photo: Cvmontuy (CC BY 4.0, cropped)",
+  canal: "Xochimilco · photo: LBM1948 (CC BY-SA 4.0, cropped)",
+  templo: "Templo Mayor and the Metropolitan Cathedral · photo: Luisalvaz (CC BY-SA 4.0, cropped)",
+  merton: "Mob Quad, Merton College · photo: Hadrianus1959 (CC BY-SA 4.0, cropped)",
+  oriel: "Oriel College · photo: Andrew Shiva / Wikipedia (CC BY-SA 4.0, cropped)",
+  walls: "Theodosian Walls, Istanbul · photo: Carole Raddato (CC BY-SA 2.0, cropped)",
   globe: "Globe: Natural Earth, today's borders",
 };
 
@@ -325,7 +325,7 @@ const Recap: React.FC<{ a: number }> = ({ a }) => {
     ["1096", "Teaching at Oxford"],
     ["c. 1325", "The Mexica found Tenochtitlan"],
     ["1326", "Oriel College's royal charter"],
-    ["1428", "Triple Alliance: the Aztec Empire begins"],
+    ["1428–40", "Alliance with Texcoco and Tlacopan: the Aztec Empire begins"],
     ["1521", "Tenochtitlan falls"],
   ];
   return (
@@ -336,7 +336,7 @@ const Recap: React.FC<{ a: number }> = ({ a }) => {
         const ox = y === "1096" || y === "1326";
         return (
           <div key={y} style={{ position: "absolute", left: 70, top: 470 + i * 190, width: W - 140, display: "flex", alignItems: "center", gap: 30, opacity: Math.min(1, k), translate: `${(1 - Math.min(1, k)) * 80}px 0` }}>
-            <div style={{ flex: "none", width: 280, textAlign: "center", background: ox ? COLOR.white : COLOR.highlight, color: COLOR.ink, fontFamily: CAPTION, fontWeight: 900, fontSize: 62, padding: "14px 0" }}>{y}</div>
+            <div style={{ flex: "none", width: 280, textAlign: "center", background: ox ? COLOR.white : COLOR.highlight, color: COLOR.ink, fontFamily: CAPTION, fontWeight: 900, fontSize: y.length > 5 ? 50 : 62, padding: y.length > 5 ? "20px 0" : "14px 0" }}>{y}</div>
             <div style={{ fontFamily: CAPTION, fontWeight: 800, fontSize: 48, lineHeight: 1.1, color: COLOR.white }}>{t}</div>
           </div>
         );
@@ -444,14 +444,14 @@ const Ui: React.FC = () => {
 
       {/* tags */}
       <Tag from={8} to={F.across0 - X} x={540} y={H * 0.3} text="1325" size={110} />
-      <Tag from={20} to={F.across0 - X} x={540} y={H * 0.3 + 160} text="VALLEY OF MEXICO TODAY" size={40} tone="white" />
+      <Tag from={20} to={F.across0 - X} x={540} y={H * 0.3 + 160} text="VALLEY OF MEXICO, MODERN PHOTO" size={40} tone="white" />
       <Tag from={F.teach0} to={F.well - X} x={540} y={H * 0.78} text="TEACHING FOR 200+ YEARS" size={54} />
-      <Tag from={F.well + 6} to={F.their0 - X} x={540} y={H * 0.24} text="PAINTED IN THE 1500s" size={50} tone="white" />
+      <Tag from={F.well + 6} to={F.their0 - X} x={540} y={H * 0.24} text="PROBABLY PAINTED IN THE 1500s" size={44} tone="white" />
       <Tag from={F.their0 + 6} to={F.eagle0 - X} x={540} y={H * 0.2} text="PAINTED ABOUT 1541" size={50} tone="white" />
       <Tag from={F.eagle0} to={F.had0 - X} x={540} y={H * 0.7} text="THE SIGN: AN EAGLE ON A CACTUS" size={46} />
       <Tag from={F.forest} to={F.then0 - X} x={540} y={H * 0.24} text="A FOREST: CHAPULTEPEC" size={50} />
       <Tag from={F.lava} to={F.then0 - X} x={540} y={H * 0.24 + 120} text="OLD LAVA: TIZAPAN" size={50} />
-      <Tag from={F.then0 + 6} to={F.eagle1 - X} x={540} y={H * 0.2} text="PRINTED IN 1524, 200 YEARS LATER" size={42} tone="white" />
+      <Tag from={F.then0 + 6} to={F.eagle1 - X} x={540} y={H * 0.2} text="PRINTED IN 1524, ABOUT 200 YEARS LATER" size={38} tone="white" />
       <Tag from={F.texcoco} to={F.eagle1 - X} x={540} y={H * 0.72} text="LAKE TEXCOCO" size={64} />
       <Tag from={F.that0 + 6} to={F.built - X} x={540} y={H * 0.72} text="MEXICO CITY TODAY" size={56} />
       <Tag from={F.built + 6} to={F.called1 - X} x={540} y={H * 0.2} text="XOCHIMILCO TODAY" size={50} tone="white" />
@@ -460,16 +460,18 @@ const Ui: React.FC = () => {
       <Tag from={F.theres + 6} to={F.in1325 - X} x={540} y={H * 0.2} text="MERTON COLLEGE TODAY" size={46} tone="white" />
       <Tag from={F.in1325 + 10} to={F.oriel - X} x={540} y={H * 0.08} text="MEXICA: BUILDING ISLANDS" size={44} tone="white" />
       <Tag from={F.colleges - 10} to={F.oriel - X} x={540} y={H * 0.86} text="OXFORD: ALREADY HAS COLLEGES" size={44} tone="white" />
+      <Tag from={F.in1325 + 16} to={F.oriel - X} x={540} y={H * 0.08 + 90} text="MAP: 1524" size={34} />
+      <Tag from={F.in1325 + 16} to={F.oriel - X} x={540} y={H * 0.86 - 90} text="MERTON TODAY" size={34} />
       <Tag from={F.y1326} to={F.island2 - X} x={540} y={H * 0.68} text="ORIEL: ROYAL CHARTER 1326" size={60} />
       <Tag from={F.oriel} to={F.island2 - X} x={540} y={H * 0.2} text="ORIEL COLLEGE TODAY" size={46} tone="white" />
-      <Tag from={F.y1428} to={F.when0 - X} x={540} y={H * 0.2} text="1428" size={110} />
+      <Tag from={F.y1428} to={F.when0 - X} x={540} y={H * 0.2} text="1428–40" size={100} />
       <Tag from={F.aztec0} to={F.when0 - X} x={540} y={H * 0.8} text="THE AZTEC EMPIRE" size={72} tone="red" />
       <Tag from={F.hundred} to={F.two2 - X} x={540} y={H * 0.7} text="100,000+ PEOPLE BY 1519" size={64} />
       <Tag from={F.fell} to={F.and_ox - X} x={540} y={H * 0.2} text="1521" size={110} tone="red" />
       <Tag from={F.mexico2} to={F.and_ox - X} x={540} y={H * 0.72} text="TEMPLO MAYOR RUINS, TODAY" size={50} tone="white" />
       <Tag from={F.and_ox + 6} to={F.and_ox + 50} x={540} y={H * 0.7} text="STILL TEACHING" size={76} />
       <Tag from={F.a1} to={F.follow} x={540} y={H * 0.36} text="A: Oxford was teaching first" size={52} />
-      <Tag from={F.b1} to={F.follow} x={540} y={H * 0.56} text="B: Rome was still standing" size={52} />
+      <Tag from={F.b1} to={F.follow} x={540} y={H * 0.56} text="B: The Eastern Roman Empire was still standing" size={36} />
       <Tag from={F.b1 + 20} to={F.follow} x={540} y={H * 0.64} text="The Eastern Roman Empire lasted until 1453" size={36} tone="white" />
 
       {/* credits */}

@@ -457,7 +457,7 @@ const AztecCover: React.FC = () => (
         THAN... ?
       </div>
     </div>
-    <div style={{ ...word(30, "#ccc"), top: 1660, letterSpacing: "0.04em", textTransform: "none" }}>Codex Mendoza, about 1541 · Bodleian Libraries · public domain</div>
+    <div style={{ ...word(30, "#ccc"), top: 1660, letterSpacing: "0.04em", textTransform: "none" }}>Codex Mendoza, about 1541 · scan: Bodleian Libraries · public domain</div>
   </AbsoluteFill>
 );
 const AztecYouTube: React.FC = () => (
