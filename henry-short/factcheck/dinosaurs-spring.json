@@ -1,503 +1,311 @@
 {
-  "script": "script/dinosaurs-spring.txt",
-  "sha256": "3ab1585b928d18374e8385703d488e31a3ba739bd3d051188157cf9efd24e9af",
-  "checked": "2026-12-11",
-  "claims": [
-    {
-      "n": 1,
-      "claim": "The asteroid that ended the age of dinosaurs struck sixty-six million years ago.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "Abstract: 'The Cretaceous-Palaeogene mass extinction around 66 million years ago was triggered by the Chicxulub asteroid impact ... including all non-avian dinosaurs'. 'Ended the age of dinosaurs' avoids the false 'killed all dinosaurs' (D22: 'birds survived into the Palaeogene')."
-    },
-    {
-      "n": 2,
-      "claim": "Hook as heard by a viewer who swipes at second two: an asteroid ended the age of dinosaurs 66 million years ago, and scientists think they know the season.",
-      "where": "spoken (A4 hook)",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "Both parts true as stated: 66 Myr / Chicxulub / non-avian dinosaurs (abstract); season 'we demonstrate that the impact ... took place during boreal spring' (abstract). 'Think they know' is appropriately hedged for one team's result. No false belief left at second two."
-    },
-    {
-      "n": 3,
-      "claim": "Scientists think they know what season it was.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "Title 'The Mesozoic terminated in boreal spring'; abstract 'we demonstrate that the impact ... took place during boreal spring'."
-    },
-    {
-      "n": 4,
-      "claim": "And that season may help explain who survived.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "Abstract: 'We postulate that the timing of the Chicxulub impact in boreal spring and austral autumn was a major influence on selective biotic survival'. 'May' matches 'postulate'."
-    },
-    {
-      "n": 5,
-      "claim": "The clue comes from fish that died the day it hit.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "Abstract: 'by studying fishes that died on the day the Mesozoic era ended'."
-    },
-    {
-      "n": 6,
-      "claim": "In North Dakota ... there's a fossil site called Tanis.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'The Tanis event deposit in North Dakota (USA)'; Methods: 'the Tanis locality in south-western North Dakota'."
-    },
-    {
-      "n": 7,
-      "claim": "about three thousand kilometres from the crater",
-      "where": "spoken",
-      "verdict": "unverified",
-      "source_checked": "Tried doi:10.1073/pnas.1817407116 via pnas.org, doi.org, pmc.ncbi.nlm.nih.gov/articles/PMC6486721, eutils efetch, Europe PMC, Crossref: all refused by this machine's proxy (403). Read only kit_src/dinosaurs-spring/quotes-depalma2019*.txt (excerpts prepared on the author side). Also searched D22 full text for the distance: it gives only 'more than 3,500 km' for impact effects in general, nothing for Tanis.",
-      "note": "The figure rests only on DePalma et al. 2019 (~3,000 / ~3,050 km), which could not be opened from this machine. The local excerpt file does contain those lines, but it is a copy prepared on the author side, not the source; A7 asks the checker to open the cited source. To clear: someone opens PMC6486721 or pnas.org and confirms the two quoted sentences, or allow one of those hosts for this machine and re-run."
-    },
-    {
-      "n": 8,
-      "claim": "Minutes after the impact, a surge of water swept up a river there",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'Tens of minutes after the impact, the seiche agitated large volumes of water and soil in the estuary of the Tanis river. As the seiche proceeded upstream...'. 'Minutes' covers 'tens of minutes'; surge = seiche."
-    },
-    {
-      "n": 9,
-      "claim": "while tiny beads of glass, made from melted rock, rained down from the sky",
-      "where": "spoken",
-      "verdict": "unverified",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11; Tried doi:10.1073/pnas.1817407116 via pnas.org, doi.org, pmc.ncbi.nlm.nih.gov/articles/PMC6486721, eutils efetch, Europe PMC, Crossref: all refused by this machine's proxy (403). Read only kit_src/dinosaurs-spring/quotes-depalma2019*.txt (excerpts prepared on the author side).",
-      "note": "D22 confirms 'impact spherules rained down from the sky' while the seiche moved upstream, and mentions 'impact glass fallout' in general, but nowhere says the Tanis spherules were glass or formed from melted rock. That identification ('impact-melt spherules', 'unaltered impact glass') comes only from DePalma 2019, which could not be opened. Either confirm the DP19 lines from the primary text, or reword to what D22 supports (e.g. 'tiny beads from the impact rained down')."
-    },
-    {
-      "n": 10,
-      "claim": "Paddlefish and sturgeon were buried alive, with those beads caught in their gills.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'abundant acipenseriforms - sturgeons and paddlefishes - ... buried alive with numerous impact spherules in their gills'."
-    },
-    {
-      "n": 11,
-      "claim": "Paddlefish feed by straining water through their gills.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'the latest Maastrichtian paddlefishes of Tanis were filter feeders that presumably consumed copepods and other zooplankton'; spherules 'filtered out of the surrounding waters' by the gill rakers."
-    },
-    {
-      "n": 12,
-      "claim": "So the beads show these fish were still alive, and feeding, as it all came down.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "Spherules 'present exclusively in its gill rakers ... had not yet proceeded into the oral cavity ... which implies that the acipenseriforms were alive and foraging during the bolide impact'."
-    },
-    {
-      "n": 13,
-      "claim": "Their bones held another clue: a calendar.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "Abstract: osteohistology and isotope records 'reveal annual cyclicity across the final years of the Cretaceous'. 'Calendar' is a fair figure of speech for an annual record."
-    },
-    {
-      "n": 14,
-      "claim": "Like tree rings, these bones grow a thick band each year when food is plentiful, then pause and leave a thin line over the winter.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'a thick (favourable) growth zone, a thinner (slowly deposited) annulus and, ultimately, a LAG'; Methods: 'a LAG forms when growth periodically ceases until the next growth season'; Fig. 3 caption ties minima to winter; feeding 'determined by fluctuating food availability'. Tree-ring wording is an analogy; the annulus is folded into 'pause' (simplification, not a change)."
-    },
-    {
-      "n": 15,
-      "claim": "The team studied six of these fish under the microscope",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'We prepared dermal bone slices of six acipenseriform specimens as microscopic slides'; 'three paddlefish dentaries and three sturgeon pectoral fin spines'."
-    },
-    {
-      "n": 16,
-      "claim": "and scanned some with X-rays from a particle accelerator in France.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'propagation phase-contrast synchrotron radiation micro-computed tomography on beamline BM05 of the European Synchrotron Radiation Facility, France' (Grenoble). Methods show only some samples were scanned, so 'some' is right. 'Particle accelerator' is the textbook definition of a synchrotron, not a claim D22 makes."
-    },
-    {
-      "n": 17,
-      "claim": "In all six, a winter line had just formed, and the new band after it was still thin.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'the six fishes perished ... while forming a growth zone shortly after a LAG was deposited ... an early stage of the favourable growth season'; 'the last recorded growth season had thus not yet climaxed'."
-    },
-    {
-      "n": 18,
-      "claim": "Chemistry in one jawbone agreed: that year's feeding season hadn't peaked yet.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'Carbon isotope records across the growth record of Paddlefish VUA.GG.2017.X-2724 indicate that ... the feeding season had thus not yet climaxed - corroborating a boreal spring death'. X-2724 is a paddlefish dentary (lower jaw), per the Fig. 3 caption."
-    },
-    {
-      "n": 19,
-      "claim": "So the asteroid struck in spring. That's spring in the north. South of the equator, it was autumn.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'Seasonal timing of the Chicxulub impact in boreal spring and austral autumn' (Conclusions)."
-    },
-    {
-      "n": 20,
-      "claim": "And that timing may have mattered.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'We postulate ... was a major influence on selective biotic survival'. Hedged with 'may'."
-    },
-    {
-      "n": 21,
-      "claim": "Spring is when many animals breed, and the scientists argue that most dinosaurs, with their slow-hatching eggs, were especially vulnerable.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'In many taxa, annual reproduction and growth take place during spring. Species with longer incubation times, such as non-avian reptiles, including pterosaurs and most dinosaurs, were arguably more vulnerable ... than other groups (for example, birds).' (The SOURCES block's quoted line for item 15 omits 'most'; the spoken script has it, which is right.)"
-    },
-    {
-      "n": 22,
-      "claim": "In the south, they suggest, some mammals may already have been tucked into burrows for the winter.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'wildfires raging across the Southern Hemisphere may have been evaded by hibernating mammals that were already sheltered in burrows in anticipation of austral winter.' Marked as their suggestion."
-    },
-    {
-      "n": 23,
-      "claim": "And in Patagonia, one study found, plant-eating insects bounced back in about four million years. In North America, it took nine.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41559-016-0012 (doi:10.1038/s41559-016-0012), abstract fetched by curl 2026-12-11",
-      "note": "Abstract: insect-feeding damage on 3,646 leaves, Chubut, Patagonia: 'recovery to pre-extinction levels occurred within approximately 4 Myr compared with approximately 9 Myr in WINA'. WINA = western interior North America, the only North American record, so 'North America' is a fair shortening; 'bounced back' = recovery of insect-herbivore damage diversity, which the abstract frames as recovery of insect herbivores."
-    },
-    {
-      "n": 24,
-      "claim": "So if the asteroid had struck in winter, would different animals have survived?",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "Open question on D22's postulate, asserts no fact."
-    },
-    {
-      "n": 25,
-      "claim": "66 million years ago / What season?",
-      "where": "on-screen: headline",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "Abstract: 'around 66 million years ago'."
-    },
-    {
-      "n": 26,
-      "claim": "The clue: / a fossil fish",
-      "where": "on-screen: headline",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "Study is based on fossil acipenseriform fishes from Tanis."
-    },
-    {
-      "n": 27,
-      "claim": "Tanis, / North Dakota",
-      "where": "on-screen: headline",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'The Tanis event deposit in North Dakota (USA)'."
-    },
-    {
-      "n": 28,
-      "claim": "Minutes after / the impact",
-      "where": "on-screen: headline",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'Tens of minutes after the impact'."
-    },
-    {
-      "n": 29,
-      "claim": "Buried alive / beads in the gills",
-      "where": "on-screen: headline",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'buried alive with numerous impact spherules in their gills'."
-    },
-    {
-      "n": 30,
-      "claim": "Their bones: / a calendar",
-      "where": "on-screen: headline",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'reveal annual cyclicity'."
-    },
-    {
-      "n": 31,
-      "claim": "Six fish / checked",
-      "where": "on-screen: headline",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'six acipenseriform specimens'."
-    },
-    {
-      "n": 32,
-      "claim": "Every one: / just after winter",
-      "where": "on-screen: headline",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'the six fishes perished ... shortly after a LAG was deposited'; LAG = growth stop outside the favourable season (winter, Fig. 3 caption)."
-    },
-    {
-      "n": 33,
-      "claim": "It struck / in spring",
-      "where": "on-screen: headline",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "Boreal spring; shown as the narration says 'spring in the north'."
-    },
-    {
-      "n": 34,
-      "claim": "North: / breeding season",
-      "where": "on-screen: headline",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'places the event at a particularly sensitive stage for biological life cycles in the Northern Hemisphere. In many taxa, annual reproduction and growth take place during spring.'"
-    },
-    {
-      "n": 35,
-      "claim": "South: / ready for winter",
-      "where": "on-screen: headline (with THEIR SUGGESTION tag)",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'already sheltered in burrows in anticipation of austral winter'; labelled as their suggestion."
-    },
-    {
-      "n": 36,
-      "claim": "Patagonia / bounced back faster",
-      "where": "on-screen: headline",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41559-016-0012 (doi:10.1038/s41559-016-0012), abstract fetched by curl 2026-12-11",
-      "note": "~4 Myr vs ~9 Myr in WINA."
-    },
-    {
-      "n": 37,
-      "claim": "TODAY'S COASTLINES / TODAY'S MAP",
-      "where": "on-screen: tags on globe shots",
-      "verdict": "confirmed",
-      "source_checked": "src/shorts/dinosaurs-spring/three.tsx (globe texture img/dinosaurs-spring/earth-bluemarble-apr.jpg); kit_src/dinosaurs-spring/LICENCES.md (NASA Blue Marble Next Generation, 2004)",
-      "note": "Disclaimer is true: the globe texture is a modern NASA Blue Marble map, not a 66-Myr palaeogeography."
-    },
-    {
-      "n": 38,
-      "claim": "WHAT TIME OF YEAR?",
-      "where": "on-screen: tag",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "A question, no claim; the season is the paper's subject."
-    },
-    {
-      "n": 39,
-      "claim": "A FOSSIL FISH, SCANNED",
-      "where": "on-screen: tag on D22 Fig. 1",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11; public/img/dinosaurs-spring/during2022-fig1.png",
-      "note": "Fig. 1a: 'Three-dimensional rendering of paddlefish FAU.DGS.ND.161.4559.T', synchrotron-scanned at ESRF (Methods)."
-    },
-    {
-      "n": 40,
-      "claim": "ABOUT 3,000 KM",
-      "where": "on-screen: tag between Tanis and the crater",
-      "verdict": "unverified",
-      "source_checked": "Tried doi:10.1073/pnas.1817407116 via pnas.org, doi.org, pmc.ncbi.nlm.nih.gov/articles/PMC6486721, eutils efetch, Europe PMC, Crossref: all refused by this machine's proxy (403). Read only kit_src/dinosaurs-spring/quotes-depalma2019*.txt (excerpts prepared on the author side).",
-      "note": "Same as the spoken distance: rests only on DePalma 2019, which could not be opened from this machine."
-    },
-    {
-      "n": 41,
-      "claim": "A SURGE OF WATER",
-      "where": "on-screen: tag on river scene",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "Seiche moving upstream in the Tanis river."
-    },
-    {
-      "n": 42,
-      "claim": "GLASS BEADS FALLING",
-      "where": "on-screen: tag on river scene",
-      "verdict": "unverified",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11; Tried doi:10.1073/pnas.1817407116 via pnas.org, doi.org, pmc.ncbi.nlm.nih.gov/articles/PMC6486721, eutils efetch, Europe PMC, Crossref: all refused by this machine's proxy (403). Read only kit_src/dinosaurs-spring/quotes-depalma2019*.txt (excerpts prepared on the author side).",
-      "note": "Falling spherules are confirmed by D22; that they are glass is sourced only to DePalma 2019 (not reachable). Confirm DP19 from the primary text or relabel (e.g. 'IMPACT BEADS FALLING')."
-    },
-    {
-      "n": 43,
-      "claim": "GLASS BEADS IN ITS GILLS",
-      "where": "on-screen: tag on D22 Supplementary Video 1",
-      "verdict": "unverified",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11; Tried doi:10.1073/pnas.1817407116 via pnas.org, doi.org, pmc.ncbi.nlm.nih.gov/articles/PMC6486721, eutils efetch, Europe PMC, Crossref: all refused by this machine's proxy (403). Read only kit_src/dinosaurs-spring/quotes-depalma2019*.txt (excerpts prepared on the author side).",
-      "note": "D22 Supplementary Video 1: '3D reconstruction of paddlefish FAU.DGS.ND.161.4559.T showing impact spherules trapped in its gill rakers' - beads in the gills confirmed; 'glass' again rests only on DePalma 2019 ('unaltered glassy spherules embedded in amber'), not reachable. Confirm or relabel (e.g. 'IMPACT BEADS IN ITS GILLS')."
-    },
-    {
-      "n": 44,
-      "claim": "A PADDLEFISH TODAY",
-      "where": "on-screen: tag on USFWS photo",
-      "verdict": "confirmed",
-      "source_checked": "public/img/dinosaurs-spring/paddlefish-usfws.jpg (viewed); kit_src/dinosaurs-spring/LICENCES.md (USFWS 'Paddlefish-USFWS-Fish-and-Aquatic-Conservation-2160x1440')",
-      "note": "Living American paddlefish (Polyodon spathula), unmistakable paddle rostrum; USFWS file title agrees."
-    },
-    {
-      "n": 45,
-      "claim": "UNDER THE MICROSCOPE",
-      "where": "on-screen: tag on D22 Fig. 2",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "Fig. 2: 'Osteohistological thin sections of five acipenseriform fishes ... Thin sections in transmitted light'."
-    },
-    {
-      "n": 46,
-      "claim": "X-RAY SCAN, FRANCE",
-      "where": "on-screen: tag on D22 Fig. 3c crop",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11; public/img/dinosaurs-spring/during2022-fig3.png (crop x 0.49-0.71 = panel c)",
-      "note": "Fig. 3c is a cell-density map of a virtual thick section from the synchrotron data ('Scanning data visualized in b and c'); scanned at ESRF BM05, Grenoble, France."
-    },
-    {
-      "n": 47,
-      "claim": "FEEDING NOT YET PEAKED",
-      "where": "on-screen: tag on D22 Fig. 3a",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'the feeding season had thus not yet climaxed'."
-    },
-    {
-      "n": 48,
-      "claim": "SLOW-HATCHING EGGS",
-      "where": "on-screen: tag",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'Species with longer incubation times ... including ... most dinosaurs'."
-    },
-    {
-      "n": 49,
-      "claim": "THEIR SUGGESTION",
-      "where": "on-screen: tag",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "The burrow idea is D22's hypothesis ('may have been evaded'), correctly labelled."
-    },
-    {
-      "n": 50,
-      "claim": "Tanis / North Dakota",
-      "where": "on-screen: leader on globe",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'south-western North Dakota'. Marker position approximate (site not published); fine at globe scale."
-    },
-    {
-      "n": 51,
-      "claim": "The crater / Yucatán, Mexico",
-      "where": "on-screen: leader on globe",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11; https://www.nature.com/articles/s41559-016-0012 (doi:10.1038/s41559-016-0012), abstract fetched by curl 2026-12-11",
-      "note": "D22: 'Chicxulub asteroid impact on the present-day Yucatán Peninsula'; DN16: 'Chicxulub impact structure in Mexico'."
-    },
-    {
-      "n": 52,
-      "claim": "Fish fossils / in the Tanis rock",
-      "where": "on-screen: leader on D22 Extended Data Fig. 1",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11; public/img/dinosaurs-spring/during2022-extfig1.jpg (viewed)",
-      "note": "Leader points at panel e: 'acipenseriforms in the field at the Tanis locality', sturgeon fin spines X-2743M/X-2744M in the rock."
-    },
-    {
-      "n": 53,
-      "claim": "Mouth open / straining food from the water",
-      "where": "on-screen: leader on living paddlefish",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11; paddlefish-usfws.jpg (viewed: mouth open, gill rakers visible)",
-      "note": "Paddlefishes are filter feeders (D22)."
-    },
-    {
-      "n": 54,
-      "claim": "Caught in the gills / not swallowed: still feeding",
-      "where": "on-screen: leader on D22 Fig. 1",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'present exclusively in its gill rakers ... had not yet proceeded into the oral cavity ... alive and foraging'."
-    },
-    {
-      "n": 55,
-      "claim": "Thick band / food is plentiful",
-      "where": "on-screen: leader on drawn bone",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "Thick favourable growth zone; feeding pattern 'determined by fluctuating food availability'."
-    },
-    {
-      "n": 56,
-      "claim": "Thin line / a winter pause",
-      "where": "on-screen: leader on drawn bone",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "LAG: 'growth periodically ceases until the next growth season'; winter per Fig. 3 caption."
-    },
-    {
-      "n": 57,
-      "claim": "Last winter line",
-      "where": "on-screen: leader",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "Last LAG before death."
-    },
-    {
-      "n": 58,
-      "claim": "New band / only just started",
-      "where": "on-screen: leader",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'forming a growth zone shortly after a LAG ... early stage of the favourable growth season'."
-    },
-    {
-      "n": 59,
-      "claim": "Its last growth",
-      "where": "on-screen: leader on D22 Fig. 3a",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11; during2022-fig3.png",
-      "note": "Leader at the top (0 mm, outermost) of the isotope series = the last growth before death."
-    },
-    {
-      "n": 60,
-      "claim": "North: spring / South: autumn",
-      "where": "on-screen: leaders on globe",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "'boreal spring and austral autumn'."
-    },
-    {
-      "n": 61,
-      "claim": "PLANT-EATING INSECTS: TIME TO BOUNCE BACK; Patagonia (south) ~4 million yrs; North America ~9 million yrs (bars 4:9)",
-      "where": "on-screen: chart",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41559-016-0012 (doi:10.1038/s41559-016-0012), abstract fetched by curl 2026-12-11; src/shorts/dinosaurs-spring/index.tsx Recovery (bar widths unit*4 and unit*9)",
-      "note": "~4 Myr Patagonia vs ~9 Myr WINA; bars in true 4:9 ratio. 'North America' = western interior North America (only NA record)."
-    },
-    {
-      "n": 62,
-      "claim": "A winter impact: who lives?",
-      "where": "on-screen: closing card",
-      "verdict": "confirmed",
-      "source_checked": "https://www.nature.com/articles/s41586-022-04446-1 (doi:10.1038/s41586-022-04446-1), full text fetched by curl 2026-12-11",
-      "note": "Open question, no factual assertion."
-    }
-  ]
+ "script": "script/dinosaurs-spring.txt",
+ "sha256": "3ab1585b928d18374e8385703d488e31a3ba739bd3d051188157cf9efd24e9af",
+ "checked": "2026-12-14",
+ "claims": [
+  {
+   "n": 1,
+   "claim": "The asteroid that ended the age of dinosaurs struck sixty-six million years ago (hook, A4)",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1; DP19 full text, PMC6486721 via NCBI efetch",
+   "note": "'around 66 million years ago was triggered by the Chicxulub asteroid impact'. True standing alone; does not say all dinosaurs died (birds survived)."
+  },
+  {
+   "n": 2,
+   "claim": "Scientists think they know what season it was",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1",
+   "note": "'we demonstrate that the impact ... took place during boreal spring'. 'Think' is a fair hedge."
+  },
+  {
+   "n": 3,
+   "claim": "That season may help explain who survived",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1",
+   "note": "'We postulate that the timing ... was a major influence on selective biotic survival'."
+  },
+  {
+   "n": 4,
+   "claim": "The clue comes from fish that died the day it hit",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1",
+   "note": "'fishes that died on the day the Mesozoic era ended'."
+  },
+  {
+   "n": 5,
+   "claim": "Tanis is a fossil site in North Dakota, about 3,000 km from the crater",
+   "where": "spoken; on-screen: Tanis / North Dakota; ABOUT 3,000 KM",
+   "verdict": "confirmed",
+   "source_checked": "DP19 full text, PMC6486721 via NCBI efetch",
+   "note": "'paleoepicentral distance of ~3,050 km'; 'southwestern North Dakota'."
+  },
+  {
+   "n": 6,
+   "claim": "Minutes after the impact a surge of water swept up a river there",
+   "where": "spoken; on-screen: Minutes after / the impact; A SURGE OF WATER",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1; DP19 full text, PMC6486721 via NCBI efetch",
+   "note": "D22: 'Tens of minutes after the impact'; DP19 bounds the surges at '~13 min and 2 h' and uses 'minutes after impact' itself. Not contradicted, but low-end; 'Tens of minutes after' would be tighter (optional)."
+  },
+  {
+   "n": 7,
+   "claim": "Tiny beads of glass, made from melted rock, rained down from the sky",
+   "where": "spoken; on-screen: GLASS BEADS FALLING",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1; DP19 full text, PMC6486721 via NCBI efetch",
+   "note": "'impact spherules rained down from the sky'; 'impact-melt spherules from the ejecta curtain'; most 0.3 to 1.4 mm. True of the moment they fell."
+  },
+  {
+   "n": 8,
+   "claim": "Paddlefish and sturgeon were buried alive, with those beads caught in their gills",
+   "where": "spoken; on-screen: Buried alive / beads in the gills",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1; DP19 full text, PMC6486721 via NCBI efetch",
+   "note": "'buried alive with numerous impact spherules in their gills'. DP19: in 'more than 50%' of carcasses, so not every fish; the script does not say every."
+  },
+  {
+   "n": 9,
+   "claim": "Paddlefish feed by straining water through their gills",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1; DP19 full text, PMC6486721 via NCBI efetch",
+   "note": "D22: 'were filter feeders'; DP19: 'sieve food with their gills while swimming open-mouthed'."
+  },
+  {
+   "n": 10,
+   "claim": "The beads show these fish were still alive, and feeding, as it all came down",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1",
+   "note": "'implies that the acipenseriforms were alive and foraging during the bolide impact'. The source draws it for both groups."
+  },
+  {
+   "n": 11,
+   "claim": "Their bones held a calendar",
+   "where": "spoken; on-screen: Their bones: / a calendar",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1",
+   "note": "'reveal annual cyclicity across the final years of the Cretaceous'."
+  },
+  {
+   "n": 12,
+   "claim": "Like tree rings, a thick band each year when food is plentiful, then a pause and a thin line over the winter",
+   "where": "spoken; on-screen: Thick band / food is plentiful; Thin line / a winter pause",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1",
+   "note": "'thick (favourable) growth zone, a thinner (slowly deposited) annulus and, ultimately, a LAG'; a LAG forms 'when growth periodically ceases until the next growth season starts'. Simplified, not changed."
+  },
+  {
+   "n": 13,
+   "claim": "Six fish studied under the microscope",
+   "where": "spoken; on-screen: Six fish / checked",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1",
+   "note": "'bone slices of six acipenseriform specimens as microscopic slides'; three paddlefish, three sturgeon."
+  },
+  {
+   "n": 14,
+   "claim": "Some scanned with X-rays from a particle accelerator in France",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1",
+   "note": "Methods: four of the six scanned at the 'European Synchrotron Radiation Facility, Grenoble, France'."
+  },
+  {
+   "n": 15,
+   "claim": "In all six, a winter line had just formed and the new band was still thin",
+   "where": "spoken; on-screen: Every one: / just after winter; Last winter line; New band / only just started",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1",
+   "note": "'the six fishes perished ... while forming a growth zone shortly after a LAG was deposited'."
+  },
+  {
+   "n": 16,
+   "claim": "Chemistry in one jawbone agreed: that year's feeding season hadn't peaked yet",
+   "where": "spoken; on-screen: Its last growth; FEEDING NOT YET PEAKED",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1; Fig. 3a image file",
+   "note": "'the feeding season had thus not yet climaxed'. Leader point (0.168, 0.117) lands on the outermost data point of Fig. 3a."
+  },
+  {
+   "n": 17,
+   "claim": "So the asteroid struck in spring",
+   "where": "spoken",
+   "verdict": "fix",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1; DePalma et al. 2021, Sci Rep, nature.com/articles/s41598-021-03232-9 (not cited in SOURCES)",
+   "note": "D22 does say it ('took place during boreal spring'). But a second peer-reviewed study of the same site, not in SOURCES, concludes 'boreal Spring/Summer' and narrows to 'late Spring to mid-Summer'. That paper has carried an Editor's Note since 9 Dec 2022 that 'the reliability of data presented in this manuscript is currently in question'. A3 requires SOURCES to record the disagreement and why D22 is preferred; SOURCES does not mention it. The flat verdict also drops the hook's 'think', which SOURCES item 1 justifies as 'one team's result from one site'. Change: add the 2021 paper and its Editor's Note to SOURCES, and say e.g. 'So, the team concluded, the asteroid struck in spring.'"
+  },
+  {
+   "n": 18,
+   "claim": "It struck / in spring",
+   "where": "on-screen: It struck / in spring",
+   "verdict": "fix",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1; DePalma et al. 2021, Sci Rep, nature.com/articles/s41598-021-03232-9 (not cited in SOURCES)",
+   "note": "Same issue as the spoken line. Change: record the conflict in SOURCES; headline could be 'Their verdict: / spring'."
+  },
+  {
+   "n": 19,
+   "claim": "Spring in the north, autumn south of the equator",
+   "where": "spoken; on-screen: North: spring; South: autumn",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1",
+   "note": "'boreal spring and austral autumn'."
+  },
+  {
+   "n": 20,
+   "claim": "That timing may have mattered",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1",
+   "note": "'We postulate'; hedge kept."
+  },
+  {
+   "n": 21,
+   "claim": "Spring is when many animals breed",
+   "where": "spoken; on-screen: North: / breeding season",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1",
+   "note": "'In many taxa, annual reproduction and growth take place during spring.'"
+  },
+  {
+   "n": 22,
+   "claim": "The scientists argue most dinosaurs, with slow-hatching eggs, were especially vulnerable",
+   "where": "spoken; on-screen: SLOW-HATCHING EGGS",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1",
+   "note": "'Species with longer incubation times, such as ... most dinosaurs, were arguably more vulnerable'."
+  },
+  {
+   "n": 23,
+   "claim": "In the south, they suggest, some mammals may already have been in burrows for the winter",
+   "where": "spoken; on-screen: South: / ready for winter; THEIR SUGGESTION",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1",
+   "note": "'may have been evaded by hibernating mammals that were already sheltered in burrows in anticipation of austral winter'."
+  },
+  {
+   "n": 24,
+   "claim": "In Patagonia, one study found, plant-eating insects bounced back in about four million years",
+   "where": "spoken; on-screen: Patagonia / bounced back faster; Patagonia (south) ~4 million yrs",
+   "verdict": "confirmed",
+   "source_checked": "DN16 abstract, nature.com/articles/s41559-016-0012",
+   "note": "'recovery to pre-extinction levels occurred within approximately 4 Myr'. The measure is diversity of insect damage on leaves; specialised leaf miners did not survive. The authors themselves read it as herbivore recovery."
+  },
+  {
+   "n": 25,
+   "claim": "In North America, it took nine",
+   "where": "spoken",
+   "verdict": "fix",
+   "source_checked": "DN16 abstract, nature.com/articles/s41559-016-0012",
+   "note": "Source: 'approximately 9 Myr in WINA', defined as 'western interior North America'. 'North America' is wider than the data. Change: 'In western North America, it took about nine.'"
+  },
+  {
+   "n": 26,
+   "claim": "North America ~9 million yrs",
+   "where": "on-screen: chart: North America",
+   "verdict": "fix",
+   "source_checked": "DN16 abstract, nature.com/articles/s41559-016-0012",
+   "note": "Same: the figure is for 'western interior North America'. Change the bar label to 'Western North America'."
+  },
+  {
+   "n": 27,
+   "claim": "If it had struck in winter, would different animals have survived?",
+   "where": "spoken; on-screen: A winter impact: who lives?",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1",
+   "note": "Open question, asserts no fact."
+  },
+  {
+   "n": 28,
+   "claim": "What season? / What time of year? / It hit in which season? Fossil fish know",
+   "where": "on-screen: hook headline, WHAT TIME OF YEAR?, cover",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1; cover PNG",
+   "note": "Questions plus a figurative line; nothing false left with a viewer who swipes away."
+  },
+  {
+   "n": 29,
+   "claim": "TODAY'S COASTLINES / TODAY'S MAP",
+   "where": "on-screen: TODAY'S COASTLINES; TODAY'S MAP",
+   "verdict": "confirmed",
+   "source_checked": "cover PNG, index.tsx",
+   "note": "The globe shows the modern Gulf and Florida, so the label is true of the picture."
+  },
+  {
+   "n": 30,
+   "claim": "The crater / Yucatan, Mexico",
+   "where": "on-screen: The crater / Yucatan, Mexico",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1",
+   "note": "'Chicxulub asteroid impact on the present-day Yucatan Peninsula'."
+  },
+  {
+   "n": 31,
+   "claim": "A FOSSIL FISH, SCANNED",
+   "where": "on-screen: A FOSSIL FISH, SCANNED",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1 Fig. 1 caption and image",
+   "note": "'Three-dimensional rendering of paddlefish FAU.DGS.ND.161.4559.T'. It is not one of the six sampled fish; the label does not claim so."
+  },
+  {
+   "n": 32,
+   "claim": "GLASS BEADS IN ITS GILLS",
+   "where": "on-screen: GLASS BEADS IN ITS GILLS",
+   "verdict": "fix",
+   "source_checked": "DP19 full text, PMC6486721 via NCBI efetch; D22 full text, nature.com/articles/s41586-022-04446-1 Supplementary Video 1 caption; the clip file; index.tsx",
+   "note": "(1) Wording: D22 calls them 'impact spherules', not glass. DP19: 'most Tanis spherules are diagenetically altered to smectitic clay'; the unaltered glass it describes is in amber. Change: 'IMPACT BEADS IN ITS GILLS'. (2) Picture, inferred from code and not rendered: Shot is not a Sequence, so the clip plays from 5 s plus the global time (about 33.5 s), past the end of the 38 s file. The last frames are a close-up inside one bead with no gills in view. Wrap the clip in a Sequence and start at about 12 to 16 s, where beads and gills show together."
+  },
+  {
+   "n": 33,
+   "claim": "Fish fossils / in the Tanis rock",
+   "where": "on-screen: Fish fossils / in the Tanis rock",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1 Extended Data Fig. 1 caption and image",
+   "note": "Panel e: sturgeon fin spines 'relative to their respective sturgeon carcasses in the Tanis deposit'."
+  },
+  {
+   "n": 34,
+   "claim": "A PADDLEFISH TODAY",
+   "where": "on-screen: A PADDLEFISH TODAY",
+   "verdict": "confirmed",
+   "source_checked": "photo file in public/img",
+   "note": "A living paddlefish, recognisable by its long paddle snout. USFWS origin not checked."
+  },
+  {
+   "n": 35,
+   "claim": "Mouth open / straining food from the water",
+   "where": "on-screen: Mouth open / straining food from the water",
+   "verdict": "unverified",
+   "source_checked": "photo file; DP19 full text, PMC6486721 via NCBI efetch",
+   "note": "The mouth is open. That this fish is feeding in this photo is not shown, and the photo's own USFWS caption was not reached. DP19 supports only the general behaviour. Change: 'Mouth open / how it strains food'."
+  },
+  {
+   "n": 36,
+   "claim": "Caught in the gills / not swallowed: still feeding",
+   "where": "on-screen: Caught in the gills / not swallowed: still feeding",
+   "verdict": "fix",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1 text, Fig. 1b image; index.tsx",
+   "note": "The wording is supported: 'had not yet proceeded into the oral cavity'. The leader target is wrong: (0.625, 0.767) lands on bare gill tissue about 37 px below the beads in the 1049x1372 file. Change FIG1.bead to about (0.627, 0.739)."
+  },
+  {
+   "n": 37,
+   "claim": "UNDER THE MICROSCOPE",
+   "where": "on-screen: UNDER THE MICROSCOPE",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1 Fig. 2 caption and image",
+   "note": "'thin sections in transmitted light'. Five of the six fish are shown; the headline says six were checked, not shown."
+  },
+  {
+   "n": 38,
+   "claim": "X-RAY SCAN, FRANCE",
+   "where": "on-screen: X-RAY SCAN, FRANCE",
+   "verdict": "confirmed",
+   "source_checked": "D22 full text, nature.com/articles/s41586-022-04446-1 Fig. 3c caption",
+   "note": "'Cell density map of a virtual thick section' from the ESRF synchrotron scan; colours are added density colours."
+  }
+ ]
 }
