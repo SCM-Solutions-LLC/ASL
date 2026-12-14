@@ -33,6 +33,8 @@ Not approved, not uploaded. Nothing in this branch posts anywhere (GUARDRAILS F1
 
 **Revision 10 (Dec 14, Saawan's note on v9):** "The beginning of this video had too much movement and needs to be a little calmer because it can be overhwhelming". The v9 opening was three moving shots in six seconds. It is now one still picture of the temple and its market, pushed in very slowly, with a single slow dissolve into the misty forest, where the outline starts to draw in the pause before the question and holds through it. The globe that follows now arrives almost in place (a short turn and a small push) and no longer swings and zooms. The label on the opening picture is now on from the very first frame and fades with the picture, and a small dot that sat on the globe at the pin's position before the place was named is gone. Nothing else changed: same voice-over, wording, labels and later pictures. Render: `maya-city-valeriana-v10.mp4`, 2:07.
 
+**Revision 11 (Dec 14, Saawan's notes on v10):** "i don't like the begining of the video. i think we should keep the panning of the forest and then add the outline." The opening is the forest pan again, and the outline now starts to draw as the question begins. The tease "And where it was hiding is even stranger" followed by "Campeche, Mexico" was "confusing": it sounded as if the place answered it, when the payoff is the highway. Saawan chose the re-wording "And the strangest part is what was right next to it." (one line re-recorded with the same voice). "i also want to see the people walking and moving": the people walk again, this time with real steps (each foot stays where it lands), and the others move in place; Saawan saw two motion tests first and said to continue. Render: `maya-city-valeriana-v11.mp4`.
+
 - **Fact-check (A7), revision 10:** gate passes, 83 of 83 claims confirmed (`factcheck/maya-city-valeriana.json`, Dec 14). Fresh checkers examined the changed frames (the first 15.6 seconds; the rest of the picture and all of the audio are unchanged from v9) and the changed source notes. It took four passes: one on the opening label's timing (fixed in the picture), two on how the notes described when the outline draws (notes corrected; the outline starts in the pause before the question, not on it).
 - **Fact-check (A7), revision 9:** gate passes, 78 of 78 claims confirmed on a fresh full pass of the v9 frames (`factcheck/maya-city-valeriana.json`, Dec 14). No wording had to change.
 
@@ -45,9 +47,9 @@ Scientists Mapped a Lost Maya City They Had Never Set Foot In
 In the drafts folder:
 - `cover-v8-1080x1920.png` (TikTok/Reels/Shorts cover) and `youtube-v8-1280x720.jpg` (JPG), from the revision 8 city (no people in the frame, so unchanged for v9): "THEY MAPPED A LOST CITY… NONE OF THEM HAD SET FOOT IN IT / SO HOW?" over a render of the central temple from the reconstruction, tagged "HOW IT MAY HAVE LOOKED". The method is held back.
 
-## Structure and visuals (revision 10, 2:07; no headline box, so the quoted headlines below are no longer on screen)
+## Structure and visuals (revision 11, 2:07; no headline box, so the quoted headlines below are no longer on screen)
 
-1. Hook: one still picture of the temple with its market, pushed in slowly (tagged "HOW IT MAY HAVE LOOKED"), dissolving once into misty forest, where a white outline of a complete stepped pyramid draws itself over the trees (it starts in the pause before the question, at about 6 seconds, and holds through the question). Then the globe at about 9 seconds, with the tease heard from about 10 seconds.
+1. Hook: a slow pan over misty forest; as the question starts (about 6.8 seconds) a white outline of a complete stepped pyramid draws itself over the trees and holds through the question. Then the globe at about 9.5 seconds, with the tease heard from about 10 seconds.
 2. Survey aircraft at low level; its laser sweeps the canopy and a scanned strip grows behind it.
 3. Through the leaves: the canopy dissolves into a point cloud ("FREE ONLINE").
 4. The real laser scan (the paper's Figure 4 relief, "THE REAL LASER SCAN"), then the city rises from it: "HOW IT MAY HAVE LOOKED".
@@ -112,7 +114,7 @@ No engagement bait (E2). Every caption fact is in the script and the fact-check.
 
 ## Needs Saawan
 
-1. **Watch the v10 render** (`maya-city-valeriana-v10.mp4`). Nothing is approved; F1 approval goes on that exact MP4's hash.
+1. **Watch the v11 render** (`maya-city-valeriana-v11.mp4`). Nothing is approved; F1 approval goes on that exact MP4's hash.
 2. **Length:** v4 was 1:27, v7 was 2:15, v8, v9 and v10 are 2:07. The additions were all requested, but it is still long for a short.
 3. **"Never set foot in" and the visit are dated to 2024** on purpose; no later visit was found, but one can't be ruled out.
 4. **Shared code copied from the unmerged Tunguska PR** (follow card).
