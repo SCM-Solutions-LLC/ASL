@@ -65,17 +65,18 @@ export const Sfx: React.FC<{ at: number; name: string; volume?: number }> = ({
 // Every bed is levelled to the VO's loudness by tools/music.sh, so these two numbers are the mix.
 const UNDER_VOICE = 0.18;
 const AFTER_VOICE = 0.5;
-const Music: React.FC<{ name: string; voEnd: number; duration: number }> = ({
-  name,
-  voEnd,
-  duration,
-}) => (
+const Music: React.FC<{
+  name: string;
+  voEnd: number;
+  duration: number;
+  under?: number;
+}> = ({ name, voEnd, duration, under = UNDER_VOICE }) => (
   <Audio
     src={staticFile(`music/${name}.mp3`)}
     loop
     volume={(f) =>
       interpolate(f, [0, 8], [0, 1], { extrapolateRight: "clamp" }) *
-      interpolate(f, [voEnd, voEnd + 10], [UNDER_VOICE, AFTER_VOICE], {
+      interpolate(f, [voEnd, voEnd + 10], [under, AFTER_VOICE], {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
       }) *
@@ -175,7 +176,12 @@ export const Scene: React.FC<{
           ))
         : null}
       {short.music ? (
-        <Music name={short.music} voEnd={edit.voEnd} duration={edit.duration} />
+        <Music
+          name={short.music}
+          voEnd={edit.voEnd}
+          duration={edit.duration}
+          under={short.musicUnderVoice}
+        />
       ) : null}
       {short.sfx?.map((s, i) => (
         <Sfx key={i} at={s.at} name={s.name} volume={s.volume} />

@@ -372,13 +372,13 @@ const MayaTag: React.FC<{ top: number; left?: number; size: number }> = ({ top, 
 const MayaCover: React.FC = () => (
   <AbsoluteFill style={{ background: "#0c1510", overflow: "hidden" }}>
     <Img src={MAYA_V} style={{ position: "absolute", width: 1080, height: 1920, left: 0, top: 0, filter: "contrast(1.08) saturate(1.1)" }} />
-    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,14,10,0.85) 0%, rgba(8,14,10,0.55) 22%, rgba(0,0,0,0) 34%, rgba(0,0,0,0) 71%, rgba(0,0,0,0.82) 79%, rgba(0,0,0,0.9) 100%)" }} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(8,14,10,0.85) 0%, rgba(8,14,10,0.55) 22%, rgba(0,0,0,0) 34%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.8) 80%, rgba(0,0,0,0.9) 100%)" }} />
     <div style={{ ...word(118), top: 250, whiteSpace: "nowrap" }}>THEY MAPPED</div>
     <div style={{ ...word(118, GOLD), top: 375, whiteSpace: "nowrap" }}>A LOST CITY…</div>
     <MayaTag top={530} size={34} />
-    <div style={{ ...word(84), top: 1445, whiteSpace: "nowrap" }}>NONE OF THEM HAD</div>
-    <div style={{ ...word(84, GOLD), top: 1540, whiteSpace: "nowrap" }}>SET FOOT IN IT</div>
-    <div style={{ position: "absolute", top: 1660, width: "100%", display: "flex", justifyContent: "center" }}>
+    <div style={{ ...word(84), top: 1400, whiteSpace: "nowrap" }}>NONE OF THEM HAD</div>
+    <div style={{ ...word(84, GOLD), top: 1495, whiteSpace: "nowrap" }}>SET FOOT IN IT</div>
+    <div style={{ position: "absolute", top: 1615, width: "100%", display: "flex", justifyContent: "center" }}>
       <div style={{ background: "#F9D23C", color: "#121212", fontFamily: CAPTION, fontWeight: 900, fontSize: 64, padding: "8px 34px", borderRadius: 18, boxShadow: "0 14px 40px rgba(0,0,0,0.6)" }}>SO HOW?</div>
     </div>
   </AbsoluteFill>

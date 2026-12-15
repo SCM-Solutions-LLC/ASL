@@ -46,6 +46,8 @@ export type Short = {
     | "cells"
     | "gravity-turn"
     | "discovery";
+  /** Bed volume while the voice is speaking, when a short needs other than Scene's UNDER_VOICE (0.18). */
+  musicUnderVoice?: number;
   camera?: { zoom?: (f: number) => number; shake?: (f: number) => number };
   /** Dark gradient behind burned-in captions, when there are any. On with them by default. */
   scrim?: boolean;

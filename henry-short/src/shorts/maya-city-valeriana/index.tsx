@@ -531,6 +531,9 @@ export const mayaCityValeriana: Short = {
   looks: [{ id: "Lidar", Set: () => null, cast: () => [] }],
   ui: () => <Ui />,
   music: "discovery",
+  // Owner, 2026-12-15: "increase the music a little bit so that its easier to hear but not loud enough
+  // for it to be competing agains the voiceover". 0.18 -> 0.25 is about +2.9 dB under the voice only.
+  musicUnderVoice: 0.25,
   sfx: [
     { at: F.so, name: "tap", volume: 0.18 },
     { at: F.lies - X, name: "whoosh", volume: 0.15 },
