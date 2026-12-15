@@ -401,8 +401,9 @@ const Elsewhere: React.FC = () => {
         <Earth id="vel" cx={cx} cy={cy} r={r} lon={lon} lat={lat} hi={hi} hiO={hiO} />
       </svg>
       <Leader from={a} to={F.same - 8} x1={cx} y1={cy} x2={cx + dx} y2={cy + dy} label="Valeriana" sub="Mexico" />
-      <Leader from={F.same + 30} to={F.up - 34} x1={cx} y1={cy} x2={cx - dx} y2={cy + dy} label="Phnom Kulen" sub="Cambodia" />
-      <Leader from={F.up - 2} x1={cx} y1={cy} x2={cx + dx} y2={cy + dy} label="Llanos de Mojos" sub="Bolivia" />
+      {/* A Leader draws a dot at its pin before its start frame, so each is mounted only from that frame (as on the first globe). */}
+      {f >= F.same + 30 ? <Leader from={F.same + 30} to={F.up - 34} x1={cx} y1={cy} x2={cx - dx} y2={cy + dy} label="Phnom Kulen" sub="Cambodia" /> : null}
+      {f >= F.up - 2 ? <Leader from={F.up - 2} x1={cx} y1={cy} x2={cx + dx} y2={cy + dy} label="Llanos de Mojos" sub="Bolivia" /> : null}
     </>
   );
 };

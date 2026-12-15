@@ -75,7 +75,7 @@ Title: Scientists Mapped a Lost Maya City They Had Never Set Foot In
 
 Description:
 ```
-In 2024, scientists revealed a lost Maya city in Campeche, Mexico, that none of them had ever set foot in. The researchers said no known pictures of it existed. So how did they map it, and where had it been hiding?
+In 2024, scientists revealed a lost Maya city in Campeche, Mexico, that none of them had ever set foot in. The researchers said no known pictures of it existed. So how did they map it, and what was right next to it?
 
 How many more cities do you think are still hiding under the trees?
 
@@ -107,10 +107,10 @@ Source: Auld-Thomas et al. 2024, Antiquity. Lidar images: Auld-Thomas et al. 202
 ### Facebook Reels
 
 ```
-In 2024 scientists revealed a lost Maya city that none of them had ever set foot in; the researchers said no known pictures of it existed. Here's how they mapped it anyway, and how close to a highway it was all along. How many more cities do you think are still hiding under the trees? Source: Auld-Thomas et al. 2024, Antiquity. Lidar images: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0. The 3D scenes are illustrations, not to scale. The city is a reconstruction of how it may have looked, laid out on the authors' scan; the people in it are illustrative, based on daily life painted at Calakmul, another Maya city, and on ancient ballplayer figurines, not on finds at Valeriana; the scan's 3D relief is computed from the published image's shading, not measured heights; the glowing outlines at the end are imagined, not real sites. Synthetic narration.
+In 2024 scientists revealed a lost Maya city that none of them had ever set foot in; the researchers said no known pictures of it existed. Here's how they mapped it anyway, and what was right next to it all along. How many more cities do you think are still hiding under the trees? Source: Auld-Thomas et al. 2024, Antiquity. Lidar images: Auld-Thomas et al. 2024, Antiquity, CC BY 4.0. The 3D scenes are illustrations, not to scale. The city is a reconstruction of how it may have looked, laid out on the authors' scan; the people in it are illustrative, based on daily life painted at Calakmul, another Maya city, and on ancient ballplayer figurines, not on finds at Valeriana; the scan's 3D relief is computed from the published image's shading, not measured heights; the glowing outlines at the end are imagined, not real sites. Synthetic narration.
 ```
 
-No engagement bait (E2). Every caption fact is in the script and the fact-check. The TikTok, Instagram and YouTube openings hold back the method and the place (owner rule, Dec 4); the YouTube source list necessarily names them further down. Turn on TikTok's AI-generated content label for the synthetic voice. Mark it not made for kids (E1).
+No engagement bait (E2). Every caption fact is in the script and the fact-check. The TikTok, Instagram and Facebook openings hold back the method and the place, and the YouTube opening holds back the method but names the place, Campeche, Mexico (owner rule, Dec 4); the YouTube source list necessarily names the method further down. Turn on TikTok's AI-generated content label for the synthetic voice. Mark it not made for kids (E1).
 
 ## Needs Saawan
 
