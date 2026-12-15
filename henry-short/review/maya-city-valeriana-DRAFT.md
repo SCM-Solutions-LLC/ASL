@@ -35,6 +35,8 @@ Not approved, not uploaded. Nothing in this branch posts anywhere (GUARDRAILS F1
 
 **Revision 11 (Dec 14, Saawan's notes on v10):** "i don't like the begining of the video. i think we should keep the panning of the forest and then add the outline." The opening is the forest pan again, and the outline now starts to draw as the question begins. The tease "And where it was hiding is even stranger" followed by "Campeche, Mexico" was "confusing": it sounded as if the place answered it, when the payoff is the highway. Saawan chose the re-wording "And the strangest part is what was right next to it." (one line re-recorded with the same voice). "i also want to see the people walking and moving": the people walk again, this time taking real steps, and the others move in place; Saawan saw two motion tests first and said to continue. The "TEMPLE PYRAMID" and "DAM: A RESERVOIR" tags moved so that they no longer cover the people. Render: `maya-city-valeriana-v11.mp4`.
 
+**Revision 12 (Dec 14, Saawan's note on v11):** "i don't think we need the occasional white captions on the bottom of the screen as i will be adding captios to all of the videos". The two white bottom labels, "HOW IT MAY HAVE LOOKED" and "TODAY", are off (`ERA_LABELS = false`). The yellow tags, name plates, distance readout and globe labels stay. The captions and descriptions still say the city is a reconstruction. Render: `maya-city-valeriana-v12.mp4`.
+
 - **Fact-check (A7), revision 11:** gate passes, 70 of 70 claims confirmed (`factcheck/maya-city-valeriana.json`, Dec 14). A fresh checker examined the whole video, the thumbnails and every caption (66 of 68 confirmed; two fixes: a stray white dot on the second globe, removed, and one note that still listed a headline as on screen). A second fresh checker compared the corrected render with the first and confirmed the fixes and the re-worded YouTube and Facebook teases.
 
 - **Fact-check (A7), revision 10:** gate passes, 83 of 83 claims confirmed (`factcheck/maya-city-valeriana.json`, Dec 14). Fresh checkers examined the changed frames (the first 15.6 seconds; the rest of the picture and all of the audio are unchanged from v9) and the changed source notes. It took four passes: one on the opening label's timing (fixed in the picture), two on how the notes described when the outline draws (notes corrected; the outline starts in the pause before the question, not on it).
@@ -54,9 +56,9 @@ In the drafts folder:
 1. Hook: a slow pan over misty forest; as the question starts (about 6.8 seconds) a white outline of a complete stepped pyramid draws itself over the trees and holds through the question. Then the globe at about 9.5 seconds, with the tease heard from about 10 seconds.
 2. Survey aircraft at low level; its laser sweeps the canopy and a scanned strip grows behind it.
 3. Through the leaves: the canopy dissolves into a point cloud ("FREE ONLINE").
-4. The real laser scan (the paper's Figure 4 relief, "THE REAL LASER SCAN"), then the city rises from it: "HOW IT MAY HAVE LOOKED".
+4. The real laser scan (the paper's Figure 4 relief, "THE REAL LASER SCAN"), then the city rises from it (the white label "HOW IT MAY HAVE LOOKED" is off since revision 12).
 5. The city in its day, one structure at a time, with people who move (a market in front of the temple where some walk across the plaza, porters with a basket or jar on the back among them, and the rest move on the spot; ballplayers crouched ready, shifting their weight; people standing at the reservoir): "TEMPLE PYRAMID", "PLAZAS AND CAUSEWAY", "BALLCOURT", "DAM: A RESERVOIR", "EARLY-STYLE BUILDINGS?".
-6. "VALERIANA"; it dissolves to "TODAY": a flight across the forest with a distance counter running from "CITY CENTRE" to "HIGHWAY" (ending on "within about 3 km"), then "THE HIGHWAY" with cars, a pickup and a bus driving on it, mounds beside the road, farm clearings.
+6. "VALERIANA"; it dissolves to the same ground today (no "TODAY" label since revision 12): a flight across the forest with a distance counter running from "CITY CENTRE" to "HIGHWAY" (ending on "within about 3 km"), then "THE HIGHWAY" with cars, a pickup and a bus driving on it, mounds beside the road, farm clearings.
 7. Rise over the forest: "2024: a visit / was planned" with a name plate for INAH, Mexico's heritage institute; glowing outlines of imagined cities light up one by one; the globe turns to "Phnom Kulen / Cambodia" and "Llanos de Mojos / Bolivia" ("Not only / the Maya"); back to the forest for the closing question card; follow card (not voiced).
 
 ## Captions
@@ -116,8 +118,8 @@ No engagement bait (E2). Every caption fact is in the script and the fact-check.
 
 ## Needs Saawan
 
-1. **Watch the v11 render** (`maya-city-valeriana-v11.mp4`). Nothing is approved; F1 approval goes on that exact MP4's hash.
-2. **Length:** v4 was 1:27, v7 was 2:15, v8, v9, v10 and v11 are 2:07. The additions were all requested, but it is still long for a short.
+1. **Watch the v12 render** (`maya-city-valeriana-v12.mp4`). Nothing is approved; F1 approval goes on that exact MP4's hash.
+2. **Length:** v4 was 1:27, v7 was 2:15, v8 to v12 are 2:07. The additions were all requested, but it is still long for a short.
 3. **"Never set foot in" and the visit are dated to 2024** on purpose; no later visit was found, but one can't be ruled out.
 4. **Shared code copied from the unmerged Tunguska PR** (follow card).
 5. **Listen for:** "Auld-Thomas" pronunciation, the two added pauses in the structures list, and the closing question's pitch.

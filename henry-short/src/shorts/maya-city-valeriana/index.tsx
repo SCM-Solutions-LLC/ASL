@@ -297,11 +297,15 @@ const Data: React.FC = () => {
 
 // A large, steady label for a picture of another time (owner, 2026-12-07): the reconstruction is built
 // on the scan's footprints, but its heights, colours and houses are illustrative.
+// v12 (owner, 2026-12-14): "i don't think we need the occasional white captions on the bottom of the screen as i
+// will be adding captios to all of the videos". Both white labels ("HOW IT MAY HAVE LOOKED", "TODAY") are off; that
+// the city is a reconstruction is said in SOURCES and in every post description (GUARDRAILS A6).
+const ERA_LABELS: boolean = false;
 const Era: React.FC<{ from: number; to: number; text: string }> = ({ from, to, text }) => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
   const o = ramp(f, from, from + 8) * (1 - ramp(f, to - 8, to));
-  if (o <= 0) return null;
+  if (!ERA_LABELS || o <= 0) return null;
   return (
     <div style={{ position: "absolute", left: 0, right: 0, top: v ? H * 0.8 : H * 0.84, display: "flex", justifyContent: "center", opacity: o }}>
       <div style={{ fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 54 : 40, letterSpacing: "0.02em", color: COLOR.white, textShadow: `0 3px 16px ${COLOR.labelShadow}, 0 0 6px ${COLOR.labelShadow}`, maxWidth: W * 0.9, textAlign: "center" }}>{text}</div>

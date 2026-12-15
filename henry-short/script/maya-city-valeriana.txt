@@ -268,8 +268,19 @@ On screen only (A6), revisions 9 and 10:
   the Geminids short. Every "Headline" line named below is NOT on screen in
   this cut; the notes are kept for the record. Still on screen: the yellow
   tags, the two name plates, the pager chip, the distance readout, the globe
-  labels, "HOW IT MAY HAVE LOOKED" / "TODAY", the closing question card and
-  the follow card.
+  labels, the closing question card and the follow card.
+- Revision 12 (owner, 2026-12-14: "i don't think we need the occasional
+  white captions on the bottom of the screen as i will be adding captios to
+  all of the videos"): the two white labels at the bottom of the frame,
+  "HOW IT MAY HAVE LOOKED" and "TODAY", are switched off (ERA_LABELS = false
+  in the short's index.tsx) and are NOT on screen in this cut. Where the
+  notes below use those words in quotation marks they name the scene, not
+  text on screen. That the city is a reconstruction of how it may have
+  looked, and not a photograph or a survey result, is stated in every post
+  caption and description (A6: a 3D illustration is noted in SOURCES and the
+  post description, not on screen). The yellow tag "THE REAL LASER SCAN"
+  still marks the one real image, and it is off before the first building
+  appears.
 - Every picture except the globe is a Blender render made for the short
   (tools/blender/maya_survey.py; own procedural work plus CC0 Poly Haven assets
   listed in public/SOURCES.json). The forest, aircraft and laser are generic
@@ -294,8 +305,8 @@ On screen only (A6), revisions 9 and 10:
   point cloud has gone and leaves before the ground starts to change. Nothing
   is added while it is up (no modelled buildings, mounds, platforms or
   levelling).
-- The city "HOW IT MAY HAVE LOOKED" (items 9-10, labelled on screen in large
-  text while it shows): buildings placed at the footprints in PAPER Figure 4
+- The city "HOW IT MAY HAVE LOOKED" (items 9-10; a reconstruction, not
+  labelled on screen since revision 12): buildings placed at the footprints in PAPER Figure 4
   (two enclosed plazas, each a quadrangle of range buildings round an open
   court, joined by the causeway; a temple on the central mound at the head of
   the plaza north of the ballcourt; the ballcourt; the dam and reservoir; the
@@ -366,7 +377,7 @@ On screen only (A6), revisions 9 and 10:
   and by the houses. Clothing (hip-cloths, wrap skirts, loose tunics), colours, faces and
   numbers are illustrative. No rulers, priests or rituals are shown, nobody
   stands on the temple, and no people appear on the real scan.
-- "TODAY" (item 11): the city fades back to forest over low mounds, a generic
+- "TODAY" (item 11; not labelled on screen since revision 12): the city fades back to forest over low mounds, a generic
   two-lane highway close past its edge, with generic modern cars, a pickup
   and a bus driving on it (revision 8; illustrative vehicles with no badges
   or plates, driving on the right) ("THE HIGHWAY"; TULANE "right next to
