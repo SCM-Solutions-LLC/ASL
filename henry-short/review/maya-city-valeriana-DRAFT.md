@@ -37,6 +37,8 @@ Not approved, not uploaded. Nothing in this branch posts anywhere (GUARDRAILS F1
 
 **Revision 12 (Dec 14, Saawan's note on v11):** "i don't think we need the occasional white captions on the bottom of the screen as i will be adding captios to all of the videos". The two white bottom labels, "HOW IT MAY HAVE LOOKED" and "TODAY", are off (`ERA_LABELS = false`). The yellow tags, name plates, distance readout and globe labels stay. The captions and descriptions still say the city is a reconstruction. Render: `maya-city-valeriana-v12.mp4`.
 
+- **Fact-check (A7), revision 12:** gate passes, 73 of 73 claims confirmed (Dec 14). A fresh checker compared v12 with v11: the only change in the picture is the two labels, the sound is identical, and the reconstruction is still stated in every caption and description (A6).
+
 - **Fact-check (A7), revision 11:** gate passes, 70 of 70 claims confirmed (`factcheck/maya-city-valeriana.json`, Dec 14). A fresh checker examined the whole video, the thumbnails and every caption (66 of 68 confirmed; two fixes: a stray white dot on the second globe, removed, and one note that still listed a headline as on screen). A second fresh checker compared the corrected render with the first and confirmed the fixes and the re-worded YouTube and Facebook teases.
 
 - **Fact-check (A7), revision 10:** gate passes, 83 of 83 claims confirmed (`factcheck/maya-city-valeriana.json`, Dec 14). Fresh checkers examined the changed frames (the first 15.6 seconds; the rest of the picture and all of the audio are unchanged from v9) and the changed source notes. It took four passes: one on the opening label's timing (fixed in the picture), two on how the notes described when the outline draws (notes corrected; the outline starts in the pause before the question, not on it).
@@ -51,7 +53,7 @@ Scientists Mapped a Lost Maya City They Had Never Set Foot In
 In the drafts folder:
 - `cover-v8-1080x1920.png` (TikTok/Reels/Shorts cover) and `youtube-v8-1280x720.jpg` (JPG), from the revision 8 city (no people in the frame, so unchanged for v9): "THEY MAPPED A LOST CITY… NONE OF THEM HAD SET FOOT IN IT / SO HOW?" over a render of the central temple from the reconstruction, tagged "HOW IT MAY HAVE LOOKED". The method is held back.
 
-## Structure and visuals (revision 11, 2:07; no headline box, so the quoted headlines below are no longer on screen)
+## Structure and visuals (revision 12, 2:07; no headline box, so the quoted headlines below are no longer on screen)
 
 1. Hook: a slow pan over misty forest; as the question starts (about 6.8 seconds) a white outline of a complete stepped pyramid draws itself over the trees and holds through the question. Then the globe at about 9.5 seconds, with the tease heard from about 10 seconds.
 2. Survey aircraft at low level; its laser sweeps the canopy and a scanned strip grows behind it.

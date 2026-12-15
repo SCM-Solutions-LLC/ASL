@@ -15,7 +15,7 @@ import type { Short } from "../types";
 // place name only. Revision 5 (owner): no flat-map look; the pictures are Blender renders
 // (tools/blender/maya_survey.py): an overgrown temple at dawn, the survey aircraft and its laser, the
 // real scan (PAPER Figure 4) as lit 3D ground for one beat, the city rising from its footprints as it
-// may have looked (labelled so on screen), then today, the highway and endless forest. The globe
+// may have looked (not labelled on screen since v12), then today, the highway and endless forest. The globe
 // snippet is the one place name.
 //
 // VO: Qwen3 clone of the channel narrator (`npm run tts:qwen -- maya-city-valeriana`), script and
