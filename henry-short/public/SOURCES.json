@@ -563,5 +563,47 @@
     "licence": "public-domain",
     "ship": true,
     "note": "Zealandia carousel. Cato Trough region off Queensland, zoom 8 tiles. Slide 5."
+  },
+  "public/img/solar-storm-vikings/blue-marble-july.jpg": {
+    "source": "NASA Earth Observatory Blue Marble: Next Generation, July 2004 base (world.200407.3x21600x10800.jpg, assets.science.nasa.gov .../bmng/bmng-base/july/), resized to 8192x4096 (Lanczos)",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Solar storm + Vikings short: globe texture. NASA imagery, credit NASA Earth Observatory (Reto Stöckli) in captions."
+  },
+  "public/img/solar-storm-vikings/lanse-aux-meadows-aster-2021.jpg": {
+    "source": "NASA PIA24941, L'Anse aux Meadows, Newfoundland, ASTER image of 3 Aug 2021, NASA/METI/AIST/Japan Space Systems and U.S./Japan ASTER Science Team (images-assets.nasa.gov)",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Solar storm + Vikings short: the site from orbit; NASA's own white arrow marks the site."
+  },
+  "public/img/solar-storm-vikings/carrington-1859-drawing.jpg": {
+    "source": "Richard C. Carrington's drawing of the sunspot group of 1 Sept 1859 (Monthly Notices RAS 20, 1859), Wikimedia Commons File:Carrington_Richard_drawing_of_1859_sunspots.jpeg, fetched via Saawan's Mac; resized to 2400 px wide",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Solar storm + Vikings short, Carrington beat. Kept in kit_src/vikings-src/ with LICENCES.md."
+  },
+  "public/img/solar-storm-vikings/lanse-aux-meadows-sod-houses-2003.jpg": {
+    "source": "\"L Anse aux Meadows\" by Dylan Kereluk, 24 July 2003, Wikimedia Commons File:L_Anse_aux_Meadows.jpg, unmodified",
+    "licence": "cc-by-2.0",
+    "ship": true,
+    "note": "Solar storm + Vikings short: reconstructed Norse sod houses. CC BY 2.0: credit 'Photo: Dylan Kereluk, CC BY 2.0' in every caption (no on-screen credits, Dec 8 rule)."
+  },
+  "public/img/solar-storm-vikings/legacy-dates-k21-edfig3.jpg": {
+    "source": "Kuitems, M. et al. Evidence for European presence in the Americas in AD 1021. Nature 601, 388-391 (2022), doi:10.1038/s41586-021-03972-8 (open access, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/), Extended Data Fig. 3 (the 55 legacy 14C dates), unmodified (re-encoded JPEG)",
+    "licence": "cc-by-4.0",
+    "ship": true,
+    "note": "Solar storm + Vikings short, 'older dates' beat. Credit Kuitems et al. 2021, Nature, CC BY 4.0 in captions."
+  },
+  "public/img/solar-storm-vikings/wood-*.jpg": {
+    "source": "Kuitems, M. et al. Evidence for European presence in the Americas in AD 1021. Nature 601, 388-391 (2022), doi:10.1038/s41586-021-03972-8 (open access, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/), Extended Data Fig. 5 (photos: M. Kuitems), cropped to the three dated items 4A 59 E3-1, 4A 68 E2-2, 4A 68 J4-6 (in the J4-6 crop, a sliver of the neighbouring excluded item 4A 70 B5-14 is painted out white)",
+    "licence": "cc-by-4.0",
+    "ship": true,
+    "note": "Solar storm + Vikings short, wood beat. Cropped (a change, noted in captions)."
+  },
+  "public/video/solar-storm-vikings/sdo-flare-2014-*.mp4": {
+    "source": "NASA Goddard / SDO, 'X-class flare, 7 May 2014' (GSFC_20140507_XClass_m11522_Flare, svs.gsfc.nasa.gov; Genna Duberstein et al.), cut to short segments, re-encoded",
+    "licence": "public-domain",
+    "ship": true,
+    "note": "Solar storm + Vikings short: a modern flare stands in for the Sun (no film of 1859 exists); stated in SOURCES and captions."
   }
 }
