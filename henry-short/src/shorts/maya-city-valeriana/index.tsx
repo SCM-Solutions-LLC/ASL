@@ -318,14 +318,16 @@ const Features: React.FC = () => {
       <Render name="city" a={a} />
       <Light a={a} b={F.they} warm={0.14} />
       <Era from={a} to={F.they - X + 8} text="HOW IT MAY HAVE LOOKED" />
-      <HighlightTag from={F.temple} to={a + 226} x={W * 0.5} y={ty} text="TEMPLE PYRAMID" />
+      {/* v11: the temple tag sits on the open plaza floor below the stair and the reservoir tag on the grass above the dam,
+          so neither box covers the people (owner, 2026-12-14: "i also want to see the people walking and moving"). */}
+      <HighlightTag from={F.temple} to={a + 226} x={W * 0.5} y={v ? H * 0.595 : ty} text="TEMPLE PYRAMID" />
       <HighlightTag from={a + 248} to={a + 304} x={W * 0.5} y={ty} text="PLAZAS AND CAUSEWAY" />
       {/* These three follow the picture, not the word: the camera reaches each a moment after it is named
           (v8 clip frames: market and temple held 172-236, the two plazas 248-310, ballcourt 326-388 (its east range from outside, then the alley),
           reservoir 408-514, early-style group 536-702; quick moves between them). A tag fades out over the
           frames after its `to`, so each `to` is set early enough that the fade ends while its picture is held. */}
       <HighlightTag from={F.ballcourt} to={a + 382} x={W * 0.5} y={ty} text="BALLCOURT" />
-      <HighlightTag from={a + 410} to={a + 502} x={W * 0.5} y={ty} text="DAM: A RESERVOIR" />
+      <HighlightTag from={a + 410} to={a + 502} x={W * 0.5} y={v ? H * 0.43 : ty} text="DAM: A RESERVOIR" />
       <HighlightTag from={a + 538} to={a + 692} x={W * 0.5} y={ty} text="EARLY-STYLE BUILDINGS?" />
     </>
   );
