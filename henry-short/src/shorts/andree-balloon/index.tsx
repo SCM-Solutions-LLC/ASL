@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { COLOR } from "../../brand/tokens";
-import { FollowCard, HeadlineBox } from "../../brand/ui";
+import { FollowCard, HeadlineBox as BrandHeadline } from "../../brand/ui";
 import { makeEdit } from "../../edit";
 import { CAPTION, MARKER, SERIF } from "../../fonts";
 import alignment from "../../generated/andree-balloon.alignment.json";
@@ -171,8 +171,15 @@ const Photo: React.FC<{
 };
 
 // Small print credit, bottom left above the platform caption area.
+// Saawan, 15 Dec 2026: no headline boxes and no on-screen credits (credits go in the captions;
+// platform captions cover the bottom). Flip these to bring them back.
+const SHOW_HEADLINES = false;
+const SHOW_CREDITS = false;
+const HeadlineBox: typeof BrandHeadline = (p) => (SHOW_HEADLINES ? <BrandHeadline {...p} /> : null);
+
 const Fine: React.FC<{ text: string; from: number; to: number }> = ({ text, from, to }) => {
   const f = useCurrentFrame();
+  if (!SHOW_CREDITS) return null;
   const o = Math.min(ramp(f, from - X, from + X), 1 - ramp(f, to, to + X));
   return (
     <div style={{ position: "absolute", left: 56, right: 180, bottom: 330, fontFamily: MARKER, fontSize: 30, lineHeight: 1.15, color: COLOR.white, opacity: 0.92 * o, textShadow: `0 1px 6px ${COLOR.labelShadow}, 0 0 2px ${COLOR.labelShadow}` }}>
