@@ -1,0 +1,1778 @@
+{
+  "generated_by": "tools/tts.py --engine qwen3 --seed 0 --tempo 1.0 (2 sentences re-synthesised alone and spliced, /tmp/rerec/splice.py) (2 sentences re-synthesised alone and spliced, /tmp/rerec/splice.py) (2 sentences re-synthesised alone and spliced, /tmp/rerec/splice.py)",
+  "script": "script/andree-balloon.txt",
+  "audio": "public/vo/andree-balloon.wav",
+  "sha256": "2a42aecc63738952610733996da5998f8223ff74b7efc6c3f9f2e574b81d3fe9",
+  "words": [
+    {
+      "text": "In",
+      "start": 0.0,
+      "end": 0.3
+    },
+    {
+      "text": "1897,",
+      "start": 0.3,
+      "end": 0.663
+    },
+    {
+      "text": "three",
+      "start": 0.663,
+      "end": 1.059
+    },
+    {
+      "text": "men",
+      "start": 1.059,
+      "end": 1.391
+    },
+    {
+      "text": "flew",
+      "start": 1.391,
+      "end": 1.754
+    },
+    {
+      "text": "off",
+      "start": 1.754,
+      "end": 2.086
+    },
+    {
+      "text": "toward",
+      "start": 2.086,
+      "end": 2.514
+    },
+    {
+      "text": "the",
+      "start": 2.514,
+      "end": 2.846
+    },
+    {
+      "text": "North",
+      "start": 2.846,
+      "end": 3.241
+    },
+    {
+      "text": "Pole",
+      "start": 3.241,
+      "end": 3.605
+    },
+    {
+      "text": "in",
+      "start": 3.605,
+      "end": 3.905
+    },
+    {
+      "text": "a",
+      "start": 3.905,
+      "end": 4.172
+    },
+    {
+      "text": "balloon,",
+      "start": 4.172,
+      "end": 4.632
+    },
+    {
+      "text": "and",
+      "start": 4.632,
+      "end": 4.964
+    },
+    {
+      "text": "never",
+      "start": 4.964,
+      "end": 5.36
+    },
+    {
+      "text": "came",
+      "start": 5.36,
+      "end": 5.723
+    },
+    {
+      "text": "home.",
+      "start": 5.723,
+      "end": 6.087
+    },
+    {
+      "text": "For",
+      "start": 6.32,
+      "end": 6.668
+    },
+    {
+      "text": "thirty-three",
+      "start": 6.668,
+      "end": 7.249
+    },
+    {
+      "text": "years,",
+      "start": 7.249,
+      "end": 7.665
+    },
+    {
+      "text": "nobody",
+      "start": 7.665,
+      "end": 8.115
+    },
+    {
+      "text": "knew",
+      "start": 8.115,
+      "end": 8.497
+    },
+    {
+      "text": "what",
+      "start": 8.497,
+      "end": 8.879
+    },
+    {
+      "text": "had",
+      "start": 8.879,
+      "end": 9.227
+    },
+    {
+      "text": "happened",
+      "start": 9.227,
+      "end": 9.744
+    },
+    {
+      "text": "to",
+      "start": 9.744,
+      "end": 10.059
+    },
+    {
+      "text": "them.",
+      "start": 10.059,
+      "end": 10.441
+    },
+    {
+      "text": "Then",
+      "start": 10.72,
+      "end": 11.021
+    },
+    {
+      "text": "someone",
+      "start": 11.021,
+      "end": 11.403
+    },
+    {
+      "text": "found",
+      "start": 11.403,
+      "end": 11.731
+    },
+    {
+      "text": "their",
+      "start": 11.731,
+      "end": 12.059
+    },
+    {
+      "text": "last",
+      "start": 12.059,
+      "end": 12.36
+    },
+    {
+      "text": "camp,",
+      "start": 12.36,
+      "end": 12.662
+    },
+    {
+      "text": "and",
+      "start": 12.662,
+      "end": 12.937
+    },
+    {
+      "text": "their",
+      "start": 12.937,
+      "end": 13.265
+    },
+    {
+      "text": "film,",
+      "start": 13.265,
+      "end": 13.566
+    },
+    {
+      "text": "still",
+      "start": 13.566,
+      "end": 13.894
+    },
+    {
+      "text": "waiting",
+      "start": 13.894,
+      "end": 14.275
+    },
+    {
+      "text": "to",
+      "start": 14.275,
+      "end": 14.524
+    },
+    {
+      "text": "be",
+      "start": 14.524,
+      "end": 14.772
+    },
+    {
+      "text": "developed.",
+      "start": 14.772,
+      "end": 15.206
+    },
+    {
+      "text": "It's",
+      "start": 15.44,
+      "end": 15.931
+    },
+    {
+      "text": "July",
+      "start": 15.931,
+      "end": 16.422
+    },
+    {
+      "text": "eleventh,",
+      "start": 16.422,
+      "end": 17.086
+    },
+    {
+      "text": "1897,",
+      "start": 17.086,
+      "end": 17.577
+    },
+    {
+      "text": "on",
+      "start": 17.577,
+      "end": 17.982
+    },
+    {
+      "text": "an",
+      "start": 17.982,
+      "end": 18.386
+    },
+    {
+      "text": "island",
+      "start": 18.386,
+      "end": 18.964
+    },
+    {
+      "text": "in",
+      "start": 18.964,
+      "end": 19.368
+    },
+    {
+      "text": "the",
+      "start": 19.368,
+      "end": 19.816
+    },
+    {
+      "text": "Arctic.",
+      "start": 19.816,
+      "end": 20.394
+    },
+    {
+      "text": "Salomon",
+      "start": 20.64,
+      "end": 21.146
+    },
+    {
+      "text": "Andrée,",
+      "start": 21.146,
+      "end": 21.581
+    },
+    {
+      "text": "Nils",
+      "start": 21.581,
+      "end": 21.981
+    },
+    {
+      "text": "Strindberg",
+      "start": 21.981,
+      "end": 22.589
+    },
+    {
+      "text": "and",
+      "start": 22.589,
+      "end": 22.953
+    },
+    {
+      "text": "Knut",
+      "start": 22.953,
+      "end": 23.353
+    },
+    {
+      "text": "Frænkel",
+      "start": 23.353,
+      "end": 23.823
+    },
+    {
+      "text": "climb",
+      "start": 23.823,
+      "end": 24.259
+    },
+    {
+      "text": "into",
+      "start": 24.259,
+      "end": 24.659
+    },
+    {
+      "text": "their",
+      "start": 24.659,
+      "end": 25.094
+    },
+    {
+      "text": "balloon,",
+      "start": 25.094,
+      "end": 25.599
+    },
+    {
+      "text": "the",
+      "start": 25.599,
+      "end": 25.964
+    },
+    {
+      "text": "Eagle,",
+      "start": 25.964,
+      "end": 26.399
+    },
+    {
+      "text": "and",
+      "start": 26.399,
+      "end": 26.764
+    },
+    {
+      "text": "lift",
+      "start": 26.764,
+      "end": 27.164
+    },
+    {
+      "text": "off.",
+      "start": 27.164,
+      "end": 27.528
+    },
+    {
+      "text": "But",
+      "start": 27.84,
+      "end": 28.148
+    },
+    {
+      "text": "almost",
+      "start": 28.148,
+      "end": 28.546
+    },
+    {
+      "text": "right",
+      "start": 28.546,
+      "end": 28.914
+    },
+    {
+      "text": "away,",
+      "start": 28.914,
+      "end": 29.252
+    },
+    {
+      "text": "something",
+      "start": 29.252,
+      "end": 29.739
+    },
+    {
+      "text": "goes",
+      "start": 29.739,
+      "end": 30.077
+    },
+    {
+      "text": "wrong.",
+      "start": 30.077,
+      "end": 30.445
+    },
+    {
+      "text": "They",
+      "start": 30.96,
+      "end": 31.189
+    },
+    {
+      "text": "lose",
+      "start": 31.189,
+      "end": 31.419
+    },
+    {
+      "text": "about",
+      "start": 31.419,
+      "end": 31.669
+    },
+    {
+      "text": "two-thirds",
+      "start": 31.669,
+      "end": 31.999
+    },
+    {
+      "text": "of",
+      "start": 31.999,
+      "end": 32.188
+    },
+    {
+      "text": "the",
+      "start": 32.188,
+      "end": 32.398
+    },
+    {
+      "text": "long",
+      "start": 32.398,
+      "end": 32.627
+    },
+    {
+      "text": "ropes",
+      "start": 32.627,
+      "end": 32.877
+    },
+    {
+      "text": "they",
+      "start": 32.877,
+      "end": 33.106
+    },
+    {
+      "text": "were",
+      "start": 33.106,
+      "end": 33.336
+    },
+    {
+      "text": "counting",
+      "start": 33.336,
+      "end": 33.646
+    },
+    {
+      "text": "on",
+      "start": 33.646,
+      "end": 33.835
+    },
+    {
+      "text": "to",
+      "start": 33.835,
+      "end": 34.024
+    },
+    {
+      "text": "steer.",
+      "start": 34.024,
+      "end": 34.274
+    },
+    {
+      "text": "They",
+      "start": 34.64,
+      "end": 34.9
+    },
+    {
+      "text": "stay",
+      "start": 34.9,
+      "end": 35.16
+    },
+    {
+      "text": "in",
+      "start": 35.16,
+      "end": 35.374
+    },
+    {
+      "text": "the",
+      "start": 35.374,
+      "end": 35.611
+    },
+    {
+      "text": "air",
+      "start": 35.611,
+      "end": 35.849
+    },
+    {
+      "text": "for",
+      "start": 35.849,
+      "end": 36.086
+    },
+    {
+      "text": "about",
+      "start": 36.086,
+      "end": 36.369
+    },
+    {
+      "text": "sixty-five",
+      "start": 36.369,
+      "end": 36.743
+    },
+    {
+      "text": "hours.",
+      "start": 36.743,
+      "end": 37.027
+    },
+    {
+      "text": "Then",
+      "start": 37.36,
+      "end": 37.612
+    },
+    {
+      "text": "the",
+      "start": 37.612,
+      "end": 37.842
+    },
+    {
+      "text": "balloon",
+      "start": 37.842,
+      "end": 38.161
+    },
+    {
+      "text": "comes",
+      "start": 38.161,
+      "end": 38.435
+    },
+    {
+      "text": "down",
+      "start": 38.435,
+      "end": 38.687
+    },
+    {
+      "text": "on",
+      "start": 38.687,
+      "end": 38.894
+    },
+    {
+      "text": "the",
+      "start": 38.894,
+      "end": 39.124
+    },
+    {
+      "text": "frozen",
+      "start": 39.124,
+      "end": 39.421
+    },
+    {
+      "text": "sea,",
+      "start": 39.421,
+      "end": 39.65
+    },
+    {
+      "text": "more",
+      "start": 39.65,
+      "end": 39.903
+    },
+    {
+      "text": "than",
+      "start": 39.903,
+      "end": 40.155
+    },
+    {
+      "text": "three",
+      "start": 40.155,
+      "end": 40.429
+    },
+    {
+      "text": "hundred",
+      "start": 40.429,
+      "end": 40.747
+    },
+    {
+      "text": "kilometres",
+      "start": 40.747,
+      "end": 41.131
+    },
+    {
+      "text": "from",
+      "start": 41.131,
+      "end": 41.383
+    },
+    {
+      "text": "the",
+      "start": 41.383,
+      "end": 41.612
+    },
+    {
+      "text": "nearest",
+      "start": 41.612,
+      "end": 41.931
+    },
+    {
+      "text": "land.",
+      "start": 41.931,
+      "end": 42.183
+    },
+    {
+      "text": "Amazingly,",
+      "start": 42.4,
+      "end": 43.132
+    },
+    {
+      "text": "all",
+      "start": 43.132,
+      "end": 43.595
+    },
+    {
+      "text": "three",
+      "start": 43.595,
+      "end": 44.147
+    },
+    {
+      "text": "are",
+      "start": 44.147,
+      "end": 44.61
+    },
+    {
+      "text": "alive.",
+      "start": 44.61,
+      "end": 45.163
+    },
+    {
+      "text": "So",
+      "start": 45.52,
+      "end": 45.76
+    },
+    {
+      "text": "they",
+      "start": 45.76,
+      "end": 46.051
+    },
+    {
+      "text": "do",
+      "start": 46.051,
+      "end": 46.291
+    },
+    {
+      "text": "the",
+      "start": 46.291,
+      "end": 46.556
+    },
+    {
+      "text": "only",
+      "start": 46.556,
+      "end": 46.847
+    },
+    {
+      "text": "thing",
+      "start": 46.847,
+      "end": 47.164
+    },
+    {
+      "text": "they",
+      "start": 47.164,
+      "end": 47.455
+    },
+    {
+      "text": "can.",
+      "start": 47.455,
+      "end": 47.72
+    },
+    {
+      "text": "They",
+      "start": 48.08,
+      "end": 48.339
+    },
+    {
+      "text": "start",
+      "start": 48.339,
+      "end": 48.62
+    },
+    {
+      "text": "walking.",
+      "start": 48.62,
+      "end": 48.947
+    },
+    {
+      "text": "For",
+      "start": 49.2,
+      "end": 49.494
+    },
+    {
+      "text": "weeks,",
+      "start": 49.494,
+      "end": 49.844
+    },
+    {
+      "text": "they",
+      "start": 49.844,
+      "end": 50.166
+    },
+    {
+      "text": "haul",
+      "start": 50.166,
+      "end": 50.488
+    },
+    {
+      "text": "sledges",
+      "start": 50.488,
+      "end": 50.895
+    },
+    {
+      "text": "loaded",
+      "start": 50.895,
+      "end": 51.273
+    },
+    {
+      "text": "with",
+      "start": 51.273,
+      "end": 51.595
+    },
+    {
+      "text": "up",
+      "start": 51.595,
+      "end": 51.86
+    },
+    {
+      "text": "to",
+      "start": 51.86,
+      "end": 52.126
+    },
+    {
+      "text": "two",
+      "start": 52.126,
+      "end": 52.419
+    },
+    {
+      "text": "hundred",
+      "start": 52.419,
+      "end": 52.826
+    },
+    {
+      "text": "kilos",
+      "start": 52.826,
+      "end": 53.176
+    },
+    {
+      "text": "across",
+      "start": 53.176,
+      "end": 53.555
+    },
+    {
+      "text": "the",
+      "start": 53.555,
+      "end": 53.849
+    },
+    {
+      "text": "ice.",
+      "start": 53.849,
+      "end": 54.142
+    },
+    {
+      "text": "But",
+      "start": 54.32,
+      "end": 54.533
+    },
+    {
+      "text": "there's",
+      "start": 54.533,
+      "end": 54.829
+    },
+    {
+      "text": "a",
+      "start": 54.829,
+      "end": 55.001
+    },
+    {
+      "text": "problem",
+      "start": 55.001,
+      "end": 55.297
+    },
+    {
+      "text": "they",
+      "start": 55.297,
+      "end": 55.531
+    },
+    {
+      "text": "can't",
+      "start": 55.531,
+      "end": 55.785
+    },
+    {
+      "text": "see.",
+      "start": 55.785,
+      "end": 55.999
+    },
+    {
+      "text": "The",
+      "start": 56.32,
+      "end": 56.58
+    },
+    {
+      "text": "ice",
+      "start": 56.58,
+      "end": 56.841
+    },
+    {
+      "text": "under",
+      "start": 56.841,
+      "end": 57.152
+    },
+    {
+      "text": "their",
+      "start": 57.152,
+      "end": 57.463
+    },
+    {
+      "text": "feet",
+      "start": 57.463,
+      "end": 57.748
+    },
+    {
+      "text": "is",
+      "start": 57.748,
+      "end": 57.984
+    },
+    {
+      "text": "drifting.",
+      "start": 57.984,
+      "end": 58.37
+    },
+    {
+      "text": "They",
+      "start": 58.72,
+      "end": 58.993
+    },
+    {
+      "text": "march",
+      "start": 58.993,
+      "end": 59.29
+    },
+    {
+      "text": "one",
+      "start": 59.29,
+      "end": 59.539
+    },
+    {
+      "text": "way,",
+      "start": 59.539,
+      "end": 59.787
+    },
+    {
+      "text": "and",
+      "start": 59.787,
+      "end": 60.036
+    },
+    {
+      "text": "the",
+      "start": 60.036,
+      "end": 60.285
+    },
+    {
+      "text": "ice",
+      "start": 60.285,
+      "end": 60.534
+    },
+    {
+      "text": "quietly",
+      "start": 60.534,
+      "end": 60.879
+    },
+    {
+      "text": "carries",
+      "start": 60.879,
+      "end": 61.224
+    },
+    {
+      "text": "them",
+      "start": 61.224,
+      "end": 61.496
+    },
+    {
+      "text": "back",
+      "start": 61.496,
+      "end": 61.769
+    },
+    {
+      "text": "the",
+      "start": 61.769,
+      "end": 62.018
+    },
+    {
+      "text": "other",
+      "start": 62.018,
+      "end": 62.315
+    },
+    {
+      "text": "way,",
+      "start": 62.315,
+      "end": 62.564
+    },
+    {
+      "text": "faster",
+      "start": 62.564,
+      "end": 62.885
+    },
+    {
+      "text": "than",
+      "start": 62.885,
+      "end": 63.158
+    },
+    {
+      "text": "they",
+      "start": 63.158,
+      "end": 63.43
+    },
+    {
+      "text": "can",
+      "start": 63.43,
+      "end": 63.679
+    },
+    {
+      "text": "walk.",
+      "start": 63.679,
+      "end": 63.952
+    },
+    {
+      "text": "On",
+      "start": 64.16,
+      "end": 64.517
+    },
+    {
+      "text": "October",
+      "start": 64.517,
+      "end": 65.065
+    },
+    {
+      "text": "fifth,",
+      "start": 65.065,
+      "end": 65.536
+    },
+    {
+      "text": "they",
+      "start": 65.536,
+      "end": 65.97
+    },
+    {
+      "text": "finally",
+      "start": 65.97,
+      "end": 66.518
+    },
+    {
+      "text": "reach",
+      "start": 66.518,
+      "end": 66.989
+    },
+    {
+      "text": "land:",
+      "start": 66.989,
+      "end": 67.423
+    },
+    {
+      "text": "a",
+      "start": 67.423,
+      "end": 67.741
+    },
+    {
+      "text": "remote",
+      "start": 67.741,
+      "end": 68.251
+    },
+    {
+      "text": "island",
+      "start": 68.251,
+      "end": 68.761
+    },
+    {
+      "text": "called",
+      "start": 68.761,
+      "end": 69.271
+    },
+    {
+      "text": "White",
+      "start": 69.271,
+      "end": 69.742
+    },
+    {
+      "text": "Island.",
+      "start": 69.742,
+      "end": 70.252
+    },
+    {
+      "text": "They",
+      "start": 70.64,
+      "end": 70.88
+    },
+    {
+      "text": "set",
+      "start": 70.88,
+      "end": 71.099
+    },
+    {
+      "text": "up",
+      "start": 71.099,
+      "end": 71.297
+    },
+    {
+      "text": "camp.",
+      "start": 71.297,
+      "end": 71.537
+    },
+    {
+      "text": "And",
+      "start": 71.76,
+      "end": 72.061
+    },
+    {
+      "text": "less",
+      "start": 72.061,
+      "end": 72.391
+    },
+    {
+      "text": "than",
+      "start": 72.391,
+      "end": 72.721
+    },
+    {
+      "text": "two",
+      "start": 72.721,
+      "end": 73.021
+    },
+    {
+      "text": "weeks",
+      "start": 73.021,
+      "end": 73.38
+    },
+    {
+      "text": "later,",
+      "start": 73.38,
+      "end": 73.739
+    },
+    {
+      "text": "their",
+      "start": 73.739,
+      "end": 74.098
+    },
+    {
+      "text": "notes",
+      "start": 74.098,
+      "end": 74.457
+    },
+    {
+      "text": "simply",
+      "start": 74.457,
+      "end": 74.846
+    },
+    {
+      "text": "stop.",
+      "start": 74.846,
+      "end": 75.175
+    },
+    {
+      "text": "Thirty-three",
+      "start": 75.44,
+      "end": 76.117
+    },
+    {
+      "text": "years",
+      "start": 76.117,
+      "end": 76.602
+    },
+    {
+      "text": "pass.",
+      "start": 76.602,
+      "end": 77.047
+    },
+    {
+      "text": "Then,",
+      "start": 77.44,
+      "end": 77.768
+    },
+    {
+      "text": "in",
+      "start": 77.768,
+      "end": 78.039
+    },
+    {
+      "text": "the",
+      "start": 78.039,
+      "end": 78.339
+    },
+    {
+      "text": "summer",
+      "start": 78.339,
+      "end": 78.725
+    },
+    {
+      "text": "of",
+      "start": 78.725,
+      "end": 78.995
+    },
+    {
+      "text": "1930,",
+      "start": 78.995,
+      "end": 79.324
+    },
+    {
+      "text": "the",
+      "start": 79.324,
+      "end": 79.623
+    },
+    {
+      "text": "sea",
+      "start": 79.623,
+      "end": 79.923
+    },
+    {
+      "text": "around",
+      "start": 79.923,
+      "end": 80.309
+    },
+    {
+      "text": "the",
+      "start": 80.309,
+      "end": 80.609
+    },
+    {
+      "text": "island",
+      "start": 80.609,
+      "end": 80.995
+    },
+    {
+      "text": "is",
+      "start": 80.995,
+      "end": 81.266
+    },
+    {
+      "text": "almost",
+      "start": 81.266,
+      "end": 81.652
+    },
+    {
+      "text": "free",
+      "start": 81.652,
+      "end": 81.981
+    },
+    {
+      "text": "of",
+      "start": 81.981,
+      "end": 82.251
+    },
+    {
+      "text": "ice,",
+      "start": 82.251,
+      "end": 82.551
+    },
+    {
+      "text": "something",
+      "start": 82.551,
+      "end": 83.024
+    },
+    {
+      "text": "that",
+      "start": 83.024,
+      "end": 83.352
+    },
+    {
+      "text": "rarely",
+      "start": 83.352,
+      "end": 83.739
+    },
+    {
+      "text": "happens.",
+      "start": 83.739,
+      "end": 84.154
+    },
+    {
+      "text": "A",
+      "start": 84.64,
+      "end": 84.949
+    },
+    {
+      "text": "crew",
+      "start": 84.949,
+      "end": 85.368
+    },
+    {
+      "text": "of",
+      "start": 85.368,
+      "end": 85.714
+    },
+    {
+      "text": "Norwegian",
+      "start": 85.714,
+      "end": 86.319
+    },
+    {
+      "text": "sealers",
+      "start": 86.319,
+      "end": 86.849
+    },
+    {
+      "text": "goes",
+      "start": 86.849,
+      "end": 87.269
+    },
+    {
+      "text": "ashore.",
+      "start": 87.269,
+      "end": 87.763
+    },
+    {
+      "text": "They",
+      "start": 88.48,
+      "end": 88.746
+    },
+    {
+      "text": "find",
+      "start": 88.746,
+      "end": 89.012
+    },
+    {
+      "text": "a",
+      "start": 89.012,
+      "end": 89.207
+    },
+    {
+      "text": "boat,",
+      "start": 89.207,
+      "end": 89.473
+    },
+    {
+      "text": "sledges,",
+      "start": 89.473,
+      "end": 89.81
+    },
+    {
+      "text": "and",
+      "start": 89.81,
+      "end": 90.052
+    },
+    {
+      "text": "the",
+      "start": 90.052,
+      "end": 90.295
+    },
+    {
+      "text": "bodies",
+      "start": 90.295,
+      "end": 90.607
+    },
+    {
+      "text": "of",
+      "start": 90.607,
+      "end": 90.827
+    },
+    {
+      "text": "two",
+      "start": 90.827,
+      "end": 91.069
+    },
+    {
+      "text": "of",
+      "start": 91.069,
+      "end": 91.288
+    },
+    {
+      "text": "the",
+      "start": 91.288,
+      "end": 91.531
+    },
+    {
+      "text": "men.",
+      "start": 91.531,
+      "end": 91.773
+    },
+    {
+      "text": "A",
+      "start": 92.0,
+      "end": 92.24
+    },
+    {
+      "text": "month",
+      "start": 92.24,
+      "end": 92.595
+    },
+    {
+      "text": "later,",
+      "start": 92.595,
+      "end": 92.95
+    },
+    {
+      "text": "a",
+      "start": 92.95,
+      "end": 93.19
+    },
+    {
+      "text": "second",
+      "start": 93.19,
+      "end": 93.573
+    },
+    {
+      "text": "ship",
+      "start": 93.573,
+      "end": 93.899
+    },
+    {
+      "text": "finds",
+      "start": 93.899,
+      "end": 94.254
+    },
+    {
+      "text": "the",
+      "start": 94.254,
+      "end": 94.552
+    },
+    {
+      "text": "third",
+      "start": 94.552,
+      "end": 94.907
+    },
+    {
+      "text": "man,",
+      "start": 94.907,
+      "end": 95.204
+    },
+    {
+      "text": "and",
+      "start": 95.204,
+      "end": 95.502
+    },
+    {
+      "text": "more",
+      "start": 95.502,
+      "end": 95.828
+    },
+    {
+      "text": "of",
+      "start": 95.828,
+      "end": 96.096
+    },
+    {
+      "text": "their",
+      "start": 96.096,
+      "end": 96.451
+    },
+    {
+      "text": "gear,",
+      "start": 96.451,
+      "end": 96.777
+    },
+    {
+      "text": "including",
+      "start": 96.777,
+      "end": 97.247
+    },
+    {
+      "text": "tins",
+      "start": 97.247,
+      "end": 97.574
+    },
+    {
+      "text": "of",
+      "start": 97.574,
+      "end": 97.842
+    },
+    {
+      "text": "film.",
+      "start": 97.842,
+      "end": 98.168
+    },
+    {
+      "text": "In",
+      "start": 98.4,
+      "end": 98.804
+    },
+    {
+      "text": "Stockholm,",
+      "start": 98.804,
+      "end": 99.512
+    },
+    {
+      "text": "their",
+      "start": 99.512,
+      "end": 100.046
+    },
+    {
+      "text": "film",
+      "start": 100.046,
+      "end": 100.537
+    },
+    {
+      "text": "is",
+      "start": 100.537,
+      "end": 100.942
+    },
+    {
+      "text": "developed.",
+      "start": 100.942,
+      "end": 101.649
+    },
+    {
+      "text": "After",
+      "start": 101.84,
+      "end": 102.199
+    },
+    {
+      "text": "thirty-three",
+      "start": 102.199,
+      "end": 102.7
+    },
+    {
+      "text": "years",
+      "start": 102.7,
+      "end": 103.059
+    },
+    {
+      "text": "in",
+      "start": 103.059,
+      "end": 103.33
+    },
+    {
+      "text": "the",
+      "start": 103.33,
+      "end": 103.631
+    },
+    {
+      "text": "ice,",
+      "start": 103.631,
+      "end": 103.932
+    },
+    {
+      "text": "about",
+      "start": 103.932,
+      "end": 104.291
+    },
+    {
+      "text": "twenty",
+      "start": 104.291,
+      "end": 104.678
+    },
+    {
+      "text": "pictures",
+      "start": 104.678,
+      "end": 105.124
+    },
+    {
+      "text": "come",
+      "start": 105.124,
+      "end": 105.454
+    },
+    {
+      "text": "out",
+      "start": 105.454,
+      "end": 105.755
+    },
+    {
+      "text": "clear.",
+      "start": 105.755,
+      "end": 106.114
+    },
+    {
+      "text": "The",
+      "start": 106.32,
+      "end": 106.613
+    },
+    {
+      "text": "men,",
+      "start": 106.613,
+      "end": 106.905
+    },
+    {
+      "text": "hauling",
+      "start": 106.905,
+      "end": 107.311
+    },
+    {
+      "text": "their",
+      "start": 107.311,
+      "end": 107.66
+    },
+    {
+      "text": "sledges.",
+      "start": 107.66,
+      "end": 108.066
+    },
+    {
+      "text": "Their",
+      "start": 108.32,
+      "end": 108.694
+    },
+    {
+      "text": "tent.",
+      "start": 108.694,
+      "end": 109.037
+    },
+    {
+      "text": "A",
+      "start": 109.28,
+      "end": 109.546
+    },
+    {
+      "text": "polar",
+      "start": 109.546,
+      "end": 109.94
+    },
+    {
+      "text": "bear",
+      "start": 109.94,
+      "end": 110.302
+    },
+    {
+      "text": "they",
+      "start": 110.302,
+      "end": 110.664
+    },
+    {
+      "text": "had",
+      "start": 110.664,
+      "end": 110.994
+    },
+    {
+      "text": "shot.",
+      "start": 110.994,
+      "end": 111.356
+    },
+    {
+      "text": "And",
+      "start": 111.68,
+      "end": 112.024
+    },
+    {
+      "text": "their",
+      "start": 112.024,
+      "end": 112.433
+    },
+    {
+      "text": "balloon,",
+      "start": 112.433,
+      "end": 112.91
+    },
+    {
+      "text": "lying",
+      "start": 112.91,
+      "end": 113.32
+    },
+    {
+      "text": "on",
+      "start": 113.32,
+      "end": 113.63
+    },
+    {
+      "text": "the",
+      "start": 113.63,
+      "end": 113.974
+    },
+    {
+      "text": "ice,",
+      "start": 113.974,
+      "end": 114.317
+    },
+    {
+      "text": "right",
+      "start": 114.317,
+      "end": 114.727
+    },
+    {
+      "text": "where",
+      "start": 114.727,
+      "end": 115.137
+    },
+    {
+      "text": "their",
+      "start": 115.137,
+      "end": 115.547
+    },
+    {
+      "text": "flight",
+      "start": 115.547,
+      "end": 115.99
+    },
+    {
+      "text": "ended.",
+      "start": 115.99,
+      "end": 116.4
+    },
+    {
+      "text": "So",
+      "start": 116.72,
+      "end": 117.073
+    },
+    {
+      "text": "how",
+      "start": 117.073,
+      "end": 117.463
+    },
+    {
+      "text": "did",
+      "start": 117.463,
+      "end": 117.854
+    },
+    {
+      "text": "they",
+      "start": 117.854,
+      "end": 118.282
+    },
+    {
+      "text": "die?",
+      "start": 118.282,
+      "end": 118.673
+    },
+    {
+      "text": "To",
+      "start": 119.04,
+      "end": 119.294
+    },
+    {
+      "text": "this",
+      "start": 119.294,
+      "end": 119.603
+    },
+    {
+      "text": "day,",
+      "start": 119.603,
+      "end": 119.884
+    },
+    {
+      "text": "nobody",
+      "start": 119.884,
+      "end": 120.248
+    },
+    {
+      "text": "knows",
+      "start": 120.248,
+      "end": 120.584
+    },
+    {
+      "text": "for",
+      "start": 120.584,
+      "end": 120.865
+    },
+    {
+      "text": "sure.",
+      "start": 120.865,
+      "end": 121.174
+    },
+    {
+      "text": "Here",
+      "start": 121.6,
+      "end": 122.024
+    },
+    {
+      "text": "are",
+      "start": 122.024,
+      "end": 122.411
+    },
+    {
+      "text": "three",
+      "start": 122.411,
+      "end": 122.873
+    },
+    {
+      "text": "theories.",
+      "start": 122.873,
+      "end": 123.447
+    },
+    {
+      "text": "One:",
+      "start": 124.0,
+      "end": 124.376
+    },
+    {
+      "text": "parasites",
+      "start": 124.376,
+      "end": 124.971
+    },
+    {
+      "text": "from",
+      "start": 124.971,
+      "end": 125.384
+    },
+    {
+      "text": "the",
+      "start": 125.384,
+      "end": 125.76
+    },
+    {
+      "text": "polar",
+      "start": 125.76,
+      "end": 126.209
+    },
+    {
+      "text": "bear",
+      "start": 126.209,
+      "end": 126.622
+    },
+    {
+      "text": "meat",
+      "start": 126.622,
+      "end": 127.034
+    },
+    {
+      "text": "they",
+      "start": 127.034,
+      "end": 127.447
+    },
+    {
+      "text": "ate.",
+      "start": 127.447,
+      "end": 127.823
+    },
+    {
+      "text": "Two:",
+      "start": 128.0,
+      "end": 128.505
+    },
+    {
+      "text": "poisonous",
+      "start": 128.505,
+      "end": 129.302
+    },
+    {
+      "text": "fumes",
+      "start": 129.302,
+      "end": 129.904
+    },
+    {
+      "text": "from",
+      "start": 129.904,
+      "end": 130.458
+    },
+    {
+      "text": "carbon",
+      "start": 130.458,
+      "end": 131.108
+    },
+    {
+      "text": "monoxide.",
+      "start": 131.108,
+      "end": 131.857
+    },
+    {
+      "text": "Three:",
+      "start": 132.08,
+      "end": 132.665
+    },
+    {
+      "text": "a",
+      "start": 132.665,
+      "end": 133.06
+    },
+    {
+      "text": "polar",
+      "start": 133.06,
+      "end": 133.644
+    },
+    {
+      "text": "bear",
+      "start": 133.644,
+      "end": 134.182
+    },
+    {
+      "text": "attack.",
+      "start": 134.182,
+      "end": 134.814
+    },
+    {
+      "text": "Which",
+      "start": 135.04,
+      "end": 135.402
+    },
+    {
+      "text": "one",
+      "start": 135.402,
+      "end": 135.705
+    },
+    {
+      "text": "do",
+      "start": 135.705,
+      "end": 135.979
+    },
+    {
+      "text": "you",
+      "start": 135.979,
+      "end": 136.283
+    },
+    {
+      "text": "think",
+      "start": 136.283,
+      "end": 136.645
+    },
+    {
+      "text": "it",
+      "start": 136.645,
+      "end": 136.919
+    },
+    {
+      "text": "was?",
+      "start": 136.919,
+      "end": 137.222
+    }
+  ]
+}
