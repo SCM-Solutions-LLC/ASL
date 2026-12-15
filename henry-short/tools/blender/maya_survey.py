@@ -2882,14 +2882,17 @@ else:
 
         # ---- the market: on the open plaza in front of the temple stair (the south arm), between the camera and the
         # temple, so the nearest stalls and people are the closest things to the lens on the temple beat
+        MKT = (1,) if CLIP == "thumb" else (180, 210, 240)  # camera frames the market is laid out for
         cands = []
-        for xx in np.arange(114.0, 142.0, 1.2):
-            for yy in np.arange(-44.0, -6.0, 1.2):
+        X_, Y_ = ((100.0, 160.0), (-30.0, 40.0)) if CLIP == "thumb" else ((114.0, 142.0), (-44.0, -6.0))  # thumb: the whole plaza in its frame
+        for xx in np.arange(*X_, 1.2):
+            for yy in np.arange(*Y_, 1.2):
                 z_, ob_ = ground(xx, yy, True)
-                if ob_ == "plan_ground" and flat(xx, yy, 0.9)[0] and seen(xx, yy, z_, (180, 210, 240), 90, 0.03):
+                if ob_ == "plan_ground" and flat(xx, yy, 0.9)[0] and seen(xx, yy, z_, MKT, 90, 0.03):
                     cands.append((float(xx), float(yy)))
         prng.shuffle(cands)
-        cam_xy = [(views[f][0].translation.x, views[f][0].translation.y) for f in (180, 210, 240)]
+        log(len(cands), "market spots in view")
+        cam_xy = [(views[f][0].translation.x, views[f][0].translation.y) for f in MKT]
         near = lambda c_: min((c_[0] - q[0]) ** 2 + (c_[1] - q[1]) ** 2 for q in cam_xy)
         cands.sort(key=near)  # nearest the camera first
         n_st = 0
@@ -3872,7 +3875,7 @@ else:
             add_people(fade=(440, 476))
         else:
             add_people(grow=(366, 398))
-    elif STATE == "day" and CLIP in ("city", "named"):
+    elif STATE == "day" and CLIP in ("city", "named") or CLIP == "thumb":
         add_people()
     if CLIP == "named" and STATE == "ruin" and ROAD:
         add_cars()
