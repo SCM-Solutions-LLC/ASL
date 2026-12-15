@@ -52,6 +52,7 @@ Scientists Mapped a Lost Maya City They Had Never Set Foot In
 
 In the drafts folder:
 - `cover-v12-1080x1920.png` (TikTok/Reels/Shorts cover) and `youtube-v12-1280x720.jpg` (JPG): "THEY MAPPED A LOST CITY… NONE OF THEM HAD SET FOOT IN IT / SO HOW?" over a render of the central temple from the reconstruction with the market and its people in front of it (owner's choice, Dec 15: "Re-render with people"; the same illustrative people as in the video), tagged "HOW IT MAY HAVE LOOKED". The words are unchanged from the v8 thumbnails. The method is held back.
+- **Fact-check (A7), thumbnails v12:** gate passes, 79 of 79 claims confirmed (Dec 15). Fresh checkers examined both new pictures against the paper's Figure 4, the model code and the video. The words and the people passed as they were. Two source notes were corrected on the way, none of it visible in the pictures: the script's SOURCES had said the market stands on ground Figure 4 shows open, but the figure shows several small low raised shapes on that strip, which the reconstruction leaves out (all but one, traced into a thatched house at the strip's corner); and the thumbnail entries in `public/SOURCES.json` now name the MakeHuman figures.
 
 ## Structure and visuals (revision 12, 2:07; no headline box, so the quoted headlines below are no longer on screen)
 
