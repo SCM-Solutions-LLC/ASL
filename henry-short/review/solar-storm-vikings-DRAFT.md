@@ -2,6 +2,7 @@
 
 Status: **draft, not approved, nothing uploaded.** Made 10-11 Dec 2026 (ET) during the "draft the next 4" session.
 
+- v5 (14 Dec, after Saawan: "draws out a bit"): tight cut, 70 s (was 2:13). One mystery told once: the 1859 storm left no clear trace in tree rings; a far bigger burst makes a clear carbon-14 jump; 993 did, worldwide; that ring is a date stamp; it dated three pieces of Viking wood to 1021. Cut: Carrington's drawing, auroras, the 2013 find, the old-dates chart, the sod-house photo and the recap. No headline boxes; a yellow year chip (1859 / 993 / 1021) at top left instead. Fact-check (2 passes): 36 confirmed, 0 fix, 3 unverified (all the Columbus 1492 date; Britannica is blocked from the cloud, read on the Mac on 11 Dec).
 - Script: `script/solar-storm-vikings.txt` (full SOURCES block). Short: `src/shorts/solar-storm-vikings/index.tsx` (+ `three.tsx`), compositions `solar-storm-vikings-Case` (9:16) and `solar-storm-vikings-CaseWide`.
 - Hook (rewritten 11 Dec after Saawan found the first one confusing; option B of the card, all three lines start within 10 s, holds back the year): "In 1859, a solar storm set telegraph paper on fire. In 993, an even bigger blast hit Earth, and trees recorded it. That tree-ring mark reveals an exact year Vikings were in America."
 - v3 (11 Dec, after Saawan: "hard to follow ... the three stories need to be clearer in how they are connected"): after the hook, "So how are all three connected?" (13 s) over three cards (storm, tree ring, Vikings); "Start with the storm."; "That's the first link: the 993 ring works like a date stamp hidden in old wood."; payoff "So that's how they connect. The 1859 storm left no clear mark in trees, the bigger blast of 993 did, and that mark dated the Vikings." over the same three cards joined by arrows.
@@ -20,7 +21,7 @@ Four independent passes by fresh agents (`factcheck/solar-storm-vikings.json`).
 ## Thumbnail / cover (asks, does not answer)
 - 9:16 cover: `solar-storm-vikings-cover-1080x1920.png`: "A TREE RING REVEALS / A YEAR VIKINGS WERE IN AMERICA", yellow "10??", over the short's own log with one glowing ring.
 - YouTube 16:9: `solar-storm-vikings-youtube-1280x720.jpg` (JPG, about 110 KB).
-- YouTube subtitles: `solar-storm-vikings-v4.srt`.
+- YouTube subtitles: `solar-storm-vikings-v5.srt`.
 
 ## Captions, ready to paste
 Closing question (same everywhere; spoken version "If one tree ring can pin down history this exactly, what else do you think we'll learn about our past?"): **If one tree ring can pin down history this exactly, what else will we learn about our past?**

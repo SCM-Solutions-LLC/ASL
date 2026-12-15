@@ -25,68 +25,67 @@ const at = edit.at;
 
 const F = {
   start: 0,
+  // hook
   telegraph: at("telegraph", 0),
   fire: at("fire"),
-  but: at("in", 1), // hook line 2, "In 993, ..."
+  but: at("in", 1), // "In 993, ..."
   bigger: at("bigger", 0),
-  and: at("that", 0), // hook line 3, "That tree-ring mark ..."
+  and: at("that", 0), // "That tree-ring mark ..."
   exact: at("exact", 0),
   vikingsHook: at("vikings", 0),
   connQ: at("so", 0), // "So how are all three connected?"
-  startStorm: at("start"), // "Start with the storm."
-  september: at("september"),
-  carrington: at("carrington"),
-  brilliant: at("brilliant"),
-  sunspots: at("sunspots"),
-  less: at("less"),
-  haywire: at("haywire"),
-  sparks: at("sparks"),
-  auroras: at("auroras"),
-  cuba: at("cuba"),
-  hawaii: at("hawaii"),
-  yet: at("yet"),
-  cedar: at("cedar"),
+  // the storm: no clear trace
+  less: at("here's"), // "Here's the catch: the 1859 storm left no clear trace in tree rings."
+  startStorm: at("here's"),
+  yet: at("left"),
+  sparks: at("left"),
+  haywire: at("left"),
+  september: at("left"),
+  carrington: at("left"),
+  brilliant: at("left"),
+  auroras: at("left"),
+  cuba: at("left"),
+  hawaii: at("left"),
+  cedar: at("trace"),
   trace: at("trace"),
+  // what trees do record
   takes: at("takes"),
   burst: at("burst"),
-  high: at("high"),
-  extra: at("extra"),
+  high: at("make"),
+  extra: at("jump", 0), // "a clear jump in carbon-14"
   lock: at("lock"),
   ring1: at("ring", 0),
-  y2013: at("2013"),
-  sudden: at("sudden"),
+  y2013: at("that", 2), // "That happened in 993, ..."
   y993: at("993", 1),
   trees2: at("trees", 2),
-  hemispheres: at("hemispheres"),
-  same: at("same", 0),
-  most: at("most"),
-  sun: at("sun", 0),
-  link1: at("that's", 0), // "That's the first link: the 993 ring works like a date stamp ..."
+  hemispheres: at("world"),
+  same: at("once"),
+  most: at("so", 1),
+  link1: at("so", 1), // "So the 993 ring works like a date stamp ..."
   stamp1: at("date", 0),
+  // the Vikings
   now: at("now"),
-  around: at("around", 2), // "Around a thousand years ago" (0: "around the world", 1: "around the year 993")
-  greenland: at("greenland"),
-  lanse: at("l'anse"),
+  greenland: at("norse"),
+  lanse: at("newfoundland"),
   newfoundland: at("newfoundland"),
-  decades: at("decades"),
-  older: at("older"),
-  viking: at("viking"),
-  so1: at("so", 1),
+  decades: at("nobody"),
+  older: at("nobody"),
+  so1: at("so", 2), // "So scientists found the 993 date stamp ..."
   three: at("three", 1),
-  metal: at("metal"),
-  local: at("local"),
-  each: at("each", 0),
-  jump2: at("993", 3), // "they found the 993 date stamp"
+  viking: at("viking"),
+  metal: at("wood"),
+  each: at("then"),
+  jump2: at("then"),
   counted: at("counted"),
   bark: at("bark"),
-  cut: at("cut", 1),
-  all: at("all", 1),
+  cut: at("bark"),
+  all: at("all", 2),
   y1021: at("1021", 0),
-  connect: at("so", 2), // "So that's how they connect."
-  noMark: at("1859", 2),
-  markDid: at("blast", 1),
-  dated: at("dated", 1),
-  thats: at("and", 5), // "And 1021 is the earliest exact year ..."
+  connect: at("1021", 0),
+  noMark: at("1021", 0),
+  markDid: at("1021", 0),
+  dated: at("1021", 0),
+  thats: at("that's", 0),
   earliest: at("earliest"),
   four: at("four"),
   columbus: at("columbus"),
@@ -96,6 +95,7 @@ const F = {
 };
 const FOLLOW = F.past + 18; // the card comes up as the closing question ends; nothing is spoken over it
 
+const HEADLINES = false; // Saawan, 14 Dec: no white headline boxes (platform captions instead)
 const X = 8; // shot transition, frames
 
 const useP = () => {
@@ -404,7 +404,6 @@ const Arrival: React.FC = () => {
   return (
     <>
       <Globe W={W} H={H} t={t} pos={pos} look={[10, 20, 0]} fov={v ? 46 : 32} sun={SUN_DIR} particles={ramp(f, F.less, F.less + 20)} pulse={0.6 * ramp(f, F.less + 18, F.haywire)} spin={0.5} />
-      <HighlightTag from={F.less + 4} x={W / 2} y={H * (v ? 0.8 : 0.85)} text="ABOUT 17 HOURS LATER" />
     </>
   );
 };
@@ -595,7 +594,7 @@ const Site: React.FC = () => {
   const bh = bw * (1043 / 975);
   const l = (W - bw) / 2;
   const tp = v ? H * 0.24 : (H - bh) / 2;
-  const swap = F.newfoundland - 4;
+  const swap = F.so1 + 60; // v5: the sod-house photo is no longer shown
   return (
     <>
       {f < swap + X ? (
@@ -858,7 +857,7 @@ const Trio: React.FC<{ a: number; focus?: number; arrows?: number; tags?: { from
     </AbsoluteFill>
   );
 };
-const Connected: React.FC = () => <Trio a={F.connQ - X} focus={F.startStorm} />;
+const Connected: React.FC = () => <Trio a={F.connQ - X} />;
 const Connect: React.FC = () => <Trio a={F.connect - X} arrows={F.noMark} tags={[{ from: F.noMark - 2, text: "NO CLEAR MARK" }, { from: F.markDid - 2, text: "THE MARK" }, { from: F.dated - 2, text: "DATED 1021" }]} />;
 
 // The first link: the 993 ring as a date stamp in old wood.
@@ -869,9 +868,31 @@ const Stamp: React.FC = () => {
   const k = inOut(ramp(f, F.link1 - X, F.now));
   return (
     <>
-      <WoodScene W={W} H={H} t={t} pos={mix3([0.3, 3.0, 2.8], [0.08, 1.9, 1.4], k)} look={[0, 0, 0.15]} fov={v ? 48 : 34} logs={[{ ...LOG_B, rot: 1.4 + t * 0.05, glow: ramp(f, F.link1 + 4, F.stamp1) }]} />
+      <WoodScene W={W} H={H} t={t} pos={mix3([0.3, 3.0, 2.8], [0.1, 2.3, 1.9], k)} look={[0, 0, 0.15]} fov={v ? 48 : 34} logs={[{ ...LOG_B, rot: 1.4 + t * 0.05, glow: ramp(f, F.link1 + 4, F.stamp1) }]} />
       <HighlightTag from={F.stamp1 - 2} x={W / 2} y={H * (v ? 0.8 : 0.85)} text="THE 993 DATE STAMP" />
     </>
+  );
+};
+
+
+// v5: a year chip, top left, so the viewer always knows which year the story is in.
+const YEARS: [number, number, string][] = [
+  [0, F.but - X, "1859"],
+  [F.but - X, F.and - X, "993"],
+  [F.less - X, F.takes - X, "1859"],
+  [F.y2013 - X, F.now - X, "993"],
+  [F.y1021 - 2, F.ask - X, "1021"],
+];
+const YearChip: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, v, fps } = useP();
+  const seg = YEARS.find(([a, b]) => f >= a && f < b);
+  if (!seg) return null;
+  const [a, b, txt] = seg;
+  const k = spring({ frame: f - a, fps, config: { damping: 11, mass: 0.6 } });
+  const o = 1 - ramp(f, b - 6, b);
+  return (
+    <div style={{ position: "absolute", left: v ? W * 0.06 : W * 0.04, top: v ? H * 0.05 : H * 0.06, background: COLOR.highlight, color: COLOR.ink, fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 96 : 72, lineHeight: 1, padding: v ? "10px 26px" : "8px 20px", letterSpacing: "-0.02em", boxShadow: "0 16px 44px rgba(0,0,0,0.55)", opacity: Math.min(1, k * 1.5) * o, scale: `${0.6 + 0.4 * Math.min(1.1, k)}`, transformOrigin: "0% 0%" }}>{txt}</div>
   );
 };
 
@@ -883,29 +904,25 @@ const Ui: React.FC = () => (
     <Shot a={F.telegraph - X} b={F.but - X}><TelegraphDesk a={F.telegraph - X} /></Shot>
     <Shot a={F.but - X} b={F.and - X}><TreesHook /></Shot>
     <Shot a={F.and - X} b={F.connQ - X}><VikingTease /></Shot>
-    <Shot a={F.connQ - X} b={F.september - X}><Connected /></Shot>
-    <Shot a={F.september - X} b={F.less - X}><Carrington /></Shot>
-    <Shot a={F.less - X} b={F.sparks - X}><Arrival /></Shot>
-    <Shot a={F.sparks - X} b={F.auroras - X}><SparksShot /></Shot>
-    <Shot a={F.auroras - X} b={F.yet - X}><Aurora /></Shot>
+    <Shot a={F.connQ - X} b={F.less - X}><Connected /></Shot>
+    <Shot a={F.less - X} b={F.yet - X}><Arrival /></Shot>
     <Shot a={F.yet - X} b={F.takes - X}><Cedar /></Shot>
     <Shot a={F.takes - X} b={F.lock - X}><Burst /></Shot>
     <Shot a={F.lock - X} b={F.y2013 - X}><Lock /></Shot>
     <Shot a={F.y2013 - X} b={F.trees2 - X}><Jump /></Shot>
-    <Shot a={F.trees2 - X} b={F.most - X}><Hemis /></Shot>
-    <Shot a={F.most - X} b={F.link1 - X}><FromSun /></Shot>
+    <Shot a={F.trees2 - X} b={F.link1 - X}><Hemis /></Shot>
     <Shot a={F.link1 - X} b={F.now - X}><Stamp /></Shot>
-    <Shot a={F.now - X} b={F.lanse - X}><Voyage /></Shot>
-    <Shot a={F.lanse - X} b={F.decades - X}><Site /></Shot>
-    <Shot a={F.decades - X} b={F.so1 - X}><Spread /></Shot>
-    <Shot a={F.so1 - X} b={F.each - X}><Wood /></Shot>
-    <Shot a={F.each - X} b={F.all - X}><Count /></Shot>
-    <Shot a={F.all - X} b={F.connect - X}><All /></Shot>
-    <Shot a={F.connect - X} b={F.thats - X}><Connect /></Shot>
+    <Shot a={F.now - X} b={F.decades - X}><Voyage /></Shot>
+    <Shot a={F.decades - X} b={F.so1 - X}><Site /></Shot>
+    <Shot a={F.so1 - X} b={F.counted - X}><Wood /></Shot>
+    <Shot a={F.counted - X} b={F.all - X}><Count /></Shot>
+    <Shot a={F.all - X} b={F.thats - X}><All /></Shot>
     <Shot a={F.thats - X} b={F.ask - X}><Gap /></Shot>
     <Shot a={F.ask - X} b={F.end + 30}><Ask /></Shot>
 
+    <YearChip />
     <FollowCard from={FOLLOW} />
+    {HEADLINES ? (<>
     <HeadlineBox line1="1859: a storm" line2="from the Sun" from={0} to={F.but - X} />
     <HeadlineBox line1="993: an even" line2="bigger blast" from={F.but - X} to={F.and - X} />
     <HeadlineBox line1="An exact year" line2="Vikings were here" from={F.and - X} to={F.connQ - X} />
@@ -927,6 +944,7 @@ const Ui: React.FC = () => (
     <HeadlineBox line1="All three" line2="cut in 1021" from={F.all - X} to={F.connect - X} />
     <HeadlineBox line1="How they" line2="connect" from={F.connect - X} to={F.thats - X} />
     <HeadlineBox line1="Before" line2="Columbus" from={F.thats - X} to={F.ask - X} />
+    </>) : null}
   </AbsoluteFill>
 );
 
@@ -943,7 +961,6 @@ export const solarStormVikings: Short = {
     { at: F.bigger, name: "thud", volume: 0.22 },
     { at: F.exact, name: "pop", volume: 0.18 },
     { at: F.less, name: "whoosh", volume: 0.22 },
-    { at: F.auroras, name: "whoosh", volume: 0.16 },
     { at: F.trace, name: "thud", volume: 0.18 },
     { at: F.burst, name: "rumble", volume: 0.26 },
     { at: F.y993, name: "pop", volume: 0.2 },
@@ -951,7 +968,6 @@ export const solarStormVikings: Short = {
     { at: F.connQ, name: "pop", volume: 0.16 },
     { at: F.stamp1, name: "pop", volume: 0.18 },
     { at: F.y1021, name: "thud", volume: 0.26 },
-    { at: F.connect, name: "whoosh", volume: 0.16 },
     { at: F.ask, name: "pop", volume: 0.2 },
   ],
 };
