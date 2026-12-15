@@ -2884,11 +2884,11 @@ else:
         # temple, so the nearest stalls and people are the closest things to the lens on the temple beat
         MKT = (1,) if CLIP == "thumb" else (180, 210, 240)  # camera frames the market is laid out for
         cands = []
-        X_, Y_ = (((124.0, 142.0), (-40.0, -6.0)) if args.aspect == "h" else ((114.0, 142.0), (-44.0, -6.0))) if CLIP == "thumb" else ((114.0, 142.0), (-44.0, -6.0))  # thumb: the whole plaza in its frame
+        X_, Y_ = ((100.0, 160.0), (-30.0, 40.0)) if CLIP == "thumb" else ((114.0, 142.0), (-44.0, -6.0))  # thumb: the whole plaza in its frame
         for xx in np.arange(*X_, 1.2):
             for yy in np.arange(*Y_, 1.2):
                 z_, ob_ = ground(xx, yy, True)
-                if ob_ == "plan_ground" and flat(xx, yy, 0.9)[0] and seen(xx, yy, z_, MKT, 90, 0.12 if CLIP == "thumb" else 0.03):
+                if ob_ == "plan_ground" and flat(xx, yy, 0.9)[0] and seen(xx, yy, z_, MKT, 90, 0.03):
                     cands.append((float(xx), float(yy)))
         prng.shuffle(cands)
         log(len(cands), "market spots in view")
@@ -3169,13 +3169,6 @@ else:
         for o in scene.objects:
             if o.name in keep:
                 o.hide_viewport = keep[o.name]
-        if CLIP == "thumb":  # keep the headline areas clear: only figures the thumbnail shows whole, where no text sits
-            scene.frame_set(1)
-            lo_y, lo_x = (0.26, 0.04) if args.aspect == "v" else (0.05, 0.5)
-            for o in list(pcoll.objects):
-                c_ = world_to_camera_view(scene, cam_, o.matrix_world.translation)
-                if o.type == "MESH" and o.data.get("frames") is not None and (c_.y < lo_y or not lo_x < c_.x < 0.97):
-                    bpy.data.objects.remove(o)
         log(len(pcoll.objects), "people objects,", n_st, "stalls,", nw, "walkers")
         if STILL:
             assert not any(fc.data_path in ("location", "rotation_euler") for o in list(pcoll.objects) + [ball] if not o.name.startswith("go_") for fc in fcurves(o)), "a still figure is keyed to move"
@@ -3837,14 +3830,11 @@ else:
         cam_data.lens = 28
     elif CLIP == "thumb":
         world_and_light(sun_az=245, sun_el=10, haze=0.0001, energy=8.0, color=(1.0, 0.6, 0.32), sky_cols=((1.0, 0.68, 0.42), (0.36, 0.48, 0.76)), haze_col=(1.0, 0.82, 0.62), cloud_sky="evening_road_01_puresky_4k.hdr")
-        gq = grid_sample(H_day, 128, -20)  # the market plaza at the foot of the temple stair
-        scene.render.resolution_x, scene.render.resolution_y = args.width, args.width * 9 // 16 if args.aspect == "h" else args.width * 16 // 9  # set now: people are placed by what this frame shows
         if args.aspect == "v":
-            key_cam(cam, 1, (126.0, -50.0, gq + 2.5), (116, 25, gq + 16))  # low and close, as in the video's market shot
-            cam_data.lens = 26
+            key_cam(cam, 1, (150, -40, 28), (114, 20, pz + 10))  # the central temple, the big compound behind it
         else:
-            key_cam(cam, 1, (134.0, -58.0, gq + 3.5), (100.6, 12.6, gq + 9.5))  # temple and market in the right half
-            cam_data.lens = 39
+            key_cam(cam, 1, (175, -45, 30), (100, 15, pz + 8))
+        cam_data.lens = 32
     if args.motion and CLIP in ("city", "named"):
         from bpy_extras.object_utils import world_to_camera_view
         prev, rows = None, []
