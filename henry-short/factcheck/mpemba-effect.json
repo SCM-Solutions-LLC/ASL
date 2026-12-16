@@ -1,0 +1,247 @@
+{
+  "script": "script/mpemba-effect.txt",
+  "sha256": "80f74f7e7bcf3d8cd882266aba32b6259a7378534ee9cbe4237b9cc0a9fbd34b",
+  "checked": "2026-12-16",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "A schoolboy put hot milk in a freezer, and what happened next got him laughed at. (Hook; a viewer leaving at second two takes away: a schoolboy put hot milk in a freezer and was ridiculed over what followed.)",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Mpemba & Osborne 1969, 'Cool?', Phys. Educ. 4:172, authors' scanned version https://raffrag.files.wordpress.com/2017/01/cool-mpemba-osborne-1969.pdf (fetched 2026-12-16 via Firecrawl scrape, full text read; curl blocked by proxy)",
+      "note": "Form 3 pupil at Magamba Secondary School put hot boiled milk into the refrigerator's freezing chamber. The result led to mockery: Mkwawa teacher's 'Mpemba's physics and not the universal physics', the class adopting 'That is Mpemba's...', classmates saying 'that was Mpemba's physics', and at Osborne's talk 'One student raised a laugh from his colleagues'. 'Freezer' for 'freezing chamber in the refrigerator' is fair. Nothing false is left with an early swiper (A4)."
+    },
+    {
+      "n": 2,
+      "claim": "Scientists are still arguing about it.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Kumar & Bechhoefer 2020, Nature 584:64, doi:10.1038/s41586-020-2560-x (abstract /tmp/mp/src/kb.txt; arXiv:2008.02373 /tmp/mp/src/kbfull.txt); Teza et al. 2025, arXiv:2502.01758v3 (/tmp/mp/src/rev.txt); Burridge & Linden 2016, Sci. Rep. 6:37665, doi:10.1038/srep37665 (local nature.com copy /tmp/mp/src/bl.html, full text)",
+      "note": "KB20: 'some controversy', 'no general consensus exists as to the underlying cause'. T25 (2025) calls the history 'controversial' and lists null results (BL16, Ahtee), a criticism of BL16 (Katz), and later follow-ups that claim the effect (Burridge & Hallstadius; Tang et al.). So the dispute is ongoing as of the 2025 review."
+    },
+    {
+      "n": 3,
+      "claim": "HOT! / COLD! (speech bubbles of two cartoon scientists disagreeing)",
+      "where": "on-screen: line 2 scientists' bubbles",
+      "verdict": "confirmed",
+      "source_checked": "Kumar & Bechhoefer 2020, Nature 584:64, doi:10.1038/s41586-020-2560-x (abstract /tmp/mp/src/kb.txt; arXiv:2008.02373 /tmp/mp/src/kbfull.txt); Teza et al. 2025, arXiv:2502.01758v3 (/tmp/mp/src/rev.txt)",
+      "note": "Illustrates the disagreement in line 2: whether the hotter or the colder sample wins. Same support as claim 2."
+    },
+    {
+      "n": 4,
+      "claim": "His name was Erasto Mpemba.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Mpemba & Osborne 1969, 'Cool?', Phys. Educ. 4:172, authors' scanned version https://raffrag.files.wordpress.com/2017/01/cool-mpemba-osborne-1969.pdf (fetched 2026-12-16 via Firecrawl scrape, full text read; curl blocked by proxy); Teza et al. 2025, arXiv:2502.01758v3 (/tmp/mp/src/rev.txt)",
+      "note": "MO69: 'My name is Erasto B Mpemba'; byline 'E B Mpemba'. T25: 'Erasto Mpemba'."
+    },
+    {
+      "n": 5,
+      "claim": "ERASTO MPEMBA",
+      "where": "on-screen: name label",
+      "verdict": "confirmed",
+      "source_checked": "Mpemba & Osborne 1969, 'Cool?', Phys. Educ. 4:172, authors' scanned version https://raffrag.files.wordpress.com/2017/01/cool-mpemba-osborne-1969.pdf (fetched 2026-12-16 via Firecrawl scrape, full text read; curl blocked by proxy)",
+      "note": "As claim 4."
+    },
+    {
+      "n": 6,
+      "claim": "In 1963, he and his schoolmates made ice cream from boiled milk, left to cool before it went in the freezer.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Mpemba & Osborne 1969, 'Cool?', Phys. Educ. 4:172, authors' scanned version https://raffrag.files.wordpress.com/2017/01/cool-mpemba-osborne-1969.pdf (fetched 2026-12-16 via Firecrawl scrape, full text read; curl blocked by proxy)",
+      "note": "MO69 p1: 'In 1963, when I was in form 3 in Magamba Secondary School, Tanzania, I used to make ice-cream. The boys at the school do this by boiling milk, mixing it with sugar and putting it into the freezing chamber ... after it has first cooled nearly to room temperature.'"
+    },
+    {
+      "n": 7,
+      "claim": "MAGAMBA SCHOOL, 1963",
+      "where": "on-screen: place/date label",
+      "verdict": "confirmed",
+      "source_checked": "Mpemba & Osborne 1969, 'Cool?', Phys. Educ. 4:172, authors' scanned version https://raffrag.files.wordpress.com/2017/01/cool-mpemba-osborne-1969.pdf (fetched 2026-12-16 via Firecrawl scrape, full text read; curl blocked by proxy)",
+      "note": "'Magamba Secondary School, Tanzania', 1963. Shortening to 'Magamba School' is fine."
+    },
+    {
+      "n": 8,
+      "claim": "One day, racing for the last ice tray, he put his milk in while it was still hot.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Mpemba & Osborne 1969, 'Cool?', Phys. Educ. 4:172, authors' scanned version https://raffrag.files.wordpress.com/2017/01/cool-mpemba-osborne-1969.pdf (fetched 2026-12-16 via Firecrawl scrape, full text read; curl blocked by proxy)",
+      "note": "MO69 p1: another boy rushed his unboiled milk into the ice-tray; 'Knowing that if I waited for the boiled milk to cool ... I would lose the last available ice-tray, I decided ... putting hot milk into it.'"
+    },
+    {
+      "n": 9,
+      "claim": "An hour and a half later, his had frozen. Another boy's cooler mix was still a thick liquid.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Mpemba & Osborne 1969, 'Cool?', Phys. Educ. 4:172, authors' scanned version https://raffrag.files.wordpress.com/2017/01/cool-mpemba-osborne-1969.pdf (fetched 2026-12-16 via Firecrawl scrape, full text read; curl blocked by proxy)",
+      "note": "MO69 p1: 'went back an hour and a half later and found that my tray of milk had frozen into ice-cream while his was still only a thick liquid, not yet frozen.' 'Cooler' follows from the source: the other boy's milk was not boiled, while Mpemba's went in hot. MO69 gives no temperature for it."
+    },
+    {
+      "n": 10,
+      "claim": "1 HOUR 30 MIN LATER",
+      "where": "on-screen: time card",
+      "verdict": "confirmed",
+      "source_checked": "Mpemba & Osborne 1969, 'Cool?', Phys. Educ. 4:172, authors' scanned version https://raffrag.files.wordpress.com/2017/01/cool-mpemba-osborne-1969.pdf (fetched 2026-12-16 via Firecrawl scrape, full text read; curl blocked by proxy)",
+      "note": "'an hour and a half later'."
+    },
+    {
+      "n": 11,
+      "claim": "HIS: FROZEN",
+      "where": "on-screen: tray label",
+      "verdict": "confirmed",
+      "source_checked": "Mpemba & Osborne 1969, 'Cool?', Phys. Educ. 4:172, authors' scanned version https://raffrag.files.wordpress.com/2017/01/cool-mpemba-osborne-1969.pdf (fetched 2026-12-16 via Firecrawl scrape, full text read; curl blocked by proxy)",
+      "note": "'my tray of milk had frozen into ice-cream'."
+    },
+    {
+      "n": 12,
+      "claim": "STILL LIQUID",
+      "where": "on-screen: other tray label",
+      "verdict": "confirmed",
+      "source_checked": "Mpemba & Osborne 1969, 'Cool?', Phys. Educ. 4:172, authors' scanned version https://raffrag.files.wordpress.com/2017/01/cool-mpemba-osborne-1969.pdf (fetched 2026-12-16 via Firecrawl scrape, full text read; curl blocked by proxy)",
+      "note": "'still only a thick liquid, not yet frozen'."
+    },
+    {
+      "n": 13,
+      "claim": "His teacher said, \"You were confused. That cannot happen.\"",
+      "where": "spoken + on-screen: teacher's speech bubble",
+      "verdict": "confirmed",
+      "source_checked": "Mpemba & Osborne 1969, 'Cool?', Phys. Educ. 4:172, authors' scanned version https://raffrag.files.wordpress.com/2017/01/cool-mpemba-osborne-1969.pdf (fetched 2026-12-16 via Firecrawl scrape, full text read; curl blocked by proxy)",
+      "note": "MO69 p1: his physics teacher (Magamba) answered “You were confused, that cannot happen”. Only the punctuation changed, and the words are verbatim (A5)."
+    },
+    {
+      "n": 14,
+      "claim": "Years later, he asked a visiting physicist why",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Mpemba & Osborne 1969, 'Cool?', Phys. Educ. 4:172, authors' scanned version https://raffrag.files.wordpress.com/2017/01/cool-mpemba-osborne-1969.pdf (fetched 2026-12-16 via Firecrawl scrape, full text read; curl blocked by proxy); Burridge & Linden 2016, Sci. Rep. 6:37665, doi:10.1038/srep37665 (local nature.com copy /tmp/mp/src/bl.html, full text)",
+      "note": "MO69: after O level he went to Mkwawa High School and was in form six when 'Dr Osborne visited our school'. He asked about water at 35 °C and 100 °C, ending 'Why?'. From form 3 in 1963 to form 6 is at least two years, so 'years later' holds; MO69 gives no exact year. 'Physicist': Osborne was at University College Dar es Salaam, gave a talk on 'Physics and National Development', wrote of 'the physics I know', ran the project with university students, and the acknowledgments thank the Department of Physics. BL16: 'a visiting lecturer from the University of Dar es Salaam'. The primary source does not use the word 'physicist', but it supports it."
+    },
+    {
+      "n": 15,
+      "claim": "A VISITING PHYSICIST",
+      "where": "on-screen: label on Osborne",
+      "verdict": "confirmed",
+      "source_checked": "Mpemba & Osborne 1969, 'Cool?', Phys. Educ. 4:172, authors' scanned version https://raffrag.files.wordpress.com/2017/01/cool-mpemba-osborne-1969.pdf (fetched 2026-12-16 via Firecrawl scrape, full text read; curl blocked by proxy); Burridge & Linden 2016, Sci. Rep. 6:37665, doi:10.1038/srep37665 (local nature.com copy /tmp/mp/src/bl.html, full text)",
+      "note": "As claim 14."
+    },
+    {
+      "n": 16,
+      "claim": "and the class laughed.",
+      "where": "spoken + on-screen: THE CLASS LAUGHED",
+      "verdict": "confirmed",
+      "source_checked": "Mpemba & Osborne 1969, 'Cool?', Phys. Educ. 4:172, authors' scanned version https://raffrag.files.wordpress.com/2017/01/cool-mpemba-osborne-1969.pdf (fetched 2026-12-16 via Firecrawl scrape, full text read; curl blocked by proxy)",
+      "note": "Osborne (MO69 p2): 'One student raised a laugh from his colleagues with a question'. Mpemba: his form-six classmates told him the next day that he had shamed them. The setting was a school talk, not a lesson, so 'the class' stands for the student audience. That is a fair simplification, and 'the students laughed' would match the source exactly."
+    },
+    {
+      "n": 17,
+      "claim": "But the physicist had it tested, and the hot water froze first.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Mpemba & Osborne 1969, 'Cool?', Phys. Educ. 4:172, authors' scanned version https://raffrag.files.wordpress.com/2017/01/cool-mpemba-osborne-1969.pdf (fetched 2026-12-16 via Firecrawl scrape, full text read; curl blocked by proxy)",
+      "note": "MO69 p2: 'At the University College in Dar es Salaam I asked a young technician to test the facts. The technician reported that the water that started hot did indeed freeze first'."
+    },
+    {
+      "n": 18,
+      "claim": "HOT FROZE FIRST (over the hot beaker in a drawn lab test)",
+      "where": "on-screen: lab test",
+      "verdict": "confirmed",
+      "source_checked": "Mpemba & Osborne 1969, 'Cool?', Phys. Educ. 4:172, authors' scanned version https://raffrag.files.wordpress.com/2017/01/cool-mpemba-osborne-1969.pdf (fetched 2026-12-16 via Firecrawl scrape, full text read; curl blocked by proxy)",
+      "note": "As claim 17. The beaker drawing is illustrative and noted in the Visual notes."
+    },
+    {
+      "n": 19,
+      "claim": "In 1969, they published it together.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Mpemba & Osborne 1969, 'Cool?', Phys. Educ. 4:172, authors' scanned version https://raffrag.files.wordpress.com/2017/01/cool-mpemba-osborne-1969.pdf (fetched 2026-12-16 via Firecrawl scrape, full text read; curl blocked by proxy)",
+      "note": "'Cool?', Physics Education, 1969 (May, Vol 4) pp 172-175, by E B Mpemba and D G Osborne."
+    },
+    {
+      "n": 20,
+      "claim": "Physics Education · 1969 / Cool? / E B Mpemba and D G Osborne",
+      "where": "on-screen: paper card",
+      "verdict": "confirmed",
+      "source_checked": "Mpemba & Osborne 1969, 'Cool?', Phys. Educ. 4:172, authors' scanned version https://raffrag.files.wordpress.com/2017/01/cool-mpemba-osborne-1969.pdf (fetched 2026-12-16 via Firecrawl scrape, full text read; curl blocked by proxy); Kumar & Bechhoefer 2020, Nature 584:64, doi:10.1038/s41586-020-2560-x (abstract /tmp/mp/src/kb.txt; arXiv:2008.02373 /tmp/mp/src/kbfull.txt) (reference list: 'Cool? Phys. Educ. 4, 172–175 (1969)')",
+      "note": "Title, journal, year and byline all match."
+    },
+    {
+      "n": 21,
+      "claim": "Today it's called the Mpemba effect.",
+      "where": "spoken + on-screen: THE MPEMBA EFFECT",
+      "verdict": "confirmed",
+      "source_checked": "Kumar & Bechhoefer 2020, Nature 584:64, doi:10.1038/s41586-020-2560-x (abstract /tmp/mp/src/kb.txt; arXiv:2008.02373 /tmp/mp/src/kbfull.txt); Teza et al. 2025, arXiv:2502.01758v3 (/tmp/mp/src/rev.txt); Burridge & Linden 2016, Sci. Rep. 6:37665, doi:10.1038/srep37665 (local nature.com copy /tmp/mp/src/bl.html, full text)",
+      "note": "KB20: 'has become known as the Mpemba effect'. T25: 'Dubbed the Mpemba effect to honor ... Erasto Mpemba'."
+    },
+    {
+      "n": 22,
+      "claim": "But in 2016, a careful British study found hot water didn't cool to freezing point any faster.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Burridge & Linden 2016, Sci. Rep. 6:37665, doi:10.1038/srep37665 (local nature.com copy /tmp/mp/src/bl.html, full text); Teza et al. 2025, arXiv:2502.01758v3 (/tmp/mp/src/rev.txt)",
+      "note": "BL16 was published 24 Nov 2016 (Cambridge DAMTP and Imperial College London). Its 'Mpemba-type' experiments measured t0, the time to cool to 0 °C. It concludes 'there is no evidence to support meaningful observations of the Mpemba effect', and its title is 'hot water does not cool more quickly than cold'. 'Careful': T25 calls it 'a careful, systematic study'. The wording stops at cooling to freezing point, not freezing, which matches BL16's scope (it excluded the freezing process)."
+    },
+    {
+      "n": 23,
+      "claim": "2016, BRITAIN",
+      "where": "on-screen: study label",
+      "verdict": "confirmed",
+      "source_checked": "Burridge & Linden 2016, Sci. Rep. 6:37665, doi:10.1038/srep37665 (local nature.com copy /tmp/mp/src/bl.html, full text)",
+      "note": "2016; the affiliations are the University of Cambridge and Imperial College London."
+    },
+    {
+      "n": 24,
+      "claim": "NO FASTER COOLING TO 0 °C",
+      "where": "on-screen: with the 2016 line",
+      "verdict": "confirmed",
+      "source_checked": "Burridge & Linden 2016, Sci. Rep. 6:37665, doi:10.1038/srep37665 (local nature.com copy /tmp/mp/src/bl.html, full text)",
+      "note": "Fig. 1 of BL16 plots the time to cool to 0 °C; hot was not faster in its experiments."
+    },
+    {
+      "n": 25,
+      "claim": "So we tested it ourselves.",
+      "where": "spoken",
+      "verdict": "unverified",
+      "source_checked": "None available: the channel's own freezer test; footage not yet in",
+      "note": "This cannot be confirmed until the footage exists and shows the test as described. The result line is not written yet, so it has not been checked."
+    },
+    {
+      "n": 26,
+      "claim": "Two mugs, the same amount of water. One just boiled, one from the tap.",
+      "where": "spoken",
+      "verdict": "unverified",
+      "source_checked": "None available: footage not yet in",
+      "note": "Check against the raw clips once they are cut in: same amount, one just boiled, one tap water."
+    },
+    {
+      "n": 27,
+      "claim": "HOT / TAP (two drawn mugs during lines 11-12)",
+      "where": "on-screen: mug labels",
+      "verdict": "unverified",
+      "source_checked": "None available: footage not yet in",
+      "note": "Depicts the channel's own test. Unverified until the footage confirms the setup."
+    },
+    {
+      "n": 28,
+      "claim": "SAME AMOUNT OF WATER",
+      "where": "on-screen: lines 11-12",
+      "verdict": "unverified",
+      "source_checked": "None available: footage not yet in",
+      "note": "Claim about the channel's own test. Confirm from the footage (for example, measured volumes shown)."
+    },
+    {
+      "n": 29,
+      "claim": "So, hot or cold: which one wins in your freezer?",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "n/a (question to the viewer)",
+      "note": "Closing question; it makes no factual claim."
+    },
+    {
+      "n": 30,
+      "claim": "HOT / COLD (two drawn mugs in a freezer under the closing question) and HOT or COLD?",
+      "where": "on-screen: closing question",
+      "verdict": "confirmed",
+      "source_checked": "n/a (illustrates the question to the viewer)",
+      "note": "Makes no factual claim. If these turn out to be the channel's own mugs and not a drawing of the viewer's question, they come under claims 25-28."
+    }
+  ]
+}
