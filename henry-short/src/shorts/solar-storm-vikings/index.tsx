@@ -360,37 +360,6 @@ const VikingTease: React.FC = () => {
   );
 };
 
-// 5. Carrington's flare, 1 Sept 1859: his own drawing of sunspot group 520 (public domain). C22 Fig. 1
-// caption: "The initial (A and B) and final (C and D) positions of the white-light emission are
-// indicated." The two glows sit on his A and B as "brilliant white light" is spoken.
-const CAR = "img/solar-storm-vikings/carrington-1859-drawing.jpg"; // 2400×1557
-const CAR_A: [number, number] = [0.623, 0.65];
-const CAR_B: [number, number] = [0.673, 0.595];
-const Carrington: React.FC = () => {
-  const f = useCurrentFrame();
-  const { W, H, v } = useP();
-  const aspect = 2400 / 1557;
-  const ih = v ? H : H * 1.0;
-  const iw = ih * aspect;
-  const fx = 0.64,
-    fy = 0.6;
-  const left = Math.min(0, Math.max(W - iw, W / 2 - fx * iw));
-  const z = 1 + (v ? 0.45 : 0.7) * inOut(ramp(f, F.september - X, F.less));
-  const g = ramp(f, F.brilliant - 4, F.brilliant + 8) * (0.85 + 0.15 * Math.sin(f / 3));
-  return (
-    <AbsoluteFill style={{ background: "#f4f1ea", overflow: "hidden" }}>
-      <div style={{ position: "absolute", left, top: (H - ih) / 2, width: iw, height: ih, scale: `${z}`, transformOrigin: `${fx * iw}px ${fy * ih}px` }}>
-        <Img src={staticFile(CAR)} style={{ width: "100%", height: "100%", filter: "contrast(1.12)" }} />
-        {[CAR_A, CAR_B].map(([u, w], k) => (
-          <div key={k} style={{ position: "absolute", left: u * iw, top: w * ih, width: 70, height: 70, translate: "-50% -50%", borderRadius: "50%", opacity: g, background: "radial-gradient(circle, #fff 0%, #fffbe0 30%, rgba(255,235,150,0.6) 55%, rgba(255,220,120,0) 75%)", boxShadow: `0 0 ${60 * g}px ${30 * g}px rgba(255,230,140,0.55)` }} />
-        ))}
-      </div>
-      <Vignette k={0.35} />
-      <HighlightTag from={F.carrington - 2} x={W / 2} y={H * (v ? 0.8 : 0.85)} text="CARRINGTON'S DRAWING, 1859" />
-    </AbsoluteFill>
-  );
-};
-
 // Globe cameras. Sun direction is fixed in world space; the Earth turns under it via `spin`.
 const SUN_DIR: V3 = [0.95, 0.18, 0.25];
 
@@ -404,34 +373,6 @@ const Arrival: React.FC = () => {
   return (
     <>
       <Globe W={W} H={H} t={t} pos={pos} look={[10, 20, 0]} fov={v ? 46 : 32} sun={SUN_DIR} particles={ramp(f, F.less, F.less + 20)} pulse={0.6 * ramp(f, F.less + 18, F.haywire)} spin={0.5} />
-    </>
-  );
-};
-
-// 7a. Sparks: the telegraph again.
-const SparksShot: React.FC = () => <TelegraphDesk a={F.sparks - X} burn={false} />;
-
-// 7b. Auroras spreading south over the Americas, on the night side. The band is an illustration; the
-// two leaders mark NSUN's southernmost sightings named in the VO.
-const CUBA: [number, number] = [-79.5, 22.0];
-const HAWAII: [number, number] = [-155.5, 19.8];
-const Aurora: React.FC = () => {
-  const f = useCurrentFrame();
-  const { W, H, v, fps } = useP();
-  const t = (f - F.auroras) / fps;
-  const k = inOut(ramp(f, F.auroras - X, F.yet));
-  const look = surf(-105, 32, 0);
-  const pos = mix3(surf(-95, 48, 330), surf(-110, 40, 300), k);
-  const sun: V3 = surf(70, 10, 1); // the Sun over the far side: the Americas in darkness
-  const fov = v ? 50 : 34;
-  const c = toScreen(W, H, pos, look, fov, surf(CUBA[0], CUBA[1], EARTH_R * 1.01));
-  const h = toScreen(W, H, pos, look, fov, surf(HAWAII[0], HAWAII[1], EARTH_R * 1.01));
-  const edge = interpolate(f, [F.auroras - 4, F.cuba + 10], [62, 24], { ...clamp, easing: Easing.out(Easing.cubic) });
-  return (
-    <>
-      <Globe W={W} H={H} t={t} pos={pos} look={look} fov={fov} sun={sun} night={1.6} aurora={ramp(f, F.auroras - 6, F.auroras + 10)} auroraEdge={edge} markers={[{ lon: CUBA[0], lat: CUBA[1], o: ramp(f, F.cuba - 4, F.cuba) }, { lon: HAWAII[0], lat: HAWAII[1], o: ramp(f, F.hawaii - 4, F.hawaii) }]} />
-      <Leader from={F.cuba - 2} x1={c[0]} y1={c[1]} x2={c[0] + W * 0.12} y2={c[1] + H * 0.12} label="Cuba" />
-      <Leader from={F.hawaii - 2} x1={h[0]} y1={h[1]} x2={h[0] + W * 0.1} y2={h[1] + H * 0.14} label="Hawaii" />
     </>
   );
 };
@@ -560,9 +501,6 @@ const Hemis: React.FC = () => {
   );
 };
 
-// 13. From the Sun: the SDO flare again.
-const FromSun: React.FC = () => <Clip src="video/solar-storm-vikings/sdo-flare-2014-a.mp4" a={F.most - X} skip={170} focus={0.62} z0={1.15} z1={1.3} dur={F.link1 - F.most} />;
-
 // 14. The Vikings: a flight from the Norse settlements in Greenland to Newfoundland.
 const GREENLAND: [number, number] = [-45.5, 61.2]; // the Eastern Settlement area (Brattahlíð)
 const LAM: [number, number] = [-55.53, 51.6]; // L'Anse aux Meadows
@@ -609,21 +547,6 @@ const Site: React.FC = () => {
           <HighlightTag from={swap + 6} x={W / 2} y={H * (v ? 0.8 : 0.85)} text="RECREATED SOD HOUSES (PHOTO 2003)" />
         </AbsoluteFill>
       ) : null}
-    </>
-  );
-};
-
-// 16. Older radiocarbon dates: the paper's own chart of the 55 older dates (K21 Extended Data
-// Fig. 3, CC BY 4.0); the grey band is the Viking Age, 793-1066.
-const SPREAD = "img/solar-storm-vikings/legacy-dates-k21-edfig3.jpg"; // 2031×2517
-const Spread: React.FC = () => {
-  const { W, H, v } = useP();
-  const bw = v ? W * 0.94 : H * 0.62;
-  return (
-    <>
-      <Photo src={SPREAD} aspect={2031 / 2517} a={F.decades - X} b={F.so1} boxW={bw} z0={1.0} z1={1.1} x0={0.55} x1={0.55} y0={0.45} y1={0.45} filter="none" />
-      <HighlightTag from={F.older - 2} x={W / 2} y={H * (v ? 0.86 : 0.9)} text="55 OLDER DATES" />
-      <HighlightTag from={F.viking - 2} x={W / 2} y={H * (v ? 0.92 : 0.96)} text="GREY: THE VIKING AGE" />
     </>
   );
 };
@@ -858,7 +781,6 @@ const Trio: React.FC<{ a: number; focus?: number; arrows?: number; tags?: { from
   );
 };
 const Connected: React.FC = () => <Trio a={F.connQ - X} />;
-const Connect: React.FC = () => <Trio a={F.connect - X} arrows={F.noMark} tags={[{ from: F.noMark - 2, text: "NO CLEAR MARK" }, { from: F.markDid - 2, text: "THE MARK" }, { from: F.dated - 2, text: "DATED 1021" }]} />;
 
 // The first link: the 993 ring as a date stamp in old wood.
 const Stamp: React.FC = () => {
