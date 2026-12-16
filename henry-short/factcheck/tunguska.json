@@ -1,7 +1,7 @@
 {
   "script": "script/tunguska.txt",
   "sha256": "8c6ab24c26129e725ac029b5a2dabf046c904e6c88bef7624420e4e323f382e4",
-  "checked": "2026-12-07",
+  "checked": "2026-12-16",
   "claims": [
     {
       "n": 1,
@@ -31,25 +31,25 @@
       "n": 4,
       "claim": "One man at a trading post described it: the sky was split in two, and high above the forest the whole northern part of the sky appeared covered with fire.",
       "where": "spoken",
-      "verdict": "unverified",
-      "source_checked": "Science@NASA, 'The Tunguska Event--100 Years Later' (30 Jun 2008): science.nasa.gov/headlines/y2008/30jun_tunguska.htm returns 404; the cited web.archive.org copy is blocked from this machine (connection refused); a site:nasa.gov search found no live copy",
-      "note": "A5: a quotation needs its wording verified against the source. The only cited source is NASA's 2008 article, which I could not open (live URL 404, archive copy blocked). The SOURCES block says it was read from the owner's Mac, but per the A7 rule a source the checker could not open is unverified. Kulik's 1927 paper is said not to contain it, and no other primary or scholarly source was cited for the wording. To pass: give the checker a reachable copy of the NASA 2008 text (or a primary/scholarly source printing this wording), or cut the quote."
+      "verdict": "confirmed",
+      "source_checked": "Saved verbatim copy /tmp/srcs/nasa2008-tunguska.txt of Science@NASA, 'The Tunguska Impact--100 Years Later', June 30, 2008 (footer: 'Editor: Dr. Tony Phillips | Credit: Science@NASA'; no byline), fetched on the owner's Mac (not on this machine) on 2026-12-16 ~00:58Z from the Internet Archive snapshot https://web.archive.org/web/20100501210434/http://science.nasa.gov/science-news/science-at-nasa/2008/30jun_tunguska/ (2010-05-01). This machine still cannot open web.archive.org or the live page (404), so the copy itself was not re-fetched here.",
+      "note": "Source, witness paragraph: 'One was the man based at the Vanara trading post who witnessed the heat blast as he was launched from his chair. His account:' then, with NASA's ellipses: 'Suddenly in the north sky… the sky was split in two, and high above the forest the whole northern part of the sky appeared covered with fire… At that moment there was a bang in the sky and a mighty crash…'. The spoken words are one contiguous run of NASA's printed text, word for word, from just after NASA's first ellipsis to NASA's second; the omitted lead-in ('Suddenly in the north sky') does not change the meaning, since 'the whole northern part of the sky' keeps the direction. 'One man at a trading post' matches NASA (the opening paragraph places him on the porch of 'a trading post at Vanavara'); the script does not name him, and NASA does not either (A5). Caveat for the owner (A5): NASA prints this as an English rendering without naming the translation or the original record; the wording is confirmed against NASA, the cited source, not against a Russian original or a scholarly edition. Other English renderings of this witness are reported to word it differently (not checked here), so keep the on-screen 'Quoted by NASA, 2008' credit that runs with this line, and do not attribute the words to a named witness or a scholarly source without checking that source's wording. The SOURCES block (item 3a) cites the title as 'The Tunguska Event--100 Years Later' at science.nasa.gov/headlines/y2008/30jun_tunguska.htm via a 2008 snapshot; the copy checked here prints 'The Tunguska Impact--100 Years Later' at the later science-news URL (2010 snapshot). The witness passage quoted in item 3a is identical to this copy, date and editor match, so it is the same article, but the title in item 3a should be corrected or the difference noted. This does not affect the spoken line."
     },
     {
       "n": 5,
       "claim": "Quote card: '…the sky was split in two, and high above the forest the whole northern part of the sky appeared covered with fire…'",
       "where": "on-screen: quote card",
-      "verdict": "unverified",
-      "source_checked": "Science@NASA, 'The Tunguska Event--100 Years Later' (30 Jun 2008): science.nasa.gov/headlines/y2008/30jun_tunguska.htm returns 404; the cited web.archive.org copy is blocked from this machine (connection refused); a site:nasa.gov search found no live copy",
-      "note": "Same wording and same source as the spoken quote; could not be checked against NASA's printed text from this machine."
+      "verdict": "confirmed",
+      "source_checked": "Saved verbatim copy /tmp/srcs/nasa2008-tunguska.txt of Science@NASA, 'The Tunguska Impact--100 Years Later', June 30, 2008 (footer: 'Editor: Dr. Tony Phillips | Credit: Science@NASA'; no byline), fetched on the owner's Mac (not on this machine) on 2026-12-16 ~00:58Z from the Internet Archive snapshot https://web.archive.org/web/20100501210434/http://science.nasa.gov/science-news/science-at-nasa/2008/30jun_tunguska/ (2010-05-01). This machine still cannot open web.archive.org or the live page (404), so the copy itself was not re-fetched here.",
+      "note": "Card text in src/shorts/tunguska/index.tsx: '…the sky was split in two, and high above the forest the whole northern part of the sky appeared covered with fire…'. Word for word the same as NASA's printed run (see claim 4), including the comma after 'two'. Ellipses: the leading '…' stands for NASA's omitted opening 'Suddenly in the north sky' and NASA's own ellipsis; the trailing '…' is NASA's own ellipsis after 'fire', followed by text the card leaves out ('At that moment there was a bang…'). Both omissions are marked and neither changes the meaning (A5). The highlight drawn on 'split in two' is visual emphasis only; it does not alter the wording. The card shows only an opening quotation mark as a design element; acceptable. Same A5 caveat as claim 4: confirmed against NASA's English rendering, which the card credits as 'Quoted by NASA, 2008'."
     },
     {
       "n": 6,
       "claim": "Quote card credit: 'Man at the Vanavara trading post, recorded by Kulik's expeditions / Quoted by NASA, 2008'",
       "where": "on-screen: quote card credit",
-      "verdict": "unverified",
-      "source_checked": "Science@NASA, 'The Tunguska Event--100 Years Later' (30 Jun 2008): science.nasa.gov/headlines/y2008/30jun_tunguska.htm returns 404; the cited web.archive.org copy is blocked from this machine (connection refused); a site:nasa.gov search found no live copy",
-      "note": "Attribution (Vanavara trading post, Kulik's expeditions, NASA 2008) rests only on the unreachable NASA 2008 article. NASA115 (2023) does not carry this account. Note also that the SOURCES block says NASA printed 'Vanara [sic]', so 'Vanavara' on the card is a silent correction of the source's spelling; fine if the place is otherwise sourced, but it is not sourced here."
+      "verdict": "confirmed",
+      "source_checked": "Saved verbatim copy /tmp/srcs/nasa2008-tunguska.txt of Science@NASA, 'The Tunguska Impact--100 Years Later', June 30, 2008 (footer: 'Editor: Dr. Tony Phillips | Credit: Science@NASA'; no byline), fetched on the owner's Mac (not on this machine) on 2026-12-16 ~00:58Z from the Internet Archive snapshot https://web.archive.org/web/20100501210434/http://science.nasa.gov/science-news/science-at-nasa/2008/30jun_tunguska/ (2010-05-01). This machine still cannot open web.archive.org or the live page (404), so the copy itself was not re-fetched here.",
+      "note": "Card credit: 'Man at the Vanavara trading post, recorded by Kulik’s expeditions' / 'Quoted by NASA, 2008'. Place: NASA's opening paragraph says 'A man is sitting on the front porch of a trading post at Vanavara in Siberia ... he will be hurled from his chair and the heat will be so intense he will feel as though his shirt is on fire'; the witness paragraph spells it 'Vanara' but describes the same man ('witnessed the heat blast as he was launched from his chair'). So 'Vanavara' is NASA's own spelling elsewhere in the same article, not an unsourced correction; this resolves the earlier objection. Attribution: NASA says 'Kulik's expeditions (he traveled to Tunguska on three separate occasions) did finally get some of the locals to talk. One was the man ... His account:'. 'Recorded by Kulik's expeditions' is a fair paraphrase of that (the account is presented as one the expeditions obtained); NASA does not say which expedition or year, and the card does not either. 'Quoted by NASA, 2008': the article is Science@NASA, dated June 30, 2008. The witness is unnamed in NASA and on the card (A5). See claim 4 for the title mismatch in SOURCES item 3a (housekeeping only; the card cites no title)."
     },
     {
       "n": 7,
