@@ -1,56 +1,48 @@
-# DRAFT — Mpemba effect: the schoolboy's ice cream physics still argues about (post Wed 16 Dec 2026)
+# DRAFT v3: Mpemba effect, cartoon story + our own freezer test (post Wed 16 Dec 2026 or later)
 
-Status: **draft, not approved, nothing uploaded.** Made 11 Dec 2026 (ET) in the cloud, no Mac work.
+Status: **draft, not approved, nothing uploaded.** v3 made 16 Dec 2026 (ET) in the cloud after Saawan
+chose "That plus your freezer test": about a minute, told as Erasto Mpemba's story in flat cartoons,
+ending on the channel's own freezer test.
 
-- Script: `script/mpemba-effect.txt` (full SOURCES block). Short: `src/shorts/mpemba-effect/index.tsx`
-  (3D in `three.tsx`), composition `mpemba-effect-Case` (9:16).
-- Hook: "A schoolboy in Tanzania asked a visiting physicist one question, and his classmates laughed.
-  Scientists still can't agree on the answer." ("Nearly sixty years later" was cut: no source dates
-  the question to a year.) Holds back both the question
-  and the answer; the question is revealed at about 0:55.
-- Ending (spoken last line): "So, hot or cold: which do you think freezes first?" Then the silent
-  follow end card.
-- Length: 1:53 of voice plus the end card. Voice: Qwen3-TTS clone of the channel narrator,
-  `--tempo 1.0`, about 156 words a minute.
-- Honesty: told through Erasto Mpemba (his own 1969 account), and the second half says plainly that
-  the effect is disputed for water: a careful 2016 study found no meaningful effect; it has been shown
-  in a laser-held glass bead (2020) and in quantum systems (2024).
-- Visuals: all 3D (no free photo of Mpemba or the events exists that the cloud could reach): a 1960s
-  school freezer with two ice-cream trays, boiling milk, a classroom with chalkboard, a map with
-  Tanzania and the two schools, beakers with thermometers, the 1969 paper card, a section diagram of
-  the 1 cm thermometer error, the laser-held bead, trapped ions.
-
-- Fact-check: three independent passes (`factcheck/mpemba-effect.json`). Passes 1-2 found nothing
-  wrong but 7 details the checker could not source (year of the question, "physicist", "May 1969",
-  "next school", the teacher quote's year, Tanganyika); each was sourced from the 1969 paper read on
-  the Mac or reworded. Pass 3: 65 of 65 claims confirmed. `npm run lint` and `npm run publishable` pass.
-  The 1969 paper cannot be opened from the cloud (iopscience, crossref and its PDF host are blocked).
+- Script: `script/mpemba-effect.txt` (full SOURCES block). Short: `src/shorts/mpemba-effect/index.tsx`,
+  cartoon kit `cartoon.tsx`, covers `thumb.tsx`; composition `mpemba-effect-Case` (9:16).
+  The v1 3D scenes (`three.tsx`) are no longer used by the short.
+- Hook: "A schoolboy put hot milk in a freezer, and what happened next got him laughed at. Scientists
+  are still arguing about it." Holds back what happened.
+- Ending (spoken last line): "So, hot or cold: which one wins in your freezer?" Then the silent follow
+  end card.
+- 2016 line, narrowed after fact-check pass 1: "a careful British study found hot water didn't cool
+  to freezing point any faster" (that study measured cooling to 0 °C, not freezing).
+- **Freezer test:** the two lines "So we tested it ourselves. Two mugs, the same amount of water. One
+  just boiled, one from the tap." play over a drawn placeholder marked PLACEHOLDER. When Saawan's clips
+  arrive: cut them in, add one result line that states only what the footage shows, re-check.
+- Fact-check (`factcheck/mpemba-effect.json`): pass 2, 26 of 30 confirmed against the 1969 paper and
+  the 2016/2020/2025 papers; the 4 open items are the freezer-test lines and labels, which need the
+  footage. `npm run publishable` will fail on these until then.
 
 ## Thumbnail / cover (asks, does not answer)
 
-- 9:16 cover: `mpemba-effect-cover-1080x1920.png`, two trays labelled COLD / HOT, "INTO THE FREEZER /
-  WHICH ONE FREEZES FIRST?".
-- YouTube 16:9: `mpemba-effect-youtube-1280x720.jpg`.
-- YouTube subtitles: `mpemba-effect-v2.srt`.
+- 9:16 cover `mpemba-effect-v3-cover-1080x1920.png` and YouTube `mpemba-effect-v3-youtube-1280x720.jpg`:
+  the boy at the freezer with his steaming tray, two classmates laughing, "HE GOT LAUGHED AT FOR THIS".
 
 ## Captions, ready to paste
 
-Closing question (same on every platform): **Hot or cold: which do you think freezes first?**
+Closing question (same on every platform): **Hot or cold: which one wins in your freezer?**
 
 ### TikTok
-A schoolboy put hot milk in the freezer because he was racing for the last ice tray. What happened next is still argued about almost 60 years later. 🧊🔥
+A schoolboy put hot milk in the freezer, and got laughed at for what happened next. So we tested it ourselves. 🧊🔥
 
-Hot or cold: which do you think freezes first?
+Hot or cold: which one wins in your freezer?
 
-#mpembaeffect #physics #science #history #icecream #huhnestly
+#mpembaeffect #physics #science #experiment #huhnestly
 
 ### YouTube Shorts
-Title: **His Teacher Said It Couldn't Happen. Physicists Still Argue.**
+Title: **Does Hot Water Freeze Faster? A Schoolboy Got Laughed At for Asking**
 
 Description:
-In 1963, Erasto Mpemba, a schoolboy in what is now Tanzania, put hot milk in the freezer next to a cooler mix, and what he saw an hour and a half later made his teachers tell him he was confused. A visiting physicist, Denis Osborne, tested it instead, and in 1969 they published it together. Nearly 60 years on, is it real?
+In 1963, Erasto Mpemba, a schoolboy in what is now Tanzania, put his ice-cream mix in the freezer while it was still hot. His teacher told him he was confused. Years later a visiting physicist had it tested, and in 1969 they published it together. Scientists are still arguing about it, so we tried it in our own freezer.
 
-Hot or cold: which do you think freezes first?
+Hot or cold: which one wins in your freezer?
 
 Sources:
 - E. B. Mpemba and D. G. Osborne, "Cool?", Physics Education 4, 172 (1969)
@@ -58,26 +50,23 @@ Sources:
 - H. C. Burridge and P. F. Linden, "Questioning the Mpemba effect", Scientific Reports 6, 37665 (2016)
 - A. Kumar and J. Bechhoefer, "Exponentially faster cooling in a colloidal system", Nature 584, 64 (2020)
 - G. Teza et al., "Speedups in nonequilibrium thermal relaxation: Mpemba and related effects", review, arXiv:2502.01758 (2025)
-All scenes are 3D illustrations, not to scale. Map: Natural Earth, today's borders.
+The people are cartoon illustrations, not likenesses. The freezer test is our own single trial, not a scientific experiment.
 
 #mpembaeffect #physics #shorts
 
 ### Instagram
-His teacher said "That cannot happen." 🧊 A schoolboy's ice-cream accident in 1963 started an argument physicists still haven't settled.
+His teacher said "That cannot happen." 🧊 So we put it to the test in our own freezer.
 
-Hot or cold: which do you think freezes first?
+Hot or cold: which one wins in your freezer?
 
-#mpembaeffect #physics #sciencefacts #history #huhnestly
+#mpembaeffect #physics #sciencefacts #experiment #huhnestly
 
 ### Facebook
-In 1963 a Tanzanian schoolboy, Erasto Mpemba, put his ice-cream mix in the freezer while it was still hot, next to a classmate's cooler mix. What he found made his teachers say he was confused. A visiting physicist took him seriously, and their 1969 paper gave the puzzle his name. Nearly 60 years later, physicists still argue about what he saw.
+In 1963 a Tanzanian schoolboy, Erasto Mpemba, put his ice-cream mix in the freezer while it was still hot. What happened made his teacher say he was confused, and years later his classmates laughed when he asked a visiting physicist about it. The physicist had it tested, and their 1969 paper gave the puzzle his name. Scientists still argue about it, so we tried it ourselves.
 
-Hot or cold: which do you think freezes first?
+Hot or cold: which one wins in your freezer?
 
 ## Needs Saawan
 
-1. **Length 1:53**, longer than most shorts. Easiest cuts: the second teacher ("At his next school...",
-   about 6 s) or the quantum line (about 4 s).
-2. **No real photo of Mpemba.** Wikimedia and the paper's host are blocked from the cloud; the story is
-   told in 3D. If you want his photo, it needs a licence check first.
-3. Listen to "the universal physics" (quote): its pitch ends almost flat rather than falling.
+1. **Freezer-test footage** (filming notes in the thread). Until then the test section is a placeholder.
+2. Cartoon style: judge on the render.
