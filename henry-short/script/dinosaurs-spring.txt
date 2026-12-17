@@ -1,6 +1,5 @@
-The asteroid that ended the age of dinosaurs struck sixty-six million years ago. Scientists think they know what season it was.
-And that season may help explain who survived.
-The clue comes from fish that died the day it hit.
+Sixty-six million years ago, an asteroid ended the age of dinosaurs. Minutes later, these fish had glass stuck in their gills.
+They hold a clue to what season it hit. And that season may help explain who survived.
 In North Dakota, about three thousand kilometres from the crater, there's a fossil site called Tanis.
 Minutes after the impact, a surge of water swept up a river there, while tiny beads of glass, made from melted rock, rained down from the sky.
 Paddlefish and sturgeon were buried alive, with those beads caught in their gills.
@@ -13,9 +12,9 @@ Chemistry in one jawbone agreed: that year's feeding season hadn't peaked yet.
 So, the team concluded, the asteroid struck in spring. That's spring in the north. South of the equator, it was autumn.
 And that timing may have mattered.
 Spring is when many animals breed, and the scientists argue that most dinosaurs, with their slow-hatching eggs, were especially vulnerable.
-In the south, they suggest, some mammals may already have been tucked into burrows for the winter.
+In the south, they suggest, some mammals, the group we belong to, may already have been tucked into burrows for the winter.
 And in Patagonia, one study found, plant-eating insects bounced back in about four million years. In western North America, it took about nine.
-So if the asteroid had struck in winter, would different animals have survived?
+So if the asteroid had struck in a different season, would mammals like us still be here?
 ---
 SOURCES (for approval — every claim in the script, with the number behind it)
 
@@ -34,22 +33,32 @@ Sources, read on 2026-12-11 (UTC) by direct fetch (curl) unless marked otherwise
   Evolution 1, 0012, doi:10.1038/s41559-016-0012 (abstract read at www.nature.com; cited by D22 as
   the source of its "up to twice as fast" recovery remark).
 
-1. "The asteroid that ended the age of dinosaurs struck sixty-six million years ago. Scientists
-   think they know what season it was."
+1. "Sixty-six million years ago, an asteroid ended the age of dinosaurs."
    D22 abstract: "The Cretaceous-Palaeogene mass extinction around 66 million years ago was
    triggered by the Chicxulub asteroid impact ... including all non-avian dinosaurs". "Ended the age
    of dinosaurs" rather than "killed all dinosaurs": birds are dinosaurs and survived (D22: "birds
-   survived into the Palaeogene"). "Think they know": D22 title and abstract ("we demonstrate that
-   the impact ... took place during boreal spring"); it is one team's result from one site, so the
-   script says "think". The hook holds back the season (G1); it is given in item 13.
+   survived into the Palaeogene").
 
-2. "And that season may help explain who survived."
+2. "Minutes later, these fish had glass stuck in their gills."
+   Spoken over D22 Supplementary Video 1 (a Tanis paddlefish's gills with impact spherules), so
+   "these fish" = the Tanis acipenseriforms of item 6. D22: "buried alive with numerous impact
+   spherules in their gills"; "Tens of minutes after the impact ... impact spherules rained down
+   from the sky" (item 5). DP19: spherules "would have begun arriving at Tanis ~15 min postimpact".
+   "Minutes later" covers ~15 to tens of minutes. "Glass" = impact-melt spherules as they fell
+   (item 5: DP19 "glassy or altered-glass spherules"; most have since turned to clay).
+
+3. "They hold a clue to what season it hit."
+   D22 title "The Mesozoic terminated in boreal spring" and abstract ("by studying fishes that died
+   on the day the Mesozoic era ended"). "Hold a clue" understates D22's "we demonstrate"; it is one
+   team's result from one site (item 13 says "the team concluded"). The hook holds back the season
+   (G1); it is given in item 13.
+
+3b. "And that season may help explain who survived."
    D22: "We postulate that the timing of the Chicxulub impact in boreal spring and austral autumn was
    a major influence on selective biotic survival across the Cretaceous-Palaeogene boundary." "May"
-   = "postulate". Paid off in items 14-17.
-
-3. "The clue comes from fish that died the day it hit."
-   D22 abstract: "by studying fishes that died on the day the Mesozoic era ended".
+   = "postulate". Paid off in items 14-17. (v4, Dec 16: the hook now opens on the fish, after
+   research showed disaster-first openings lead this topic; "Scientists think they know" and "The
+   clue comes from fish that died the day it hit" were cut.)
 
 4. "In North Dakota, about three thousand kilometres from the crater, there's a fossil site called Tanis."
    D22: "The Tanis event deposit in North Dakota (USA)". Distance: DP19: "At a paleoepicentral distance of
@@ -124,7 +133,7 @@ Sources, read on 2026-12-11 (UTC) by direct fetch (curl) unless marked otherwise
     team, one site; fact-check pass 3), as the hook's "Scientists think" already does.
 
 14. "And that timing may have mattered."
-    D22 "We postulate ... a major influence on selective biotic survival" (item 2).
+    D22 "We postulate ... a major influence on selective biotic survival" (item 3b).
 
 15. "Spring is when many animals breed, and the scientists argue that dinosaurs, with their
     slow-hatching eggs, were especially vulnerable." ("Most" follows D22 "most dinosaurs".)
@@ -133,12 +142,14 @@ Sources, read on 2026-12-11 (UTC) by direct fetch (curl) unless marked otherwise
     arguably more vulnerable to sudden environmental perturbations than other groups (for example,
     birds)." "Argue" = "arguably"; "slow-hatching eggs" = "longer incubation times".
 
-16. "In the south, they suggest, some mammals may already have been tucked into burrows for
-    the winter."
+16. "In the south, they suggest, some mammals, the group we belong to, may already have been
+    tucked into burrows for the winter."
     D22: "large-scale wildfires raging across the Southern Hemisphere may have been evaded by
     hibernating mammals that were already sheltered in burrows in anticipation of austral winter."
     Marked as a suggestion ("they suggest", "may"). "small" was dropped after fact-check pass 1
-    (#53): D22 does not say it.
+    (#53): D22 does not say it. "The group we belong to": humans are mammals (class Mammalia), a
+    classification, not a claim about which lineages survived; no line says these burrowing
+    mammals were our ancestors (D22 does not say so).
 
 17. "And in Patagonia, one study found, plant-eating insects bounced back in about four
     million years. In western North America, it took about nine."
@@ -150,8 +161,9 @@ Sources, read on 2026-12-11 (UTC) by direct fetch (curl) unless marked otherwise
     "southern forests" was dropped in fact-check pass 1, #56, as wider than one region). D22 cites this as "Southern Hemisphere ecosystems ... appear to have recovered up to
     twice as fast". The link to the season is D22's suggestion, which item 14 marks with "may".
 
-18. "So if the asteroid had struck in winter, would different animals have survived?"
-    Closing open question (G2). It asks for a view on item 2's hypothesis, not a fact. Not
+18. "So if the asteroid had struck in a different season, would mammals like us still be here?"
+    Closing open question (G2). It asks for a view on item 3b's hypothesis, not a fact; it does not
+    claim the season decided our survival. Not
     engagement bait (E2).
 
 On screen only (A6). Everything shown that is not spoken, and what it rests on:
@@ -173,7 +185,14 @@ On screen only (A6). Everything shown that is not spoken, and what it rests on:
   "UNDER THE MICROSCOPE" (D22 Fig. 2 thin sections); "X-RAY SCAN, FRANCE" (D22 Fig. 3c,
   synchrotron at the European Synchrotron Radiation Facility, item 10); "FEEDING NOT YET PEAKED" (D22 Fig. 3a carbon isotope series,
   item 12); "SLOW-HATCHING EGGS"; "THEIR SUGGESTION" (item 16 is D22's hypothesis); closing card
-  "A winter impact: who lives?" (item 18).
+  "A different season: would we be here?" (item 18).
+- Minute counter (top of frame, from the Tanis river scene to the gill scan): "~6 MIN AFTER
+  IMPACT / THE GROUND SHAKES" (DP19: "Tanis would have received P, S, and Rayleigh waves 6, 10, and
+  13 min after impact", calculated); "~15 MIN / GLASS BEGINS TO FALL" (DP19: spherules "would have
+  begun arriving at Tanis ~15 min postimpact", calculated); "UNDER 1 HOUR / FISH BURIED" (DP19
+  abstract: "the timing (<1 hour postimpact)" of the deposit that buried the fish). "~" marks
+  calculated times.
+- Hook tag over the opening gill scan: "IMPACT BEADS IN ITS GILLS" (as below).
 - Leaders: "Tanis / North Dakota" and "The crater / Yucatán, Mexico" on the globe (Chicxulub
   crater, Yucatán Peninsula: D22 "Chicxulub asteroid impact"; DP19 "Chicxulub") (CRATER 21.3 N 89.5 W; TANIS placed at 46 N
   103.5 W, south-western North Dakota, as an approximate marker: the exact site is not published);

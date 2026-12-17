@@ -25,10 +25,12 @@ const at = edit.at;
 
 const F = {
   start: 0,
-  struck: at("struck", 0),
-  scientists: at("scientists"),
+  hit: at("ended"), // "an asteroid ended the age of dinosaurs"
+  later: at("minutes", 0), // "Minutes later, these fish had glass stuck in their gills."
+  hookGlass: at("glass", 0),
+  they: at("they", 0), // "They hold a clue to what season it hit."
   season: at("season", 0),
-  that: at("that", 1), // "And that season may help explain who survived."
+  that: at("that", 0), // "And that season may help explain who survived."
   survived: at("survived", 0),
   clue: at("clue", 0),
   fish: at("fish", 0),
@@ -36,13 +38,13 @@ const F = {
   thousand: at("thousand"),
   crater: at("crater"),
   tanis: at("tanis"),
-  minutes: at("minutes"),
+  minutes: at("minutes", 1),
   surge: at("surge"),
   beads: at("beads", 0),
   rained: at("rained"),
   paddlefish: at("paddlefish", 0),
   buried: at("buried"),
-  gills: at("gills", 0),
+  gills: at("gills", 1),
   feed: at("feed"),
   straining: at("straining"),
   so1: at("so", 0),
@@ -80,7 +82,7 @@ const F = {
   four: at("four"),
   nine: at("nine"),
   ask: at("so", 2),
-  lastWord: at("survived", 1),
+  lastWord: at("here"),
   end: edit.duration,
 };
 const FOLLOW = F.lastWord + 16; // the card comes up as the closing question ends; nothing is spoken over it
@@ -164,10 +166,10 @@ const Hook: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v, fps } = useP();
   const t = f / fps;
-  const hit = F.struck + 4;
+  const hit = F.hit + 4;
   const asteroid = interpolate(f, [0, hit], [0.72, 1], clamp);
   const flash = f >= hit ? ramp(f, hit, hit + 50) : 0;
-  const k = inOut(ramp(f, 0, F.scientists + 20));
+  const k = inOut(ramp(f, 0, F.later + 20));
   const crater = surfV(CRATER.lon, CRATER.lat, 100);
   const pos = mix3(surfV(-82, 30, 152), surfV(-84, 24, 230), k);
   const look = mix3(surfV(-88, 24, 96), crater, k);
@@ -186,7 +188,7 @@ const Question: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v, fps } = useP();
   const t = f / fps;
-  const k = inOut(ramp(f, F.scientists - X, F.clue));
+  const k = inOut(ramp(f, F.they - X, F.dakota));
   const pos = mix3(surfV(-84, 24, 230), surfV(-70, 18, 420), k);
   const look: V3 = mix3(surfV(CRATER.lon, CRATER.lat, 100), [0, 0, 0], k);
   return (
@@ -284,18 +286,42 @@ const River: React.FC = () => {
   );
 };
 
+// The Tanis clock (DP19's calculated arrival times): shaking, then glass, then the fish buried.
+const MinuteChip: React.FC = () => {
+  const f = useCurrentFrame();
+  const { W, H, v } = useP();
+  const a = F.minutes - X + 4;
+  const z = F.feed - X;
+  if (f < a || f > z + 10) return null;
+  const o = interpolate(f, [a, a + 8, z, z + 8], [0, 1, 1, 0], clamp);
+  const n = Math.round(interpolate(f, [F.beads - 2, F.beads + 14], [6, 15], { ...clamp, easing: Easing.out(Easing.cubic) }));
+  const late = f >= F.buried;
+  const big = late ? "UNDER 1 HOUR" : `~${n} MIN`;
+  const sub = late ? "FISH BURIED" : f >= F.beads ? "GLASS BEGINS TO FALL" : "THE GROUND SHAKES";
+  const pop = 1 + 0.08 * Math.max(0, 1 - Math.abs(f - (late ? F.buried : f >= F.beads ? F.beads + 14 : a + 4)) / 6);
+  return (
+    <div style={{ position: "absolute", left: 0, width: W, top: v ? H * 0.085 : H * 0.06, textAlign: "center", opacity: o }}>
+      <div style={{ display: "inline-block", background: "rgba(10,12,14,0.72)", borderRadius: 18, padding: v ? "18px 34px" : "12px 26px", scale: `${pop}` }}>
+        <div style={{ fontFamily: CAPTION, fontWeight: 800, fontSize: v ? 26 : 20, letterSpacing: 3, color: COLOR.white, opacity: 0.8 }}>AFTER THE IMPACT</div>
+        <div style={{ fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 84 : 60, lineHeight: 1.05, color: COLOR.highlight, fontVariantNumeric: "tabular-nums" }}>{big}</div>
+        <div style={{ fontFamily: CAPTION, fontWeight: 900, fontSize: v ? 34 : 26, color: COLOR.white }}>{sub}</div>
+      </div>
+    </div>
+  );
+};
+
 // The beads in the gills: the published scan turning (Supplementary Video 1).
-const Gills: React.FC = () => {
+const Gills: React.FC<{ a?: number; b?: number; tag?: number }> = ({ a = F.gills - 12 - X, b = F.feed, tag = F.gills + 2 }) => {
   const f = useCurrentFrame();
   const { W, H, v, fps } = useP();
-  const z = 1.25 + 0.15 * inOut(ramp(f, F.gills - 12 - X, F.feed));
+  const z = 1.25 + 0.15 * inOut(ramp(f, a, b));
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <Sequence from={F.gills - 12 - X} layout="none">
+      <Sequence from={a} layout="none">
         <OffthreadVideo src={staticFile(SCAN)} muted startFrom={12 * fps} playbackRate={1} style={{ position: "absolute", left: 0, top: v ? H * 0.28 : 0, width: W, height: v ? (W * 9) / 16 : H, objectFit: "cover", scale: `${z}` }} />
       </Sequence>
       <Vignette k={0.35} />
-      <HighlightTag from={F.gills + 2} x={W / 2} y={v ? H * 0.28 + (W * 9) / 16 + 90 : H * 0.84} text="IMPACT BEADS IN ITS GILLS" />
+      <HighlightTag from={tag} x={W / 2} y={v ? H * 0.28 + (W * 9) / 16 + 90 : H * 0.84} text="IMPACT BEADS IN ITS GILLS" />
           </AbsoluteFill>
   );
 };
@@ -564,21 +590,22 @@ const Ask: React.FC = () => {
             boxShadow: "0 20px 60px rgba(0,0,0,0.5)",
           }}
         >
-          A winter impact: who lives?
+          A different season: would we be here?
         </div>
       ) : null}
     </>
   );
 };
 void surf;
+void Clue; // v4 cut the "clue" line; kept for the headline-on variant
 
 // ---------------------------------------------------------------- the frame
 
 const Ui: React.FC = () => (
   <AbsoluteFill>
-    <Shot a={0} b={F.scientists - X}><Hook /></Shot>
-    <Shot a={F.scientists - X} b={F.clue - X}><Question /></Shot>
-    <Shot a={F.clue - X} b={F.dakota - X}><Clue /></Shot>
+    <Shot a={0} b={F.later - X}><Hook /></Shot>
+    <Shot a={F.later - X} b={F.they - X}><Gills a={F.later - X} b={F.they} tag={F.hookGlass} /></Shot>
+    <Shot a={F.they - X} b={F.dakota - X}><Question /></Shot>
     <Shot a={F.dakota - X} b={F.minutes - X}><Where /></Shot>
     <Shot a={F.minutes - X} b={F.paddlefish - X}><River /></Shot>
     <Shot a={F.paddlefish - X} b={F.gills - 12 - X}><Slab /></Shot>
@@ -596,6 +623,7 @@ const Ui: React.FC = () => (
     <Shot a={F.forests - X} b={F.ask - X}><Recovery /></Shot>
     <Shot a={F.ask - X} b={F.end + 30}><Ask /></Shot>
 
+    <MinuteChip />
     <FollowCard from={FOLLOW} />
     {HEADLINES ? (
       <>
@@ -625,7 +653,8 @@ export const dinosaursSpring: Short = {
   music: "discovery",
   sfx: [
     { at: 0, name: "whoosh", volume: 0.22 },
-    { at: F.struck + 4, name: "rumble", volume: 0.35 },
+    { at: F.hit + 4, name: "rumble", volume: 0.35 },
+    { at: F.hookGlass, name: "pop", volume: 0.18 },
     { at: F.thousand, name: "pop", volume: 0.16 },
     { at: F.surge, name: "rumble", volume: 0.22 },
     { at: F.gills, name: "pop", volume: 0.18 },
