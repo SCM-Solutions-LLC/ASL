@@ -1,127 +1,183 @@
 {
   "script": "script/christmas-lights.txt",
-  "sha256": "ad172f6962a79c3bb3ff68acc46b1abbe3d5e6267fa06d549f605f282757a3f3",
+  "sha256": "dc71ecb3255f0a730fc6858baf5baec99c279e74fdfb65f408e02116ae5b17aa",
   "checked": "2026-12-18",
   "claims": [
     {
       "n": 1,
       "claim": "Ever wondered why we put lights on Christmas trees? It started with something far more dangerous.",
-      "where": "spoken (hook, A4)",
+      "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/ ; https://yalebooks.yale.edu/2015/12/22/inventing-the-christmas-tree/ (both read 2026-12-18 via Firecrawl)",
-      "note": "Swipe at second two leaves: tree lighting began with something more dangerous than today's lights. LOC: before electric lights families used candles, 'often dangerous', 'many home fires'. Brunner: trees went up in flames. True as stated. (The hook asks 'why' but the short answers 'how it started'; not an accuracy issue.)"
+      "source_checked": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/ ; https://yalebooks.yale.edu/2015/12/22/inventing-the-christmas-tree/",
+      "note": "A4: a viewer who swipes at second two has heard only a question; the rest of the hook says tree lighting began with something more dangerous (candles). LOC: candles before electric lights, 'often dangerous and led to many home fires'. Brunner: with electric lights 'the risk was gone'. Note, not a fact issue: the 'why' in the question is never answered (G1/E2 for the author, not A)."
     },
     {
       "n": 2,
-      "claim": "In the 1700s, families in Germany began fixing real, burning candles to their Christmas trees.",
+      "claim": "In the 1700s, candle-lit Christmas trees began to spread in Germany",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "https://yalebooks.yale.edu/2015/12/22/inventing-the-christmas-tree/ (Brunner, Yale UP 2012 excerpt, published by the press)",
-      "note": "Brunner: candle-lit trees 'did not become widespread until the following century' (after 1621, i.e. 1700s); 1708 letter of Elizabeth Charlotte, Princess Palatinate; Goethe, Leipzig 1765; Weimar court. All German. 'Began' fits (Brunner doubts the 1621 case). Brunner notes candles became affordable to the broad population only after 1818/1830, so the script rightly does not say 'most families' here."
+      "source_checked": "https://yalebooks.yale.edu/2015/12/22/inventing-the-christmas-tree/",
+      "note": "Brunner: candles on trees 'did not become widespread until the following century' (after 1621, so the 1700s); 1708 Liselotte; Goethe saw a candle-lit tree in Leipzig in 1765 and took it to Weimar. Places are German. 'Began to spread' is the narrow reading; mass affordability came only after 1818/1830 (stearin, paraffin)."
     },
     {
       "n": 3,
+      "claim": "with real, burning candles fixed to the branches",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://yalebooks.yale.edu/2015/12/22/inventing-the-christmas-tree/",
+      "note": "Brunner describes candles pinned or clipped to branches."
+    },
+    {
+      "n": 4,
       "claim": "It looked magical.",
       "where": "spoken",
       "verdict": "confirmed",
       "source_checked": "https://yalebooks.yale.edu/2015/12/22/inventing-the-christmas-tree/",
-      "note": "Evaluative, not a factual claim; consistent with Brunner (1708: 'It looks adorable'; candles 'created a completely new atmosphere')."
+      "note": "A characterisation, not a fact claim. Brunner: Liselotte 1708 'It looks adorable'; a candle-lit tree 'created a completely new atmosphere'."
     },
     {
-      "n": 4,
+      "n": 5,
       "claim": "But if a single candle snapped off its branch, the whole tree could go up in flames.",
       "where": "spoken",
       "verdict": "confirmed",
       "source_checked": "https://yalebooks.yale.edu/2015/12/22/inventing-the-christmas-tree/",
-      "note": "Brunner, near verbatim: 'it was not uncommon for a tree to go up in flames if a single candle snapped off its branch'."
-    },
-    {
-      "n": 5,
-      "claim": "Then, at Christmas 1882, a newspaper reporter calls at the home of Edward Johnson, a vice-president of Thomas Edison's electric company.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://todayinsci.com/J/Johnson_Edward/JohnsonEdward-ChristmasTreeLights-DetroitPost1882.htm (Croffut, Detroit Post and Tribune 1882, as reprinted in Collins 2003 p.120; read via Firecrawl); LOC page above",
-      "note": "Croffut: 'called at the residence of Edward H. Johnson, vice-president of Edison's electric company. There ... was a large Christmas tree'. LOC: Johnson, Edison's partner, tree in 1882. No city claimed. Caveat: the newspaper original was not seen; the wording rests on a transcription of a popular-book reprint (disclosed in SOURCES). Core facts (Johnson, Edison partner, 1882) are independently in LOC."
+      "note": "Brunner: 'it was not uncommon for a tree to go up in flames if a single candle snapped off its branch.' 'Could' is weaker than 'not uncommon'; 'whole' is a fair reading of 'go up in flames'."
     },
     {
       "n": 6,
-      "claim": "Inside, he finds a Christmas tree glowing with eighty little electric bulbs, red, white and blue, each about the size of a walnut.",
+      "claim": "Then, at Christmas 1882, a newspaper reporter calls at the home of Edward Johnson",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "todayinsci.com Croffut transcription (URL above); LOC page above",
-      "note": "Croffut: 'eighty lights in all', 'about equally divided between white, red and blue', globes 'about as large as an English walnut'. LOC independently: '80 red, white and blue light bulbs'. Walnut size rests on the transcription only (original not seen, disclosed)."
+      "source_checked": "https://todayinsci.com/J/Johnson_Edward/JohnsonEdward-ChristmasTreeLights-DetroitPost1882.htm ; https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/",
+      "note": "Croffut, Detroit Post and Tribune (1882): 'Last evening I ... called at the residence of Edward H. Johnson'; a Christmas tree is described. LOC dates Johnson's tree to 1882. No exact day is claimed. Provenance: transcription on todayinsci of a reprint in Collins (2003), p.120; the newspaper original was not seen, as the SOURCES block discloses."
     },
     {
       "n": 7,
-      "claim": "And the tree is turning, about six times a minute, so the colours twinkle as it spins.",
+      "claim": "Edward Johnson, a vice-president of Thomas Edison's electric company",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "todayinsci.com Croffut transcription (URL above); LOC page above",
-      "note": "Croffut: 'turning some six times a minute on a little pine box'; 'As the tree turned, the colors alternated ... a continuous twinkling of dancing colors'. LOC: 'it also revolved'. Rate rests on the transcription only (disclosed)."
+      "source_checked": "https://todayinsci.com/J/Johnson_Edward/JohnsonEdward-ChristmasTreeLights-DetroitPost1882.htm ; https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/",
+      "note": "Croffut: 'vice-president of Edison's electric company'. LOC: Edison's friend and partner."
     },
     {
       "n": 8,
-      "claim": "Johnson had wired the bulbs by hand. It's the first known electric Christmas tree.",
+      "claim": "Inside, he finds a Christmas tree glowing with eighty little electric bulbs",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/ ; Brunner excerpt above",
-      "note": "LOC: Johnson 'hand-wired 80 ... bulbs' and 'put the very first string of electric Christmas tree lights together in 1882'. 'First known' is narrower than LOC. Brunner's undated 'some claim ... Berlin' sits in a passage on c.1885, so does not contradict; SOURCES records it (A3)."
+      "source_checked": "https://todayinsci.com/J/Johnson_Edward/JohnsonEdward-ChristmasTreeLights-DetroitPost1882.htm ; https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/",
+      "note": "Croffut: 'eighty lights in all' on the tree (28 more hung from ceiling wires, not on the tree, so 80 is right for the tree). LOC: 80 bulbs."
     },
     {
       "n": 9,
-      "claim": "But for years, hardly anyone could copy it. Wiring a tree meant hiring an electrician, and many people distrusted electricity.",
+      "claim": "red, white and blue",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "LOC page above",
-      "note": "LOC: until 1903 strung lights 'reserved for the wealthy and electrically savvy'; wiring 'very expensive and required the hiring of the services of a wireman, our modern-day electrician'; 'a great mistrust of electricity'. 'Hardly anyone' is a fair simplification of 'reserved for the wealthy'."
+      "source_checked": "https://todayinsci.com/J/Johnson_Edward/JohnsonEdward-ChristmasTreeLights-DetroitPost1882.htm ; https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/",
+      "note": "Croffut: 'about equally divided between white, red and blue'. LOC: '80 red, white and blue light bulbs'."
     },
     {
       "n": 10,
-      "claim": "So most families kept lighting candles, and the fires kept happening.",
+      "claim": "each about the size of a walnut",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "LOC page above; Brunner excerpt above",
-      "note": "LOC: candles were the pre-electric practice, 'led to many home fires', and electric lights took 'almost forty years' to become the tradition. Brunner: 'from time to time a Christmas tree fire made news'. Inference is modest and supported."
+      "source_checked": "https://todayinsci.com/J/Johnson_Edward/JohnsonEdward-ChristmasTreeLights-DetroitPost1882.htm",
+      "note": "Croffut: 'colored globes about as large as an English walnut'; the lights were 'encased in these dainty glass eggs'."
     },
     {
       "n": 11,
-      "claim": "On Christmas Eve 1924, at a country school in Oklahoma, candles set the Christmas tree alight during the school's Christmas program. Thirty-six people died.",
+      "claim": "And the tree is turning, about six times a minute",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "https://www.okhistory.org/about/markers?action=Search&county=Kiowa (OHS marker 'Babbs Switch Fire', Hobart Cemetery; read via Firecrawl 2026-12-18)",
-      "note": "Marker: 'On Christmas Eve in 1924, thirty-six men, women, and children died in a fire that raged through the country school during a Christmas program. Candles ignited a Christmas tree'. Date, state agency marker in Kiowa County OK, cause and toll all match. Database lists no sponsor for this marker."
+      "source_checked": "https://todayinsci.com/J/Johnson_Edward/JohnsonEdward-ChristmasTreeLights-DetroitPost1882.htm ; https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/",
+      "note": "Croffut: 'turning some six times a minute on a little pine box'. LOC: 'it also revolved'."
     },
     {
       "n": 12,
-      "claim": "By then, ready-made strings of electric lights were already on sale.",
+      "claim": "so the colours twinkle as it spins",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "LOC page above",
-      "note": "LOC: General Electric offered 'pre-assembled kits of Christmas lights' from 1903; Sadacca strands for sale from 1917; NOMA by the 1920s."
+      "source_checked": "https://todayinsci.com/J/Johnson_Edward/JohnsonEdward-ChristmasTreeLights-DetroitPost1882.htm",
+      "note": "Causal link is in the source: 'As the tree turned, the colors alternated, all the lamps going out and being relit at every revolution. The result was a continuous twinkling of dancing colors'."
     },
     {
       "n": 13,
-      "claim": "And within about forty years of the first electric strands, electric lights had become the Christmas tradition we know today.",
+      "claim": "Johnson had wired the bulbs by hand.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "LOC page above",
-      "note": "LOC: Edison's first strands, Christmas 1880; 'it would take almost forty years for electric Christmas lights to become the tradition that we all know and love'."
+      "source_checked": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/",
+      "note": "LOC: Johnson 'hand-wired 80 red, white and blue light bulbs and wound them around his Christmas tree'."
     },
     {
       "n": 14,
-      "claim": "So the lights on your tree took over, far more safely, from something families had done with fire for generations.",
+      "claim": "It's the first known electric Christmas tree.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "LOC page above; Brunner excerpt above",
-      "note": "LOC: candles 'often dangerous', replaced by electric lights. Brunner: 'In the end there was one overwhelming argument: the risk was gone.' 'For generations': 1700s (Brunner) to c.1920 (LOC). Makes no claim that safety was Johnson's motive."
+      "source_checked": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/ ; https://yalebooks.yale.edu/2015/12/22/inventing-the-christmas-tree/",
+      "note": "LOC: Johnson 'put the very first string of electric Christmas tree lights together in 1882'. 'First known' is narrower (A3). Brunner's undated 'some claim' Berlin and 'around 1885' do not predate 1882; disagreement is recorded in SOURCES 8. Edison's 1880 strands were on the lab exterior, not a tree (LOC)."
     },
     {
       "n": 15,
+      "claim": "But for years, hardly anyone could copy it.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/",
+      "note": "LOC: 'Until 1903 ... stringed lights were reserved for the wealthy and electrically savvy'; 'it would take many more years'. 'Hardly anyone' is within A3 rounding of 'reserved for the wealthy and electrically savvy'."
+    },
+    {
+      "n": 16,
+      "claim": "Wiring a tree meant hiring an electrician",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/",
+      "note": "LOC: wiring 'was very expensive and required the hiring of the services of a wireman, our modern-day electrician'."
+    },
+    {
+      "n": 17,
+      "claim": "and many people distrusted electricity.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/",
+      "note": "LOC: 'There was a great mistrust of electricity'."
+    },
+    {
+      "n": 18,
+      "claim": "So families kept lighting candles, and the fires kept happening.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/ ; https://yalebooks.yale.edu/2015/12/22/inventing-the-christmas-tree/",
+      "note": "LOC: before electric lights families used candles, which 'led to many home fires', and electric lights took 'many more years' / 'almost forty years' to become the tradition, so candles stayed in use. Brunner: tree fires periodically made news. Supported by inference from these general statements; neither source gives a post-1882 fire count or example (the Babbs Switch item that did was cut)."
+    },
+    {
+      "n": 19,
+      "claim": "Then, in 1903, ready-made kits of electric Christmas lights went on sale.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/",
+      "note": "LOC: 'Until 1903, when General Electric began to offer pre-assembled kits of Christmas lights'."
+    },
+    {
+      "n": 20,
+      "claim": "And within about forty years of the first electric strands, electric lights had become the Christmas tradition we know today.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/",
+      "note": "LOC: Edison's first strands, Christmas 1880; 'it would take almost forty years for electric Christmas lights to become the tradition that we all know and love'. Counted from Johnson's 1882 tree (the only strands the script mentions) the gap is the same to within 'about'."
+    },
+    {
+      "n": 21,
+      "claim": "So the lights on your tree took over, far more safely, from something families had done with fire for generations.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/ ; https://yalebooks.yale.edu/2015/12/22/inventing-the-christmas-tree/",
+      "note": "Electric lights replaced candles (LOC, Brunner); 'far more safely': Brunner 'the risk was gone', LOC candles 'often dangerous'. 'For generations': candles from the 1700s, affordable to most from 1818/1830 (Brunner), to around 1920 (LOC), so several generations."
+    },
+    {
+      "n": 22,
       "claim": "Would you ever light your tree with real candles?",
-      "where": "spoken (closing question)",
+      "where": "spoken",
       "verdict": "confirmed",
       "source_checked": "n/a",
-      "note": "A question, not a factual claim (G2)."
+      "note": "Closing question, not a factual claim."
     }
   ]
 }
