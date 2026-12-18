@@ -1,0 +1,159 @@
+{
+  "script": "script/kfc-christmas.txt",
+  "sha256": "fd1bb466b6f9614c6999cf5affb8001f1a594e2a30e6ec35c608ea47bf58f93e",
+  "checked": "2026-12-18",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "In Japan, Christmas dinner for a lot of families is a bucket of fried chicken, booked weeks ahead.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.kfc.co.jp/about_kfc/ilovekfc/museum ; https://japan.kfc.co.jp/news_release/7503 ; https://japan.kfc.co.jp/news_release/8191",
+      "note": "Museum: 'クリスマスにはフライドチキン' took hold; the Party Barrel (パーティバーレル) is the Christmas set. ¥7bn in 3 days (2023) supports 'a lot of families', not 'most'. 2026 release: reservations open 11 Nov for pick-up 19-25 Dec, closing once planned quantities are reached. True as stated at second two (A4)."
+    },
+    {
+      "n": 2,
+      "claim": "And the man who helped start it admits it involved a lie, one he still regrets.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.businessinsider.com/kfc-christmas-tradition-japan-could-built-on-lie-2018-12 ; https://www.businessinsider.jp/article/181888/ ; https://www.sophiakai.gr.jp/news/event/2019/doc/201904120106.pdf ; https://www.kfc.co.jp/about_kfc/ilovekfc/museum",
+      "note": "Okawara: 'But I said yes. It was [a] lie.' 'I still regret that.' 'Involved' (not 'began with') matches his account, where the NHK lie came after the first parties. 'Helped start': he managed the first store, was sales director/managing director by 1971-73 (CV), and KFC's museum gives a store manager in a Santa suit as one origin. A swiper is not misled (A4)."
+    },
+    {
+      "n": 3,
+      "claim": "It's 1970. Takeshi Okawara is running KFC Japan's very first shop, in the city of Nagoya.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://japan.kfc.co.jp/company/history ; https://www.sophiakai.gr.jp/news/event/2019/doc/201904120106.pdf",
+      "note": "History: Nov 1970, KFC No. 1 store Meisei opened in Nishi-ku, Nagoya (the Mar 1970 Expo outlet was the US company's experimental store, before KFC Japan was set up in Jul 1970). CV: joined Nov 1970 as manager (店長) of the first company store, Meisei, Nagoya."
+    },
+    {
+      "n": 4,
+      "claim": "And almost nobody is buying.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.kfc.co.jp/about_kfc/ilovekfc/museum",
+      "note": "Uniform 1970-79 note: around 1970 unfamiliar fried chicken '全く売れませんでした' (did not sell at all); 'almost nobody' is within that."
+    },
+    {
+      "n": 5,
+      "claim": "As Okawara tells it, people walking past can't even tell what the strange new shop sells.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.businessinsider.jp/article/181888/ ; https://www.businessinsider.com/kfc-christmas-tradition-japan-could-built-on-lie-2018-12",
+      "note": "BI Japan: '道行く人には…一体何の店なのか分からなかった。お菓子屋なのか床屋なのか' followed by '大河原氏は当時の様子を…語った'; EN: customers unsure if it sold candy or cut hair. Attributed to him; fine."
+    },
+    {
+      "n": 6,
+      "claim": "Money is so tight that some nights, he sleeps on the flour sacks in the back.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.businessinsider.com/kfc-christmas-tradition-japan-could-built-on-lie-2018-12",
+      "note": "Okawara told the podcast that 'at times, he had so little money he slept on flour bags in the back of the store'. Inside the 'As Okawara tells it' frame."
+    },
+    {
+      "n": 7,
+      "claim": "Then, one Christmas, a nun from a nearby school asks him for a favour. She wants fried chicken for the children's Christmas party.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.businessinsider.com/kfc-christmas-tradition-japan-could-built-on-lie-2018-12 ; https://www.businessinsider.jp/article/181888/",
+      "note": "EN: a nun at a nearby school asked him to get involved in a Christmas party serving KFC; JP: a mission kindergarten near the store wanted to buy fried chicken for a Christmas party and asked him to play Santa. Matches; no year given, none said."
+    },
+    {
+      "n": 8,
+      "claim": "So Okawara dresses up as Santa, and dances around the classroom with a bucket of chicken.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.businessinsider.com/kfc-christmas-tradition-japan-could-built-on-lie-2018-12 ; https://www.businessinsider.jp/article/181888/",
+      "note": "'he even dressed up as Santa Claus himself, dancing around the classroom with a bucket of fried chicken' (JP: バーレルを抱えて教室内を踊り歩いた), told by Okawara on the podcast."
+    },
+    {
+      "n": 9,
+      "claim": "The children love it. Soon, another kindergarten asks for the same thing.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.businessinsider.com/kfc-christmas-tradition-japan-could-built-on-lie-2018-12 ; https://www.businessinsider.jp/article/181888/",
+      "note": "'The party was a success' (JP: 大盛況), 'soon another kindergarten class asked for a KFC-themed Christmas party'. 'Love it' is a fair paraphrase of a children's party being a big hit."
+    },
+    {
+      "n": 10,
+      "claim": "So he runs with it. He starts selling fried chicken as Japan's answer to the American Christmas turkey.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.businessinsider.com/kfc-christmas-tradition-japan-could-built-on-lie-2018-12",
+      "note": "'Okawara decided to take the idea and run with it ... marketing fried chicken as a replacement to the American turkey Christmas dinner'."
+    },
+    {
+      "n": 11,
+      "claim": "Word spreads, and Japan's national broadcaster asks him a question. Is fried chicken really what people in the West eat at Christmas?",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.businessinsider.com/kfc-christmas-tradition-japan-could-built-on-lie-2018-12 ; https://www.businessinsider.jp/article/181888/",
+      "note": "'News of KFC's Christmas spirit spread. Soon, national broadcaster NHK asked Okawara if fried chicken was actually a common Western Christmas tradition.' His account only; inside the attribution frame."
+    },
+    {
+      "n": 12,
+      "claim": "He knows the real answer is turkey. But he says yes.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.businessinsider.com/kfc-christmas-tradition-japan-could-built-on-lie-2018-12",
+      "note": "Okawara: 'I ... know that the people are not eating chicken, they are eating turkey. But I said yes.'"
+    },
+    {
+      "n": 13,
+      "claim": "Years later, he put it simply. It was a lie.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.businessinsider.com/kfc-christmas-tradition-japan-could-built-on-lie-2018-12",
+      "note": "Okawara (2018 interview): 'It was [a] lie.' Attributed; keep it a voiced paraphrase, not an on-screen exact quote."
+    },
+    {
+      "n": 14,
+      "claim": "In December 1974, KFC Japan runs its first Christmas campaign.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://japan.kfc.co.jp/company/history",
+      "note": "'1974年12月 初のクリスマスキャンペーン実施'."
+    },
+    {
+      "n": 15,
+      "claim": "And the idea sticks.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.kfc.co.jp/about_kfc/ilovekfc/museum",
+      "note": "'お客さまに受け入れられ「クリスマスにはフライドチキン」が定着していきました'."
+    },
+    {
+      "n": 16,
+      "claim": "In 2023, KFC's shops in Japan took in about seven billion yen in just three days, from December twenty-third to the twenty-fifth.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://japan.kfc.co.jp/news_release/7503",
+      "note": "'クリスマス３日間〔12月23日(土)～25日(月)〕のKFC店舗の売上は合計70億円' (preliminary figure, 速報値); dated."
+    },
+    {
+      "n": 17,
+      "claim": "But here's the twist. KFC Japan tells the story another way too.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.kfc.co.jp/about_kfc/ilovekfc/museum",
+      "note": "Museum: '経緯には諸説あります' and gives two versions (foreign residents without turkey; a store manager in a Santa suit). BI also reports KFC Japan saying Okawara's story isn't quite accurate."
+    },
+    {
+      "n": 18,
+      "claim": "In that version, foreigners living in Japan couldn't find a turkey, so they bought its fried chicken instead.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.kfc.co.jp/about_kfc/ilovekfc/museum",
+      "note": "'日本在住の外国人の方が七面鳥を手に入れられず、代わりにKFCのフライドチキンを召し上がった' (foreign residents could not get turkey and had KFC's fried chicken instead). 'Bought' for 召し上がった is fine."
+    },
+    {
+      "n": 19,
+      "claim": "So who really started it: a shop manager in a Santa suit, or foreigners missing their turkey?",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.kfc.co.jp/about_kfc/ilovekfc/museum",
+      "note": "A question, not a claim; both options are the museum's two versions (とある店長 in a Santa suit; foreign residents without turkey)."
+    }
+  ]
+}
