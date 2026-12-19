@@ -1,8 +1,8 @@
 {
- "generated_by": "tools/tts.py --engine qwen3 --seed 1 --tempo 1.0; sentences re-seeded on their own: 9 -> seed 5, 26 -> seed 5, 27 -> seed 7",
+ "generated_by": "tools/tts.py --engine qwen3 --seed 1 --tempo 1.0; sentences re-seeded on their own: 2 -> seed 2, 6 -> seed 3, 20 -> seed 5, 21 -> seed 7",
  "script": "script/kfc-christmas.txt",
  "audio": "public/vo/kfc-christmas.wav",
- "sha256": "52fb3ddd6200962bdede79ddb3051026d146c35fb2365c4754d90f18bc4579e8",
+ "sha256": "4cdfcadd03ab4224777753f46a5cff6783e7c44a1cff50424960ec715ca765ca",
  "words": [
   {
    "text": "In",
@@ -97,1322 +97,1032 @@
   {
    "text": "And",
    "start": 6.24,
-   "end": 6.505
+   "end": 6.512
   },
   {
    "text": "the",
-   "start": 6.505,
-   "end": 6.769
+   "start": 6.512,
+   "end": 6.784
   },
   {
    "text": "man",
-   "start": 6.769,
-   "end": 7.034
+   "start": 6.784,
+   "end": 7.056
   },
   {
    "text": "who",
-   "start": 7.034,
-   "end": 7.299
+   "start": 7.056,
+   "end": 7.329
   },
   {
    "text": "helped",
-   "start": 7.299,
-   "end": 7.64
+   "start": 7.329,
+   "end": 7.68
   },
   {
    "text": "start",
-   "start": 7.64,
-   "end": 7.956
+   "start": 7.68,
+   "end": 8.004
   },
   {
    "text": "it",
-   "start": 7.956,
-   "end": 8.195
+   "start": 8.004,
+   "end": 8.25
   },
   {
    "text": "admits",
-   "start": 8.195,
-   "end": 8.537
+   "start": 8.25,
+   "end": 8.601
   },
   {
    "text": "it",
-   "start": 8.537,
-   "end": 8.776
+   "start": 8.601,
+   "end": 8.847
   },
   {
    "text": "involved",
-   "start": 8.776,
-   "end": 9.168
+   "start": 8.847,
+   "end": 9.251
   },
   {
    "text": "a",
-   "start": 9.168,
-   "end": 9.382
+   "start": 9.251,
+   "end": 9.47
   },
   {
    "text": "lie,",
-   "start": 9.382,
-   "end": 9.647
+   "start": 9.47,
+   "end": 9.743
   },
   {
    "text": "one",
-   "start": 9.647,
-   "end": 9.911
+   "start": 9.743,
+   "end": 10.015
   },
   {
    "text": "he",
-   "start": 9.911,
-   "end": 10.151
+   "start": 10.015,
+   "end": 10.261
+  },
+  {
+   "text": "said",
+   "start": 10.261,
+   "end": 10.559
+  },
+  {
+   "text": "he",
+   "start": 10.559,
+   "end": 10.805
   },
   {
    "text": "still",
-   "start": 10.151,
-   "end": 10.466
+   "start": 10.805,
+   "end": 11.13
   },
   {
    "text": "regrets.",
-   "start": 10.466,
-   "end": 10.833
+   "start": 11.13,
+   "end": 11.507
   },
   {
    "text": "It's",
-   "start": 11.04,
-   "end": 11.998
+   "start": 12.16,
+   "end": 13.118
   },
   {
    "text": "1970.",
-   "start": 11.998,
-   "end": 12.957
+   "start": 13.118,
+   "end": 14.077
   },
   {
    "text": "Takeshi",
-   "start": 13.2,
-   "end": 13.665
+   "start": 14.32,
+   "end": 14.878
   },
   {
    "text": "Okawara",
-   "start": 13.665,
-   "end": 14.13
+   "start": 14.878,
+   "end": 15.436
   },
   {
    "text": "is",
-   "start": 14.13,
-   "end": 14.433
+   "start": 15.436,
+   "end": 15.799
   },
   {
    "text": "running",
-   "start": 14.433,
-   "end": 14.897
+   "start": 15.799,
+   "end": 16.357
   },
   {
    "text": "KFC",
-   "start": 14.897,
-   "end": 15.233
+   "start": 16.357,
+   "end": 16.76
   },
   {
    "text": "Japan's",
-   "start": 15.233,
-   "end": 15.698
+   "start": 16.76,
+   "end": 17.318
   },
   {
    "text": "very",
-   "start": 15.698,
-   "end": 16.065
+   "start": 17.318,
+   "end": 17.759
   },
   {
    "text": "first",
-   "start": 16.065,
-   "end": 16.465
+   "start": 17.759,
+   "end": 18.239
   },
   {
    "text": "shop,",
-   "start": 16.465,
-   "end": 16.833
+   "start": 18.239,
+   "end": 18.681
   },
   {
    "text": "in",
-   "start": 16.833,
-   "end": 17.136
-  },
-  {
-   "text": "the",
-   "start": 17.136,
-   "end": 17.471
-  },
-  {
-   "text": "city",
-   "start": 17.471,
-   "end": 17.839
-  },
-  {
-   "text": "of",
-   "start": 17.839,
-   "end": 18.141
+   "start": 18.681,
+   "end": 19.044
   },
   {
    "text": "Nagoya.",
-   "start": 18.141,
-   "end": 18.574
+   "start": 19.044,
+   "end": 19.563
   },
   {
    "text": "And",
-   "start": 18.8,
-   "end": 19.144
+   "start": 19.76,
+   "end": 20.104
   },
   {
    "text": "almost",
-   "start": 19.144,
-   "end": 19.589
+   "start": 20.104,
+   "end": 20.549
   },
   {
    "text": "nobody",
-   "start": 19.589,
-   "end": 20.033
+   "start": 20.549,
+   "end": 20.993
   },
   {
    "text": "is",
-   "start": 20.033,
-   "end": 20.344
+   "start": 20.993,
+   "end": 21.304
   },
   {
    "text": "buying.",
-   "start": 20.344,
-   "end": 20.788
-  },
-  {
-   "text": "As",
-   "start": 21.12,
-   "end": 21.367
-  },
-  {
-   "text": "Okawara",
-   "start": 21.367,
-   "end": 21.745
-  },
-  {
-   "text": "tells",
-   "start": 21.745,
-   "end": 22.071
-  },
-  {
-   "text": "it,",
-   "start": 22.071,
-   "end": 22.318
-  },
-  {
-   "text": "people",
-   "start": 22.318,
-   "end": 22.67
-  },
-  {
-   "text": "walking",
-   "start": 22.67,
-   "end": 23.049
-  },
-  {
-   "text": "past",
-   "start": 23.049,
-   "end": 23.349
-  },
-  {
-   "text": "can't",
-   "start": 23.349,
-   "end": 23.675
-  },
-  {
-   "text": "even",
-   "start": 23.675,
-   "end": 23.974
-  },
-  {
-   "text": "tell",
-   "start": 23.974,
-   "end": 24.274
-  },
-  {
-   "text": "what",
-   "start": 24.274,
-   "end": 24.573
-  },
-  {
-   "text": "the",
-   "start": 24.573,
-   "end": 24.846
-  },
-  {
-   "text": "strange",
-   "start": 24.846,
-   "end": 25.225
-  },
-  {
-   "text": "new",
-   "start": 25.225,
-   "end": 25.498
-  },
-  {
-   "text": "shop",
-   "start": 25.498,
-   "end": 25.798
-  },
-  {
-   "text": "sells.",
-   "start": 25.798,
-   "end": 26.123
-  },
-  {
-   "text": "Money",
-   "start": 26.4,
-   "end": 26.766
-  },
-  {
-   "text": "is",
-   "start": 26.766,
-   "end": 27.043
-  },
-  {
-   "text": "so",
-   "start": 27.043,
-   "end": 27.32
-  },
-  {
-   "text": "tight",
-   "start": 27.32,
-   "end": 27.686
-  },
-  {
-   "text": "that",
-   "start": 27.686,
-   "end": 28.023
-  },
-  {
-   "text": "some",
-   "start": 28.023,
-   "end": 28.359
-  },
-  {
-   "text": "nights,",
-   "start": 28.359,
-   "end": 28.755
-  },
-  {
-   "text": "he",
-   "start": 28.755,
-   "end": 29.032
-  },
-  {
-   "text": "sleeps",
-   "start": 29.032,
-   "end": 29.428
-  },
-  {
-   "text": "on",
-   "start": 29.428,
-   "end": 29.705
-  },
-  {
-   "text": "the",
-   "start": 29.705,
-   "end": 30.012
-  },
-  {
-   "text": "flour",
-   "start": 30.012,
-   "end": 30.378
-  },
-  {
-   "text": "sacks",
-   "start": 30.378,
-   "end": 30.744
-  },
-  {
-   "text": "in",
-   "start": 30.744,
-   "end": 31.021
-  },
-  {
-   "text": "the",
-   "start": 31.021,
-   "end": 31.328
-  },
-  {
-   "text": "back.",
-   "start": 31.328,
-   "end": 31.664
+   "start": 21.304,
+   "end": 21.748
   },
   {
    "text": "Then,",
-   "start": 32.72,
-   "end": 33.108
+   "start": 22.08,
+   "end": 22.415
   },
   {
-   "text": "one",
-   "start": 33.108,
-   "end": 33.462
-  },
-  {
-   "text": "Christmas,",
-   "start": 33.462,
-   "end": 34.022
-  },
-  {
-   "text": "a",
-   "start": 34.022,
-   "end": 34.307
-  },
-  {
-   "text": "nun",
-   "start": 34.307,
-   "end": 34.661
-  },
-  {
-   "text": "from",
-   "start": 34.661,
-   "end": 35.049
-  },
-  {
-   "text": "a",
-   "start": 35.049,
-   "end": 35.335
-  },
-  {
-   "text": "nearby",
-   "start": 35.335,
-   "end": 35.792
-  },
-  {
-   "text": "school",
-   "start": 35.792,
-   "end": 36.248
-  },
-  {
-   "text": "asks",
-   "start": 36.248,
-   "end": 36.637
-  },
-  {
-   "text": "him",
-   "start": 36.637,
-   "end": 36.991
-  },
-  {
-   "text": "for",
-   "start": 36.991,
-   "end": 37.345
-  },
-  {
-   "text": "a",
-   "start": 37.345,
-   "end": 37.63
-  },
-  {
-   "text": "favour.",
-   "start": 37.63,
-   "end": 38.087
-  },
-  {
-   "text": "She",
-   "start": 38.56,
-   "end": 38.86
-  },
-  {
-   "text": "wants",
-   "start": 38.86,
-   "end": 39.218
-  },
-  {
-   "text": "fried",
-   "start": 39.218,
-   "end": 39.577
-  },
-  {
-   "text": "chicken",
-   "start": 39.577,
-   "end": 39.993
-  },
-  {
-   "text": "for",
-   "start": 39.993,
-   "end": 40.293
-  },
-  {
-   "text": "the",
-   "start": 40.293,
-   "end": 40.593
-  },
-  {
-   "text": "children's",
-   "start": 40.593,
-   "end": 41.094
-  },
-  {
-   "text": "Christmas",
-   "start": 41.094,
-   "end": 41.568
-  },
-  {
-   "text": "party.",
-   "start": 41.568,
-   "end": 41.926
-  },
-  {
-   "text": "So",
-   "start": 42.24,
-   "end": 42.516
+   "text": "as",
+   "start": 22.415,
+   "end": 22.69
   },
   {
    "text": "Okawara",
-   "start": 42.516,
-   "end": 42.939
-  },
-  {
-   "text": "dresses",
-   "start": 42.939,
-   "end": 43.363
-  },
-  {
-   "text": "up",
-   "start": 43.363,
-   "end": 43.638
-  },
-  {
-   "text": "as",
-   "start": 43.638,
-   "end": 43.914
-  },
-  {
-   "text": "Santa,",
-   "start": 43.914,
-   "end": 44.279
-  },
-  {
-   "text": "and",
-   "start": 44.279,
-   "end": 44.584
-  },
-  {
-   "text": "dances",
-   "start": 44.584,
-   "end": 44.978
-  },
-  {
-   "text": "around",
-   "start": 44.978,
-   "end": 45.372
-  },
-  {
-   "text": "the",
-   "start": 45.372,
-   "end": 45.677
-  },
-  {
-   "text": "classroom",
-   "start": 45.677,
-   "end": 46.159
-  },
-  {
-   "text": "with",
-   "start": 46.159,
-   "end": 46.494
-  },
-  {
-   "text": "a",
-   "start": 46.494,
-   "end": 46.741
-  },
-  {
-   "text": "bucket",
-   "start": 46.741,
-   "end": 47.134
-  },
-  {
-   "text": "of",
-   "start": 47.134,
-   "end": 47.41
-  },
-  {
-   "text": "chicken.",
-   "start": 47.41,
-   "end": 47.834
-  },
-  {
-   "text": "The",
-   "start": 48.16,
-   "end": 48.61
-  },
-  {
-   "text": "children",
-   "start": 48.61,
-   "end": 49.278
-  },
-  {
-   "text": "love",
-   "start": 49.278,
-   "end": 49.772
-  },
-  {
-   "text": "it.",
-   "start": 49.772,
-   "end": 50.179
-  },
-  {
-   "text": "Soon,",
-   "start": 50.4,
-   "end": 50.834
-  },
-  {
-   "text": "another",
-   "start": 50.834,
-   "end": 51.383
-  },
-  {
-   "text": "kindergarten",
-   "start": 51.383,
-   "end": 52.043
-  },
-  {
-   "text": "asks",
-   "start": 52.043,
-   "end": 52.477
-  },
-  {
-   "text": "for",
-   "start": 52.477,
-   "end": 52.873
-  },
-  {
-   "text": "the",
-   "start": 52.873,
-   "end": 53.269
-  },
-  {
-   "text": "same",
-   "start": 53.269,
-   "end": 53.703
-  },
-  {
-   "text": "thing.",
-   "start": 53.703,
-   "end": 54.175
-  },
-  {
-   "text": "So",
-   "start": 54.56,
-   "end": 54.865
-  },
-  {
-   "text": "he",
-   "start": 54.865,
-   "end": 55.169
-  },
-  {
-   "text": "runs",
-   "start": 55.169,
-   "end": 55.539
-  },
-  {
-   "text": "with",
-   "start": 55.539,
-   "end": 55.909
-  },
-  {
-   "text": "it.",
-   "start": 55.909,
-   "end": 56.214
-  },
-  {
-   "text": "He",
-   "start": 56.48,
-   "end": 56.732
-  },
-  {
-   "text": "starts",
-   "start": 56.732,
-   "end": 57.092
-  },
-  {
-   "text": "selling",
-   "start": 57.092,
-   "end": 57.48
-  },
-  {
-   "text": "fried",
-   "start": 57.48,
-   "end": 57.813
-  },
-  {
-   "text": "chicken",
-   "start": 57.813,
-   "end": 58.2
-  },
-  {
-   "text": "as",
-   "start": 58.2,
-   "end": 58.452
-  },
-  {
-   "text": "Japan's",
-   "start": 58.452,
-   "end": 58.84
-  },
-  {
-   "text": "answer",
-   "start": 58.84,
-   "end": 59.2
-  },
-  {
-   "text": "to",
-   "start": 59.2,
-   "end": 59.452
-  },
-  {
-   "text": "the",
-   "start": 59.452,
-   "end": 59.731
-  },
-  {
-   "text": "American",
-   "start": 59.731,
-   "end": 60.146
-  },
-  {
-   "text": "Christmas",
-   "start": 60.146,
-   "end": 60.587
-  },
-  {
-   "text": "turkey.",
-   "start": 60.587,
-   "end": 60.947
-  },
-  {
-   "text": "Word",
-   "start": 61.36,
-   "end": 61.722
-  },
-  {
-   "text": "spreads,",
-   "start": 61.722,
-   "end": 62.18
-  },
-  {
-   "text": "and",
-   "start": 62.18,
-   "end": 62.51
-  },
-  {
-   "text": "Japan's",
-   "start": 62.51,
-   "end": 62.968
-  },
-  {
-   "text": "national",
-   "start": 62.968,
-   "end": 63.457
-  },
-  {
-   "text": "broadcaster",
-   "start": 63.457,
-   "end": 64.008
-  },
-  {
-   "text": "asks",
-   "start": 64.008,
-   "end": 64.37
-  },
-  {
-   "text": "him",
-   "start": 64.37,
-   "end": 64.7
-  },
-  {
-   "text": "a",
-   "start": 64.7,
-   "end": 64.966
-  },
-  {
-   "text": "question.",
-   "start": 64.966,
-   "end": 65.456
-  },
-  {
-   "text": "Is",
-   "start": 65.84,
-   "end": 66.097
-  },
-  {
-   "text": "fried",
-   "start": 66.097,
-   "end": 66.436
-  },
-  {
-   "text": "chicken",
-   "start": 66.436,
-   "end": 66.83
-  },
-  {
-   "text": "really",
-   "start": 66.83,
-   "end": 67.197
-  },
-  {
-   "text": "what",
-   "start": 67.197,
-   "end": 67.508
-  },
-  {
-   "text": "people",
-   "start": 67.508,
-   "end": 67.875
-  },
-  {
-   "text": "in",
-   "start": 67.875,
-   "end": 68.131
-  },
-  {
-   "text": "the",
-   "start": 68.131,
-   "end": 68.416
-  },
-  {
-   "text": "West",
-   "start": 68.416,
-   "end": 68.727
-  },
-  {
-   "text": "eat",
-   "start": 68.727,
-   "end": 69.012
-  },
-  {
-   "text": "at",
-   "start": 69.012,
-   "end": 69.268
-  },
-  {
-   "text": "Christmas?",
-   "start": 69.268,
-   "end": 69.717
-  },
-  {
-   "text": "He",
-   "start": 69.92,
-   "end": 70.208
-  },
-  {
-   "text": "knows",
-   "start": 70.208,
-   "end": 70.589
-  },
-  {
-   "text": "the",
-   "start": 70.589,
-   "end": 70.908
-  },
-  {
-   "text": "real",
-   "start": 70.908,
-   "end": 71.259
-  },
-  {
-   "text": "answer",
-   "start": 71.259,
-   "end": 71.67
-  },
-  {
-   "text": "is",
-   "start": 71.67,
-   "end": 71.959
-  },
-  {
-   "text": "turkey.",
-   "start": 71.959,
-   "end": 72.37
-  },
-  {
-   "text": "But",
-   "start": 72.72,
-   "end": 73.175
-  },
-  {
-   "text": "he",
-   "start": 73.175,
-   "end": 73.587
-  },
-  {
-   "text": "says",
-   "start": 73.587,
-   "end": 74.086
-  },
-  {
-   "text": "yes.",
-   "start": 74.086,
-   "end": 74.541
-  },
-  {
-   "text": "Years",
-   "start": 74.72,
-   "end": 75.148
-  },
-  {
-   "text": "later,",
-   "start": 75.148,
-   "end": 75.576
-  },
-  {
-   "text": "he",
-   "start": 75.576,
-   "end": 75.899
-  },
-  {
-   "text": "put",
-   "start": 75.899,
-   "end": 76.258
-  },
-  {
-   "text": "it",
-   "start": 76.258,
-   "end": 76.582
-  },
-  {
-   "text": "simply.",
-   "start": 76.582,
-   "end": 77.044
-  },
-  {
-   "text": "It",
-   "start": 77.36,
-   "end": 77.783
-  },
-  {
-   "text": "was",
-   "start": 77.783,
-   "end": 78.25
-  },
-  {
-   "text": "a",
-   "start": 78.25,
-   "end": 78.628
-  },
-  {
-   "text": "lie.",
-   "start": 78.628,
-   "end": 79.096
-  },
-  {
-   "text": "In",
-   "start": 79.28,
-   "end": 79.692
-  },
-  {
-   "text": "December",
-   "start": 79.692,
-   "end": 80.369
-  },
-  {
-   "text": "1974,",
-   "start": 80.369,
-   "end": 80.87
-  },
-  {
-   "text": "KFC",
-   "start": 80.87,
-   "end": 81.326
-  },
-  {
-   "text": "Japan",
-   "start": 81.326,
-   "end": 81.871
-  },
-  {
-   "text": "runs",
-   "start": 81.871,
-   "end": 82.372
-  },
-  {
-   "text": "its",
-   "start": 82.372,
-   "end": 82.828
-  },
-  {
-   "text": "first",
-   "start": 82.828,
-   "end": 83.373
-  },
-  {
-   "text": "Christmas",
-   "start": 83.373,
-   "end": 84.094
-  },
-  {
-   "text": "campaign.",
-   "start": 84.094,
-   "end": 84.771
-  },
-  {
-   "text": "And",
-   "start": 86.0,
-   "end": 86.408
-  },
-  {
-   "text": "the",
-   "start": 86.408,
-   "end": 86.815
-  },
-  {
-   "text": "idea",
-   "start": 86.815,
-   "end": 87.262
-  },
-  {
-   "text": "sticks.",
-   "start": 87.262,
-   "end": 87.788
-  },
-  {
-   "text": "In",
-   "start": 88.0,
-   "end": 88.336
-  },
-  {
-   "text": "2023,",
-   "start": 88.336,
-   "end": 88.744
-  },
-  {
-   "text": "KFC's",
-   "start": 88.744,
-   "end": 89.187
-  },
-  {
-   "text": "shops",
-   "start": 89.187,
-   "end": 89.631
-  },
-  {
-   "text": "in",
-   "start": 89.631,
-   "end": 89.967
-  },
-  {
-   "text": "Japan",
-   "start": 89.967,
-   "end": 90.41
-  },
-  {
-   "text": "took",
-   "start": 90.41,
-   "end": 90.818
-  },
-  {
-   "text": "in",
-   "start": 90.818,
-   "end": 91.154
-  },
-  {
-   "text": "about",
-   "start": 91.154,
-   "end": 91.598
-  },
-  {
-   "text": "seven",
-   "start": 91.598,
-   "end": 92.041
-  },
-  {
-   "text": "billion",
-   "start": 92.041,
-   "end": 92.557
-  },
-  {
-   "text": "yen",
-   "start": 92.557,
-   "end": 92.928
-  },
-  {
-   "text": "in",
-   "start": 92.928,
-   "end": 93.264
-  },
-  {
-   "text": "just",
-   "start": 93.264,
-   "end": 93.672
-  },
-  {
-   "text": "three",
-   "start": 93.672,
-   "end": 94.116
-  },
-  {
-   "text": "days,",
-   "start": 94.116,
-   "end": 94.523
-  },
-  {
-   "text": "from",
-   "start": 94.523,
-   "end": 94.931
-  },
-  {
-   "text": "December",
-   "start": 94.931,
-   "end": 95.483
-  },
-  {
-   "text": "twenty-third",
-   "start": 95.483,
-   "end": 96.102
-  },
-  {
-   "text": "to",
-   "start": 96.102,
-   "end": 96.438
-  },
-  {
-   "text": "the",
-   "start": 96.438,
-   "end": 96.81
-  },
-  {
-   "text": "twenty-fifth.",
-   "start": 96.81,
-   "end": 97.43
-  },
-  {
-   "text": "But",
-   "start": 97.68,
-   "end": 98.084
-  },
-  {
-   "text": "here's",
-   "start": 98.084,
-   "end": 98.605
-  },
-  {
-   "text": "the",
-   "start": 98.605,
-   "end": 99.008
-  },
-  {
-   "text": "twist.",
-   "start": 99.008,
-   "end": 99.49
-  },
-  {
-   "text": "KFC",
-   "start": 99.68,
-   "end": 99.988
-  },
-  {
-   "text": "Japan",
-   "start": 99.988,
-   "end": 100.356
+   "start": 22.69,
+   "end": 23.113
   },
   {
    "text": "tells",
-   "start": 100.356,
-   "end": 100.723
+   "start": 23.113,
+   "end": 23.478
   },
   {
-   "text": "the",
-   "start": 100.723,
-   "end": 101.032
-  },
-  {
-   "text": "story",
-   "start": 101.032,
-   "end": 101.399
-  },
-  {
-   "text": "another",
-   "start": 101.399,
-   "end": 101.826
-  },
-  {
-   "text": "way",
-   "start": 101.826,
-   "end": 102.135
-  },
-  {
-   "text": "too.",
-   "start": 102.135,
-   "end": 102.443
-  },
-  {
-   "text": "In",
-   "start": 103.2,
-   "end": 103.451
-  },
-  {
-   "text": "that",
-   "start": 103.451,
-   "end": 103.757
-  },
-  {
-   "text": "version,",
-   "start": 103.757,
-   "end": 104.143
-  },
-  {
-   "text": "foreigners",
-   "start": 104.143,
-   "end": 104.607
-  },
-  {
-   "text": "living",
-   "start": 104.607,
-   "end": 104.966
-  },
-  {
-   "text": "in",
-   "start": 104.966,
-   "end": 105.217
-  },
-  {
-   "text": "Japan",
-   "start": 105.217,
-   "end": 105.55
-  },
-  {
-   "text": "couldn't",
-   "start": 105.55,
-   "end": 105.963
-  },
-  {
-   "text": "find",
-   "start": 105.963,
-   "end": 106.268
+   "text": "it,",
+   "start": 23.478,
+   "end": 23.753
   },
   {
    "text": "a",
-   "start": 106.268,
-   "end": 106.492
+   "start": 23.753,
+   "end": 23.999
   },
   {
-   "text": "turkey,",
-   "start": 106.492,
-   "end": 106.851
+   "text": "nun",
+   "start": 23.999,
+   "end": 24.305
   },
   {
-   "text": "so",
-   "start": 106.851,
-   "end": 107.103
+   "text": "asks",
+   "start": 24.305,
+   "end": 24.639
   },
   {
-   "text": "they",
-   "start": 107.103,
-   "end": 107.408
+   "text": "him",
+   "start": 24.639,
+   "end": 24.944
   },
   {
-   "text": "bought",
-   "start": 107.408,
-   "end": 107.767
-  },
-  {
-   "text": "its",
-   "start": 107.767,
-   "end": 108.046
+   "text": "for",
+   "start": 24.944,
+   "end": 25.25
   },
   {
    "text": "fried",
-   "start": 108.046,
-   "end": 108.378
+   "start": 25.25,
+   "end": 25.614
   },
   {
    "text": "chicken",
-   "start": 108.378,
-   "end": 108.764
+   "start": 25.614,
+   "end": 26.037
   },
   {
-   "text": "instead.",
-   "start": 108.764,
-   "end": 109.15
+   "text": "for",
+   "start": 26.037,
+   "end": 26.342
+  },
+  {
+   "text": "her",
+   "start": 26.342,
+   "end": 26.647
+  },
+  {
+   "text": "school's",
+   "start": 26.647,
+   "end": 27.1
+  },
+  {
+   "text": "Christmas",
+   "start": 27.1,
+   "end": 27.582
+  },
+  {
+   "text": "party.",
+   "start": 27.582,
+   "end": 27.946
   },
   {
    "text": "So",
-   "start": 109.44,
-   "end": 109.717
+   "start": 28.24,
+   "end": 28.502
   },
   {
-   "text": "who",
-   "start": 109.717,
-   "end": 110.024
+   "text": "he",
+   "start": 28.502,
+   "end": 28.764
+  },
+  {
+   "text": "dresses",
+   "start": 28.764,
+   "end": 29.167
+  },
+  {
+   "text": "up",
+   "start": 29.167,
+   "end": 29.429
+  },
+  {
+   "text": "as",
+   "start": 29.429,
+   "end": 29.691
+  },
+  {
+   "text": "Santa,",
+   "start": 29.691,
+   "end": 30.037
+  },
+  {
+   "text": "and",
+   "start": 30.037,
+   "end": 30.328
+  },
+  {
+   "text": "dances",
+   "start": 30.328,
+   "end": 30.702
+  },
+  {
+   "text": "around",
+   "start": 30.702,
+   "end": 31.077
+  },
+  {
+   "text": "the",
+   "start": 31.077,
+   "end": 31.367
+  },
+  {
+   "text": "classroom",
+   "start": 31.367,
+   "end": 31.825
+  },
+  {
+   "text": "with",
+   "start": 31.825,
+   "end": 32.144
+  },
+  {
+   "text": "a",
+   "start": 32.144,
+   "end": 32.378
+  },
+  {
+   "text": "bucket",
+   "start": 32.378,
+   "end": 32.752
+  },
+  {
+   "text": "of",
+   "start": 32.752,
+   "end": 33.014
+  },
+  {
+   "text": "chicken.",
+   "start": 33.014,
+   "end": 33.417
+  },
+  {
+   "text": "The",
+   "start": 33.6,
+   "end": 33.971
+  },
+  {
+   "text": "party",
+   "start": 33.971,
+   "end": 34.414
+  },
+  {
+   "text": "is",
+   "start": 34.414,
+   "end": 34.75
+  },
+  {
+   "text": "a",
+   "start": 34.75,
+   "end": 35.049
+  },
+  {
+   "text": "hit.",
+   "start": 35.049,
+   "end": 35.421
+  },
+  {
+   "text": "He",
+   "start": 35.68,
+   "end": 35.932
+  },
+  {
+   "text": "starts",
+   "start": 35.932,
+   "end": 36.292
+  },
+  {
+   "text": "selling",
+   "start": 36.292,
+   "end": 36.68
+  },
+  {
+   "text": "fried",
+   "start": 36.68,
+   "end": 37.013
+  },
+  {
+   "text": "chicken",
+   "start": 37.013,
+   "end": 37.4
+  },
+  {
+   "text": "as",
+   "start": 37.4,
+   "end": 37.652
+  },
+  {
+   "text": "Japan's",
+   "start": 37.652,
+   "end": 38.04
+  },
+  {
+   "text": "answer",
+   "start": 38.04,
+   "end": 38.4
+  },
+  {
+   "text": "to",
+   "start": 38.4,
+   "end": 38.652
+  },
+  {
+   "text": "the",
+   "start": 38.652,
+   "end": 38.931
+  },
+  {
+   "text": "American",
+   "start": 38.931,
+   "end": 39.346
+  },
+  {
+   "text": "Christmas",
+   "start": 39.346,
+   "end": 39.787
+  },
+  {
+   "text": "turkey.",
+   "start": 39.787,
+   "end": 40.147
+  },
+  {
+   "text": "Word",
+   "start": 40.56,
+   "end": 40.922
+  },
+  {
+   "text": "spreads,",
+   "start": 40.922,
+   "end": 41.38
+  },
+  {
+   "text": "and",
+   "start": 41.38,
+   "end": 41.71
+  },
+  {
+   "text": "Japan's",
+   "start": 41.71,
+   "end": 42.168
+  },
+  {
+   "text": "national",
+   "start": 42.168,
+   "end": 42.657
+  },
+  {
+   "text": "broadcaster",
+   "start": 42.657,
+   "end": 43.208
+  },
+  {
+   "text": "asks",
+   "start": 43.208,
+   "end": 43.57
+  },
+  {
+   "text": "him",
+   "start": 43.57,
+   "end": 43.9
+  },
+  {
+   "text": "a",
+   "start": 43.9,
+   "end": 44.166
+  },
+  {
+   "text": "question.",
+   "start": 44.166,
+   "end": 44.656
+  },
+  {
+   "text": "Is",
+   "start": 45.04,
+   "end": 45.297
+  },
+  {
+   "text": "fried",
+   "start": 45.297,
+   "end": 45.636
+  },
+  {
+   "text": "chicken",
+   "start": 45.636,
+   "end": 46.03
   },
   {
    "text": "really",
-   "start": 110.024,
-   "end": 110.419
+   "start": 46.03,
+   "end": 46.397
   },
   {
-   "text": "started",
-   "start": 110.419,
-   "end": 110.844
+   "text": "what",
+   "start": 46.397,
+   "end": 46.708
   },
   {
-   "text": "it:",
-   "start": 110.844,
-   "end": 111.121
-  },
-  {
-   "text": "a",
-   "start": 111.121,
-   "end": 111.369
-  },
-  {
-   "text": "shop",
-   "start": 111.369,
-   "end": 111.705
-  },
-  {
-   "text": "manager",
-   "start": 111.705,
-   "end": 112.13
+   "text": "people",
+   "start": 46.708,
+   "end": 47.075
   },
   {
    "text": "in",
-   "start": 112.13,
-   "end": 112.407
+   "start": 47.075,
+   "end": 47.331
+  },
+  {
+   "text": "the",
+   "start": 47.331,
+   "end": 47.616
+  },
+  {
+   "text": "West",
+   "start": 47.616,
+   "end": 47.927
+  },
+  {
+   "text": "eat",
+   "start": 47.927,
+   "end": 48.212
+  },
+  {
+   "text": "at",
+   "start": 48.212,
+   "end": 48.468
+  },
+  {
+   "text": "Christmas?",
+   "start": 48.468,
+   "end": 48.917
+  },
+  {
+   "text": "He",
+   "start": 49.12,
+   "end": 49.408
+  },
+  {
+   "text": "knows",
+   "start": 49.408,
+   "end": 49.789
+  },
+  {
+   "text": "the",
+   "start": 49.789,
+   "end": 50.108
+  },
+  {
+   "text": "real",
+   "start": 50.108,
+   "end": 50.459
+  },
+  {
+   "text": "answer",
+   "start": 50.459,
+   "end": 50.87
+  },
+  {
+   "text": "is",
+   "start": 50.87,
+   "end": 51.159
+  },
+  {
+   "text": "turkey.",
+   "start": 51.159,
+   "end": 51.57
+  },
+  {
+   "text": "But",
+   "start": 51.92,
+   "end": 52.375
+  },
+  {
+   "text": "he",
+   "start": 52.375,
+   "end": 52.787
+  },
+  {
+   "text": "says",
+   "start": 52.787,
+   "end": 53.286
+  },
+  {
+   "text": "yes.",
+   "start": 53.286,
+   "end": 53.741
+  },
+  {
+   "text": "Years",
+   "start": 53.92,
+   "end": 54.348
+  },
+  {
+   "text": "later,",
+   "start": 54.348,
+   "end": 54.776
+  },
+  {
+   "text": "he",
+   "start": 54.776,
+   "end": 55.099
+  },
+  {
+   "text": "put",
+   "start": 55.099,
+   "end": 55.458
+  },
+  {
+   "text": "it",
+   "start": 55.458,
+   "end": 55.782
+  },
+  {
+   "text": "simply.",
+   "start": 55.782,
+   "end": 56.244
+  },
+  {
+   "text": "It",
+   "start": 56.56,
+   "end": 56.983
+  },
+  {
+   "text": "was",
+   "start": 56.983,
+   "end": 57.45
   },
   {
    "text": "a",
-   "start": 112.407,
-   "end": 112.654
+   "start": 57.45,
+   "end": 57.828
   },
   {
-   "text": "Santa",
-   "start": 112.654,
-   "end": 113.02
+   "text": "lie.",
+   "start": 57.828,
+   "end": 58.296
   },
   {
-   "text": "suit,",
-   "start": 113.02,
-   "end": 113.356
+   "text": "In",
+   "start": 58.48,
+   "end": 58.892
   },
   {
-   "text": "or",
-   "start": 113.356,
-   "end": 113.633
+   "text": "December",
+   "start": 58.892,
+   "end": 59.569
+  },
+  {
+   "text": "1974,",
+   "start": 59.569,
+   "end": 60.07
+  },
+  {
+   "text": "KFC",
+   "start": 60.07,
+   "end": 60.526
+  },
+  {
+   "text": "Japan",
+   "start": 60.526,
+   "end": 61.071
+  },
+  {
+   "text": "runs",
+   "start": 61.071,
+   "end": 61.572
+  },
+  {
+   "text": "its",
+   "start": 61.572,
+   "end": 62.028
+  },
+  {
+   "text": "first",
+   "start": 62.028,
+   "end": 62.573
+  },
+  {
+   "text": "Christmas",
+   "start": 62.573,
+   "end": 63.294
+  },
+  {
+   "text": "campaign.",
+   "start": 63.294,
+   "end": 63.971
+  },
+  {
+   "text": "And",
+   "start": 65.2,
+   "end": 65.608
+  },
+  {
+   "text": "the",
+   "start": 65.608,
+   "end": 66.015
+  },
+  {
+   "text": "idea",
+   "start": 66.015,
+   "end": 66.462
+  },
+  {
+   "text": "sticks.",
+   "start": 66.462,
+   "end": 66.988
+  },
+  {
+   "text": "In",
+   "start": 67.2,
+   "end": 67.528
+  },
+  {
+   "text": "2023,",
+   "start": 67.528,
+   "end": 67.925
+  },
+  {
+   "text": "KFC's",
+   "start": 67.925,
+   "end": 68.358
+  },
+  {
+   "text": "shops",
+   "start": 68.358,
+   "end": 68.791
+  },
+  {
+   "text": "in",
+   "start": 68.791,
+   "end": 69.119
+  },
+  {
+   "text": "Japan",
+   "start": 69.119,
+   "end": 69.552
+  },
+  {
+   "text": "took",
+   "start": 69.552,
+   "end": 69.949
+  },
+  {
+   "text": "in",
+   "start": 69.949,
+   "end": 70.277
+  },
+  {
+   "text": "about",
+   "start": 70.277,
+   "end": 70.71
+  },
+  {
+   "text": "seven",
+   "start": 70.71,
+   "end": 71.143
+  },
+  {
+   "text": "billion",
+   "start": 71.143,
+   "end": 71.646
+  },
+  {
+   "text": "yen",
+   "start": 71.646,
+   "end": 72.008
+  },
+  {
+   "text": "in",
+   "start": 72.008,
+   "end": 72.336
+  },
+  {
+   "text": "just",
+   "start": 72.336,
+   "end": 72.734
+  },
+  {
+   "text": "three",
+   "start": 72.734,
+   "end": 73.167
+  },
+  {
+   "text": "days",
+   "start": 73.167,
+   "end": 73.564
+  },
+  {
+   "text": "around",
+   "start": 73.564,
+   "end": 74.032
+  },
+  {
+   "text": "Christmas.",
+   "start": 74.032,
+   "end": 74.606
+  },
+  {
+   "text": "But",
+   "start": 74.88,
+   "end": 75.264
+  },
+  {
+   "text": "KFC",
+   "start": 75.264,
+   "end": 75.647
+  },
+  {
+   "text": "Japan",
+   "start": 75.647,
+   "end": 76.105
+  },
+  {
+   "text": "tells",
+   "start": 76.105,
+   "end": 76.563
+  },
+  {
+   "text": "the",
+   "start": 76.563,
+   "end": 76.946
+  },
+  {
+   "text": "story",
+   "start": 76.946,
+   "end": 77.404
+  },
+  {
+   "text": "another",
+   "start": 77.404,
+   "end": 77.936
+  },
+  {
+   "text": "way",
+   "start": 77.936,
+   "end": 78.32
+  },
+  {
+   "text": "too.",
+   "start": 78.32,
+   "end": 78.703
+  },
+  {
+   "text": "In",
+   "start": 78.96,
+   "end": 79.211
+  },
+  {
+   "text": "that",
+   "start": 79.211,
+   "end": 79.517
+  },
+  {
+   "text": "version,",
+   "start": 79.517,
+   "end": 79.903
   },
   {
    "text": "foreigners",
-   "start": 113.633,
-   "end": 114.145
+   "start": 79.903,
+   "end": 80.367
+  },
+  {
+   "text": "living",
+   "start": 80.367,
+   "end": 80.726
+  },
+  {
+   "text": "in",
+   "start": 80.726,
+   "end": 80.977
+  },
+  {
+   "text": "Japan",
+   "start": 80.977,
+   "end": 81.31
+  },
+  {
+   "text": "couldn't",
+   "start": 81.31,
+   "end": 81.723
+  },
+  {
+   "text": "find",
+   "start": 81.723,
+   "end": 82.028
+  },
+  {
+   "text": "a",
+   "start": 82.028,
+   "end": 82.252
+  },
+  {
+   "text": "turkey,",
+   "start": 82.252,
+   "end": 82.611
+  },
+  {
+   "text": "so",
+   "start": 82.611,
+   "end": 82.863
+  },
+  {
+   "text": "they",
+   "start": 82.863,
+   "end": 83.168
+  },
+  {
+   "text": "bought",
+   "start": 83.168,
+   "end": 83.527
+  },
+  {
+   "text": "its",
+   "start": 83.527,
+   "end": 83.806
+  },
+  {
+   "text": "fried",
+   "start": 83.806,
+   "end": 84.138
+  },
+  {
+   "text": "chicken",
+   "start": 84.138,
+   "end": 84.524
+  },
+  {
+   "text": "instead.",
+   "start": 84.524,
+   "end": 84.91
+  },
+  {
+   "text": "So",
+   "start": 85.2,
+   "end": 85.477
+  },
+  {
+   "text": "who",
+   "start": 85.477,
+   "end": 85.784
+  },
+  {
+   "text": "really",
+   "start": 85.784,
+   "end": 86.179
+  },
+  {
+   "text": "started",
+   "start": 86.179,
+   "end": 86.604
+  },
+  {
+   "text": "it:",
+   "start": 86.604,
+   "end": 86.881
+  },
+  {
+   "text": "a",
+   "start": 86.881,
+   "end": 87.129
+  },
+  {
+   "text": "shop",
+   "start": 87.129,
+   "end": 87.465
+  },
+  {
+   "text": "manager",
+   "start": 87.465,
+   "end": 87.89
+  },
+  {
+   "text": "in",
+   "start": 87.89,
+   "end": 88.167
+  },
+  {
+   "text": "a",
+   "start": 88.167,
+   "end": 88.414
+  },
+  {
+   "text": "Santa",
+   "start": 88.414,
+   "end": 88.78
+  },
+  {
+   "text": "suit,",
+   "start": 88.78,
+   "end": 89.116
+  },
+  {
+   "text": "or",
+   "start": 89.116,
+   "end": 89.393
+  },
+  {
+   "text": "foreigners",
+   "start": 89.393,
+   "end": 89.905
   },
   {
    "text": "missing",
-   "start": 114.145,
-   "end": 114.57
+   "start": 89.905,
+   "end": 90.33
   },
   {
    "text": "their",
-   "start": 114.57,
-   "end": 114.936
+   "start": 90.33,
+   "end": 90.696
   },
   {
    "text": "turkey?",
-   "start": 114.936,
-   "end": 115.331
+   "start": 90.696,
+   "end": 91.091
   }
  ]
 }
