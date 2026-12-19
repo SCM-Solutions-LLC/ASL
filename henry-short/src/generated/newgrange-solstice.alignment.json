@@ -1,0 +1,1718 @@
+{
+ "generated_by": "tools/tts.py --engine qwen3 --seed 0 --tempo 1.0",
+ "script": "script/newgrange-solstice.txt",
+ "audio": "public/vo/newgrange-solstice.wav",
+ "sha256": "0e5d6e337e69653fb3e1e3592c8870808a0976a3c2b964c04b9d75db3c109a31",
+ "words": [
+  {
+   "text": "On",
+   "start": 0.0,
+   "end": 0.319
+  },
+  {
+   "text": "the",
+   "start": 0.319,
+   "end": 0.671
+  },
+  {
+   "text": "winter",
+   "start": 0.671,
+   "end": 1.126
+  },
+  {
+   "text": "solstice",
+   "start": 1.126,
+   "end": 1.649
+  },
+  {
+   "text": "of",
+   "start": 1.649,
+   "end": 1.968
+  },
+  {
+   "text": "1967,",
+   "start": 1.968,
+   "end": 2.355
+  },
+  {
+   "text": "an",
+   "start": 2.355,
+   "end": 2.673
+  },
+  {
+   "text": "archaeologist",
+   "start": 2.673,
+   "end": 3.261
+  },
+  {
+   "text": "went",
+   "start": 3.261,
+   "end": 3.648
+  },
+  {
+   "text": "into",
+   "start": 3.648,
+   "end": 4.035
+  },
+  {
+   "text": "a",
+   "start": 4.035,
+   "end": 4.319
+  },
+  {
+   "text": "five-thousand-year-old",
+   "start": 4.319,
+   "end": 4.907
+  },
+  {
+   "text": "tomb",
+   "start": 4.907,
+   "end": 5.294
+  },
+  {
+   "text": "in",
+   "start": 5.294,
+   "end": 5.612
+  },
+  {
+   "text": "Ireland",
+   "start": 5.612,
+   "end": 6.101
+  },
+  {
+   "text": "to",
+   "start": 6.101,
+   "end": 6.42
+  },
+  {
+   "text": "test",
+   "start": 6.42,
+   "end": 6.807
+  },
+  {
+   "text": "an",
+   "start": 6.807,
+   "end": 7.125
+  },
+  {
+   "text": "old",
+   "start": 7.125,
+   "end": 7.478
+  },
+  {
+   "text": "idea:",
+   "start": 7.478,
+   "end": 7.865
+  },
+  {
+   "text": "that",
+   "start": 7.865,
+   "end": 8.251
+  },
+  {
+   "text": "the",
+   "start": 8.251,
+   "end": 8.604
+  },
+  {
+   "text": "sun",
+   "start": 8.604,
+   "end": 8.957
+  },
+  {
+   "text": "shines",
+   "start": 8.957,
+   "end": 9.412
+  },
+  {
+   "text": "inside.",
+   "start": 9.412,
+   "end": 9.867
+  },
+  {
+   "text": "The",
+   "start": 10.16,
+   "end": 10.463
+  },
+  {
+   "text": "tomb",
+   "start": 10.463,
+   "end": 10.795
+  },
+  {
+   "text": "is",
+   "start": 10.795,
+   "end": 11.069
+  },
+  {
+   "text": "called",
+   "start": 11.069,
+   "end": 11.459
+  },
+  {
+   "text": "Newgrange.",
+   "start": 11.459,
+   "end": 11.938
+  },
+  {
+   "text": "It",
+   "start": 12.16,
+   "end": 12.538
+  },
+  {
+   "text": "was",
+   "start": 12.538,
+   "end": 12.956
+  },
+  {
+   "text": "built",
+   "start": 12.956,
+   "end": 13.454
+  },
+  {
+   "text": "around",
+   "start": 13.454,
+   "end": 13.994
+  },
+  {
+   "text": "3200",
+   "start": 13.994,
+   "end": 14.452
+  },
+  {
+   "text": "BC,",
+   "start": 14.452,
+   "end": 14.83
+  },
+  {
+   "text": "centuries",
+   "start": 14.83,
+   "end": 15.49
+  },
+  {
+   "text": "before",
+   "start": 15.49,
+   "end": 16.029
+  },
+  {
+   "text": "Egypt's",
+   "start": 16.029,
+   "end": 16.609
+  },
+  {
+   "text": "first",
+   "start": 16.609,
+   "end": 17.108
+  },
+  {
+   "text": "pyramid.",
+   "start": 17.108,
+   "end": 17.688
+  },
+  {
+   "text": "A",
+   "start": 17.92,
+   "end": 18.188
+  },
+  {
+   "text": "local",
+   "start": 18.188,
+   "end": 18.585
+  },
+  {
+   "text": "story",
+   "start": 18.585,
+   "end": 18.982
+  },
+  {
+   "text": "even",
+   "start": 18.982,
+   "end": 19.347
+  },
+  {
+   "text": "said",
+   "start": 19.347,
+   "end": 19.711
+  },
+  {
+   "text": "that",
+   "start": 19.711,
+   "end": 20.076
+  },
+  {
+   "text": "at",
+   "start": 20.076,
+   "end": 20.377
+  },
+  {
+   "text": "sunrise,",
+   "start": 20.377,
+   "end": 20.838
+  },
+  {
+   "text": "the",
+   "start": 20.838,
+   "end": 21.17
+  },
+  {
+   "text": "sun",
+   "start": 21.17,
+   "end": 21.503
+  },
+  {
+   "text": "lit",
+   "start": 21.503,
+   "end": 21.835
+  },
+  {
+   "text": "up",
+   "start": 21.835,
+   "end": 22.136
+  },
+  {
+   "text": "a",
+   "start": 22.136,
+   "end": 22.404
+  },
+  {
+   "text": "spiral",
+   "start": 22.404,
+   "end": 22.833
+  },
+  {
+   "text": "carving",
+   "start": 22.833,
+   "end": 23.294
+  },
+  {
+   "text": "deep",
+   "start": 23.294,
+   "end": 23.659
+  },
+  {
+   "text": "inside.",
+   "start": 23.659,
+   "end": 24.088
+  },
+  {
+   "text": "It",
+   "start": 24.32,
+   "end": 24.802
+  },
+  {
+   "text": "sounds",
+   "start": 24.802,
+   "end": 25.49
+  },
+  {
+   "text": "unlikely.",
+   "start": 25.49,
+   "end": 26.282
+  },
+  {
+   "text": "The",
+   "start": 26.72,
+   "end": 27.002
+  },
+  {
+   "text": "way",
+   "start": 27.002,
+   "end": 27.284
+  },
+  {
+   "text": "in",
+   "start": 27.284,
+   "end": 27.538
+  },
+  {
+   "text": "is",
+   "start": 27.538,
+   "end": 27.793
+  },
+  {
+   "text": "a",
+   "start": 27.793,
+   "end": 28.021
+  },
+  {
+   "text": "stone",
+   "start": 28.021,
+   "end": 28.357
+  },
+  {
+   "text": "passage",
+   "start": 28.357,
+   "end": 28.748
+  },
+  {
+   "text": "nineteen",
+   "start": 28.748,
+   "end": 29.166
+  },
+  {
+   "text": "metres",
+   "start": 29.166,
+   "end": 29.53
+  },
+  {
+   "text": "long,",
+   "start": 29.53,
+   "end": 29.839
+  },
+  {
+   "text": "and",
+   "start": 29.839,
+   "end": 30.121
+  },
+  {
+   "text": "it",
+   "start": 30.121,
+   "end": 30.375
+  },
+  {
+   "text": "climbs",
+   "start": 30.375,
+   "end": 30.739
+  },
+  {
+   "text": "uphill.",
+   "start": 30.739,
+   "end": 31.103
+  },
+  {
+   "text": "His",
+   "start": 31.44,
+   "end": 31.75
+  },
+  {
+   "text": "dig",
+   "start": 31.75,
+   "end": 32.06
+  },
+  {
+   "text": "also",
+   "start": 32.06,
+   "end": 32.4
+  },
+  {
+   "text": "uncovered",
+   "start": 32.4,
+   "end": 32.89
+  },
+  {
+   "text": "something",
+   "start": 32.89,
+   "end": 33.379
+  },
+  {
+   "text": "strange",
+   "start": 33.379,
+   "end": 33.809
+  },
+  {
+   "text": "above",
+   "start": 33.809,
+   "end": 34.179
+  },
+  {
+   "text": "the",
+   "start": 34.179,
+   "end": 34.489
+  },
+  {
+   "text": "entrance:",
+   "start": 34.489,
+   "end": 34.949
+  },
+  {
+   "text": "a",
+   "start": 34.949,
+   "end": 35.199
+  },
+  {
+   "text": "slot",
+   "start": 35.199,
+   "end": 35.539
+  },
+  {
+   "text": "in",
+   "start": 35.539,
+   "end": 35.819
+  },
+  {
+   "text": "the",
+   "start": 35.819,
+   "end": 36.129
+  },
+  {
+   "text": "stones,",
+   "start": 36.129,
+   "end": 36.529
+  },
+  {
+   "text": "less",
+   "start": 36.529,
+   "end": 36.869
+  },
+  {
+   "text": "than",
+   "start": 36.869,
+   "end": 37.209
+  },
+  {
+   "text": "a",
+   "start": 37.209,
+   "end": 37.459
+  },
+  {
+   "text": "metre",
+   "start": 37.459,
+   "end": 37.829
+  },
+  {
+   "text": "wide.",
+   "start": 37.829,
+   "end": 38.169
+  },
+  {
+   "text": "Two",
+   "start": 38.4,
+   "end": 38.735
+  },
+  {
+   "text": "years",
+   "start": 38.735,
+   "end": 39.134
+  },
+  {
+   "text": "later,",
+   "start": 39.134,
+   "end": 39.534
+  },
+  {
+   "text": "on",
+   "start": 39.534,
+   "end": 39.836
+  },
+  {
+   "text": "the",
+   "start": 39.836,
+   "end": 40.171
+  },
+  {
+   "text": "twenty-first",
+   "start": 40.171,
+   "end": 40.729
+  },
+  {
+   "text": "of",
+   "start": 40.729,
+   "end": 41.031
+  },
+  {
+   "text": "December,",
+   "start": 41.031,
+   "end": 41.528
+  },
+  {
+   "text": "1969,",
+   "start": 41.528,
+   "end": 41.895
+  },
+  {
+   "text": "he",
+   "start": 41.895,
+   "end": 42.198
+  },
+  {
+   "text": "went",
+   "start": 42.198,
+   "end": 42.565
+  },
+  {
+   "text": "back,",
+   "start": 42.565,
+   "end": 42.932
+  },
+  {
+   "text": "and",
+   "start": 42.932,
+   "end": 43.267
+  },
+  {
+   "text": "this",
+   "start": 43.267,
+   "end": 43.634
+  },
+  {
+   "text": "time",
+   "start": 43.634,
+   "end": 44.001
+  },
+  {
+   "text": "he",
+   "start": 44.001,
+   "end": 44.303
+  },
+  {
+   "text": "timed",
+   "start": 44.303,
+   "end": 44.703
+  },
+  {
+   "text": "it.",
+   "start": 44.703,
+   "end": 45.005
+  },
+  {
+   "text": "At",
+   "start": 45.36,
+   "end": 45.689
+  },
+  {
+   "text": "8:54",
+   "start": 45.689,
+   "end": 46.054
+  },
+  {
+   "text": "Greenwich",
+   "start": 46.054,
+   "end": 46.629
+  },
+  {
+   "text": "time,",
+   "start": 46.629,
+   "end": 47.029
+  },
+  {
+   "text": "the",
+   "start": 47.029,
+   "end": 47.393
+  },
+  {
+   "text": "top",
+   "start": 47.393,
+   "end": 47.758
+  },
+  {
+   "text": "of",
+   "start": 47.758,
+   "end": 48.087
+  },
+  {
+   "text": "the",
+   "start": 48.087,
+   "end": 48.451
+  },
+  {
+   "text": "sun",
+   "start": 48.451,
+   "end": 48.816
+  },
+  {
+   "text": "rose",
+   "start": 48.816,
+   "end": 49.215
+  },
+  {
+   "text": "above",
+   "start": 49.215,
+   "end": 49.65
+  },
+  {
+   "text": "the",
+   "start": 49.65,
+   "end": 50.015
+  },
+  {
+   "text": "horizon.",
+   "start": 50.015,
+   "end": 50.52
+  },
+  {
+   "text": "Four",
+   "start": 50.8,
+   "end": 51.117
+  },
+  {
+   "text": "minutes",
+   "start": 51.117,
+   "end": 51.517
+  },
+  {
+   "text": "later,",
+   "start": 51.517,
+   "end": 51.862
+  },
+  {
+   "text": "what",
+   "start": 51.862,
+   "end": 52.179
+  },
+  {
+   "text": "he",
+   "start": 52.179,
+   "end": 52.44
+  },
+  {
+   "text": "called",
+   "start": 52.44,
+   "end": 52.812
+  },
+  {
+   "text": "the",
+   "start": 52.812,
+   "end": 53.101
+  },
+  {
+   "text": "first",
+   "start": 53.101,
+   "end": 53.446
+  },
+  {
+   "text": "pencil",
+   "start": 53.446,
+   "end": 53.818
+  },
+  {
+   "text": "of",
+   "start": 53.818,
+   "end": 54.079
+  },
+  {
+   "text": "direct",
+   "start": 54.079,
+   "end": 54.452
+  },
+  {
+   "text": "sunlight",
+   "start": 54.452,
+   "end": 54.88
+  },
+  {
+   "text": "shone",
+   "start": 54.88,
+   "end": 55.225
+  },
+  {
+   "text": "through",
+   "start": 55.225,
+   "end": 55.626
+  },
+  {
+   "text": "the",
+   "start": 55.626,
+   "end": 55.915
+  },
+  {
+   "text": "slot,",
+   "start": 55.915,
+   "end": 56.231
+  },
+  {
+   "text": "up",
+   "start": 56.231,
+   "end": 56.492
+  },
+  {
+   "text": "the",
+   "start": 56.492,
+   "end": 56.781
+  },
+  {
+   "text": "passage,",
+   "start": 56.781,
+   "end": 57.182
+  },
+  {
+   "text": "and",
+   "start": 57.182,
+   "end": 57.47
+  },
+  {
+   "text": "across",
+   "start": 57.47,
+   "end": 57.843
+  },
+  {
+   "text": "the",
+   "start": 57.843,
+   "end": 58.132
+  },
+  {
+   "text": "chamber",
+   "start": 58.132,
+   "end": 58.533
+  },
+  {
+   "text": "floor.",
+   "start": 58.533,
+   "end": 58.877
+  },
+  {
+   "text": "The",
+   "start": 59.6,
+   "end": 59.869
+  },
+  {
+   "text": "beam",
+   "start": 59.869,
+   "end": 60.165
+  },
+  {
+   "text": "widened,",
+   "start": 60.165,
+   "end": 60.538
+  },
+  {
+   "text": "and",
+   "start": 60.538,
+   "end": 60.807
+  },
+  {
+   "text": "the",
+   "start": 60.807,
+   "end": 61.077
+  },
+  {
+   "text": "whole",
+   "start": 61.077,
+   "end": 61.398
+  },
+  {
+   "text": "chamber",
+   "start": 61.398,
+   "end": 61.772
+  },
+  {
+   "text": "lit",
+   "start": 61.772,
+   "end": 62.041
+  },
+  {
+   "text": "up.",
+   "start": 62.041,
+   "end": 62.284
+  },
+  {
+   "text": "At",
+   "start": 62.72,
+   "end": 63.253
+  },
+  {
+   "text": "9:15,",
+   "start": 63.253,
+   "end": 63.843
+  },
+  {
+   "text": "it",
+   "start": 63.843,
+   "end": 64.376
+  },
+  {
+   "text": "was",
+   "start": 64.376,
+   "end": 64.965
+  },
+  {
+   "text": "gone.",
+   "start": 64.965,
+   "end": 65.612
+  },
+  {
+   "text": "Seventeen",
+   "start": 65.84,
+   "end": 66.591
+  },
+  {
+   "text": "minutes.",
+   "start": 66.591,
+   "end": 67.251
+  },
+  {
+   "text": "The",
+   "start": 67.44,
+   "end": 67.649
+  },
+  {
+   "text": "light",
+   "start": 67.649,
+   "end": 67.898
+  },
+  {
+   "text": "doesn't",
+   "start": 67.898,
+   "end": 68.187
+  },
+  {
+   "text": "come",
+   "start": 68.187,
+   "end": 68.416
+  },
+  {
+   "text": "in",
+   "start": 68.416,
+   "end": 68.605
+  },
+  {
+   "text": "through",
+   "start": 68.605,
+   "end": 68.894
+  },
+  {
+   "text": "the",
+   "start": 68.894,
+   "end": 69.103
+  },
+  {
+   "text": "doorway.",
+   "start": 69.103,
+   "end": 69.392
+  },
+  {
+   "text": "It",
+   "start": 69.68,
+   "end": 69.912
+  },
+  {
+   "text": "comes",
+   "start": 69.912,
+   "end": 70.218
+  },
+  {
+   "text": "through",
+   "start": 70.218,
+   "end": 70.574
+  },
+  {
+   "text": "that",
+   "start": 70.574,
+   "end": 70.855
+  },
+  {
+   "text": "slot,",
+   "start": 70.855,
+   "end": 71.137
+  },
+  {
+   "text": "built",
+   "start": 71.137,
+   "end": 71.443
+  },
+  {
+   "text": "above",
+   "start": 71.443,
+   "end": 71.749
+  },
+  {
+   "text": "the",
+   "start": 71.749,
+   "end": 72.006
+  },
+  {
+   "text": "door",
+   "start": 72.006,
+   "end": 72.287
+  },
+  {
+   "text": "at",
+   "start": 72.287,
+   "end": 72.519
+  },
+  {
+   "text": "just",
+   "start": 72.519,
+   "end": 72.8
+  },
+  {
+   "text": "the",
+   "start": 72.8,
+   "end": 73.057
+  },
+  {
+   "text": "right",
+   "start": 73.057,
+   "end": 73.363
+  },
+  {
+   "text": "height.",
+   "start": 73.363,
+   "end": 73.694
+  },
+  {
+   "text": "And",
+   "start": 73.92,
+   "end": 74.22
+  },
+  {
+   "text": "it",
+   "start": 74.22,
+   "end": 74.491
+  },
+  {
+   "text": "only",
+   "start": 74.491,
+   "end": 74.82
+  },
+  {
+   "text": "works",
+   "start": 74.82,
+   "end": 75.177
+  },
+  {
+   "text": "around",
+   "start": 75.177,
+   "end": 75.564
+  },
+  {
+   "text": "the",
+   "start": 75.564,
+   "end": 75.864
+  },
+  {
+   "text": "winter",
+   "start": 75.864,
+   "end": 76.251
+  },
+  {
+   "text": "solstice,",
+   "start": 76.251,
+   "end": 76.696
+  },
+  {
+   "text": "when",
+   "start": 76.696,
+   "end": 77.024
+  },
+  {
+   "text": "sunrise",
+   "start": 77.024,
+   "end": 77.44
+  },
+  {
+   "text": "reaches",
+   "start": 77.44,
+   "end": 77.856
+  },
+  {
+   "text": "its",
+   "start": 77.856,
+   "end": 78.156
+  },
+  {
+   "text": "farthest",
+   "start": 78.156,
+   "end": 78.601
+  },
+  {
+   "text": "point",
+   "start": 78.601,
+   "end": 78.959
+  },
+  {
+   "text": "south.",
+   "start": 78.959,
+   "end": 79.316
+  },
+  {
+   "text": "So",
+   "start": 80.16,
+   "end": 80.459
+  },
+  {
+   "text": "the",
+   "start": 80.459,
+   "end": 80.791
+  },
+  {
+   "text": "local",
+   "start": 80.791,
+   "end": 81.187
+  },
+  {
+   "text": "story",
+   "start": 81.187,
+   "end": 81.582
+  },
+  {
+   "text": "was",
+   "start": 81.582,
+   "end": 81.914
+  },
+  {
+   "text": "half",
+   "start": 81.914,
+   "end": 82.277
+  },
+  {
+   "text": "right.",
+   "start": 82.277,
+   "end": 82.673
+  },
+  {
+   "text": "The",
+   "start": 82.96,
+   "end": 83.231
+  },
+  {
+   "text": "light",
+   "start": 83.231,
+   "end": 83.554
+  },
+  {
+   "text": "gets",
+   "start": 83.554,
+   "end": 83.851
+  },
+  {
+   "text": "in,",
+   "start": 83.851,
+   "end": 84.096
+  },
+  {
+   "text": "but",
+   "start": 84.096,
+   "end": 84.367
+  },
+  {
+   "text": "the",
+   "start": 84.367,
+   "end": 84.638
+  },
+  {
+   "text": "spiral",
+   "start": 84.638,
+   "end": 84.987
+  },
+  {
+   "text": "carving",
+   "start": 84.987,
+   "end": 85.363
+  },
+  {
+   "text": "stands",
+   "start": 85.363,
+   "end": 85.712
+  },
+  {
+   "text": "where",
+   "start": 85.712,
+   "end": 86.035
+  },
+  {
+   "text": "direct",
+   "start": 86.035,
+   "end": 86.385
+  },
+  {
+   "text": "sunlight",
+   "start": 86.385,
+   "end": 86.787
+  },
+  {
+   "text": "can't",
+   "start": 86.787,
+   "end": 87.11
+  },
+  {
+   "text": "reach",
+   "start": 87.11,
+   "end": 87.433
+  },
+  {
+   "text": "it.",
+   "start": 87.433,
+   "end": 87.678
+  },
+  {
+   "text": "When",
+   "start": 88.0,
+   "end": 88.352
+  },
+  {
+   "text": "the",
+   "start": 88.352,
+   "end": 88.672
+  },
+  {
+   "text": "tomb",
+   "start": 88.672,
+   "end": 89.024
+  },
+  {
+   "text": "was",
+   "start": 89.024,
+   "end": 89.344
+  },
+  {
+   "text": "new,",
+   "start": 89.344,
+   "end": 89.665
+  },
+  {
+   "text": "the",
+   "start": 89.665,
+   "end": 89.985
+  },
+  {
+   "text": "beam",
+   "start": 89.985,
+   "end": 90.337
+  },
+  {
+   "text": "went",
+   "start": 90.337,
+   "end": 90.688
+  },
+  {
+   "text": "even",
+   "start": 90.688,
+   "end": 91.04
+  },
+  {
+   "text": "further.",
+   "start": 91.04,
+   "end": 91.484
+  },
+  {
+   "text": "Earth's",
+   "start": 91.76,
+   "end": 92.148
+  },
+  {
+   "text": "tilt",
+   "start": 92.148,
+   "end": 92.454
+  },
+  {
+   "text": "has",
+   "start": 92.454,
+   "end": 92.734
+  },
+  {
+   "text": "changed",
+   "start": 92.734,
+   "end": 93.122
+  },
+  {
+   "text": "a",
+   "start": 93.122,
+   "end": 93.348
+  },
+  {
+   "text": "little",
+   "start": 93.348,
+   "end": 93.708
+  },
+  {
+   "text": "since",
+   "start": 93.708,
+   "end": 94.042
+  },
+  {
+   "text": "then,",
+   "start": 94.042,
+   "end": 94.349
+  },
+  {
+   "text": "and",
+   "start": 94.349,
+   "end": 94.628
+  },
+  {
+   "text": "back",
+   "start": 94.628,
+   "end": 94.935
+  },
+  {
+   "text": "then",
+   "start": 94.935,
+   "end": 95.242
+  },
+  {
+   "text": "the",
+   "start": 95.242,
+   "end": 95.521
+  },
+  {
+   "text": "light",
+   "start": 95.521,
+   "end": 95.855
+  },
+  {
+   "text": "could",
+   "start": 95.855,
+   "end": 96.189
+  },
+  {
+   "text": "have",
+   "start": 96.189,
+   "end": 96.496
+  },
+  {
+   "text": "reached",
+   "start": 96.496,
+   "end": 96.883
+  },
+  {
+   "text": "the",
+   "start": 96.883,
+   "end": 97.163
+  },
+  {
+   "text": "very",
+   "start": 97.163,
+   "end": 97.47
+  },
+  {
+   "text": "back",
+   "start": 97.47,
+   "end": 97.776
+  },
+  {
+   "text": "of",
+   "start": 97.776,
+   "end": 98.029
+  },
+  {
+   "text": "the",
+   "start": 98.029,
+   "end": 98.309
+  },
+  {
+   "text": "tomb.",
+   "start": 98.309,
+   "end": 98.615
+  },
+  {
+   "text": "Today",
+   "start": 99.68,
+   "end": 99.971
+  },
+  {
+   "text": "the",
+   "start": 99.971,
+   "end": 100.215
+  },
+  {
+   "text": "beam",
+   "start": 100.215,
+   "end": 100.483
+  },
+  {
+   "text": "still",
+   "start": 100.483,
+   "end": 100.774
+  },
+  {
+   "text": "gets",
+   "start": 100.774,
+   "end": 101.042
+  },
+  {
+   "text": "in",
+   "start": 101.042,
+   "end": 101.262
+  },
+  {
+   "text": "for",
+   "start": 101.262,
+   "end": 101.506
+  },
+  {
+   "text": "a",
+   "start": 101.506,
+   "end": 101.703
+  },
+  {
+   "text": "few",
+   "start": 101.703,
+   "end": 101.947
+  },
+  {
+   "text": "weeks",
+   "start": 101.947,
+   "end": 102.238
+  },
+  {
+   "text": "around",
+   "start": 102.238,
+   "end": 102.553
+  },
+  {
+   "text": "the",
+   "start": 102.553,
+   "end": 102.797
+  },
+  {
+   "text": "solstice,",
+   "start": 102.797,
+   "end": 103.159
+  },
+  {
+   "text": "brightest",
+   "start": 103.159,
+   "end": 103.544
+  },
+  {
+   "text": "on",
+   "start": 103.544,
+   "end": 103.765
+  },
+  {
+   "text": "the",
+   "start": 103.765,
+   "end": 104.009
+  },
+  {
+   "text": "mornings",
+   "start": 104.009,
+   "end": 104.371
+  },
+  {
+   "text": "closest",
+   "start": 104.371,
+   "end": 104.709
+  },
+  {
+   "text": "to",
+   "start": 104.709,
+   "end": 104.929
+  },
+  {
+   "text": "December",
+   "start": 104.929,
+   "end": 105.291
+  },
+  {
+   "text": "the",
+   "start": 105.291,
+   "end": 105.535
+  },
+  {
+   "text": "twenty-first,",
+   "start": 105.535,
+   "end": 105.942
+  },
+  {
+   "text": "but",
+   "start": 105.942,
+   "end": 106.186
+  },
+  {
+   "text": "only",
+   "start": 106.186,
+   "end": 106.454
+  },
+  {
+   "text": "when",
+   "start": 106.454,
+   "end": 106.721
+  },
+  {
+   "text": "the",
+   "start": 106.721,
+   "end": 106.965
+  },
+  {
+   "text": "clouds",
+   "start": 106.965,
+   "end": 107.28
+  },
+  {
+   "text": "allow",
+   "start": 107.28,
+   "end": 107.571
+  },
+  {
+   "text": "it.",
+   "start": 107.571,
+   "end": 107.791
+  },
+  {
+   "text": "In",
+   "start": 108.0,
+   "end": 108.3
+  },
+  {
+   "text": "the",
+   "start": 108.3,
+   "end": 108.631
+  },
+  {
+   "text": "winter",
+   "start": 108.631,
+   "end": 109.059
+  },
+  {
+   "text": "of",
+   "start": 109.059,
+   "end": 109.359
+  },
+  {
+   "text": "2020,",
+   "start": 109.359,
+   "end": 109.723
+  },
+  {
+   "text": "researchers",
+   "start": 109.723,
+   "end": 110.276
+  },
+  {
+   "text": "watched",
+   "start": 110.276,
+   "end": 110.736
+  },
+  {
+   "text": "for",
+   "start": 110.736,
+   "end": 111.067
+  },
+  {
+   "text": "thirty-seven",
+   "start": 111.067,
+   "end": 111.62
+  },
+  {
+   "text": "mornings,",
+   "start": 111.62,
+   "end": 112.113
+  },
+  {
+   "text": "and",
+   "start": 112.113,
+   "end": 112.444
+  },
+  {
+   "text": "saw",
+   "start": 112.444,
+   "end": 112.776
+  },
+  {
+   "text": "the",
+   "start": 112.776,
+   "end": 113.108
+  },
+  {
+   "text": "sunrise",
+   "start": 113.108,
+   "end": 113.568
+  },
+  {
+   "text": "on",
+   "start": 113.568,
+   "end": 113.867
+  },
+  {
+   "text": "just",
+   "start": 113.867,
+   "end": 114.231
+  },
+  {
+   "text": "twelve.",
+   "start": 114.231,
+   "end": 114.659
+  },
+  {
+   "text": "For",
+   "start": 115.2,
+   "end": 115.674
+  },
+  {
+   "text": "2026,",
+   "start": 115.674,
+   "end": 116.194
+  },
+  {
+   "text": "the",
+   "start": 116.194,
+   "end": 116.668
+  },
+  {
+   "text": "lottery",
+   "start": 116.668,
+   "end": 117.326
+  },
+  {
+   "text": "for",
+   "start": 117.326,
+   "end": 117.8
+  },
+  {
+   "text": "a",
+   "start": 117.8,
+   "end": 118.183
+  },
+  {
+   "text": "chance",
+   "start": 118.183,
+   "end": 118.794
+  },
+  {
+   "text": "to",
+   "start": 118.794,
+   "end": 119.223
+  },
+  {
+   "text": "stand",
+   "start": 119.223,
+   "end": 119.789
+  },
+  {
+   "text": "inside",
+   "start": 119.789,
+   "end": 120.4
+  },
+  {
+   "text": "and",
+   "start": 120.4,
+   "end": 120.875
+  },
+  {
+   "text": "watch",
+   "start": 120.875,
+   "end": 121.44
+  },
+  {
+   "text": "drew",
+   "start": 121.44,
+   "end": 121.961
+  },
+  {
+   "text": "34,263",
+   "start": 121.961,
+   "end": 122.526
+  },
+  {
+   "text": "entries.",
+   "start": 122.526,
+   "end": 123.184
+  },
+  {
+   "text": "Why",
+   "start": 123.44,
+   "end": 123.67
+  },
+  {
+   "text": "do",
+   "start": 123.67,
+   "end": 123.877
+  },
+  {
+   "text": "you",
+   "start": 123.877,
+   "end": 124.107
+  },
+  {
+   "text": "think",
+   "start": 124.107,
+   "end": 124.381
+  },
+  {
+   "text": "people",
+   "start": 124.381,
+   "end": 124.678
+  },
+  {
+   "text": "five",
+   "start": 124.678,
+   "end": 124.93
+  },
+  {
+   "text": "thousand",
+   "start": 124.93,
+   "end": 125.271
+  },
+  {
+   "text": "years",
+   "start": 125.271,
+   "end": 125.545
+  },
+  {
+   "text": "ago",
+   "start": 125.545,
+   "end": 125.774
+  },
+  {
+   "text": "built",
+   "start": 125.774,
+   "end": 126.049
+  },
+  {
+   "text": "a",
+   "start": 126.049,
+   "end": 126.234
+  },
+  {
+   "text": "tomb",
+   "start": 126.234,
+   "end": 126.486
+  },
+  {
+   "text": "that",
+   "start": 126.486,
+   "end": 126.738
+  },
+  {
+   "text": "lets",
+   "start": 126.738,
+   "end": 126.99
+  },
+  {
+   "text": "the",
+   "start": 126.99,
+   "end": 127.22
+  },
+  {
+   "text": "sun",
+   "start": 127.22,
+   "end": 127.449
+  },
+  {
+   "text": "in",
+   "start": 127.449,
+   "end": 127.657
+  },
+  {
+   "text": "only",
+   "start": 127.657,
+   "end": 127.909
+  },
+  {
+   "text": "around",
+   "start": 127.909,
+   "end": 128.205
+  },
+  {
+   "text": "the",
+   "start": 128.205,
+   "end": 128.435
+  },
+  {
+   "text": "shortest",
+   "start": 128.435,
+   "end": 128.776
+  },
+  {
+   "text": "days",
+   "start": 128.776,
+   "end": 129.028
+  },
+  {
+   "text": "of",
+   "start": 129.028,
+   "end": 129.236
+  },
+  {
+   "text": "the",
+   "start": 129.236,
+   "end": 129.465
+  },
+  {
+   "text": "year?",
+   "start": 129.465,
+   "end": 129.717
+  }
+ ]
+}
