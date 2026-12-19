@@ -8,7 +8,14 @@ no brand marks.
   blender -b --factory-startup --python tools/blender/kfc_style.py -- --look clay --out B-clay.jpg
   blender -b --factory-startup --python tools/blender/kfc_style.py -- --look toon --out B-toon.jpg
 
+The short's animated shots (16 of them, cut on the VO's sentence starts; see SHOTS at the end):
+
+  blender -b --factory-startup --python tools/blender/kfc_style.py -- --engine eevee --samples 24 --fps 30 \
+      --shot 3 --out /tmp/kfc/s03            # frames 0001.jpg...; ffmpeg them to public/3d/kfc-s03.mp4
+  ... --shot 3 --out /tmp/chk --pct 50 --only 1 120   # just these frames, as stills to check
+
 --look clay: Cycles, matte clay with subsurface and fingerprint bump, heavy bevels, shallow focus.
+--engine eevee: the same clay materials in EEVEE, about 1.5-2 s a frame: the animation uses it.
 --look toon: EEVEE, 3-tone Shader-to-RGB cel shading, flat colours, Freestyle outlines.
 """
 import argparse
@@ -17,7 +24,7 @@ import random
 import sys
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Quaternion, Vector
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 ap = argparse.ArgumentParser()
@@ -26,6 +33,10 @@ ap.add_argument("--scene", choices=("A", "B", "C", "D"), default="B")
 ap.add_argument("--out", required=True)
 ap.add_argument("--samples", type=int, default=48)
 ap.add_argument("--pct", type=int, default=100)
+ap.add_argument("--engine", choices=("cycles", "eevee"), default="cycles", help="renderer for the clay look")
+ap.add_argument("--shot", type=int, help="render this shot of the short as a frame sequence (see SHOTS)")
+ap.add_argument("--fps", type=int, default=15, help="shot frame rate: 15 is clay animation on twos")
+ap.add_argument("--only", type=int, nargs="*", help="with --shot: render just these frames, as stills to check")
 args = ap.parse_args(argv)
 CLAY = args.look == "clay"
 
@@ -40,7 +51,24 @@ def setup_render():
     r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, args.pct
     r.image_settings.file_format = "JPEG"
     r.image_settings.quality = 92
-    if CLAY:
+    if CLAY and args.engine == "eevee":
+        for eng in ("BLENDER_EEVEE", "BLENDER_EEVEE_NEXT"):
+            try:
+                r.engine = eng
+                break
+            except TypeError:
+                continue
+        e = scene.eevee
+        e.taa_render_samples = args.samples
+        for k, v in (("use_raytracing", True), ("use_shadows", True), ("shadow_ray_count", 2), ("shadow_step_count", 8),
+                     ("use_gtao", True), ("fast_gi_method", "GLOBAL_ILLUMINATION")):
+            try:
+                setattr(e, k, v)
+            except (AttributeError, TypeError):
+                pass
+        scene.view_settings.view_transform = "Standard"
+        scene.view_settings.exposure = -1.1
+    elif CLAY:
         r.engine = "CYCLES"
         c = scene.cycles
         c.samples, c.use_denoising, c.use_adaptive_sampling = args.samples, True, True
@@ -93,6 +121,7 @@ def camera(pos, look, lens, focus=None, fstop=2.0):
         cam.data.dof.use_dof = True
         cam.data.dof.focus_distance = focus
         cam.data.dof.aperture_fstop = fstop
+    return cam
 
 
 def world(col, strength):
@@ -273,6 +302,47 @@ def face_to(pos, target):
     return math.atan2(d.x, -d.y)
 
 
+# ---------------------------------------------------------------- groups for animation
+PEOPLE, KIDS = [], []  # every figure built, for the shots' animation
+
+
+def snap():
+    return {o.name for o in bpy.data.objects}
+
+
+def adopt(before, pivot, name="grp"):
+    """Parent every top-level object made since `before` to a new empty at `pivot` (a joint)."""
+    e = bpy.data.objects.new(name, None)
+    scene.collection.objects.link(e)
+    e.location = Vector(pivot)
+    e.empty_display_size = 0.1
+    inv = Matrix.Translation(Vector(pivot)).inverted()
+    for o in list(bpy.data.objects):
+        if o.name not in before and o.parent is None and o is not e:
+            o.parent = e
+            o.matrix_parent_inverse = inv
+    e.rotation_mode = "QUATERNION"
+    e["pivot"] = tuple(pivot)
+    return e
+
+
+def grab(before, e):
+    """Parent everything made since `before` to the group e (a prop in a hand moves with the arm)."""
+    inv = Matrix.Translation(Vector(e["pivot"])).inverted()
+    for o in list(bpy.data.objects):
+        if o.name not in before and o.parent is None and o is not e and o.type != "CAMERA" and o.type != "LIGHT":
+            o.parent = e
+            o.matrix_parent_inverse = inv
+
+
+def turn(e, *rots):
+    """Set an empty's rotation from (axis, angle) pairs, applied left to right."""
+    q = Quaternion()
+    for axis, ang in rots:
+        q = q @ Quaternion(Vector(axis), ang)
+    e.rotation_quaternion = q
+
+
 # ---------------------------------------------------------------- characters
 def face(W, hc, hr, skin, mouth="open"):
     """Dot eyes, button nose, rosy cheeks on a head centred at local hc with radius hr."""
@@ -296,11 +366,13 @@ ARM_POSES = {  # hand position per side (sign s), in units of height, local (sid
 }
 
 
-def kid(loc, target, i, pose="cheer", girl=False, seated=False, h=0.86):
+def kid(loc, target, i, pose="cheer", girl=False, seated=False, h=0.86, skin=None, hair=None, top=None):
+    b_all = snap()
     rng = random.Random(i)
     yaw = face_to(loc, target)
-    skin, hair = SKINS[i % len(SKINS)], HAIRS[(i * 3) % len(HAIRS)]
-    top = SEVENTIES[i % len(SEVENTIES)]
+    skin = skin or SKINS[i % len(SKINS)]
+    hair = hair or HAIRS[(i * 3) % len(HAIRS)]
+    top = top or SEVENTIES[i % len(SEVENTIES)]
     bottom = SEVENTIES[(i + 3) % len(SEVENTIES)] if not girl else top
     root = Vector(loc)
     hip_z = 0.3 * h
@@ -329,14 +401,18 @@ def kid(loc, target, i, pose="cheer", girl=False, seated=False, h=0.86):
         sph(W(0, 0, 0.45 * h), 0.165 * h, mat(top), scale=(1, 0.85, 1.15))
         torus(W(0, 0, 0.33 * h), 0.13 * h, 0.03 * h, mat(bottom), scale=(1, 0.85, 1))
     # arms
+    arms = {}
     for sg in (-1, 1):
+        b = snap()
         sh = W(sg * 0.14 * h, 0, 0.57 * h)
         hx, hy, hz = ARM_POSES[pose](sg)
         jitter = rng.uniform(-0.03, 0.03) * h
         hand = W(hx * h, hy * h, hz * h + jitter)
         capsule(sh, hand, 0.045 * h, mat(top))
         sph(hand, 0.058 * h, mat(skin))
+        arms[sg] = adopt(b, sh, "arm")
     # head
+    bh = snap()
     hr = 0.21 * h
     hc = (0, 0.01 * h, 0.8 * h)
     sph(W(*hc), hr, mat(skin))
@@ -350,10 +426,15 @@ def kid(loc, target, i, pose="cheer", girl=False, seated=False, h=0.86):
         for sg in (-1, 1):
             sph(W(sg * hr * 1.1, hc[1] - 0.04 * h, hc[2] + 0.02 * h), 0.075 * h, mat(hair))
             sph(W(sg * hr * 0.95, hc[1] - 0.02 * h, hc[2] + 0.08 * h), 0.025 * h, mat(SEVENTIES[(i + 1) % 8]))
-    return W
+    head = adopt(bh, W(0, 0, 0.62 * h), "head")
+    d = {"root": adopt(b_all, Vector(loc), "kid"), "headg": head, "arms": arms, "f": f, "side": s, "yaw": yaw,
+         "seated": seated, "pose": pose}
+    KIDS.append(d)
+    return d
 
 
 def santa(loc, target):
+    b_all = snap()
     yaw = face_to(loc, target)
     W, f, s = frame(loc, yaw)
     red, white, skin = mat(RED), mat(WHITE), (0.95, 0.74, 0.6)
@@ -375,6 +456,7 @@ def santa(loc, target):
         sph(hand, 0.085, white)
     bucket(bucket_c, 0.2, 0.26)
     # head, face, beard, hat
+    bh = snap()
     hr = 0.2
     hc = (0, 0.02, 1.45)
     sph(W(*hc), hr, mat(skin))
@@ -395,6 +477,8 @@ def santa(loc, target):
     cone(hb + tipdir * 0.16, 0.18, 0.035, 0.34, red, direction=tipdir)
     torus(hb, 0.175, 0.05, white, normal=(UP - f * 0.2))
     sph(hb + tipdir * 0.35, 0.06, white)
+    head = adopt(bh, W(0, 0, 1.25), "head")
+    return {"root": adopt(b_all, Vector(loc), "santa"), "headg": head, "f": f, "side": s, "yaw": yaw}
 
 
 def bucket(c, r, h):
@@ -447,7 +531,7 @@ def hp(W, hc, hr, x, z, out=0.0):
     return W(hc[0] + x, hc[1] + y, hc[2] + z)
 
 
-BROWS = {"smile": (0.42, 0.40), "jolly": (0.56, 0.48), "glum": (0.54, 0.36), "neutral": (0.42, 0.42)}
+BROWS = {"guilty": (0.52, 0.38), "smile": (0.42, 0.40), "jolly": (0.56, 0.48), "glum": (0.54, 0.36), "neutral": (0.42, 0.42)}
 TS = [i / 3 - 1 for i in range(7)]  # -1..1
 
 
@@ -472,6 +556,8 @@ def adult_face(W, hc, hr, mood, skin, yaw, brow_col, mouth=True):
     zm, lip = -0.44 * hr, mat((0.4, 0.08, 0.07))
     if mood == "smile":
         chain([hp(W, hc, hr, t * 0.3 * hr, zm + 0.13 * hr * t * t, 0.002) for t in TS], 0.045 * hr, lip)
+    elif mood == "guilty":  # a small, lopsided smile
+        chain([hp(W, hc, hr, t * 0.22 * hr, zm + 0.07 * hr * t * t + 0.03 * hr * t, 0.002) for t in TS], 0.045 * hr, lip)
     elif mood == "glum":
         chain([hp(W, hc, hr, t * 0.24 * hr, zm + 0.04 * hr - 0.09 * hr * t * t, 0.002) for t in TS], 0.045 * hr, lip)
     elif mood == "uneasy":
@@ -511,6 +597,7 @@ def adult(loc, look_at, top, *, bottom=(0.2, 0.2, 0.25), skin=SKINS[0], hair="sh
           mood="smile", hat=None, hat_col=WHITE, pom=None, scarf=None, specs=False, coat=False, apron=None, tie=None,
           seated=False, walk=False, k=1.0, gloves=None):
     """A stylised clay adult about 1.7 m tall (times k). Returns hands, head and axes for props."""
+    b_all = snap()
     yaw = face_to(loc, look_at)
     Wb, f, side = frame(loc, yaw)
     W = lambda x, y, z: Wb(x * k, y * k, z * k)  # noqa: E731
@@ -542,8 +629,9 @@ def adult(loc, look_at, top, *, bottom=(0.2, 0.2, 0.25), skin=SKINS[0], hair="sh
         for sg in (-1, 1):
             sph(W(sg * 0.09, front(1.0) - 0.01, 1.0), 0.075 * k, mat(tuple(c * 0.75 for c in top)),
                 scale=(0.6, 0.3, 1.6), rot=(0, sg * 0.35, yaw))
-    hands = {}
+    hands, arms = {}, {}
     for sg in (-1, 1):
+        b = snap()
         sh = W(sg * 0.22, 0, 1.1)
         hand = W(*ADULT_POSES[pose](sg))
         mid = (sh + hand) / 2 + side * sg * 0.07 * k - UP * 0.04 * k
@@ -553,9 +641,11 @@ def adult(loc, look_at, top, *, bottom=(0.2, 0.2, 0.25), skin=SKINS[0], hair="sh
         capsule(mid, hand, 0.058 * k, top_m)
         sph(hand, 0.064 * k, mat(gloves) if gloves else skin_m)
         hands[sg] = hand
+        arms[sg] = adopt(b, sh, "arm")
     if scarf:
         torus(W(0, 0, 1.22), 0.15 * k, 0.055 * k, mat(scarf), scale=(1, 0.92, 1))
         capsule(W(0.07, 0.13, 1.18), W(0.1, 0.17, 0.95), 0.045 * k, mat(scarf))
+    bh = snap()
     hr = 0.19 * k
     hc = (0, 0.01 * k, 1.42 * k)
     sph(Wb(*hc), hr, skin_m, scale=(1, 0.96, 1.04), rot=(0, 0, yaw))
@@ -583,7 +673,16 @@ def adult(loc, look_at, top, *, bottom=(0.2, 0.2, 0.25), skin=SKINS[0], hair="sh
             sph(L(0, -0.1, 0.17), 0.08 * k, hm)
         if hat == "cap":  # the shop's white paper cap
             rbox(L(0, -0.01, 0.2), (0.22 * k, 0.2 * k, 0.08 * k), mat(WHITE), bev=0.03, rot=(0, 0, yaw))
-    return {"hands": hands, "f": f, "side": side, "head": Wb(*hc), "hr": hr, "yaw": yaw}
+    if hat == "habit":  # a nun's white coif and black veil, open at the face
+        sph(L(0, -0.07, 0.02), hr * 1.12, mat(WHITE), scale=(1.05, 1.0, 1.08))
+        sph(L(0, -0.12, 0.04), hr * 1.18, mat((0.07, 0.07, 0.09)), scale=(1.06, 1.0, 1.1))
+        cone(L(0, -0.12, -0.2), 0.2 * k, 0.17 * k, 0.4 * k, mat((0.07, 0.07, 0.09)), bev=0.03)
+        torus(L(0, 0.02, -0.2), 0.14 * k, 0.035 * k, mat(WHITE), scale=(1, 0.9, 1))
+    head = adopt(bh, W(0, 0, 1.24), "head")
+    root = adopt(b_all, Vector(loc), "person")
+    d = {"hands": hands, "f": f, "side": side, "head": Wb(*hc), "hr": hr, "yaw": yaw, "root": root, "headg": head, "arms": arms}
+    PEOPLE.append(d)
+    return d
 
 
 def bag(loc, yaw, k=1.0):
@@ -607,18 +706,18 @@ def props(p, what):
 
 
 # ---------------------------------------------------------------- street, shop, studio
-def street(night=True):
-    rbox((0, -3.0, -0.06), (24, 6.0, 0.12), mat((0.1, 0.11, 0.14) if night else (0.24, 0.24, 0.27)), bev=0.01)
+def street(night=True, x0=-7.0, n=24):
+    rbox((0, -3.0, -0.06), (40, 6.0, 0.12), mat((0.1, 0.11, 0.14) if night else (0.24, 0.24, 0.27)), bev=0.01)
     rng = random.Random(11)
-    for i in range(24):
+    for i in range(n):
         for j in range(5):
             t = 0.92 + 0.08 * rng.random()
-            base = (0.5, 0.5, 0.5) if night else (0.66, 0.64, 0.62)
-            rbox((-7 + i * 0.6, 0.25 + j * 0.6, 0.05), (0.58, 0.58, 0.12), mat(tuple(c * t for c in base)), bev=0.02)
-    rbox((0, -0.08, 0.06), (24, 0.2, 0.16), mat((0.62, 0.6, 0.58)), bev=0.04)
+            base = ((0.5, 0.5, 0.5) if args.engine == "cycles" else (0.2, 0.21, 0.24)) if night else (0.66, 0.64, 0.62)
+            rbox((x0 + i * 0.6, 0.25 + j * 0.6, 0.05), (0.58, 0.58, 0.12), mat(tuple(c * t for c in base)), bev=0.02)
+    rbox((0, -0.08, 0.06), (40, 0.2, 0.16), mat((0.62, 0.6, 0.58)), bev=0.04)
 
 
-def shop(cx, yf, width=4.4, night=True, festive=False):
+def shop(cx, yf, width=4.4, night=True, festive=False, props=True):
     x0, x1 = cx - width / 2, cx + width / 2
     wall, alu = mat((0.93, 0.9, 0.84)), mat((0.62, 0.62, 0.6))
     dx = x1 - 1.3  # divider between the shop window and the open door
@@ -645,9 +744,10 @@ def shop(cx, yf, width=4.4, night=True, festive=False):
     n = int((c1 - c0) / 0.2)
     for kk in range(n):
         rbox((c0 + 0.1 + kk * (c1 - c0 - 0.2) / (n - 1), yf + 0.55, 0.5), (0.2, 0.05, 0.9), mat(RED if kk % 2 else WHITE), bev=0.01)
-    rbox((c0 + 0.45, yf + 0.85, 1.22), (0.7, 0.4, 0.36), mat((1, 0.8, 0.5), emit=1.2), bev=0.03)
-    rbox((c1 - 0.25, yf + 0.88, 1.16), (0.3, 0.3, 0.24), mat((0.3, 0.3, 0.32)), bev=0.03)
-    bucket((c1 - 0.75, yf + 0.8, 1.12), 0.11, 0.15)
+    if props:
+        rbox((c0 + 0.45, yf + 0.85, 1.22), (0.7, 0.4, 0.36), mat((1, 0.8, 0.5), emit=1.2), bev=0.03)
+        rbox((c1 - 0.25, yf + 0.88, 1.16), (0.3, 0.3, 0.24), mat((0.3, 0.3, 0.32)), bev=0.03)
+        bucket((c1 - 0.75, yf + 0.8, 1.12), 0.11, 0.15)
     area((cx, yf + 1.3, 2.8), (cx, yf + 1.3, 0), 2.5, 130 if night else 200, (1, 0.86, 0.66))
     # awning: red and white stripes with a scalloped edge
     a = math.atan2(0.5, 1.1)
@@ -728,12 +828,12 @@ def studio_lamp(base, target, energy, col=(1, 0.85, 0.62), h=2.3):
 
 
 # ---------------------------------------------------------------- scenes
-def scene_a():
+def scene_a(manager=True, walkers=True, festive=False, mood="glum", pose="chin"):
     """1970, night: the new shop in Nagoya, lit and nearly empty; the manager waits; nobody looks in."""
     world((0.02, 0.03, 0.07), 1.0)
     street(night=True)
     YF = 2.85
-    shop(0.0, YF, night=True)
+    shop(0.0, YF, night=True, festive=festive)
     rbox((-4.3, YF + 0.9, 2.0), (4.0, 2.0, 4.0), mat((0.42, 0.42, 0.45)))
     for kk in range(24):
         rbox((-4.0, YF - 0.12, 0.15 + kk * 0.1), (3.0, 0.07, 0.08), mat((0.56, 0.57, 0.6)), bev=0.03)
@@ -754,22 +854,36 @@ def scene_a():
     for (x, y, sx, sy) in ((-0.3, 0.85, 0.8, 0.3), (0.35, 1.9, 0.45, 0.16), (-1.0, 1.8, 0.4, 0.15)):
         sph((x, y, 0.115 if y > 0 else 0.0), 1.0, wet, scale=(sx, sy, 0.006))
     # the manager, alone behind the counter, chin in his hand
-    adult((-0.65, YF + 1.2, 0), (-0.4, -2, 1.3), WHITE, hair="side", pose="chin", mood="glum", hat="cap",
-          specs=True, apron=RED)
-    # passers-by, eyes front
+    mgr = None
+    if manager:
+        mgr = adult((-0.65, YF + 1.2, 0), (-0.4, -2, 1.3), WHITE, hair="side", pose=pose, mood=mood, hat="cap",
+                    specs=True, apron=RED)
+    out = {"YF": YF, "mgr": mgr}
+    if not walkers:
+        lights_a(YF)
+        camera((-0.15, -0.05, 0.8), (-0.45, YF + 1.1, 1.75), 32, focus=4.1, fstop=4.0)
+        return out
+    # passers-by, eyes on the way ahead
     p = adult((-0.95, 1.05, 0.11), (3, 1.05, 1.3), (0.12, 0.16, 0.32), bottom=(0.15, 0.15, 0.18), hair_col=HAIRS[2],
               pose="walk", walk=True, mood="neutral", coat=True)
     hnd = p["hands"][1]
     torus(hnd, 0.035, 0.01, mat((0.3, 0.15, 0.08)), normal=p["side"])
     cone(hnd - UP * 0.42, 0.05, 0.012, 0.72, mat((0.1, 0.1, 0.14)), direction=-UP, bev=0.01)
-    adult((0.55, 1.45, 0.11), (-3, 1.4, 1.3), (0.38, 0.28, 0.2), skin=SKINS[2], hair="bob", hair_col=HAIRS[1],
-          pose="walk", walk=True, mood="neutral", coat=True, scarf=(0.6, 0.15, 0.2))
-    adult((1.15, 1.75, 0.11), (-3, 1.7, 1.3), (0.24, 0.3, 0.24), skin=SKINS[1], hair_col=HAIRS[0],
-          pose="pockets", walk=True, mood="neutral", coat=True)
-    area((-3.5, -4.0, 6.0), (0, 2, 0), 6.0, 160, (0.55, 0.65, 1.0))
+    w2 = adult((0.55, 1.45, 0.11), (-3, 1.4, 1.3), (0.38, 0.28, 0.2), skin=SKINS[2], hair="bob", hair_col=HAIRS[1],
+               pose="walk", walk=True, mood="smile", coat=True, scarf=(0.6, 0.15, 0.2))
+    w3 = adult((1.15, 1.75, 0.11), (-3, 1.7, 1.3), (0.24, 0.3, 0.24), skin=SKINS[1], hair_col=HAIRS[0],
+               pose="pockets", walk=True, mood="smile", coat=True)
+    turn(w2["headg"], (UP, -0.6))  # the couple talk to each other, not to the shop or the camera
+    turn(w3["headg"], (UP, 0.55))
+    lights_a(YF)
+    camera((-0.15, -0.05, 0.8), (-0.45, YF + 1.1, 1.75), 32, focus=4.1, fstop=4.0)
+    return out
+
+
+def lights_a(YF):
+    area((-3.5, -4.0, 6.0), (0, 2, 0), 6.0, 160 if args.engine == "cycles" else 70, (0.55, 0.65, 1.0))
     area((-0.6, YF - 0.4, 2.2), (-0.6, YF - 2.2, 0), 2.0, 60, (1, 0.8, 0.55))
     area((-0.65, YF + 0.3, 1.6), (-0.65, YF + 1.2, 1.4), 0.6, 25, (1, 0.9, 0.8))  # small fill on his face
-    camera((-0.15, -0.05, 0.8), (-0.45, YF + 1.1, 1.75), 32, focus=4.1, fstop=4.0)
 
 
 def scene_c():
@@ -793,14 +907,19 @@ def scene_c():
     p = adult((0.35, 2.95, 0), (-0.55, 0.6, 1.2), (0.42, 0.26, 0.14), bottom=(0.38, 0.23, 0.12), hair="side",
               pose="desk", mood="uneasy", specs=True, tie=(0.9, 0.5, 0.1), seated=True)
     head, hr = p["head"], p["hr"]
+    b0 = snap()
     sph(head + p["side"] * 0.85 * hr + UP * 0.45 * hr + p["f"] * 0.35 * hr, 0.13 * hr, mat((0.6, 0.85, 1.0), rough=0.05),
         scale=(1, 0.8, 1.5))  # a bead of sweat
-    r = adult((-0.75, 1.75, 0), (0.35, 2.95, 1.25), (0.85, 0.6, 0.12), bottom=(0.45, 0.25, 0.12), skin=SKINS[2],
-              hair="bob", hair_col=HAIRS[1], pose="mic", mood="smile")
+    grab(b0, p["headg"])
+    # the reporter: a 1970s man in a tan jacket and wide tie, beside the desk, seen three-quarters
+    r = adult((-0.85, 3.05, 0), (0.35, 2.1, 1.42), (0.62, 0.45, 0.22), bottom=(0.3, 0.22, 0.14), skin=SKINS[1],
+              hair="bob", hair_col=HAIRS[1], pose="mic", mood="smile", coat=True, tie=(0.7, 0.18, 0.08))
     hand = r["hands"][1]
     d = (head - hand).normalized()
+    b0 = snap()
     capsule(hand, hand + d * 0.16, 0.017, mat((0.12, 0.12, 0.13)))
     sph(hand + d * 0.21, 0.042, mat((0.62, 0.62, 0.64)))
+    grab(b0, r["arms"][1])
     # the studio camera, close in the foreground
     gm, dm = mat((0.58, 0.55, 0.5)), mat((0.12, 0.12, 0.13))
     b = Vector((0.5, 0.4, 0))
@@ -832,15 +951,19 @@ def scene_c():
         cone((x, 1.8, 3.35), 0.13, 0.13, 0.3, lm, direction=UP)
     area((0.0, -1.5, 3.0), (0.2, 2.5, 1.0), 3.0, 50, (1, 0.85, 0.7))
     camera((-0.75, -1.35, 1.2), (0.1, 2.6, 1.05), 36, focus=4.2, fstop=2.8)
+    return {"mgr": p, "rep": r}
 
 
-def scene_d():
+def scene_d(long=False):
     """Today, dusk: a long cheerful queue outside a fried-chicken shop with Christmas lights."""
     world((0.3, 0.27, 0.5), 0.7)
-    street(night=False)
+    street(night=False, x0=-16.0 if long else -7.0, n=40 if long else 24)
     YF = 2.85
     x0, x1, dx = shop(0.0, YF, night=False, festive=True)
-    for (x, w, h, col) in ((-4.6, 4.6, 7.0, (0.78, 0.74, 0.7)), (4.7, 4.6, 9.0, (0.6, 0.63, 0.7))):
+    blocks = [(-4.6, 4.6, 7.0, (0.78, 0.74, 0.7)), (4.7, 4.6, 9.0, (0.6, 0.63, 0.7))]
+    if long:
+        blocks += [(-9.3, 4.6, 10.0, (0.7, 0.62, 0.58)), (-14.0, 4.6, 8.0, (0.66, 0.7, 0.72))]
+    for (x, w, h, col) in blocks:
         rbox((x, YF + 1.0, h / 2), (w, 2.2, h), mat(col), bev=0.05)
         for row in range(int(h / 1.6)):
             for c in range(int(w / 1.1)):
@@ -852,6 +975,8 @@ def scene_d():
              (0.5, 0.5, 0.52), (0.5, 0.1, 0.18), (0.9, 0.85, 0.72), (0.1, 0.45, 0.5), (0.9, 0.55, 0.6)]
     knits = [(0.8, 0.1, 0.08), (0.95, 0.93, 0.88), (0.2, 0.35, 0.7), (0.9, 0.7, 0.15), (0.2, 0.55, 0.3)]
     poses = ["bucket", "talk", "phone", "bag", "pockets", "bucket", "talk", "phone", "stand", "bucket", "pockets", "talk"]
+    if long:
+        poses += ["phone", "talk", "pockets", "bag", "stand", "talk", "phone", "pockets", "talk", "stand", "phone", "pockets"]
     door = (x1 - 0.72, YF - 0.3, 1.4)
     cam = (2.0, -0.5, 0.85)
     for i, what in enumerate(poses):
@@ -874,6 +999,7 @@ def scene_d():
     area((-6.0, -3.0, 3.0), (0, 2, 1), 4.0, 600, (1.0, 0.62, 0.38))
     area((1.0, -3.0, 5.0), (0, 2, 1), 5.0, 250, (0.7, 0.76, 1.0))
     camera(cam, (-0.5, 2.4, 1.6), 30, focus=2.0, fstop=4.0)
+    return {"YF": YF, "woman": p}
 
 
 # ---------------------------------------------------------------- set
@@ -971,7 +1097,7 @@ def scene_b():
     classroom()
     lanterns()
     SANTA = (0.3, 2.25, 0)
-    santa(SANTA, (0.25, -0.6, 1.0))
+    sn = santa(SANTA, (0.25, -0.6, 1.0))
     st = (0.3, 2.25, 1.0)
     # children standing around him, cheering, clapping, waving
     standing = [((-0.55, 1.75), "cheer", False), ((1.2, 1.8), "clap", True), ((-0.45, 2.75), "wave", True),
@@ -995,10 +1121,549 @@ def scene_b():
     area((1.0, 3.2, 2.8), (0.3, 2.0, 1.2), 1.5, 250 if CLAY else 200, spread=50)
     area((0.2, -1.2, 1.2), (0.3, 2.0, 1.1), 1.5, 60 if CLAY else 120)
     camera((0.25, -0.9, 0.95), (0.28, 2.25, 0.95), 44, focus=3.15, fstop=1.8)
+    return {"santa": sn}
 
+
+# ---------------------------------------------------------------- extra sets for the short
+def turkey(c, k=1.0):
+    """A roast turkey on a white platter (the Christmas dinner the West eats)."""
+    c = Vector(c)
+    cone(c + UP * 0.012 * k, 0.3 * k, 0.26 * k, 0.025 * k, mat(WHITE), bev=0.01)
+    roast = mat((0.5, 0.22, 0.06))
+    lumpy(sph(c + UP * 0.13 * k, 0.17 * k, roast, scale=(1.35, 1.0, 0.8)), 0.012 * k, 61)
+    for sg in (-1, 1):
+        base = c + Vector((0.12 * k, sg * 0.1 * k, 0.12 * k))
+        tip = base + Vector((0.14 * k, sg * 0.04 * k, 0.05 * k))
+        lumpy(sph((base + tip) / 2, 0.065 * k, roast, scale=(1.5, 1, 1)), 0.008 * k, 62 + sg)
+        capsule(tip, tip + Vector((0.05 * k, 0, 0.01 * k)), 0.012 * k, mat(WHITE))
+        sph(tip + Vector((0.06 * k, 0, 0.012 * k)), 0.026 * k, mat(WHITE), scale=(0.7, 1, 1))
+    rng = random.Random(9)
+    for kk in range(9):  # greens and cherry tomatoes round the platter
+        a = kk * math.tau / 9 + 0.2
+        col = (0.85, 0.12, 0.08) if kk % 3 == 0 else (0.25, 0.55, 0.18)
+        sph(c + Vector((0.24 * k * math.cos(a), 0.21 * k * math.sin(a), 0.04 * k)), 0.035 * k * rng.uniform(0.8, 1.2), mat(col))
+
+
+def bubble(c, toward, k=1.0):
+    """A thought bubble with a small roast turkey in it. Returns the group, scaled from its centre."""
+    b0 = snap()
+    c, toward = Vector(c), Vector(toward)
+    cloud = mat((0.97, 0.96, 0.94))
+    rng = random.Random(5)
+    for kk in range(9):
+        a = kk * math.tau / 9
+        off = Vector((math.cos(a) * 0.17, 0, math.sin(a) * 0.12)) * k
+        sph(c + off, (0.09 + 0.03 * rng.random()) * k, cloud)
+    sph(c, 0.19 * k, cloud, scale=(1.2, 0.5, 0.9))
+    d = (toward - c).normalized()
+    turkey(c + d * 0.12 * k - UP * 0.07 * k, 0.55 * k)
+    for t, r in ((0.55, 0.04), (0.8, 0.028)):  # the trail of dots down to his head
+        sph(c + Vector((0.12 * k, 0, -t * 0.42 * k)), r * k, cloud)
+    return adopt(b0, c, "bubble")
+
+
+def mini_tree(c, s):
+    c = Vector(c)
+    fir = mat((0.1, 0.42, 0.18))
+    cone(c + UP * 0.05 * s, 0.06 * s, 0.07 * s, 0.1 * s, mat((0.75, 0.2, 0.1)), bev=0.01)
+    for kk in range(3):
+        cone(c + UP * (0.2 + 0.13 * kk) * s, (0.2 - 0.05 * kk) * s, 0.03 * s, 0.2 * s, fir, bev=0.015)
+    cols = [(1, 0.25, 0.15), (1, 0.85, 0.3), (0.3, 1, 0.4), (0.35, 0.55, 1)]
+    for kk in range(10):
+        a, zz = kk * 2.4, 0.15 + 0.03 * kk
+        rr = (0.5 - zz) * 0.38 * s
+        sph(c + Vector((rr * math.cos(a), rr * math.sin(a), zz * s)), 0.014 * s, mat(cols[kk % 4], emit=8))
+    sph(c + UP * 0.52 * s, 0.03 * s, mat((1, 0.85, 0.3), emit=6))
+
+
+def counter_set():
+    """Inside the shop, from behind the counter, decorated for Christmas: a turkey and a bucket."""
+    world((0.4, 0.42, 0.5), 0.6)
+    street(night=False)
+    YF = 2.85
+    shop(0.0, YF, night=False, festive=True, props=False)
+    rbox((-4.3, YF + 0.9, 2.0), (4.0, 2.0, 4.0), mat((0.7, 0.68, 0.66)))
+    rbox((4.5, YF + 0.9, 1.6), (4.4, 2.0, 3.2), mat((0.5, 0.33, 0.2)))
+    cols = [(1, 0.25, 0.15), (1, 0.85, 0.3), (0.3, 1, 0.4), (0.35, 0.55, 1)]
+    a, b = Vector((-2.0, YF + 0.25, 2.45)), Vector((0.8, YF + 0.25, 2.45))
+    for kk in range(40):  # a garland along the top of the window, inside
+        t = kk / 39
+        p = a.lerp(b, t)
+        p.z -= 0.12 * abs(math.sin(t * math.pi * 3))
+        sph(p, 0.05, mat((0.12, 0.4, 0.16)))
+        if kk % 2:
+            sph(p - UP * 0.04 + Vector((0, 0.03, 0)), 0.02, mat(cols[kk % 4], emit=8))
+    mini_tree((0.1, YF + 0.75, 1.04), 0.75)
+    for kk in range(7):  # holly along the counter edge
+        x = -1.6 + kk * 0.34
+        for j in (-1, 1):
+            sph((x + j * 0.03, YF + 1.06, 1.06), 0.03, mat((0.12, 0.4, 0.16)), scale=(1.6, 0.6, 0.5))
+        sph((x, YF + 1.08, 1.07), 0.017, mat((0.85, 0.08, 0.06)))
+    # under the counter, on the staff side: shelves of paper carrier bags ready for orders
+    for z in (0.32, 0.68):
+        rbox((-0.45, YF + 1.2, z - 0.02), (2.3, 0.3, 0.04), mat((0.55, 0.36, 0.2)), bev=0.01)
+        for kk in range(7):
+            bag((-1.35 + kk * 0.3, YF + 1.2, z + 0.15), 0.0, k=0.9)
+    b0 = snap()
+    turkey((-0.78, YF + 0.8, 1.045), 0.9)
+    tk = adopt(b0, (-0.78, YF + 0.8, 1.045), "turkey")
+    b0 = snap()
+    bucket((-0.12, YF + 0.82, 1.045 + 0.08), 0.12, 0.16)
+    bk = adopt(b0, (-0.12, YF + 0.82, 1.045), "bucket")
+    area((-0.4, YF + 1.9, 2.7), (-0.45, YF + 0.8, 1.0), 2.0, 160, (1, 0.88, 0.7))
+    area((-2.5, YF - 2.5, 3.0), (-0.4, YF + 0.8, 1.0), 4.0, 300, (0.85, 0.9, 1.0))
+    camera((-0.45, YF + 1.85, 1.55), (-0.45, YF + 0.8, 1.1), 30, focus=1.15, fstop=2.8)
+    return {"YF": YF, "turkey": tk, "bucket": bk}
+
+
+def cu_set():
+    """Years later: the manager close up, against warm out-of-focus Christmas lights."""
+    world((0.03, 0.025, 0.02), 1.0)
+    rbox((0, 2.0, -0.05), (10, 10, 0.1), mat((0.3, 0.2, 0.14)))
+    rbox((0, 6.0, 2.0), (10, 0.2, 4.0), mat((0.28, 0.18, 0.12)))
+    rng = random.Random(21)
+    cols = [(1, 0.6, 0.25), (1, 0.82, 0.45), (1, 0.4, 0.3), (0.9, 0.75, 0.5)]
+    for kk in range(40):
+        sph((rng.uniform(-2.2, 2.2), rng.uniform(4.6, 5.8), rng.uniform(0.6, 2.6)), 0.04, mat(cols[kk % 4], emit=12))
+    rbox((0.15, 3.3, 0.95), (0.62, 0.14, 1.0), mat((0.25, 0.12, 0.06)), bev=0.06)
+    p = adult((0.15, 2.95, 0), (0.05, 0, 1.4), (0.42, 0.26, 0.14), bottom=(0.38, 0.23, 0.12), hair="side",
+              pose="desk", mood="guilty", specs=True, tie=(0.9, 0.5, 0.1), seated=True)
+    area((-1.4, 1.6, 2.2), (0.15, 2.95, 1.4), 1.2, 70, (1, 0.85, 0.65))
+    area((1.4, 2.2, 1.7), (0.15, 2.95, 1.4), 1.0, 22, (0.85, 0.9, 1.0))
+    area((0.6, 4.0, 2.3), (0.15, 2.95, 1.5), 0.8, 40, (1, 0.7, 0.4))
+    camera((0.1, 1.55, 1.46), (0.15, 2.95, 1.42), 60, focus=1.4, fstop=1.6)
+    return {"mgr": p}
+
+
+FAIR, PINK = (0.97, 0.82, 0.72), (0.95, 0.76, 0.68)
+BLOND, AUBURN = (0.78, 0.6, 0.3), (0.55, 0.22, 0.08)
+
+
+def family(base, look, bucket_too=False, moods=("glum", "glum")):
+    """A generic foreign family of three in 1970s clothes (no likeness): father, mother, son."""
+    x, y = base
+    dad = adult((x, y, 0.0), look, (0.45, 0.32, 0.18), bottom=(0.32, 0.25, 0.16), skin=FAIR, hair="side",
+                hair_col=BLOND, pose="hug" if bucket_too else "stand", mood=moods[0], coat=True, k=1.05)
+    mum = adult((x + 0.55, y + 0.35, 0.0), look, (0.2, 0.45, 0.42), bottom=(0.55, 0.35, 0.2), skin=PINK, hair="bob",
+                hair_col=AUBURN, pose="stand" if bucket_too else "talk", mood=moods[1], scarf=(0.85, 0.55, 0.15), coat=True)
+    son = kid((x + 0.45, y - 0.45, 0.0), look, 2, pose="cheer" if bucket_too else "reach", skin=FAIR, hair=BLOND,
+              top=(0.85, 0.15, 0.12))
+    if bucket_too:
+        props(dad, "bucket")
+    return dad, mum, son
+
+
+def grocery_set():
+    """A small 1970s Japanese grocery: full shelves, and one shelf where the turkeys should be, empty."""
+    world((0.3, 0.28, 0.25), 0.5)
+    rng = random.Random(31)
+    for i in range(30):
+        tone = 0.9 + 0.1 * rng.random()
+        rbox((-3 + i * 0.25, 2.0, -0.04), (0.24, 8, 0.08), mat((0.55 * tone, 0.4 * tone, 0.26 * tone)), bev=0.012)
+    wall = mat((0.92, 0.88, 0.76))
+    rbox((0, 4.2, 1.6), (8, 0.2, 3.4), wall)
+    rbox((2.15, 2.0, 1.6), (0.2, 8, 3.4), wall)
+    rbox((0, 2.0, 3.25), (8, 8, 0.1), mat((0.6, 0.55, 0.45)))
+    wood = mat((0.52, 0.32, 0.16))
+    goods = [(0.9, 0.2, 0.1), (0.95, 0.75, 0.2), (0.2, 0.5, 0.75), (0.25, 0.6, 0.3), (0.95, 0.95, 0.9), (0.8, 0.45, 0.15)]
+    rbox((1.95, 2.2, 1.1), (0.42, 3.2, 2.2), mat((0.42, 0.26, 0.13)))  # shelves along the right wall
+    for z in (0.35, 0.8, 1.25, 1.7):
+        rbox((1.72, 2.2, z), (0.46, 3.2, 0.05), wood, bev=0.01)
+        yy = 0.7
+        while yy < 3.7:
+            empty = 1.55 < yy < 2.75 and z in (0.8, 1.25)
+            w = rng.uniform(0.1, 0.18)
+            if not empty:
+                g = goods[rng.randrange(len(goods))]
+                if rng.random() < 0.5:
+                    capsule((1.72, yy, z + 0.03), (1.72, yy, z + 0.2), w * 0.45, mat(g))
+                else:
+                    rbox((1.72, yy, z + 0.13), (0.24, w, 0.22), mat(g), bev=0.01)
+            yy += w + 0.03
+    rbox((1.7, 2.1, 0.84), (0.2, 0.15, 0.01), mat(WHITE), bev=0.002, rot=(0, 0, 0.4))  # one scrap of paper, nothing else
+    # back wall: a doorway with a noren curtain, a paper lantern
+    rbox((-0.6, 4.08, 1.0), (1.2, 0.05, 2.0), mat((0.2, 0.15, 0.12)))
+    for kk in range(3):
+        rbox((-1.0 + kk * 0.4, 4.0, 1.7), (0.37, 0.02, 0.6), mat((0.12, 0.2, 0.45)), bev=0.005)
+    capsule((0.8, 3.6, 2.6), (0.8, 3.6, 3.2), 0.006, mat(BLACK))
+    sph((0.8, 3.6, 2.45), 0.18, mat((0.95, 0.3, 0.15), emit=1.5), scale=(1, 1, 1.25))
+    rbox((-1.6, 2.6, 0.45), (0.9, 0.5, 0.9), wood, bev=0.03)  # a low counter with a scale
+    cone((-1.7, 2.6, 1.0), 0.12, 0.12, 0.08, mat((0.85, 0.85, 0.82)), bev=0.01)
+    dad, mum, son = family((0.4, 2.05), (1.75, 1.0, 1.4))
+    area((-1.5, 0.0, 2.8), (0.6, 2.2, 1.2), 3.0, 260, (1, 0.88, 0.7))
+    area((1.0, 1.5, 3.0), (1.0, 2.2, 0.5), 1.5, 90, (1, 0.92, 0.8))
+    area((0.5, -1.0, 1.6), (0.6, 2.2, 1.3), 2.0, 40, (0.85, 0.9, 1.0))
+    camera((1.3, -0.2, 1.5), (0.75, 2.3, 1.3), 30, focus=2.4, fstop=2.8)
+    return {"dad": dad, "mum": mum, "son": son}
+
+
+def family_shop():
+    """Outside the shop by day: the foreign family, smiling, with a bucket of fried chicken."""
+    world((0.6, 0.7, 0.85), 0.8)
+    street(night=False)
+    YF = 2.85
+    shop(0.0, YF, night=False)
+    rbox((-4.3, YF + 0.9, 2.0), (4.0, 2.0, 4.0), mat((0.72, 0.7, 0.66)))
+    rbox((4.5, YF + 0.9, 1.6), (4.4, 2.0, 3.2), mat((0.5, 0.33, 0.2)))
+    cam = (0.75, -1.3, 1.35)
+    dad, mum, son = family((0.3, 1.3), cam, bucket_too=True, moods=("smile", "open"))
+    area((-5.0, -4.0, 6.0), (0, 2, 0), 5.0, 700, (1.0, 0.92, 0.8))
+    area((3.0, -3.0, 3.0), (0, 2, 1), 4.0, 200, (0.75, 0.82, 1.0))
+    camera(cam, (0.65, 1.5, 1.3), 34, focus=2.7, fstop=2.8)
+    return {"dad": dad, "mum": mum, "son": son}
+
+
+# ---------------------------------------------------------------- animation
+FPS = args.fps
+
+
+def fr(t):
+    return 1 + round(t * FPS)
+
+
+def ss(t, a, b):
+    u = min(1.0, max(0.0, (t - a) / (b - a)))
+    return u * u * (3 - 2 * u)
+
+
+def Q(*pairs):
+    q = Quaternion()
+    for axis, ang in pairs:
+        q = q @ Quaternion(Vector(axis), ang)
+    return q
+
+
+def move(keys, focus=None):
+    """Camera keys: (t, pos, look, lens[, focus point]). Bezier between keys, so every move eases in and out."""
+    cam = scene.camera
+    cam.rotation_mode = "QUATERNION"
+    prev = None
+    for k in keys:
+        t, pos, look, lens = k[:4]
+        foc = k[4] if len(k) > 4 else focus
+        q = (Vector(look) - Vector(pos)).to_track_quat("-Z", "Y")
+        if prev is not None and prev.dot(q) < 0:
+            q.negate()
+        prev = q
+        cam.location, cam.rotation_quaternion, cam.data.lens = pos, q, lens
+        cam.keyframe_insert("location", frame=fr(t))
+        cam.keyframe_insert("rotation_quaternion", frame=fr(t))
+        cam.data.keyframe_insert("lens", frame=fr(t))
+        if foc is not None and cam.data.dof.use_dof:
+            cam.data.dof.focus_distance = (Vector(foc) - Vector(pos)).length
+            cam.data.dof.keyframe_insert("focus_distance", frame=fr(t))
+
+
+def anim(e, t0, t1, rotf=None, locf=None, scalef=None):
+    """Key e every frame from t0 to t1: rotf(t) a Quaternion, locf(t) an offset from where it was built."""
+    base = e.location.copy()
+    for f in range(fr(t0), fr(t1) + 1):
+        t = (f - 1) / FPS
+        if rotf:
+            e.rotation_quaternion = rotf(t)
+            e.keyframe_insert("rotation_quaternion", frame=f)
+        if locf:
+            e.location = base + locf(t)
+            e.keyframe_insert("location", frame=f)
+        if scalef:
+            v = scalef(t)
+            e.scale = (v, v, v)
+            e.keyframe_insert("scale", frame=f)
+    e.location = base
+
+
+def idle(people, T, amp=0.07):
+    """People breathe and glance about a little, each at their own pace."""
+    for i, p in enumerate(people):
+        ph, hz = i * 1.7, 0.25 + 0.05 * (i % 3)
+        anim(p["headg"], 0, T, rotf=lambda t, ph=ph, hz=hz, p=p: Q((UP, amp * math.sin(math.tau * hz * t + ph)),
+                                                                      (p["side"], 0.03 * math.sin(math.tau * hz * 0.7 * t + ph))))
+
+
+def cheer(kids, T, amp=0.35, hz=1.6, bounce=0.03):
+    for i, k in enumerate(kids):
+        ph = i * 1.3
+        for sg, arm in k["arms"].items():
+            if k["pose"] == "clap":
+                anim(arm, 0, T, rotf=lambda t, sg=sg, ph=ph: Q((UP, sg * 0.25 * (1 + math.sin(math.tau * hz * 1.5 * t + ph)) / 2)))
+            else:
+                anim(arm, 0, T, rotf=lambda t, sg=sg, ph=ph, f=k["f"]: Q((f, sg * amp * math.sin(math.tau * hz * t + ph))))
+        if not k["seated"]:
+            anim(k["root"], 0, T, locf=lambda t, ph=ph: UP * bounce * abs(math.sin(math.pi * hz * t + ph)))
+
+
+def walk(p, t0, t1, a, b, T, hz=1.8):
+    """Slide a figure from a to b with a walking bob (clay figures waddle; the legs stay put)."""
+    a, b = Vector(a), Vector(b)
+
+    def on(t):
+        return 1.0 if t0 <= t <= t1 else 0.0
+    anim(p["root"], 0, T, locf=lambda t: a + (b - a) * min(1.0, max(0.0, (t - t0) / (t1 - t0)))
+         + UP * 0.03 * abs(math.sin(math.pi * hz * t)) * on(t),
+         rotf=lambda t: Q((p["f"], 0.04 * math.sin(math.pi * hz * t) * on(t))))
+
+
+# ---------------------------------------------------------------- the shots, cut on the sentence starts
+TAIL = 0.6  # seconds rendered past each cut, for the dissolves
+
+
+def shot1():  # "In Japan, Christmas dinner ... booked weeks ahead": along the queue to a striped bucket
+    T = 6.34
+    scene_d()
+    idle(PEOPLE, T + TAIL)
+    cheer([k for k in KIDS if k["pose"] == "cheer"], T + TAIL, amp=0.3)
+    move([(0, (-2.4, -0.3, 1.05), (-2.6, 2.1, 1.35), 32, (-2.6, 2.0, 1.4)),
+          (3.2, (-0.2, -0.5, 1.0), (-0.6, 2.0, 1.35), 32, (-0.4, 2.0, 1.4)),
+          (T + TAIL, (1.95, -0.4, 1.15), (1.5, 0.68, 1.12), 40, (1.52, 0.65, 0.95))])
+    return T
+
+
+def shot2():  # "And the man who helped start it ... still regrets": slow push to his uneasy face
+    T = 5.92
+    c = scene_c()
+    m, r = c["mgr"], c["rep"]
+    anim(m["headg"], 0, T + TAIL, rotf=lambda t: Q((UP, -0.12 * ss(t, 1.0, 2.5) + 0.1 * ss(t, 3.5, 5.0)),
+                                                   (m["side"], -0.05 * ss(t, 2.0, 3.5))))
+    idle([r], T + TAIL, amp=0.04)
+    head = m["head"]
+    move([(0, (-0.9, -1.0, 1.25), (0.15, 2.7, 1.2), 34, head),
+          (T + TAIL, (-0.05, 0.95, 1.42), (0.33, 2.92, 1.42), 55, head)])
+    return T
+
+
+def street_walkers(T, ys=(1.05, 1.55, 1.85), speed=0.55, t0=0.0):
+    """One man with an umbrella walking right; a couple walking left, talking to each other."""
+    w1 = adult((-3.2, ys[0], 0.11), (10, ys[0], 1.3), (0.12, 0.16, 0.32), bottom=(0.15, 0.15, 0.18), hair_col=HAIRS[2],
+               pose="walk", walk=True, mood="neutral", coat=True)
+    b0 = snap()
+    hnd = w1["hands"][1]
+    torus(hnd, 0.035, 0.01, mat((0.3, 0.15, 0.08)), normal=w1["side"])
+    cone(hnd - UP * 0.42, 0.05, 0.012, 0.72, mat((0.1, 0.1, 0.14)), direction=-UP, bev=0.01)
+    grab(b0, w1["root"])
+    w2 = adult((3.4, ys[1], 0.11), (-10, ys[1], 1.3), (0.38, 0.28, 0.2), skin=SKINS[2], hair="bob", hair_col=HAIRS[1],
+               pose="walk", walk=True, mood="smile", coat=True, scarf=(0.6, 0.15, 0.2))
+    w3 = adult((3.75, ys[2], 0.11), (-10, ys[2], 1.3), (0.24, 0.3, 0.24), skin=SKINS[1], hair_col=HAIRS[0],
+               pose="pockets", walk=True, mood="smile", coat=True)
+    dist = speed * (T + TAIL)
+    walk(w1, t0, T + TAIL, (0, 0, 0), (dist, 0, 0), T + TAIL)
+    walk(w2, t0, T + TAIL, (0, 0, 0), (-dist, 0, 0), T + TAIL, hz=1.6)
+    walk(w3, t0, T + TAIL, (0, 0, 0), (-dist, 0, 0), T + TAIL, hz=1.6)
+    anim(w2["headg"], 0, T + TAIL, rotf=lambda t: Q((UP, -0.6 + 0.08 * math.sin(2 * t))))  # turned to her partner
+    anim(w3["headg"], 0, T + TAIL, rotf=lambda t: Q((UP, 0.55 + 0.08 * math.sin(2.3 * t))))
+    return w1, w2, w3
+
+
+def shot3():  # "It's 1970. Takeshi Okawara is running ... first shop, in Nagoya": down from the wires to the window
+    T = 7.6
+    a = scene_a(walkers=False)
+    street_walkers(T)
+    m = a["mgr"]
+    anim(m["headg"], 0, T + TAIL, rotf=lambda t: Q((UP, 0.05 * math.sin(0.6 * t))))
+    move([(0, (0.6, -2.8, 3.4), (-0.1, 2.8, 2.6), 26, (0, 2.8, 2.6)),
+          (T + TAIL, (-0.2, -0.1, 1.0), (-0.45, 3.95, 1.6), 32, (-0.65, 4.05, 1.42))])
+    return T
+
+
+def shot4():  # "And almost nobody is buying": people walk past; in to the glum manager
+    T = 2.32
+    a = scene_a(walkers=False)
+    w1 = adult((-1.6, 2.2, 0.11), (10, 2.2, 1.3), (0.5, 0.15, 0.12), bottom=(0.2, 0.2, 0.24), skin=SKINS[0],
+               hair_col=HAIRS[0], pose="walk", walk=True, mood="neutral", coat=True, scarf=(0.9, 0.8, 0.6))
+    w2 = adult((1.4, 2.5, 0.11), (-10, 2.5, 1.3), (0.15, 0.3, 0.25), skin=SKINS[1], hair="bun", hair_col=HAIRS[2],
+               pose="bag", walk=True, mood="neutral", coat=True)
+    walk(w1, 0, T + TAIL, (0, 0, 0), (3.0, 0, 0), T + TAIL)
+    walk(w2, 0, T + TAIL, (0, 0, 0), (-3.6, 0, 0), T + TAIL)
+    m = a["mgr"]
+    anim(m["headg"], 0, T + TAIL, rotf=lambda t: Q((m["side"], -0.1 * ss(t, 0.5, 2.2))))  # a slow sigh
+    move([(0, (-0.35, 0.25, 1.15), (-0.55, 4.0, 1.5), 34, (-0.65, 4.05, 1.42)),
+          (T + TAIL, (-0.6, 1.15, 1.4), (-0.65, 4.05, 1.42), 55, (-0.65, 4.05, 1.42))])
+    return T
+
+
+def shot5():  # "Then, as Okawara tells it, a nun asks him ...": at the shop door
+    T = 6.16
+    a = scene_a(manager=False, walkers=False)
+    YF = a["YF"]
+    nun = adult((0.75, YF - 0.6, 0.11), (1.6, YF - 0.9, 1.4), (0.07, 0.07, 0.09), bottom=(0.07, 0.07, 0.09),
+                skin=SKINS[0], hair="bald", pose="talk", mood="smile", hat="habit")
+    mgr = adult((1.55, YF - 0.45, 0.11), (0.7, YF - 0.85, 1.4), WHITE, hair="side", pose="stand", mood="smile",
+                hat="cap", specs=True, apron=RED)
+    anim(nun["arms"][1], 0, T + TAIL, rotf=lambda t: Q((nun["side"], 0.15 * math.sin(2.2 * t)), (UP, 0.1 * math.sin(1.4 * t))))
+    anim(nun["headg"], 0, T + TAIL, rotf=lambda t: Q((nun["side"], 0.05 * math.sin(2.6 * t)), (UP, 0.06 * math.sin(0.9 * t))))
+    anim(mgr["headg"], 0, T + TAIL, rotf=lambda t: Q((mgr["side"], -0.07 * abs(math.sin(2.4 * t)) * ss(t, 2.0, 2.6))))
+    area((1.1, YF + 0.4, 2.0), (1.1, YF - 0.6, 1.4), 1.2, 45, (1, 0.85, 0.65))  # warm spill from the doorway
+    area((1.1, 0.0, 1.6), (1.1, YF - 0.6, 1.45), 1.5, 25, (1, 0.9, 0.8))
+    mid = (1.15, YF - 0.55, 1.45)
+    move([(0, (0.95, 0.35, 1.45), mid, 32, mid), (T + TAIL, (1.35, 0.95, 1.45), mid, 38, mid)])
+    return T
+
+
+def santa_dance(T, big=False):
+    b = scene_b()
+    s = b["santa"]
+    hz = 1.4
+    anim(s["root"], 0, T + TAIL,
+         locf=lambda t: Vector((0.18 * math.sin(math.tau * 0.35 * t), 0, 0.06 * abs(math.sin(math.pi * hz * t)))),
+         rotf=lambda t: Q((UP, 0.3 * math.sin(math.tau * 0.35 * t)), (s["f"], 0.09 * math.sin(math.pi * hz * t))))
+    anim(s["headg"], 0, T + TAIL, rotf=lambda t: Q((s["f"], -0.08 * math.sin(math.pi * hz * t + 0.5))))
+    cheer(KIDS, T + TAIL, amp=0.45 if big else 0.3, hz=1.8 if big else 1.5, bounce=0.05 if big else 0.025)
+    return b
+
+
+def shot6():  # "So he dresses up as Santa, and dances ...": Santa bounces with the bucket; push in
+    T = 5.36 + 0.6  # longer: the end split reuses it
+    santa_dance(T)
+    move([(0, (0.25, -0.9, 0.95), (0.28, 2.25, 0.95), 44, (0.3, 2.25, 1.0)),
+          (T + TAIL, (0.3, 0.05, 1.05), (0.3, 2.25, 1.05), 44, (0.3, 2.25, 1.05))])
+    return T
+
+
+def shot7():  # "The party is a hit": high and wide, the whole room cheering
+    T = 2.08
+    santa_dance(T, big=True)
+    move([(0, (1.5, -0.4, 1.75), (0.25, 2.2, 0.85), 26, (0.3, 2.25, 1.0)),
+          (T + TAIL, (1.2, -0.75, 1.85), (0.25, 2.2, 0.85), 24, (0.3, 2.25, 1.0))])
+    return T
+
+
+def shot8():  # "... Japan's answer to the American Christmas turkey": the turkey slides away, the bucket comes forward
+    T = 4.68
+    c = counter_set()
+    YF = c["YF"]
+    anim(c["turkey"], 0, T + TAIL, locf=lambda t: Vector((-1.6 * ss(t, 1.2, 2.8), -0.05 * ss(t, 1.2, 2.8), 0)),
+         rotf=lambda t: Q((UP, 0.4 * ss(t, 1.2, 2.8))))
+    anim(c["bucket"], 0, T + TAIL, locf=lambda t: Vector((-0.33 * ss(t, 2.0, 3.6), 0.16 * ss(t, 2.0, 3.6), 0)),
+         scalef=lambda t: 1 + 0.3 * ss(t, 2.0, 3.6) + 0.04 * math.sin(math.tau * 2 * t) * ss(t, 3.6, 3.8))
+    move([(0, (-0.45, YF + 1.7, 1.26), (-0.45, YF + 0.4, 1.16), 30, (-0.45, YF + 0.8, 1.1)),
+          (T + TAIL, (-0.45, YF + 1.55, 1.25), (-0.45, YF + 0.5, 1.17), 36, (-0.45, YF + 0.95, 1.15))])
+    return T
+
+
+def shot9():  # "Word spreads ... asks him a question. Is fried chicken really ...?": the reporter leans in
+    T = 8.76
+    c = scene_c()
+    m, r = c["mgr"], c["rep"]
+    q = 45.04 - 40.46
+    anim(r["root"], 0, T + TAIL, rotf=lambda t: Q((r["side"], -0.1 * ss(t, q - 0.3, q + 0.6))))
+    anim(r["arms"][1], 0, T + TAIL, rotf=lambda t: Q((r["side"], 0.12 * ss(t, q - 0.3, q + 0.6))))
+    anim(r["headg"], 0, T + TAIL, rotf=lambda t: Q((r["side"], 0.04 * math.sin(2.5 * t))))
+    anim(m["headg"], 0, T + TAIL, rotf=lambda t: Q((m["side"], 0.08 * ss(t, q, q + 0.8)), (UP, 0.05 * math.sin(0.8 * t))))
+    move([(0, (-1.75, 0.3, 1.45), (-0.25, 2.95, 1.3), 30, (-0.3, 2.95, 1.35)),
+          (T + TAIL, (-1.35, 0.95, 1.4), (-0.2, 2.95, 1.35), 34, (-0.3, 2.95, 1.35))])
+    return T
+
+
+def shot10():  # "He knows the real answer is turkey. But he says yes.": eyes dart, a turkey in his head, a nod
+    T = 4.8
+    c = scene_c()
+    m = c["mgr"]
+    yes = 53.29 - 49.22
+    anim(m["headg"], 0, T + TAIL, rotf=lambda t: Q(
+        (UP, 0.22 * (ss(t, 0.2, 0.45) - 2 * ss(t, 0.7, 1.0) + ss(t, 1.3, 1.6))),
+        (m["side"], -0.22 * (ss(t, yes - 0.35, yes - 0.1) - ss(t, yes + 0.1, yes + 0.35))
+         - 0.12 * (ss(t, yes + 0.4, yes + 0.6) - ss(t, yes + 0.7, yes + 0.9)))))
+    head = m["head"]
+    bb = bubble(head + Vector((-0.3, -0.05, 0.45)), (-0.05, 1.3, 1.5), k=0.9)
+    anim(bb, 0, T + TAIL, scalef=lambda t: max(0.001, ss(t, 0.6, 1.1) - ss(t, 2.7, 3.1)))
+    move([(0, (0.0, 1.35, 1.5), (0.22, 2.95, 1.55), 48, head), (T + TAIL, (0.05, 1.5, 1.5), (0.24, 2.95, 1.53), 54, head)])
+    return T
+
+
+def shot11():  # "Years later, he put it simply. It was a lie.": close up, a small guilty smile
+    T = 4.56
+    c = cu_set()
+    m = c["mgr"]
+    lie = 57.45 - 54.02
+    anim(m["headg"], 0, T + TAIL, rotf=lambda t: Q((m["side"], -0.1 * ss(t, lie - 0.4, lie + 0.4)), (UP, 0.04 * math.sin(0.7 * t))))
+    head = m["head"]
+    move([(0, (0.1, 1.5, 1.47), (0.15, 2.95, 1.43), 58, head), (T + TAIL, (0.12, 1.85, 1.45), (0.15, 2.95, 1.42), 66, head)])
+    return T
+
+
+def shot12():  # "In December 1974 ... first Christmas campaign. And the idea sticks.": the shop dressed up; a queue forms
+    T = 8.72
+    a = scene_a(walkers=False, festive=True, mood="smile", pose="stand")
+    coats = [(0.12, 0.16, 0.32), (0.55, 0.3, 0.12), (0.3, 0.35, 0.2), (0.6, 0.12, 0.1), (0.25, 0.25, 0.28), (0.45, 0.4, 0.3)]
+    for i in range(6):
+        spot = Vector((1.45 + i * 0.6, 1.6 + 0.08 * math.sin(i * 2.1), 0.11))
+        start = spot + Vector((4.5 + i * 0.9, 0, 0))
+        p = adult(tuple(start), (spot.x - 5, spot.y + 0.4, 1.4), coats[i], bottom=(0.18, 0.18, 0.2), skin=SKINS[i % 4],
+                  hair=["short", "bob", "side", "bun"][i % 4], hair_col=HAIRS[i % 4], pose="pockets" if i % 2 else "stand",
+                  walk=True, mood="smile", coat=True, scarf=SEVENTIES[(i * 3) % 8] if i % 2 == 0 else None)
+        t0 = 0.4 + i * 0.9
+        walk(p, t0, t0 + 2.6 + i * 0.25, (0, 0, 0), tuple(spot - start), T + TAIL)
+    m = a["mgr"]
+    anim(m["headg"], 0, T + TAIL, rotf=lambda t: Q((UP, -0.15 * ss(t, 2, 4)), (m["side"], 0.03 * math.sin(t))))
+    move([(0, (-0.8, 0.2, 1.55), (1.0, 2.4, 1.7), 26, (1.2, 2.2, 1.5)),
+          (T + TAIL, (0.6, 0.2, 1.6), (2.6, 1.8, 1.4), 26, (2.4, 1.7, 1.4))])
+    return T
+
+
+def shot13():  # "In 2023 ... seven billion yen in just three days": crane up to show how long the queue is
+    T = 7.68
+    scene_d(long=True)
+    idle(PEOPLE, T + TAIL)
+    cheer([k for k in KIDS if k["pose"] == "cheer"], T + TAIL, amp=0.3)
+    move([(0, (1.6, -0.7, 0.95), (-0.6, 2.1, 1.4), 30, (-0.6, 2.1, 1.4)),
+          (T + TAIL, (1.8, -3.2, 4.2), (-3.5, 2.2, 0.8), 24, (-3.0, 2.0, 0.8))])
+    return T
+
+
+def shot14():  # "But KFC Japan tells the story another way too. In that version, foreigners ... couldn't find a turkey"
+    T = 7.52
+    g = grocery_set()
+    dad, mum, son = g["dad"], g["mum"], g["son"]
+    shrug = 81.31 - 74.98
+    for sg, arm in dad["arms"].items():
+        anim(arm, 0, T + TAIL, rotf=lambda t, sg=sg: Q((dad["f"], sg * 0.45 * (ss(t, shrug, shrug + 0.4) - ss(t, shrug + 1.0, shrug + 1.4)))))
+    anim(dad["headg"], 0, T + TAIL, rotf=lambda t: Q((UP, 0.25 * ss(t, 0.5, 1.5) - 0.55 * ss(t, 3.5, 4.3))))
+    anim(mum["headg"], 0, T + TAIL, rotf=lambda t: Q((UP, 0.2 * ss(t, 1.0, 2.0) + 0.4 * ss(t, 4.0, 4.8))))
+    anim(son["headg"], 0, T + TAIL, rotf=lambda t: Q((UP, 0.3 * math.sin(0.9 * t))))
+    move([(0, (1.3, -0.4, 1.5), (0.75, 2.3, 1.3), 30, (0.6, 2.1, 1.35)),
+          (T + TAIL, (1.25, 0.15, 1.5), (0.75, 2.3, 1.3), 33, (0.6, 2.1, 1.35))])
+    return T
+
+
+def shot15():  # "... so they bought its fried chicken instead." (and held, for the closing split)
+    T = 2.8 + 10.2  # held: the closing split plays it on to the end card
+    f = family_shop()
+    dad, mum, son = f["dad"], f["mum"], f["son"]
+    cheer([son], T + TAIL, amp=0.35, hz=1.6, bounce=0.04)
+    anim(dad["root"], 0, T + TAIL, locf=lambda t: UP * 0.015 * abs(math.sin(1.8 * t)))
+    idle([mum], T + TAIL, amp=0.08)
+    move([(0, (0.75, -1.3, 1.35), (0.65, 1.5, 1.3), 34, (0.6, 1.3, 1.3)),
+          (T + TAIL, (0.72, -0.5, 1.35), (0.65, 1.5, 1.28), 36, (0.6, 1.3, 1.3))])
+    return T
+
+
+def shot16():  # the closing split's other half: Santa dancing with the bucket, framed for a half-height crop
+    T = 10.2
+    santa_dance(T)
+    move([(0, (0.3, 0.55, 1.12), (0.3, 2.25, 1.12), 40, (0.3, 2.25, 1.1)),
+          (T + TAIL, (0.3, 0.75, 1.12), (0.3, 2.25, 1.12), 40, (0.3, 2.25, 1.1))])
+    return T
+
+
+SHOTS = {16: shot16, 1: shot1, 2: shot2, 3: shot3, 4: shot4, 5: shot5, 6: shot6, 7: shot7, 8: shot8, 9: shot9, 10: shot10,
+         11: shot11, 12: shot12, 13: shot13, 14: shot14, 15: shot15}
 
 setup_render()
-{"A": scene_a, "B": scene_b, "C": scene_c, "D": scene_d}[args.scene]()
-scene.render.filepath = args.out
-bpy.ops.render.render(write_still=True)
-print("WROTE", args.out)
+if args.shot:
+    T = SHOTS[args.shot]()
+    scene.render.fps = FPS
+    scene.frame_start, scene.frame_end = 1, fr(T + TAIL)
+    scene.render.use_persistent_data = True
+    if args.only:
+        for f in args.only:
+            scene.frame_set(f)
+            scene.render.filepath = f"{args.out}/check-{f:04d}.jpg"
+            bpy.ops.render.render(write_still=True)
+    else:
+        scene.render.filepath = f"{args.out}/"
+        bpy.ops.render.render(animation=True)
+    print("SHOT", args.shot, "frames", scene.frame_end)
+else:
+    {"A": scene_a, "B": scene_b, "C": scene_c, "D": scene_d}[args.scene]()
+    scene.render.filepath = args.out
+    bpy.ops.render.render(write_still=True)
+    print("WROTE", args.out)

@@ -659,5 +659,17 @@
     "licence": "public-domain",
     "ship": true,
     "note": "Solar storm + Vikings short: a modern flare stands in for the Sun (no film of 1859 exists); stated in SOURCES and captions."
+  },
+  "public/3d/kfc-s*.mp4": {
+    "source": "Own work: the KFC Christmas short's clay-animation shots, rendered with Blender 5.3 (EEVEE, Metal GPU) by tools/blender/kfc_style.py (`--shot 1` to `--shot 16`). Every shape is a procedural primitive (spheres, capsules, rounded boxes) with procedural clay materials; no downloaded models, textures or scans.",
+    "licence": "own-work",
+    "ship": true,
+    "note": "Blender is GPL; the licence covers the program, not the images it renders (blender.org/about/license). The figures are generic stylised clay people, not the likeness of any real person (GUARDRAILS C4); the only text in any shot is the plain FRIED CHICKEN shop sign. No brand marks. 30 fps, 1080x1920, each clip runs 0.6 s past its cut."
+  },
+  "public/music/christmas.mp3": {
+    "source": "\"Jingle Bells\" (James Lord Pierpont, 1857; the tune is public domain), arranged and synthesised by tools/christmas_bed.py (music box, pad, plucked bass, sleigh bells from numpy; no samples or recordings), levelled to -26 LUFS by tools/music.sh (`npm run music`)",
+    "licence": "own-work",
+    "ship": true,
+    "note": "Bed for the Christmas shorts. The 1857 composition is out of copyright; the arrangement and every sound are made by the script, so there is no recording to license."
   }
 }

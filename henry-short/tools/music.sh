@@ -31,3 +31,9 @@ bed cells   "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6c/Kimi
 # The long shorts run 90-100 s, so their beds are taken at 110 s and never loop.
 bed gravity-turn "https://opengameart.org/sites/default/files/gravity_turn_action_1.mp3" "" 0 110
 bed discovery    "https://opengameart.org/sites/default/files/discovery.mp3" "" 0 110
+
+# The Christmas bed is synthesised, not downloaded: "Jingle Bells" (1857, public domain), arranged by
+# tools/christmas_bed.py and levelled like the others.
+.venv/bin/python -I tools/christmas_bed.py "$tmp/christmas.wav"
+ffmpeg -v error -y -i "$tmp/christmas.wav" -af "loudnorm=I=-26:TP=-3:LRA=11" -ar 44100 -ac 2 \
+  -map_metadata -1 -fflags +bitexact -flags:a +bitexact -c:a libmp3lame -b:a 128k "public/music/christmas.mp3"

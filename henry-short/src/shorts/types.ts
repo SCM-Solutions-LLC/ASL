@@ -45,7 +45,10 @@ export type Short = {
     | "sun"
     | "cells"
     | "gravity-turn"
-    | "discovery";
+    | "discovery"
+    | "christmas";
+  /** Bed level under the read, as a gain on the levelled bed (default 0.18; Maya v13 used 0.25). */
+  musicUnderVoice?: number;
   camera?: { zoom?: (f: number) => number; shake?: (f: number) => number };
   /** Dark gradient behind burned-in captions, when there are any. On with them by default. */
   scrim?: boolean;
