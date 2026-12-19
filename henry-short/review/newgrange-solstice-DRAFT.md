@@ -6,7 +6,7 @@ Status: **draft, not approved, nothing uploaded.** Made 18-19 Dec 2026 (ET) by t
 - Script: `script/newgrange-solstice.txt` (full SOURCES block). Short: `src/shorts/newgrange-solstice/index.tsx` + `three.tsx`, composition `newgrange-solstice-Tomb` (9:16).
 - Hook (all within about 10 s, holds back how): "On the winter solstice of 1967, an archaeologist went into a five-thousand-year-old tomb in Ireland to test an old idea: that the sun shines inside."
 - Ending (last spoken line): "Why do you think people five thousand years ago built a tomb that lets the sun in only around the shortest days of the year?" Then the unvoiced Follow end card.
-- Length: LENGTH_TBD. Voice: Qwen3-TTS 1.7B Base clone of the channel narrator (`public/vo/voice/huhnestly-narrator.wav`), `--tempo 1.0`. No time-stretch.
+- Length: 134 s (130.6 s of narration, then the end card). Voice: Qwen3-TTS 1.7B Base clone of the channel narrator (`public/vo/voice/huhnestly-narrator.wav`), `--tempo 1.0`. No time-stretch.
 - Visuals: one 3D model of the tomb (built from the published dimensions in the sources: 19 m passage rising about 2 m, cruciform chamber, corbelled roof, roof-box over the door, quartz front), seen from outside, cut open along the passage, and from inside the chamber. Flat diagrams for the 3400-2400 BC timeline, the sunrise moving south, and the 12-of-37 mornings grid. Yellow tags only; no headline boxes, no white text labels, no burned-in captions, no on-screen credits.
 - All 3D, no photos: Wikimedia downloads are rate-limited from the cloud (429/403), and photography is not allowed inside the chamber anyway.
 
