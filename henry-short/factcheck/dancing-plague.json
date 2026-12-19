@@ -1,0 +1,239 @@
+{
+ "script": "script/dancing-plague.txt",
+ "sha256": "c0564db645752c1d81d56723a6ae4a04540cb78c9f2aa645fb00a62c353842dc",
+ "checked": "2026-12-05",
+ "claims": [
+  {
+   "n": 1,
+   "claim": "A dancing plague hit a city.",
+   "where": "on-screen: slide 1 headline",
+   "verdict": "confirmed",
+   "source_checked": "Pennant-Rea, 'The Dancing Plague of 1518', Public Domain Review 2018 (kit_src/dancing-plague-sources/pdr-pennant-rea-2018.md); Wikipedia 'Dancing plague of 1518', read 2026-12-05 (kit_src/dancing-plague-sources/wikipedia-2026-12-05.md); Clementz, review of Waller, Revue d'Alsace 142 (2016) 451-453, doi:10.4000/alsace.2457 (journals.openedition.org/alsace/2457, read 2026-12-05)",
+   "note": "Common name of the event (PDR, WP). Clementz confirms from contemporary sources (Brant's Annales, Gebwiller's chronicle, the city council's reply to the bishop) an outbreak of dancing in Strasbourg in July 1518."
+  },
+  {
+   "n": 2,
+   "claim": "Doctors' cure: more dancing.",
+   "where": "on-screen: slide 1 headline",
+   "verdict": "confirmed",
+   "source_checked": "Pennant-Rea, 'The Dancing Plague of 1518', Public Domain Review 2018 (kit_src/dancing-plague-sources/pdr-pennant-rea-2018.md); Wikipedia 'Dancing plague of 1518', read 2026-12-05 (kit_src/dancing-plague-sources/wikipedia-2026-12-05.md); Britannica, 'Dancing plague of 1518' (Bauer, updated 2026-11-24, read 2026-12-05)",
+   "note": "PDR: physicians recommended 'They must dance themselves free of it'; WP: physicians 'prescribed the afflicted to dance themselves free of it'. Britannica credits 'civic and religious leaders' and Clementz says Waller made up a physicians' guild, but doctors did call it a natural disease, and the dancing cure is consistently tied to their advice. Holds."
+  },
+  {
+   "n": 3,
+   "claim": "It really happened, and nobody is sure why.",
+   "where": "on-screen: slide 1 body",
+   "verdict": "confirmed",
+   "source_checked": "Wikipedia 'Dancing plague of 1518', read 2026-12-05 (kit_src/dancing-plague-sources/wikipedia-2026-12-05.md); Clementz, review of Waller, Revue d'Alsace 142 (2016) 451-453, doi:10.4000/alsace.2457 (journals.openedition.org/alsace/2457, read 2026-12-05); History.com, Andrews, 'What Was the Dancing Plague of 1518?' (updated 2025-05-27, read 2026-12-05)",
+   "note": "WP: historic documents 'are clear that the victims danced; it is not known why'. Clementz lists three contemporary sources. History.com: historians 'still aren't sure'."
+  },
+  {
+   "n": 4,
+   "claim": "Slide 1 picture is the Molenbeek dancers; credit 'Dancers at Molenbeek, 1564 (a later outbreak) · Hondius after Bruegel, 1642 · CC0'",
+   "where": "on-screen: slide 1 photo and small print",
+   "verdict": "confirmed",
+   "source_checked": "kit_src/dancing-plague-photos/LICENCES.md + public/SOURCES.json (shipped SHA-1s match); Pennant-Rea, 'The Dancing Plague of 1518', Public Domain Review 2018 (kit_src/dancing-plague-sources/pdr-pennant-rea-2018.md)",
+   "note": "Commons RP-P-1904-526, Hendrick Hondius I after Pieter Bruegel the Elder, 1642, Rijksmuseum CC0. The credit marks it as a different, later event. Minor note: the 1564 Bruegel scene is a St John's Day pilgrimage of epileptic women to Molenbeek. PDR calls it 'a dance epidemic occurring in Molenbeek that year', so 'outbreak' is defensible. 'a later dancing pilgrimage' would be more exact. Not misleading."
+  },
+  {
+   "n": 5,
+   "claim": "It started with one woman.",
+   "where": "on-screen: slide 2 headline",
+   "verdict": "confirmed",
+   "source_checked": "Clementz, review of Waller, Revue d'Alsace 142 (2016) 451-453, doi:10.4000/alsace.2457 (journals.openedition.org/alsace/2457, read 2026-12-05); Pennant-Rea, 'The Dancing Plague of 1518', Public Domain Review 2018 (kit_src/dancing-plague-sources/pdr-pennant-rea-2018.md); Wikipedia 'Dancing plague of 1518', read 2026-12-05 (kit_src/dancing-plague-sources/wikipedia-2026-12-05.md)",
+   "note": "Clementz: all three contemporary sources mention a woman (unnamed) who began dancing and was imitated. PDR: 'various chronicles agree, it all started with one woman'."
+  },
+  {
+   "n": 6,
+   "claim": "Strasbourg, July 1518.",
+   "where": "on-screen: slide 2 body",
+   "verdict": "confirmed",
+   "source_checked": "Clementz, review of Waller, Revue d'Alsace 142 (2016) 451-453, doi:10.4000/alsace.2457 (journals.openedition.org/alsace/2457, read 2026-12-05); Pennant-Rea, 'The Dancing Plague of 1518', Public Domain Review 2018 (kit_src/dancing-plague-sources/pdr-pennant-rea-2018.md); Britannica, 'Dancing plague of 1518' (Bauer, updated 2026-11-24, read 2026-12-05)",
+   "note": "Clementz: 'en juillet 1518 à Strasbourg'. PDR: 14 July."
+  },
+  {
+   "n": 7,
+   "claim": "A woman started dancing in the street outside her home.",
+   "where": "on-screen: slide 2 body",
+   "verdict": "confirmed",
+   "source_checked": "Pennant-Rea, 'The Dancing Plague of 1518', Public Domain Review 2018 (kit_src/dancing-plague-sources/pdr-pennant-rea-2018.md); Britannica, 'Dancing plague of 1518' (Bauer, updated 2026-11-24, read 2026-12-05); History.com, Andrews, 'What Was the Dancing Plague of 1518?' (updated 2025-05-27, read 2026-12-05); Clementz, review of Waller, Revue d'Alsace 142 (2016) 451-453, doi:10.4000/alsace.2457 (journals.openedition.org/alsace/2457, read 2026-12-05)",
+   "note": "Britannica and History.com: she 'stepped into the street and began dancing'. 'Outside her home' is only in PDR, which follows Waller's narrative. Clementz notes that contemporary sources give only an unnamed woman and criticises Waller's invented detail. Quibble only: 'in the street' alone would rest on more sources. Not misleading."
+  },
+  {
+   "n": 8,
+   "claim": "She kept going for days.",
+   "where": "on-screen: slide 2 body",
+   "verdict": "confirmed",
+   "source_checked": "Pennant-Rea, 'The Dancing Plague of 1518', Public Domain Review 2018 (kit_src/dancing-plague-sources/pdr-pennant-rea-2018.md); Britannica, 'Dancing plague of 1518' (Bauer, updated 2026-11-24, read 2026-12-05); History.com, Andrews, 'What Was the Dancing Plague of 1518?' (updated 2025-05-27, read 2026-12-05)",
+   "note": "PDR: 'between four and six days'; Britannica: 'She continued this way for days'; History.com: 'nearly a week'. The duration comes from the Troffea tradition (Paracelsus and later chronicles), not from the three contemporary sources Clementz lists. That is the standard account."
+  },
+  {
+   "n": 9,
+   "claim": "Slide 2 picture is Strasbourg; credit 'Strasbourg, 1572 · Braun & Hogenberg · public domain'",
+   "where": "on-screen: slide 2 photo and small print",
+   "verdict": "confirmed",
+   "source_checked": "kit_src/dancing-plague-photos/LICENCES.md + public/SOURCES.json (shipped SHA-1s match)",
+   "note": "Braun & Hogenberg 'Argentoratum' plan, 1572, BnF scan, public domain. The date makes clear it is 54 years after the event. A fair period view of the city."
+  },
+  {
+   "n": 10,
+   "claim": "Then it spread.",
+   "where": "on-screen: slide 3 headline",
+   "verdict": "confirmed",
+   "source_checked": "Pennant-Rea, 'The Dancing Plague of 1518', Public Domain Review 2018 (kit_src/dancing-plague-sources/pdr-pennant-rea-2018.md); Clementz, review of Waller, Revue d'Alsace 142 (2016) 451-453, doi:10.4000/alsace.2457 (journals.openedition.org/alsace/2457, read 2026-12-05)",
+   "note": "Contemporary sources: the woman was imitated by about fifty people (Clementz). PDR: more than thirty within days."
+  },
+  {
+   "n": 11,
+   "claim": "Within days, more than 30 people had joined her.",
+   "where": "on-screen: slide 3 body",
+   "verdict": "confirmed",
+   "source_checked": "Pennant-Rea, 'The Dancing Plague of 1518', Public Domain Review 2018 (kit_src/dancing-plague-sources/pdr-pennant-rea-2018.md); Britannica, 'Dancing plague of 1518' (Bauer, updated 2026-11-24, read 2026-12-05); Clementz, review of Waller, Revue d'Alsace 142 (2016) 451-453, doi:10.4000/alsace.2457 (journals.openedition.org/alsace/2457, read 2026-12-05)",
+   "note": "PDR: 'within days more than thirty choreomaniacs were in motion'; Britannica: 'within a week more than 30 other people'. Clementz: contemporary sources say about fifty imitated her, which is consistent with 'more than 30'. Nit: PDR has her sent to Saverne after 4 to 6 days, so 'joined her' is loose but fair."
+  },
+  {
+   "n": 12,
+   "claim": "One family chronicle says it reached 400.",
+   "where": "on-screen: slide 3 body",
+   "verdict": "confirmed",
+   "source_checked": "Pennant-Rea, 'The Dancing Plague of 1518', Public Domain Review 2018 (kit_src/dancing-plague-sources/pdr-pennant-rea-2018.md); Wikipedia 'Dancing plague of 1518', read 2026-12-05 (kit_src/dancing-plague-sources/wikipedia-2026-12-05.md); Britannica, 'Dancing plague of 1518' (Bauer, updated 2026-11-24, read 2026-12-05)",
+   "note": "PDR: 'The Imlin family chronicle records that within a month the plague had seized four hundred citizens' (via Midelfort 1999, 33). The claim is attributed to the chronicle, as it should be, because WP gives 50 to 400 and Clementz says contemporary sources have about fifty."
+  },
+  {
+   "n": 13,
+   "claim": "Accounts describe feet bleeding into shoes.",
+   "where": "on-screen: slide 3 body",
+   "verdict": "confirmed",
+   "source_checked": "Pennant-Rea, 'The Dancing Plague of 1518', Public Domain Review 2018 (kit_src/dancing-plague-sources/pdr-pennant-rea-2018.md); Wikipedia 'Dancing plague of 1518', read 2026-12-05 (kit_src/dancing-plague-sources/wikipedia-2026-12-05.md); History.com, Andrews, 'What Was the Dancing Plague of 1518?' (updated 2025-05-27, read 2026-12-05); Clementz, review of Waller, Revue d'Alsace 142 (2016) 451-453, doi:10.4000/alsace.2457 (journals.openedition.org/alsace/2457, read 2026-12-05); web search 2026-12-05",
+   "note": "No period source found. In PDR the bleeding feet appear only in the author's scene-setting opening ('Blood seeps from swollen feet into leather boots and wooden clogs'), which has no footnote. WP sources it to History.com, whose current text does not say it. Clementz faults Waller for inventing the dancers' physical appearance. Viewers will read 'Accounts' as historical accounts, which overstates the evidence. Replace with 'Modern retellings add feet bleeding into shoes.' or cut the sentence (the slide works without it). RESOLVED 2026-12-05: applied the suggested fix (bleeding-feet line cut; credits say \"1564 (a later outbreak)\"; red shoes given at the shrine)."
+  },
+  {
+   "n": 14,
+   "claim": "Slide 3 picture is Molenbeek dancers; credit 'Molenbeek dancers held by helpers · Hondius after Bruegel, 1642 · CC0'",
+   "where": "on-screen: slide 3 photo and small print",
+   "verdict": "confirmed",
+   "source_checked": "kit_src/dancing-plague-photos/LICENCES.md + public/SOURCES.json (shipped SHA-1s match); Pennant-Rea, 'The Dancing Plague of 1518', Public Domain Review 2018 (kit_src/dancing-plague-sources/pdr-pennant-rea-2018.md)",
+   "note": "Licence and maker are correct (RP-P-1904-525, Rijksmuseum CC0). But it sits under a body text about Strasbourg spreading, and unlike slide 1 the credit does not say this is a different event. Most viewers will not know that Molenbeek is near Brussels, so they will take it for the Strasbourg dancers. Replace with 'Molenbeek, 1564 (a later outbreak), dancers held by helpers · Hondius after Bruegel, 1642 · CC0'. RESOLVED 2026-12-05: applied the suggested fix (bleeding-feet line cut; credits say \"1564 (a later outbreak)\"; red shoes given at the shrine)."
+  },
+  {
+   "n": 15,
+   "claim": "The cure made it worse.",
+   "where": "on-screen: slide 4 headline",
+   "verdict": "confirmed",
+   "source_checked": "Pennant-Rea, 'The Dancing Plague of 1518', Public Domain Review 2018 (kit_src/dancing-plague-sources/pdr-pennant-rea-2018.md); Britannica, 'Dancing plague of 1518' (Bauer, updated 2026-11-24, read 2026-12-05); Wikipedia 'Dancing plague of 1518', read 2026-12-05 (kit_src/dancing-plague-sources/wikipedia-2026-12-05.md)",
+   "note": "PDR: 'It backfired horribly ... many were lured into the mania'; Britannica: 'This only exacerbated the contagion'."
+  },
+  {
+   "n": 16,
+   "claim": "Doctors blamed 'overheated blood'.",
+   "where": "on-screen: slide 4 body",
+   "verdict": "confirmed",
+   "source_checked": "Pennant-Rea, 'The Dancing Plague of 1518', Public Domain Review 2018 (kit_src/dancing-plague-sources/pdr-pennant-rea-2018.md); Britannica, 'Dancing plague of 1518' (Bauer, updated 2026-11-24, read 2026-12-05); Clementz, review of Waller, Revue d'Alsace 142 (2016) 451-453, doi:10.4000/alsace.2457 (journals.openedition.org/alsace/2457, read 2026-12-05)",
+   "note": "PDR quotes Brant's Annales (via Waller 2009, 109): 'a natural disease, which comes from overheated blood'. Britannica: contemporary explanations included 'overheated blood'. Clementz paraphrases the doctors as a natural disease from that year's constellation and the season's heat. The wording is compatible."
+  },
+  {
+   "n": 17,
+   "claim": "The city built stages, paid musicians and brought in healthy dancers to keep them going.",
+   "where": "on-screen: slide 4 body",
+   "verdict": "confirmed",
+   "source_checked": "Pennant-Rea, 'The Dancing Plague of 1518', Public Domain Review 2018 (kit_src/dancing-plague-sources/pdr-pennant-rea-2018.md); Britannica, 'Dancing plague of 1518' (Bauer, updated 2026-11-24, read 2026-12-05); History.com, Andrews, 'What Was the Dancing Plague of 1518?' (updated 2025-05-27, read 2026-12-05)",
+   "note": "PDR, from Specklin's chronicle: 'set up platforms in the horse market and in the grain market'; 'dozens of musicians were paid ... with healthy dancers brought in'. Britannica and History.com agree. Note: this comes from Specklin (c. 1580), a later chronicle, and WP hedges it as 'There are claims'. It is the standard account and is not misleading."
+  },
+  {
+   "n": 18,
+   "claim": "More people joined.",
+   "where": "on-screen: slide 4 body",
+   "verdict": "confirmed",
+   "source_checked": "Pennant-Rea, 'The Dancing Plague of 1518', Public Domain Review 2018 (kit_src/dancing-plague-sources/pdr-pennant-rea-2018.md)",
+   "note": "PDR: 'many were lured into the mania'."
+  },
+  {
+   "n": 19,
+   "claim": "Slide 4 picture is bagpipers; credit 'Bagpipers for the dancers, Molenbeek · Hondius after Bruegel, 1642 · CC0'",
+   "where": "on-screen: slide 4 photo and small print",
+   "verdict": "confirmed",
+   "source_checked": "kit_src/dancing-plague-photos/LICENCES.md + public/SOURCES.json (shipped SHA-1s match)",
+   "note": "Licence and maker are correct (RP-P-OB-75.242, Rijksmuseum CC0). But it sits right under 'paid musicians' about Strasbourg, and the credit does not say Molenbeek is a different, later event. Viewers will take these for the Strasbourg musicians. Replace with 'Bagpipers at Molenbeek, 1564 (a later outbreak) · Hondius after Bruegel, 1642 · CC0'. RESOLVED 2026-12-05: applied the suggested fix (bleeding-feet line cut; credits say \"1564 (a later outbreak)\"; red shoes given at the shrine)."
+  },
+  {
+   "n": 20,
+   "claim": "Then came the ban.",
+   "where": "on-screen: slide 5 headline",
+   "verdict": "confirmed",
+   "source_checked": "Pennant-Rea, 'The Dancing Plague of 1518', Public Domain Review 2018 (kit_src/dancing-plague-sources/pdr-pennant-rea-2018.md)",
+   "note": "PDR: the council prohibited almost all dance and music until September."
+  },
+  {
+   "n": 21,
+   "claim": "The city banned almost all music and dancing.",
+   "where": "on-screen: slide 5 body",
+   "verdict": "confirmed",
+   "source_checked": "Pennant-Rea, 'The Dancing Plague of 1518', Public Domain Review 2018 (kit_src/dancing-plague-sources/pdr-pennant-rea-2018.md)",
+   "note": "PDR: 'prohibiting almost all dance and music in the city until September' (Strasbourg Municipal Archives R3 fol. 72, via Midelfort). Brant gives the exception: stringed instruments at weddings and first Masses."
+  },
+  {
+   "n": 22,
+   "claim": "The worst cases went to a saint's shrine in red shoes.",
+   "where": "on-screen: slide 5 body",
+   "verdict": "confirmed",
+   "source_checked": "Pennant-Rea, 'The Dancing Plague of 1518', Public Domain Review 2018 (kit_src/dancing-plague-sources/pdr-pennant-rea-2018.md); Wikipedia 'Dancing plague of 1518', read 2026-12-05 (kit_src/dancing-plague-sources/wikipedia-2026-12-05.md); Clementz, review of Waller, Revue d'Alsace 142 (2016) 451-453, doi:10.4000/alsace.2457 (journals.openedition.org/alsace/2457, read 2026-12-05)",
+   "note": "The shrine is confirmed: Clementz cites the council's own letter saying they were taken to Saint Vitus at Hohlenstein above Saverne. The red shoes are not quite right. PDR, from Specklin: at the shrine, priests 'put small crosses in their hands and red shoes on their feet'. The shoes were given there; the dancers did not travel in them, as 'went ... in red shoes' says. Replace with 'The worst cases were taken to a saint's shrine and given red shoes.' RESOLVED 2026-12-05: applied the suggested fix (bleeding-feet line cut; credits say \"1564 (a later outbreak)\"; red shoes given at the shrine)."
+  },
+  {
+   "n": 23,
+   "claim": "By September it had faded.",
+   "where": "on-screen: slide 5 body",
+   "verdict": "confirmed",
+   "source_checked": "Pennant-Rea, 'The Dancing Plague of 1518', Public Domain Review 2018 (kit_src/dancing-plague-sources/pdr-pennant-rea-2018.md); Wikipedia 'Dancing plague of 1518', read 2026-12-05 (kit_src/dancing-plague-sources/wikipedia-2026-12-05.md); Britannica, 'Dancing plague of 1518' (Bauer, updated 2026-11-24, read 2026-12-05)",
+   "note": "PDR: 'from mid-July to late August or early September'; WP: it ceased in September; Britannica: 'In early September the mania began to abate'."
+  },
+  {
+   "n": 24,
+   "claim": "Later chronicles claim deaths; the city's own 1518 records mention none.",
+   "where": "on-screen: slide 5 body",
+   "verdict": "confirmed",
+   "source_checked": "Clementz, review of Waller, Revue d'Alsace 142 (2016) 451-453, doi:10.4000/alsace.2457 (journals.openedition.org/alsace/2457, read 2026-12-05); Wikipedia 'Dancing plague of 1518', read 2026-12-05 (kit_src/dancing-plague-sources/wikipedia-2026-12-05.md); Pennant-Rea, 'The Dancing Plague of 1518', Public Domain Review 2018 (kit_src/dancing-plague-sources/pdr-pennant-rea-2018.md)",
+   "note": "Clementz: 'Aucun auteur contemporain n'évoque de décès'. The contemporary sources are Brant's Annales (Brant was the city secretary), Gebwiller and the council's letter to the bishop (ADBR 12J 1495). Waller's deaths come from Specklin (c. 1580) and Wencker (born 1590). PDR quotes a 1636 chronicle on deaths. WP says the same, citing Clementz."
+  },
+  {
+   "n": 25,
+   "claim": "Slide 5 picture is Saint Vitus; credit 'Saint Vitus · Master of Messkirch, about 1535 · public domain'",
+   "where": "on-screen: slide 5 photo and small print",
+   "verdict": "confirmed",
+   "source_checked": "kit_src/dancing-plague-photos/LICENCES.md + public/SOURCES.json (shipped SHA-1s match)",
+   "note": "Commons 'Heiliger Veit.jpg', Master of Messkirch, c. 1535/40, Kunsthalle Karlsruhe, public domain. 'about 1535' is fine. It shows the saint of the shrine named on the slide."
+  },
+  {
+   "n": 26,
+   "claim": "The leading theory?",
+   "where": "on-screen: slide 6 headline",
+   "verdict": "confirmed",
+   "source_checked": "Wikipedia 'Dancing plague of 1518', read 2026-12-05 (kit_src/dancing-plague-sources/wikipedia-2026-12-05.md); Britannica, 'Dancing plague of 1518' (Bauer, updated 2026-11-24, read 2026-12-05)",
+   "note": "WP: 'the most popular being stress-induced mass hysteria, suggested by John Waller'; Britannica: 'The most widely accepted theory was that of ... John Waller'."
+  },
+  {
+   "n": 27,
+   "claim": "A historian argues it was mass hysteria, brought on by famine, disease and fear of an angry saint.",
+   "where": "on-screen: slide 6 body",
+   "verdict": "confirmed",
+   "source_checked": "Britannica, 'Dancing plague of 1518' (Bauer, updated 2026-11-24, read 2026-12-05); History.com, Andrews, 'What Was the Dancing Plague of 1518?' (updated 2025-05-27, read 2026-12-05); Pennant-Rea, 'The Dancing Plague of 1518', Public Domain Review 2018 (kit_src/dancing-plague-sources/pdr-pennant-rea-2018.md); Wikipedia 'Dancing plague of 1518', read 2026-12-05 (kit_src/dancing-plague-sources/wikipedia-2026-12-05.md)",
+   "note": "Waller (Lancet 373:624-625, 2009 and his book), as summarised by Britannica: famines, smallpox and syphilis, and a belief that St Vitus cursed people with dancing. History.com: St Vitus superstition with disease and famine. 'A historian argues' attributes it correctly. Clementz disputes some of Waller's claims about disease, but the slide reports his argument, not a fact. The Lancet full text was not retrievable (paywall); checked through these summaries."
+  },
+  {
+   "n": 28,
+   "claim": "Could a dancing plague happen today?",
+   "where": "on-screen: slide 6 closing question",
+   "verdict": "confirmed",
+   "source_checked": "n/a",
+   "note": "Open question, not a factual claim."
+  },
+  {
+   "n": 29,
+   "claim": "Slide 6 picture is churchyard dancers; credit 'Dancing among the graves · German engraving, about 1600 · public domain'",
+   "where": "on-screen: slide 6 photo and small print",
+   "verdict": "confirmed",
+   "source_checked": "kit_src/dancing-plague-photos/LICENCES.md + public/SOURCES.json (shipped SHA-1s match); Wikipedia 'Dancing plague of 1518', read 2026-12-05 (kit_src/dancing-plague-sources/wikipedia-2026-12-05.md); Pennant-Rea, 'The Dancing Plague of 1518', Public Domain Review 2018 (kit_src/dancing-plague-sources/pdr-pennant-rea-2018.md)",
+   "note": "Commons 'Dancingplague2 (alt).jpg', unknown author, circa 1600, public domain. WP captions it 'German engraving of the epidemic c.1600'; PDR says 'ca. 17th century'. The credit does not claim it shows Strasbourg 1518, so it is not misleading. Note: the large copy has no Commons source, and the maker is unknown."
+  }
+ ]
+}

@@ -1,0 +1,1458 @@
+{
+ "generated_by": "tools/tts.py --voice af_heart --speed 1.1 --seed 0 --trim 0.18",
+ "script": "script/betelgeuse.txt",
+ "audio": "public/vo/betelgeuse.wav",
+ "sha256": "2f001f05a3e4a0525fc8a6f75a6833b4c9d17af0b372a38583c2cbd7fb48b4a3",
+ "words": [
+  {
+   "text": "In",
+   "start": 0.0,
+   "end": 0.248
+  },
+  {
+   "text": "late",
+   "start": 0.248,
+   "end": 0.549
+  },
+  {
+   "text": "2019,",
+   "start": 0.549,
+   "end": 0.85
+  },
+  {
+   "text": "one",
+   "start": 0.85,
+   "end": 1.125
+  },
+  {
+   "text": "of",
+   "start": 1.125,
+   "end": 1.373
+  },
+  {
+   "text": "the",
+   "start": 1.373,
+   "end": 1.648
+  },
+  {
+   "text": "brightest",
+   "start": 1.648,
+   "end": 2.081
+  },
+  {
+   "text": "stars",
+   "start": 2.081,
+   "end": 2.409
+  },
+  {
+   "text": "in",
+   "start": 2.409,
+   "end": 2.657
+  },
+  {
+   "text": "the",
+   "start": 2.657,
+   "end": 2.932
+  },
+  {
+   "text": "night",
+   "start": 2.932,
+   "end": 3.259
+  },
+  {
+   "text": "sky",
+   "start": 3.259,
+   "end": 3.534
+  },
+  {
+   "text": "began",
+   "start": 3.534,
+   "end": 3.862
+  },
+  {
+   "text": "to",
+   "start": 3.862,
+   "end": 4.11
+  },
+  {
+   "text": "fade.",
+   "start": 4.11,
+   "end": 4.411
+  },
+  {
+   "text": "By",
+   "start": 4.751,
+   "end": 4.988
+  },
+  {
+   "text": "February,",
+   "start": 4.988,
+   "end": 5.377
+  },
+  {
+   "text": "it",
+   "start": 5.377,
+   "end": 5.614
+  },
+  {
+   "text": "had",
+   "start": 5.614,
+   "end": 5.876
+  },
+  {
+   "text": "lost",
+   "start": 5.876,
+   "end": 6.164
+  },
+  {
+   "text": "more",
+   "start": 6.164,
+   "end": 6.451
+  },
+  {
+   "text": "than",
+   "start": 6.451,
+   "end": 6.739
+  },
+  {
+   "text": "two-thirds",
+   "start": 6.739,
+   "end": 7.154
+  },
+  {
+   "text": "of",
+   "start": 7.154,
+   "end": 7.39
+  },
+  {
+   "text": "its",
+   "start": 7.39,
+   "end": 7.653
+  },
+  {
+   "text": "light.",
+   "start": 7.653,
+   "end": 7.966
+  },
+  {
+   "text": "People",
+   "start": 8.306,
+   "end": 8.698
+  },
+  {
+   "text": "wondered",
+   "start": 8.698,
+   "end": 9.148
+  },
+  {
+   "text": "if",
+   "start": 9.148,
+   "end": 9.423
+  },
+  {
+   "text": "Betelgeuse",
+   "start": 9.423,
+   "end": 9.929
+  },
+  {
+   "text": "was",
+   "start": 9.929,
+   "end": 10.233
+  },
+  {
+   "text": "about",
+   "start": 10.233,
+   "end": 10.596
+  },
+  {
+   "text": "to",
+   "start": 10.596,
+   "end": 10.87
+  },
+  {
+   "text": "explode.",
+   "start": 10.87,
+   "end": 11.292
+  },
+  {
+   "text": "It",
+   "start": 11.632,
+   "end": 12.007
+  },
+  {
+   "text": "wasn't.",
+   "start": 12.007,
+   "end": 12.543
+  },
+  {
+   "text": "Betelgeuse",
+   "start": 12.883,
+   "end": 13.363
+  },
+  {
+   "text": "is",
+   "start": 13.363,
+   "end": 13.623
+  },
+  {
+   "text": "a",
+   "start": 13.623,
+   "end": 13.855
+  },
+  {
+   "text": "red",
+   "start": 13.855,
+   "end": 14.143
+  },
+  {
+   "text": "supergiant",
+   "start": 14.143,
+   "end": 14.623
+  },
+  {
+   "text": "so",
+   "start": 14.623,
+   "end": 14.883
+  },
+  {
+   "text": "big",
+   "start": 14.883,
+   "end": 15.171
+  },
+  {
+   "text": "that",
+   "start": 15.171,
+   "end": 15.486
+  },
+  {
+   "text": "more",
+   "start": 15.486,
+   "end": 15.802
+  },
+  {
+   "text": "than",
+   "start": 15.802,
+   "end": 16.117
+  },
+  {
+   "text": "four",
+   "start": 16.117,
+   "end": 16.433
+  },
+  {
+   "text": "hundred",
+   "start": 16.433,
+   "end": 16.832
+  },
+  {
+   "text": "million",
+   "start": 16.832,
+   "end": 17.231
+  },
+  {
+   "text": "Suns",
+   "start": 17.231,
+   "end": 17.547
+  },
+  {
+   "text": "could",
+   "start": 17.547,
+   "end": 17.89
+  },
+  {
+   "text": "fit",
+   "start": 17.89,
+   "end": 18.178
+  },
+  {
+   "text": "inside.",
+   "start": 18.178,
+   "end": 18.549
+  },
+  {
+   "text": "Hubble",
+   "start": 18.889,
+   "end": 19.211
+  },
+  {
+   "text": "saw",
+   "start": 19.211,
+   "end": 19.461
+  },
+  {
+   "text": "a",
+   "start": 19.461,
+   "end": 19.662
+  },
+  {
+   "text": "huge",
+   "start": 19.662,
+   "end": 19.936
+  },
+  {
+   "text": "burst",
+   "start": 19.936,
+   "end": 20.234
+  },
+  {
+   "text": "of",
+   "start": 20.234,
+   "end": 20.459
+  },
+  {
+   "text": "hot",
+   "start": 20.459,
+   "end": 20.708
+  },
+  {
+   "text": "gas",
+   "start": 20.708,
+   "end": 20.958
+  },
+  {
+   "text": "leave",
+   "start": 20.958,
+   "end": 21.256
+  },
+  {
+   "text": "its",
+   "start": 21.256,
+   "end": 21.505
+  },
+  {
+   "text": "surface.",
+   "start": 21.505,
+   "end": 21.851
+  },
+  {
+   "text": "Out",
+   "start": 22.191,
+   "end": 22.435
+  },
+  {
+   "text": "in",
+   "start": 22.435,
+   "end": 22.655
+  },
+  {
+   "text": "space,",
+   "start": 22.655,
+   "end": 22.945
+  },
+  {
+   "text": "it",
+   "start": 22.945,
+   "end": 23.165
+  },
+  {
+   "text": "most",
+   "start": 23.165,
+   "end": 23.432
+  },
+  {
+   "text": "likely",
+   "start": 23.432,
+   "end": 23.747
+  },
+  {
+   "text": "cooled",
+   "start": 23.747,
+   "end": 24.061
+  },
+  {
+   "text": "into",
+   "start": 24.061,
+   "end": 24.328
+  },
+  {
+   "text": "a",
+   "start": 24.328,
+   "end": 24.524
+  },
+  {
+   "text": "cloud",
+   "start": 24.524,
+   "end": 24.815
+  },
+  {
+   "text": "of",
+   "start": 24.815,
+   "end": 25.035
+  },
+  {
+   "text": "dust",
+   "start": 25.035,
+   "end": 25.302
+  },
+  {
+   "text": "that",
+   "start": 25.302,
+   "end": 25.569
+  },
+  {
+   "text": "blocked",
+   "start": 25.569,
+   "end": 25.907
+  },
+  {
+   "text": "part",
+   "start": 25.907,
+   "end": 26.174
+  },
+  {
+   "text": "of",
+   "start": 26.174,
+   "end": 26.394
+  },
+  {
+   "text": "the",
+   "start": 26.394,
+   "end": 26.637
+  },
+  {
+   "text": "star.",
+   "start": 26.637,
+   "end": 26.904
+  },
+  {
+   "text": "By",
+   "start": 27.244,
+   "end": 27.526
+  },
+  {
+   "text": "April",
+   "start": 27.526,
+   "end": 27.899
+  },
+  {
+   "text": "2020,",
+   "start": 27.899,
+   "end": 28.241
+  },
+  {
+   "text": "it",
+   "start": 28.241,
+   "end": 28.523
+  },
+  {
+   "text": "was",
+   "start": 28.523,
+   "end": 28.835
+  },
+  {
+   "text": "back",
+   "start": 28.835,
+   "end": 29.177
+  },
+  {
+   "text": "to",
+   "start": 29.177,
+   "end": 29.459
+  },
+  {
+   "text": "normal.",
+   "start": 29.459,
+   "end": 29.862
+  },
+  {
+   "text": "And",
+   "start": 30.202,
+   "end": 30.492
+  },
+  {
+   "text": "that",
+   "start": 30.492,
+   "end": 30.81
+  },
+  {
+   "text": "dimming",
+   "start": 30.81,
+   "end": 31.212
+  },
+  {
+   "text": "did",
+   "start": 31.212,
+   "end": 31.503
+  },
+  {
+   "text": "not",
+   "start": 31.503,
+   "end": 31.793
+  },
+  {
+   "text": "really",
+   "start": 31.793,
+   "end": 32.167
+  },
+  {
+   "text": "happen",
+   "start": 32.167,
+   "end": 32.541
+  },
+  {
+   "text": "in",
+   "start": 32.541,
+   "end": 32.803
+  },
+  {
+   "text": "2019.",
+   "start": 32.803,
+   "end": 33.121
+  },
+  {
+   "text": "Betelgeuse",
+   "start": 33.461,
+   "end": 33.91
+  },
+  {
+   "text": "is",
+   "start": 33.91,
+   "end": 34.153
+  },
+  {
+   "text": "so",
+   "start": 34.153,
+   "end": 34.396
+  },
+  {
+   "text": "far",
+   "start": 34.396,
+   "end": 34.665
+  },
+  {
+   "text": "away",
+   "start": 34.665,
+   "end": 34.96
+  },
+  {
+   "text": "that",
+   "start": 34.96,
+   "end": 35.255
+  },
+  {
+   "text": "its",
+   "start": 35.255,
+   "end": 35.524
+  },
+  {
+   "text": "light",
+   "start": 35.524,
+   "end": 35.845
+  },
+  {
+   "text": "takes",
+   "start": 35.845,
+   "end": 36.166
+  },
+  {
+   "text": "hundreds",
+   "start": 36.166,
+   "end": 36.566
+  },
+  {
+   "text": "of",
+   "start": 36.566,
+   "end": 36.809
+  },
+  {
+   "text": "years",
+   "start": 36.809,
+   "end": 37.13
+  },
+  {
+   "text": "to",
+   "start": 37.13,
+   "end": 37.373
+  },
+  {
+   "text": "reach",
+   "start": 37.373,
+   "end": 37.694
+  },
+  {
+   "text": "us.",
+   "start": 37.694,
+   "end": 37.937
+  },
+  {
+   "text": "But",
+   "start": 38.277,
+   "end": 38.578
+  },
+  {
+   "text": "the",
+   "start": 38.578,
+   "end": 38.879
+  },
+  {
+   "text": "star",
+   "start": 38.879,
+   "end": 39.209
+  },
+  {
+   "text": "had",
+   "start": 39.209,
+   "end": 39.51
+  },
+  {
+   "text": "a",
+   "start": 39.51,
+   "end": 39.752
+  },
+  {
+   "text": "second",
+   "start": 39.752,
+   "end": 40.14
+  },
+  {
+   "text": "mystery:",
+   "start": 40.14,
+   "end": 40.558
+  },
+  {
+   "text": "a",
+   "start": 40.558,
+   "end": 40.8
+  },
+  {
+   "text": "slow",
+   "start": 40.8,
+   "end": 41.13
+  },
+  {
+   "text": "brightness",
+   "start": 41.13,
+   "end": 41.632
+  },
+  {
+   "text": "cycle,",
+   "start": 41.632,
+   "end": 41.991
+  },
+  {
+   "text": "about",
+   "start": 41.991,
+   "end": 42.35
+  },
+  {
+   "text": "six",
+   "start": 42.35,
+   "end": 42.651
+  },
+  {
+   "text": "years",
+   "start": 42.651,
+   "end": 43.01
+  },
+  {
+   "text": "long,",
+   "start": 43.01,
+   "end": 43.34
+  },
+  {
+   "text": "that",
+   "start": 43.34,
+   "end": 43.67
+  },
+  {
+   "text": "puzzled",
+   "start": 43.67,
+   "end": 44.087
+  },
+  {
+   "text": "astronomers.",
+   "start": 44.087,
+   "end": 44.589
+  },
+  {
+   "text": "For",
+   "start": 44.929,
+   "end": 45.227
+  },
+  {
+   "text": "about",
+   "start": 45.227,
+   "end": 45.584
+  },
+  {
+   "text": "a",
+   "start": 45.584,
+   "end": 45.825
+  },
+  {
+   "text": "century,",
+   "start": 45.825,
+   "end": 46.24
+  },
+  {
+   "text": "some",
+   "start": 46.24,
+   "end": 46.568
+  },
+  {
+   "text": "suspected",
+   "start": 46.568,
+   "end": 47.04
+  },
+  {
+   "text": "a",
+   "start": 47.04,
+   "end": 47.281
+  },
+  {
+   "text": "hidden",
+   "start": 47.281,
+   "end": 47.667
+  },
+  {
+   "text": "companion",
+   "start": 47.667,
+   "end": 48.139
+  },
+  {
+   "text": "star.",
+   "start": 48.139,
+   "end": 48.467
+  },
+  {
+   "text": "In",
+   "start": 48.807,
+   "end": 49.067
+  },
+  {
+   "text": "2024,",
+   "start": 49.067,
+   "end": 49.382
+  },
+  {
+   "text": "a",
+   "start": 49.382,
+   "end": 49.614
+  },
+  {
+   "text": "team",
+   "start": 49.614,
+   "end": 49.929
+  },
+  {
+   "text": "led",
+   "start": 49.929,
+   "end": 50.217
+  },
+  {
+   "text": "by",
+   "start": 50.217,
+   "end": 50.477
+  },
+  {
+   "text": "a",
+   "start": 50.477,
+   "end": 50.709
+  },
+  {
+   "text": "NASA",
+   "start": 50.709,
+   "end": 51.024
+  },
+  {
+   "text": "scientist",
+   "start": 51.024,
+   "end": 51.479
+  },
+  {
+   "text": "caught",
+   "start": 51.479,
+   "end": 51.85
+  },
+  {
+   "text": "a",
+   "start": 51.85,
+   "end": 52.081
+  },
+  {
+   "text": "likely",
+   "start": 52.081,
+   "end": 52.452
+  },
+  {
+   "text": "glimpse",
+   "start": 52.452,
+   "end": 52.851
+  },
+  {
+   "text": "of",
+   "start": 52.851,
+   "end": 53.111
+  },
+  {
+   "text": "a",
+   "start": 53.111,
+   "end": 53.343
+  },
+  {
+   "text": "faint",
+   "start": 53.343,
+   "end": 53.686
+  },
+  {
+   "text": "star,",
+   "start": 53.686,
+   "end": 54.002
+  },
+  {
+   "text": "right",
+   "start": 54.002,
+   "end": 54.345
+  },
+  {
+   "text": "where",
+   "start": 54.345,
+   "end": 54.688
+  },
+  {
+   "text": "it",
+   "start": 54.688,
+   "end": 54.948
+  },
+  {
+   "text": "was",
+   "start": 54.948,
+   "end": 55.235
+  },
+  {
+   "text": "predicted,",
+   "start": 55.235,
+   "end": 55.69
+  },
+  {
+   "text": "hugging",
+   "start": 55.69,
+   "end": 56.089
+  },
+  {
+   "text": "the",
+   "start": 56.089,
+   "end": 56.376
+  },
+  {
+   "text": "edge",
+   "start": 56.376,
+   "end": 56.692
+  },
+  {
+   "text": "of",
+   "start": 56.692,
+   "end": 56.951
+  },
+  {
+   "text": "the",
+   "start": 56.951,
+   "end": 57.239
+  },
+  {
+   "text": "giant.",
+   "start": 57.239,
+   "end": 57.582
+  },
+  {
+   "text": "They",
+   "start": 57.922,
+   "end": 58.215
+  },
+  {
+   "text": "named",
+   "start": 58.215,
+   "end": 58.534
+  },
+  {
+   "text": "it",
+   "start": 58.534,
+   "end": 58.775
+  },
+  {
+   "text": "Siwarha,",
+   "start": 58.775,
+   "end": 59.146
+  },
+  {
+   "text": "which",
+   "start": 59.146,
+   "end": 59.464
+  },
+  {
+   "text": "means",
+   "start": 59.464,
+   "end": 59.783
+  },
+  {
+   "text": "her",
+   "start": 59.783,
+   "end": 60.05
+  },
+  {
+   "text": "bracelet.",
+   "start": 60.05,
+   "end": 60.447
+  },
+  {
+   "text": "In",
+   "start": 60.787,
+   "end": 61.106
+  },
+  {
+   "text": "2026,",
+   "start": 61.106,
+   "end": 61.494
+  },
+  {
+   "text": "astronomers",
+   "start": 61.494,
+   "end": 62.084
+  },
+  {
+   "text": "using",
+   "start": 62.084,
+   "end": 62.506
+  },
+  {
+   "text": "Hubble",
+   "start": 62.506,
+   "end": 62.963
+  },
+  {
+   "text": "and",
+   "start": 62.963,
+   "end": 63.317
+  },
+  {
+   "text": "telescopes",
+   "start": 63.317,
+   "end": 63.906
+  },
+  {
+   "text": "on",
+   "start": 63.906,
+   "end": 64.226
+  },
+  {
+   "text": "the",
+   "start": 64.226,
+   "end": 64.58
+  },
+  {
+   "text": "ground",
+   "start": 64.58,
+   "end": 65.036
+  },
+  {
+   "text": "reported",
+   "start": 65.036,
+   "end": 65.561
+  },
+  {
+   "text": "its",
+   "start": 65.561,
+   "end": 65.915
+  },
+  {
+   "text": "wake.",
+   "start": 65.915,
+   "end": 66.303
+  },
+  {
+   "text": "Siwarha",
+   "start": 66.643,
+   "end": 67.025
+  },
+  {
+   "text": "orbits",
+   "start": 67.025,
+   "end": 67.381
+  },
+  {
+   "text": "so",
+   "start": 67.381,
+   "end": 67.63
+  },
+  {
+   "text": "close",
+   "start": 67.63,
+   "end": 67.958
+  },
+  {
+   "text": "that",
+   "start": 67.958,
+   "end": 68.261
+  },
+  {
+   "text": "it",
+   "start": 68.261,
+   "end": 68.51
+  },
+  {
+   "text": "plows",
+   "start": 68.51,
+   "end": 68.839
+  },
+  {
+   "text": "through",
+   "start": 68.839,
+   "end": 69.221
+  },
+  {
+   "text": "Betelgeuse's",
+   "start": 69.221,
+   "end": 69.68
+  },
+  {
+   "text": "outer",
+   "start": 69.68,
+   "end": 70.009
+  },
+  {
+   "text": "atmosphere,",
+   "start": 70.009,
+   "end": 70.468
+  },
+  {
+   "text": "like",
+   "start": 70.468,
+   "end": 70.771
+  },
+  {
+   "text": "a",
+   "start": 70.771,
+   "end": 70.993
+  },
+  {
+   "text": "boat",
+   "start": 70.993,
+   "end": 71.295
+  },
+  {
+   "text": "through",
+   "start": 71.295,
+   "end": 71.677
+  },
+  {
+   "text": "water.",
+   "start": 71.677,
+   "end": 72.006
+  },
+  {
+   "text": "That",
+   "start": 72.346,
+   "end": 72.642
+  },
+  {
+   "text": "may",
+   "start": 72.642,
+   "end": 72.912
+  },
+  {
+   "text": "finally",
+   "start": 72.912,
+   "end": 73.287
+  },
+  {
+   "text": "explain",
+   "start": 73.287,
+   "end": 73.662
+  },
+  {
+   "text": "the",
+   "start": 73.662,
+   "end": 73.932
+  },
+  {
+   "text": "six-year",
+   "start": 73.932,
+   "end": 74.306
+  },
+  {
+   "text": "cycle.",
+   "start": 74.306,
+   "end": 74.629
+  },
+  {
+   "text": "And",
+   "start": 74.969,
+   "end": 75.268
+  },
+  {
+   "text": "in",
+   "start": 75.268,
+   "end": 75.539
+  },
+  {
+   "text": "July",
+   "start": 75.539,
+   "end": 75.868
+  },
+  {
+   "text": "2026,",
+   "start": 75.868,
+   "end": 76.197
+  },
+  {
+   "text": "Europe's",
+   "start": 76.197,
+   "end": 76.642
+  },
+  {
+   "text": "Very",
+   "start": 76.642,
+   "end": 76.97
+  },
+  {
+   "text": "Large",
+   "start": 76.97,
+   "end": 77.328
+  },
+  {
+   "text": "Telescope",
+   "start": 77.328,
+   "end": 77.802
+  },
+  {
+   "text": "released",
+   "start": 77.802,
+   "end": 78.247
+  },
+  {
+   "text": "the",
+   "start": 78.247,
+   "end": 78.546
+  },
+  {
+   "text": "clearest",
+   "start": 78.546,
+   "end": 78.991
+  },
+  {
+   "text": "image",
+   "start": 78.991,
+   "end": 79.349
+  },
+  {
+   "text": "yet",
+   "start": 79.349,
+   "end": 79.649
+  },
+  {
+   "text": "of",
+   "start": 79.649,
+   "end": 79.92
+  },
+  {
+   "text": "what",
+   "start": 79.92,
+   "end": 80.248
+  },
+  {
+   "text": "is",
+   "start": 80.248,
+   "end": 80.519
+  },
+  {
+   "text": "most",
+   "start": 80.519,
+   "end": 80.848
+  },
+  {
+   "text": "likely",
+   "start": 80.848,
+   "end": 81.235
+  },
+  {
+   "text": "Siwarha:",
+   "start": 81.235,
+   "end": 81.651
+  },
+  {
+   "text": "a",
+   "start": 81.651,
+   "end": 81.892
+  },
+  {
+   "text": "star",
+   "start": 81.892,
+   "end": 82.221
+  },
+  {
+   "text": "about",
+   "start": 82.221,
+   "end": 82.579
+  },
+  {
+   "text": "three",
+   "start": 82.579,
+   "end": 82.937
+  },
+  {
+   "text": "times",
+   "start": 82.937,
+   "end": 83.295
+  },
+  {
+   "text": "the",
+   "start": 83.295,
+   "end": 83.594
+  },
+  {
+   "text": "mass",
+   "start": 83.594,
+   "end": 83.923
+  },
+  {
+   "text": "of",
+   "start": 83.923,
+   "end": 84.194
+  },
+  {
+   "text": "the",
+   "start": 84.194,
+   "end": 84.494
+  },
+  {
+   "text": "Sun.",
+   "start": 84.494,
+   "end": 84.794
+  },
+  {
+   "text": "So",
+   "start": 85.134,
+   "end": 85.436
+  },
+  {
+   "text": "will",
+   "start": 85.436,
+   "end": 85.802
+  },
+  {
+   "text": "Betelgeuse",
+   "start": 85.802,
+   "end": 86.36
+  },
+  {
+   "text": "explode?",
+   "start": 86.36,
+   "end": 86.823
+  },
+  {
+   "text": "One",
+   "start": 87.163,
+   "end": 87.564
+  },
+  {
+   "text": "day,",
+   "start": 87.564,
+   "end": 87.965
+  },
+  {
+   "text": "yes.",
+   "start": 87.965,
+   "end": 88.367
+  },
+  {
+   "text": "But",
+   "start": 88.707,
+   "end": 88.984
+  },
+  {
+   "text": "one",
+   "start": 88.984,
+   "end": 89.261
+  },
+  {
+   "text": "detailed",
+   "start": 89.261,
+   "end": 89.673
+  },
+  {
+   "text": "study",
+   "start": 89.673,
+   "end": 90.004
+  },
+  {
+   "text": "puts",
+   "start": 90.004,
+   "end": 90.308
+  },
+  {
+   "text": "that",
+   "start": 90.308,
+   "end": 90.613
+  },
+  {
+   "text": "around",
+   "start": 90.613,
+   "end": 90.971
+  },
+  {
+   "text": "a",
+   "start": 90.971,
+   "end": 91.194
+  },
+  {
+   "text": "hundred",
+   "start": 91.194,
+   "end": 91.579
+  },
+  {
+   "text": "thousand",
+   "start": 91.579,
+   "end": 91.991
+  },
+  {
+   "text": "years",
+   "start": 91.991,
+   "end": 92.322
+  },
+  {
+   "text": "away.",
+   "start": 92.322,
+   "end": 92.626
+  },
+  {
+   "text": "And",
+   "start": 92.966,
+   "end": 93.181
+  },
+  {
+   "text": "when",
+   "start": 93.181,
+   "end": 93.416
+  },
+  {
+   "text": "it",
+   "start": 93.416,
+   "end": 93.61
+  },
+  {
+   "text": "does,",
+   "start": 93.61,
+   "end": 93.845
+  },
+  {
+   "text": "it",
+   "start": 93.845,
+   "end": 94.039
+  },
+  {
+   "text": "will",
+   "start": 94.039,
+   "end": 94.275
+  },
+  {
+   "text": "be",
+   "start": 94.275,
+   "end": 94.469
+  },
+  {
+   "text": "too",
+   "start": 94.469,
+   "end": 94.683
+  },
+  {
+   "text": "far",
+   "start": 94.683,
+   "end": 94.898
+  },
+  {
+   "text": "away",
+   "start": 94.898,
+   "end": 95.133
+  },
+  {
+   "text": "to",
+   "start": 95.133,
+   "end": 95.327
+  },
+  {
+   "text": "harm",
+   "start": 95.327,
+   "end": 95.562
+  },
+  {
+   "text": "us.",
+   "start": 95.562,
+   "end": 95.756
+  },
+  {
+   "text": "Telescopes",
+   "start": 96.096,
+   "end": 96.634
+  },
+  {
+   "text": "get",
+   "start": 96.634,
+   "end": 96.957
+  },
+  {
+   "text": "their",
+   "start": 96.957,
+   "end": 97.342
+  },
+  {
+   "text": "next",
+   "start": 97.342,
+   "end": 97.696
+  },
+  {
+   "text": "good",
+   "start": 97.696,
+   "end": 98.05
+  },
+  {
+   "text": "look",
+   "start": 98.05,
+   "end": 98.403
+  },
+  {
+   "text": "at",
+   "start": 98.403,
+   "end": 98.695
+  },
+  {
+   "text": "Siwarha",
+   "start": 98.695,
+   "end": 99.142
+  },
+  {
+   "text": "in",
+   "start": 99.142,
+   "end": 99.434
+  },
+  {
+   "text": "November",
+   "start": 99.434,
+   "end": 99.912
+  },
+  {
+   "text": "2027.",
+   "start": 99.912,
+   "end": 100.266
+  },
+  {
+   "text": "What",
+   "start": 100.606,
+   "end": 100.879
+  },
+  {
+   "text": "will",
+   "start": 100.879,
+   "end": 101.151
+  },
+  {
+   "text": "they",
+   "start": 101.151,
+   "end": 101.423
+  },
+  {
+   "text": "find?",
+   "start": 101.423,
+   "end": 101.696
+  }
+ ]
+}
