@@ -416,7 +416,7 @@ const HalfRight: React.FC = () => {
   const f = useCurrentFrame();
   const { W, H, v } = useP();
   const k = inOut(ramp(f, F.half - X, F.new));
-  const cam = camAt({ pos: [22.4, CH_FLOOR + 3.4, -2.6], look: [25.0, CH_FLOOR + 0.3, 0.5], fov: 54 }, { pos: [23.0, CH_FLOOR + 2.8, -2.1], look: [25.2, CH_FLOOR + 0.4, 0.6], fov: 50 }, k, v);
+  const cam = camAt({ pos: [23.0, CH_FLOOR + 2.8, -2.1], look: [25.2, CH_FLOOR + 0.4, 0.6], fov: 52 }, { pos: [23.4, CH_FLOOR + 2.5, -1.8], look: [25.3, CH_FLOOR + 0.5, 0.6], fov: 48 }, k, v);
   const c = toScreen(W, H, cam.pos, cam.look, cam.fov, C10);
   return (
     <>
