@@ -1,0 +1,303 @@
+{
+  "script": "script/newgrange-solstice.txt",
+  "sha256": "9fda0d6d263c3cb4eac7f6457a30c6193074550ecb6c10b5e33564f98ec22eaa",
+  "checked": "2026-12-19",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "On the winter solstice of 1967, an archaeologist went into the tomb to test the idea that the sun shines inside (hook)",
+      "where": "spoken (hook)",
+      "verdict": "confirmed",
+      "source_checked": "P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19)",
+      "note": "P24: Prof. Michael J. O'Kelly, 'who excavated and restored the monument, was probably aware of these earlier published accounts of the solstice phenomenon. While he did visit the chamber on the winter solstice of 1967 to verify this possibility...'. 'Old idea': the earlier accounts P24 gives are Lockyer (1909, plan 'oriented to the Winter Solstice') and Evans Wentz (1911, entrance 'aligned to face the rising Sun on the winter solstice'), plus the local tradition. A4: a viewer leaving at second two takes away 'in 1967 an archaeologist tested whether the sun shines into a 5,000-year-old Irish tomb', which is true. G1: what he found is held back."
+    },
+    {
+      "n": 2,
+      "claim": "The tomb is five thousand years old",
+      "where": "spoken (hook); also line 17 'people five thousand years ago'",
+      "verdict": "confirmed",
+      "source_checked": "HI opened myself via Firecrawl (https://heritageireland.ie/places-to-visit/bru-na-boinne-visitor-centre-newgrange-knowth-and-dowth/); PB26 opened myself via Firecrawl (https://heritageireland.ie/2026/12/newgrange-and-the-winter-solstice/, cache 2026-12-17)",
+      "note": "HI 'built circa 3200BC'; PB26 'about 3200 BCE'. About 5,170 years in 1967 and about 5,225 today, so 'five thousand' is a fair rounding."
+    },
+    {
+      "n": 3,
+      "claim": "It is called Newgrange, in Ireland, built around 3200 BC",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "HI opened myself via Firecrawl (https://heritageireland.ie/places-to-visit/bru-na-boinne-visitor-centre-newgrange-knowth-and-dowth/); PB26 opened myself via Firecrawl (https://heritageireland.ie/2026/12/newgrange-and-the-winter-solstice/, cache 2026-12-17)",
+      "note": "HI: Knowth, Newgrange and Dowth 'were built circa 3200BC'. PB26: 'Newgrange passage tomb dates from about 3200 BCE'."
+    },
+    {
+      "n": 4,
+      "claim": "Built centuries before Egypt's first pyramid",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "MET essay opened myself via Firecrawl (https://www.metmuseum.org/essays/egypt-in-the-old-kingdom-ca-2649-2150-b-c); HI opened myself via Firecrawl (https://heritageireland.ie/places-to-visit/bru-na-boinne-visitor-centre-newgrange-knowth-and-dowth/)",
+      "note": "MET: Djoser (Netjerikhet, r. ca. 2649-2630 B.C.); his Saqqara complex 'was the earliest stone structure in Egypt, and at its center stood Egypt's first pyramid, the Step Pyramid'. 3200 BC vs c. 2649-2630 BC = about 550-570 years: 'centuries before' holds. The comparison is correctly to the first pyramid, not the Great Pyramid."
+    },
+    {
+      "n": 5,
+      "claim": "A local story said that at sunrise the sun lit up a spiral carving deep inside",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19)",
+      "note": "P24: 'In the 1970s, Claire O'Kelly described a belief or tradition then prevalent in the locality of Newgrange that the rising Sun, at some unspecified time, illuminated the three-spiral motif on the vertical face of stone C10 located in the end recess'. Marked as a story (A5). 'Deep inside' = end recess. The script does not date the story, so it does not claim the tradition predates 1967 (P24 only says it was recorded in the 1970s); no change needed, but no visual should date it before 1967."
+    },
+    {
+      "n": 6,
+      "claim": "The way in is a stone passage nineteen metres long, and it climbs uphill",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19); PB26 opened myself via Firecrawl (https://heritageireland.ie/2026/12/newgrange-and-the-winter-solstice/, cache 2026-12-17); HI opened myself via Firecrawl (https://heritageireland.ie/places-to-visit/bru-na-boinne-visitor-centre-newgrange-knowth-and-dowth/)",
+      "note": "PB26: 'sloping entrance passage, 19 m in length'. P24: '19 m-long passage on ground sloping +8% from the entrance' (rising toward the chamber). HI: beam 'travels up to 19-metres (62 ft) along the passage'."
+    },
+    {
+      "n": 7,
+      "claim": "His dig uncovered a slot in the stones above the entrance, less than a metre wide",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19); PB26 opened myself via Firecrawl (https://heritageireland.ie/2026/12/newgrange-and-the-winter-solstice/, cache 2026-12-17)",
+      "note": "PB26: 'Hidden from view above the entrance, the so-called roof-box is a slot opening measuring less than one metre in width and about 30 cm in height'; '90 cm wide X 30 cm high, located above the entrance door'. P24 Fig. 6 gives 0.96 m. Found in O'Kelly's dig: P24 'Prof. O'Kelly's large-scale tracing paper plans, drawn when the roof-box was discovered' and 'a single quartz block was discovered in situ in the roof-box by Prof. O'Kelly during excavation works'. 'Strange': PB26 'this intriguing construct'. SOURCES-block correction only (not the script): item 5 attributes the 'Hidden from view ... less than one metre' quote to P24; I could not find it in P24; it is in PB26. Re-attribute it there."
+    },
+    {
+      "n": 8,
+      "claim": "Two years later, on 21 December 1969, he went back and timed it",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19)",
+      "note": "P24: 'in a subsequent visit on 21 December 1969 he documented his empirical discovery', followed by O'Kelly's timed account (O'Kelly 1982, pp. 123-24, quoted in full)."
+    },
+    {
+      "n": 9,
+      "claim": "At 8:54 Greenwich time the top of the sun rose above the horizon",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19)",
+      "note": "P24 quoting O'Kelly 1982: 'At exactly 8.54 hours GMT the top edge of the ball of the sun appeared above the local horizon'. 'Greenwich time' = GMT as in the source."
+    },
+    {
+      "n": 10,
+      "claim": "Four minutes later, 'the first pencil of direct sunlight' shone through the slot, up the passage and across the chamber floor",
+      "where": "spoken (quotation, A5)",
+      "verdict": "confirmed",
+      "source_checked": "P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19)",
+      "note": "P24 quoting O'Kelly 1982: 'at 8.58 hours, the first pencil of direct sunlight shone through the roofbox and along the passage to reach across the tomb chamber floor as far as the front edge of the basin stone in the end recess.' Quoted wording verbatim; 8:58-8:54 = 4 min. 'Up the passage' follows from the +8% slope (P24)."
+    },
+    {
+      "n": 11,
+      "claim": "The beam widened, and the whole chamber lit up",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19); HI opened myself via Firecrawl (https://heritageireland.ie/places-to-visit/bru-na-boinne-visitor-centre-newgrange-knowth-and-dowth/)",
+      "note": "O'Kelly (in P24): 'As the thin line of light widened to a 17 cm-band ... the tomb was dramatically illuminated and various details of the side and end recesses could be clearly seen in the light reflected from the floor.' HI: 'the beam widens, dramatically lighting up the entire chamber.'"
+    },
+    {
+      "n": 12,
+      "claim": "At 9:15 it was gone. Seventeen minutes",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19); HI opened myself via Firecrawl (https://heritageireland.ie/places-to-visit/bru-na-boinne-visitor-centre-newgrange-knowth-and-dowth/)",
+      "note": "O'Kelly (in P24): 'at exactly 9.15 hours, the direct beam was cut off from the tomb. For 17 minutes, therefore...'. 8:58 to 9:15 = 17 min. HI and PB26 also give 17 minutes."
+    },
+    {
+      "n": 13,
+      "claim": "The light comes not through the doorway but through the slot, built above the door at just the right height",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19); PB26 opened myself via Firecrawl (https://heritageireland.ie/2026/12/newgrange-and-the-winter-solstice/, cache 2026-12-17)",
+      "note": "O'Kelly (in P24): direct sunlight enters 'not through the doorway, but through the specially contrived slit which lies under the roof-box at the outer end of the passage roof.' PB26: 'the vertical positioning of the roof-box at a critical distance from the burial chamber results in the spectacular illumination'. Intent: PB26 'amazing feat of engineering by the tomb builders'; P24 (Ray) 'very probably designed in width, height and with astronomical alignment intent'. P24 also records Patrick's 'low precision' view and Heggie's scepticism of Patrick, but no cited source disputes that the roof-box height is what admits the beam, so the wording stands."
+    },
+    {
+      "n": 14,
+      "claim": "It only works around the winter solstice, when sunrise reaches its farthest point south",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "PB26 opened myself via Firecrawl (https://heritageireland.ie/2026/12/newgrange-and-the-winter-solstice/, cache 2026-12-17)",
+      "note": "PB26: 'The phenomenon can only occur when the rising Sun has travelled along the horizon to its seasonal limit; this marks the winter solstice' and, in the weeks before 21 December, 'the solar disc appears to travel southwards along the horizon. Ultimately, it will reach a stopping or turning point'."
+    },
+    {
+      "n": 15,
+      "claim": "The local story was half right: the light gets in, but the spiral carving stands where direct sunlight can't reach it",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19)",
+      "note": "P24: 'Stone C10 is positioned on the right-hand side of that space, its hidden aspect preventing any direct illumination by the rising Sun' (citing Claire O'Kelly 1978, p. 111). The light entering is items 10-12. 'Half right' is a fair summary."
+    },
+    {
+      "n": 16,
+      "claim": "When the tomb was new the beam went further; Earth's tilt has changed a little, and back then the light could have reached the very back of the tomb",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19); PB26 opened myself via Firecrawl (https://heritageireland.ie/2026/12/newgrange-and-the-winter-solstice/, cache 2026-12-17); R89 abstract fetched myself with curl from https://www.nature.com/articles/337343a0",
+      "note": "P24 (Ray's findings): direct sunlight 'now penetrates only to the rear edge of the burial chamber, could have reached the back stone in the end recess ... in Neolithic times due to the different obliquity'; obliquity 24.1 deg then vs 23.4 deg now. P24 also: 'In the Neolithic, the beam of direct sunlight would have extended to the rear of the end recess'. PB26: 'In the Middle Neolithic, 3,200 BCE, this would have reached far inside the end recess'; changes in 'the tilt of the Earth's axis'. 'Could have' keeps P24's hedge. Does not contradict item 15: P24 says C10's hidden aspect prevents direct light; the script never says the spiral was lit in 3200 BC, and the 3200 BC visual should not show the beam on C10."
+    },
+    {
+      "n": 17,
+      "claim": "Today the beam gets in for a few weeks around the solstice, brightest on the mornings closest to 21 December, only when clouds allow",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19); PB26 opened myself via Firecrawl (https://heritageireland.ie/2026/12/newgrange-and-the-winter-solstice/, cache 2026-12-17)",
+      "note": "P24: 'direct sunlight first enters the chamber about 18 days preceding 21 December ... at its peak for about three to four days on mornings centred on 21 December ... extinction about 18 days later'. PB26: 'Maximum brightness and penetration occur for several days centred on 21st December'. 'A few weeks' (about five) holds. HI's '18-22 December' is the public event window, not the whole period; not used for this line."
+    },
+    {
+      "n": 18,
+      "claim": "In the winter of 2020, researchers watched for 37 mornings and saw the sunrise on just 12",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19)",
+      "note": "P24 section 8: 'Scheduled photographic recording ... From the 37 session dates, visible sunrises only occurred on 12 mornings'. The session ran 3 Dec 2020 - 8 Jan 2021 (Table 1 starts 2020-12-03; Fig. 7 caption 'Dec 03-2021 Jan 08' = 37 days); P24's running text says 'from 12 December 2020', an internal slip in P24 that does not affect the 37/12 figures. 'Researchers watched': the observing was done by the research team's cameras in the chamber (one still camera, four video cameras, live webcast) during the visitor-free 2020 season; 'watched' is a fair plain-English gloss, not misleading."
+    },
+    {
+      "n": 19,
+      "claim": "For 2026, the lottery for a chance to stand inside and watch drew 34,263 entries",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "HIS opened myself via Firecrawl (https://heritageireland.ie/visit/newgrange-winter-solstice/, cache 2026-12-17)",
+      "note": "HIS: 'Access to the chamber on Solstice mornings is determined by a public lottery each year. A total of 34,263 online entries were received ... this year ... The winners, along with a guest, will be granted access to the Chamber at Newgrange at dawn during the Winter Solstice period in December 2026'. Entries, not people; dated per G3."
+    },
+    {
+      "n": 20,
+      "claim": "Closing question: people five thousand years ago built a tomb that lets the sun in only around the shortest days of the year",
+      "where": "spoken (G2 question)",
+      "verdict": "confirmed",
+      "source_checked": "PB26 opened myself via Firecrawl (https://heritageireland.ie/2026/12/newgrange-and-the-winter-solstice/, cache 2026-12-17); P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19)",
+      "note": "Premises confirmed by items 2, 14, 17. PB26 says 'there is much we do not and will never know regarding the rituals', so the question is genuinely open (G2)."
+    },
+    {
+      "n": 21,
+      "claim": "WINTER SOLSTICE, 1967",
+      "where": "on-screen: WINTER SOLSTICE, 1967",
+      "verdict": "confirmed",
+      "source_checked": "P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19)",
+      "note": "P24: 'he did visit the chamber on the winter solstice of 1967'."
+    },
+    {
+      "n": 22,
+      "claim": "NEWGRANGE, IRELAND",
+      "where": "on-screen: NEWGRANGE, IRELAND",
+      "verdict": "confirmed",
+      "source_checked": "HI opened myself via Firecrawl (https://heritageireland.ie/places-to-visit/bru-na-boinne-visitor-centre-newgrange-knowth-and-dowth/)",
+      "note": "HI: Brú na Bóinne, Co. Meath, Ireland."
+    },
+    {
+      "n": 23,
+      "claim": "BUILT c. 3200 BC",
+      "where": "on-screen: BUILT c. 3200 BC",
+      "verdict": "confirmed",
+      "source_checked": "HI opened myself via Firecrawl (https://heritageireland.ie/places-to-visit/bru-na-boinne-visitor-centre-newgrange-knowth-and-dowth/); PB26 opened myself via Firecrawl (https://heritageireland.ie/2026/12/newgrange-and-the-winter-solstice/, cache 2026-12-17)",
+      "note": "HI 'circa 3200BC'; PB26 'about 3200 BCE'."
+    },
+    {
+      "n": 24,
+      "claim": "EGYPT'S FIRST PYRAMID c. 2650 BC",
+      "where": "on-screen: EGYPT'S FIRST PYRAMID c. 2650 BC",
+      "verdict": "confirmed",
+      "source_checked": "MET essay opened myself via Firecrawl (https://www.metmuseum.org/essays/egypt-in-the-old-kingdom-ca-2649-2150-b-c)",
+      "note": "MET: Djoser r. ca. 2649-2630 B.C.; the Step Pyramid is 'Egypt's first pyramid'. 'c. 2650 BC' rounds the start of his reign; the pyramid was built within 2649-2630, so c. 2650 is within the rounding."
+    },
+    {
+      "n": 25,
+      "claim": "SPIRAL CARVING (leader to three-spiral stone C10 in the end recess)",
+      "where": "on-screen: SPIRAL CARVING",
+      "verdict": "confirmed",
+      "source_checked": "P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19)",
+      "note": "P24: C10, with the three-spiral motif on its vertical face, is 'located in the end recess' and 'positioned on the right-hand side of that space'. Drawing note: put the leader on the right-hand side of the end recess (as seen from the passage, per P24 Fig. 4). The label avoids 'triple spiral', which P24 note 12 calls wrong for C10. Check the drawing does not show a beam reaching C10, in either the 'today' or the '3200 BC' state."
+    },
+    {
+      "n": 26,
+      "claim": "PASSAGE 19 m, CLIMBING",
+      "where": "on-screen: PASSAGE 19 m, CLIMBING",
+      "verdict": "confirmed",
+      "source_checked": "P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19); PB26 opened myself via Firecrawl (https://heritageireland.ie/2026/12/newgrange-and-the-winter-solstice/, cache 2026-12-17)",
+      "note": "P24: '19 m-long passage on ground sloping +8% from the entrance'; PB26 'sloping entrance passage, 19 m in length'."
+    },
+    {
+      "n": 27,
+      "claim": "ROOF-BOX",
+      "where": "on-screen: ROOF-BOX",
+      "verdict": "confirmed",
+      "source_checked": "PB26 opened myself via Firecrawl (https://heritageireland.ie/2026/12/newgrange-and-the-winter-solstice/, cache 2026-12-17); P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19)",
+      "note": "PB26: the slot is 'the so-called roof-box ... above the entrance'. The label must point to the opening above the entrance, not the doorway."
+    },
+    {
+      "n": 28,
+      "claim": "CHAMBER",
+      "where": "on-screen: CHAMBER",
+      "verdict": "confirmed",
+      "source_checked": "PB26 opened myself via Firecrawl (https://heritageireland.ie/2026/12/newgrange-and-the-winter-solstice/, cache 2026-12-17)",
+      "note": "PB26: 'cruciform burial chamber'."
+    },
+    {
+      "n": 29,
+      "claim": "21 DEC 1969",
+      "where": "on-screen: 21 DEC 1969",
+      "verdict": "confirmed",
+      "source_checked": "P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19)",
+      "note": "P24: 'a subsequent visit on 21 December 1969'."
+    },
+    {
+      "n": 30,
+      "claim": "8:54 GMT",
+      "where": "on-screen: 8:54 GMT",
+      "verdict": "confirmed",
+      "source_checked": "P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19)",
+      "note": "O'Kelly in P24: 'At exactly 8.54 hours GMT'."
+    },
+    {
+      "n": 31,
+      "claim": "8:58 GMT",
+      "where": "on-screen: 8:58 GMT",
+      "verdict": "confirmed",
+      "source_checked": "P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19)",
+      "note": "O'Kelly in P24: 'at 8.58 hours, the first pencil of direct sunlight' (same GMT time base)."
+    },
+    {
+      "n": 32,
+      "claim": "9:15 GMT",
+      "where": "on-screen: 9:15 GMT",
+      "verdict": "confirmed",
+      "source_checked": "P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19)",
+      "note": "O'Kelly in P24: 'at exactly 9.15 hours, the direct beam was cut off'."
+    },
+    {
+      "n": 33,
+      "claim": "17 MINUTES",
+      "where": "on-screen: 17 MINUTES",
+      "verdict": "confirmed",
+      "source_checked": "P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19); HI opened myself via Firecrawl (https://heritageireland.ie/places-to-visit/bru-na-boinne-visitor-centre-newgrange-knowth-and-dowth/)",
+      "note": "O'Kelly in P24: 'For 17 minutes'; HI 'After 17 minutes'."
+    },
+    {
+      "n": 34,
+      "claim": "SUNRISE: FARTHEST SOUTH",
+      "where": "on-screen: SUNRISE: FARTHEST SOUTH",
+      "verdict": "confirmed",
+      "source_checked": "PB26 opened myself via Firecrawl (https://heritageireland.ie/2026/12/newgrange-and-the-winter-solstice/, cache 2026-12-17)",
+      "note": "PB26: before the solstice the sunrise 'appears to travel southwards along the horizon' to its 'seasonal limit'. The horizon diagram is an illustration of PB26 (noted in SOURCES)."
+    },
+    {
+      "n": 35,
+      "claim": "3200 BC vs TODAY beam comparison",
+      "where": "on-screen: 3200 BC / TODAY",
+      "verdict": "confirmed",
+      "source_checked": "P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19); PB26 opened myself via Firecrawl (https://heritageireland.ie/2026/12/newgrange-and-the-winter-solstice/, cache 2026-12-17)",
+      "note": "P24: in the Neolithic the beam 'would have extended to the rear of the end recess'; today it 'penetrates only to the rear edge of the burial chamber' (Ray). PB26: 'far inside the end recess' in 3200 BCE. Beam lengths are drawn, not measured (noted in SOURCES, per A6); keep 'today' ending near the front of the end recess (O'Kelly: 'as far as the front edge of the basin stone in the end recess')."
+    },
+    {
+      "n": 36,
+      "claim": "12 OF 37 MORNINGS",
+      "where": "on-screen: 12 OF 37 MORNINGS",
+      "verdict": "confirmed",
+      "source_checked": "P24 PDF opened myself via Firecrawl (https://arrow.tudublin.ie/cgi/viewcontent.cgi?article=1020&context=arastart, parsers pdf, 93 pages, 2026-12-19)",
+      "note": "P24: 'From the 37 session dates, visible sunrises only occurred on 12 mornings'."
+    },
+    {
+      "n": 37,
+      "claim": "34,263 LOTTERY ENTRIES (2026)",
+      "where": "on-screen: 34,263 LOTTERY ENTRIES (2026)",
+      "verdict": "confirmed",
+      "source_checked": "HIS opened myself via Firecrawl (https://heritageireland.ie/visit/newgrange-winter-solstice/, cache 2026-12-17)",
+      "note": "HIS: 'A total of 34,263 online entries were received' for access in December 2026. Dated (G3)."
+    }
+  ]
+}

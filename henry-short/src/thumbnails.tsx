@@ -6,6 +6,7 @@ import { GRS, Planet } from "./shorts/great-red-spot/planet";
 import { ThreeOrbit, companionOnScreen } from "./shorts/betelgeuse/three";
 import { BURST_Y, Diorama, toScreen, type V3 } from "./shorts/tunguska/three";
 import { WoodScene } from "./shorts/solar-storm-vikings/three";
+import { CH_FLOOR, TombScene } from "./shorts/newgrange-solstice/three";
 
 // Custom 9:16 thumbnails for the uploaded shorts, rendered with `npx remotion still thumb-<slug> --scale=2`
 // (2160x3840, YouTube's recommended Shorts size). Every picture is one the short already ships and
@@ -511,6 +512,33 @@ const VikingsYouTube: React.FC = () => (
   </AbsoluteFill>
 );
 
+// Newgrange: inside the chamber looking back down the passage, the solstice beam on the floor (the
+// short's own 3D model). The words ask how the light gets in without saying (the roof-box stays hidden).
+const NewgrangeCover: React.FC = () => (
+  <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
+    <TombScene W={1080} H={1920} pos={[25.8, CH_FLOOR + 1.7, -0.6]} look={[15, CH_FLOOR + 0.9, 0]} fov={50} sunAlt={1.5} beam={1} beamWidth={0.8} chamberGlow={0.9} exposure={1.15} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 38%, rgba(0,0,0,0) 62%, rgba(0,0,0,0.7) 100%)" }} />
+    <div style={{ ...word(58, "#fff3d6"), top: 300, letterSpacing: "0.06em" }}>A 5,000-YEAR-OLD TOMB</div>
+    <div style={{ ...word(118), top: 380, whiteSpace: "nowrap" }}>THE SUN</div>
+    <div style={{ ...word(118), top: 500, whiteSpace: "nowrap" }}>GETS IN</div>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 1420, display: "flex", justifyContent: "center" }}>
+      <div style={{ background: "#f9d23c", color: "#121212", fontFamily: CAPTION, fontWeight: 900, fontSize: 76, padding: "8px 32px", lineHeight: 1.05, whiteSpace: "nowrap", boxShadow: "0 20px 60px rgba(0,0,0,0.5)" }}>NOT THROUGH THE DOOR</div>
+    </div>
+  </AbsoluteFill>
+);
+const NewgrangeYouTube: React.FC = () => (
+  <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
+    <TombScene W={1280} H={720} pos={[25.8, CH_FLOOR + 1.5, -0.9]} look={[15, CH_FLOOR + 0.9, 0.6]} fov={34} sunAlt={1.5} beam={1} beamWidth={0.8} chamberGlow={0.9} exposure={1.15} />
+    <AbsoluteFill style={{ background: "linear-gradient(90deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 58%)" }} />
+    <div style={{ position: "absolute", left: 50, width: 640, top: 120, fontFamily: CAPTION, fontWeight: 900, color: "#fff", textShadow: SHADOW, lineHeight: 1.04 }}>
+      <div style={{ fontSize: 38, color: "#fff3d6", letterSpacing: "0.05em" }}>A 5,000-YEAR-OLD TOMB</div>
+      <div style={{ fontSize: 96, marginTop: 14 }}>THE SUN</div>
+      <div style={{ fontSize: 96 }}>GETS IN</div>
+      <div style={{ display: "inline-block", marginTop: 26, background: "#f9d23c", color: "#121212", textShadow: "none", fontSize: 44, padding: "6px 20px", whiteSpace: "nowrap" }}>NOT THROUGH THE DOOR</div>
+    </div>
+  </AbsoluteFill>
+);
+
 export const THUMBS: { id: string; component: React.FC; width?: number; height?: number }[] = [
   { id: "thumb-altar-stone", component: AltarStone },
   { id: "thumb-deepest-hole-long", component: DeepestHole },
@@ -525,4 +553,6 @@ export const THUMBS: { id: string; component: React.FC; width?: number; height?:
   { id: "thumb-geminids-youtube", component: GeminidsYouTube, width: 1280, height: 720 },
   { id: "thumb-solar-storm-vikings", component: VikingsCover },
   { id: "thumb-solar-storm-vikings-youtube", component: VikingsYouTube, width: 1280, height: 720 },
+  { id: "thumb-newgrange-solstice", component: NewgrangeCover },
+  { id: "thumb-newgrange-solstice-youtube", component: NewgrangeYouTube, width: 1280, height: 720 },
 ];
