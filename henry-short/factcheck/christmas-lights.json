@@ -1,183 +1,20 @@
 {
   "script": "script/christmas-lights.txt",
-  "sha256": "dc71ecb3255f0a730fc6858baf5baec99c279e74fdfb65f408e02116ae5b17aa",
-  "checked": "2026-12-18",
+  "sha256": "072862560797e28c7515b11ae86e0e06aac580cad3aef70fdca0fd176d8330f7",
+  "checked": "2026-12-20",
   "claims": [
-    {
-      "n": 1,
-      "claim": "Ever wondered why we put lights on Christmas trees? It started with something far more dangerous.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/ ; https://yalebooks.yale.edu/2015/12/22/inventing-the-christmas-tree/",
-      "note": "A4: a viewer who swipes at second two has heard only a question; the rest of the hook says tree lighting began with something more dangerous (candles). LOC: candles before electric lights, 'often dangerous and led to many home fires'. Brunner: with electric lights 'the risk was gone'. Note, not a fact issue: the 'why' in the question is never answered (G1/E2 for the author, not A)."
-    },
-    {
-      "n": 2,
-      "claim": "In the 1700s, candle-lit Christmas trees began to spread in Germany",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://yalebooks.yale.edu/2015/12/22/inventing-the-christmas-tree/",
-      "note": "Brunner: candles on trees 'did not become widespread until the following century' (after 1621, so the 1700s); 1708 Liselotte; Goethe saw a candle-lit tree in Leipzig in 1765 and took it to Weimar. Places are German. 'Began to spread' is the narrow reading; mass affordability came only after 1818/1830 (stearin, paraffin)."
-    },
-    {
-      "n": 3,
-      "claim": "with real, burning candles fixed to the branches",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://yalebooks.yale.edu/2015/12/22/inventing-the-christmas-tree/",
-      "note": "Brunner describes candles pinned or clipped to branches."
-    },
-    {
-      "n": 4,
-      "claim": "It looked magical.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://yalebooks.yale.edu/2015/12/22/inventing-the-christmas-tree/",
-      "note": "A characterisation, not a fact claim. Brunner: Liselotte 1708 'It looks adorable'; a candle-lit tree 'created a completely new atmosphere'."
-    },
-    {
-      "n": 5,
-      "claim": "But if a single candle snapped off its branch, the whole tree could go up in flames.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://yalebooks.yale.edu/2015/12/22/inventing-the-christmas-tree/",
-      "note": "Brunner: 'it was not uncommon for a tree to go up in flames if a single candle snapped off its branch.' 'Could' is weaker than 'not uncommon'; 'whole' is a fair reading of 'go up in flames'."
-    },
-    {
-      "n": 6,
-      "claim": "Then, at Christmas 1882, a newspaper reporter calls at the home of Edward Johnson",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://todayinsci.com/J/Johnson_Edward/JohnsonEdward-ChristmasTreeLights-DetroitPost1882.htm ; https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/",
-      "note": "Croffut, Detroit Post and Tribune (1882): 'Last evening I ... called at the residence of Edward H. Johnson'; a Christmas tree is described. LOC dates Johnson's tree to 1882. No exact day is claimed. Provenance: transcription on todayinsci of a reprint in Collins (2003), p.120; the newspaper original was not seen, as the SOURCES block discloses."
-    },
-    {
-      "n": 7,
-      "claim": "Edward Johnson, a vice-president of Thomas Edison's electric company",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://todayinsci.com/J/Johnson_Edward/JohnsonEdward-ChristmasTreeLights-DetroitPost1882.htm ; https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/",
-      "note": "Croffut: 'vice-president of Edison's electric company'. LOC: Edison's friend and partner."
-    },
-    {
-      "n": 8,
-      "claim": "Inside, he finds a Christmas tree glowing with eighty little electric bulbs",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://todayinsci.com/J/Johnson_Edward/JohnsonEdward-ChristmasTreeLights-DetroitPost1882.htm ; https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/",
-      "note": "Croffut: 'eighty lights in all' on the tree (28 more hung from ceiling wires, not on the tree, so 80 is right for the tree). LOC: 80 bulbs."
-    },
-    {
-      "n": 9,
-      "claim": "red, white and blue",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://todayinsci.com/J/Johnson_Edward/JohnsonEdward-ChristmasTreeLights-DetroitPost1882.htm ; https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/",
-      "note": "Croffut: 'about equally divided between white, red and blue'. LOC: '80 red, white and blue light bulbs'."
-    },
-    {
-      "n": 10,
-      "claim": "each about the size of a walnut",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://todayinsci.com/J/Johnson_Edward/JohnsonEdward-ChristmasTreeLights-DetroitPost1882.htm",
-      "note": "Croffut: 'colored globes about as large as an English walnut'; the lights were 'encased in these dainty glass eggs'."
-    },
-    {
-      "n": 11,
-      "claim": "And the tree is turning, about six times a minute",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://todayinsci.com/J/Johnson_Edward/JohnsonEdward-ChristmasTreeLights-DetroitPost1882.htm ; https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/",
-      "note": "Croffut: 'turning some six times a minute on a little pine box'. LOC: 'it also revolved'."
-    },
-    {
-      "n": 12,
-      "claim": "so the colours twinkle as it spins",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://todayinsci.com/J/Johnson_Edward/JohnsonEdward-ChristmasTreeLights-DetroitPost1882.htm",
-      "note": "Causal link is in the source: 'As the tree turned, the colors alternated, all the lamps going out and being relit at every revolution. The result was a continuous twinkling of dancing colors'."
-    },
-    {
-      "n": 13,
-      "claim": "Johnson had wired the bulbs by hand.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/",
-      "note": "LOC: Johnson 'hand-wired 80 red, white and blue light bulbs and wound them around his Christmas tree'."
-    },
-    {
-      "n": 14,
-      "claim": "It's the first known electric Christmas tree.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/ ; https://yalebooks.yale.edu/2015/12/22/inventing-the-christmas-tree/",
-      "note": "LOC: Johnson 'put the very first string of electric Christmas tree lights together in 1882'. 'First known' is narrower (A3). Brunner's undated 'some claim' Berlin and 'around 1885' do not predate 1882; disagreement is recorded in SOURCES 8. Edison's 1880 strands were on the lab exterior, not a tree (LOC)."
-    },
-    {
-      "n": 15,
-      "claim": "But for years, hardly anyone could copy it.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/",
-      "note": "LOC: 'Until 1903 ... stringed lights were reserved for the wealthy and electrically savvy'; 'it would take many more years'. 'Hardly anyone' is within A3 rounding of 'reserved for the wealthy and electrically savvy'."
-    },
-    {
-      "n": 16,
-      "claim": "Wiring a tree meant hiring an electrician",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/",
-      "note": "LOC: wiring 'was very expensive and required the hiring of the services of a wireman, our modern-day electrician'."
-    },
-    {
-      "n": 17,
-      "claim": "and many people distrusted electricity.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/",
-      "note": "LOC: 'There was a great mistrust of electricity'."
-    },
-    {
-      "n": 18,
-      "claim": "So families kept lighting candles, and the fires kept happening.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/ ; https://yalebooks.yale.edu/2015/12/22/inventing-the-christmas-tree/",
-      "note": "LOC: before electric lights families used candles, which 'led to many home fires', and electric lights took 'many more years' / 'almost forty years' to become the tradition, so candles stayed in use. Brunner: tree fires periodically made news. Supported by inference from these general statements; neither source gives a post-1882 fire count or example (the Babbs Switch item that did was cut)."
-    },
-    {
-      "n": 19,
-      "claim": "Then, in 1903, ready-made kits of electric Christmas lights went on sale.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/",
-      "note": "LOC: 'Until 1903, when General Electric began to offer pre-assembled kits of Christmas lights'."
-    },
-    {
-      "n": 20,
-      "claim": "And within about forty years of the first electric strands, electric lights had become the Christmas tradition we know today.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/",
-      "note": "LOC: Edison's first strands, Christmas 1880; 'it would take almost forty years for electric Christmas lights to become the tradition that we all know and love'. Counted from Johnson's 1882 tree (the only strands the script mentions) the gap is the same to within 'about'."
-    },
-    {
-      "n": 21,
-      "claim": "So the lights on your tree took over, far more safely, from something families had done with fire for generations.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://www.loc.gov/everyday-mysteries/technology/item/who-invented-electric-christmas-lights/ ; https://yalebooks.yale.edu/2015/12/22/inventing-the-christmas-tree/",
-      "note": "Electric lights replaced candles (LOC, Brunner); 'far more safely': Brunner 'the risk was gone', LOC candles 'often dangerous'. 'For generations': candles from the 1700s, affordable to most from 1818/1830 (Brunner), to around 1920 (LOC), so several generations."
-    },
-    {
-      "n": 22,
-      "claim": "Would you ever light your tree with real candles?",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "n/a",
-      "note": "Closing question, not a factual claim."
-    }
+    { "n": 1, "claim": "Every December, we put up a tree in the house and cover it in lights. But why a tree? And why the lights?", "where": "spoken (hook; A4)", "verdict": "confirmed", "source_checked": "https://www.britannica.com/plant/Christmas-tree", "note": "Two questions; the only implied fact is the custom itself. Britannica: an evergreen 'decorated with lights and ornaments as a part of Christmas festivities', 'fresh-cut, potted, or artificial', 'used as both indoor and outdoor decorations'; 'Most Christmas trees feature strings of colored or white lights'. A viewer who swipes at second two leaves believing nothing false (A4)." },
+    { "n": 2, "claim": "It's 1848. A London newspaper prints a picture of Queen Victoria, Prince Albert and their children around a decorated tree.", "where": "spoken", "verdict": "confirmed", "source_checked": "https://www.rct.uk/articles/a-royal-christmas", "note": "RCT: 'In 1848, an illustration of their family gathered around a decorated tree appeared in the Illustrated London News'. Year, paper (London by its title) and subject match; 'their family' covers the children (RCT quotes the Journal on 'The 7 children')." },
+    { "n": 3, "claim": "Soon, households all over the country want one too.", "where": "spoken", "verdict": "confirmed", "source_checked": "https://www.rct.uk/articles/a-royal-christmas ; https://www.britannica.com/plant/Christmas-tree", "note": "RCT: the illustration appeared, 'inspiring households across the country'; 'It was Queen Victoria and Prince Albert who popularised the Christmas tree in Britain'. Britannica: 'popularized in the mid-19th century by German-born Prince Albert'. 'Soon' is not dated by either source but is consistent with 'mid-19th century' popularisation." },
+    { "n": 4, "claim": "But the royals didn't invent it. Albert was born in Germany, where people had decorated evergreen trees for centuries.", "where": "spoken", "verdict": "confirmed", "source_checked": "https://www.rct.uk/articles/a-royal-christmas ; https://www.britannica.com/plant/Christmas-tree", "note": "Britannica: 'German-born Prince Albert'; the tree originated in western Germany and was the Christmas tree 'by the 16th century'. RCT: in Germany 'decorating evergreen trees with candles, paper flowers and sweets had been customary since the early 1600s', and Queen Charlotte had brought the tree to Britain earlier (late 18th c.), so the royals of 1848 did not invent it. Early 1600s to 1848 is over two centuries, so 'for centuries' holds on the narrower (RCT) reading too." },
+    { "n": 5, "claim": "Evergreens had long stood for eternal life, as far back as the ancient Egyptians, Chinese and Hebrews.", "where": "spoken", "verdict": "confirmed", "source_checked": "https://www.britannica.com/plant/Christmas-tree", "note": "Britannica: 'The use of evergreen trees, wreaths, and garlands to symbolize eternal life was a custom of the ancient Egyptians, Chinese, and Hebrews.' Wording matches; the script does not claim this caused the Christmas tree." },
+    { "n": 6, "claim": "In the Middle Ages, a popular play about Adam and Eve used a fir tree hung with apples to stand for the Garden of Eden.", "where": "spoken", "verdict": "confirmed", "source_checked": "https://www.britannica.com/plant/Christmas-tree", "note": "Britannica: 'The main prop of a popular medieval play about Adam and Eve was a \"paradise tree,\" a fir tree hung with apples, that represented the Garden of Eden.'" },
+    { "n": 7, "claim": "German families began setting up these paradise trees at home on December twenty-fourth, and hung wafers on them.", "where": "spoken", "verdict": "confirmed", "source_checked": "https://www.britannica.com/plant/Christmas-tree", "note": "Britannica: 'The Germans set up a paradise tree in their homes on December 24, the religious feast day of Adam and Eve. They hung wafers on it'." },
+    { "n": 8, "claim": "By the 1500s, the paradise tree had become the Christmas tree.", "where": "spoken", "verdict": "confirmed", "source_checked": "https://www.britannica.com/plant/Christmas-tree", "note": "Britannica: 'By the 16th century the Christmas pyramid and the paradise tree had merged, becoming the Christmas tree.' 'By the 1500s' = 'by the 16th century'. Omitting the Christmas pyramid simplifies but does not change the claim (the tree itself is the paradise tree; the pyramid was a wooden shelf construction); recorded in SOURCES 9." },
+    { "n": 9, "claim": "Candles were often added too, a symbol of Christ as the light of the world.", "where": "spoken", "verdict": "confirmed", "source_checked": "https://www.britannica.com/plant/Christmas-tree ; https://yalebooks.yale.edu/2015/12/22/inventing-the-christmas-tree/", "note": "Britannica: 'Candles, symbolic of Christ as the light of the world, were often added.' Brunner: lights on the tree 'an apt symbol of the birth of Christ, who was himself described as the \"light in the darkness\"'. No date is spoken, which avoids the Britannica/Brunner disagreement on when candle-lit trees spread (Brunner: probably not widespread until the 1700s)." },
+    { "n": 10, "claim": "But candles were risky. If a single one snapped off its branch, the whole tree could go up in flames.", "where": "spoken", "verdict": "confirmed", "source_checked": "https://yalebooks.yale.edu/2015/12/22/inventing-the-christmas-tree/", "note": "Brunner (Yale UP excerpt): 'it was not uncommon for a tree to go up in flames if a single candle snapped off its branch'; 'Royal decrees later banned the use of candles in order to reduce the risk of fires.'" },
+    { "n": 11, "claim": "People kept lighting them anyway, until electric lights finally took the danger away.", "where": "spoken", "verdict": "confirmed", "source_checked": "https://yalebooks.yale.edu/2015/12/22/inventing-the-christmas-tree/", "note": "Brunner: candles stayed in use through the 19th century despite fires and bans (cheaper stearin/paraffin candles 'became affordable to the broader population'; tree fires 'made news'); 'Around 1885 ... the electric lights we know today'; 'many used the new lights ... In the end there was one overwhelming argument: the risk was gone.' 'Took the danger away' mirrors 'the risk was gone' (the candle-fire risk)." },
+    { "n": 12, "claim": "So the tree began as the paradise tree, a picture of Eden, and the candles stood for Christ, the light of the world.", "where": "spoken", "verdict": "confirmed", "source_checked": "https://www.britannica.com/plant/Christmas-tree", "note": "Summary of 6, 8 and 9. Britannica: 'The modern Christmas tree, though, originated in western Germany' from the paradise tree that 'represented the Garden of Eden'; 'Candles, symbolic of Christ as the light of the world'. Same simplification as claim 8 (pyramid not named)." },
+    { "n": 13, "claim": "Real tree or fake tree: which one is in your house?", "where": "spoken (closing question)", "verdict": "confirmed", "source_checked": "https://www.britannica.com/plant/Christmas-tree", "note": "A question, not a claim; its premise that trees are real or artificial matches Britannica ('fresh-cut, potted, or artificial')." }
   ]
 }
