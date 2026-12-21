@@ -1,0 +1,1088 @@
+{
+ "generated_by": "tools/tts.py --engine qwen3 --seed 0 --tempo 1.0",
+ "script": "script/carrion-self-experiment.txt",
+ "audio": "public/vo/carrion-self-experiment.wav",
+ "sha256": "f5142eb1e559c71256b6c008382c261be0008f874f32a479d34dfc92001bb4eb",
+ "words": [
+  {
+   "text": "In",
+   "start": 0.0,
+   "end": 0.339
+  },
+  {
+   "text": "1885,",
+   "start": 0.339,
+   "end": 0.75
+  },
+  {
+   "text": "a",
+   "start": 0.75,
+   "end": 1.052
+  },
+  {
+   "text": "medical",
+   "start": 1.052,
+   "end": 1.572
+  },
+  {
+   "text": "student",
+   "start": 1.572,
+   "end": 2.092
+  },
+  {
+   "text": "begged",
+   "start": 2.092,
+   "end": 2.576
+  },
+  {
+   "text": "his",
+   "start": 2.576,
+   "end": 2.951
+  },
+  {
+   "text": "supervisors",
+   "start": 2.951,
+   "end": 3.576
+  },
+  {
+   "text": "to",
+   "start": 3.576,
+   "end": 3.914
+  },
+  {
+   "text": "infect",
+   "start": 3.914,
+   "end": 4.398
+  },
+  {
+   "text": "him",
+   "start": 4.398,
+   "end": 4.773
+  },
+  {
+   "text": "with",
+   "start": 4.773,
+   "end": 5.184
+  },
+  {
+   "text": "a",
+   "start": 5.184,
+   "end": 5.487
+  },
+  {
+   "text": "disease.",
+   "start": 5.487,
+   "end": 6.007
+  },
+  {
+   "text": "They",
+   "start": 6.24,
+   "end": 6.603
+  },
+  {
+   "text": "refused.",
+   "start": 6.603,
+   "end": 7.062
+  },
+  {
+   "text": "So",
+   "start": 7.28,
+   "end": 7.548
+  },
+  {
+   "text": "he",
+   "start": 7.548,
+   "end": 7.816
+  },
+  {
+   "text": "did",
+   "start": 7.816,
+   "end": 8.112
+  },
+  {
+   "text": "it",
+   "start": 8.112,
+   "end": 8.38
+  },
+  {
+   "text": "anyway.",
+   "start": 8.38,
+   "end": 8.762
+  },
+  {
+   "text": "His",
+   "start": 8.96,
+   "end": 9.35
+  },
+  {
+   "text": "name",
+   "start": 9.35,
+   "end": 9.778
+  },
+  {
+   "text": "was",
+   "start": 9.778,
+   "end": 10.169
+  },
+  {
+   "text": "Daniel",
+   "start": 10.169,
+   "end": 10.672
+  },
+  {
+   "text": "Carri\u00f3n,",
+   "start": 10.672,
+   "end": 11.176
+  },
+  {
+   "text": "in",
+   "start": 11.176,
+   "end": 11.528
+  },
+  {
+   "text": "Lima,",
+   "start": 11.528,
+   "end": 11.956
+  },
+  {
+   "text": "Peru.",
+   "start": 11.956,
+   "end": 12.384
+  },
+  {
+   "text": "Peru",
+   "start": 12.72,
+   "end": 13.069
+  },
+  {
+   "text": "had",
+   "start": 13.069,
+   "end": 13.388
+  },
+  {
+   "text": "two",
+   "start": 13.388,
+   "end": 13.706
+  },
+  {
+   "text": "mysteries.",
+   "start": 13.706,
+   "end": 14.209
+  },
+  {
+   "text": "A",
+   "start": 14.4,
+   "end": 14.677
+  },
+  {
+   "text": "fever",
+   "start": 14.677,
+   "end": 15.086
+  },
+  {
+   "text": "that",
+   "start": 15.086,
+   "end": 15.462
+  },
+  {
+   "text": "had",
+   "start": 15.462,
+   "end": 15.805
+  },
+  {
+   "text": "killed",
+   "start": 15.805,
+   "end": 16.248
+  },
+  {
+   "text": "hundreds",
+   "start": 16.248,
+   "end": 16.756
+  },
+  {
+   "text": "of",
+   "start": 16.756,
+   "end": 17.066
+  },
+  {
+   "text": "railway",
+   "start": 17.066,
+   "end": 17.542
+  },
+  {
+   "text": "workers.",
+   "start": 17.542,
+   "end": 18.017
+  },
+  {
+   "text": "And,",
+   "start": 18.24,
+   "end": 18.575
+  },
+  {
+   "text": "from",
+   "start": 18.575,
+   "end": 18.942
+  },
+  {
+   "text": "the",
+   "start": 18.942,
+   "end": 19.277
+  },
+  {
+   "text": "same",
+   "start": 19.277,
+   "end": 19.644
+  },
+  {
+   "text": "mountain",
+   "start": 19.644,
+   "end": 20.141
+  },
+  {
+   "text": "valleys,",
+   "start": 20.141,
+   "end": 20.605
+  },
+  {
+   "text": "a",
+   "start": 20.605,
+   "end": 20.875
+  },
+  {
+   "text": "disease",
+   "start": 20.875,
+   "end": 21.339
+  },
+  {
+   "text": "of",
+   "start": 21.339,
+   "end": 21.642
+  },
+  {
+   "text": "bright",
+   "start": 21.642,
+   "end": 22.074
+  },
+  {
+   "text": "red",
+   "start": 22.074,
+   "end": 22.408
+  },
+  {
+   "text": "warts.",
+   "start": 22.408,
+   "end": 22.808
+  },
+  {
+   "text": "Doctors",
+   "start": 23.04,
+   "end": 23.426
+  },
+  {
+   "text": "suspected",
+   "start": 23.426,
+   "end": 23.866
+  },
+  {
+   "text": "they",
+   "start": 23.866,
+   "end": 24.171
+  },
+  {
+   "text": "were",
+   "start": 24.171,
+   "end": 24.476
+  },
+  {
+   "text": "connected.",
+   "start": 24.476,
+   "end": 24.916
+  },
+  {
+   "text": "Nobody",
+   "start": 25.2,
+   "end": 25.657
+  },
+  {
+   "text": "could",
+   "start": 25.657,
+   "end": 26.079
+  },
+  {
+   "text": "prove",
+   "start": 26.079,
+   "end": 26.502
+  },
+  {
+   "text": "it.",
+   "start": 26.502,
+   "end": 26.822
+  },
+  {
+   "text": "On",
+   "start": 27.04,
+   "end": 27.345
+  },
+  {
+   "text": "August",
+   "start": 27.345,
+   "end": 27.782
+  },
+  {
+   "text": "27th,",
+   "start": 27.782,
+   "end": 28.153
+  },
+  {
+   "text": "he",
+   "start": 28.153,
+   "end": 28.458
+  },
+  {
+   "text": "took",
+   "start": 28.458,
+   "end": 28.829
+  },
+  {
+   "text": "material",
+   "start": 28.829,
+   "end": 29.331
+  },
+  {
+   "text": "from",
+   "start": 29.331,
+   "end": 29.701
+  },
+  {
+   "text": "a",
+   "start": 29.701,
+   "end": 29.974
+  },
+  {
+   "text": "red",
+   "start": 29.974,
+   "end": 30.312
+  },
+  {
+   "text": "wart",
+   "start": 30.312,
+   "end": 30.683
+  },
+  {
+   "text": "on",
+   "start": 30.683,
+   "end": 30.989
+  },
+  {
+   "text": "a",
+   "start": 30.989,
+   "end": 31.261
+  },
+  {
+   "text": "fourteen-year-old",
+   "start": 31.261,
+   "end": 31.825
+  },
+  {
+   "text": "patient.",
+   "start": 31.825,
+   "end": 32.294
+  },
+  {
+   "text": "When",
+   "start": 32.48,
+   "end": 32.788
+  },
+  {
+   "text": "he",
+   "start": 32.788,
+   "end": 33.042
+  },
+  {
+   "text": "couldn't",
+   "start": 33.042,
+   "end": 33.458
+  },
+  {
+   "text": "manage",
+   "start": 33.458,
+   "end": 33.82
+  },
+  {
+   "text": "it",
+   "start": 33.82,
+   "end": 34.074
+  },
+  {
+   "text": "himself,",
+   "start": 34.074,
+   "end": 34.463
+  },
+  {
+   "text": "his",
+   "start": 34.463,
+   "end": 34.744
+  },
+  {
+   "text": "friends",
+   "start": 34.744,
+   "end": 35.133
+  },
+  {
+   "text": "took",
+   "start": 35.133,
+   "end": 35.441
+  },
+  {
+   "text": "the",
+   "start": 35.441,
+   "end": 35.722
+  },
+  {
+   "text": "lancet",
+   "start": 35.722,
+   "end": 36.084
+  },
+  {
+   "text": "and",
+   "start": 36.084,
+   "end": 36.365
+  },
+  {
+   "text": "inoculated",
+   "start": 36.365,
+   "end": 36.833
+  },
+  {
+   "text": "both",
+   "start": 36.833,
+   "end": 37.141
+  },
+  {
+   "text": "his",
+   "start": 37.141,
+   "end": 37.422
+  },
+  {
+   "text": "arms.",
+   "start": 37.422,
+   "end": 37.73
+  },
+  {
+   "text": "Four",
+   "start": 37.92,
+   "end": 38.551
+  },
+  {
+   "text": "times.",
+   "start": 38.551,
+   "end": 39.237
+  },
+  {
+   "text": "Then",
+   "start": 39.44,
+   "end": 39.714
+  },
+  {
+   "text": "he",
+   "start": 39.714,
+   "end": 39.94
+  },
+  {
+   "text": "wrote",
+   "start": 39.94,
+   "end": 40.239
+  },
+  {
+   "text": "down",
+   "start": 40.239,
+   "end": 40.513
+  },
+  {
+   "text": "everything.",
+   "start": 40.513,
+   "end": 40.93
+  },
+  {
+   "text": "Three",
+   "start": 41.12,
+   "end": 41.444
+  },
+  {
+   "text": "weeks",
+   "start": 41.444,
+   "end": 41.768
+  },
+  {
+   "text": "later",
+   "start": 41.768,
+   "end": 42.092
+  },
+  {
+   "text": "came",
+   "start": 42.092,
+   "end": 42.39
+  },
+  {
+   "text": "fever",
+   "start": 42.39,
+   "end": 42.715
+  },
+  {
+   "text": "and",
+   "start": 42.715,
+   "end": 42.986
+  },
+  {
+   "text": "chills.",
+   "start": 42.986,
+   "end": 43.337
+  },
+  {
+   "text": "Then",
+   "start": 43.84,
+   "end": 44.091
+  },
+  {
+   "text": "his",
+   "start": 44.091,
+   "end": 44.32
+  },
+  {
+   "text": "skin",
+   "start": 44.32,
+   "end": 44.571
+  },
+  {
+   "text": "turned",
+   "start": 44.571,
+   "end": 44.867
+  },
+  {
+   "text": "yellow.",
+   "start": 44.867,
+   "end": 45.162
+  },
+  {
+   "text": "Soon",
+   "start": 45.44,
+   "end": 45.71
+  },
+  {
+   "text": "he",
+   "start": 45.71,
+   "end": 45.933
+  },
+  {
+   "text": "was",
+   "start": 45.933,
+   "end": 46.18
+  },
+  {
+   "text": "too",
+   "start": 46.18,
+   "end": 46.426
+  },
+  {
+   "text": "weak",
+   "start": 46.426,
+   "end": 46.697
+  },
+  {
+   "text": "to",
+   "start": 46.697,
+   "end": 46.919
+  },
+  {
+   "text": "write,",
+   "start": 46.919,
+   "end": 47.214
+  },
+  {
+   "text": "so",
+   "start": 47.214,
+   "end": 47.436
+  },
+  {
+   "text": "his",
+   "start": 47.436,
+   "end": 47.683
+  },
+  {
+   "text": "friends",
+   "start": 47.683,
+   "end": 48.025
+  },
+  {
+   "text": "kept",
+   "start": 48.025,
+   "end": 48.295
+  },
+  {
+   "text": "the",
+   "start": 48.295,
+   "end": 48.542
+  },
+  {
+   "text": "notes",
+   "start": 48.542,
+   "end": 48.836
+  },
+  {
+   "text": "for",
+   "start": 48.836,
+   "end": 49.083
+  },
+  {
+   "text": "him.",
+   "start": 49.083,
+   "end": 49.329
+  },
+  {
+   "text": "From",
+   "start": 49.6,
+   "end": 49.973
+  },
+  {
+   "text": "a",
+   "start": 49.973,
+   "end": 50.248
+  },
+  {
+   "text": "wart,",
+   "start": 50.248,
+   "end": 50.621
+  },
+  {
+   "text": "he",
+   "start": 50.621,
+   "end": 50.928
+  },
+  {
+   "text": "had",
+   "start": 50.928,
+   "end": 51.269
+  },
+  {
+   "text": "caught",
+   "start": 51.269,
+   "end": 51.708
+  },
+  {
+   "text": "the",
+   "start": 51.708,
+   "end": 52.048
+  },
+  {
+   "text": "killer",
+   "start": 52.048,
+   "end": 52.487
+  },
+  {
+   "text": "fever.",
+   "start": 52.487,
+   "end": 52.893
+  },
+  {
+   "text": "Doctors",
+   "start": 53.36,
+   "end": 53.811
+  },
+  {
+   "text": "approved",
+   "start": 53.811,
+   "end": 54.293
+  },
+  {
+   "text": "a",
+   "start": 54.293,
+   "end": 54.555
+  },
+  {
+   "text": "blood",
+   "start": 54.555,
+   "end": 54.942
+  },
+  {
+   "text": "transfusion,",
+   "start": 54.942,
+   "end": 55.484
+  },
+  {
+   "text": "a",
+   "start": 55.484,
+   "end": 55.746
+  },
+  {
+   "text": "desperate",
+   "start": 55.746,
+   "end": 56.259
+  },
+  {
+   "text": "step",
+   "start": 56.259,
+   "end": 56.616
+  },
+  {
+   "text": "back",
+   "start": 56.616,
+   "end": 56.972
+  },
+  {
+   "text": "then.",
+   "start": 56.972,
+   "end": 57.328
+  },
+  {
+   "text": "He",
+   "start": 58.0,
+   "end": 58.32
+  },
+  {
+   "text": "died",
+   "start": 58.32,
+   "end": 58.708
+  },
+  {
+   "text": "before",
+   "start": 58.708,
+   "end": 59.165
+  },
+  {
+   "text": "it",
+   "start": 59.165,
+   "end": 59.485
+  },
+  {
+   "text": "could",
+   "start": 59.485,
+   "end": 59.908
+  },
+  {
+   "text": "be",
+   "start": 59.908,
+   "end": 60.227
+  },
+  {
+   "text": "given,",
+   "start": 60.227,
+   "end": 60.65
+  },
+  {
+   "text": "on",
+   "start": 60.65,
+   "end": 60.97
+  },
+  {
+   "text": "October",
+   "start": 60.97,
+   "end": 61.461
+  },
+  {
+   "text": "5th.",
+   "start": 61.461,
+   "end": 61.815
+  },
+  {
+   "text": "His",
+   "start": 62.08,
+   "end": 62.369
+  },
+  {
+   "text": "illness",
+   "start": 62.369,
+   "end": 62.771
+  },
+  {
+   "text": "was",
+   "start": 62.771,
+   "end": 63.06
+  },
+  {
+   "text": "the",
+   "start": 63.06,
+   "end": 63.35
+  },
+  {
+   "text": "first",
+   "start": 63.35,
+   "end": 63.695
+  },
+  {
+   "text": "experimental",
+   "start": 63.695,
+   "end": 64.177
+  },
+  {
+   "text": "evidence",
+   "start": 64.177,
+   "end": 64.607
+  },
+  {
+   "text": "that",
+   "start": 64.607,
+   "end": 64.924
+  },
+  {
+   "text": "the",
+   "start": 64.924,
+   "end": 65.214
+  },
+  {
+   "text": "warts",
+   "start": 65.214,
+   "end": 65.559
+  },
+  {
+   "text": "and",
+   "start": 65.559,
+   "end": 65.848
+  },
+  {
+   "text": "the",
+   "start": 65.848,
+   "end": 66.138
+  },
+  {
+   "text": "fever",
+   "start": 66.138,
+   "end": 66.483
+  },
+  {
+   "text": "were",
+   "start": 66.483,
+   "end": 66.801
+  },
+  {
+   "text": "one",
+   "start": 66.801,
+   "end": 67.09
+  },
+  {
+   "text": "disease.",
+   "start": 67.09,
+   "end": 67.491
+  },
+  {
+   "text": "Then",
+   "start": 68.24,
+   "end": 68.515
+  },
+  {
+   "text": "came",
+   "start": 68.515,
+   "end": 68.791
+  },
+  {
+   "text": "the",
+   "start": 68.791,
+   "end": 69.042
+  },
+  {
+   "text": "twist.",
+   "start": 69.042,
+   "end": 69.341
+  },
+  {
+   "text": "Someone",
+   "start": 69.52,
+   "end": 69.888
+  },
+  {
+   "text": "tried",
+   "start": 69.888,
+   "end": 70.205
+  },
+  {
+   "text": "to",
+   "start": 70.205,
+   "end": 70.445
+  },
+  {
+   "text": "prosecute",
+   "start": 70.445,
+   "end": 70.865
+  },
+  {
+   "text": "his",
+   "start": 70.865,
+   "end": 71.13
+  },
+  {
+   "text": "friends",
+   "start": 71.13,
+   "end": 71.498
+  },
+  {
+   "text": "as",
+   "start": 71.498,
+   "end": 71.738
+  },
+  {
+   "text": "accessories",
+   "start": 71.738,
+   "end": 72.181
+  },
+  {
+   "text": "to",
+   "start": 72.181,
+   "end": 72.421
+  },
+  {
+   "text": "murder.",
+   "start": 72.421,
+   "end": 72.763
+  },
+  {
+   "text": "Public",
+   "start": 72.96,
+   "end": 73.349
+  },
+  {
+   "text": "opinion",
+   "start": 73.349,
+   "end": 73.767
+  },
+  {
+   "text": "quickly",
+   "start": 73.767,
+   "end": 74.185
+  },
+  {
+   "text": "sank",
+   "start": 74.185,
+   "end": 74.516
+  },
+  {
+   "text": "the",
+   "start": 74.516,
+   "end": 74.817
+  },
+  {
+   "text": "case.",
+   "start": 74.817,
+   "end": 75.148
+  },
+  {
+   "text": "Today",
+   "start": 75.36,
+   "end": 75.718
+  },
+  {
+   "text": "the",
+   "start": 75.718,
+   "end": 76.017
+  },
+  {
+   "text": "disease",
+   "start": 76.017,
+   "end": 76.433
+  },
+  {
+   "text": "carries",
+   "start": 76.433,
+   "end": 76.849
+  },
+  {
+   "text": "his",
+   "start": 76.849,
+   "end": 77.148
+  },
+  {
+   "text": "name,",
+   "start": 77.148,
+   "end": 77.477
+  },
+  {
+   "text": "and",
+   "start": 77.477,
+   "end": 77.777
+  },
+  {
+   "text": "Peru",
+   "start": 77.777,
+   "end": 78.106
+  },
+  {
+   "text": "marks",
+   "start": 78.106,
+   "end": 78.463
+  },
+  {
+   "text": "October",
+   "start": 78.463,
+   "end": 78.879
+  },
+  {
+   "text": "5th",
+   "start": 78.879,
+   "end": 79.179
+  },
+  {
+   "text": "as",
+   "start": 79.179,
+   "end": 79.449
+  },
+  {
+   "text": "the",
+   "start": 79.449,
+   "end": 79.749
+  },
+  {
+   "text": "Day",
+   "start": 79.749,
+   "end": 80.049
+  },
+  {
+   "text": "of",
+   "start": 80.049,
+   "end": 80.319
+  },
+  {
+   "text": "Peruvian",
+   "start": 80.319,
+   "end": 80.764
+  },
+  {
+   "text": "Medicine.",
+   "start": 80.764,
+   "end": 81.209
+  },
+  {
+   "text": "Would",
+   "start": 81.44,
+   "end": 81.759
+  },
+  {
+   "text": "you",
+   "start": 81.759,
+   "end": 82.027
+  },
+  {
+   "text": "have",
+   "start": 82.027,
+   "end": 82.32
+  },
+  {
+   "text": "handed",
+   "start": 82.32,
+   "end": 82.665
+  },
+  {
+   "text": "him",
+   "start": 82.665,
+   "end": 82.933
+  },
+  {
+   "text": "the",
+   "start": 82.933,
+   "end": 83.201
+  },
+  {
+   "text": "lancet?",
+   "start": 83.201,
+   "end": 83.546
+  }
+ ]
+}
