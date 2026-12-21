@@ -1,167 +1,319 @@
 {
- "script": "script/carrion-self-experiment.txt",
- "sha256": "30a64a6ee107d9903d52b5ed792e94395f95d8c3b6c5fe04f55f950de130f6c8",
- "checked": "2026-12-21",
- "claims": [
-  {
-   "n": 1,
-   "claim": "In 1885, a medical student begged his supervisors to infect him with a disease. They refused.",
-   "where": "spoken",
-   "verdict": "confirmed",
-   "source_checked": "Steensma et al. 2014, Mayo Clin Proc 89(5) e55-e56 (https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf, read in full via Firecrawl 2026-12-21); Carrillo-Ng & Cabrejos Hirashima 2026, Lab Invest 106(3) suppl. 105597, doi:10.1016/j.labinv.2025.105597 (https://www.laboratoryinvestigation.org/article/S0023-6837(25)01508-9/fulltext, abstract read in full 2026-12-21); Minnick et al. 2014, PLoS NTD 8(7) e2919, PMC4102455 (local copy /tmp/car/src/minnick2014.md, Introduction and Clinical sections read)",
-   "note": "SM14: 'he begged his supervisors at the Hospital Dos de Mayo in Lima to inoculate him with tissue from a skin lesion of an affected patient. His supervisors adamantly refused'. 1885 and 'medical student' also in CH26 and MI14. 'Infect him with a disease' is a fair plain-English rendering of inoculation with lesion tissue. Only SM14 reports the request/refusal; Salinas neither confirms nor contradicts it."
-  },
-  {
-   "n": 2,
-   "claim": "So he did it anyway. (A4: a viewer who swipes at second two leaves believing a medical student in 1885 deliberately infected himself after his supervisors refused)",
-   "where": "spoken",
-   "verdict": "confirmed",
-   "source_checked": "Steensma et al. 2014, Mayo Clin Proc 89(5) e55-e56 (https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf, read in full via Firecrawl 2026-12-21); Carrillo-Ng & Cabrejos Hirashima 2026, Lab Invest 106(3) suppl. 105597, doi:10.1016/j.labinv.2025.105597 (https://www.laboratoryinvestigation.org/article/S0023-6837(25)01508-9/fulltext, abstract read in full 2026-12-21); Minnick et al. 2014, PLoS NTD 8(7) e2919, PMC4102455 (local copy /tmp/car/src/minnick2014.md, Introduction and Clinical sections read); Salinas D. 2016, Rev Fac Med (Bogota) 64(1):93-97, doi:10.15446/revfacmed.v64n1.50932 (full text on https://revistas.unal.edu.co/index.php/revfacmed/article/view/50932, read in full 2026-12-21)",
-   "note": "SM14: 'so on August 27, 1885, Carrion took matters into his own hands'. CH26 'self-inoculated', MI14 'injected himself', SA16 'autoinoculacion'. Friends made the punctures (claim 8), but the experiment was his own; the hook leaves no false belief and holds back the outcome."
-  },
-  {
-   "n": 3,
-   "claim": "His name was Daniel Carrión, in Lima, Peru.",
-   "where": "spoken",
-   "verdict": "confirmed",
-   "source_checked": "Steensma et al. 2014, Mayo Clin Proc 89(5) e55-e56 (https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf, read in full via Firecrawl 2026-12-21)",
-   "note": "SM14: Daniel Alcides Carrion Garcia, medical student at San Marcos in Lima; experiment at Hospital Dos de Mayo, Lima. (Born in Cerro de Pasco, but the line places the event, not his birth.)"
-  },
-  {
-   "n": 4,
-   "claim": "Peru had two mysteries. A fever that had killed hundreds of railway workers.",
-   "where": "spoken",
-   "verdict": "confirmed",
-   "source_checked": "Steensma et al. 2014, Mayo Clin Proc 89(5) e55-e56 (https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf, read in full via Firecrawl 2026-12-21); Minnick et al. 2014, PLoS NTD 8(7) e2919, PMC4102455 (local copy /tmp/car/src/minnick2014.md, Introduction and Clinical sections read); Salinas D. 2016, Rev Fac Med (Bogota) 64(1):93-97, doi:10.15446/revfacmed.v64n1.50932 (full text on https://revistas.unal.edu.co/index.php/revfacmed/article/view/50932, read in full 2026-12-21)",
-   "note": "SM14 (dated 1875): 'Hundreds of railroad workers died from what soon became known as Oroya fever'. MI14 (1871): 'at least 4,000 men died'; SA16 also 1871. 'Hundreds' is the narrower figure both support (A3) and the disagreement is recorded in SOURCES; no year is spoken. 'Mystery': MI14 'the agent of the syndrome remained elusive'."
-  },
-  {
-   "n": 5,
-   "claim": "And, from the same mountain valleys, a disease of bright red warts.",
-   "where": "spoken",
-   "verdict": "confirmed",
-   "source_checked": "Steensma et al. 2014, Mayo Clin Proc 89(5) e55-e56 (https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf, read in full via Firecrawl 2026-12-21); Minnick et al. 2014, PLoS NTD 8(7) e2919, PMC4102455 (local copy /tmp/car/src/minnick2014.md, Introduction and Clinical sections read); Salinas D. 2016, Rev Fac Med (Bogota) 64(1):93-97, doi:10.15446/revfacmed.v64n1.50932 (full text on https://revistas.unal.edu.co/index.php/revfacmed/article/view/50932, read in full 2026-12-21)",
-   "note": "SM14: Peruvian warts 'seen in the same region'; the inoculated lesion was 'a bright red, active verruca'. MI14: endemic to 'high-altitude (approximately 600-3200 m) valleys in the Andes'; the outbreak was in the upper Rimac valley; VP are 'blood-filled nodular hemangiomas of the skin, termed VP or Peruvian warts'. SA16: the railway epidemic struck the 'zonas llamadas verrucogenas'."
-  },
-  {
-   "n": 6,
-   "claim": "Doctors suspected they were connected. Nobody could prove it.",
-   "where": "spoken",
-   "verdict": "confirmed",
-   "source_checked": "Steensma et al. 2014, Mayo Clin Proc 89(5) e55-e56 (https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf, read in full via Firecrawl 2026-12-21); Salinas D. 2016, Rev Fac Med (Bogota) 64(1):93-97, doi:10.15446/revfacmed.v64n1.50932 (full text on https://revistas.unal.edu.co/index.php/revfacmed/article/view/50932, read in full 2026-12-21)",
-   "note": "SM14: 'several contemporary medical experts suspected a link ... there was no direct proof of a connection.' SA16: Espinal proposed the unicist theory from clinical observation, 'pero la duda persistia'."
-  },
-  {
-   "n": 7,
-   "claim": "On August 27th, he took material from a red wart on a fourteen-year-old patient.",
-   "where": "spoken",
-   "verdict": "confirmed",
-   "source_checked": "Steensma et al. 2014, Mayo Clin Proc 89(5) e55-e56 (https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf, read in full via Firecrawl 2026-12-21); Salinas D. 2016, Rev Fac Med (Bogota) 64(1):93-97, doi:10.15446/revfacmed.v64n1.50932 (full text on https://revistas.unal.edu.co/index.php/revfacmed/article/view/50932, read in full 2026-12-21)",
-   "note": "SM14: on August 27, 1885 'He used a lancet to scrape material from a bright red, active verruca located near the eyebrows of a 14-year-old boy at the hospital'. SA16 also gives 27 August 1885 and secretions scraped from a verruga of a patient."
-  },
-  {
-   "n": 8,
-   "claim": "When he couldn't manage it himself, his friends took the lancet and inoculated both his arms. Four times.",
-   "where": "spoken",
-   "verdict": "confirmed",
-   "source_checked": "Steensma et al. 2014, Mayo Clin Proc 89(5) e55-e56 (https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf, read in full via Firecrawl 2026-12-21)",
-   "note": "SM14: 'Because Carrion had difficulty inoculating his own arms ... several of his friends, including a young physician named Evaristo Chavez, took the lancet from him and made 4 inoculations, 2 in each of Carrion's arms.' 'Couldn't manage it' is within rounding of 'had difficulty'. 'Four times' is the total (4, two per arm), which is how the line reads; optional clarity tweak, not required: 'Four times, two in each arm.'"
-  },
-  {
-   "n": 9,
-   "claim": "Then he wrote down everything.",
-   "where": "spoken",
-   "verdict": "confirmed",
-   "source_checked": "Steensma et al. 2014, Mayo Clin Proc 89(5) e55-e56 (https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf, read in full via Firecrawl 2026-12-21); Carrillo-Ng & Cabrejos Hirashima 2026, Lab Invest 106(3) suppl. 105597, doi:10.1016/j.labinv.2025.105597 (https://www.laboratoryinvestigation.org/article/S0023-6837(25)01508-9/fulltext, abstract read in full 2026-12-21)",
-   "note": "SM14: 'Carrion then took detailed notes on the evolution of his condition.' CH26: 'He documented his symptoms'. 'Everything' is narrative emphasis on 'detailed notes', not a new claim."
-  },
-  {
-   "n": 10,
-   "claim": "Three weeks later came fever and chills.",
-   "where": "spoken",
-   "verdict": "confirmed",
-   "source_checked": "Steensma et al. 2014, Mayo Clin Proc 89(5) e55-e56 (https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf, read in full via Firecrawl 2026-12-21); Salinas D. 2016, Rev Fac Med (Bogota) 64(1):93-97, doi:10.15446/revfacmed.v64n1.50932 (full text on https://revistas.unal.edu.co/index.php/revfacmed/article/view/50932, read in full 2026-12-21)",
-   "note": "SM14: 'no further symptoms until 3 weeks later' (ankle pain 17 Sept), 'but 2 days later he came down with cramps, fevers, chills, and headaches' (~19 Sept, 23 days after 27 Aug). SA16: symptoms began 'a los veintiun dias'. 'Three weeks' is fair rounding."
-  },
-  {
-   "n": 11,
-   "claim": "Then his skin turned yellow.",
-   "where": "spoken",
-   "verdict": "confirmed",
-   "source_checked": "Steensma et al. 2014, Mayo Clin Proc 89(5) e55-e56 (https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf, read in full via Firecrawl 2026-12-21)",
-   "note": "SM14: 'By September 22, he was very ill: jaundiced and pale'."
-  },
-  {
-   "n": 12,
-   "claim": "Soon he was too weak to write, so his friends kept the notes for him.",
-   "where": "spoken",
-   "verdict": "confirmed",
-   "source_checked": "Steensma et al. 2014, Mayo Clin Proc 89(5) e55-e56 (https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf, read in full via Firecrawl 2026-12-21)",
-   "note": "SM14: 'From September 26 he was too weak to continue to take notes on his own, so his friends continued his research project even as they were also attending to him at the bedside.' 'On his own' implies the notes went on with help; 'kept the notes for him' matches."
-  },
-  {
-   "n": 13,
-   "claim": "From a wart, he had caught the killer fever.",
-   "where": "spoken",
-   "verdict": "confirmed",
-   "source_checked": "Carrillo-Ng & Cabrejos Hirashima 2026, Lab Invest 106(3) suppl. 105597, doi:10.1016/j.labinv.2025.105597 (https://www.laboratoryinvestigation.org/article/S0023-6837(25)01508-9/fulltext, abstract read in full 2026-12-21); Minnick et al. 2014, PLoS NTD 8(7) e2919, PMC4102455 (local copy /tmp/car/src/minnick2014.md, Introduction and Clinical sections read); Salinas D. 2016, Rev Fac Med (Bogota) 64(1):93-97, doi:10.15446/revfacmed.v64n1.50932 (full text on https://revistas.unal.edu.co/index.php/revfacmed/article/view/50932, read in full 2026-12-21)",
-   "note": "CH26: 'Carrion's self-experimentation induced the acute febrile illness known as Oroya fever'. MI14: he 'injected himself with exudate from a verruga lesion, then developed OF and died'. SA16: he recognised his illness as Oroya fever. 'Killer' fits MI14 (fatal in 40-88% untreated) and claim 4."
-  },
-  {
-   "n": 14,
-   "claim": "Doctors approved a blood transfusion, a desperate step back then. He died before it could be given",
-   "where": "spoken",
-   "verdict": "confirmed",
-   "source_checked": "Steensma et al. 2014, Mayo Clin Proc 89(5) e55-e56 (https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf, read in full via Firecrawl 2026-12-21)",
-   "note": "SM14: 'The day before his death, a blood transfusion was authorized by a hospital committee (transfusions were considered extremely dangerous in the era ... and were only used in desperate cases), but Carrion died before any blood could be administered.' A hospital committee authorising a medical procedure = 'doctors approved'; acceptable paraphrase."
-  },
-  {
-   "n": 15,
-   "claim": "...on October 5th. (date of death)",
-   "where": "spoken",
-   "verdict": "confirmed",
-   "source_checked": "Carrillo-Ng & Cabrejos Hirashima 2026, Lab Invest 106(3) suppl. 105597, doi:10.1016/j.labinv.2025.105597 (https://www.laboratoryinvestigation.org/article/S0023-6837(25)01508-9/fulltext, abstract read in full 2026-12-21); Peru, Ley N. 29799 (https://leyes.congreso.gob.pe/Documentos/Leyes/29799.pdf, read 2026-12-21)",
-   "note": "CH26: 'He documented his symptoms until his death on October 5, 1885.' SM14 gives no date. Consistent with Ley 29799 choosing 5 October to honour him. Year 1885 already given in the hook."
-  },
-  {
-   "n": 16,
-   "claim": "His illness was the first experimental evidence that the warts and the fever were one disease.",
-   "where": "spoken",
-   "verdict": "confirmed",
-   "source_checked": "Salinas D. 2016, Rev Fac Med (Bogota) 64(1):93-97, doi:10.15446/revfacmed.v64n1.50932 (full text on https://revistas.unal.edu.co/index.php/revfacmed/article/view/50932, read in full 2026-12-21); Minnick et al. 2014, PLoS NTD 8(7) e2919, PMC4102455 (local copy /tmp/car/src/minnick2014.md, Introduction and Clinical sections read); Carrillo-Ng & Cabrejos Hirashima 2026, Lab Invest 106(3) suppl. 105597, doi:10.1016/j.labinv.2025.105597 (https://www.laboratoryinvestigation.org/article/S0023-6837(25)01508-9/fulltext, abstract read in full 2026-12-21); Steensma et al. 2014, Mayo Clin Proc 89(5) e55-e56 (https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf, read in full via Firecrawl 2026-12-21)",
-   "note": "SA16: his experiment 'aporto experimentalmente la evidencia clinica de que la fiebre de la Oroya y la verruga peruana eran la misma enfermedad'; earlier support was folk knowledge and Espinal's 'evidencia clinica observacional' only, so his is the first experimental evidence; final proof Noguchi 1926 (also SM14). SM14: before him 'no direct proof'. MI14/CH26 go further ('revealed', 'confirming'); the script makes the narrower claim (A3). Wording does not claim he intended to test the link, which SA16 says he did not."
-  },
-  {
-   "n": 17,
-   "claim": "Then came the twist. Someone tried to prosecute his friends as accessories to murder.",
-   "where": "spoken",
-   "verdict": "confirmed",
-   "source_checked": "Steensma et al. 2014, Mayo Clin Proc 89(5) e55-e56 (https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf, read in full via Firecrawl 2026-12-21)",
-   "note": "SM14: 'There was a brief attempt to prosecute his friends, including Dr. Chavez, as accessories to murder'. SM14 does not name who brought it; 'someone' claims no more."
-  },
-  {
-   "n": 18,
-   "claim": "Public opinion quickly sank the case.",
-   "where": "spoken",
-   "verdict": "confirmed",
-   "source_checked": "Steensma et al. 2014, Mayo Clin Proc 89(5) e55-e56 (https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf, read in full via Firecrawl 2026-12-21)",
-   "note": "SM14: 'but the legal case quickly fell apart owing to overwhelming public sentiment.'"
-  },
-  {
-   "n": 19,
-   "claim": "Today the disease carries his name",
-   "where": "spoken",
-   "verdict": "confirmed",
-   "source_checked": "Steensma et al. 2014, Mayo Clin Proc 89(5) e55-e56 (https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf, read in full via Firecrawl 2026-12-21); Minnick et al. 2014, PLoS NTD 8(7) e2919, PMC4102455 (local copy /tmp/car/src/minnick2014.md, Introduction and Clinical sections read)",
-   "note": "SM14: 'Oroya fever became known as Carrion's disease.' MI14: 'South American bartonellosis is commonly known as Carrion's disease.' CH26 title also uses it."
-  },
-  {
-   "n": 20,
-   "claim": "and Peru marks October 5th as the Day of Peruvian Medicine.",
-   "where": "spoken",
-   "verdict": "confirmed",
-   "source_checked": "Peru, Ley N. 29799 (https://leyes.congreso.gob.pe/Documentos/Leyes/29799.pdf, read 2026-12-21); Carrillo-Ng & Cabrejos Hirashima 2026, Lab Invest 106(3) suppl. 105597, doi:10.1016/j.labinv.2025.105597 (https://www.laboratoryinvestigation.org/article/S0023-6837(25)01508-9/fulltext, abstract read in full 2026-12-21); Salinas D. 2016, Rev Fac Med (Bogota) 64(1):93-97, doi:10.15446/revfacmed.v64n1.50932 (full text on https://revistas.unal.edu.co/index.php/revfacmed/article/view/50932, read in full 2026-12-21)",
-   "note": "Ley 29799 (promulgated 29 Oct 2011), art. 2: 'Establecese el 5 de octubre de cada ano Dia de la Medicina Peruana', within the law declaring Carrion national hero. CH26 and SA16 agree. Dated 'as of December 2026' in SOURCES (G3); no later repeal found in the sources read."
-  }
- ]
+  "script": "script/carrion-self-experiment.txt",
+  "sha256": "534dd14bb7c4554cc68305dc4b73c7dd611850651893eee6a510768aefa53d95",
+  "checked": "2026-12-21",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "In 1885, a medical student begged his supervisors to infect him with a disease.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl)",
+      "note": "SM14: he 'begged his supervisors at the Hospital Dos de Mayo in Lima to inoculate him with tissue from a skin lesion of an affected patient'. He was a student at San Marcos (SM14) and the inoculation was 27 Aug 1885. 'Infect him with a disease' is a fair plain-language reading of 'inoculate him with tissue from a skin lesion'."
+    },
+    {
+      "n": 2,
+      "claim": "They refused. So he did it anyway.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl); https://www.laboratoryinvestigation.org/article/S0023-6837(25)01508-9/pdf (CH26, doi:10.1016/j.labinv.2025.105597, full abstract); PMC4102455 / doi:10.1371/journal.pntd.0002919 (MI14; PMC copy at /tmp/car/src/minnick2014.md, wording also checked on journals.plos.org)",
+      "note": "SM14: 'His supervisors adamantly refused, so on August 27, 1885, Carrión took matters into his own hands.' Friends did the actual inoculations (see claim 10), but SM14, CH26 ('self-inoculated') and MI14 ('injected himself') all describe it as his own act, so 'he did it anyway' holds for a viewer who stops here."
+    },
+    {
+      "n": 3,
+      "claim": "Hook as heard by a viewer who swipes away at second two: a 19th-century medical student asked to be deliberately infected and was refused (A4).",
+      "where": "spoken (hook, A4)",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl)",
+      "note": "True as it stands (SM14). It gives no motive, outcome or cure, so a viewer who leaves early takes away nothing false."
+    },
+    {
+      "n": 4,
+      "claim": "His name was Daniel Carrión, in Lima, Peru.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl)",
+      "note": "SM14: Daniel Alcides Carrión García, studying at the Faculty of Medicine of the Universidad Mayor de San Marcos in Lima; died in Lima in 1885."
+    },
+    {
+      "n": 5,
+      "claim": "Peru had two mysteries. A fever that had killed hundreds of railway workers.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl); PMC4102455 / doi:10.1371/journal.pntd.0002919 (MI14; PMC copy at /tmp/car/src/minnick2014.md, wording also checked on journals.plos.org)",
+      "note": "SM14: building the Callao-La Oroya railway, 'Hundreds of railroad workers died from what soon became known as \"Oroya fever\"' (SM14 dates it 1875). MI14 dates the outbreak to 1871 and gives 'at least 4,000 men died'. 'Hundreds' is SM14's figure and the lower bound both support. No year is spoken, so the 1871/1875 disagreement does not touch the wording. The SOURCES block records the disagreement (A3)."
+    },
+    {
+      "n": 6,
+      "claim": "And, from the same mountain valleys, a disease of bright red warts.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl); PMC4102455 / doi:10.1371/journal.pntd.0002919 (MI14; PMC copy at /tmp/car/src/minnick2014.md, wording also checked on journals.plos.org)",
+      "note": "SM14: 'a peculiar cutaneous malady seen in the same region, \"Peruvian warts\" - verruga peruana', and 'a bright red, active verruca'; SM14 and MI14 put the disease in Andean valleys (500-3000 m / about 600-3200 m). MI14 (PLOS text): 'blood-filled nodular hemangiomas of the skin, termed VP or Peruvian warts'. The local PMC markdown copy breaks that sentence across link markup, but the journal page has it as quoted."
+    },
+    {
+      "n": 7,
+      "claim": "Doctors suspected they were connected. Nobody could prove it.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl); https://revistas.unal.edu.co/index.php/revfacmed/article/view/50932 (SA16, doi:10.15446/revfacmed.v64n1.50932, full text)",
+      "note": "SM14: 'several contemporary medical experts suspected a link ... there was no direct proof of a connection.' SA16 adds that the unitary idea existed in traditional medicine (1764) and in Espinal's clinical observation, but had no experimental evidence. The wording is consistent with both."
+    },
+    {
+      "n": 8,
+      "claim": "Implied by the order of lines 5-6: he inoculated himself in order to test whether the warts and the fever were linked.",
+      "where": "spoken (implication)",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl); https://www.laboratoryinvestigation.org/article/S0023-6837(25)01508-9/pdf (CH26, doi:10.1016/j.labinv.2025.105597, full abstract); https://revistas.unal.edu.co/index.php/revfacmed/article/view/50932 (SA16, doi:10.15446/revfacmed.v64n1.50932, full text)",
+      "note": "The sources disagree. SM14 ('Realizing that the key unanswered question ... was whether it was linked to Oroya fever ... he begged') and CH26 ('to investigate their relationship') support this reading. SA16, quoting his diary, says he did not believe in the link and set out to reproduce the verruga, accepting the link only as his illness progressed. The script states no motive. The sequence follows the reading of two A2 sources, and SA16's dissent is recorded in the SOURCES block. Confirmed as worded. Do not add an explicit motive line."
+    },
+    {
+      "n": 9,
+      "claim": "On August 27th, he took material from a red wart on a fourteen-year-old patient.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl); https://revistas.unal.edu.co/index.php/revfacmed/article/view/50932 (SA16, doi:10.15446/revfacmed.v64n1.50932, full text)",
+      "note": "SM14: on August 27, 1885, 'He used a lancet to scrape material from a bright red, active verruca located near the eyebrows of a 14-year-old boy at the hospital'. SA16 also gives 27 Aug 1885 and secretions scraped from a patient's verruga."
+    },
+    {
+      "n": 10,
+      "claim": "When he couldn't manage it himself, his friends took the lancet and inoculated both his arms. Four times.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl)",
+      "note": "SM14: 'Because Carrión had difficulty inoculating his own arms ... several of his friends, including a young physician named Evaristo Chavez, took the lancet from him and made 4 inoculations, 2 in each of Carrión's arms.' 'Couldn't manage it himself' is a fair simplification of 'had difficulty', given that they took the lancet from him."
+    },
+    {
+      "n": 11,
+      "claim": "Then he wrote down everything.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl); https://www.laboratoryinvestigation.org/article/S0023-6837(25)01508-9/pdf (CH26, doi:10.1016/j.labinv.2025.105597, full abstract)",
+      "note": "SM14: 'Carrión then took detailed notes on the evolution of his condition'; CH26: 'He documented his symptoms until his death'. 'Everything' is a mild simplification of 'detailed notes' and is within A3 limits."
+    },
+    {
+      "n": 12,
+      "claim": "Three weeks later came fever and chills.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl); https://revistas.unal.edu.co/index.php/revfacmed/article/view/50932 (SA16, doi:10.15446/revfacmed.v64n1.50932, full text)",
+      "note": "SM14: 'no further symptoms until 3 weeks later' (ankle pain on 17 Sep), then 2 days later 'cramps, fevers, chills, and headaches'. SA16: symptoms began 'a los veintiún días'. Fever began about 23 days after 27 Aug, so 'three weeks later' is acceptable rounding."
+    },
+    {
+      "n": 13,
+      "claim": "Then his skin turned yellow.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl)",
+      "note": "SM14: 'By September 22, he was very ill: jaundiced and pale'."
+    },
+    {
+      "n": 14,
+      "claim": "Soon he was too weak to write, so his friends kept the notes for him.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl)",
+      "note": "SM14: 'From September 26 he was too weak to continue to take notes on his own, so his friends continued his research project'."
+    },
+    {
+      "n": 15,
+      "claim": "From a wart, he had caught the killer fever.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.laboratoryinvestigation.org/article/S0023-6837(25)01508-9/pdf (CH26, doi:10.1016/j.labinv.2025.105597, full abstract); PMC4102455 / doi:10.1371/journal.pntd.0002919 (MI14; PMC copy at /tmp/car/src/minnick2014.md, wording also checked on journals.plos.org); https://revistas.unal.edu.co/index.php/revfacmed/article/view/50932 (SA16, doi:10.15446/revfacmed.v64n1.50932, full text)",
+      "note": "CH26: his self-experimentation 'induced the acute febrile illness known as Oroya fever'. MI14: he 'injected himself with exudate from a verruga lesion, then developed OF and died'; OF 'can be fatal in 40%-88%' without antibiotics (SM14: 40-90%), which supports 'killer'. SA16 has him recognising his illness as Oroya fever."
+    },
+    {
+      "n": 16,
+      "claim": "Doctors approved a blood transfusion, a desperate step back then.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl)",
+      "note": "SM14: 'a blood transfusion was authorized by a hospital committee (transfusions were considered extremely dangerous in the era ... and were only used in desperate cases)'."
+    },
+    {
+      "n": 17,
+      "claim": "He died before it could be given, on October 5th.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl); https://www.laboratoryinvestigation.org/article/S0023-6837(25)01508-9/pdf (CH26, doi:10.1016/j.labinv.2025.105597, full abstract)",
+      "note": "SM14: 'Carrión died before any blood could be administered' (transfusion authorised the day before his death). CH26: 'until his death on October 5, 1885'. CH26 is a published meeting abstract with a DOI, and its date agrees with the 5 October commemoration in Ley 29799 and SA16."
+    },
+    {
+      "n": 18,
+      "claim": "His illness was the first experimental evidence that the warts and the fever were one disease.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://revistas.unal.edu.co/index.php/revfacmed/article/view/50932 (SA16, doi:10.15446/revfacmed.v64n1.50932, full text); https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl); PMC4102455 / doi:10.1371/journal.pntd.0002919 (MI14; PMC copy at /tmp/car/src/minnick2014.md, wording also checked on journals.plos.org); https://www.laboratoryinvestigation.org/article/S0023-6837(25)01508-9/pdf (CH26, doi:10.1016/j.labinv.2025.105597, full abstract)",
+      "note": "SA16: Carrión 'obtuvo la evidencia clínica-experimental' of the unitary theory. Earlier support was traditional or clinical-observational (Cosme Bueno, Espinal), and the final bacteriological proof came from Noguchi in 1926; SM14 also credits Noguchi. SM14: before him 'no direct proof of a connection'. MI14: the common etiology 'was revealed' by his case. CH26: 'sequential stages of a single infectious disease'. 'First experimental evidence' is the narrower wording these sources support; the script does not say 'proved'."
+    },
+    {
+      "n": 19,
+      "claim": "Then came the twist. Someone tried to prosecute his friends as accessories to murder.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl)",
+      "note": "SM14: 'There was a brief attempt to prosecute his friends, including Dr. Chavez, as accessories to murder'. SM14 does not say who brought the case, so the vague 'someone' is appropriate."
+    },
+    {
+      "n": 20,
+      "claim": "Public opinion quickly sank the case.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl)",
+      "note": "SM14: 'the legal case quickly fell apart owing to overwhelming public sentiment.'"
+    },
+    {
+      "n": 21,
+      "claim": "Today the disease carries his name",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl); PMC4102455 / doi:10.1371/journal.pntd.0002919 (MI14; PMC copy at /tmp/car/src/minnick2014.md, wording also checked on journals.plos.org)",
+      "note": "SM14: 'Oroya fever became known as \"Carrión's disease.\"'; MI14: 'South American bartonellosis is commonly known as Carrión's disease'."
+    },
+    {
+      "n": 22,
+      "claim": "Peru marks October 5th as the Day of Peruvian Medicine.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://leyes.congreso.gob.pe/Documentos/Leyes/29799.pdf (Ley 29799); https://www.laboratoryinvestigation.org/article/S0023-6837(25)01508-9/pdf (CH26, doi:10.1016/j.labinv.2025.105597, full abstract); https://revistas.unal.edu.co/index.php/revfacmed/article/view/50932 (SA16, doi:10.15446/revfacmed.v64n1.50932, full text)",
+      "note": "Ley 29799 (2011), amended art. 2: 'Establécese el 5 de octubre de cada año Día de la Medicina Peruana', in the law honouring Carrión. CH26 and SA16 agree. CH26 itself cites a blog for this point, but the law text itself is the A2 source."
+    },
+    {
+      "n": 23,
+      "claim": "DANIEL CARRIÓN, LIMA 1885",
+      "where": "on-screen: line 2 tag",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl)",
+      "note": "SM14: medical student in Lima; self-experiment on 27 Aug 1885; died in Lima in 1885."
+    },
+    {
+      "n": 24,
+      "claim": "AUGUST 27, 1885",
+      "where": "on-screen: line 6 tag",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl); https://revistas.unal.edu.co/index.php/revfacmed/article/view/50932 (SA16, doi:10.15446/revfacmed.v64n1.50932, full text)",
+      "note": "SM14 and SA16 both give 27 August 1885."
+    },
+    {
+      "n": 25,
+      "claim": "BOTH ARMS, 4 TIMES",
+      "where": "on-screen: line 7 tag",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl)",
+      "note": "SM14: 'made 4 inoculations, 2 in each of Carrión's arms'."
+    },
+    {
+      "n": 26,
+      "claim": "OCTOBER 5, 1885",
+      "where": "on-screen: line 13 tag",
+      "verdict": "confirmed",
+      "source_checked": "https://www.laboratoryinvestigation.org/article/S0023-6837(25)01508-9/pdf (CH26, doi:10.1016/j.labinv.2025.105597, full abstract)",
+      "note": "CH26: 'his death on October 5, 1885'. Consistent with Ley 29799's 5 October date."
+    },
+    {
+      "n": 27,
+      "claim": "ONE DISEASE",
+      "where": "on-screen: line 15 tag",
+      "verdict": "confirmed",
+      "source_checked": "https://www.laboratoryinvestigation.org/article/S0023-6837(25)01508-9/pdf (CH26, doi:10.1016/j.labinv.2025.105597, full abstract); https://revistas.unal.edu.co/index.php/revfacmed/article/view/50932 (SA16, doi:10.15446/revfacmed.v64n1.50932, full text)",
+      "note": "CH26: 'sequential stages of a single infectious disease'. The tag appears while 'first experimental evidence ... one disease' is spoken, so in context it labels the finding, not a claim of proof. SA16 and SM14 (Noguchi) confirm that the two are one disease."
+    },
+    {
+      "n": 28,
+      "claim": "CARRIÓN'S DISEASE",
+      "where": "on-screen: line 18 tag",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl); PMC4102455 / doi:10.1371/journal.pntd.0002919 (MI14; PMC copy at /tmp/car/src/minnick2014.md, wording also checked on journals.plos.org)",
+      "note": "SM14 and MI14 both use the name Carrión's disease."
+    },
+    {
+      "n": 29,
+      "claim": "A 19th-century hospital ward where he asks his supervisors",
+      "where": "scene: ward",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl)",
+      "note": "SM14: he asked his supervisors at the Hospital Dos de Mayo in Lima, and the boy patient was in a ward bed (No. 5). A generic period ward with iron beds makes no false claim. If a boy is visible in a bed, it reads as consistent with SM14, not as a likeness."
+    },
+    {
+      "n": 30,
+      "claim": "A railway being built on an Andean mountain slope with workers",
+      "where": "scene: railway",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl); PMC4102455 / doi:10.1371/journal.pntd.0002919 (MI14; PMC copy at /tmp/car/src/minnick2014.md, wording also checked on journals.plos.org)",
+      "note": "SM14: the Callao-La Oroya railway into the Andes was delayed by the fever; MI14: workers in the upper Rimac valley building the line to La Oroya."
+    },
+    {
+      "n": 31,
+      "claim": "A generic forearm with bright red raised skin lesions illustrating the disease",
+      "where": "scene: verruga lesions",
+      "verdict": "confirmed",
+      "source_checked": "PMC4102455 / doi:10.1371/journal.pntd.0002919 (MI14; PMC copy at /tmp/car/src/minnick2014.md, wording also checked on journals.plos.org); https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl)",
+      "note": "MI14: verrugae 'usually occur on the head and extremities'; lesions are 'multiple red papules' or 'blood-filled nodules'. SM14: 'bright red, active verruca'. It is generic, not the 14-year-old (whose lesion SM14 places near the eyebrows), and is described that way."
+    },
+    {
+      "n": 32,
+      "claim": "Doctors comparing case books (suspected link, no proof)",
+      "where": "scene: doctors",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl)",
+      "note": "An illustration of SM14's 'several contemporary medical experts suspected a link'. It makes no specific factual claim."
+    },
+    {
+      "n": 33,
+      "claim": "Friends with a lancet at his upper arm",
+      "where": "scene: inoculation",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl)",
+      "note": "SM14: friends 'took the lancet from him and made 4 inoculations, 2 in each of Carrión's arms'. SM14 does not name a site on the arm, and an upper-arm site is consistent with 'arms'. The scene is symbolic, with no wound close-up."
+    },
+    {
+      "n": 34,
+      "claim": "Carrión writing notes",
+      "where": "scene: notes",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl)",
+      "note": "SM14: 'took detailed notes on the evolution of his condition'."
+    },
+    {
+      "n": 35,
+      "claim": "Carrión in bed with fever and yellowing skin, a friend writing for him",
+      "where": "scene: illness",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl)",
+      "note": "SM14: fever and chills from about 19 Sep, jaundiced by 22 Sep, friends kept notes from 26 Sep while 'attending to him at the bedside'."
+    },
+    {
+      "n": 36,
+      "claim": "Doctors beside the bed with a period glass transfusion apparatus that is never used",
+      "where": "scene: transfusion",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl)",
+      "note": "SM14: a transfusion was authorised the day before his death but 'Carrión died before any blood could be administered'. Showing the apparatus unused matches that."
+    },
+    {
+      "n": 37,
+      "claim": "The same bed empty (his death)",
+      "where": "scene: death",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl); https://www.laboratoryinvestigation.org/article/S0023-6837(25)01508-9/pdf (CH26, doi:10.1016/j.labinv.2025.105597, full abstract)",
+      "note": "Symbolic depiction of his death (SM14; date from CH26)."
+    },
+    {
+      "n": 38,
+      "claim": "A clerk with legal papers and townspeople reading newspapers",
+      "where": "scene: prosecution",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl)",
+      "note": "An illustration of SM14's 'brief attempt to prosecute his friends ... fell apart owing to overwhelming public sentiment'. Newspapers stand in for public sentiment, and no specific document is claimed."
+    },
+    {
+      "n": 39,
+      "claim": "A present-day Peruvian hospital corridor with a flag and a candle",
+      "where": "scene: legacy",
+      "verdict": "confirmed",
+      "source_checked": "https://leyes.congreso.gob.pe/Documentos/Leyes/29799.pdf (Ley 29799); https://www.mayoclinicproceedings.org/article/S0025-6196(14)00335-8/pdf (SM14, full text, Firecrawl)",
+      "note": "An illustration of the Day of Peruvian Medicine (Ley 29799) and his national-hero status (SM14). There is no real portrait or named institution, so it makes no specific claim."
+    }
+  ]
 }
