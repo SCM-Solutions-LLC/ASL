@@ -3,9 +3,9 @@
 # Run detached:  caffeinate -i nohup tools/blender/carrion_shots.sh OUTDIR 01-plea 03-railway ... > shots.log 2>&1 &
 # Frames go to $FRAMES_DIR/<shot>/ (default OUTDIR/.frames) and resume where they stopped.
 set -euo pipefail
-cd "$(dirname "$0")"
-OUT=$(cd "${1:?outdir}" && pwd); shift
+OUT=$(cd "${1:?outdir}" && pwd); shift  # resolve before the cd below
 FR=${FRAMES_DIR:-$OUT/.frames}
+cd "$(dirname "$0")"
 for s in "$@"; do
   t0=$(date +%s)
   blender -b --factory-startup --python carrion_world.py -- --scene "$s" --samples 24 --pct "${PCT:-100}" \

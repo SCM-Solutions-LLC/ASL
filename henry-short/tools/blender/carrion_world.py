@@ -487,8 +487,14 @@ def hand(rig, side):
     return bone_world(rig, f"wrist.{side}")
 
 
+DARK_HAIR = [(0.012, 0.01, 0.009), (0.025, 0.018, 0.013), (0.04, 0.028, 0.02)]
+LIMA_SKIN = [(0.9, 0.76, 0.62), (0.82, 0.64, 0.5), (0.72, 0.54, 0.4), (0.94, 0.84, 0.72), (0.78, 0.6, 0.45)]
+CARRION_SKIN = (0.8, 0.63, 0.49)  # warm light-brown mestizo; the one Carrión in every shot
+
+
 def person(loc, yaw=0.0, *, sex="m", age="middle", pose_name="stand", clothes=("male_casualsuit02",), shoes="shoes01",
-           hair="short02", tint=None, seed=None, child=False, height=None, weight=None, look=0.0, tilt=0.0, age_value=None, race=None, skin=None):
+           hair="short02", tint=None, seed=None, child=False, height=None, weight=None, look=0.0, tilt=0.0, age_value=None, race=None, skin=None,
+           tone=None):
     """A posed, clothed MakeHuman figure, feet at `loc`. yaw 0 faces -y (toward a camera on -y).
     `look` turns the head (radians, + to the figure's left), `tilt` nods it (+ down)."""
     N_PEOPLE[0] += 1
@@ -531,6 +537,15 @@ def person(loc, yaw=0.0, *, sex="m", age="middle", pose_name="stand", clothes=("
     for k, o in objs.items():
         if tint and k in tint:
             recolor(o, tint[k])
+    if hair in objs and not (tint and hair in tint):  # Lima, 1885: black to dark-brown hair unless told otherwise
+        recolor(objs[hair], r.choice(DARK_HAIR))
+    for slot in objs[hair].material_slots if hair in objs else ():  # hair: no cloth sheen, which greys black hair under lamps
+        b = next((n for n in slot.material.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if b is not None:
+            b.inputs["Roughness"].default_value = 0.5
+            if "Sheen Weight" in b.inputs:
+                b.inputs["Sheen Weight"].default_value = 0.0
+    pale(bm, tone=tone or r.choice(LIMA_SKIN))  # mestizo and criollo skin tones over the light base skin
     pose(rig, pose_name)
     if look:
         turn(rig, "neck01", (0, 0, 1), look * 0.5)
@@ -679,27 +694,76 @@ def pale(bm, tone=(1.0, 0.9, 0.66)):
         nt.links.new(mx.outputs[2], b.inputs["Base Color"])
 
 
+def posed_points(obj):
+    """World positions of every vertex of `obj` as posed, with its MASK modifiers switched off for the read."""
+    masks = [m for m in obj.modifiers if m.type == "MASK" and m.show_viewport]
+    for m in masks:
+        m.show_viewport = False
+    ev = obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    me = ev.to_mesh()
+    pts = [ev.matrix_world @ v.co for v in me.vertices] if len(me.vertices) == len(obj.data.vertices) else None
+    ev.to_mesh_clear()
+    for m in masks:
+        m.show_viewport = True
+    return pts
+
+
 def roll_sleeve(rig, bm, cloth, side, col, upper=False):
-    """Bare the arm: hide the sleeve below the elbow (or, `upper`, below the shoulder), show the arm under it,
-    and add a rolled cuff where the sleeve now ends."""
-    pre = ("upperarm", "lowerarm", "wrist", "finger", "metacarpal") if upper else ("lowerarm", "wrist", "finger", "metacarpal")
-    names = {g.index for g in cloth.vertex_groups if g.name.startswith(pre) and g.name.endswith(f".{side}")}
+    """Bare the arm: cut the sleeve on a clean ring across the arm (just below the shoulder if `upper`, else just
+    below the elbow), show the arm under it, and roll a cuff over the cut edge so no hole or ragged edge shows."""
+    bone = f"upperarm01.{side}" if upper else f"lowerarm01.{side}"
+    j = bone_world(rig, bone, tail=False)
+    d = (bone_world(rig, bone) - j).normalized()
+    at, reach = (0.075, 0.072) if upper else (0.06, 0.07)  # cut plane along the arm; radius that counts as "arm"
+
+    def on_arm(p):
+        v = p - j
+        along = v.dot(d)
+        return along > at and (v - along * d).length < reach
+
+    def near_cut(p):  # body skin around the cut and the armpit, kept so nothing shows through
+        v = p - j
+        along = v.dot(d)
+        return along > at - 0.03 and (v - along * d).length < reach
+    pts = posed_points(cloth)
+    if pts is None:  # topology changed by a modifier: fall back to the bone weights
+        pre = ("upperarm", "lowerarm", "wrist", "finger", "metacarpal") if upper else ("lowerarm", "wrist", "finger", "metacarpal")
+        names = {g.index for g in cloth.vertex_groups if g.name.startswith(pre) and g.name.endswith(f".{side}")}
+        gone = {v.index for v in cloth.data.vertices if any(g.group in names and g.weight > 0.35 for g in v.groups)}
+    else:
+        below = {g.index for g in cloth.vertex_groups if g.name.startswith(("lowerarm", "wrist", "finger", "metacarpal")) and g.name.endswith(f".{side}")}
+        gone = {i for i, p in enumerate(pts) if on_arm(p)}
+        if upper:  # past the elbow the forearm bends off the upper-arm axis: take that sleeve by its bone weights
+            gone |= {v.index for v in cloth.data.vertices if any(g.group in below and g.weight > 0.2 for g in v.groups)}
     cut = cloth.vertex_groups.new(name="rolled")
-    cut.add([v.index for v in cloth.data.vertices if any(g.group in names and g.weight > 0.35 for g in v.groups)], 1.0, "REPLACE")
+    cut.add(sorted(gone), 1.0, "REPLACE")
     m = cloth.modifiers.new("rolled", "MASK")
     m.vertex_group, m.invert_vertex_group = "rolled", True
-    bnames = {g.index for g in bm.vertex_groups if g.name.startswith(pre) and g.name.endswith(f".{side}")}
-    arm = [v.index for v in bm.data.vertices if any(g.group in bnames and g.weight > 0.2 for g in v.groups)]
+    bpts = posed_points(bm)
+    if bpts is not None:
+        keep = [i for i, p in enumerate(bpts) if near_cut(p) or on_arm(p)]
+        bbelow = {g.index for g in bm.vertex_groups if g.name.startswith(("lowerarm", "wrist", "finger", "metacarpal")) and g.name.endswith(f".{side}")}
+        keep += [v.index for v in bm.data.vertices if any(g.group in bbelow and g.weight > 0.2 for g in v.groups)]  # the whole bare forearm
+    else:
+        bnames = {g.index for g in bm.vertex_groups if g.name.startswith(("upperarm", "lowerarm", "wrist", "finger", "metacarpal")) and g.name.endswith(f".{side}")}
+        keep = [v.index for v in bm.data.vertices if any(g.group in bnames and g.weight > 0.2 for g in v.groups)]
     for g in bm.vertex_groups:
         if g.name.startswith("Delete."):
-            g.remove(arm)
-    bone = f"upperarm01.{side}" if upper else f"lowerarm01.{side}"
-    el = bone_world(rig, bone, tail=False)
-    d = (bone_world(rig, bone) - el).normalized()
-    c = el + d * (0.02 if upper else 0.06)
-    o = ring("cuff", c, 0.075 if upper else 0.052, 0.028, plain("cuff", col, 0.85, sheen=0.4))
+            g.remove(keep)
+    rim = [pts[i] for e in cloth.data.edges if (e.vertices[0] in gone) != (e.vertices[1] in gone)
+           for i in e.vertices if i not in gone] if pts else []
+    c = j + d * at
+    R = (0.07 if upper else 0.05)
+    if len(rim) > 6:
+        r_ = sorted(((p - c) - (p - c).dot(d) * d).length for p in rim)
+        R = min(max(r_[len(r_) // 2], 0.045), 0.09)  # on the cut edge itself (median radius), so the roll covers it
+    t = 0.019 if upper else 0.015
+    o = ring("cuff", c, R, t, plain("cuff", col, 0.85, sheen=0.4))
     o.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
-    lumpy(o, 0.02, 0.006)
+    o.scale = (1, 1, 0.9)  # a roll of cloth, slightly flattened
+    lumpy(o, 0.02, 0.003)
+    band = cyl("cuffband", c - d * 0.004, R - t * 0.4, 0.022, plain("cuff", col, 0.85, sheen=0.4), verts=32)  # fills any gap to the arm; its
+    band.rotation_euler = d.to_track_quat("Z", "Y").to_euler()  # end caps sit inside the arm, where nothing sees them
 
 
 # ---------------------------------------------------------------- the ward
@@ -1072,10 +1136,16 @@ FRIEND_SUIT = (0.12, 0.08, 0.05)  # the friend's brown suit, the same in every s
 def carrion(loc, yaw, pose_name, shirt=False, **kw):
     """Daniel Carrión as a generic figure (no likeness): the same body, face sliders, hair and clothes everywhere."""
     if shirt:
-        return person(loc, yaw, age="young", age_value=0.52, pose_name=pose_name, clothes=("male_casualsuit01",), shoes=kw.pop("shoes", None),
-                      hair="short02", tint={"male_casualsuit01": (0.88, 0.86, 0.8)}, seed=28, height=0.45, weight=0.35, **kw)
-    return person(loc, yaw, age="young", age_value=0.52, pose_name=pose_name, clothes=("male_elegantsuit01",), shoes=kw.pop("shoes", "shoes02"),
-                  hair="short02", tint={"male_elegantsuit01": SUIT}, seed=28, height=0.45, weight=0.35, **kw)
+        return person(loc, yaw, age="young", age_value=0.46, pose_name=pose_name, clothes=("male_casualsuit01",), shoes=kw.pop("shoes", None),
+                      hair="short02", tint={"male_casualsuit01": (0.88, 0.86, 0.8), "short02": CARRION_HAIR}, seed=28, height=0.45, weight=0.35,
+                      race=CARRION_RACE, tone=CARRION_SKIN, **kw)
+    return person(loc, yaw, age="young", age_value=0.46, pose_name=pose_name, clothes=("male_elegantsuit01",), shoes=kw.pop("shoes", "shoes02"),
+                  hair="short02", tint={"male_elegantsuit01": SUIT, "short02": CARRION_HAIR}, seed=28, height=0.45, weight=0.35,
+                  race=CARRION_RACE, tone=CARRION_SKIN, **kw)
+
+
+CARRION_HAIR = (0.012, 0.01, 0.009)
+CARRION_RACE = {"asian": 0.6, "caucasian": 0.3, "african": 0.1}  # MakeHuman's "asian" slider stands in for Andean features
 
 
 def friend(loc, yaw, pose_name, **kw):
@@ -1198,28 +1268,19 @@ def scene_2():
 
 
 def scene_3():
-    """Night: oil-lamp light; the young man lies pale in bed, breathing slowly, and turns his head toward a
-    friend who sits beside him writing in the notebook on his knee. Slow sideways dolly."""
-    bed_y = -1.0 + 2.6
-    beds, (Lx, Rx, H, mid, span) = ward(night=True, bare=bed_y)
-    man, mbm, mobjs = carrion((0, 0, 0), 0.0, "lie", shirt=True)
+    """Night, oil-lamp light: Carrión lies pale in bed and turns his head toward his friend, who sits beside the
+    pillow writing in the notebook on his knee. Side-on at mattress height, 50 mm."""
+    man, mbm, mobjs, bed_y, Lx = sickbed()
     pale(mbm)
-    man.rotation_euler = (-PI / 2, 0, PI / 2)
-    man.location = (Lx + 1.05 + 0.95, bed_y, 0.8)
-    bpy.context.view_layer.update()
-    rest_on(man, [mbm], 0.618)  # his back on the mattress: no gap
-    shoulder = bone_world(man, "upperarm01.L", tail=False)
-    drape([mbm, mobjs["male_casualsuit01"]], shoulder.x + 0.12, Lx + 1.05 + 0.98, bed_y - 0.44, bed_y + 0.44, 0.64,
-          ).data.materials.append(scanned("blanket2", "rough_linen", 0.25, tint=(0.36, 0.3, 0.26), rough=0.95, bump=0.8))
     key(man, 1)
     key(man, 50)
-    turn(man, "neck01", (0, 0, 1), -0.22)
-    turn(man, "head", (0, 0, 1), -0.2)
+    turn(man, "neck01", (0, 0, 1), -0.12)
+    turn(man, "head", (0, 0, 1), -0.1)
     key(man, CLIP - 30)
     ease_keys(man)
     idle(man, 7)
-    # the friend, on a chair beside the bed, the notebook on his knee
-    cx, cy = Lx + 1.4, bed_y + 0.88
+    head = bone_world(man, "head")
+    cx, cy = head.x + 0.5, bed_y + 0.66  # the friend's chair, by the pillow
     chair((cx, cy, 0), PI)
     fr, fbm, fobjs = friend((cx, cy - 0.02, 0), 0.0, "write")
     sit_at(fr, 0.5)
@@ -1232,9 +1293,8 @@ def scene_3():
     stick(nb, fr, "wrist.L")
     pen = rod("pen", g + Vector((0.01, 0.025, 0.08)), Vector((g.x, g.y - 0.008, page_z + 0.012)), 0.0035, plain("penholder", (0.08, 0.05, 0.03), 0.4), verts=8)
     stick(pen, fr, "wrist.R")
-    # writing: the hand advances along the line and returns for the next, with small letter strokes on top
-    key(fr, 1)
-    for k, f in enumerate(range(1, CLIP + 1, 45)):
+    key(fr, 1)  # writing: along the line and back for the next, small letter strokes on top
+    for f in range(1, CLIP + 1, 45):
         turn(fr, "lowerarm01.R", (0, 0, 1), -0.09)
         key(fr, f + 38)
         turn(fr, "lowerarm01.R", (0, 0, 1), 0.09)
@@ -1243,15 +1303,12 @@ def scene_3():
     wave(fr, "wrist.R", 0, 0.07, 7, 0.8)
     wave(fr, "wrist.R", 2, 0.04, 11, 0.2)
     idle(fr, 13)
-    table((Lx + 0.55, bed_y + 0.75), (0.45, 0.4), 0.7)
-    oil_lamp((Lx + 0.55, bed_y + 0.7, 0.7), power=140)
-    flicker(bpy.data.objects["lampflame"].data, 140, 22)
-    scene.view_settings.exposure = 1.0
-    inkwell((Lx + 0.68, bed_y + 0.85, 0.72))
-    area("moonfill", (Lx + 0.3, bed_y - 2.5, 3.0), (Lx + 1.2, bed_y, 0.8), 2.0, 6, (0.55, 0.65, 1.0))
-    look0, look1 = (Lx + 1.2, bed_y + 0.3, 0.88), (Lx + 1.05, bed_y + 0.35, 0.88)
-    p0, p1 = (Lx + 2.3, bed_y - 1.4, 1.3), (Lx + 1.6, bed_y - 1.55, 1.28)
-    cam = camera(p0, look0, 35)
+    inkwell((BEDSIDE[0].x + 0.12, BEDSIDE[0].y - 0.08, 0.72))
+    area("warmfill", (cx - 0.2, bed_y - 1.6, 1.1), (cx - 0.25, bed_y + 0.3, 0.85), 0.8, 8, (1.0, 0.72, 0.45))
+    mid_x = (head.x + cx) / 2
+    look0, look1 = (mid_x, bed_y + 0.3, 0.86), (mid_x - 0.03, bed_y + 0.3, 0.88)
+    p0, p1 = (mid_x + 0.15, bed_y - 1.45, 1.12), (mid_x - 0.05, bed_y - 1.33, 1.1)
+    cam = camera(p0, look0, 50)
     move(cam, (p0, look0), (p1, look1))
 
 
@@ -1284,7 +1341,8 @@ def friend2(loc, yaw, pose_name, **kw):
 def elder(loc, yaw, pose_name, seed, suit=(0.07, 0.07, 0.08), **kw):
     """An older doctor or official: grey hair, dark suit."""
     return person(loc, yaw, age="old", pose_name=pose_name, clothes=("male_elegantsuit01",), shoes=kw.pop("shoes", "shoes02"),
-                  hair="short01", tint={"male_elegantsuit01": suit, "short01": (0.55, 0.53, 0.5)}, seed=seed, weight=0.55, **kw)
+                  hair="short01", tint={"male_elegantsuit01": suit, "short01": {73: (0.06, 0.05, 0.045)}.get(seed, (0.55, 0.53, 0.5))},
+                  seed=seed, weight=0.55, **kw)
 
 
 def shake_head(rig, f0, f1, amp=0.22, period=14):
@@ -1539,6 +1597,9 @@ def doctors_desk():
     scene.view_settings.exposure = 0.8
 
 
+BEDSIDE = [None]
+
+
 def sickbed(blanket_to=0.12, night=True, patient=False):
     """The ward, Carrión in bed under a draped blanket, the bedside table and lamp. Returns (rig, body, objs, bed_y, Lx)."""
     bed_y = -1.0 + 2.6
@@ -1554,9 +1615,11 @@ def sickbed(blanket_to=0.12, night=True, patient=False):
     rest_on(man, [mbm], 0.618)
     shoulder = bone_world(man, "upperarm01.L", tail=False)
     drape([mbm, mobjs["male_casualsuit01"]], shoulder.x + blanket_to, Lx + 1.05 + 0.98, bed_y - 0.44, bed_y + 0.44, 0.64,
-          ).data.materials.append(scanned("blanket2", "rough_linen", 0.25, tint=(0.36, 0.3, 0.26), rough=0.95, bump=0.8))
-    table((Lx + 0.55, bed_y + 0.75), (0.45, 0.4), 0.7)
-    oil_lamp((Lx + 0.55, bed_y + 0.7, 0.7), power=140 if night else 30)
+          ).data.materials.append(scanned("blanket2", "rough_linen", 0.25, tint=(0.74, 0.71, 0.65), rough=0.95, bump=0.8))
+    head = bone_world(man, "head")
+    BEDSIDE[0] = Vector((head.x - 0.05, bed_y + 0.74, 0.7))  # the lamp table, beside his pillow
+    table(tuple(BEDSIDE[0].xy), (0.42, 0.38), 0.7)
+    oil_lamp((BEDSIDE[0].x, BEDSIDE[0].y + 0.04, 0.7), power=140 if night else 30)
     flicker(bpy.data.objects["lampflame"].data, 140 if night else 30, 22 if night else 5)
     if night:
         scene.view_settings.exposure = 1.0
@@ -1655,13 +1718,16 @@ def shot_railway():
         for s in (-1, 1):
             rod("trestle", (x + s * 1.3, y, gz), (x + s * 0.8, y, top), 0.18, timber, verts=6)
         rod("brace", (x - 2.2, y, gz + 2), (x + 2.2, y, top - 1), 0.12, timber, verts=6)
-    for k, (x, y) in enumerate(((42, -30), (45, -24), (40, -18))):
-        tent((x, y, ground_z(g, x, y)), 0.3 * k)
+    for k, y in enumerate((-12, -7, -2)):  # the camp, pitched on the levelled bed ahead of the rails
+        q = min(pts, key=lambda q: abs(q.y - y))
+        tent((q.x + 0.6, q.y, q.z + 0.1), 0.1 * k, w=1.8, d=2.4, h=1.4)
     poses = ["dig", "shoulder_load", "dig", "stand", "dig", "carry_r"]
+    crew = []
     for k, p_ in enumerate(poses):
         y = -38 + 6 * k
         x = 30 + 4 * math.sin(y * 0.04) + (1 if k % 2 else -1)
         z = min(pts, key=lambda q: abs(q.y - y)).z - 0.05
+        crew.append(Vector((x, y, z)))
         rig, _, _ = person((x, y, z), 0.4 * k, age=["young", "middle"][k % 2], pose_name=p_, clothes=("male_worksuit01",), shoes="shoes03",
                            hair="short04", tint={"male_worksuit01": [(0.55, 0.45, 0.32), (0.35, 0.3, 0.26), (0.62, 0.58, 0.5)][k % 3]}, seed=200 + k)
         key(rig, 1)
@@ -1678,10 +1744,12 @@ def shot_railway():
         idle(rig, 300 + k)
     t0 = min(pts, key=lambda q: abs(q.y + 22))
     t1 = min(pts, key=lambda q: abs(q.y + 16))
-    l0, l1 = tuple(t0), tuple(t1)
-    p0, p1 = (14, -66, 0), (17, -59, 0)  # up the valley floor, behind the work gangs, looking along the line
+    w = (crew[1] + crew[2]) / 2  # the end of the move: one gang close enough to read
+    l0, l1 = tuple(t0), tuple(w + Vector((0, 0, 1.0)))
+    p0 = (14, -66, 0)  # high, up the valley floor, looking along the line
     p0 = (p0[0], p0[1], max(ground_z(g, p0[0], p0[1]), t0.z) + 11)  # always well above the ground under it
-    p1 = (p1[0], p1[1], max(ground_z(g, p1[0], p1[1]), t0.z) + 9)
+    p1 = w + Vector((-3.0, -6.0, 0))
+    p1 = (p1.x, p1.y, max(ground_z(g, p1.x, p1.y) + 1.6, w.z + 1.7))
     cam = camera(p0, l0, 32)
     cam.data.clip_end = 3000
     move(cam, (p0, l0), (p1, l1))
@@ -1713,7 +1781,8 @@ def shot_warts():
     """04: close on a patient's forearm lying on the hospital blanket: a few bright red raised bumps. Slow push."""
     rig, bm, objs, bed_y, Lx = sickbed(night=False, blanket_to=0.5, patient=True)
     roll_sleeve(rig, bm, objs["male_casualsuit01"], "R", (0.82, 0.78, 0.68))
-    bpy.data.objects["cuff"].hide_render = True  # close up, the rolled cuff reads as a ring; the bare forearm is enough
+    for n in ("cuff", "cuffband"):  # close up, the rolled cuff reads as a ring; the bare forearm is enough
+        bpy.data.objects[n].hide_render = True
     warts_on(rig, bm, side="R", n=11)
     key(rig, 1)
     idle(rig, 31)
@@ -1765,6 +1834,7 @@ def shot_prep():
     sit_at(man, 0.5)
     roll_sleeve(man, mbm, mobjs["male_casualsuit01"], "L", (0.88, 0.86, 0.8))
     cuff = bpy.data.objects["cuff"]
+    bpy.data.objects["cuffband"].hide_render = True  # the cuff is worked up the arm here; the fixed band would stay behind
     el, wr = bone_world(man, "lowerarm01.L", False), bone_world(man, "wrist.L", False)
     up = cuff.location.copy()
     cuff.location = up + (wr - el) * 0.35  # starts lower on the forearm and is worked up to the elbow
@@ -1843,10 +1913,10 @@ def shot_caught():
     on the bed behind, out of focus."""
     man, mbm, _, bed_y, Lx = sickbed()
     pale(mbm)
-    notebook((Lx + 0.5, bed_y + 0.58, 0.705), 0.3)
+    c = BEDSIDE[0] + Vector((0.06, -0.1, 0.01))
+    notebook((c.x, c.y, 0.705), 0.3)
     key(man, 1)
     idle(man, 81)
-    c = Vector((Lx + 0.5, bed_y + 0.58, 0.71))
     p0, p1 = c + Vector((-0.15, -0.62, 0.42)), c + Vector((-0.1, -0.42, 0.3))
     cam = camera(tuple(p0), tuple(c), 50, dof=(c - p0).length, fstop=1.8)
     move(cam, (tuple(p0), tuple(c)), (tuple(p1), tuple(c)))
@@ -1880,8 +1950,8 @@ def shot_transfusion():
     stand_c = (Lx + 1.6, bed_y - 0.65)
     table(stand_c, (0.5, 0.4), 0.85)
     transfusion_kit((stand_c[0], stand_c[1], 0.85))
-    docs = [elder((Lx + 2.4, bed_y - 0.55, 0), PI / 2 + 0.6, "talk", 61), elder((Lx + 2.55, bed_y + 0.2, 0), PI / 2 + 1.4, "arms_folded", 73),
-            elder((Lx + 2.1, bed_y + 0.8, 0), PI - 0.3, "stand", 77, suit=(0.15, 0.15, 0.16))]
+    docs = [elder((Lx + 1.25, bed_y + 0.78, 0), 0.4, "talk", 61), elder((Lx + 1.95, bed_y + 0.74, 0), -0.45, "arms_folded", 73),
+            elder((Lx + 2.6, bed_y - 0.05, 0), -1.15, "stand", 77, suit=(0.15, 0.15, 0.16))]
     for k, (r_, _, _) in enumerate(docs):
         a = [0.3, -0.25, 0.2][k]
         key(r_, 1)

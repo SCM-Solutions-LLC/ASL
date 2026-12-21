@@ -3,8 +3,8 @@
 # Run detached:  caffeinate -i nohup tools/blender/carrion_render.sh OUTDIR > render.log 2>&1 &
 #   SCENES="1 2 3" picks scenes; PREFIX names the files (default v2-).
 set -euo pipefail
+OUT=$(cd "${1:?outdir}" && pwd)  # resolve before the cd below
 cd "$(dirname "$0")"
-OUT=$(cd "${1:?outdir}" && pwd)
 FR=${FRAMES_DIR:-$OUT/.frames}
 names=(x ward-1885 inoculation notebook)
 frames=(0 150 240 180)
