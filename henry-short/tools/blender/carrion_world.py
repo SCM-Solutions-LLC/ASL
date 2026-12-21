@@ -2148,12 +2148,14 @@ def shot_fever():
     """09: Carrión in bed shivering under the blanket, sweat on his skin, which turns faintly yellow over the shot."""
     man, mbm, _, bed_y, Lx = sickbed(blanket_to=-0.02)
     jaundice(mbm, 1, CLIP)
+    turn(man, "neck01", (0, 0, 1), 0.5)  # face turned three-quarter toward the camera
+    turn(man, "head", (0, 0, 1), 0.3)
     key(man, 1)
     idle(man, 71)
     shiver(man)
-    head = bone_world(man, "head")
-    p0, p1 = head + Vector((0.45, -0.95, 0.5)), head + Vector((0.3, -0.62, 0.36))
-    cam = camera(tuple(p0), tuple(head), 50, dof=(head - p0).length, fstop=2.8)
+    head = bone_world(man, "head", tail=False).lerp(bone_world(man, "head"), 0.45)  # middle of the face
+    p0, p1 = head + Vector((0.55, 0.85, 0.42)), head + Vector((0.42, 0.66, 0.34))  # from his face side and above, so the pillows foreshorten
+    cam = camera(tuple(p0), tuple(head), 55, dof=(head - p0).length, fstop=2.8)
     move(cam, (tuple(p0), tuple(head)), (tuple(p1), tuple(head)))
     dof_push(cam, head, p0, p1)
 
@@ -2163,12 +2165,20 @@ def shot_caught():
     on the bed behind, out of focus."""
     man, mbm, _, bed_y, Lx = sickbed()
     pale(mbm)
-    c = BEDSIDE[0] + Vector((0.06, -0.1, 0.01))
-    notebook((c.x, c.y, 0.705), 0.3)
+    for n in ("lampbase", "lampfont", "lampcollar", "chimney", "flame", "lampflame"):  # lamp to the table's far corner
+        bpy.data.objects[n].location += Vector((0.17, 0.15, 0))
+    chm = bpy.data.objects["chimney"].active_material
+    next(n for n in chm.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Emission Strength"].default_value = 0.12
+    lamp = bpy.data.objects["lampflame"].data  # dimmer for this close-up, so the pages keep their ink
+    for fc in fcurves(lamp):
+        fc.keyframe_points[0].co[1] = 20
+        fc.modifiers[0].strength = 6
+    c = BEDSIDE[0] + Vector((-0.02, -0.06, 0.01))
+    notebook((c.x, c.y, 0.705), 0.3, w=0.27, d=0.19)
     key(man, 1)
     idle(man, 81)
-    p0, p1 = c + Vector((-0.15, -0.62, 0.42)), c + Vector((-0.1, -0.42, 0.3))
-    cam = camera(tuple(p0), tuple(c), 50, dof=(c - p0).length, fstop=1.8)
+    p0, p1 = c + Vector((-0.08, -0.46, 0.4)), c + Vector((-0.05, -0.34, 0.3))
+    cam = camera(tuple(p0), tuple(c), 50, dof=(c - p0).length, fstop=2.2)
     move(cam, (tuple(p0), tuple(c)), (tuple(p1), tuple(c)))
     dof_push(cam, c, p0, p1)
 
