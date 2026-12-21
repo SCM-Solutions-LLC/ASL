@@ -478,6 +478,27 @@ def recolor(obj, col, amount=1.0):
             b.inputs["Sheen Weight"].default_value = 0.3
 
 
+def hair_dye(obj, col):
+    """Dye MakeHuman hair: its strand texture times a dark colour, so strands and soft edges stay (no helmet)."""
+    for slot in obj.material_slots:
+        m = slot.material.copy()
+        slot.material = m
+        nt = m.node_tree
+        b = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if b is None:
+            continue
+        src = b.inputs["Base Color"].links[0].from_socket if b.inputs["Base Color"].links else None
+        if src is None:
+            b.inputs["Base Color"].default_value = (*col, 1)
+            continue
+        mx = nt.nodes.new("ShaderNodeMix")
+        mx.data_type, mx.blend_type = "RGBA", "MULTIPLY"
+        mx.inputs["Factor"].default_value = 1.0
+        nt.links.new(src, mx.inputs[6])
+        mx.inputs[7].default_value = (*[min(1.0, c * 9) for c in col], 1)  # the texture is light brown; this lands near col
+        nt.links.new(mx.outputs[2], b.inputs["Base Color"])
+
+
 def bone_world(rig, name, tail=True):
     pb = rig.pose.bones[name]
     return rig.matrix_world @ (pb.tail if tail else pb.head)
@@ -536,9 +557,9 @@ def person(loc, yaw=0.0, *, sex="m", age="middle", pose_name="stand", clothes=("
             print("asset skipped:", f, e)
     for k, o in objs.items():
         if tint and k in tint:
-            recolor(o, tint[k])
+            (hair_dye if k == hair else recolor)(o, tint[k])
     if hair in objs and not (tint and hair in tint):  # Lima, 1885: black to dark-brown hair unless told otherwise
-        recolor(objs[hair], r.choice(DARK_HAIR))
+        hair_dye(objs[hair], r.choice(DARK_HAIR))
     for slot in objs[hair].material_slots if hair in objs else ():  # hair: no cloth sheen, which greys black hair under lamps
         b = next((n for n in slot.material.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
         if b is not None:
@@ -660,7 +681,7 @@ POSES.update({
                  "upperleg01.L": (0.12, 1, -0.05), "lowerleg01.L": (0.0, 0.1, -1), "upperleg01.R": (0.12, 1, -0.05), "lowerleg01.R": (0.0, 0.1, -1)},
     "reach": {"upperarm01.R": (0.1, 0.8, -0.55), "lowerarm01.R": (-0.35, 1, -0.25), "upperarm01.L": (0.15, 0.1, -1), "lowerarm01.L": (0.05, 0.3, -1),
               "upperleg01.L": (0.07, 0.03, -1), "upperleg01.R": (0.05, -0.03, -1), "lean": 0.25},
-    "lie": {"upperarm01.L": (0.1, 0.0, -1), "lowerarm01.L": (0.02, 0.08, -1), "upperarm01.R": (0.1, 0.0, -1), "lowerarm01.R": (0.02, 0.1, -1),
+    "lie": {"upperarm01.L": (0.04, 0.03, -1), "lowerarm01.L": (-0.03, 0.12, -1), "upperarm01.R": (0.04, 0.03, -1), "lowerarm01.R": (-0.03, 0.14, -1),
             "upperleg01.L": (0.04, 0.0, -1), "upperleg01.R": (0.04, 0.0, -1), "nod": -0.25},
     "write": {"upperarm01.L": (0.16, 0.5, -1), "lowerarm01.L": (-0.35, 1, -0.28), "upperarm01.R": (0.14, 0.55, -1), "lowerarm01.R": (-0.5, 1, -0.3),
               "upperleg01.L": (0.14, 1, -0.04), "lowerleg01.L": (0.0, 0.1, -1), "upperleg01.R": (0.14, 1, -0.04), "lowerleg01.R": (0.0, 0.1, -1), "lean": 0.16, "nod": 0.45},
@@ -1088,7 +1109,7 @@ def stick(obj, rig, bone):
     obj.matrix_world = mw
 
 
-def drape(targets, x0, x1, y0, y1, top, offset=0.035, step=0.02, hang=0.22):
+def drape(targets, x0, x1, y0, y1, top, offset=0.06, step=0.02, hang=0.16):
     """A blanket as a heightfield: dropped from above onto the body and the mattress, smoothed, the
     sides hanging over the mattress edges. Built once at frame 1."""
     from mathutils.bvhtree import BVHTree
@@ -1115,7 +1136,13 @@ def drape(targets, x0, x1, y0, y1, top, offset=0.035, step=0.02, hang=0.22):
                 avg = (Z[i - 1][j] + Z[i + 1][j] + Z[i][j - 1] + Z[i][j + 1]) / 4
                 N[i][j] = max(floor_[i][j], 0.5 * Z[i][j] + 0.5 * avg)
         Z = N
-    verts = [(x0 + i * step, y0 - hang + j * step, Z[i][j]) for i in range(nx) for j in range(ny)]
+    verts = []
+    for i in range(nx):
+        for j in range(ny):
+            x, y = x0 + i * step, y0 - hang + j * step
+            out_ = max(y0 - y, y - y1, 0.0) / hang  # 0 on the mattress, 1 at the hem
+            fold = (math.sin(x * 26.0) * 0.6 + math.sin(x * 11.0 + 1.3) * 0.4) * 0.025 * out_  # soft folds where it hangs
+            verts.append((x, y + (fold if y > y1 else -fold), Z[i][j]))
     faces = [(i * ny + j, (i + 1) * ny + j, (i + 1) * ny + j + 1, i * ny + j + 1) for i in range(nx - 1) for j in range(ny - 1)]
     me = bpy.data.meshes.new("blanket")
     me.from_pydata(verts, [], faces)
@@ -1274,25 +1301,27 @@ def scene_3():
     pale(mbm)
     key(man, 1)
     key(man, 50)
-    turn(man, "neck01", (0, 0, 1), -0.12)
-    turn(man, "head", (0, 0, 1), -0.1)
+    turn(man, "neck01", (0, 0, 1), -0.14)  # a slight turn toward his friend
+    turn(man, "head", (0, 0, 1), -0.08)
     key(man, CLIP - 30)
     ease_keys(man)
     idle(man, 7)
     head = bone_world(man, "head")
-    cx, cy = head.x + 0.5, bed_y + 0.66  # the friend's chair, by the pillow
+    cx, cy = head.x + 0.48, bed_y + 0.74  # the friend's chair by the pillow, on the camera's side of the bed
     chair((cx, cy, 0), PI)
     fr, fbm, fobjs = friend((cx, cy - 0.02, 0), 0.0, "write")
     sit_at(fr, 0.5)
     flat(fr, "L")
     g = grip(fr, "R")
     wl = bone_world(fr, "wrist.L", tail=False)
-    page_z = min(wl.z, g.z) - 0.03
+    page_z = max(min(wl.z, g.z) - 0.03, 0.715)  # on the blanket at the bed's edge, his writing surface
     nb_c = (wl + g) / 2
-    nb = notebook((nb_c.x, nb_c.y, page_z), 0.1, tilt=0.15)
+    nb = notebook((nb_c.x, nb_c.y, page_z), 0.1)
     stick(nb, fr, "wrist.L")
     pen = rod("pen", g + Vector((0.01, 0.025, 0.08)), Vector((g.x, g.y - 0.008, page_z + 0.012)), 0.0035, plain("penholder", (0.08, 0.05, 0.03), 0.4), verts=8)
     stick(pen, fr, "wrist.R")
+    fh = bone_world(fr, "head")
+    point("facefill", (fh.x - 0.25, bed_y + 0.35, fh.z + 0.1), 10, (1.0, 0.7, 0.42), r=0.15)  # lamp light on his face
     key(fr, 1)  # writing: along the line and back for the next, small letter strokes on top
     for f in range(1, CLIP + 1, 45):
         turn(fr, "lowerarm01.R", (0, 0, 1), -0.09)
@@ -1303,11 +1332,10 @@ def scene_3():
     wave(fr, "wrist.R", 0, 0.07, 7, 0.8)
     wave(fr, "wrist.R", 2, 0.04, 11, 0.2)
     idle(fr, 13)
-    inkwell((BEDSIDE[0].x + 0.12, BEDSIDE[0].y - 0.08, 0.72))
+    inkwell((BEDSIDE[0].x + 0.08, BEDSIDE[0].y + 0.06, 0.72))
     area("warmfill", (cx - 0.2, bed_y - 1.6, 1.1), (cx - 0.25, bed_y + 0.3, 0.85), 0.8, 8, (1.0, 0.72, 0.45))
-    mid_x = (head.x + cx) / 2
-    look0, look1 = (mid_x, bed_y + 0.3, 0.86), (mid_x - 0.03, bed_y + 0.3, 0.88)
-    p0, p1 = (mid_x + 0.15, bed_y - 1.45, 1.12), (mid_x - 0.05, bed_y - 1.33, 1.1)
+    look0, look1 = (head.x + 0.25, bed_y + 0.28, 0.82), (head.x + 0.23, bed_y + 0.3, 0.83)
+    p0, p1 = (head.x + 1.7, bed_y + 0.95, 1.55), (head.x + 1.55, bed_y + 0.88, 1.5)  # from the foot end: both faces in profile to three-quarter
     cam = camera(p0, look0, 50)
     move(cam, (p0, look0), (p1, look1))
 
@@ -1613,12 +1641,26 @@ def sickbed(blanket_to=0.12, night=True, patient=False):
     man.location = (Lx + 1.05 + 0.95, bed_y, 0.8)
     bpy.context.view_layer.update()
     rest_on(man, [mbm], 0.618)
+    if not patient:  # raise his head on a second pillow: chin down, face turned three-quarter to the camera side
+        c_ = man.matrix_world.translation.copy()  # rolled a little onto his side, face toward the near side of the bed
+        man.matrix_world = Matrix.Translation(c_) @ Matrix.Rotation(-0.45, 4, "X") @ Matrix.Translation(-c_) @ man.matrix_world
+        bpy.context.view_layer.update()
+        rest_on(man, [mbm], 0.618)
+        for ob in (mbm, mobjs["male_casualsuit01"]):  # forearms and hands lie under the blanket: drop them so none pokes through
+            grp = {g.index for g in ob.vertex_groups if g.name.startswith(("lowerarm", "wrist", "finger", "metacarpal"))}
+            hid = ob.vertex_groups.new(name="underblanket")
+            hid.add([v.index for v in ob.data.vertices if any(g.group in grp and g.weight > 0.1 for g in v.groups)], 1.0, "REPLACE")
+            mk = ob.modifiers.new("underblanket", "MASK")
+            mk.vertex_group, mk.invert_vertex_group = "underblanket", True
+        h = bone_world(man, "head", tail=False)
+        lumpy(ball("pillow2", (h.x - 0.06, bed_y, 0.69), 0.24, scanned("linen", "rough_linen", 0.4, tint=(0.88, 0.85, 0.78), rough=0.9, bump=0.5),
+                   scale=(0.75, 1.25, 0.42), seg=20), 0.08, 0.01)
     shoulder = bone_world(man, "upperarm01.L", tail=False)
     drape([mbm, mobjs["male_casualsuit01"]], shoulder.x + blanket_to, Lx + 1.05 + 0.98, bed_y - 0.44, bed_y + 0.44, 0.64,
           ).data.materials.append(scanned("blanket2", "rough_linen", 0.25, tint=(0.74, 0.71, 0.65), rough=0.95, bump=0.8))
     head = bone_world(man, "head")
-    BEDSIDE[0] = Vector((head.x - 0.05, bed_y + 0.74, 0.7))  # the lamp table, beside his pillow
-    table(tuple(BEDSIDE[0].xy), (0.42, 0.38), 0.7)
+    BEDSIDE[0] = Vector((head.x - 0.1, bed_y + 0.74, 0.7))  # the lamp table, beside his pillow
+    table(tuple(BEDSIDE[0].xy), (0.34, 0.34), 0.7)
     oil_lamp((BEDSIDE[0].x, BEDSIDE[0].y + 0.04, 0.7), power=140 if night else 30)
     flicker(bpy.data.objects["lampflame"].data, 140 if night else 30, 22 if night else 5)
     if night:
