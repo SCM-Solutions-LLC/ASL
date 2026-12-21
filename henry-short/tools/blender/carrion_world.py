@@ -1374,7 +1374,7 @@ def friend2(loc, yaw, pose_name, **kw):
 
 
 ELDER_LOOK = {61: ((0.42, 0.4, 0.38), "beard"), 73: ((0.58, 0.56, 0.53), "moustache"), 77: ((0.34, 0.32, 0.3), "moustache"),
-              101: ((0.55, 0.53, 0.5), "sideburns")}
+              101: ((0.4, 0.38, 0.36), "moustache")}
 
 
 def elder(loc, yaw, pose_name, seed, suit=(0.07, 0.07, 0.08), **kw):
@@ -1402,8 +1402,10 @@ def facial_hair(rig, objs, style, col):
     if style in ("beard", "sideburns"):
         for s_ in (-1, 1):
             parts.append(ball("sideburn", e - up * 0.06 + f * 0.0 + side * s_ * 0.068, 0.026, fur, scale=(0.6, 0.9, 1.5), seg=12))
-    if style == "sideburns":
-        parts = parts[2:]  # mutton-chop sideburns only
+    if style == "sideburns":  # mutton-chop sideburns only: drop the moustache lobes
+        for o in parts[:2]:
+            bpy.data.objects.remove(o)
+        parts = parts[2:]
     for o in parts[2 if style != "sideburns" else 0:]:
         o.rotation_euler = face.to_euler()
     for o in parts:
@@ -2269,6 +2271,7 @@ def shot_evidence():
 def shot_clerk():
     """15a: a courthouse office, 1885: a clerk stamps a document; papers stacked on the desk."""
     room(5, 5, 3.8, window=(-0.9, 2.0, 1.2, 2.2))
+    dress(5, 5, 3.8, seed=41, window=(-0.9, 2.0, 1.2, 2.2), cabinet=False)  # a records office: certificates, a chart, shelves
     world((1.0, 0.85, 0.65), 1.4)
     table((0, 0.45), (1.6, 0.8), 0.76)
     paper = plain("paper", (0.9, 0.87, 0.78), 0.8)
