@@ -1391,10 +1391,11 @@ def facial_hair(rig, objs, style, col):
     e, f, up = face_frame(rig, objs)
     side = f.cross(up)
     fur = plain("whiskers", tuple(c * 0.55 for c in col), 0.9, sheen=0.25)
+    face = Matrix((side, f, up)).transposed()  # lumps are shaped in face axes (x across, y forward, z up), whatever the yaw
     parts = []
     for s_ in (-1, 1):  # moustache lobes under the nose
         mo = ball("moustache", e - up * 0.066 + f * 0.082 + side * s_ * 0.019, 0.016, fur, scale=(1.4, 0.6, 0.5), seg=12)
-        mo.rotation_euler = (0, s_ * 0.3, 0)
+        mo.rotation_euler = (face @ Matrix.Rotation(s_ * 0.3, 3, "Y")).to_euler()
         parts.append(mo)
     if style == "beard":
         parts.append(lumpy(ball("beard", e - up * 0.14 + f * 0.04, 0.055, fur, scale=(0.95, 0.68, 1.0), seg=20), 0.02, 0.006))
@@ -1403,6 +1404,8 @@ def facial_hair(rig, objs, style, col):
             parts.append(ball("sideburn", e - up * 0.06 + f * 0.0 + side * s_ * 0.068, 0.026, fur, scale=(0.6, 0.9, 1.5), seg=12))
     if style == "sideburns":
         parts = parts[2:]  # mutton-chop sideburns only
+    for o in parts[2 if style != "sideburns" else 0:]:
+        o.rotation_euler = face.to_euler()
     for o in parts:
         stick(o, rig, "head")
 
@@ -1596,11 +1599,16 @@ def dress(w, d, h, seed=1, window=None, cabinet=True, chart=True):
             framed((x, by, 1.8 + 0.14 * (k % 2)), 0.0, 0.5, 0.38, "diploma", seed + k)
     if not window or abs(w * 0.36 - wx) > window[2] / 2 + 0.5:
         framed((w * 0.4, by, 1.75), 0.0, 0.55, 0.85, "chart", seed + 8)
+    for k, x in enumerate((-w * 0.25, 0.0, w * 0.25)):  # the front wall too, for cameras that look that way
+        framed((x, -by, 1.75 + 0.12 * (k % 2)), PI, 0.5, 0.38 if k != 1 else 0.7, "diploma" if k != 1 else "chart", seed + 20 + k)
     if chart:
-        framed((lx, -d * 0.1, 1.6), -PI / 2, 0.55, 0.85, "chart", seed + 9)
-    jar_shelf((lx + 0.11, d * 0.22, 1.45), -PI / 2, w=1.1, seed=seed + 3)
+        framed((lx, -d * 0.1, 1.6), PI / 2, 0.55, 0.85, "chart", seed + 9)  # yaw +90: faces +x, into the room
+    if not cabinet:
+        framed((rx, -d * 0.15, 1.7), -PI / 2, 0.6, 0.45, "diploma", seed + 12)
+        jar_shelf((rx - 0.11, d * 0.1, 1.4), -PI / 2, w=1.0, seed=seed + 13)
+    jar_shelf((lx + 0.11, d * 0.22, 1.45), PI / 2, w=1.1, seed=seed + 3)
     if cabinet:
-        glass_cabinet((rx - 0.2, d * 0.25, 0), PI / 2, seed=seed + 5)
+        glass_cabinet((rx - 0.2, d * 0.25, 0), -PI / 2, seed=seed + 5)
     if window:
         x, z, ww, wh = window
         curtains(x, d / 2, z, ww, wh)
@@ -1757,6 +1765,7 @@ def tent(loc, yaw, w=2.4, d=3.0, h=1.8, col=(0.78, 0.72, 0.58)):
 
 def small_room_evening():
     room(4, 4, 3.2, window=(1.0, 1.8, 1.0, 1.6))
+    dress(4, 4, 3.2, seed=31, window=(1.0, 1.8, 1.0, 1.6), cabinet=False)  # a student's room: certificates, a chart, a shelf
     world((0.25, 0.3, 0.5), 0.5)  # dusk beyond the window
     table((0, 0.5), (1.2, 0.75), 0.76)
     oil_lamp((0.4, 0.75, 0.76), power=120)
@@ -2108,7 +2117,7 @@ def shot_prep():
         key(r_, 170)
         ease_keys(r_)
         idle(r_, sd)
-    p0, l0 = (0.25, 2.1, 1.5), (0, 0.1, 1.0)
+    p0, l0 = (0.25, 1.82, 1.5), (0, 0.1, 1.0)  # inside the back wall (y = 2)
     p1, l1 = (0.15, 1.7, 1.42), (0, 0.05, 0.98)
     cam = camera(p0, l0, 35)
     move(cam, (p0, l0), (p1, l1))
