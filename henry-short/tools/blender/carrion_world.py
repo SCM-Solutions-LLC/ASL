@@ -491,12 +491,18 @@ def hair_dye(obj, col):
         if src is None:
             b.inputs["Base Color"].default_value = (*col, 1)
             continue
-        mx = nt.nodes.new("ShaderNodeMix")
-        mx.data_type, mx.blend_type = "RGBA", "MULTIPLY"
-        mx.inputs["Factor"].default_value = 1.0
-        nt.links.new(src, mx.inputs[6])
-        mx.inputs[7].default_value = (*[min(1.0, c * 9) for c in col], 1)  # the texture is light brown; this lands near col
-        nt.links.new(mx.outputs[2], b.inputs["Base Color"])
+        bw = nt.nodes.new("ShaderNodeRGBToBW")
+        nt.links.new(src, bw.inputs[0])
+        mx = nt.nodes.new("ShaderNodeMath")
+        mx.operation = "MULTIPLY"
+        nt.links.new(bw.outputs[0], mx.inputs[0])
+        mx.inputs[1].default_value = 9.0  # the strand texture's mean brightness is about 1/9: this lands near col
+        tint_ = nt.nodes.new("ShaderNodeMix")
+        tint_.data_type, tint_.blend_type = "RGBA", "MULTIPLY"
+        tint_.inputs["Factor"].default_value = 1.0
+        nt.links.new(mx.outputs[0], tint_.inputs[6])
+        tint_.inputs[7].default_value = (*col, 1)
+        nt.links.new(tint_.outputs[2], b.inputs["Base Color"])
 
 
 def bone_world(rig, name, tail=True):
@@ -1001,7 +1007,8 @@ def oil_lamp(loc, power=55.0):
     ch = plain("chimney", (1.0, 0.92, 0.8), 0.05, emit=0.6, ecol=(1.0, 0.7, 0.35), alpha=0.25)
     cyl("chimney", loc + Vector((0, 0, 0.22)), 0.035, 0.16, ch, verts=24, r2=0.022)
     f = ball("flame", loc + Vector((0, 0, 0.19)), 0.011, plain("flame", (1, 0.7, 0.3), 0.5, emit=60, ecol=(1.0, 0.62, 0.25)), scale=(1, 1, 2.4), seg=10)
-    point("lampflame", loc + Vector((0, 0, 0.2)), power, (1.0, 0.62, 0.3), r=0.025)
+    point("lampflame", loc + Vector((0, 0, 0.2)), power, (1.0, 0.62, 0.3), r=0.07)  # a little soft: no hard blob shadows on the walls
+    bpy.data.objects["chimney"].visible_shadow = False
     return f
 
 
@@ -1366,11 +1373,38 @@ def friend2(loc, yaw, pose_name, **kw):
                   hair="short01", tint={"male_elegantsuit01": (0.2, 0.2, 0.22)}, seed=57, weight=0.3, **kw)
 
 
+ELDER_LOOK = {61: ((0.42, 0.4, 0.38), "beard"), 73: ((0.58, 0.56, 0.53), "moustache"), 77: ((0.34, 0.32, 0.3), "moustache"),
+              101: ((0.55, 0.53, 0.5), "sideburns")}
+
+
 def elder(loc, yaw, pose_name, seed, suit=(0.07, 0.07, 0.08), **kw):
-    """An older doctor or official: grey hair, dark suit."""
-    return person(loc, yaw, age="old", pose_name=pose_name, clothes=("male_elegantsuit01",), shoes=kw.pop("shoes", "shoes02"),
-                  hair="short01", tint={"male_elegantsuit01": suit, "short01": {73: (0.06, 0.05, 0.045)}.get(seed, (0.55, 0.53, 0.5))},
-                  seed=seed, weight=0.55, **kw)
+    """A senior 1880s doctor or official: grey or white hair, beard or moustache, dark frock-coat suit."""
+    hc, style = ELDER_LOOK.get(seed, ((0.55, 0.53, 0.5), "moustache"))
+    rig, bm, objs = person(loc, yaw, age="old", pose_name=pose_name, clothes=("male_elegantsuit01",), shoes=kw.pop("shoes", "shoes02"),
+                           hair="short01", tint={"male_elegantsuit01": suit, "short01": hc}, seed=seed, weight=0.55, **kw)
+    facial_hair(rig, objs, style, hc)
+    return rig, bm, objs
+
+
+def facial_hair(rig, objs, style, col):
+    """A period beard, moustache or sideburns, modelled as soft lumps and stuck to the head bone (moves with it)."""
+    e, f, up = face_frame(rig, objs)
+    side = f.cross(up)
+    fur = plain("whiskers", tuple(c * 0.55 for c in col), 0.9, sheen=0.25)
+    parts = []
+    for s_ in (-1, 1):  # moustache lobes under the nose
+        mo = ball("moustache", e - up * 0.066 + f * 0.082 + side * s_ * 0.019, 0.016, fur, scale=(1.4, 0.6, 0.5), seg=12)
+        mo.rotation_euler = (0, s_ * 0.3, 0)
+        parts.append(mo)
+    if style == "beard":
+        parts.append(lumpy(ball("beard", e - up * 0.14 + f * 0.04, 0.055, fur, scale=(0.95, 0.68, 1.0), seg=20), 0.02, 0.006))
+    if style in ("beard", "sideburns"):
+        for s_ in (-1, 1):
+            parts.append(ball("sideburn", e - up * 0.06 + f * 0.0 + side * s_ * 0.068, 0.026, fur, scale=(0.6, 0.9, 1.5), seg=12))
+    if style == "sideburns":
+        parts = parts[2:]  # mutton-chop sideburns only
+    for o in parts:
+        stick(o, rig, "head")
 
 
 def shake_head(rig, f0, f1, amp=0.22, period=14):
@@ -1453,6 +1487,123 @@ def room(w, d, h, wall_tint=(0.95, 0.88, 0.74), window=None, dado_col=(0.22, 0.2
     else:
         box("backwall", (0, yb, h / 2), (w + 2, 0.2, h), wall)
     box("backdado", (0, d / 2 - 0.005, 0.5), (w, 0.01, 1.0), dado)
+
+
+def framed(loc, yaw, w, h, kind="diploma", seed=1):
+    """A framed diploma or anatomical chart: parchment with illegible ruled marks or a faint figure. No text."""
+    r = random.Random(seed)
+    emp = link(bpy.data.objects.new("frame", None))
+    emp.location, emp.rotation_euler.z = loc, yaw
+    wood = plain("framewood", (0.12, 0.06, 0.03), 0.4)
+    parch = plain("parchment", (0.86, 0.79, 0.62), 0.85)
+    ink = plain("chartink", (0.3, 0.16, 0.09), 0.8)
+    parts = [box("fr", (0, 0, 0), (w, 0.03, h), wood, bevel=0.006), box("pa", (0, -0.017, 0), (w - 0.06, 0.004, h - 0.06), parch)]
+    if kind == "diploma":
+        parts.append(box("seal", (w * 0.25, -0.02, -h * 0.28), (0.05, 0.004, 0.05), plain("seal", (0.55, 0.06, 0.05), 0.5)))
+        for k in range(5):  # ruled lines of illegible script
+            parts.append(box("line", (r.uniform(-0.02, 0.02), -0.02, h * 0.25 - k * h * 0.11), (w * r.uniform(0.45, 0.7), 0.002, 0.006), ink))
+    else:  # an anatomical figure: head, spine, ribs, limbs, drawn in brown ink
+        z0 = -h * 0.3
+        parts.append(ball("ah", (0, -0.02, z0 + h * 0.62), w * 0.07, ink, scale=(1, 0.05, 1.2), seg=12))
+        parts.append(box("asp", (0, -0.02, z0 + h * 0.36), (0.012, 0.002, h * 0.42), ink))
+        for k in range(6):
+            parts.append(box("arib", (0, -0.02, z0 + h * (0.5 - k * 0.035)), (w * (0.22 - k * 0.012), 0.002, 0.008), ink))
+        for s_ in (-1, 1):
+            parts.append(box("aleg", (s_ * w * 0.06, -0.02, z0 - h * 0.05), (0.01, 0.002, h * 0.36), ink))
+            parts.append(box("aarm", (s_ * w * 0.16, -0.02, z0 + h * 0.36), (0.01, 0.002, h * 0.3), ink))
+    for o in parts:
+        o.parent = emp
+    return emp
+
+
+def jar_shelf(loc, yaw, w=1.0, seed=5):
+    """A wall shelf of apothecary jars and a few books."""
+    r = random.Random(seed)
+    emp = link(bpy.data.objects.new("jarshelf", None))
+    emp.location, emp.rotation_euler.z = loc, yaw
+    wood = planks("shelfwood", (0.25, 0.14, 0.07), width=0.4, rough=0.45)
+    glass = plain("jarglass", (0.92, 0.95, 0.93), 0.05, transmission=1.0)
+    liquids = [(0.55, 0.3, 0.05), (0.15, 0.3, 0.12), (0.5, 0.42, 0.25), (0.35, 0.08, 0.05)]
+    parts = [box("shelfboard", (0, 0, 0), (w, 0.22, 0.025), wood)]
+    x = -w / 2 + 0.06
+    while x < w / 2 - 0.08:
+        if r.random() < 0.7:
+            rr, hh = r.uniform(0.03, 0.05), r.uniform(0.1, 0.2)
+            parts.append(cyl("jar", (x, 0, 0.012 + hh / 2), rr, hh, glass, verts=16))
+            parts.append(cyl("liquid", (x, 0, 0.012 + hh * 0.35), rr * 0.9, hh * 0.6, plain("liquid", r.choice(liquids), 0.2), verts=16))
+            parts.append(cyl("lid", (x, 0, 0.012 + hh + 0.01), rr * 1.05, 0.02, plain("cork", (0.45, 0.32, 0.18), 0.8), verts=16))
+            x += rr * 2 + 0.03
+        else:
+            bw = r.uniform(0.03, 0.05)
+            parts.append(box("book", (x, 0, 0.14), (bw, 0.18, 0.25), plain("spine", r.choice([(0.35, 0.08, 0.06), (0.1, 0.18, 0.12), (0.3, 0.22, 0.1)]), 0.7)))
+            x += bw + 0.005
+    for o in parts:
+        o.parent = emp
+    return emp
+
+
+def glass_cabinet(loc, yaw, w=0.9, h=1.9, seed=7):
+    """A glass-fronted medicine cabinet with jars and bottles on its shelves."""
+    emp = link(bpy.data.objects.new("cabinet", None))
+    emp.location, emp.rotation_euler.z = loc, yaw
+    wood = planks("cabwood", (0.22, 0.12, 0.06), width=0.5, rough=0.4)
+    glass = plain("cabglass", (0.95, 0.97, 0.98), 0.02, transmission=1.0)
+    d = 0.38
+    parts = [box("cb", (0, 0.17, h / 2), (w, 0.03, h), wood), box("ctop", (0, 0, h), (w + 0.04, d + 0.04, 0.04), wood),
+             box("cbase", (0, 0, 0.1), (w, d, 0.2), wood)]
+    for s_ in (-1, 1):
+        parts.append(box("cside", (s_ * w / 2, 0, h / 2), (0.03, d, h), wood))
+        parts.append(box("cdoor", (s_ * w / 4, -d / 2, h / 2 + 0.1), (w / 2 - 0.02, 0.006, h - 0.25), glass))
+        parts.append(box("cstile", (s_ * w / 4, -d / 2 - 0.006, h / 2 + 0.1), (w / 2 - 0.02, 0.01, 0.03), wood))
+    parts.append(box("cmid", (0, -d / 2 - 0.006, h / 2 + 0.1), (0.03, 0.012, h - 0.25), wood))
+    for k, z in enumerate((0.55, 1.0, 1.45)):
+        parts.append(box("cshelf", (0, 0, z - 0.012), (w - 0.04, d - 0.04, 0.02), wood))
+        js = jar_shelf((0, 0, z), 0.0, w=w - 0.1, seed=seed + k)
+        js.parent = emp
+        js.location = (0, 0, z)
+    for o in parts:
+        o.parent = emp
+    return emp
+
+
+def curtains(x, y, z, ww, wh, col=(0.38, 0.12, 0.08)):
+    """Heavy period curtains pulled to the sides of a window, with a valance."""
+    cloth = scanned("curtain", "rough_linen", 0.5, tint=col, rough=0.95, bump=0.8)
+    for s_ in (-1, 1):
+        c = box("curtain", (x + s_ * (ww / 2 + 0.12), y - 0.08, z), (0.3, 0.08, wh + 0.5), cloth, bevel=0.02)
+        lumpy(c, 0.06, 0.05)
+    box("valance", (x, y - 0.1, z + wh / 2 + 0.2), (ww + 0.6, 0.06, 0.25), cloth, bevel=0.01)
+
+
+def desk_papers(c, seed=2):
+    """Loose papers, a stack, a pen on a desk top at c (x, y, z)."""
+    r = random.Random(seed)
+    paper = plain("paper", (0.9, 0.87, 0.78), 0.8)
+    c = Vector(c)
+    for j in range(r.randint(5, 9)):
+        box("paper", c + Vector((0, 0, 0.002 + 0.003 * j)), (0.21, 0.29, 0.002), paper, rot=(0, 0, r.uniform(-0.15, 0.15)))
+    for k in range(2):
+        box("loose", c + Vector((0.28 + 0.1 * k, -0.05 * k, 0.002)), (0.21, 0.29, 0.002), paper, rot=(0, 0, r.uniform(-0.6, 0.6)))
+
+
+def dress(w, d, h, seed=1, window=None, cabinet=True, chart=True):
+    """Period dressing for a plain room from room(): diplomas on the back wall, an anatomical chart and a jar shelf
+    on the left wall, a glass medicine cabinet on the right, curtains at the window. Nothing has text."""
+    by, lx, rx = d / 2 - 0.02, -w / 2 + 0.02, w / 2 - 0.02
+    wx = window[0] if window else 99
+    for k, x in enumerate((-w * 0.34, -w * 0.2, -w * 0.04, w * 0.12, w * 0.28)):
+        if abs(x - wx) > (window[2] / 2 + 0.45 if window else 0):
+            framed((x, by, 1.8 + 0.14 * (k % 2)), 0.0, 0.5, 0.38, "diploma", seed + k)
+    if not window or abs(w * 0.36 - wx) > window[2] / 2 + 0.5:
+        framed((w * 0.4, by, 1.75), 0.0, 0.55, 0.85, "chart", seed + 8)
+    if chart:
+        framed((lx, -d * 0.1, 1.6), -PI / 2, 0.55, 0.85, "chart", seed + 9)
+    jar_shelf((lx + 0.11, d * 0.22, 1.45), -PI / 2, w=1.1, seed=seed + 3)
+    if cabinet:
+        glass_cabinet((rx - 0.2, d * 0.25, 0), PI / 2, seed=seed + 5)
+    if window:
+        x, z, ww, wh = window
+        curtains(x, d / 2, z, ww, wh)
 
 
 def bookshelf(loc, yaw, w=1.2, h=2.0, seed=3):
@@ -1615,6 +1766,7 @@ def small_room_evening():
 
 def doctors_desk():
     room(5, 5, 3.6)
+    dress(5, 5, 3.6, seed=21)
     world((0.02, 0.03, 0.06), 0.2)
     table((0, 0.4), (1.5, 0.8), 0.76)
     casebook((-0.26, 0.38, 0.77), 0.05, (0.15, 0.2, 0.3))
@@ -1688,44 +1840,79 @@ def dof_push(cam, c, p0, p1):
 
 # ---------------------------------------------------------------- the remaining shots
 def shot_plea():
-    """01: an office in the Lima medical school, 1885. Carrión pleads with two older supervisors; they shake
-    their heads; he turns away, set on it. The camera ends close on his face."""
-    room(5.0, 5.0, 3.6, window=(0.6, 1.9, 1.3, 2.0))
-    world((1.0, 0.78, 0.55), 1.6)
-    table((0.4, 1.4), (1.5, 0.8), 0.76)
-    bookshelf((-1.9, 2.2, 0), 0.0)
-    casebook((0.2, 1.35, 0.77), 0.1, (0.15, 0.2, 0.3))
-    inkwell((0.85, 1.55, 0.785))
-    sup1, _, _ = elder((0.0, 1.95, 0), PI - 0.1, "arms_folded", 61)
-    sup2, _, _ = elder((0.95, 1.9, 0), PI + 0.35, "stand", 73, suit=(0.1, 0.09, 0.08))
-    man, mbm, mobjs = carrion((0.35, 0.55, 0), PI - 0.1, "plead")
+    """01: an office in the Lima medical school, 1885. Carrión stands across the desk from two senior doctors,
+    seated, and pleads; at about 6.5 s they refuse (head shakes, one turns back to his papers); he turns from
+    them, set on it. The camera starts over his shoulder on the doctors and ends on his three-quarter face."""
+    win = (-1.3, 1.9, 1.2, 2.0)
+    room(5.0, 5.0, 3.6, window=win)
+    dress(5.0, 5.0, 3.6, seed=11, window=win)
+    world((1.0, 0.78, 0.55), 0.5)
+    table((0.4, 1.55), (1.9, 0.8), 0.76)
+    casebook((0.15, 1.5, 0.77), 0.1, (0.15, 0.2, 0.3))
+    desk_papers((0.75, 1.6, 0.76), seed=3)
+    inkwell((0.95, 1.75, 0.785))
+    for x in (-0.2, 1.0):
+        chair((x, 2.15, 0), PI)
+    sup2, _, _ = elder((-0.2, 2.12, 0), 0.0, "sit_desk", 73, suit=(0.1, 0.09, 0.08))  # turns back to his papers
+    sup1, _, _ = elder((1.0, 2.12, 0), 0.0, "sit_desk", 61)  # shakes his head, in clear view right of Carrión
+    for r_ in (sup1, sup2):
+        sit_at(r_, 0.5)
+    man, mbm, mobjs = carrion((0.5, 0.72, 0), PI, "plead")
     key(man, 1)
-    for f, a in ((40, 0.06), (70, -0.06), (100, 0.05), (130, -0.05)):  # small emphatic beats of the hands
+    for f, a in ((40, 0.06), (70, -0.06), (100, 0.05), (130, -0.05), (160, 0.04)):  # small emphatic beats of the hands
         turn(man, "lowerarm01.R", (1, 0, 0), a)
         turn(man, "lowerarm01.L", (1, 0, 0), a)
         key(man, f)
-    key(man, 185)
-    for n in ("upperarm01.L", "upperarm01.R"):  # arms drop; head and shoulders turn away, eyes down
+    key(man, 236)
+    for n in ("upperarm01.L", "upperarm01.R"):  # after the refusal: arms drop
         turn(man, n, (1, 0, 0), 0.6)
-    turn(man, "spine03", (0, 0, 1), 0.35)
-    turn(man, "neck01", (0, 0, 1), 0.45)
-    turn(man, "head", (1, 0, 0), 0.15)
-    key(man, 230)
+    key(man, 250)
+    # he turns his back on them, toward us, in two real steps (a foot lifts on each part of the turn)
+    yaw0, yaw2 = PI, 0.46
+    for f, y_, leg in ((250, yaw0, None), (268, (yaw0 + yaw2) / 2, "upperleg01.R"), (286, yaw2, "upperleg01.L")):
+        if leg:
+            mid = f - 9
+            turn(man, leg, (1, 0, 0), -0.35)
+            key(man, mid)
+            turn(man, leg, (1, 0, 0), 0.35)
+            key(man, f)
+        man.rotation_euler.z = y_
+        man.keyframe_insert("rotation_euler", index=2, frame=f)
     key(man, CLIP)
     ease_keys(man)
     idle(man, 21)
-    shake_head(sup1, 120, 175)
-    shake_head(sup2, 135, 190, amp=0.16, period=18)
+    shake_head(sup1, 192, 246)  # "They refused" lands at ~6.2 s: the refusal plays from 6.4 to 8.2 s
+    key(sup2, 1)
+    key(sup2, 196)
+    turn(sup2, "neck01", (0, 0, 1), 0.18)  # a short shake, then he turns back to his papers
+    key(sup2, 206)
+    turn(sup2, "neck01", (0, 0, 1), -0.36)
+    key(sup2, 216)
+    turn(sup2, "neck01", (0, 0, 1), 0.18)
+    key(sup2, 226)
+    turn(sup2, "spine05", (1, 0, 0), 0.2)
+    turn(sup2, "head", (1, 0, 0), 0.3)
+    key(sup2, 250)
+    key(sup2, CLIP)
     for r_, sd in ((sup1, 22), (sup2, 23)):
         ease_keys(r_)
         idle(r_, sd)
-    area("window_fill", (0.6, 3.0, 2.2), (0.3, 0.8, 1.4), 1.5, 220, (1.0, 0.82, 0.6))
-    area("room", (-1.5, -1.5, 3.0), (0.3, 1.2, 1.2), 2.0, 120, (1.0, 0.9, 0.78))
+    area("windowkey", (win[0] - 0.2, 3.4, 2.2), (0.4, 1.4, 1.2), 1.6, 260, (1.0, 0.8, 0.55))
+    area("sidewindow", (-2.2, 0.4, 2.0), (0.4, 1.4, 1.2), 1.2, 140, (1.0, 0.82, 0.6))
+    area("bounce", (1.8, -1.2, 1.6), (0.5, 1.0, 1.3), 1.5, 25, (1.0, 0.9, 0.8))
+    scene.view_settings.exposure = 0.6
+    scene.frame_set(CLIP)
     face = bone_world(man, "head")
-    p0, l0 = (2.5, 0.7, 1.55), (0.45, 1.25, 1.3)
-    p1, l1 = tuple(face + Vector((0.55, 0.75, -0.02))), tuple(face - Vector((0, 0, 0.04)))
-    cam = camera(p0, l0, 35)
+    scene.frame_set(1)
+    d_end = Vector((math.sin(0.46), -math.cos(0.46), 0))  # the way he faces at the end
+    p0, l0 = (2.0, -0.7, 1.3), (0.45, 2.0, 1.18)  # both doctors clear of Carrión at the start
+    p1 = face + d_end * 0.85 + d_end.cross(Vector((0, 0, 1))) * 0.22 - Vector((0, 0, 0.12))
+    p1, l1 = tuple(p1), tuple(face - Vector((0, 0, 0.06)))
+    cam = camera(p0, l0, 38, dof=(Vector(l0) - Vector(p0)).length, fstop=2.8)
     move(cam, (p0, l0), (p1, l1))
+    cam.data.dof.keyframe_insert("focus_distance", frame=1)
+    cam.data.dof.focus_distance = (Vector(l1) - Vector(p1)).length
+    cam.data.dof.keyframe_insert("focus_distance", frame=CLIP)
 
 
 def shot_railway():
@@ -1847,31 +2034,42 @@ def shot_warts():
 
 
 def shot_suspicion():
-    """05: two doctors at a desk by lamplight, two case books open side by side; one leans in to compare."""
+    """05: two senior doctors at a desk by lamplight, turned toward each other over two open case books: one
+    leans in and points at a page, the other leans to look; they exchange a look. Camera three-quarter from the side."""
     doctors_desk()
-    chair((-0.35, 1.05, 0), 0.0)
-    chair((0.4, 1.05, 0), 0.0)
-    d1, _, _ = elder((-0.35, 1.0, 0), 0.0, "sit_desk", 61)
-    d2, _, _ = elder((0.4, 1.0, 0), 0.0, "sit_desk", 73, suit=(0.1, 0.09, 0.08))
+    chair((-0.38, 1.0, 0), PI)
+    chair((0.42, 1.0, 0), PI)
+    d1, _, _ = elder((-0.38, 0.98, 0), 0.55, "sit_desk", 61)
+    d2, _, _ = elder((0.42, 0.98, 0), -0.55, "sit_desk", 73, suit=(0.1, 0.09, 0.08))
     for r_ in (d1, d2):
         sit_at(r_, 0.5)
     key(d2, 1)
-    key(d2, 20)
-    turn(d2, "spine05", (1, 0, 0), 0.22)
-    turn(d2, "neck01", (0, 0, 1), 0.25)
-    turn(d2, "head", (1, 0, 0), 0.18)
+    key(d2, 12)
+    turn(d2, "spine05", (1, 0, 0), 0.25)  # leans in and points at the page
+    turn(d2, "upperarm01.R", (1, 0, 0), -0.35)
+    key(d2, 45)
     key(d2, 95)
+    turn(d2, "neck01", (0, 0, 1), -0.3)  # looks up at his colleague
+    key(d2, 112)
     key(d2, CLIP)
     ease_keys(d2)
     key(d1, 1)
-    turn(d1, "neck01", (0, 0, 1), -0.15)
-    key(d1, 70)
+    key(d1, 30)
+    turn(d1, "spine05", (1, 0, 0), 0.2)  # leans to look
+    turn(d1, "head", (1, 0, 0), 0.15)
+    key(d1, 62)
+    key(d1, 96)
+    turn(d1, "neck01", (0, 0, 1), 0.3)  # and meets his eye
+    turn(d1, "head", (1, 0, 0), -0.15)
+    key(d1, 114)
+    key(d1, CLIP)
     ease_keys(d1)
     idle(d1, 41)
     idle(d2, 42)
-    p0, l0 = (0.1, -1.35, 1.35), (0.0, 0.55, 0.95)
-    p1, l1 = (0.05, -0.95, 1.3), (0.0, 0.55, 0.92)
-    cam = camera(p0, l0, 40)
+    area("fill", (1.6, -0.6, 1.8), (0, 0.6, 1.0), 1.0, 12, (1.0, 0.75, 0.5))
+    p0, l0 = (1.45, -0.75, 1.38), (0.0, 0.6, 0.98)
+    p1, l1 = (1.2, -0.55, 1.33), (0.0, 0.62, 0.98)
+    cam = camera(p0, l0, 42)
     move(cam, (p0, l0), (p1, l1))
 
 
