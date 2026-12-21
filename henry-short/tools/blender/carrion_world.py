@@ -1,0 +1,1087 @@
+"""Carrión short (Lima, 1885): Blender style test, three scenes, a still and a 4-second camera move each.
+
+  blender -b --factory-startup --python tools/blender/carrion_world.py -- --scene 1 --out OUT.jpg [--frames DIR]
+
+Scenes: 1 a hospital ward in late-afternoon light, a young man in a dark suit by a bed where a teenage
+boy sits, a small lancet in his hand (slow push-in); 2 symbolic inoculation, no wound: a bare forearm on a
+table, a friend's hand holding a lancet near it, an inkwell and an open notebook (shallow focus);
+3 night, oil-lamp light, the young man lying pale in bed while a friend writes in the notebook (slow dolly).
+
+Look and tooling: the KFC/Andrée Blender tests (AgX view, plain-shaded props, Cycles + denoise). People are
+MakeHuman bodies, clothes, hair and skins (MPFB 2.0, GPL program; assets CC0, fetched by fetch_assets.sh).
+Nobody is a portrait: faces are MakeHuman's generic sliders. No text anywhere in frame. The bottom fifth
+of every frame is kept for captions.
+"""
+import argparse
+import math
+import random
+import sys
+from pathlib import Path
+
+import bpy
+from mathutils import Matrix, Vector
+
+p = argparse.ArgumentParser()
+p.add_argument("--scene", required=True, choices="123")
+p.add_argument("--out", required=True)
+p.add_argument("--samples", type=int, default=24)
+p.add_argument("--pct", type=int, default=100, help="resolution percentage (25 for a quick look)")
+p.add_argument("--frames", help="also render the 4-second camera move as JPEG frames into this folder")
+p.add_argument("--frame-samples", type=int, default=24, help="Cycles samples per clip frame")
+p.add_argument("--overview", nargs=6, type=float, help="debug: camera pos xyz and look xyz")
+p.add_argument("--only", type=int, nargs=2, help="render only clip frames A..B (inclusive)")
+args = p.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+
+HERE = Path(__file__).resolve().parent
+ASSETS = HERE / "assets"
+MH = ASSETS / "makehuman" / "data"
+TAU, PI = math.tau, math.pi
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.preferences.addon_enable(module="bl_ext.blender_org.mpfb")
+from bl_ext.blender_org.mpfb.services.humanservice import HumanService  # noqa: E402
+from bl_ext.blender_org.mpfb.services.targetservice import TargetService  # noqa: E402
+
+scene = bpy.context.scene
+
+
+# ---------------------------------------------------------------- render
+def setup_render():
+    r = scene.render
+    try:
+        r.engine = "CYCLES"
+    except TypeError as e:
+        sys.exit(f"Cycles not available: {e}")
+    r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, args.pct
+    c = scene.cycles
+    c.samples = args.samples
+    c.use_denoising = True
+    c.use_adaptive_sampling = True
+    c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transparent_max_bounces = 8, 3, 3, 16
+    try:  # GPU when the machine has one (Metal on Apple silicon); CPU otherwise
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+        for kind in ("METAL", "OPTIX", "CUDA", "HIP", "ONEAPI"):
+            try:
+                prefs.compute_device_type = kind
+            except TypeError:
+                continue
+            prefs.get_devices()
+            if any(d.type == kind for d in prefs.devices):
+                for d in prefs.devices:
+                    d.use = d.type == kind
+                c.device = "GPU"
+                print("render device:", kind)
+                break
+    except Exception as e:  # noqa: BLE001
+        print("GPU setup skipped:", e)
+    try:
+        scene.view_settings.view_transform = "AgX"
+        scene.view_settings.look = "AgX - Medium High Contrast"
+    except TypeError:
+        pass
+    r.image_settings.file_format = "JPEG"
+    r.image_settings.quality = 92
+
+
+def camera(pos, look, lens, dof=None, fstop=2.8):
+    cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
+    scene.collection.objects.link(cam)
+    scene.camera = cam
+    cam.data.sensor_fit, cam.data.sensor_width = "HORIZONTAL", 36
+    cam.data.lens, cam.data.clip_start, cam.data.clip_end = lens, 0.05, 2000
+    cam.location = pos
+    d = Vector(look) - Vector(pos)
+    cam.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
+    if dof:
+        cam.data.dof.use_dof = True
+        cam.data.dof.focus_distance = dof
+        cam.data.dof.aperture_fstop = fstop
+    return cam
+
+
+def world(color, strength, sky=None):
+    w = bpy.data.worlds.new("w")
+    scene.world = w
+    w.use_nodes = True
+    nt = w.node_tree
+    bg = next(n for n in nt.nodes if n.type == "BACKGROUND")
+    if sky:
+        sk = nt.nodes.new("ShaderNodeTexSky")
+        for t in ("MULTIPLE_SCATTERING", "NISHITA"):
+            try:
+                sk.sky_type = t
+                break
+            except TypeError:
+                continue
+        sk.sun_elevation, sk.sun_rotation = math.radians(sky[0]), math.radians(sky[1])
+        sk.sun_disc = False
+        nt.links.new(sk.outputs[0], bg.inputs[0])
+    else:
+        bg.inputs[0].default_value = (*color, 1)
+    bg.inputs[1].default_value = strength
+
+
+# ---------------------------------------------------------------- materials
+MATS = {}
+
+
+def plain(name, col, rough=0.6, metal=0.0, emit=0.0, ecol=None, sheen=0.0, alpha=1.0, transmission=0.0):
+    key = (name, col, rough, metal, emit, ecol, sheen, alpha, transmission)
+    if key in MATS:
+        return MATS[key]
+    m = bpy.data.materials.new(name)
+    m.use_fake_user = True  # MPFB purges orphan materials while it builds people
+    m.use_nodes = True
+    b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    b.inputs["Base Color"].default_value = (*col, 1)
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Metallic"].default_value = metal
+    if emit:
+        b.inputs["Emission Color"].default_value = (*(ecol or col), 1)
+        b.inputs["Emission Strength"].default_value = emit
+    if sheen and "Sheen Weight" in b.inputs:
+        b.inputs["Sheen Weight"].default_value = sheen
+    if alpha < 1:
+        b.inputs["Alpha"].default_value = alpha
+    if transmission:
+        b.inputs["Transmission Weight"].default_value = transmission
+        b.inputs["IOR"].default_value = 1.45
+    MATS[key] = m
+    return m
+
+
+def scanned(name, asset, tile, tint=(1, 1, 1), rough=None, bump=0.4):
+    """A Poly Haven scan, box-projected in object space, multiplied by `tint`."""
+    m = bpy.data.materials.new(name)
+    m.use_fake_user = True
+    m.use_nodes = True
+    nt = m.node_tree
+    b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    co = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (1 / tile,) * 3
+    nt.links.new(co.outputs["Object"], mp.inputs["Vector"])
+
+    def tex(kind):
+        f = ASSETS / asset / f"{asset}_{kind}_2k.jpg"
+        if not f.exists():
+            return None
+        t = nt.nodes.new("ShaderNodeTexImage")
+        t.image = bpy.data.images.load(str(f), check_existing=True)
+        if kind != "diff":
+            t.image.colorspace_settings.name = "Non-Color"
+        t.projection, t.projection_blend = "BOX", 0.3
+        nt.links.new(mp.outputs[0], t.inputs["Vector"])
+        return t
+
+    d = tex("diff")
+    if d:
+        mul = nt.nodes.new("ShaderNodeMix")
+        mul.data_type, mul.blend_type = "RGBA", "MULTIPLY"
+        mul.inputs["Factor"].default_value = 1.0
+        nt.links.new(d.outputs[0], mul.inputs[6])
+        mul.inputs[7].default_value = (*tint, 1)
+        nt.links.new(mul.outputs[2], b.inputs["Base Color"])
+    else:
+        b.inputs["Base Color"].default_value = (*tint, 1)
+    rt = tex("rough")
+    if rough is not None or not rt:
+        b.inputs["Roughness"].default_value = rough if rough is not None else 0.8
+    else:
+        nt.links.new(rt.outputs[0], b.inputs["Roughness"])
+    n = tex("nor_gl")
+    if n:
+        nm = nt.nodes.new("ShaderNodeNormalMap")
+        nm.inputs["Strength"].default_value = bump
+        nt.links.new(n.outputs[0], nm.inputs["Color"])
+        nt.links.new(nm.outputs[0], b.inputs["Normal"])
+    return m
+
+
+def stripes(name, a, b_col, n, axis="X", width=None, rough=0.7, radial=False):
+    """Alternating stripes: along an object axis (an awning), or around Z (a bucket)."""
+    m = bpy.data.materials.new(name)
+    m.use_fake_user = True
+    m.use_nodes = True
+    nt = m.node_tree
+    b = next(x for x in nt.nodes if x.type == "BSDF_PRINCIPLED")
+    b.inputs["Roughness"].default_value = rough
+    co = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(co.outputs["Object"], sep.inputs[0])
+    if radial:
+        at = nt.nodes.new("ShaderNodeMath")
+        at.operation = "ARCTAN2"
+        nt.links.new(sep.outputs[1], at.inputs[0])
+        nt.links.new(sep.outputs[0], at.inputs[1])
+        val, scale = at.outputs[0], n / TAU
+    else:
+        val, scale = sep.outputs["XYZ".index(axis)], 1 / width
+    mul = nt.nodes.new("ShaderNodeMath")
+    mul.operation = "MULTIPLY"
+    mul.inputs[1].default_value = scale
+    nt.links.new(val, mul.inputs[0])
+    fr = nt.nodes.new("ShaderNodeMath")
+    fr.operation = "FRACT"
+    nt.links.new(mul.outputs[0], fr.inputs[0])
+    st = nt.nodes.new("ShaderNodeMath")
+    st.operation = "GREATER_THAN"
+    st.inputs[1].default_value = 0.5
+    nt.links.new(fr.outputs[0], st.inputs[0])
+    mx = nt.nodes.new("ShaderNodeMix")
+    mx.data_type = "RGBA"
+    nt.links.new(st.outputs[0], mx.inputs["Factor"])
+    mx.inputs[6].default_value, mx.inputs[7].default_value = (*a, 1), (*b_col, 1)
+    nt.links.new(mx.outputs[2], b.inputs["Base Color"])
+    return m
+
+
+def planks(name, col, width=0.14, rough=0.45):
+    """Wooden boards: a wave texture for grain, darker seams between boards."""
+    m = bpy.data.materials.new(name)
+    m.use_fake_user = True
+    m.use_nodes = True
+    nt = m.node_tree
+    b = next(x for x in nt.nodes if x.type == "BSDF_PRINCIPLED")
+    b.inputs["Roughness"].default_value = rough
+    co = nt.nodes.new("ShaderNodeTexCoord")
+    w = nt.nodes.new("ShaderNodeTexWave")
+    w.wave_type, w.bands_direction = "BANDS", "Y"
+    w.inputs["Scale"].default_value = 2.5
+    w.inputs["Distortion"].default_value = 6
+    w.inputs["Detail"].default_value = 3
+    nt.links.new(co.outputs["Object"], w.inputs["Vector"])
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(co.outputs["Object"], sep.inputs[0])
+    mul = nt.nodes.new("ShaderNodeMath")
+    mul.operation, mul.inputs[1].default_value = "MULTIPLY", 1 / width
+    nt.links.new(sep.outputs[0], mul.inputs[0])
+    fr = nt.nodes.new("ShaderNodeMath")
+    fr.operation = "FRACT"
+    nt.links.new(mul.outputs[0], fr.inputs[0])
+    seam = nt.nodes.new("ShaderNodeMath")
+    seam.operation, seam.inputs[1].default_value = "LESS_THAN", 0.04
+    nt.links.new(fr.outputs[0], seam.inputs[0])
+    c1 = nt.nodes.new("ShaderNodeMix")
+    c1.data_type = "RGBA"
+    nt.links.new(w.outputs["Fac"], c1.inputs["Factor"])
+    c1.inputs[6].default_value = (*col, 1)
+    c1.inputs[7].default_value = (*[x * 0.72 for x in col], 1)
+    c2 = nt.nodes.new("ShaderNodeMix")
+    c2.data_type = "RGBA"
+    nt.links.new(seam.outputs[0], c2.inputs["Factor"])
+    nt.links.new(c1.outputs[2], c2.inputs[6])
+    c2.inputs[7].default_value = (*[x * 0.3 for x in col], 1)
+    nt.links.new(c2.outputs[2], b.inputs["Base Color"])
+    return m
+
+
+# ---------------------------------------------------------------- geometry
+def link(o, parent=None):
+    scene.collection.objects.link(o)
+    if parent:
+        o.parent = parent
+    return o
+
+
+def box(name, center, size, mat, rot=(0, 0, 0), bevel=0.0):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=center, rotation=rot)
+    o = bpy.context.active_object
+    o.name = name
+    o.scale = size
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    if bevel:
+        mod = o.modifiers.new("bevel", "BEVEL")
+        mod.width, mod.segments = bevel, 2
+    o.data.materials.append(mat)
+    return o
+
+
+def cyl(name, center, r, h, mat, rot=(0, 0, 0), verts=24, r2=None, smooth=True):
+    if r2 is None:
+        bpy.ops.mesh.primitive_cylinder_add(vertices=verts, radius=r, depth=h, location=center, rotation=rot)
+    else:
+        bpy.ops.mesh.primitive_cone_add(vertices=verts, radius1=r, radius2=r2, depth=h, location=center, rotation=rot)
+    o = bpy.context.active_object
+    o.name = name
+    if smooth:
+        bpy.ops.object.shade_smooth()
+    o.data.materials.append(mat)
+    return o
+
+
+def ball(name, center, r, mat, scale=(1, 1, 1), seg=16):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=seg, ring_count=max(4, seg // 2), radius=r, location=center)
+    o = bpy.context.active_object
+    o.name = name
+    o.scale = scale
+    bpy.ops.object.shade_smooth()
+    o.data.materials.append(mat)
+    return o
+
+
+def rod(name, a, b, r, mat, verts=8):
+    a, b = Vector(a), Vector(b)
+    d = b - a
+    o = cyl(name, (a + b) / 2, r, d.length, mat, verts=verts)
+    o.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+    return o
+
+
+def ring(name, loc, R, r, mat, rot=(0, 0, 0)):
+    bpy.ops.mesh.primitive_torus_add(major_radius=R, minor_radius=r, location=loc, rotation=rot, major_segments=24, minor_segments=8)
+    o = bpy.context.active_object
+    o.name = name
+    o.data.materials.append(mat)
+    return o
+
+
+
+def aim_at(o, loc, look):
+    o.location = loc
+    o.rotation_euler = (Vector(look) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+
+
+def area(name, loc, look, size, energy, col=(1, 1, 1), sy=None):
+    li = bpy.data.lights.new(name, "AREA")
+    li.energy, li.color, li.size = energy, col, size
+    if sy:
+        li.shape, li.size_y = "RECTANGLE", sy
+    o = link(bpy.data.objects.new(name, li))
+    aim_at(o, loc, look)
+    return o
+
+
+def point(name, loc, energy, col=(1, 1, 1), r=0.05):
+    li = bpy.data.lights.new(name, "POINT")
+    li.energy, li.color, li.shadow_soft_size = energy, col, r
+    o = link(bpy.data.objects.new(name, li))
+    o.location = loc
+    return o
+
+
+def spot(name, loc, look, energy, col=(1, 1, 1), angle=40, blend=0.4, r=0.1):
+    li = bpy.data.lights.new(name, "SPOT")
+    li.energy, li.color, li.spot_size, li.spot_blend, li.shadow_soft_size = energy, col, math.radians(angle), blend, r
+    o = link(bpy.data.objects.new(name, li))
+    aim_at(o, loc, look)
+    return o
+
+
+def lumpy(o, size=0.02, strength=0.012):
+    d = o.modifiers.new("lumps", "DISPLACE")
+    tx = bpy.data.textures.new("lumps", "CLOUDS")
+    tx.noise_scale = size
+    d.texture, d.strength = tx, strength
+    return o
+
+
+# ---------------------------------------------------------------- people
+POSES = {  # bone -> direction as (out to the figure's own side, forward, up); sides given separately
+    "stand": {"upperarm01.L": (0.16, 0.04, -1), "lowerarm01.L": (0.1, 0.22, -1), "upperarm01.R": (0.14, -0.02, -1), "lowerarm01.R": (0.07, 0.18, -1), "upperleg01.L": (0.06, 0.03, -1), "upperleg01.R": (0.05, -0.02, -1)},
+    "pockets": {"upperarm01.L": (0.2, 0.0, -1), "lowerarm01.L": (-0.15, 0.45, -1), "upperarm01.R": (0.22, -0.02, -1), "lowerarm01.R": (-0.12, 0.42, -1), "upperleg01.L": (0.07, 0.02, -1), "upperleg01.R": (0.05, -0.03, -1)},
+    "walk": {"upperarm01.L": (0.12, -0.3, -1), "lowerarm01.L": (0.06, 0.05, -1), "upperarm01.R": (0.12, 0.3, -1), "lowerarm01.R": (0.02, 0.55, -1), "upperleg01.L": (0.03, 0.36, -1), "lowerleg01.L": (0.0, 0.2, -1), "upperleg01.R": (0.03, -0.26, -1), "lowerleg01.R": (0.0, -0.62, -1)},
+    "walk2": {"upperarm01.L": (0.12, 0.3, -1), "lowerarm01.L": (0.02, 0.5, -1), "upperarm01.R": (0.12, -0.28, -1), "lowerarm01.R": (0.06, 0.05, -1), "upperleg01.L": (0.03, -0.24, -1), "lowerleg01.L": (0.0, -0.6, -1), "upperleg01.R": (0.03, 0.34, -1), "lowerleg01.R": (0.0, 0.2, -1)},
+    "counter": {"upperarm01.L": (0.2, 0.35, -1), "lowerarm01.L": (-0.15, 1, -0.25), "upperarm01.R": (0.2, 0.35, -1), "lowerarm01.R": (-0.15, 1, -0.25), "upperleg01.L": (0.07, 0.02, -1), "upperleg01.R": (0.05, -0.02, -1), "lean": 0.12, "nod": 0.25},
+    "dance": {"upperarm01.R": (0.55, 0.25, 0.75), "lowerarm01.R": (0.05, 0.15, 1), "upperarm01.L": (0.85, 0.15, -0.35), "lowerarm01.L": (0.75, 0.45, 0.35), "upperleg01.L": (0.12, 0.3, -1), "lowerleg01.L": (0.0, -0.15, -1), "upperleg01.R": (0.1, -0.05, -1), "head": 0.25},
+    "cheer": {"upperarm01.L": (0.45, 0.2, 0.85), "lowerarm01.L": (0.15, 0.1, 1), "upperarm01.R": (0.5, 0.15, 0.8), "lowerarm01.R": (0.2, 0.15, 1), "upperleg01.L": (0.08, 0.02, -1), "upperleg01.R": (0.06, -0.02, -1), "nod": -0.35},
+    "cheer1": {"upperarm01.L": (0.15, 0.05, -1), "lowerarm01.L": (0.1, 0.25, -1), "upperarm01.R": (0.45, 0.25, 0.85), "lowerarm01.R": (0.1, 0.15, 1), "upperleg01.L": (0.08, 0.05, -1), "upperleg01.R": (0.05, -0.05, -1), "nod": -0.3},
+    "clap": {"upperarm01.L": (0.12, 0.45, -0.85), "lowerarm01.L": (-0.7, 0.75, 0.35), "upperarm01.R": (0.12, 0.45, -0.85), "lowerarm01.R": (-0.7, 0.75, 0.35), "upperleg01.L": (0.07, 0.02, -1), "upperleg01.R": (0.05, -0.02, -1), "nod": -0.3},
+    "sit_desk": {"upperarm01.L": (0.18, 0.4, -1), "lowerarm01.L": (-0.25, 1, -0.05), "upperarm01.R": (0.18, 0.4, -1), "lowerarm01.R": (-0.3, 1, 0.05), "upperleg01.L": (0.14, 1, -0.04), "lowerleg01.L": (0.0, 0.1, -1), "upperleg01.R": (0.14, 1, -0.04), "lowerleg01.R": (0.0, 0.1, -1), "head": -0.1},
+    "mic": {"upperarm01.R": (0.15, 0.55, -0.75), "lowerarm01.R": (-0.25, 0.85, 0.5), "upperarm01.L": (0.14, 0.1, -1), "lowerarm01.L": (-0.05, 0.6, -0.6), "upperleg01.L": (0.07, 0.04, -1), "upperleg01.R": (0.05, -0.04, -1)},
+    "operate": {"upperarm01.L": (0.15, 0.6, -0.7), "lowerarm01.L": (-0.1, 1, 0.15), "upperarm01.R": (0.15, 0.6, -0.7), "lowerarm01.R": (-0.05, 1, 0.2), "upperleg01.L": (0.07, 0.15, -1), "upperleg01.R": (0.05, -0.1, -1), "lean": 0.18},
+    "carry_r": {"upperarm01.R": (0.1, 0.0, -1), "lowerarm01.R": (0.08, 0.08, -1), "upperarm01.L": (0.16, 0.06, -1), "lowerarm01.L": (0.05, 0.3, -1), "upperleg01.L": (0.06, 0.03, -1), "upperleg01.R": (0.05, -0.02, -1)},
+    "hug": {"upperarm01.L": (0.15, 0.45, -0.9), "lowerarm01.L": (-0.75, 0.6, 0.1), "upperarm01.R": (0.15, 0.45, -0.9), "lowerarm01.R": (-0.75, 0.6, 0.1), "upperleg01.L": (0.07, 0.02, -1), "upperleg01.R": (0.05, -0.02, -1)},
+    "phone": {"upperarm01.L": (0.16, 0.04, -1), "lowerarm01.L": (0.1, 0.22, -1), "upperarm01.R": (0.12, 0.35, -0.95), "lowerarm01.R": (-0.25, 0.8, 0.45), "upperleg01.L": (0.06, 0.03, -1), "upperleg01.R": (0.05, -0.02, -1), "nod": 0.5},
+}
+
+
+POSES.update({
+    "talk": {"upperarm01.L": (0.2, 0.15, -1), "lowerarm01.L": (0.15, 0.9, 0.1), "upperarm01.R": (0.14, 0.0, -1), "lowerarm01.R": (0.06, 0.2, -1), "upperleg01.L": (0.08, 0.02, -1), "upperleg01.R": (0.04, -0.02, -1)},
+    "talk2": {"upperarm01.R": (0.22, 0.2, -1), "lowerarm01.R": (0.1, 0.85, 0.25), "upperarm01.L": (0.2, 0.0, -1), "lowerarm01.L": (-0.15, 0.45, -1), "upperleg01.L": (0.05, -0.03, -1), "upperleg01.R": (0.09, 0.04, -1)},
+    "santa": {"upperarm01.R": (0.5, 0.25, 0.8), "lowerarm01.R": (0.1, 0.25, 1), "upperarm01.L": (0.85, 0.2, -0.15), "lowerarm01.L": (0.45, 0.35, 0.85), "upperleg01.L": (0.14, 0.25, -1), "lowerleg01.L": (0.0, -0.12, -1), "upperleg01.R": (0.1, -0.06, -1), "head": 0.15},
+    "sit_kid": {"upperarm01.L": (0.15, 0.4, -1), "lowerarm01.L": (-0.25, 1, 0.05), "upperarm01.R": (0.15, 0.5, -0.9), "lowerarm01.R": (-0.1, 0.7, 0.7), "upperleg01.L": (0.12, 1, -0.05), "lowerleg01.L": (0.0, 0.1, -1), "upperleg01.R": (0.12, 1, -0.05), "lowerleg01.R": (0.0, 0.1, -1), "nod": -0.2},
+    "wave_kid": {"upperarm01.R": (0.55, 0.2, 0.8), "lowerarm01.R": (0.35, 0.1, 1), "upperarm01.L": (0.2, 0.1, -1), "lowerarm01.L": (0.1, 0.3, -1), "upperleg01.L": (0.12, 0.08, -1), "upperleg01.R": (0.04, -0.05, -1), "nod": -0.3},
+    "jump_kid": {"upperarm01.L": (0.6, 0.1, 0.75), "lowerarm01.L": (0.3, 0.05, 1), "upperarm01.R": (0.6, 0.1, 0.75), "lowerarm01.R": (0.3, 0.05, 1), "upperleg01.L": (0.08, 0.35, -1), "lowerleg01.L": (0.0, -0.3, -1), "upperleg01.R": (0.08, 0.1, -1), "nod": -0.35},
+    "walk_umbrella": {"upperarm01.L": (0.12, -0.3, -1), "lowerarm01.L": (0.06, 0.05, -1), "upperarm01.R": (0.14, 0.15, -1), "lowerarm01.R": (0.05, 0.25, -1), "upperleg01.L": (0.03, 0.36, -1), "lowerleg01.L": (0.0, 0.2, -1), "upperleg01.R": (0.03, -0.26, -1), "lowerleg01.R": (0.0, -0.62, -1)},
+})
+
+
+def aim(rig, name, direction):
+    pb = rig.pose.bones[name]
+    cur = (pb.tail - pb.head).normalized()
+    q = cur.rotation_difference(Vector(direction).normalized())
+    pb.matrix = Matrix.Translation(pb.head) @ q.to_matrix().to_4x4() @ pb.matrix.to_3x3().to_4x4()
+    bpy.context.view_layer.update()
+
+
+def turn(rig, name, axis, angle):
+    pb = rig.pose.bones[name]
+    rot = Matrix.Rotation(angle, 4, Vector(axis)) @ pb.matrix.to_3x3().to_4x4()
+    pb.matrix = Matrix.Translation(pb.head) @ rot
+    bpy.context.view_layer.update()
+
+
+FWD = -1.0  # MakeHuman bodies face -y in armature space
+
+
+def pose(rig, name):
+    spec = POSES[name]
+    for part in ("upperleg01", "lowerleg01", "upperarm01", "lowerarm01"):
+        for side, sx in ((".L", 1), (".R", -1)):
+            d = spec.get(part + side)
+            if d is None and part == "lowerleg01":
+                d = (0.0, 0.0, -1.0)
+            if d is not None:
+                aim(rig, part + side, (d[0] * sx, d[1] * FWD, d[2]))
+    if "lean" in spec:
+        turn(rig, "spine05", (1, 0, 0), -spec["lean"] * FWD)
+        turn(rig, "head", (1, 0, 0), spec["lean"] * 0.6 * FWD)
+    if "head" in spec:
+        turn(rig, "neck01", (0, 0, 1), spec["head"])
+    if "nod" in spec:
+        turn(rig, "neck01", (1, 0, 0), -spec["nod"] * 0.5 * FWD)
+        turn(rig, "head", (1, 0, 0), -spec["nod"] * 0.5 * FWD)
+
+
+SKIN = {("m", "young"): "young_asian_male", ("m", "middle"): "middleage_asian_male", ("m", "old"): "old_asian_male",
+        ("f", "young"): "young_asian_female", ("f", "middle"): "middleage_asian_female", ("f", "old"): "old_asian_female"}
+N_PEOPLE = [0]
+
+
+def recolor(obj, col, amount=1.0):
+    """Dye a MakeHuman garment a flat cloth colour. The diffuse texture is dropped, not tinted: several
+    carry the MakeHuman logo and stripes (a brand mark, A6/E2). Fabric noise and the normal map keep folds."""
+    for slot in obj.material_slots:
+        m = slot.material.copy()
+        slot.material = m
+        nt = m.node_tree
+        b = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if b is None:
+            continue
+        for l in list(b.inputs["Base Color"].links):
+            nt.links.remove(l)
+        nz = nt.nodes.new("ShaderNodeTexNoise")
+        nz.inputs["Scale"].default_value = 180.0
+        nz.inputs["Detail"].default_value = 4.0
+        mx = nt.nodes.new("ShaderNodeMix")
+        mx.data_type = "RGBA"
+        nt.links.new(nz.outputs["Fac"], mx.inputs["Factor"])
+        mx.inputs[6].default_value = (*[c * 0.8 for c in col], 1)
+        mx.inputs[7].default_value = (*[min(1.0, c * 1.1) for c in col], 1)
+        nt.links.new(mx.outputs[2], b.inputs["Base Color"])
+        b.inputs["Roughness"].default_value = 0.85
+        if "Sheen Weight" in b.inputs:
+            b.inputs["Sheen Weight"].default_value = 0.3
+
+
+def bone_world(rig, name, tail=True):
+    pb = rig.pose.bones[name]
+    return rig.matrix_world @ (pb.tail if tail else pb.head)
+
+
+def hand(rig, side):
+    return bone_world(rig, f"wrist.{side}")
+
+
+def person(loc, yaw=0.0, *, sex="m", age="middle", pose_name="stand", clothes=("male_casualsuit02",), shoes="shoes01",
+           hair="short02", tint=None, seed=None, child=False, height=None, weight=None, look=0.0, tilt=0.0, age_value=None, race=None, skin=None):
+    """A posed, clothed MakeHuman figure, feet at `loc`. yaw 0 faces -y (toward a camera on -y).
+    `look` turns the head (radians, + to the figure's left), `tilt` nods it (+ down)."""
+    N_PEOPLE[0] += 1
+    n = N_PEOPLE[0]
+    r = random.Random(seed if seed is not None else n * 7919)
+    md = TargetService.get_default_macro_info_dict()
+    a = {"young": r.uniform(0.38, 0.47), "middle": r.uniform(0.5, 0.62), "old": r.uniform(0.75, 0.88)}[age]
+    if child:
+        a = r.uniform(0.05, 0.08)  # four to six years old
+    if age_value is not None:
+        a = age_value
+    md.update(gender=1.0 if sex == "m" else 0.0, age=a, muscle=r.uniform(0.4, 0.6),
+              weight=weight if weight is not None else r.uniform(0.35, 0.6),
+              height=height if height is not None else r.uniform(0.35, 0.6), proportions=r.uniform(0.4, 0.6))
+    md["race"] = race or {"asian": 0.45, "caucasian": 0.45, "african": 0.1}  # generic Lima mestizo mix, not a likeness
+    bm = HumanService.create_human(scale=0.1, macro_detail_dict=md)
+    skin = skin or SKIN[(sex, "young" if child else age)]
+    HumanService.set_character_skin(str(MH / "skins" / skin / f"{skin}.mhmat"), bm, skin_type="GAMEENGINE", material_instances=False)
+    rig = HumanService.add_builtin_rig(bm, "default")
+    brow = f"eyebrow00{n % 9 + 1}"
+    parts = [("eyes/low-poly/low-poly.mhclo", "Eyes"), (f"eyebrows/{brow}/{brow}.mhclo", "Eyebrows")]
+    if hair:
+        parts.append((f"hair/{hair}/{hair}.mhclo", "Hair"))
+    parts += [(f"clothes/{c}/{c}.mhclo", "Clothes") for c in clothes]
+    if shoes:
+        parts.append((f"clothes/{shoes}/{shoes}.mhclo", "Clothes"))
+    objs = {}
+    for f, t in parts:
+        try:
+            objs[Path(f).stem] = HumanService.add_mhclo_asset(str(MH / f), bm, asset_type=t, subdiv_levels=0)
+        except Exception as e:  # noqa: BLE001
+            print("asset skipped:", f, e)
+    for k, o in objs.items():
+        if tint and k in tint:
+            recolor(o, tint[k])
+    pose(rig, pose_name)
+    if look:
+        turn(rig, "neck01", (0, 0, 1), look * 0.5)
+        turn(rig, "head", (0, 0, 1), look * 0.5)
+    if tilt:
+        turn(rig, "head", (1, 0, 0), -tilt * FWD)
+    if child:  # a small child's head is large for the body
+        rig.pose.bones["head"].scale = (1.22, 1.22, 1.22)
+    rig.location = loc
+    rig.rotation_euler.z = yaw
+    bpy.context.view_layer.update()
+    return rig, bm, objs
+
+
+def eyes_at(objs):
+    """World centre of the eyes, from the evaluated (posed) eye mesh."""
+    o = objs["low-poly"]
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = o.evaluated_get(dg).to_mesh()
+    c = sum((o.matrix_world @ v.co for v in me.vertices), Vector()) / len(me.vertices)
+    o.evaluated_get(dg).to_mesh_clear()
+    return c
+
+
+def face_frame(rig, objs):
+    """(eyes centre, forward unit vector, up) for placing beards and hats on a posed head."""
+    e = eyes_at(objs)
+    h = bone_world(rig, "head", tail=False)
+    f = e - h
+    f.z = 0
+    return e, f.normalized(), Vector((0, 0, 1))
+
+
+
+# ---------------------------------------------------------------- hands (from make_people.py)
+def flat(rig, side, up=False):
+    """Roll the forearm until the hand lies flat: palm down, or palm up with `up` (the inner forearm showing)."""
+    pb = rig.pose.bones
+    other = "R" if side == "L" else "L"
+    out = pb[f"wrist.{side}"].head - pb[f"wrist.{other}"].head
+    out.z = 0
+    out.normalize()
+    sign = 1.0 if up else -1.0  # MakeHuman arms here face -y: palm up wants the little finger inward
+
+    def score():
+        across = pb[f"finger5-1.{side}"].head - pb[f"finger2-1.{side}"].head
+        return sign * across.dot(out) - abs(across.z)
+
+    bones = [b for b in (f"lowerarm02.{side}", f"wrist.{side}") if b in pb]  # spread the roll: no candy-wrapped wrist
+    axis = (pb[f"wrist.{side}"].tail - pb[f"lowerarm01.{side}"].head).normalized()
+    start = {b: pb[b].matrix.copy() for b in bones}
+
+    def apply(a):
+        for b in bones:
+            pb[b].matrix = start[b]
+        bpy.context.view_layer.update()
+        for b in bones:
+            turn(rig, b, axis, a / len(bones))
+
+    best = (-9.0, 0.0)
+    for k in range(32):
+        apply(k * TAU / 32 - PI)
+        best = max(best, (score(), k * TAU / 32 - PI))
+    apply(best[1])
+
+
+def pinch(rig, side):
+    """Close the thumb onto the forefinger, as on a pen."""
+    pb = rig.pose.bones
+    for _ in range(2):
+        for j, most in ((1, 0.3), (2, 0.4), (3, 0.3)):
+            thumb = pb[f"finger1-{j}.{side}"]
+            along = (thumb.tail - thumb.head).normalized()
+            to = pb[f"finger2-3.{side}"].tail - thumb.tail
+            axis = along.cross(to)
+            if axis.length > 1e-6:
+                turn(rig, f"finger1-{j}.{side}", axis.normalized(), min(most, along.angle(to)))
+
+
+def curl(rig, side, angle):
+    """Close the four fingers of one hand by `angle` radians at each joint (one angle, or one per finger)."""
+    pb = rig.pose.bones
+    axis = (pb[f"finger5-1.{side}"].head - pb[f"finger2-1.{side}"].head).normalized()
+    thumb, tip = pb[f"finger1-3.{side}"], pb[f"finger3-3.{side}"]
+    before = (tip.tail - thumb.tail).length
+    saved = pb[f"finger3-1.{side}"].matrix_basis.copy()
+    turn(rig, f"finger3-1.{side}", axis, 0.4)
+    sign = 1.0 if (tip.tail - thumb.tail).length < before else -1.0
+    pb[f"finger3-1.{side}"].matrix_basis = saved
+    bpy.context.view_layer.update()
+    each = angle if isinstance(angle, tuple) else (angle,) * 4
+    for f, a in zip((2, 3, 4, 5), each):
+        for j in (1, 2, 3):
+            turn(rig, f"finger{f}-{j}.{side}", axis, sign * a * (0.8 if j == 1 else 1.0))
+
+
+def grip(rig, side):
+    """Hold a small instrument between thumb and forefinger; the other fingers tucked."""
+    curl(rig, side, (0.35, 0.7, 0.85, 0.95))
+    pinch(rig, side)
+    pb = rig.pose.bones
+    a, b = rig.matrix_world @ pb[f"finger2-3.{side}"].tail, rig.matrix_world @ pb[f"finger1-3.{side}"].tail
+    return (a + b) / 2
+
+
+POSES.update({
+    "lancet": {"upperarm01.L": (0.16, 0.04, -1), "lowerarm01.L": (0.1, 0.22, -1), "upperarm01.R": (0.14, 0.3, -1), "lowerarm01.R": (-0.25, 0.95, 0.3),
+               "upperleg01.L": (0.07, 0.03, -1), "upperleg01.R": (0.05, -0.03, -1), "nod": 0.25},
+    "sit_bed": {"upperarm01.L": (0.16, 0.3, -1), "lowerarm01.L": (-0.08, 1, -0.45), "upperarm01.R": (0.16, 0.3, -1), "lowerarm01.R": (-0.08, 1, -0.45),
+                "upperleg01.L": (0.12, 1, -0.08), "lowerleg01.L": (0.02, 0.15, -1), "upperleg01.R": (0.1, 1, -0.08), "lowerleg01.R": (0.0, 0.05, -1), "nod": 0.15},
+    "rest_arm": {"upperarm01.L": (0.3, 0.75, -0.6), "lowerarm01.L": (-0.35, 1, -0.02), "upperarm01.R": (0.14, 0.05, -1), "lowerarm01.R": (0.06, 0.25, -1),
+                 "upperleg01.L": (0.12, 1, -0.05), "lowerleg01.L": (0.0, 0.1, -1), "upperleg01.R": (0.12, 1, -0.05), "lowerleg01.R": (0.0, 0.1, -1)},
+    "reach": {"upperarm01.R": (0.1, 0.8, -0.55), "lowerarm01.R": (-0.35, 1, -0.25), "upperarm01.L": (0.15, 0.1, -1), "lowerarm01.L": (0.05, 0.3, -1),
+              "upperleg01.L": (0.07, 0.03, -1), "upperleg01.R": (0.05, -0.03, -1), "lean": 0.25},
+    "lie": {"upperarm01.L": (0.12, 0.05, -1), "lowerarm01.L": (0.05, 0.35, -1), "upperarm01.R": (0.12, 0.05, -1), "lowerarm01.R": (0.02, 0.4, -1),
+            "upperleg01.L": (0.04, 0.0, -1), "upperleg01.R": (0.04, 0.0, -1), "nod": -0.25},
+    "write": {"upperarm01.L": (0.16, 0.5, -1), "lowerarm01.L": (-0.35, 1, -0.28), "upperarm01.R": (0.14, 0.55, -1), "lowerarm01.R": (-0.5, 1, -0.3),
+              "upperleg01.L": (0.14, 1, -0.04), "lowerleg01.L": (0.0, 0.1, -1), "upperleg01.R": (0.14, 1, -0.04), "lowerleg01.R": (0.0, 0.1, -1), "lean": 0.16, "nod": 0.45},
+})
+
+
+def sit_at(rig, z):
+    """Lower or raise a seated figure so its hips rest at height z."""
+    rig.location.z += z - bone_world(rig, "upperleg01.L", tail=False).z
+    bpy.context.view_layer.update()
+
+
+def pale(bm, tone=(1.0, 0.9, 0.66)):
+    """Sallow, faintly yellow skin (illness), multiplied over the MakeHuman skin."""
+    for slot in bm.material_slots:
+        m = slot.material
+        if not m or not m.use_nodes:
+            continue
+        m = m.copy()
+        slot.material = m
+        nt = m.node_tree
+        b = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if b is None or not b.inputs["Base Color"].links:
+            continue
+        src = b.inputs["Base Color"].links[0].from_socket
+        mx = nt.nodes.new("ShaderNodeMix")
+        mx.data_type, mx.blend_type = "RGBA", "MULTIPLY"
+        mx.inputs["Factor"].default_value = 1.0
+        nt.links.new(src, mx.inputs[6])
+        mx.inputs[7].default_value = (*tone, 1)
+        nt.links.new(mx.outputs[2], b.inputs["Base Color"])
+
+
+def roll_sleeve(rig, bm, cloth, side, col):
+    """Bare the forearm: hide the sleeve below the elbow, show the arm under it, add a rolled cuff."""
+    names = {g.index for g in cloth.vertex_groups if g.name.startswith((f"lowerarm", "wrist", "finger", "metacarpal")) and g.name.endswith(f".{side}")}
+    cut = cloth.vertex_groups.new(name="rolled")
+    cut.add([v.index for v in cloth.data.vertices if any(g.group in names and g.weight > 0.35 for g in v.groups)], 1.0, "REPLACE")
+    m = cloth.modifiers.new("rolled", "MASK")
+    m.vertex_group, m.invert_vertex_group = "rolled", True
+    bnames = {g.index for g in bm.vertex_groups if g.name.startswith(("lowerarm", "wrist", "finger", "metacarpal")) and g.name.endswith(f".{side}")}
+    arm = [v.index for v in bm.data.vertices if any(g.group in bnames and g.weight > 0.2 for g in v.groups)]
+    for g in bm.vertex_groups:
+        if g.name.startswith("Delete."):
+            g.remove(arm)
+    el = bone_world(rig, f"lowerarm01.{side}", tail=False)
+    d = (bone_world(rig, f"lowerarm01.{side}") - el).normalized()
+    c = el + d * 0.06
+    o = ring("cuff", c, 0.052, 0.024, plain("cuff", col, 0.85, sheen=0.4))
+    o.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+    lumpy(o, 0.02, 0.006)
+
+
+# ---------------------------------------------------------------- the ward
+IRON = (0.05, 0.05, 0.048)
+
+
+def iron_bed(cx, cy, head=-1, made=True, linen_col=(0.88, 0.85, 0.78), blanket_col=(0.42, 0.36, 0.3), blanket=True):
+    """A 19th-century iron hospital bed, 2 m long along x, its head toward x = head side; mattress top at 0.62 m."""
+    emp = link(bpy.data.objects.new("bed", None))
+    emp.location = (cx, cy, 0)
+    emp.rotation_euler.z = 0 if head < 0 else PI  # local -x is the head
+    iron = plain("iron", IRON, 0.35, metal=0.7)
+    linen = scanned("linen", "rough_linen", 0.4, tint=linen_col, rough=0.9, bump=0.5)
+    parts = []
+    L, W = 1.0, 0.45
+    for x, hgt in ((-L, 1.2), (L, 0.92)):
+        for y in (-W, W):
+            parts.append(rod("post", (x, y, 0), (x, y, hgt), 0.017, iron))
+            parts.append(ball("knob", (x, y, hgt + 0.01), 0.026, iron, seg=10))
+        for z in (0.45, hgt - 0.06):
+            parts.append(rod("rail", (x, -W, z), (x, W, z), 0.012, iron))
+        for k in range(1, 8):
+            y = -W + 2 * W * k / 8
+            parts.append(rod("spindle", (x, y, 0.45), (x, y, hgt - 0.06), 0.007, iron, verts=6))
+    for y in (-W, W):
+        parts.append(rod("siderail", (-L, y, 0.45), (L, y, 0.45), 0.014, iron))
+    parts.append(lumpy(box("mattress", (0, 0, 0.535), (1.96, 0.86, 0.17), linen, bevel=0.06), 0.15, 0.01))
+    parts.append(lumpy(ball("pillow", (-L + 0.25, 0, 0.67), 0.3, linen, scale=(0.72, 1.3, 0.3), seg=20), 0.08, 0.012))
+    if blanket:
+        wool = scanned("blanket", "rough_linen", 0.25, tint=blanket_col, rough=0.95, bump=0.8)
+        b = lumpy(box("blanket", (0.28, 0, 0.63), (1.5, 0.94, 0.045), wool, bevel=0.02), 0.1, 0.01)
+        parts.append(b)
+        for y in (-1, 1):  # the sides hang down over the mattress
+            parts.append(box("drop", (0.28, y * 0.48, 0.52), (1.5, 0.02, 0.24), wool, bevel=0.008))
+        parts.append(box("turndown", (-0.44, 0, 0.66), (0.16, 0.95, 0.03), linen, bevel=0.012))
+    for o in parts:
+        o.parent = emp
+    return emp
+
+
+def ward(night=False):
+    """A long whitewashed ward: tall windows down the left wall (x = -3.2), iron beds down both sides."""
+    Lx, Rx, Y0, Y1, H = -3.2, 3.2, -6.0, 17.0, 5.4
+    mid = (Y0 + Y1) / 2
+    box("floor", (0, mid, -0.05), (Rx - Lx, Y1 - Y0, 0.1), planks("floor", (0.3, 0.19, 0.11), width=0.16, rough=0.55))
+    wall = scanned("wall", "white_stucco", 1.2, tint=(0.95, 0.88, 0.74), rough=0.92, bump=0.15)
+    dado = plain("dado", (0.2, 0.26, 0.22), 0.6)
+    box("ceiling", (0, mid, H + 0.1), (Rx - Lx + 1, Y1 - Y0, 0.2), wall)
+    box("rightwall", (Rx + 0.1, mid, H / 2), (0.2, Y1 - Y0, H), wall)
+    box("rightdado", (Rx - 0.005, mid, 0.55), (0.02, Y1 - Y0, 1.1), dado)
+    box("endwall", (0, Y1 + 0.1, H / 2), (Rx - Lx + 1, 0.2, H), wall)
+    box("backwall", (0, Y0 - 0.1, H / 2), (Rx - Lx + 1, 0.2, H), wall)
+    for x in range(-2, 3, 2):  # ceiling beams
+        box("beam", (x * 1.4, mid, H - 0.12), (0.22, Y1 - Y0, 0.25), wall)
+    # left wall: tall windows with deep reveals
+    T, sill, top = 0.45, 0.95, 4.1
+    wy = [-2.3 + 2.6 * k for k in range(7)]
+    ww = 1.15
+    xw = Lx - T / 2
+    box("under", (xw, mid, sill / 2), (T, Y1 - Y0, sill), wall)
+    box("over", (xw, mid, (top + H) / 2), (T, Y1 - Y0, H - top), wall)
+    box("leftdado", (Lx + 0.005, mid, 0.55), (0.02, Y1 - Y0, 1.1), dado)
+    edges = [Y0] + [e for y in wy for e in (y - ww / 2, y + ww / 2)] + [Y1]
+    for a, b in zip(edges[::2], edges[1::2]):
+        box("pier", (xw, (a + b) / 2, (sill + top) / 2), (T, b - a, top - sill), wall)
+    frame = plain("frame", (0.82, 0.8, 0.72), 0.5)
+    for y in wy:
+        for dy in (-ww / 2 + 0.03, 0.0, ww / 2 - 0.03):
+            box("mullion", (Lx - T * 0.6, y + dy, (sill + top) / 2), (0.06, 0.05, top - sill), frame)
+        for z in (sill + 0.03, sill + 0.8, sill + 1.6, sill + 2.4, top - 0.03):
+            box("transom", (Lx - T * 0.6, y, z), (0.06, ww, 0.05), frame)
+    if night:
+        world((0.02, 0.035, 0.07), 0.25)
+        sun = bpy.data.lights.new("moon", "SUN")
+        sun.energy, sun.color, sun.angle = 0.35, (0.6, 0.72, 1.0), math.radians(1.0)
+    else:
+        world((1.0, 0.74, 0.48), 2.2)  # warm evening sky beyond the windows
+        sun = bpy.data.lights.new("sun", "SUN")
+        sun.energy, sun.color, sun.angle = 9.0, (1.0, 0.7, 0.44), math.radians(0.8)
+    so = link(bpy.data.objects.new("sun", sun))
+    d = Vector((0.86, -0.3, -0.42)).normalized()
+    so.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
+    beds = []
+    for y in [-1.0 + 2.6 * k for k in range(6)]:
+        beds.append(iron_bed(Lx + 1.05, y, head=-1))
+        beds.append(iron_bed(Rx - 1.05, y, head=+1))
+    return beds, (Lx, Rx, H, mid, Y1 - Y0)
+
+
+def dust(Lx, Rx, H, mid, span, density=0.018):
+    """Faint haze so the sun draws beams through the windows."""
+    m = bpy.data.materials.new("haze")
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        if n.type == "BSDF_PRINCIPLED":
+            nt.nodes.remove(n)
+    out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+    v = nt.nodes.new("ShaderNodeVolumePrincipled")
+    v.inputs["Density"].default_value = density
+    v.inputs["Color"].default_value = (1.0, 0.95, 0.88, 1)
+    v.inputs["Anisotropy"].default_value = 0.55
+    nt.links.new(v.outputs[0], out.inputs["Volume"])
+    box("haze", (0, mid, H / 2), (Rx - Lx - 0.1, span - 0.2, H - 0.05), m)
+
+
+def motes(center, size, n=260, seed=5):
+    """Dust specks hanging in the light: one mesh, drifting slowly over the clip."""
+    import bmesh
+    r = random.Random(seed)
+    bmh = bmesh.new()
+    for _ in range(n):
+        p = Vector((r.uniform(-1, 1) * size[0], r.uniform(-1, 1) * size[1], r.uniform(-1, 1) * size[2]))
+        bmesh.ops.create_icosphere(bmh, subdivisions=1, radius=r.uniform(0.0008, 0.002), matrix=Matrix.Translation(p))
+    me = bpy.data.meshes.new("motes")
+    bmh.to_mesh(me)
+    o = link(bpy.data.objects.new("motes", me))
+    o.data.materials.append(plain("mote", (1, 0.95, 0.85), 0.4))  # lit only where the sun catches them
+    o.location = center
+    o.keyframe_insert("location", frame=1)
+    o.location = Vector(center) + Vector((0.06, 0.03, -0.05))
+    o.rotation_euler.z = 0.03
+    o.keyframe_insert("location", frame=CLIP)
+    o.keyframe_insert("rotation_euler", frame=CLIP)
+    return o
+
+
+def lancet(a, b, mat_blade=None):
+    """A 19th-century lancet: a short bright blade and a pale bone handle, from grip a toward tip b."""
+    a, b = Vector(a), Vector(b)
+    d = (b - a).normalized()
+    steel = mat_blade or plain("steel", (0.85, 0.86, 0.88), 0.12, metal=1.0)
+    bone_ = plain("bonehandle", (0.85, 0.8, 0.68), 0.45)
+    h = rod("handle", a - d * 0.05, a + d * 0.012, 0.0045, bone_, verts=10)
+    h.scale = (1.0, 0.45, 1.0)
+    bl = rod("blade", a + d * 0.012, b, 0.0028, steel, verts=8)
+    bl.scale = (1.0, 0.35, 1.0)
+    return h, bl
+
+
+def notebook(center, yaw, w=0.34, d=0.24, open_=True, tilt=0.0):
+    """An open notebook, cream pages with faint ruled lines and illegible ink marks (no readable text)."""
+    m = bpy.data.materials.new("page")
+    m.use_fake_user = True
+    m.use_nodes = True
+    nt = m.node_tree
+    b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    b.inputs["Roughness"].default_value = 0.8
+    co = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(co.outputs["Object"], sep.inputs[0])
+    mul = nt.nodes.new("ShaderNodeMath")
+    mul.operation, mul.inputs[1].default_value = "MULTIPLY", 1 / 0.009  # a ruled line every 9 mm
+    nt.links.new(sep.outputs[1], mul.inputs[0])
+    fr = nt.nodes.new("ShaderNodeMath")
+    fr.operation = "FRACT"
+    nt.links.new(mul.outputs[0], fr.inputs[0])
+    ln = nt.nodes.new("ShaderNodeMath")
+    ln.operation, ln.inputs[1].default_value = "LESS_THAN", 0.08
+    nt.links.new(fr.outputs[0], ln.inputs[0])
+    # ink: wavy noise strokes sitting on the lines, broken into word-like runs
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 260
+    nz.inputs["Detail"].default_value = 2
+    nt.links.new(co.outputs["Object"], nz.inputs["Vector"])
+    st = nt.nodes.new("ShaderNodeMath")
+    st.operation, st.inputs[1].default_value = "GREATER_THAN", 0.62
+    nt.links.new(nz.outputs["Fac"], st.inputs[0])
+    band = nt.nodes.new("ShaderNodeMath")
+    band.operation, band.inputs[1].default_value = "LESS_THAN", 0.45
+    nt.links.new(fr.outputs[0], band.inputs[0])
+    ink = nt.nodes.new("ShaderNodeMath")
+    ink.operation = "MULTIPLY"
+    nt.links.new(st.outputs[0], ink.inputs[0])
+    nt.links.new(band.outputs[0], ink.inputs[1])
+    c1 = nt.nodes.new("ShaderNodeMix")
+    c1.data_type = "RGBA"
+    nt.links.new(ln.outputs[0], c1.inputs["Factor"])
+    c1.inputs[6].default_value = (0.86, 0.8, 0.66, 1)
+    c1.inputs[7].default_value = (0.62, 0.66, 0.72, 1)
+    c2 = nt.nodes.new("ShaderNodeMix")
+    c2.data_type = "RGBA"
+    nt.links.new(ink.outputs[0], c2.inputs["Factor"])
+    nt.links.new(c1.outputs[2], c2.inputs[6])
+    c2.inputs[7].default_value = (0.05, 0.04, 0.05, 1)
+    nt.links.new(c2.outputs[2], b.inputs["Base Color"])
+    emp = link(bpy.data.objects.new("notebook", None))
+    emp.location = center
+    emp.rotation_euler = (tilt, 0, yaw)
+    cover = plain("cover", (0.22, 0.08, 0.05), 0.5)
+    parts = [box("cover", (0, 0, -0.004), (w + 0.012, d + 0.012, 0.006), cover)]
+    for s in ((-1, 1) if open_ else (0,)):
+        pg = box("pages", (s * w / 4, 0, 0.004), (w / 2 - 0.006 if open_ else w, d, 0.01), m, rot=(0, -s * 0.05, 0))
+        parts.append(pg)
+    for o in parts:
+        o.parent = emp
+    return emp
+
+
+def inkwell(loc):
+    glass = plain("inkglass", (0.1, 0.13, 0.12), 0.08, transmission=0.0)
+    cyl("inkwell", loc, 0.035, 0.05, glass, verts=24)
+    cyl("inkneck", Vector(loc) + Vector((0, 0, 0.035)), 0.016, 0.02, glass, verts=16)
+    cyl("ink", Vector(loc) + Vector((0, 0, 0.046)), 0.012, 0.002, plain("ink", (0.01, 0.01, 0.02), 0.05), verts=16)
+
+
+def oil_lamp(loc, power=55.0):
+    """A small brass oil lamp with a glass chimney; the flame lights the room."""
+    loc = Vector(loc)
+    brass = plain("brass", (0.75, 0.52, 0.22), 0.3, metal=1.0)
+    cyl("lampbase", loc + Vector((0, 0, 0.012)), 0.07, 0.024, brass, verts=24)
+    cyl("lampfont", loc + Vector((0, 0, 0.075)), 0.06, 0.1, brass, verts=24, r2=0.035)
+    cyl("lampcollar", loc + Vector((0, 0, 0.135)), 0.04, 0.025, brass, verts=20)
+    ch = plain("chimney", (1.0, 0.92, 0.8), 0.05, emit=0.6, ecol=(1.0, 0.7, 0.35), alpha=0.25)
+    cyl("chimney", loc + Vector((0, 0, 0.22)), 0.035, 0.16, ch, verts=24, r2=0.022)
+    f = ball("flame", loc + Vector((0, 0, 0.19)), 0.011, plain("flame", (1, 0.7, 0.3), 0.5, emit=60, ecol=(1.0, 0.62, 0.25)), scale=(1, 1, 2.4), seg=10)
+    point("lampflame", loc + Vector((0, 0, 0.2)), power, (1.0, 0.62, 0.3), r=0.025)
+    return f
+
+
+def chair(loc, yaw):
+    wood = planks("chairwood", (0.3, 0.17, 0.08), width=0.4, rough=0.4)
+    emp = link(bpy.data.objects.new("chair", None))
+    emp.location, emp.rotation_euler.z = loc, yaw
+    parts = [box("seat", (0, 0, 0.45), (0.44, 0.42, 0.035), wood, bevel=0.005)]
+    for x in (-0.19, 0.19):
+        for y in (-0.18, 0.18):
+            parts.append(box("leg", (x, y, 0.22), (0.035, 0.035, 0.44), wood))
+        parts.append(box("backpost", (x, 0.19, 0.7), (0.035, 0.035, 0.5), wood))
+    parts.append(box("backrail", (0, 0.19, 0.88), (0.42, 0.025, 0.09), wood))
+    for o in parts:
+        o.parent = emp
+
+
+def table(center, size, top_z=0.76):
+    wood = planks("tablewood", (0.36, 0.21, 0.1), width=0.18, rough=0.38)
+    cx, cy = center
+    box("tabletop", (cx, cy, top_z - 0.02), (size[0], size[1], 0.04), wood, bevel=0.006)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            box("tableleg", (cx + sx * (size[0] / 2 - 0.06), cy + sy * (size[1] / 2 - 0.06), (top_z - 0.04) / 2), (0.05, 0.05, top_z - 0.04), wood)
+
+
+# ---------------------------------------------------------------- scenes
+CLIP = 120  # 4 s at 30 fps
+scene.render.fps = 30
+scene.frame_start, scene.frame_end = 1, CLIP
+SUIT = (0.045, 0.04, 0.045)
+
+
+def move(cam, a, b):
+    """Key the camera from pose a (pos, look) at frame 1 to pose b at the last frame; Blender eases both ends."""
+    for f, (pos, look) in ((1, a), (CLIP, b)):
+        aim_at(cam, pos, look)
+        cam.keyframe_insert("location", frame=f)
+        cam.keyframe_insert("rotation_euler", frame=f)
+
+
+def scene_1():
+    """The ward, 1885: late-afternoon sun through tall windows, dust in the beams; a young man in a dark
+    suit holds a small lancet beside a bed where a teenage boy sits. Slow push-in."""
+    beds, (Lx, Rx, H, mid, span) = ward()
+    dust(Lx, Rx, H, mid, span)
+    motes((-1.7, 1.4, 1.7), (0.9, 1.0, 0.8), n=140)
+    bed_y = -1.0 + 2.6  # the boy's bed: left side, the second from the camera
+    boy, bbm, _ = person((-2.05, bed_y - 0.3, 0), -0.25, age="young", age_value=0.26, pose_name="sit_bed", clothes=("male_casualsuit01",),
+                         shoes=None, hair="short04", tint={"male_casualsuit01": (0.82, 0.78, 0.68)}, seed=14, height=0.3, look=-0.45)
+    sit_at(boy, 0.66)
+    man, mbm, mobjs = person((-0.75, bed_y + 0.35, 0), -1.1, age="young", age_value=0.52, pose_name="lancet", clothes=("male_elegantsuit01",),
+                             shoes="shoes02", hair="short02", tint={"male_elegantsuit01": SUIT}, seed=28, height=0.45, weight=0.35)
+    g = grip(man, "R")
+    to_boy = (bone_world(boy, "head") - g).normalized()
+    lancet(g - to_boy * 0.01 + Vector((0, 0, 0.005)), g + to_boy * 0.045 + Vector((0, 0, 0.012)))
+    area("fill", (1.5, -2.5, 2.2), (-1.4, bed_y, 1.2), 3.0, 60, (1.0, 0.85, 0.7))
+    look = (-1.35, bed_y + 0.1, 1.1)
+    cam = camera((0.35, -2.3, 1.52), look, 30)
+    move(cam, ((0.35, -2.3, 1.52), look), ((-0.15, -1.2, 1.46), (-1.4, bed_y + 0.1, 1.1)))
+
+
+def scene_2():
+    """The inoculation, told with objects: a bare forearm resting on a table, a friend's hand holding a lancet
+    just above it, an inkwell and an open notebook. Shallow focus. No wound, no blood."""
+    world((0.9, 0.7, 0.5), 0.2)
+    box("floor", (0, 0, -0.05), (12, 12, 0.1), planks("floor", (0.3, 0.19, 0.11), width=0.16, rough=0.55))
+    wall = scanned("wall", "white_stucco", 1.2, tint=(0.95, 0.88, 0.74), rough=0.92, bump=0.15)
+    box("backwall", (0, 2.6, 2.5), (12, 0.2, 5), wall)
+    box("sidewall", (-3.0, 0, 2.5), (0.2, 12, 5), wall)
+    T = 0.76
+    table((0, 0.1), (1.6, 0.95), T)
+    # his arm: seated at the near-left corner, the forearm laid across the table toward its middle
+    man, mbm, mobjs = person((-0.75, -0.75, 0), PI + 0.75, age="young", age_value=0.52, pose_name="rest_arm", clothes=("male_casualsuit01",),
+                             shoes=None, hair="short02", tint={"male_casualsuit01": (0.86, 0.84, 0.78)}, seed=28, height=0.45, weight=0.35)
+    flat(man, "L", up=True)
+    target = Vector((-0.02, 0.0, T + 0.028))
+    man.location += target - bone_world(man, "wrist.L", tail=False)
+    bpy.context.view_layer.update()
+    roll_sleeve(man, mbm, mobjs["male_casualsuit01"], "L", (0.86, 0.84, 0.78))
+    # the friend's hand, from the right, the lancet a finger's width above the inner forearm
+    fr, fbm, fobjs = person((0.9, 0.6, 0), 2.3, age="young", age_value=0.5, pose_name="reach", clothes=("male_elegantsuit01",),
+                            shoes=None, hair="short03", tint={"male_elegantsuit01": (0.03, 0.025, 0.02)}, seed=41)
+    g = grip(fr, "R")
+    elbow = bone_world(man, "lowerarm01.L", tail=False)
+    wrist = bone_world(man, "wrist.L", tail=False)
+    spot_ = elbow.lerp(wrist, 0.68) + Vector((0, 0, 0.05))
+    along = (wrist - elbow).normalized()
+    fr.location += spot_ - along * 0.1 + Vector((0, 0, 0.035)) - g  # the hand nearer the elbow, the blade reaching toward the camera
+    bpy.context.view_layer.update()
+    g = grip(fr, "R") if False else (bone_world(fr, "finger2-3.R") + bone_world(fr, "finger1-3.R")) / 2
+    lancet(g, spot_ - Vector((0, 0, 0.03)))  # the point a few millimetres above the skin
+    sx, sy = spot_.x, spot_.y
+    inkwell((sx + 0.3, sy - 0.12, T + 0.025))
+    rod("pen", (sx + 0.34, sy - 0.17, T + 0.06), (sx + 0.48, sy - 0.02, T + 0.005), 0.004, plain("penholder", (0.08, 0.05, 0.03), 0.4), verts=8)
+    notebook((sx - 0.34, sy - 0.05, T + 0.008), 0.35)
+    box("cloth", (sx + 0.22, sy + 0.18, T + 0.002), (0.2, 0.16, 0.004), plain("gauze", (0.9, 0.88, 0.82), 0.95, sheen=0.5), rot=(0, 0, 0.4))
+    # warm window light from the left, a soft fill from the right
+    area("window", (-2.2, 0.6, 2.2), (0, 0.1, T), 2.5, 420, (1.0, 0.78, 0.52), sy=1.6)
+    area("fill", (1.6, -1.2, 1.6), (0, 0.1, T), 1.5, 40, (1.0, 0.88, 0.75))
+    look = spot_ - along * 0.06 + Vector((0, 0, -0.01))
+    p0 = Vector((spot_.x + 0.3, spot_.y + 0.85, T + 0.5))  # from across the table: his body soft behind the arm
+    p1 = Vector((spot_.x + 0.22, spot_.y + 0.7, T + 0.42))
+    cam = camera(tuple(p0), tuple(look), 62, dof=(look - p0).length, fstop=2.2)
+    move(cam, (tuple(p0), tuple(look)), (tuple(p1), tuple(look + Vector((-0.01, 0, 0)))))
+    fc = cam.data.dof
+    fc.focus_distance = (look - p0).length
+    fc.keyframe_insert("focus_distance", frame=1)
+    fc.focus_distance = (look - p1).length
+    fc.keyframe_insert("focus_distance", frame=CLIP)
+
+
+def scene_3():
+    """Night: oil-lamp light; the young man lies pale in bed while a friend sits beside him writing in the
+    notebook. Slow sideways dolly."""
+    beds, (Lx, Rx, H, mid, span) = ward(night=True)
+    bed_y = -1.0 + 2.6
+    # the patient: posed lying, laid on the mattress with his head on the pillow at the wall end (-x)
+    man, mbm, _ = person((0, 0, 0), 0.0, age="young", age_value=0.52, pose_name="lie", clothes=("male_casualsuit01",),
+                         shoes=None, hair="short02", tint={"male_casualsuit01": (0.9, 0.88, 0.82)}, seed=28, height=0.45, weight=0.35)
+    pale(mbm)
+    man.rotation_euler = (-PI / 2, 0, PI / 2)
+    man.location = (Lx + 1.05 + 0.95, bed_y, 0.78)
+    bpy.context.view_layer.update()
+    # the friend, on a chair on the aisle side of the next bed down, facing the patient and the camera
+    cx, cy = Lx + 1.45, bed_y + 0.95
+    chair((cx, cy, 0), PI)
+    fr, fbm, fobjs = person((cx, cy - 0.02, 0), 0.0 + PI * 0, age="young", age_value=0.5, pose_name="write", clothes=("male_elegantsuit01",),
+                            shoes="shoes02", hair="short03", tint={"male_elegantsuit01": (0.2, 0.13, 0.08)}, seed=41)
+    sit_at(fr, 0.5)
+    flat(fr, "L")
+    g = grip(fr, "R")
+    wl = bone_world(fr, "wrist.L", tail=False)
+    page_z = min(wl.z, g.z) - 0.035
+    nb_c = ((wl + g) / 2)
+    notebook((nb_c.x, nb_c.y, page_z), 0.1, tilt=0.18)
+    rod("pen", g + Vector((0.01, 0.02, 0.07)), Vector((g.x, g.y - 0.01, page_z + 0.012)), 0.0035, plain("penholder", (0.08, 0.05, 0.03), 0.4), verts=8)
+    # bedside: a small table with the oil lamp and the inkwell, between the friend and the bed head
+    table((Lx + 0.55, bed_y + 0.75), (0.45, 0.4), 0.7)
+    oil_lamp((Lx + 0.55, bed_y + 0.7, 0.7), power=140)
+    scene.view_settings.exposure = 0.8
+    inkwell((Lx + 0.68, bed_y + 0.85, 0.72))
+    # the blanket pulled up to his chest
+    wool = scanned("blanket2", "rough_linen", 0.25, tint=(0.36, 0.3, 0.26), rough=0.95, bump=0.8)
+    lumpy(box("cover", (Lx + 1.05 + 0.28, bed_y, 0.8), (1.45, 0.96, 0.08), wool, bevel=0.04), 0.12, 0.02)
+    area("moonfill", (Lx + 0.3, bed_y - 2.5, 3.0), (Lx + 1.2, bed_y, 0.8), 2.0, 6, (0.55, 0.65, 1.0))
+    look0, look1 = (Lx + 1.15, bed_y + 0.3, 0.92), (Lx + 1.05, bed_y + 0.35, 0.92)
+    cam = camera((Lx + 2.5, bed_y - 1.75, 1.3), look0, 32)
+    move(cam, ((Lx + 2.5, bed_y - 1.75, 1.3), look0), ((Lx + 1.75, bed_y - 1.95, 1.28), look1))
+
+
+setup_render()
+{"1": scene_1, "2": scene_2, "3": scene_3}[args.scene]()
+if args.overview:
+    o = args.overview
+    for c in [c for c in bpy.data.objects if c.type == "CAMERA"]:
+        c.animation_data_clear()
+        c.data.dof.use_dof = False
+        aim_at(c, o[:3], o[3:])
+        c.data.lens = 24
+scene.cycles.seed = 7  # one noise pattern for every frame: no boiling grain in the clips
+out = Path(args.out).resolve()
+out.parent.mkdir(parents=True, exist_ok=True)
+scene.frame_set(CLIP)
+scene.render.filepath = str(out)
+bpy.ops.render.render(write_still=True)
+print("WROTE", out)
+if args.frames:
+    scene.render.use_persistent_data = True
+    scene.cycles.samples = args.frame_samples
+    d = Path(args.frames).resolve()
+    d.mkdir(parents=True, exist_ok=True)
+    a, b = args.only or (1, CLIP)
+    for f in range(a, b + 1):
+        fp = d / f"f_{f:04d}.jpg"
+        if fp.exists():
+            continue  # resume after an interruption
+        scene.frame_set(f)
+        scene.render.filepath = str(fp)
+        bpy.ops.render.render(write_still=True)
+        print("FRAME", f, flush=True)
