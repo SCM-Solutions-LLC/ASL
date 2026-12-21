@@ -1658,6 +1658,16 @@ def sickbed(blanket_to=0.12, night=True, patient=False):
     shoulder = bone_world(man, "upperarm01.L", tail=False)
     drape([mbm, mobjs["male_casualsuit01"]], shoulder.x + blanket_to, Lx + 1.05 + 0.98, bed_y - 0.44, bed_y + 0.44, 0.64,
           ).data.materials.append(scanned("blanket2", "rough_linen", 0.25, tint=(0.74, 0.71, 0.65), rough=0.95, bump=0.8))
+    if not patient:  # everything of him the blanket covers is dropped, so no shirt or skin can poke through the cloth
+        x_cut = shoulder.x + blanket_to + 0.02
+        for ob in (mbm, mobjs["male_casualsuit01"]):
+            pts = posed_points(ob)
+            if pts is None:
+                continue
+            hid = ob.vertex_groups.new(name="covered")
+            hid.add([i for i, p in enumerate(pts) if p.x > x_cut], 1.0, "REPLACE")
+            mk = ob.modifiers.new("covered", "MASK")
+            mk.vertex_group, mk.invert_vertex_group = "covered", True
     head = bone_world(man, "head")
     BEDSIDE[0] = Vector((head.x - 0.1, bed_y + 0.74, 0.7))  # the lamp table, beside his pillow
     table(tuple(BEDSIDE[0].xy), (0.34, 0.34), 0.7)
