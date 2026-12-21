@@ -22,13 +22,14 @@ import bpy
 from mathutils import Matrix, Vector
 
 p = argparse.ArgumentParser()
-p.add_argument("--scene", required=True, choices="123")
+p.add_argument("--scene", required=True, help="1, 2, 3 (the test shots) or a shot name such as 01-plea")
 p.add_argument("--out", required=True)
 p.add_argument("--samples", type=int, default=24)
 p.add_argument("--pct", type=int, default=100, help="resolution percentage (25 for a quick look)")
 p.add_argument("--frames", help="also render the 4-second camera move as JPEG frames into this folder")
 p.add_argument("--frame-samples", type=int, default=24, help="Cycles samples per clip frame")
 p.add_argument("--overview", nargs=6, type=float, help="debug: camera pos xyz and look xyz")
+p.add_argument("--still-frame", type=int, help="frame for the still (default: the last)")
 p.add_argument("--only", type=int, nargs=2, help="render only clip frames A..B (inclusive)")
 args = p.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
 
@@ -79,6 +80,8 @@ def setup_render():
         scene.view_settings.look = "AgX - Medium High Contrast"
     except TypeError:
         pass
+    r.use_motion_blur = True
+    r.motion_blur_shutter = 0.5
     r.image_settings.file_format = "JPEG"
     r.image_settings.quality = 92
 
@@ -504,6 +507,13 @@ def person(loc, yaw=0.0, *, sex="m", age="middle", pose_name="stand", clothes=("
     bm = HumanService.create_human(scale=0.1, macro_detail_dict=md)
     skin = skin or SKIN[(sex, "young" if child else age)]
     HumanService.set_character_skin(str(MH / "skins" / skin / f"{skin}.mhmat"), bm, skin_type="GAMEENGINE", material_instances=False)
+    for slot in bm.material_slots:  # skin, not rubber: a little light scattering under the surface
+        b = next((n for n in slot.material.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None) if slot.material and slot.material.node_tree else None
+        if b is not None and "Subsurface Weight" in b.inputs:
+            b.inputs["Subsurface Weight"].default_value = 0.18
+            b.inputs["Subsurface Radius"].default_value = (1.0, 0.35, 0.2)
+            b.inputs["Subsurface Scale"].default_value = 0.012
+            b.inputs["Roughness"].default_value = 0.48
     rig = HumanService.add_builtin_rig(bm, "default")
     brow = f"eyebrow00{n % 9 + 1}"
     parts = [("eyes/low-poly/low-poly.mhclo", "Eyes"), (f"eyebrows/{brow}/{brow}.mhclo", "Eyebrows")]
@@ -635,7 +645,7 @@ POSES.update({
                  "upperleg01.L": (0.12, 1, -0.05), "lowerleg01.L": (0.0, 0.1, -1), "upperleg01.R": (0.12, 1, -0.05), "lowerleg01.R": (0.0, 0.1, -1)},
     "reach": {"upperarm01.R": (0.1, 0.8, -0.55), "lowerarm01.R": (-0.35, 1, -0.25), "upperarm01.L": (0.15, 0.1, -1), "lowerarm01.L": (0.05, 0.3, -1),
               "upperleg01.L": (0.07, 0.03, -1), "upperleg01.R": (0.05, -0.03, -1), "lean": 0.25},
-    "lie": {"upperarm01.L": (0.12, 0.05, -1), "lowerarm01.L": (0.05, 0.35, -1), "upperarm01.R": (0.12, 0.05, -1), "lowerarm01.R": (0.02, 0.4, -1),
+    "lie": {"upperarm01.L": (0.1, 0.0, -1), "lowerarm01.L": (0.02, 0.08, -1), "upperarm01.R": (0.1, 0.0, -1), "lowerarm01.R": (0.02, 0.1, -1),
             "upperleg01.L": (0.04, 0.0, -1), "upperleg01.R": (0.04, 0.0, -1), "nod": -0.25},
     "write": {"upperarm01.L": (0.16, 0.5, -1), "lowerarm01.L": (-0.35, 1, -0.28), "upperarm01.R": (0.14, 0.55, -1), "lowerarm01.R": (-0.5, 1, -0.3),
               "upperleg01.L": (0.14, 1, -0.04), "lowerleg01.L": (0.0, 0.1, -1), "upperleg01.R": (0.14, 1, -0.04), "lowerleg01.R": (0.0, 0.1, -1), "lean": 0.16, "nod": 0.45},
@@ -669,22 +679,25 @@ def pale(bm, tone=(1.0, 0.9, 0.66)):
         nt.links.new(mx.outputs[2], b.inputs["Base Color"])
 
 
-def roll_sleeve(rig, bm, cloth, side, col):
-    """Bare the forearm: hide the sleeve below the elbow, show the arm under it, add a rolled cuff."""
-    names = {g.index for g in cloth.vertex_groups if g.name.startswith((f"lowerarm", "wrist", "finger", "metacarpal")) and g.name.endswith(f".{side}")}
+def roll_sleeve(rig, bm, cloth, side, col, upper=False):
+    """Bare the arm: hide the sleeve below the elbow (or, `upper`, below the shoulder), show the arm under it,
+    and add a rolled cuff where the sleeve now ends."""
+    pre = ("upperarm", "lowerarm", "wrist", "finger", "metacarpal") if upper else ("lowerarm", "wrist", "finger", "metacarpal")
+    names = {g.index for g in cloth.vertex_groups if g.name.startswith(pre) and g.name.endswith(f".{side}")}
     cut = cloth.vertex_groups.new(name="rolled")
     cut.add([v.index for v in cloth.data.vertices if any(g.group in names and g.weight > 0.35 for g in v.groups)], 1.0, "REPLACE")
     m = cloth.modifiers.new("rolled", "MASK")
     m.vertex_group, m.invert_vertex_group = "rolled", True
-    bnames = {g.index for g in bm.vertex_groups if g.name.startswith(("lowerarm", "wrist", "finger", "metacarpal")) and g.name.endswith(f".{side}")}
+    bnames = {g.index for g in bm.vertex_groups if g.name.startswith(pre) and g.name.endswith(f".{side}")}
     arm = [v.index for v in bm.data.vertices if any(g.group in bnames and g.weight > 0.2 for g in v.groups)]
     for g in bm.vertex_groups:
         if g.name.startswith("Delete."):
             g.remove(arm)
-    el = bone_world(rig, f"lowerarm01.{side}", tail=False)
-    d = (bone_world(rig, f"lowerarm01.{side}") - el).normalized()
-    c = el + d * 0.06
-    o = ring("cuff", c, 0.052, 0.024, plain("cuff", col, 0.85, sheen=0.4))
+    bone = f"upperarm01.{side}" if upper else f"lowerarm01.{side}"
+    el = bone_world(rig, bone, tail=False)
+    d = (bone_world(rig, bone) - el).normalized()
+    c = el + d * (0.02 if upper else 0.06)
+    o = ring("cuff", c, 0.075 if upper else 0.052, 0.028, plain("cuff", col, 0.85, sheen=0.4))
     o.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
     lumpy(o, 0.02, 0.006)
 
@@ -727,7 +740,7 @@ def iron_bed(cx, cy, head=-1, made=True, linen_col=(0.88, 0.85, 0.78), blanket_c
     return emp
 
 
-def ward(night=False):
+def ward(night=False, bare=None):
     """A long whitewashed ward: tall windows down the left wall (x = -3.2), iron beds down both sides."""
     Lx, Rx, Y0, Y1, H = -3.2, 3.2, -6.0, 17.0, 5.4
     mid = (Y0 + Y1) / 2
@@ -771,7 +784,7 @@ def ward(night=False):
     so.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
     beds = []
     for y in [-1.0 + 2.6 * k for k in range(6)]:
-        beds.append(iron_bed(Lx + 1.05, y, head=-1))
+        beds.append(iron_bed(Lx + 1.05, y, head=-1, blanket=bare is None or abs(y - bare) > 0.1))
         beds.append(iron_bed(Rx - 1.05, y, head=+1))
     return beds, (Lx, Rx, H, mid, Y1 - Y0)
 
@@ -931,7 +944,7 @@ def table(center, size, top_z=0.76):
 
 
 # ---------------------------------------------------------------- scenes
-CLIP = 120  # 4 s at 30 fps
+CLIP = {"1": 150, "2": 240, "3": 180, **{"01-plea": 300, "03-railway": 180, "04-warts": 150, "05-suspicion": 135, "06-prep": 210, "08-writing": 105, "09-fever": 195, "11-caught": 135, "12-transfusion": 180, "13-empty-bed": 120, "14-evidence": 210, "15a-clerk": 135, "15b-crowd": 135, "16-today": 255, "17-lancet": 120}}[args.scene]  # frames at 30 fps
 scene.render.fps = 30
 scene.frame_start, scene.frame_end = 1, CLIP
 SUIT = (0.045, 0.04, 0.045)
@@ -943,72 +956,240 @@ def move(cam, a, b):
         aim_at(cam, pos, look)
         cam.keyframe_insert("location", frame=f)
         cam.keyframe_insert("rotation_euler", frame=f)
+    for fc in fcurves(cam):  # Bezier ease in and out, plus a tiny drift so the frame never feels locked
+        for kp in fc.keyframe_points:
+            kp.interpolation, kp.easing = "BEZIER", "AUTO"
+        n = fc.modifiers.new("NOISE")
+        n.scale, n.strength = 90.0, 0.006 if fc.data_path == "location" else 0.0012
+
+
+# ---------------------------------------------------------------- animation helpers
+def fcurves(idblock):
+    """Every F-curve of an ID's action (Blender 5 keeps them in layered channel bags)."""
+    ad = idblock.animation_data
+    if not ad or not ad.action:
+        return []
+    act = ad.action
+    if hasattr(act, "fcurves"):
+        return list(act.fcurves)
+    return [fc for layer in act.layers for strip in layer.strips for bag in strip.channelbags for fc in bag.fcurves]
+
+
+def key(rig, f):
+    """Key every pose bone's rotation and location at frame f (the pose as it stands now)."""
+    for pb in rig.pose.bones:
+        pb.keyframe_insert("rotation_euler", frame=f)
+        pb.keyframe_insert("location", frame=f)
+
+
+def wave(rig, bone, index, amp, period, phase=0.0):
+    """A sine added to one rotation channel of a keyed bone: breathing, a writing hand."""
+    for fc in fcurves(rig):
+        if fc.data_path == f'pose.bones["{bone}"].rotation_euler' and fc.array_index == index:
+            m = fc.modifiers.new("FNGENERATOR")
+            m.function_type, m.amplitude, m.phase_multiplier = "SIN", amp, TAU / period
+            m.phase_offset = phase
+            return
+
+
+def flicker(light, base, amount):
+    light.energy = base
+    light.keyframe_insert("energy", frame=1)
+    for fc in fcurves(light):
+        n = fc.modifiers.new("NOISE")
+        n.scale, n.strength = 4.0, amount
+
+
+def idle(rig, seed):
+    """Nobody is frozen: breathing (chest and shoulders, a 3-4 s cycle) and slow small head turns.
+    The rig must already be keyed (key())."""
+    r = random.Random(seed)
+    period = r.uniform(95, 120)
+    ph = r.uniform(0, TAU)
+    wave(rig, "spine03", 0, 0.014, period, ph)
+    wave(rig, "spine04", 0, 0.01, period, ph)
+    for side in "LR":
+        for b in (f"shoulder01.{side}", f"clavicle.{side}"):
+            if b in rig.pose.bones:
+                wave(rig, b, 0, 0.012, period, ph + 0.4)
+    wave(rig, "neck01", 2, 0.025, r.uniform(170, 230), r.uniform(0, TAU))
+    wave(rig, "head", 0, 0.012, r.uniform(140, 200), r.uniform(0, TAU))
+
+
+def stick(obj, rig, bone):
+    """Parent a prop to a bone, keeping where it is now: it follows the hand from here on."""
+    mw = obj.matrix_world.copy()
+    obj.parent, obj.parent_type, obj.parent_bone = rig, "BONE", bone
+    bpy.context.view_layer.update()
+    obj.matrix_world = mw
+
+
+def drape(targets, x0, x1, y0, y1, top, offset=0.035, step=0.02, hang=0.22):
+    """A blanket as a heightfield: dropped from above onto the body and the mattress, smoothed, the
+    sides hanging over the mattress edges. Built once at frame 1."""
+    from mathutils.bvhtree import BVHTree
+    dg = bpy.context.evaluated_depsgraph_get()
+    trees = [(BVHTree.FromObject(o, dg), o.matrix_world.copy()) for o in targets]  # trees are in object space
+    nx, ny = int((x1 - x0) / step) + 1, int((y1 - y0 + 2 * hang) / step) + 1
+    Z = [[top] * ny for _ in range(nx)]
+    floor_ = [[top] * ny for _ in range(nx)]
+    for i in range(nx):
+        for j in range(ny):
+            x, y = x0 + i * step, y0 - hang + j * step
+            out_ = max(y0 - y, y - y1, 0.0)
+            z = top - out_ * 1.6 if out_ > 0 else top
+            for t, mw in trees:
+                inv = mw.inverted()
+                hit = t.ray_cast(inv @ Vector((x, y, 2.5)), (inv.to_3x3() @ Vector((0, 0, -1))).normalized())
+                if hit[0] is not None:
+                    z = max(z, (mw @ hit[0]).z + offset)
+            Z[i][j] = floor_[i][j] = z
+    for _ in range(6):  # cloth bridges the gaps between the arms and the body
+        N = [row[:] for row in Z]
+        for i in range(1, nx - 1):
+            for j in range(1, ny - 1):
+                avg = (Z[i - 1][j] + Z[i + 1][j] + Z[i][j - 1] + Z[i][j + 1]) / 4
+                N[i][j] = max(floor_[i][j], 0.5 * Z[i][j] + 0.5 * avg)
+        Z = N
+    verts = [(x0 + i * step, y0 - hang + j * step, Z[i][j]) for i in range(nx) for j in range(ny)]
+    faces = [(i * ny + j, (i + 1) * ny + j, (i + 1) * ny + j + 1, i * ny + j + 1) for i in range(nx - 1) for j in range(ny - 1)]
+    me = bpy.data.meshes.new("blanket")
+    me.from_pydata(verts, [], faces)
+    me.update()
+    o = link(bpy.data.objects.new("blanket", me))
+    for poly in me.polygons:
+        poly.use_smooth = True
+    sol = o.modifiers.new("thick", "SOLIDIFY")
+    sol.thickness = 0.012
+    lumpy(o, 0.15, 0.008)
+    return o
+
+
+# ---------------------------------------------------------------- scenes
+FRIEND_SUIT = (0.12, 0.08, 0.05)  # the friend's brown suit, the same in every shot
+
+
+def carrion(loc, yaw, pose_name, shirt=False, **kw):
+    """Daniel Carrión as a generic figure (no likeness): the same body, face sliders, hair and clothes everywhere."""
+    if shirt:
+        return person(loc, yaw, age="young", age_value=0.52, pose_name=pose_name, clothes=("male_casualsuit01",), shoes=kw.pop("shoes", None),
+                      hair="short02", tint={"male_casualsuit01": (0.88, 0.86, 0.8)}, seed=28, height=0.45, weight=0.35, **kw)
+    return person(loc, yaw, age="young", age_value=0.52, pose_name=pose_name, clothes=("male_elegantsuit01",), shoes=kw.pop("shoes", "shoes02"),
+                  hair="short02", tint={"male_elegantsuit01": SUIT}, seed=28, height=0.45, weight=0.35, **kw)
+
+
+def friend(loc, yaw, pose_name, **kw):
+    return person(loc, yaw, age="young", age_value=0.5, pose_name=pose_name, clothes=("male_elegantsuit01",), shoes=kw.pop("shoes", "shoes02"),
+                  hair="short03", tint={"male_elegantsuit01": FRIEND_SUIT}, seed=41, **kw)
+
+
+def ease_keys(idblock):
+    for fc in fcurves(idblock):
+        for kp in fc.keyframe_points:
+            kp.interpolation, kp.easing = "BEZIER", "AUTO"
+
+
+def rest_on(rig, body_objs, z):
+    """Lower a lying figure until the lowest point of its evaluated body touches height z."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    low = 9.0
+    for o in body_objs:
+        ev = o.evaluated_get(dg)
+        me = ev.to_mesh()
+        low = min(low, min((ev.matrix_world @ v.co).z for v in me.vertices))
+        ev.to_mesh_clear()
+    rig.location.z += z - low
+    bpy.context.view_layer.update()
 
 
 def scene_1():
     """The ward, 1885: late-afternoon sun through tall windows, dust in the beams; a young man in a dark
-    suit holds a small lancet beside a bed where a teenage boy sits. Slow push-in."""
+    suit raises a small lancet beside a bed where a teenage boy sits and looks up at him. Slow dolly in."""
     beds, (Lx, Rx, H, mid, span) = ward()
     dust(Lx, Rx, H, mid, span)
-    motes((-1.7, 1.4, 1.7), (0.9, 1.0, 0.8), n=140)
+    motes((-1.4, 0.4, 1.5), (0.8, 0.9, 0.6), n=140)
     bed_y = -1.0 + 2.6  # the boy's bed: left side, the second from the camera
     boy, bbm, _ = person((-2.05, bed_y - 0.3, 0), -0.25, age="young", age_value=0.26, pose_name="sit_bed", clothes=("male_casualsuit01",),
                          shoes=None, hair="short04", tint={"male_casualsuit01": (0.82, 0.78, 0.68)}, seed=14, height=0.3, look=-0.45)
     sit_at(boy, 0.66)
-    man, mbm, mobjs = person((-0.75, bed_y + 0.35, 0), -1.1, age="young", age_value=0.52, pose_name="lancet", clothes=("male_elegantsuit01",),
-                             shoes="shoes02", hair="short02", tint={"male_elegantsuit01": SUIT}, seed=28, height=0.45, weight=0.35)
+    man, mbm, mobjs = carrion((-0.8, bed_y + 0.25, 0), -1.1, "lancet")
     g = grip(man, "R")
     to_boy = (bone_world(boy, "head") - g).normalized()
-    lancet(g - to_boy * 0.01 + Vector((0, 0, 0.005)), g + to_boy * 0.045 + Vector((0, 0, 0.012)))
-    area("fill", (1.5, -2.5, 2.2), (-1.4, bed_y, 1.2), 3.0, 60, (1.0, 0.85, 0.7))
-    look = (-1.35, bed_y + 0.1, 1.1)
-    cam = camera((0.35, -2.3, 1.52), look, 30)
-    move(cam, ((0.35, -2.3, 1.52), look), ((-0.15, -1.2, 1.46), (-1.4, bed_y + 0.1, 1.1)))
+    for o in lancet(g - to_boy * 0.01 + Vector((0, 0, 0.005)), g + to_boy * 0.05 + Vector((0, 0, 0.014))):
+        stick(o, man, "wrist.R")
+    # the gesture: the hand starts lower and rises (eased); the boy starts looking at his knees and looks up
+    key(man, CLIP - 20)
+    key(boy, CLIP - 10)
+    turn(man, "upperarm01.R", (1, 0, 0), 0.32)
+    turn(man, "lowerarm01.R", (1, 0, 0), 0.38)
+    turn(man, "head", (1, 0, 0), 0.12)
+    key(man, 1)
+    key(man, 25)
+    turn(boy, "neck01", (0, 0, 1), 0.3)
+    turn(boy, "head", (1, 0, 0), -0.35 * FWD)
+    key(boy, 1)
+    key(boy, 40)
+    for r, sd in ((man, 3), (boy, 9)):
+        ease_keys(r)
+        idle(r, sd)
+    area("fill", (1.2, -1.5, 2.0), (-1.4, bed_y, 1.2), 3.0, 60, (1.0, 0.85, 0.7))
+    # low eye level, 40 mm, dollying in along the row of beds
+    look0, look1 = (-1.42, bed_y - 0.05, 1.02), (-1.45, bed_y, 1.04)
+    p0, p1 = (-0.6, -1.4, 1.42), (-0.8, -0.6, 1.4)
+    cam = camera(p0, look0, 40)
+    move(cam, (p0, look0), (p1, look1))
 
 
 def scene_2():
-    """The inoculation, told with objects: a bare forearm resting on a table, a friend's hand holding a lancet
-    just above it, an inkwell and an open notebook. Shallow focus. No wound, no blood."""
+    """The inoculation, told with objects: his shirt sleeve rolled to the shoulder, a friend's hand in a pencil
+    grip bringing a lancet to the upper arm; the notebook and inkwell on the table. Shallow focus. No wound, no blood."""
     world((0.9, 0.7, 0.5), 0.2)
     box("floor", (0, 0, -0.05), (12, 12, 0.1), planks("floor", (0.3, 0.19, 0.11), width=0.16, rough=0.55))
     wall = scanned("wall", "white_stucco", 1.2, tint=(0.95, 0.88, 0.74), rough=0.92, bump=0.15)
     box("backwall", (0, 2.6, 2.5), (12, 0.2, 5), wall)
-    box("sidewall", (-3.0, 0, 2.5), (0.2, 12, 5), wall)
+    box("sidewall", (3.0, 0, 2.5), (0.2, 12, 5), wall)
     T = 0.76
-    table((0, 0.1), (1.6, 0.95), T)
-    # his arm: seated at the near-left corner, the forearm laid across the table toward its middle
-    man, mbm, mobjs = person((-0.75, -0.75, 0), PI + 0.75, age="young", age_value=0.52, pose_name="rest_arm", clothes=("male_casualsuit01",),
-                             shoes=None, hair="short02", tint={"male_casualsuit01": (0.86, 0.84, 0.78)}, seed=28, height=0.45, weight=0.35)
-    flat(man, "L", up=True)
-    target = Vector((-0.02, 0.0, T + 0.028))
-    man.location += target - bone_world(man, "wrist.L", tail=False)
-    bpy.context.view_layer.update()
-    roll_sleeve(man, mbm, mobjs["male_casualsuit01"], "L", (0.86, 0.84, 0.78))
-    # the friend's hand, from the right, the lancet a finger's width above the inner forearm
-    fr, fbm, fobjs = person((0.9, 0.6, 0), 2.3, age="young", age_value=0.5, pose_name="reach", clothes=("male_elegantsuit01",),
-                            shoes=None, hair="short03", tint={"male_elegantsuit01": (0.03, 0.025, 0.02)}, seed=41)
+    table((0, 0.55), (1.3, 0.8), T)
+    chair((0, -0.05, 0), PI)
+    # Carrión seated, facing +y (his left side toward -x), forearm on the table
+    man, mbm, mobjs = carrion((0, 0.0, 0), PI, "rest_arm", shirt=True)
+    sit_at(man, 0.5)
+    roll_sleeve(man, mbm, mobjs["male_casualsuit01"], "L", (0.88, 0.86, 0.8), upper=True)
+    sh = bone_world(man, "upperarm01.L", tail=False)
+    el = bone_world(man, "upperarm01.L")
+    d = (el - sh).normalized()
+    out = Vector((sh.x - bone_world(man, "spine03").x, 0, 0)).normalized()  # away from his body
+    target = sh + d * 0.085 + out * 0.045  # the deltoid's outer face
+    # the friend standing behind his left shoulder, reaching in
+    fr, fbm, fobjs = friend((-0.55, -0.45, 0), PI * 0.75, "reach")
     g = grip(fr, "R")
-    elbow = bone_world(man, "lowerarm01.L", tail=False)
-    wrist = bone_world(man, "wrist.L", tail=False)
-    spot_ = elbow.lerp(wrist, 0.68) + Vector((0, 0, 0.05))
-    along = (wrist - elbow).normalized()
-    fr.location += spot_ - along * 0.1 + Vector((0, 0, 0.035)) - g  # the hand nearer the elbow, the blade reaching toward the camera
+    lift = Vector((-0.02, -0.04, 0.03))
+    fr.location += target + out * 0.06 + lift - g  # the body is placed once; only the arm moves
     bpy.context.view_layer.update()
-    g = grip(fr, "R") if False else (bone_world(fr, "finger2-3.R") + bone_world(fr, "finger1-3.R")) / 2
-    lancet(g, spot_ - Vector((0, 0, 0.03)))  # the point a few millimetres above the skin
-    sx, sy = spot_.x, spot_.y
-    inkwell((sx + 0.3, sy - 0.12, T + 0.025))
-    rod("pen", (sx + 0.34, sy - 0.17, T + 0.06), (sx + 0.48, sy - 0.02, T + 0.005), 0.004, plain("penholder", (0.08, 0.05, 0.03), 0.4), verts=8)
-    notebook((sx - 0.34, sy - 0.05, T + 0.008), 0.35)
-    box("cloth", (sx + 0.22, sy + 0.18, T + 0.002), (0.2, 0.16, 0.004), plain("gauze", (0.9, 0.88, 0.82), 0.95, sheen=0.5), rot=(0, 0, 0.4))
-    # warm window light from the left, a soft fill from the right
-    area("window", (-2.2, 0.6, 2.2), (0, 0.1, T), 2.5, 420, (1.0, 0.78, 0.52), sy=1.6)
-    area("fill", (1.6, -1.2, 1.6), (0, 0.1, T), 1.5, 40, (1.0, 0.88, 0.75))
-    look = spot_ - along * 0.06 + Vector((0, 0, -0.01))
-    p0 = Vector((spot_.x + 0.3, spot_.y + 0.85, T + 0.5))  # from across the table: his body soft behind the arm
-    p1 = Vector((spot_.x + 0.22, spot_.y + 0.7, T + 0.42))
-    cam = camera(tuple(p0), tuple(look), 62, dof=(look - p0).length, fstop=2.2)
-    move(cam, (tuple(p0), tuple(look)), (tuple(p1), tuple(look + Vector((-0.01, 0, 0)))))
+    g = (bone_world(fr, "finger2-3.R") + bone_world(fr, "finger1-3.R")) / 2
+    for o in lancet(g, target + out * 0.004):
+        stick(o, fr, "wrist.R")
+    # the arm: hovering at frame 1, brought in until the point just meets the skin, held
+    key(fr, CLIP - 60)
+    turn(fr, "upperarm01.R", (0, 0, 1), 0.12)
+    turn(fr, "lowerarm01.R", (1, 0, 0), -0.15)
+    key(fr, 1)
+    key(fr, 30)
+    ease_keys(fr)
+    key(man, 1)
+    idle(man, 5)
+    idle(fr, 11)
+    nb_c = Vector((0.12, 0.45, T + 0.008))
+    notebook(tuple(nb_c), 0.2)
+    inkwell((0.42, 0.38, T + 0.025))
+    rod("pen", (0.45, 0.33, T + 0.06), (0.58, 0.2, T + 0.005), 0.004, plain("penholder", (0.08, 0.05, 0.03), 0.4), verts=8)
+    area("window", (-2.4, 1.4, 2.2), (0, 0.2, 1.1), 2.5, 520, (1.0, 0.78, 0.52), sy=1.6)
+    area("fill", (-1.2, -1.6, 1.6), (0, 0.0, 1.1), 1.5, 50, (1.0, 0.88, 0.75))
+    look = target + Vector((0, 0.02, -0.03))
+    p0 = target + Vector((-0.75, 0.55, 0.2))
+    p1 = target + Vector((-0.58, 0.42, 0.14))
+    cam = camera(tuple(p0), tuple(look), 55, dof=(look - p0).length, fstop=2.0)
+    move(cam, (tuple(p0), tuple(look)), (tuple(p1), tuple(look)))
     fc = cam.data.dof
     fc.focus_distance = (look - p0).length
     fc.keyframe_insert("focus_distance", frame=1)
@@ -1017,46 +1198,858 @@ def scene_2():
 
 
 def scene_3():
-    """Night: oil-lamp light; the young man lies pale in bed while a friend sits beside him writing in the
-    notebook. Slow sideways dolly."""
-    beds, (Lx, Rx, H, mid, span) = ward(night=True)
+    """Night: oil-lamp light; the young man lies pale in bed, breathing slowly, and turns his head toward a
+    friend who sits beside him writing in the notebook on his knee. Slow sideways dolly."""
     bed_y = -1.0 + 2.6
-    # the patient: posed lying, laid on the mattress with his head on the pillow at the wall end (-x)
-    man, mbm, _ = person((0, 0, 0), 0.0, age="young", age_value=0.52, pose_name="lie", clothes=("male_casualsuit01",),
-                         shoes=None, hair="short02", tint={"male_casualsuit01": (0.9, 0.88, 0.82)}, seed=28, height=0.45, weight=0.35)
+    beds, (Lx, Rx, H, mid, span) = ward(night=True, bare=bed_y)
+    man, mbm, mobjs = carrion((0, 0, 0), 0.0, "lie", shirt=True)
     pale(mbm)
     man.rotation_euler = (-PI / 2, 0, PI / 2)
-    man.location = (Lx + 1.05 + 0.95, bed_y, 0.78)
+    man.location = (Lx + 1.05 + 0.95, bed_y, 0.8)
     bpy.context.view_layer.update()
-    # the friend, on a chair on the aisle side of the next bed down, facing the patient and the camera
-    cx, cy = Lx + 1.45, bed_y + 0.95
+    rest_on(man, [mbm], 0.618)  # his back on the mattress: no gap
+    shoulder = bone_world(man, "upperarm01.L", tail=False)
+    drape([mbm, mobjs["male_casualsuit01"]], shoulder.x + 0.12, Lx + 1.05 + 0.98, bed_y - 0.44, bed_y + 0.44, 0.64,
+          ).data.materials.append(scanned("blanket2", "rough_linen", 0.25, tint=(0.36, 0.3, 0.26), rough=0.95, bump=0.8))
+    key(man, 1)
+    key(man, 50)
+    turn(man, "neck01", (0, 0, 1), -0.22)
+    turn(man, "head", (0, 0, 1), -0.2)
+    key(man, CLIP - 30)
+    ease_keys(man)
+    idle(man, 7)
+    # the friend, on a chair beside the bed, the notebook on his knee
+    cx, cy = Lx + 1.4, bed_y + 0.88
     chair((cx, cy, 0), PI)
-    fr, fbm, fobjs = person((cx, cy - 0.02, 0), 0.0 + PI * 0, age="young", age_value=0.5, pose_name="write", clothes=("male_elegantsuit01",),
-                            shoes="shoes02", hair="short03", tint={"male_elegantsuit01": (0.2, 0.13, 0.08)}, seed=41)
+    fr, fbm, fobjs = friend((cx, cy - 0.02, 0), 0.0, "write")
     sit_at(fr, 0.5)
     flat(fr, "L")
     g = grip(fr, "R")
     wl = bone_world(fr, "wrist.L", tail=False)
-    page_z = min(wl.z, g.z) - 0.035
-    nb_c = ((wl + g) / 2)
-    notebook((nb_c.x, nb_c.y, page_z), 0.1, tilt=0.18)
-    rod("pen", g + Vector((0.01, 0.02, 0.07)), Vector((g.x, g.y - 0.01, page_z + 0.012)), 0.0035, plain("penholder", (0.08, 0.05, 0.03), 0.4), verts=8)
-    # bedside: a small table with the oil lamp and the inkwell, between the friend and the bed head
+    page_z = min(wl.z, g.z) - 0.03
+    nb_c = (wl + g) / 2
+    nb = notebook((nb_c.x, nb_c.y, page_z), 0.1, tilt=0.15)
+    stick(nb, fr, "wrist.L")
+    pen = rod("pen", g + Vector((0.01, 0.025, 0.08)), Vector((g.x, g.y - 0.008, page_z + 0.012)), 0.0035, plain("penholder", (0.08, 0.05, 0.03), 0.4), verts=8)
+    stick(pen, fr, "wrist.R")
+    # writing: the hand advances along the line and returns for the next, with small letter strokes on top
+    key(fr, 1)
+    for k, f in enumerate(range(1, CLIP + 1, 45)):
+        turn(fr, "lowerarm01.R", (0, 0, 1), -0.09)
+        key(fr, f + 38)
+        turn(fr, "lowerarm01.R", (0, 0, 1), 0.09)
+        key(fr, f + 44)
+    ease_keys(fr)
+    wave(fr, "wrist.R", 0, 0.07, 7, 0.8)
+    wave(fr, "wrist.R", 2, 0.04, 11, 0.2)
+    idle(fr, 13)
     table((Lx + 0.55, bed_y + 0.75), (0.45, 0.4), 0.7)
     oil_lamp((Lx + 0.55, bed_y + 0.7, 0.7), power=140)
-    scene.view_settings.exposure = 0.8
+    flicker(bpy.data.objects["lampflame"].data, 140, 22)
+    scene.view_settings.exposure = 1.0
     inkwell((Lx + 0.68, bed_y + 0.85, 0.72))
-    # the blanket pulled up to his chest
-    wool = scanned("blanket2", "rough_linen", 0.25, tint=(0.36, 0.3, 0.26), rough=0.95, bump=0.8)
-    lumpy(box("cover", (Lx + 1.05 + 0.28, bed_y, 0.8), (1.45, 0.96, 0.08), wool, bevel=0.04), 0.12, 0.02)
     area("moonfill", (Lx + 0.3, bed_y - 2.5, 3.0), (Lx + 1.2, bed_y, 0.8), 2.0, 6, (0.55, 0.65, 1.0))
-    look0, look1 = (Lx + 1.15, bed_y + 0.3, 0.92), (Lx + 1.05, bed_y + 0.35, 0.92)
-    cam = camera((Lx + 2.5, bed_y - 1.75, 1.3), look0, 32)
-    move(cam, ((Lx + 2.5, bed_y - 1.75, 1.3), look0), ((Lx + 1.75, bed_y - 1.95, 1.28), look1))
+    look0, look1 = (Lx + 1.2, bed_y + 0.3, 0.88), (Lx + 1.05, bed_y + 0.35, 0.88)
+    p0, p1 = (Lx + 2.3, bed_y - 1.4, 1.3), (Lx + 1.6, bed_y - 1.55, 1.28)
+    cam = camera(p0, look0, 35)
+    move(cam, (p0, look0), (p1, look1))
+
+
+# ---------------------------------------------------------------- more poses
+POSES.update({
+    "plead": {"upperarm01.L": (0.25, 0.45, -0.85), "lowerarm01.L": (-0.15, 0.95, 0.25), "upperarm01.R": (0.25, 0.45, -0.85), "lowerarm01.R": (-0.1, 0.95, 0.3),
+              "upperleg01.L": (0.07, 0.05, -1), "upperleg01.R": (0.05, -0.04, -1), "lean": 0.08},
+    "arms_folded": {"upperarm01.L": (0.15, 0.3, -1), "lowerarm01.L": (-1, 0.35, 0.15), "upperarm01.R": (0.15, 0.32, -1), "lowerarm01.R": (-1, 0.3, 0.2),
+                    "upperleg01.L": (0.08, 0.02, -1), "upperleg01.R": (0.05, -0.03, -1)},
+    "dig": {"upperarm01.L": (0.1, 0.6, -0.65), "lowerarm01.L": (-0.15, 0.8, 0.2), "upperarm01.R": (0.1, 0.55, -0.7), "lowerarm01.R": (-0.2, 0.8, 0.15),
+            "upperleg01.L": (0.06, 0.3, -1), "lowerleg01.L": (0, 0.05, -1), "upperleg01.R": (0.05, -0.2, -1), "lean": 0.35},
+    "shoulder_load": {"upperarm01.L": (0.12, 0.1, -1), "lowerarm01.L": (0.05, 0.3, -1), "upperarm01.R": (0.5, 0.1, 0.4), "lowerarm01.R": (-0.6, 0.2, 0.7),
+                      "upperleg01.L": (0.03, 0.3, -1), "lowerleg01.L": (0, 0.15, -1), "upperleg01.R": (0.03, -0.22, -1), "lowerleg01.R": (0, -0.5, -1)},
+    "roll_sleeve": {"upperarm01.L": (0.25, 0.55, -0.75), "lowerarm01.L": (-0.1, 1, 0.05), "upperarm01.R": (0.12, 0.55, -0.85), "lowerarm01.R": (-0.85, 0.6, 0.1),
+                    "upperleg01.L": (0.12, 1, -0.05), "lowerleg01.L": (0.0, 0.1, -1), "upperleg01.R": (0.12, 1, -0.05), "lowerleg01.R": (0.0, 0.1, -1), "nod": 0.35},
+    "newspaper": {"upperarm01.L": (0.2, 0.5, -0.85), "lowerarm01.L": (-0.3, 0.9, 0.35), "upperarm01.R": (0.2, 0.5, -0.85), "lowerarm01.R": (-0.3, 0.9, 0.35),
+                  "upperleg01.L": (0.07, 0.03, -1), "upperleg01.R": (0.05, -0.03, -1), "nod": 0.4},
+    "stamp": {"upperarm01.L": (0.2, 0.4, -1), "lowerarm01.L": (-0.3, 1, -0.2), "upperarm01.R": (0.15, 0.6, -0.75), "lowerarm01.R": (-0.15, 0.85, 0.3),
+              "upperleg01.L": (0.12, 1, -0.05), "lowerleg01.L": (0.0, 0.1, -1), "upperleg01.R": (0.12, 1, -0.05), "lowerleg01.R": (0.0, 0.1, -1), "lean": 0.12, "nod": 0.4},
+})
+
+
+# ---------------------------------------------------------------- more people
+def friend2(loc, yaw, pose_name, **kw):
+    """The second friend: grey suit, lighter build, the same in every shot."""
+    return person(loc, yaw, age="young", age_value=0.48, pose_name=pose_name, clothes=("male_elegantsuit01",), shoes=kw.pop("shoes", "shoes02"),
+                  hair="short01", tint={"male_elegantsuit01": (0.2, 0.2, 0.22)}, seed=57, weight=0.3, **kw)
+
+
+def elder(loc, yaw, pose_name, seed, suit=(0.07, 0.07, 0.08), **kw):
+    """An older doctor or official: grey hair, dark suit."""
+    return person(loc, yaw, age="old", pose_name=pose_name, clothes=("male_elegantsuit01",), shoes=kw.pop("shoes", "shoes02"),
+                  hair="short01", tint={"male_elegantsuit01": suit, "short01": (0.55, 0.53, 0.5)}, seed=seed, weight=0.55, **kw)
+
+
+def shake_head(rig, f0, f1, amp=0.22, period=14):
+    """'No': the head turns side to side between frames f0 and f1."""
+    key(rig, 1)
+    key(rig, f0)
+    sgn = 1
+    for f in range(f0 + period // 2, f1, period):
+        turn(rig, "neck01", (0, 0, 1), sgn * amp)
+        key(rig, f)
+        turn(rig, "neck01", (0, 0, 1), -sgn * amp)
+        sgn = -sgn
+    key(rig, f1)
+
+
+def jaundice(bm, f0, f1, sweat=True):
+    """Skin turning faintly yellow between frames f0 and f1, with a sweat sheen (keyed on the skin shader)."""
+    for slot in bm.material_slots:
+        m = slot.material
+        if not m or not m.use_nodes:
+            continue
+        m = m.copy()
+        slot.material = m
+        nt = m.node_tree
+        b = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if b is None or not b.inputs["Base Color"].links:
+            continue
+        src = b.inputs["Base Color"].links[0].from_socket
+        mx = nt.nodes.new("ShaderNodeMix")
+        mx.data_type, mx.blend_type = "RGBA", "MULTIPLY"
+        nt.links.new(src, mx.inputs[6])
+        mx.inputs[7].default_value = (1.0, 0.86, 0.52, 1)
+        nt.links.new(mx.outputs[2], b.inputs["Base Color"])
+        mx.inputs["Factor"].default_value = 0.15
+        mx.inputs["Factor"].keyframe_insert("default_value", frame=f0)
+        mx.inputs["Factor"].default_value = 0.85
+        mx.inputs["Factor"].keyframe_insert("default_value", frame=f1)
+        if sweat:
+            b.inputs["Roughness"].default_value = 0.3
+            if "Coat Weight" in b.inputs:
+                b.inputs["Coat Weight"].default_value = 0.35
+                b.inputs["Coat Roughness"].default_value = 0.15
+
+
+def shiver(rig):
+    """Fever chills: quick small tremors in the trunk, shoulders and head."""
+    r = random.Random(5)
+    for bone, i, a, p in (("spine03", 0, 0.008, 4.5), ("spine04", 2, 0.006, 5.5), ("neck01", 2, 0.012, 3.8), ("shoulder01.L", 0, 0.01, 5.0),
+                          ("shoulder01.R", 0, 0.01, 4.2)):
+        if bone in rig.pose.bones:
+            wave(rig, bone, i, a, p, r.uniform(0, TAU))
+
+
+# ---------------------------------------------------------------- more props and sets
+def room(w, d, h, wall_tint=(0.95, 0.88, 0.74), window=None, dado_col=(0.22, 0.27, 0.23)):
+    """A plain whitewashed room centred on the origin: floor boards, a painted dado. `window` = (x, z, width,
+    height): an opening in the back wall (y = d/2) onto the sky."""
+    box("floor", (0, 0, -0.05), (w + 2, d + 2, 0.1), planks("floor", (0.3, 0.19, 0.11), width=0.16, rough=0.55))
+    wall = scanned("wall", "white_stucco", 1.2, tint=wall_tint, rough=0.92, bump=0.15)
+    box("ceiling", (0, 0, h + 0.1), (w + 2, d + 2, 0.2), wall)
+    dado = plain("dado", dado_col, 0.6)
+    for sx in (-1, 1):
+        box("sidewall", (sx * (w / 2 + 0.1), 0, h / 2), (0.2, d + 2, h), wall)
+        box("sidedado", (sx * (w / 2 - 0.005), 0, 0.5), (0.01, d, 1.0), dado)
+    box("frontwall", (0, -d / 2 - 0.1, h / 2), (w + 2, 0.2, h), wall)
+    yb = d / 2 + 0.1
+    if window:
+        x, z, ww, wh = window
+        lw = x - ww / 2 + w / 2 + 1
+        rw = w / 2 + 1 - x - ww / 2
+        box("bw_l", (-w / 2 - 1 + lw / 2, yb, h / 2), (lw, 0.2, h), wall)
+        box("bw_r", (w / 2 + 1 - rw / 2, yb, h / 2), (rw, 0.2, h), wall)
+        box("bw_b", (x, yb, (z - wh / 2) / 2), (ww, 0.2, z - wh / 2), wall)
+        box("bw_t", (x, yb, (z + wh / 2 + h) / 2), (ww, 0.2, h - z - wh / 2), wall)
+        frame = plain("frame", (0.82, 0.8, 0.72), 0.5)
+        for dx in (-ww / 2, 0, ww / 2):
+            box("mullion", (x + dx, yb, z), (0.05, 0.08, wh), frame)
+        for dz in (-wh / 2, 0, wh / 2):
+            box("transom", (x, yb, z + dz), (ww, 0.08, 0.05), frame)
+    else:
+        box("backwall", (0, yb, h / 2), (w + 2, 0.2, h), wall)
+    box("backdado", (0, d / 2 - 0.005, 0.5), (w, 0.01, 1.0), dado)
+
+
+def bookshelf(loc, yaw, w=1.2, h=2.0, seed=3):
+    """Shelves of plain cloth-bound books: coloured spines, no titles."""
+    r = random.Random(seed)
+    wood = planks("shelfwood", (0.25, 0.14, 0.07), width=0.4, rough=0.45)
+    emp = link(bpy.data.objects.new("shelf", None))
+    emp.location, emp.rotation_euler.z = loc, yaw
+    parts = [box("back", (0, 0.15, h / 2), (w, 0.02, h), wood)]
+    for sx in (-1, 1):
+        parts.append(box("side", (sx * w / 2, 0, h / 2), (0.03, 0.32, h), wood))
+    cols = [(0.35, 0.08, 0.06), (0.1, 0.18, 0.12), (0.12, 0.1, 0.2), (0.3, 0.22, 0.1), (0.18, 0.06, 0.05), (0.08, 0.08, 0.08)]
+    for k in range(5):
+        z = 0.05 + k * h / 5
+        parts.append(box("board", (0, 0, z), (w, 0.32, 0.025), wood))
+        x = -w / 2 + 0.03
+        while x < w / 2 - 0.06:
+            bw, bh = r.uniform(0.025, 0.055), r.uniform(0.22, 0.32)
+            parts.append(box("book", (x + bw / 2, -0.01, z + 0.013 + bh / 2), (bw, 0.24, bh), plain("spine", r.choice(cols), 0.7)))
+            x += bw + 0.003
+    for o in parts:
+        o.parent = emp
+    return emp
+
+
+def casebook(center, yaw, cover):
+    """An open hospital case book: a larger notebook in a different cloth cover."""
+    e = notebook(center, yaw, w=0.42, d=0.3)
+    for c in e.children:
+        if c.name.startswith("cover"):
+            c.data.materials[0] = plain("casecover", cover, 0.6)
+    return e
+
+
+def closed_book(center, yaw, cover=(0.22, 0.08, 0.05), size=(0.18, 0.24, 0.025)):
+    o = box("closedbook", center, size, plain("closedcover", cover, 0.5), rot=(0, 0, yaw), bevel=0.003)
+    box("closedpages", center, (size[0] - 0.008, size[1] + 0.002, size[2] - 0.006), plain("pageedge", (0.85, 0.8, 0.68), 0.8), rot=(0, 0, yaw))
+    return o
+
+
+def tray(loc, with_lancet=True):
+    """An enamel instrument tray: a lancet and a small glass dish."""
+    loc = Vector(loc)
+    enamel = plain("enamel", (0.86, 0.86, 0.82), 0.25)
+    box("tray", loc + Vector((0, 0, 0.008)), (0.3, 0.2, 0.012), enamel, bevel=0.004)
+    for sx in (-1, 1):
+        box("traylip", loc + Vector((sx * 0.15, 0, 0.018)), (0.01, 0.2, 0.02), enamel)
+        box("traylip", loc + Vector((0, sx * 0.1, 0.018)), (0.3, 0.01, 0.02), enamel)
+    glass = plain("dishglass", (0.95, 0.97, 1.0), 0.03, transmission=1.0)
+    cyl("dish", loc + Vector((0.07, 0.02, 0.026)), 0.045, 0.018, glass, verts=32)
+    if with_lancet:
+        lancet(loc + Vector((-0.1, -0.03, 0.02)), loc + Vector((0.02, 0.01, 0.02)))
+
+
+def newspaper(rig, w=0.38, h=0.28):
+    """A broadsheet held in both hands: grey bands, no legible text."""
+    l, r_ = hand(rig, "L"), hand(rig, "R")
+    c = (l + r_) / 2 + Vector((0, 0, 0.06))
+    m = bpy.data.materials.new("newsprint")
+    m.use_nodes = True
+    nt = m.node_tree
+    b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    co = nt.nodes.new("ShaderNodeTexCoord")
+    wv = nt.nodes.new("ShaderNodeTexWave")
+    wv.inputs["Scale"].default_value = 30
+    nt.links.new(co.outputs["Object"], wv.inputs["Vector"])
+    mx = nt.nodes.new("ShaderNodeMix")
+    mx.data_type = "RGBA"
+    nt.links.new(wv.outputs["Fac"], mx.inputs["Factor"])
+    mx.inputs[6].default_value = (0.82, 0.8, 0.72, 1)
+    mx.inputs[7].default_value = (0.55, 0.54, 0.5, 1)
+    nt.links.new(mx.outputs[2], b.inputs["Base Color"])
+    across = l - r_
+    yaw = math.atan2(across.y, across.x)
+    o = box("newspaper", c, (max(w, across.length + 0.06), 0.004, h), m, rot=(0.25, 0, yaw))
+    stick(o, rig, "wrist.R")
+    return o
+
+
+def portrait_silhouette(loc, yaw):
+    """A framed portrait that is only a dark silhouette: no face, no likeness."""
+    emp = link(bpy.data.objects.new("portrait", None))
+    emp.location, emp.rotation_euler.z = loc, yaw
+    gold = plain("frame_gilt", (0.7, 0.52, 0.22), 0.35, metal=1.0)
+    parts = [box("pframe", (0, 0, 0), (0.34, 0.03, 0.44), gold, bevel=0.01),
+             box("pmat", (0, -0.016, 0), (0.28, 0.004, 0.38), plain("pmat", (0.85, 0.82, 0.74), 0.8))]
+    sil = plain("silhouette", (0.06, 0.05, 0.05), 0.7)
+    parts.append(ball("phead", (0, -0.02, 0.06), 0.065, sil, scale=(0.85, 0.1, 1.1), seg=20))
+    parts.append(ball("pshoulders", (0, -0.02, -0.13), 0.13, sil, scale=(1.0, 0.1, 0.55), seg=20))
+    for o in parts:
+        o.parent = emp
+    return emp
+
+
+def peru_flag(loc, h=0.32, yaw=0.0):
+    """A small desk flag of Peru: vertical red, white, red bands (the plain civil flag, no coat of arms)."""
+    loc = Vector(loc)
+    metal = plain("flagpole", (0.75, 0.75, 0.75), 0.25, metal=1.0)
+    cyl("flagbase", loc + Vector((0, 0, 0.008)), 0.035, 0.016, metal, verts=20)
+    rod("flagpole", loc, loc + Vector((0, 0, h)), 0.003, metal)
+    red, wht = plain("flagred", (0.78, 0.04, 0.06), 0.7), plain("flagwhite", (0.95, 0.95, 0.93), 0.7)
+    d = Vector((math.cos(yaw), math.sin(yaw), 0))
+    for k, m in enumerate((red, wht, red)):
+        box("flagband", loc + d * (0.03 + 0.06 * k) + Vector((0, 0, h - 0.06)), (0.06, 0.003, 0.12), m, rot=(0, 0, yaw))
+
+
+def candle(loc, power=6.0):
+    loc = Vector(loc)
+    cyl("candle", loc + Vector((0, 0, 0.06)), 0.022, 0.12, plain("wax", (0.95, 0.92, 0.84), 0.5, sheen=0.3), verts=20)
+    ball("cflame", loc + Vector((0, 0, 0.135)), 0.007, plain("cflame", (1, 0.7, 0.3), 0.5, emit=40, ecol=(1.0, 0.65, 0.3)), scale=(1, 1, 2.2), seg=10)
+    li = point("candleflame", loc + Vector((0, 0, 0.14)), power, (1.0, 0.65, 0.3), r=0.01)
+    flicker(li.data, power, power * 0.15)
+
+
+def terrain(size=900):
+    """An Andean valley: steep slopes either side of a river floor, rock and dry ground."""
+    bpy.ops.mesh.primitive_grid_add(x_subdivisions=320, y_subdivisions=320, size=size)
+    g = bpy.context.active_object
+    g.name = "valley"
+    for v in g.data.vertices:
+        x, y = v.co.x, v.co.y
+        across = abs(x + 0.08 * y)  # the valley runs roughly along y
+        v.co.z = 0.0018 * across ** 2 + 8 * math.sin(y * 0.03 + 1.3) + 5 * math.sin(x * 0.05 + y * 0.02)
+    d = g.modifiers.new("rough", "DISPLACE")
+    tx = bpy.data.textures.new("ridges", "CLOUDS")
+    tx.noise_scale, tx.noise_depth = 18.0, 4
+    d.texture, d.strength = tx, 9.0
+    bpy.ops.object.shade_smooth()
+    g.data.materials.append(scanned("rock", "rock_face_03", 30.0, tint=(0.75, 0.66, 0.55), bump=0.6))
+    return g
+
+
+def ground_z(obj, x, y):
+    from mathutils.bvhtree import BVHTree
+    dg = bpy.context.evaluated_depsgraph_get()
+    t = BVHTree.FromObject(obj, dg)
+    inv = obj.matrix_world.inverted()
+    hit = t.ray_cast(inv @ Vector((x, y, 500)), Vector((0, 0, -1)))
+    return (obj.matrix_world @ hit[0]).z if hit[0] is not None else 0.0
+
+
+def tent(loc, yaw, w=2.4, d=3.0, h=1.8, col=(0.78, 0.72, 0.58)):
+    me = bpy.data.meshes.new("tent")
+    v = [(-w / 2, -d / 2, 0), (w / 2, -d / 2, 0), (0, -d / 2, h), (-w / 2, d / 2, 0), (w / 2, d / 2, 0), (0, d / 2, h)]
+    me.from_pydata(v, [], [(0, 1, 2), (3, 5, 4), (0, 2, 5, 3), (1, 4, 5, 2)])
+    o = link(bpy.data.objects.new("tent", me))
+    o.location, o.rotation_euler.z = loc, yaw
+    o.data.materials.append(scanned("canvas", "rough_linen", 0.6, tint=col, rough=0.9, bump=0.6))
+    return o
+
+
+def small_room_evening():
+    room(4, 4, 3.2, window=(1.0, 1.8, 1.0, 1.6))
+    world((0.25, 0.3, 0.5), 0.5)  # dusk beyond the window
+    table((0, 0.5), (1.2, 0.75), 0.76)
+    oil_lamp((0.4, 0.75, 0.76), power=120)
+    flicker(bpy.data.objects["lampflame"].data, 120, 15)
+    scene.view_settings.exposure = 0.9
+
+
+def doctors_desk():
+    room(5, 5, 3.6)
+    world((0.02, 0.03, 0.06), 0.2)
+    table((0, 0.4), (1.5, 0.8), 0.76)
+    casebook((-0.26, 0.38, 0.77), 0.05, (0.15, 0.2, 0.3))
+    casebook((0.26, 0.36, 0.77), -0.05, (0.3, 0.12, 0.08))
+    oil_lamp((0.58, 0.62, 0.76), power=110)
+    flicker(bpy.data.objects["lampflame"].data, 110, 14)
+    bookshelf((-1.4, 2.3, 0), 0.0, seed=8)
+    scene.view_settings.exposure = 0.8
+
+
+def sickbed(blanket_to=0.12, night=True, patient=False):
+    """The ward, Carrión in bed under a draped blanket, the bedside table and lamp. Returns (rig, body, objs, bed_y, Lx)."""
+    bed_y = -1.0 + 2.6
+    beds, (Lx, Rx, H, mid, span) = ward(night=night, bare=bed_y)
+    if patient:  # the teenage patient from the ward shot
+        man, mbm, mobjs = person((0, 0, 0), 0.0, age="young", age_value=0.3, pose_name="lie", clothes=("male_casualsuit01",), shoes=None,
+                                 hair="short04", tint={"male_casualsuit01": (0.82, 0.78, 0.68)}, seed=14, height=0.3)
+    else:
+        man, mbm, mobjs = carrion((0, 0, 0), 0.0, "lie", shirt=True)
+    man.rotation_euler = (-PI / 2, 0, PI / 2)
+    man.location = (Lx + 1.05 + 0.95, bed_y, 0.8)
+    bpy.context.view_layer.update()
+    rest_on(man, [mbm], 0.618)
+    shoulder = bone_world(man, "upperarm01.L", tail=False)
+    drape([mbm, mobjs["male_casualsuit01"]], shoulder.x + blanket_to, Lx + 1.05 + 0.98, bed_y - 0.44, bed_y + 0.44, 0.64,
+          ).data.materials.append(scanned("blanket2", "rough_linen", 0.25, tint=(0.36, 0.3, 0.26), rough=0.95, bump=0.8))
+    table((Lx + 0.55, bed_y + 0.75), (0.45, 0.4), 0.7)
+    oil_lamp((Lx + 0.55, bed_y + 0.7, 0.7), power=140 if night else 30)
+    flicker(bpy.data.objects["lampflame"].data, 140 if night else 30, 22 if night else 5)
+    if night:
+        scene.view_settings.exposure = 1.0
+        area("moonfill", (Lx + 0.3, bed_y - 2.5, 3.0), (Lx + 1.2, bed_y, 0.8), 2.0, 6, (0.55, 0.65, 1.0))
+    return man, mbm, mobjs, bed_y, Lx
+
+
+def dof_push(cam, c, p0, p1):
+    cam.data.dof.use_dof = True
+    for f, p in ((1, p0), (CLIP, p1)):
+        cam.data.dof.focus_distance = (Vector(c) - Vector(p)).length
+        cam.data.dof.keyframe_insert("focus_distance", frame=f)
+
+
+# ---------------------------------------------------------------- the remaining shots
+def shot_plea():
+    """01: an office in the Lima medical school, 1885. Carrión pleads with two older supervisors; they shake
+    their heads; he turns away, set on it. The camera ends close on his face."""
+    room(5.0, 5.0, 3.6, window=(0.6, 1.9, 1.3, 2.0))
+    world((1.0, 0.78, 0.55), 1.6)
+    table((0.4, 1.4), (1.5, 0.8), 0.76)
+    bookshelf((-1.9, 2.2, 0), 0.0)
+    casebook((0.2, 1.35, 0.77), 0.1, (0.15, 0.2, 0.3))
+    inkwell((0.85, 1.55, 0.785))
+    sup1, _, _ = elder((0.0, 1.95, 0), PI - 0.1, "arms_folded", 61)
+    sup2, _, _ = elder((0.95, 1.9, 0), PI + 0.35, "stand", 73, suit=(0.1, 0.09, 0.08))
+    man, mbm, mobjs = carrion((0.35, 0.55, 0), PI - 0.1, "plead")
+    key(man, 1)
+    for f, a in ((40, 0.06), (70, -0.06), (100, 0.05), (130, -0.05)):  # small emphatic beats of the hands
+        turn(man, "lowerarm01.R", (1, 0, 0), a)
+        turn(man, "lowerarm01.L", (1, 0, 0), a)
+        key(man, f)
+    key(man, 185)
+    for n in ("upperarm01.L", "upperarm01.R"):  # arms drop; head and shoulders turn away, eyes down
+        turn(man, n, (1, 0, 0), 0.6)
+    turn(man, "spine03", (0, 0, 1), 0.35)
+    turn(man, "neck01", (0, 0, 1), 0.45)
+    turn(man, "head", (1, 0, 0), 0.15)
+    key(man, 230)
+    key(man, CLIP)
+    ease_keys(man)
+    idle(man, 21)
+    shake_head(sup1, 120, 175)
+    shake_head(sup2, 135, 190, amp=0.16, period=18)
+    for r_, sd in ((sup1, 22), (sup2, 23)):
+        ease_keys(r_)
+        idle(r_, sd)
+    area("window_fill", (0.6, 3.0, 2.2), (0.3, 0.8, 1.4), 1.5, 220, (1.0, 0.82, 0.6))
+    area("room", (-1.5, -1.5, 3.0), (0.3, 1.2, 1.2), 2.0, 120, (1.0, 0.9, 0.78))
+    face = bone_world(man, "head")
+    p0, l0 = (2.5, 0.7, 1.55), (0.45, 1.25, 1.3)
+    p1, l1 = tuple(face + Vector((0.55, 0.75, -0.02))), tuple(face - Vector((0, 0, 0.04)))
+    cam = camera(p0, l0, 35)
+    move(cam, (p0, l0), (p1, l1))
+
+
+def shot_railway():
+    """03: an Andean valley, a railway being built along the slope: a cut track bed, a timber trestle over a
+    side gully, workers with tools, tents. Slow aerial drift in late-afternoon light."""
+    world(None, 1.0, sky=(14, 250))
+    sun = bpy.data.lights.new("sun", "SUN")
+    sun.energy, sun.color, sun.angle = 4.0, (1.0, 0.78, 0.55), math.radians(0.6)
+    so = link(bpy.data.objects.new("sun", sun))
+    so.rotation_euler = Vector((0.5, 0.82, -0.28)).normalized().to_track_quat("-Z", "Y").to_euler()
+    g = terrain()
+    bed_m = scanned("trackbed", "dry_ground_01", 2.0, tint=(1.0, 0.9, 0.75))
+    wood = planks("sleepers", (0.3, 0.2, 0.12), width=0.3, rough=0.7)
+    iron = plain("rail", (0.2, 0.18, 0.16), 0.4, metal=0.8)
+    pts = []
+    for k in range(41):
+        y = -60 + 3 * k
+        x = 30 + 4 * math.sin(y * 0.04)
+        pts.append(Vector((x, y, ground_z(g, x, y) + 0.4)))
+    for k in range(1, len(pts)):  # a level-ish grade: smooth the bed heights
+        pts[k].z = 0.7 * pts[k - 1].z + 0.3 * pts[k].z
+    for q in pts:  # never below the slope: the bed is cut into it or built up on it
+        q.z = max(q.z, ground_z(g, q.x, q.y) + 0.35)
+    for a, b in zip(pts, pts[1:]):
+        d = b - a
+        yaw = math.atan2(d.y, d.x) - PI / 2
+        box("bed", (a + b) / 2 - Vector((0, 0, 1.0)), (5.0, d.length + 0.1, 2.2), bed_m, rot=(math.atan2(d.z, d.xy.length), 0, yaw))
+    for a, b in zip(pts[:26], pts[1:27]):  # sleepers and rails on the finished part; beyond, bare earth
+        d = b - a
+        yaw = math.atan2(d.y, d.x) - PI / 2
+        for t in (0.0, 0.33, 0.66):
+            box("sleeper", a.lerp(b, t) + Vector((0, 0, 0.12)), (2.4, 0.22, 0.14), wood, rot=(0, 0, yaw))
+        side = Vector((math.cos(yaw), math.sin(yaw), 0))
+        for s in (-0.72, 0.72):
+            rod("rail", a + side * s + Vector((0, 0, 0.24)), b + side * s + Vector((0, 0, 0.24)), 0.06, iron, verts=6)
+    timber = planks("timber", (0.32, 0.22, 0.13), width=0.25, rough=0.75)
+    for k in range(7):  # a timber trestle where the line crosses a side gully
+        y = 3 * k
+        x = 30 + 4 * math.sin(y * 0.04)
+        top = min(pts, key=lambda q: abs(q.y - y)).z
+        gz = ground_z(g, x, y) - 6
+        for s in (-1, 1):
+            rod("trestle", (x + s * 1.3, y, gz), (x + s * 0.8, y, top), 0.18, timber, verts=6)
+        rod("brace", (x - 2.2, y, gz + 2), (x + 2.2, y, top - 1), 0.12, timber, verts=6)
+    for k, (x, y) in enumerate(((42, -30), (45, -24), (40, -18))):
+        tent((x, y, ground_z(g, x, y)), 0.3 * k)
+    poses = ["dig", "shoulder_load", "dig", "stand", "dig", "carry_r"]
+    for k, p_ in enumerate(poses):
+        y = -38 + 6 * k
+        x = 30 + 4 * math.sin(y * 0.04) + (1 if k % 2 else -1)
+        z = min(pts, key=lambda q: abs(q.y - y)).z - 0.05
+        rig, _, _ = person((x, y, z), 0.4 * k, age=["young", "middle"][k % 2], pose_name=p_, clothes=("male_worksuit01",), shoes="shoes03",
+                           hair="short04", tint={"male_worksuit01": [(0.55, 0.45, 0.32), (0.35, 0.3, 0.26), (0.62, 0.58, 0.5)][k % 3]}, seed=200 + k)
+        key(rig, 1)
+        if p_ == "dig":  # a pick: the swing down and back, staggered between workers
+            w = hand(rig, "R")
+            pick = rod("pick", w + Vector((0, 0, 0.5)), w - Vector((0, 0, 0.6)), 0.025, timber)
+            stick(pick, rig, "wrist.R")
+            for f in range(10 + 7 * k, CLIP, 50):
+                turn(rig, "spine03", (1, 0, 0), 0.25)
+                key(rig, f + 18)
+                turn(rig, "spine03", (1, 0, 0), -0.25)
+                key(rig, f + 40)
+            ease_keys(rig)
+        idle(rig, 300 + k)
+    t0 = min(pts, key=lambda q: abs(q.y + 22))
+    t1 = min(pts, key=lambda q: abs(q.y + 16))
+    l0, l1 = tuple(t0), tuple(t1)
+    p0, p1 = (14, -66, 0), (17, -59, 0)  # up the valley floor, behind the work gangs, looking along the line
+    p0 = (p0[0], p0[1], max(ground_z(g, p0[0], p0[1]), t0.z) + 11)  # always well above the ground under it
+    p1 = (p1[0], p1[1], max(ground_z(g, p1[0], p1[1]), t0.z) + 9)
+    cam = camera(p0, l0, 32)
+    cam.data.clip_end = 3000
+    move(cam, (p0, l0), (p1, l1))
+
+
+def warts_on(rig, bm, side="L", n=7, seed=9):
+    """Raised bright-red nodules on the forearm (verruga peruana, stylised: smooth and glossy, no sores)."""
+    from mathutils.bvhtree import BVHTree
+    dg = bpy.context.evaluated_depsgraph_get()
+    t = BVHTree.FromObject(bm, dg)
+    inv = bm.matrix_world.inverted()
+    el, wr = bone_world(rig, f"lowerarm01.{side}", False), bone_world(rig, f"wrist.{side}", False)
+    r = random.Random(seed)
+    red = plain("verruga", (0.62, 0.05, 0.05), 0.22, sheen=0.2)
+    for _ in range(n):
+        q = el.lerp(wr, r.uniform(0.2, 0.85)) + Vector((r.uniform(-0.03, 0.03), r.uniform(-0.03, 0.03), 0.06))
+        hit = t.find_nearest(inv @ q)
+        if hit[0] is None:
+            continue
+        p_ = bm.matrix_world @ hit[0]
+        nrm = (bm.matrix_world.to_3x3() @ hit[1]).normalized()
+        rad = r.uniform(0.0035, 0.008)
+        o = ball("wart", p_ + nrm * rad * 0.3, rad, red, scale=(1, 1, 0.75), seg=14)
+        o.rotation_euler = nrm.to_track_quat("Z", "Y").to_euler()
+        stick(o, rig, f"lowerarm01.{side}")
+
+
+def shot_warts():
+    """04: close on a patient's forearm lying on the hospital blanket: a few bright red raised bumps. Slow push."""
+    rig, bm, objs, bed_y, Lx = sickbed(night=False, blanket_to=0.5, patient=True)
+    roll_sleeve(rig, bm, objs["male_casualsuit01"], "R", (0.82, 0.78, 0.68))
+    bpy.data.objects["cuff"].hide_render = True  # close up, the rolled cuff reads as a ring; the bare forearm is enough
+    warts_on(rig, bm, side="R", n=11)
+    key(rig, 1)
+    idle(rig, 31)
+    el, wr = bone_world(rig, "lowerarm01.R", False), bone_world(rig, "wrist.R", False)
+    c = el.lerp(wr, 0.5)
+    p0, p1 = c + Vector((0.12, -0.28, 0.5)), c + Vector((0.08, -0.18, 0.34))
+    cam = camera(tuple(p0), tuple(c), 55, dof=(c - p0).length, fstop=2.4)
+    move(cam, (tuple(p0), tuple(c)), (tuple(p1), tuple(c)))
+    dof_push(cam, c, p0, p1)
+
+
+def shot_suspicion():
+    """05: two doctors at a desk by lamplight, two case books open side by side; one leans in to compare."""
+    doctors_desk()
+    chair((-0.35, 1.05, 0), 0.0)
+    chair((0.4, 1.05, 0), 0.0)
+    d1, _, _ = elder((-0.35, 1.0, 0), 0.0, "sit_desk", 61)
+    d2, _, _ = elder((0.4, 1.0, 0), 0.0, "sit_desk", 73, suit=(0.1, 0.09, 0.08))
+    for r_ in (d1, d2):
+        sit_at(r_, 0.5)
+    key(d2, 1)
+    key(d2, 20)
+    turn(d2, "spine05", (1, 0, 0), 0.22)
+    turn(d2, "neck01", (0, 0, 1), 0.25)
+    turn(d2, "head", (1, 0, 0), 0.18)
+    key(d2, 95)
+    key(d2, CLIP)
+    ease_keys(d2)
+    key(d1, 1)
+    turn(d1, "neck01", (0, 0, 1), -0.15)
+    key(d1, 70)
+    ease_keys(d1)
+    idle(d1, 41)
+    idle(d2, 42)
+    p0, l0 = (0.1, -1.35, 1.35), (0.0, 0.55, 0.95)
+    p1, l1 = (0.05, -0.95, 1.3), (0.0, 0.55, 0.92)
+    cam = camera(p0, l0, 40)
+    move(cam, (p0, l0), (p1, l1))
+
+
+def shot_prep():
+    """06: evening, a small room, a lamp, a tray with the lancet and a glass dish. Carrión rolls up his sleeve;
+    his two friends stand beside him, hesitant."""
+    small_room_evening()
+    tray((-0.1, 0.55, 0.76))
+    notebook((0.15, 0.35, 0.765), 0.2)
+    chair((0, -0.1, 0), PI)
+    man, mbm, mobjs = carrion((0, -0.05, 0), PI, "roll_sleeve", shirt=True)
+    sit_at(man, 0.5)
+    roll_sleeve(man, mbm, mobjs["male_casualsuit01"], "L", (0.88, 0.86, 0.8))
+    cuff = bpy.data.objects["cuff"]
+    el, wr = bone_world(man, "lowerarm01.L", False), bone_world(man, "wrist.L", False)
+    up = cuff.location.copy()
+    cuff.location = up + (wr - el) * 0.35  # starts lower on the forearm and is worked up to the elbow
+    cuff.keyframe_insert("location", frame=1)
+    cuff.location = up
+    cuff.keyframe_insert("location", frame=170)
+    key(man, 1)
+    for f, a in ((40, 0.1), (80, -0.1), (120, 0.1), (160, -0.1)):  # his right hand works at the cuff
+        turn(man, "lowerarm01.R", (0, 0, 1), a)
+        key(man, f)
+    ease_keys(man)
+    ease_keys(cuff)
+    idle(man, 51)
+    f1, _, _ = friend((-0.75, 0.15, 0), PI - 0.6, "arms_folded")
+    f2, _, _ = friend2((0.8, 0.3, 0), PI + 0.7, "pockets")
+    for r_, sd, a in ((f1, 52, 0.25), (f2, 53, -0.3)):  # glances at each other, uneasy
+        key(r_, 1)
+        turn(r_, "neck01", (0, 0, 1), a)
+        key(r_, 90)
+        turn(r_, "neck01", (0, 0, 1), -a)
+        key(r_, 170)
+        ease_keys(r_)
+        idle(r_, sd)
+    p0, l0 = (0.25, 2.1, 1.5), (0, 0.1, 1.0)
+    p1, l1 = (0.15, 1.7, 1.42), (0, 0.05, 0.98)
+    cam = camera(p0, l0, 35)
+    move(cam, (p0, l0), (p1, l1))
+
+
+def shot_writing():
+    """08: Carrión alone at a desk by lamplight, writing in his notebook."""
+    small_room_evening()
+    chair((0, -0.05, 0), PI)
+    man, mbm, mobjs = carrion((0, 0.0, 0), PI, "write")
+    sit_at(man, 0.5)
+    flat(man, "L")
+    g = grip(man, "R")
+    wl = bone_world(man, "wrist.L", tail=False)
+    page_z = 0.77
+    nb_c = (wl + g) / 2
+    notebook((nb_c.x, nb_c.y, page_z), PI)
+    pen = rod("pen", g + Vector((0.01, -0.025, 0.08)), Vector((g.x, g.y + 0.008, page_z + 0.012)), 0.0035, plain("penholder", (0.08, 0.05, 0.03), 0.4), verts=8)
+    stick(pen, man, "wrist.R")
+    key(man, 1)
+    for f in range(1, CLIP + 1, 40):  # along the line, then back for the next
+        turn(man, "lowerarm01.R", (0, 0, 1), -0.08)
+        key(man, f + 34)
+        turn(man, "lowerarm01.R", (0, 0, 1), 0.08)
+        key(man, f + 39)
+    ease_keys(man)
+    wave(man, "wrist.R", 0, 0.07, 7, 0.8)
+    wave(man, "wrist.R", 2, 0.04, 11, 0.2)
+    idle(man, 61)
+    p0, l0 = (-0.9, 1.3, 1.35), (0, 0.25, 0.95)
+    p1, l1 = (-0.75, 1.1, 1.3), (0, 0.25, 0.93)
+    cam = camera(p0, l0, 40)
+    move(cam, (p0, l0), (p1, l1))
+
+
+def shot_fever():
+    """09: Carrión in bed shivering under the blanket, sweat on his skin, which turns faintly yellow over the shot."""
+    man, mbm, _, bed_y, Lx = sickbed(blanket_to=-0.02)
+    jaundice(mbm, 1, CLIP)
+    key(man, 1)
+    idle(man, 71)
+    shiver(man)
+    head = bone_world(man, "head")
+    p0, p1 = head + Vector((0.45, -0.95, 0.5)), head + Vector((0.3, -0.62, 0.36))
+    cam = camera(tuple(p0), tuple(head), 50, dof=(head - p0).length, fstop=2.8)
+    move(cam, (tuple(p0), tuple(head)), (tuple(p1), tuple(head)))
+    dof_push(cam, head, p0, p1)
+
+
+def shot_caught():
+    """11: slow push on the notebook open on the bedside table, the lamp flickering; his hand resting weakly
+    on the bed behind, out of focus."""
+    man, mbm, _, bed_y, Lx = sickbed()
+    pale(mbm)
+    notebook((Lx + 0.5, bed_y + 0.58, 0.705), 0.3)
+    key(man, 1)
+    idle(man, 81)
+    c = Vector((Lx + 0.5, bed_y + 0.58, 0.71))
+    p0, p1 = c + Vector((-0.15, -0.62, 0.42)), c + Vector((-0.1, -0.42, 0.3))
+    cam = camera(tuple(p0), tuple(c), 50, dof=(c - p0).length, fstop=1.8)
+    move(cam, (tuple(p0), tuple(c)), (tuple(p1), tuple(c)))
+    dof_push(cam, c, p0, p1)
+
+
+def transfusion_kit(loc):
+    """1880s transfusion apparatus on a tray: a glass cylinder, rubber tubing, a needle. All empty."""
+    loc = Vector(loc)
+    tray(loc, with_lancet=False)
+    glass = plain("tglass", (0.95, 0.97, 1.0), 0.03, transmission=1.0)
+    cyl("cylinder", loc + Vector((-0.07, 0.0, 0.1)), 0.03, 0.17, glass, verts=32)
+    brass = plain("brass", (0.75, 0.52, 0.22), 0.3, metal=1.0)
+    cyl("cap", loc + Vector((-0.07, 0.0, 0.19)), 0.033, 0.015, brass, verts=24)
+    rubber = plain("rubber", (0.45, 0.25, 0.12), 0.5)
+    prev = loc + Vector((-0.07, 0.0, 0.02))
+    for k in range(1, 9):
+        t = k / 8
+        q = loc + Vector((-0.07 + 0.18 * t, 0.06 * math.sin(t * PI * 1.5), 0.022))
+        rod("tube", prev, q, 0.004, rubber, verts=6)
+        prev = q
+    rod("needle", prev, prev + Vector((0.04, 0.0, 0.0)), 0.0008, plain("steel", (0.85, 0.86, 0.88), 0.12, metal=1.0), verts=6)
+
+
+def shot_transfusion():
+    """12: doctors around the bed conferring; on a stand, the glass transfusion apparatus. No blood."""
+    man, mbm, _, bed_y, Lx = sickbed(night=False)
+    pale(mbm)
+    key(man, 1)
+    idle(man, 91)
+    stand_c = (Lx + 1.6, bed_y - 0.65)
+    table(stand_c, (0.5, 0.4), 0.85)
+    transfusion_kit((stand_c[0], stand_c[1], 0.85))
+    docs = [elder((Lx + 2.4, bed_y - 0.55, 0), PI / 2 + 0.6, "talk", 61), elder((Lx + 2.55, bed_y + 0.2, 0), PI / 2 + 1.4, "arms_folded", 73),
+            elder((Lx + 2.1, bed_y + 0.8, 0), PI - 0.3, "stand", 77, suit=(0.15, 0.15, 0.16))]
+    for k, (r_, _, _) in enumerate(docs):
+        a = [0.3, -0.25, 0.2][k]
+        key(r_, 1)
+        turn(r_, "neck01", (0, 0, 1), a)
+        key(r_, 60 + 15 * k)
+        turn(r_, "neck01", (0, 0, 1), -a)
+        key(r_, 140)
+        ease_keys(r_)
+        idle(r_, 92 + k)
+    l0, l1 = (Lx + 1.85, bed_y - 0.2, 0.95), (Lx + 1.9, bed_y - 0.15, 0.97)
+    p0, p1 = (stand_c[0] + 0.15, stand_c[1] - 1.0, 1.35), (stand_c[0] + 0.3, stand_c[1] - 0.85, 1.32)
+    cam = camera(p0, l0, 30)
+    move(cam, (p0, l0), (p1, l1))
+
+
+def shot_empty_bed():
+    """13: the same bed, made up and empty, morning light through the window. Still, slow push."""
+    bed_y = -1.0 + 2.6
+    beds, (Lx, Rx, H, mid, span) = ward()
+    sun = bpy.data.objects["sun"]
+    sun.data.color, sun.data.energy = (1.0, 0.93, 0.82), 7.0
+    sun.rotation_euler = Vector((0.75, 0.35, -0.56)).normalized().to_track_quat("-Z", "Y").to_euler()
+    next(n for n in scene.world.node_tree.nodes if n.type == "BACKGROUND").inputs[0].default_value = (0.85, 0.9, 1.0, 1)
+    dust(Lx, Rx, H, mid, span, density=0.01)
+    look = (Lx + 1.05, bed_y, 0.6)
+    p0, p1 = (Lx + 2.6, bed_y - 2.4, 1.4), (Lx + 2.25, bed_y - 1.75, 1.3)
+    cam = camera(p0, look, 40)
+    move(cam, (p0, look), (p1, look))
+
+
+def shot_evidence():
+    """14: the notebook, closed, on a desk beside the two case books from shot 05; the camera arcs slowly."""
+    doctors_desk()
+    closed_book((0.0, 0.18, 0.79), 0.15)
+    c = Vector((0, 0.35, 0.78))
+    cam = camera((0, -1, 1.3), tuple(c), 40)
+    for f, a in ((1, -1.95), (CLIP, -1.35)):
+        aim_at(cam, c + Vector((0.95 * math.cos(a), 0.95 * math.sin(a), 0.55)), c)
+        cam.keyframe_insert("location", frame=f)
+        cam.keyframe_insert("rotation_euler", frame=f)
+    for fc in fcurves(cam):
+        n = fc.modifiers.new("NOISE")
+        n.scale, n.strength = 90.0, 0.004 if fc.data_path == "location" else 0.0008
+
+
+def shot_clerk():
+    """15a: a courthouse office, 1885: a clerk stamps a document; papers stacked on the desk."""
+    room(5, 5, 3.8, window=(-0.9, 2.0, 1.2, 2.2))
+    world((1.0, 0.85, 0.65), 1.4)
+    table((0, 0.45), (1.6, 0.8), 0.76)
+    paper = plain("paper", (0.9, 0.87, 0.78), 0.8)
+    r = random.Random(3)
+    for k in range(3):
+        for j in range(r.randint(6, 14)):
+            box("paper", (0.45 + 0.02 * k, 0.4 + 0.03 * k, 0.765 + 0.004 * j), (0.21, 0.29, 0.003), paper, rot=(0, 0, r.uniform(-0.08, 0.08)))
+    box("document", (-0.05, 0.32, 0.763), (0.21, 0.29, 0.002), paper, rot=(0, 0, 0.1))
+    bookshelf((1.6, 2.2, 0), 0.0, seed=12)
+    chair((0, 1.05, 0), 0.0)
+    clerk, _, _ = elder((0, 1.0, 0), 0.0, "stamp", 101, suit=(0.12, 0.11, 0.1))
+    sit_at(clerk, 0.5)
+    w = hand(clerk, "R")
+    stampo = cyl("stamp", w + Vector((0, 0, -0.06)), 0.025, 0.07, plain("stampwood", (0.3, 0.18, 0.08), 0.5), verts=16)
+    stick(stampo, clerk, "wrist.R")
+    key(clerk, 1)
+    for f0 in (30, 95):  # lift, then down onto the page, twice
+        key(clerk, f0)
+        turn(clerk, "upperarm01.R", (1, 0, 0), -0.25)
+        key(clerk, f0 + 22)
+        turn(clerk, "upperarm01.R", (1, 0, 0), 0.25)
+        key(clerk, f0 + 34)
+    ease_keys(clerk)
+    idle(clerk, 102)
+    area("window", (-0.9, 3.2, 2.2), (0, 0.5, 0.9), 1.5, 260, (1.0, 0.85, 0.65))
+    area("fill", (1.5, -1.5, 2.0), (0, 0.5, 1.0), 2.0, 80, (1.0, 0.9, 0.8))
+    p0, l0 = (0.6, -0.9, 1.45), (0.0, 0.45, 0.85)
+    p1, l1 = (0.45, -0.55, 1.35), (0.0, 0.45, 0.82)
+    cam = camera(p0, l0, 40)
+    move(cam, (p0, l0), (p1, l1))
+
+
+def shot_crowd():
+    """15b: a Lima street, 1885: people in period clothes reading newspapers; some shake their heads."""
+    world(None, 1.0, sky=(30, 220))
+    sun = bpy.data.lights.new("sun", "SUN")
+    sun.energy, sun.color, sun.angle = 4.5, (1.0, 0.88, 0.7), math.radians(0.8)
+    so = link(bpy.data.objects.new("sun", sun))
+    so.rotation_euler = Vector((0.4, 0.55, -0.73)).normalized().to_track_quat("-Z", "Y").to_euler()
+    box("street", (0, 0, -0.05), (40, 40, 0.1), scanned("street", "dry_ground_01", 2.0, tint=(0.9, 0.8, 0.68)))
+    walls = [(0.92, 0.82, 0.66), (0.82, 0.68, 0.58), (0.88, 0.88, 0.82)]
+    for k, x in enumerate((-6, -1, 4)):
+        box("facade", (x, 4.5, 4), (5, 0.4, 8), scanned("facade", "white_stucco", 1.5, tint=walls[k], bump=0.2))
+        for wx in (-1.3, 1.3):
+            for z in (2.0, 5.4):
+                box("shutter", (x + wx, 4.28, z), (1.0, 0.06, 1.8), plain("shutter", (0.15, 0.25, 0.2), 0.6))
+        box("balcony", (x, 3.9, 4.2), (3.6, 0.9, 0.12), plain("balcony", (0.25, 0.16, 0.08), 0.6))
+    box("pavement", (0, 3.5, 0.06), (20, 1.6, 0.12), plain("pavement", (0.55, 0.5, 0.44), 0.85))
+    people = [((-1.8, 1.1), 0.5, "m"), ((-0.9, 2.3), -0.4, "m"), ((0.2, 0.9), 0.9, "f"), ((1.0, 2.0), -0.2, "m"), ((1.7, 1.3), -0.9, "m"),
+              ((-2.6, 2.7), 0.3, "f"), ((2.6, 2.6), -0.5, "m")]
+    for k, ((x, y), yaw, sex) in enumerate(people):
+        cl = "female_elegantsuit01" if sex == "f" else ["male_elegantsuit01", "male_worksuit01"][k % 2]
+        hat = ("fedora01",) if sex == "m" and k % 2 == 0 else ()
+        reading = k % 3 != 2
+        rig, _, objs = person((x, y, 0), yaw, sex=sex, age=["young", "middle", "old"][k % 3], pose_name="newspaper" if reading else "talk",
+                              clothes=(cl, *hat), shoes="shoes05" if sex == "f" else "shoes02", hair="bob02" if sex == "f" else "short0%d" % (1 + k % 4),
+                              tint={cl: [(0.1, 0.09, 0.08), (0.3, 0.24, 0.18), (0.18, 0.16, 0.2)][k % 3], "fedora01": (0.08, 0.07, 0.06)}, seed=400 + k)
+        if reading:
+            newspaper(rig)
+        if k in (1, 4):
+            shake_head(rig, 30 + 10 * k, 100 + 10 * k, amp=0.14, period=16)
+        else:
+            key(rig, 1)
+        ease_keys(rig)
+        idle(rig, 410 + k)
+    scene.view_settings.exposure = -0.8
+    p0, l0 = (2.6, -3.2, 1.55), (-0.3, 2.1, 1.3)
+    p1, l1 = (2.1, -2.5, 1.5), (-0.4, 2.1, 1.3)
+    cam = camera(p0, l0, 40)
+    move(cam, (p0, l0), (p1, l1))
+
+
+def shot_today():
+    """16: a bright present-day hospital corridor in Peru: a small Peruvian flag, a lit candle, a framed portrait
+    that is only a silhouette. Slow dolly."""
+    world((0.9, 0.95, 1.0), 0.6)
+    white = plain("modernwall", (0.9, 0.92, 0.93), 0.6)
+    box("floor", (0, 6, -0.05), (3, 20, 0.1), plain("vinyl", (0.72, 0.76, 0.78), 0.18))
+    box("ceiling", (0, 6, 3.0), (3, 20, 0.1), white)
+    for sx in (-1, 1):
+        box("wall", (sx * 1.5, 6, 1.5), (0.1, 20, 3), white)
+        box("rail", (sx * 1.44, 6, 0.9), (0.04, 20, 0.08), plain("handrail", (0.2, 0.45, 0.55), 0.3))
+    for y in range(0, 16, 3):
+        box("panel", (0, y, 2.94), (0.6, 1.2, 0.02), plain("ceilinglight", (1, 1, 1), 0.3, emit=6.0))
+        area("ceilinglamp", (0, y, 2.9), (0, y, 0), 0.8, 60, (1.0, 0.98, 0.95))
+    box("console", (-1.25, 2.0, 0.42), (0.4, 0.9, 0.84), plain("console", (0.6, 0.45, 0.3), 0.4))
+    portrait_silhouette((-1.43, 2.0, 1.55), PI / 2)
+    peru_flag((-1.2, 1.75, 0.84), yaw=PI / 2)
+    candle((-1.22, 2.25, 0.84))
+    for y in (4.5, 8.0, 11.5):
+        box("door", (1.44, y, 1.05), (0.04, 1.0, 2.1), plain("door", (0.35, 0.55, 0.65), 0.4))
+    scene.view_settings.exposure = -1.6
+    look0, look1 = (-1.35, 2.0, 1.2), (-1.35, 2.02, 1.22)
+    p0, p1 = (-0.15, 0.55, 1.45), (-0.45, 1.05, 1.4)
+    cam = camera(p0, look0, 35)
+    move(cam, (p0, look0), (p1, look1))
+
+
+def shot_lancet():
+    """17: the lancet on its tray under lamp light; a very slow push-in."""
+    small_room_evening()
+    tray((0, 0.5, 0.76))
+    c = Vector((-0.04, 0.48, 0.79))
+    p0, p1 = c + Vector((0.3, -0.48, 0.28)), c + Vector((0.22, -0.36, 0.21))
+    cam = camera(tuple(p0), tuple(c), 70, dof=(c - p0).length, fstop=2.2)
+    move(cam, (tuple(p0), tuple(c)), (tuple(p1), tuple(c)))
+    dof_push(cam, c, p0, p1)
+
+
+SHOTS = {  # name: (builder, frames at 30 fps)
+    "01-plea": (shot_plea, 300), "03-railway": (shot_railway, 180), "04-warts": (shot_warts, 150), "05-suspicion": (shot_suspicion, 135),
+    "06-prep": (shot_prep, 210), "08-writing": (shot_writing, 105), "09-fever": (shot_fever, 195), "11-caught": (shot_caught, 135),
+    "12-transfusion": (shot_transfusion, 180), "13-empty-bed": (shot_empty_bed, 120), "14-evidence": (shot_evidence, 210),
+    "15a-clerk": (shot_clerk, 135), "15b-crowd": (shot_crowd, 135), "16-today": (shot_today, 255), "17-lancet": (shot_lancet, 120),
+}
 
 
 setup_render()
-{"1": scene_1, "2": scene_2, "3": scene_3}[args.scene]()
+{"1": scene_1, "2": scene_2, "3": scene_3, **{k: v[0] for k, v in SHOTS.items()}}[args.scene]()
+assert args.scene not in SHOTS or SHOTS[args.scene][1] == CLIP
 if args.overview:
     o = args.overview
     for c in [c for c in bpy.data.objects if c.type == "CAMERA"]:
@@ -1067,7 +2060,7 @@ if args.overview:
 scene.cycles.seed = 7  # one noise pattern for every frame: no boiling grain in the clips
 out = Path(args.out).resolve()
 out.parent.mkdir(parents=True, exist_ok=True)
-scene.frame_set(CLIP)
+scene.frame_set(args.still_frame or CLIP)
 scene.render.filepath = str(out)
 bpy.ops.render.render(write_still=True)
 print("WROTE", out)
