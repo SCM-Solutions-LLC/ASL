@@ -90,6 +90,7 @@ Every clip runs at real speed. Distances and sizes are changed for the frame whe
 | 16. New York about 1880 | The Western Union building described above, low blocks around it, noon on the clock | Ornament simplified, telegraph wires fewer, no signs |
 | 10_v2. The survivors | Same view as clip 10; loose shirts worn outside wide trousers, wet and torn, are general seamen's dress of the time | The clothes are generic; no source describes what these six men wore |
 | 15_v2. Setting the clock | The chronometer of clip 11 at one o'clock, with the 1833 ball falling behind it | The hill is lower and much closer to the river than in life, and the trees below the house are left out |
+| 18b. The 1907 ball close to | A hundred round bulbs on an iron and wood ball five feet across, as sourced for still j | How the bulbs were spaced and the pattern of the iron ribs are guesses; the city beyond is generic |
 | 20. Today's ball from the crowd | Same ball as still a, on a pole above a building with plain light panels | The ball hangs far lower and closer than in life; no real sign or logo is shown |
 
 ## 5. Rebuild

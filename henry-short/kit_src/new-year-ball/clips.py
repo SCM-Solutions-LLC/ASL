@@ -1043,11 +1043,9 @@ def c17a():
     return D
 
 
-def c17b():
-    """The roof beside the bare pole, the lit city beyond."""
-    D = 3.7
-    longacre()
-    stone, R0 = times_tower(70000), TH + 1.2
+def roof_and_city(pole_light=70000):
+    """The tower's roof with its parapet, and Manhattan running south. Returns the height of the roof deck."""
+    stone, R0 = times_tower(pole_light), TH + 1.2
     box("roofdeck", (0, 33, R0 + 0.05), (16, 17.6, 0.15), scanned("gravel", "asphalt_02", 3, tint=(0.9, 0.85, 0.8)))
     for y, w in ((24.2, 12.6), (41.8, 17.4)):
         box("parap", (0, y, R0 + 1.35), (w, 0.45, 0.25), stone, bevel=0.03)
@@ -1059,6 +1057,14 @@ def c17b():
         x, y = r.uniform(-900, 900), r.uniform(70, 1900)
         h = r.choice((14, 16, 18, 20, 24, 30, 48)) * r.uniform(0.9, 1.15)
         box("far", (round(x / 34) * 34, round(y / 30) * 30, h / 2), (27, 24, h), ms[i % 8])
+    return R0
+
+
+def c17b():
+    """The roof beside the bare pole, the lit city beyond."""
+    D = 3.7
+    longacre()
+    R0 = roof_and_city()
     C = people.cast("m07b", "m07e")
     for i, (n, x, y, yaw) in enumerate((("m07b", -2.4, 30.4, PI - 0.7), ("m07e", 2.6, 31.2, PI + 0.8))):
         sway(inst(C[n], (x, y, R0 + 0.12), yaw), 0.8, i * 7)
@@ -1067,6 +1073,51 @@ def c17b():
     area("roofl", (-5, 25, TH + 9), (0, 33, TH), 3, 700, (1, 0.72, 0.44))
     camera((0, 0, 0), (0, 1, 0), 33)
     dolly((9.5, 6, TH + 9.5), (-0.6, 40, TH + 6.0), (7.5, 8.5, TH + 8.2), (-0.4, 40, TH + 7.0), D)
+    return D
+
+
+def c18b():
+    """The 1907 ball close to: a hundred round glass bulbs on iron and wood, coming down its pole."""
+    D = 3.0
+    longacre()
+    roof_and_city(1500)
+    e, rb = link(O.new("ballclose", None)), 0.76
+    iron = plain("ironc", (0.075, 0.068, 0.06), 0.45, metal=0.8)
+    wood, brass = scanned("staves", "weathered_planks", 0.6, tint=(0.62, 0.44, 0.28)), plain("sock", (0.5, 0.33, 0.12), 0.35, metal=0.9)
+    P = [ball("shell", (0, 0, 0), rb * 0.92, wood, seg=64)]
+    P += [ring("rib", (0, 0, 0), rb, 0.015, iron, rot=(PI / 2, 0, i * PI / 10)) for i in range(10)]
+    for i in range(1, 8):
+        z = -rb + 2 * rb * i / 8
+        P.append(ring("hoop", (0, 0, z), (rb * rb - z * z) ** 0.5, 0.012, iron))
+    for o in P[1:]:
+        o.modifiers.new("round", "SUBSURF").render_levels = 2
+    bulb = glow("bulbc", (1.0, 0.62, 0.26), 9.0)  # a hot heart in clear glass that is amber at the edge
+    nt = bulb.node_tree
+    b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    lw, rp = nt.nodes.new("ShaderNodeLayerWeight"), nt.nodes.new("ShaderNodeValToRGB")
+    lw.inputs["Blend"].default_value = 0.5
+    el = rp.color_ramp.elements
+    el[0].position, el[0].color = 0.06, (1.0, 0.74, 0.38, 1)
+    el[1].position, el[1].color = 0.50, (0.10, 0.028, 0.004, 1)
+    nt.links.new(lw.outputs["Facing"], rp.inputs[0])
+    nt.links.new(rp.outputs[0], b.inputs["Emission Color"])
+    b.inputs["Roughness"].default_value = 0.05
+    ga = PI * (3 - 5 ** 0.5)
+    for i in range(100):
+        z = 1 - 2 * (i + 0.5) / 100
+        n = Vector(((1 - z * z) ** 0.5 * math.cos(ga * i), (1 - z * z) ** 0.5 * math.sin(ga * i), z))
+        s = cyl("socket", n * (rb + 0.025), 0.021, 0.055, brass, verts=16)
+        s.rotation_euler = n.to_track_quat("Z", "Y").to_euler()
+        P += [s, ball("bulb", n * (rb + 0.088), 0.042, bulb, seg=24)]
+    for a in (0.5, 2.6, 4.7):
+        P.append(lines("tackle", [[(math.cos(a) * 0.45, math.sin(a) * 0.45, 0.60), (math.cos(a) * 0.17, math.sin(a) * 0.17, 9)]], 0.012, plain("hemp", (0.35, 0.27, 0.16), 0.9)))
+    P.append(point("bulblight", (-1.5, -2.6, 0.5), 210, (1, 0.66, 0.34), 0.9))  # what the bulbs throw back on the frame
+    for o in P:
+        o.parent = e
+    area("roofl", (-5, 25, TH + 9), (0, 33, TH), 3, 500, (1, 0.72, 0.44))
+    ANIM.append(lambda t: setattr(e, "location", (0, 33, 116.75 - 0.36 * t)))
+    camera((0, 0, 0), (0, 1, 0), 50)
+    dolly((-1.8, 28.7, 115.2), (0.1, 33, 116.0), (-1.7, 28.85, 115.2), (0.1, 33, 115.75), D)
     return D
 
 
