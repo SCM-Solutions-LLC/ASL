@@ -1,0 +1,1028 @@
+"""The animated clips, one function each, built on the still scenes.
+  blender -b --factory-startup --python clips.py -- --scene c03 --clip --out FRAMES_DIR --samples 32   (resumes)
+  add --every 6 --pct 40 for a preview, or --at 2.0 with --out FILE.jpg for one moment. Then encode.py."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from scenes import *  # noqa: E402,F403
+import kit  # noqa: E402
+import people  # noqa: E402
+import ship  # noqa: E402
+
+O = bpy.data.objects
+_make = ship.make_ship
+
+
+def living_ships(**extra):
+    """Every ship built after this call has a streaming ensign and working canvas."""
+    n = [0]
+
+    def f(*a, **k):
+        r = _make(*a, alive=True, **{**k, **extra})
+        ship.breathe(r[0] if isinstance(r, tuple) else r, phase=n[0] * 1.9)
+        n[0] += 1
+        return r
+    ship.make_ship = f
+
+
+def idle_all(k=3, rate=0.35):
+    """Give the baked figures already placed small, unsynchronised movement."""
+    users = {}
+    for o in scene.objects:
+        if o.type == "MESH" and o.data.shape_keys and "idle" in o.data.shape_keys.key_blocks:
+            users.setdefault(o.data, []).append(o)
+    for i, (me, obs) in enumerate(users.items()):
+        copies = [me] + [me.copy() for _ in range(min(k, len(obs)) - 1)]
+        for j, c in enumerate(copies):
+            kb = c.shape_keys.key_blocks["idle"]
+            ANIM.append(lambda t, kb=kb, s=100 * i + j: setattr(kb, "value", 0.5 + 0.5 * max(-1, min(1, wob(t, s, rate)))))
+        for q, o in enumerate(obs):
+            o.data = copies[q % len(copies)]
+
+
+def move(o, f):
+    """Offset object o from where it was built by f(t)."""
+    p0 = o.location.copy()
+    ANIM.append(lambda t: setattr(o, "location", p0 + Vector(f(t))))
+
+
+def group(names, name="group"):
+    e = link(O.new(name, None))
+    for o in list(scene.objects):
+        if o.name.split(".")[0] in names:
+            o.parent = e
+    return e
+
+
+def drop(*names):
+    for o in list(O):
+        if o.name.split(".")[0] in names:
+            O.remove(o)
+
+
+def rain(bounds, n=5000, vel=(3.4, 0.8, -9.5)):
+    return falling("rain", n, bounds, vel, 0.0035, [plain("rain", (0.55, 0.6, 0.63), 0.2, alpha=0.26)], wobble=0.0, streak=[v * 0.085 for v in vel])
+
+
+def gulls(n, center, spread, seed=2):
+    r = random.Random(seed)
+    m = plain("gull", (0.55, 0.55, 0.54), 0.8)
+    for i in range(n):
+        o = mesh("gull", [(0, 0.22, 0), (0, -0.2, 0), (0.6, 0.05, 0), (1.15, -0.12, 0), (-0.6, 0.05, 0), (-1.15, -0.12, 0)], [(0, 1, 2), (2, 1, 3), (1, 0, 4), (1, 4, 5)], m, smooth=False)
+        c = Vector([a + r.uniform(-s, s) for a, s in zip(center, spread)])
+        R_, w, ph = r.uniform(8, 18), r.choice((-1, 1)) * r.uniform(0.25, 0.45), r.uniform(0, 6)
+        k = o.shape_key_add(name="Basis")
+        up = o.shape_key_add(name="up")
+        up.slider_min = -1
+        for j, z in ((2, 0.22), (4, 0.22), (3, 0.62), (5, 0.62)):
+            up.data[j].co.z = z
+
+        def f(t, o=o, c=c, R_=R_, w=w, ph=ph, up=up):
+            a = ph + w * t
+            o.location = c + Vector((math.cos(a) * R_, math.sin(a) * R_, 0.8 * math.sin(a * 2)))
+            o.rotation_euler = (0, -0.35 * (1 if w > 0 else -1), a + (0 if w > 0 else PI))
+            up.value = 0.35 + 0.55 * math.sin(t * 13 + ph) * max(0.0, math.sin(t * 1.1 + ph))
+        ANIM.append(f)
+
+
+# ---------------------------------------------------------------- 01-02
+def c01():
+    D = 4.9
+    scene_a()
+    drop("confetti")
+    g = group({"crystals", "core", "capT", "capB"})
+    move(g, lambda t: (0, 0, 2.1 - 0.70 * t))
+    # the crystals' colours travel over the ball
+    nt, b = nodes_of(bpy.data.materials["crystal"])
+    at = next(n for n in nt.nodes if n.type == "ATTRIBUTE")
+    co, nz, mr, hs = [nt.nodes.new("ShaderNode" + k) for k in ("TexCoord", "TexNoise", "MapRange", "HueSaturation")]
+    nz.noise_dimensions = "4D"
+    nz.inputs["Scale"].default_value, nz.inputs["Detail"].default_value = 0.8, 1
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = 0.35, 0.65
+    mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 0.35, 1.9
+    nt.links.new(co.outputs["Object"], nz.inputs["Vector"])
+    nt.links.new(nz.outputs["Fac"], mr.inputs[0])
+    nt.links.new(at.outputs["Color"], hs.inputs["Color"])
+    nt.links.new(mr.outputs[0], hs.inputs["Value"])
+    nt.links.new(hs.outputs[0], b.inputs["Emission Color"])
+    ANIM.append(lambda t: (setattr(nz.inputs["W"], "default_value", 0.45 * t), setattr(hs.inputs["Hue"], "default_value", 0.5 + 0.035 * math.sin(t * 0.9))))
+    cm = [glow(f"cf{i}", c, 0.5) for i, c in enumerate(((1, 0.85, 0.5), (0.9, 0.9, 1), (0.25, 0.5, 1), (1, 0.3, 0.35)))]
+    falling("confetti", 1300, ((-8, 8), (-9, 18), (-10, 10)), (0.25, 0.1, -1.0), 0.045, cm, wobble=1.0, keep=lambda p: (p[:, 0] ** 2 + p[:, 1] ** 2 > 6.2).astype(float))
+    dolly((0.6, -15.6, 3.6), (0.1, 0, 0.6), (0.2, -13.0, 2.7), (0.1, 0, -1.0), D)
+    return D
+
+
+def storm_sky(strength=0.34, rot=150):
+    hdri("wasteland_clouds_puresky", strength, rot, tint=(0.62, 0.74, 0.86), sat=0.45)
+
+
+def c02():
+    D = 2.9
+    storm_sky(0.16, 60)
+    sea(170, 23, 7.5, 21, 7, foam=0.26, col=(0.006, 0.018, 0.022), chop=1.35, dirn=1.2, seed=9, rough=0.12, foam_col=(0.50, 0.55, 0.56))
+    water_moves((0.6, -2.2), 1.0)
+    rain(((-26, 26), (-28, 20), (-4, 34)), 5200)
+    haze((0, 300, 60), (2400, 900, 150), 0.0028, (0.50, 0.57, 0.62))
+    area("break_light", (-90, 420, 190), (0, 0, 10), 90, 6e5, (0.85, 0.92, 1.0))
+    camera((0, -34, 8.5), (0, 60, 5), 32)
+    dolly((0, -34, 9.0), (0, 60, 4.5), (1.2, -29, 7.6), (3, 60, 4.0), D, shake=0.10)
+    return D
+
+
+# ---------------------------------------------------------------- 03-04
+def c03():
+    D = 4.5
+    living_ships()
+    scene_b()
+    idle_all()
+    s = O["ship"]
+    rock(s, 1.6, 0.7, 0.25, 7.5)
+    water_moves((0, -4.6), 1.0)
+    foam_moves((0, -4.6))
+    a = math.atan2(74, 57)
+    orbit((0, 0), a - 0.10, a + 0.13, 93.4, 26.5, (0.0, 14.5, 21.0), D)
+    return D
+
+
+def c04():
+    D = 3.7
+    living_ships()
+    hdri("kloofendal_48d_partly_cloudy_puresky", 0.75, 200, tint=(1.0, 0.95, 0.88))
+    sun(28, 215, 4.4, (1, 0.83, 0.62), 0.8)
+    s = ship.make_ship("full", brace=0.42)
+    s.name = "ship"
+    names = ["sol1", "lady1", "boy", "gent", "sol2", "lady2", "girl", "sea1", "sea2", "sea3"]
+    C = people.cast(*names)
+    dz = ship.deck_z
+    put = [("lady2", 1.95, -5.3, 1.9), ("girl", 1.75, -4.6, 2.2), ("sol1", 0.75, -4.5, -1.4), ("sol2", -1.0, -3.3, -0.9), ("gent", 3.5, -3.8, 1.2), ("lady2", -0.1, -2.9, 1.2), ("boy", 0.25, -3.6, 0.6),
+           ("sol1", -3.4, -4.4, 1.7), ("sol2", -4.0, -5.3, 2.4), ("sea1", -5.0, -9.0, -1.57), ("sea2", 4.6, -8.3, 1.4), ("sea3", 4.0, 0.6, 0.6), ("lady1", -2.6, 0.8, 0.2), ("sol1", 2.4, 1.5, -0.4), ("boy", 3.0, 0.4, 0.8), ("sea1", 5.2, 3.4, 1.57), ("sea2", -4.8, 2.6, -1.4), ("gent", -3.4, 3.8, 0.4), ("sol2", 1.0, 5.4, 0.2)]
+    for i, (n, x, y, yaw) in enumerate(put):
+        o = inst(C[n], (x, y, dz(y) + 0.03), yaw)
+        o.parent = s
+        sway(o, 0.7, i * 7)
+    idle_all(3, 0.45)
+    wd = scanned("cask", "weathered_planks", 1.2, tint=(0.55, 0.40, 0.28))
+    hemp = plain("hemp", (0.30, 0.22, 0.12), 0.9)
+    for x, y, a in ((-3.7, -8.6, 0), (-4.4, -8.2, 1), (4.7, -5.6, 2)):
+        b = barrel((x, y, dz(y) + 0.5), a, wd)
+        b.rotation_euler = (0, PI / 2, a)
+        b.parent = s
+    for x, y in ((2.9, -8.4), (-5.2, -6.2), (5.3, -2.0)):
+        for k in range(5):
+            r = ring("coil", (x, y, dz(y) + 0.06 + k * 0.045), 0.34 - 0.012 * k, 0.028, hemp)
+            r.parent = s
+    for x, y, q in ((3.3, -6.6, 0.55), (-2.7, -5.9, 0.6)):
+        c = box("chest", (x, y, dz(y) + q * 0.36), (0.95, 0.5, q * 0.7), wd, rot=(0, 0, 0.3 * x), bevel=0.02)
+        c.parent = s
+    sea(190, 18, 1.5, 9, 5, foam=0.05, col=(0.008, 0.045, 0.06))
+    water_moves((0, -4.6))
+    haze((0, -300, 60), (3000, 3000, 160), 0.00022, (0.85, 0.88, 0.95))
+    c = camera((0, 0, 0), (0, 1, 0), 44, dof=4.3, fstop=4.0)
+    c.parent = s
+    rock(s, 1.5, 0.6, 0.2, 7.5)
+    z = dz(-12)
+    dolly((-1.9, -8.9, z + 1.55), (0.85, -4, z + 1.35), (-1.45, -8.3, z + 1.55), (0.85, -4, z + 1.40), D)
+    return D
+
+
+# ---------------------------------------------------------------- 05, 11: the cabin
+def cabin_alive():
+    water_moves((0, -3.5), 1.0)
+    flicker(O["lamp"], O["flame"])
+    e = O.get("lamp")
+    p0 = e.location.copy()
+    ANIM.append(lambda t: setattr(e, "location", p0 + Vector((0.004 * wob(t, 8, 1.4), 0.004 * wob(t, 9, 1.4), 0.003 * wob(t, 10, 4)))))
+
+
+def c05a():
+    D = 4.1
+    scene_c()
+    cabin_alive()
+    scene.camera.data.dof.focus_distance = 1.0
+    dolly((0.30, -0.98, 1.66), (0.02, 0.0, 0.90), (0.20, -0.72, 1.56), (0.05, -0.04, 0.88), D, shake=0.003)
+    return D
+
+
+def c05b():
+    D = 4.1
+    scene_c()
+    cabin_alive()
+    c = scene.camera
+    c.data.lens = 62
+    ANIM.append(lambda t: setattr(c.data.dof, "focus_distance", (c.location - Vector((0.10, -0.10, 0.85))).length))
+    dolly((-0.16, -0.62, 1.44), (0.09, -0.09, 0.87), (0.10, -0.56, 1.50), (0.10, -0.09, 0.86), D, shake=0.002)
+    ANIM.append(ANIM.pop(-2))  # focus after the move
+    return D
+
+
+def c11():
+    D = 4.5
+    scene_g()
+    cabin_alive()
+    e, hs = O["chrono"], [o for o in O if o.name.split(".")[0] == "hand"]
+    h = hs[0]  # the seconds hand is made first; it turns about its own small dial, in half-second beats
+    s, w = 0.2, 0.2
+    r = w * 0.385 * 0.86 * 0.955
+    c = Vector((0, -r * 0.46, 0))
+    m0 = h.matrix_local.copy()
+    M = e.matrix_world.copy()
+
+    def f(t):
+        n = math.floor(t * 2)
+        k = n + min(1.0, (t * 2 - n) / 0.16)
+        a = -TAU / 60 * k / 2
+        h.matrix_local = m0 @ Matrix.Translation(c) @ Matrix.Rotation(a, 4, "Z") @ Matrix.Translation(-c)
+    ANIM.append(f)
+    cam = scene.camera
+    ANIM.append(lambda t: setattr(cam.data.dof, "focus_distance", (cam.location - Vector((0.0, -0.01, 0.905))).length))
+    dolly((0.10, -0.40, 1.30), (0.0, 0.015, 0.89), (0.055, -0.27, 1.20), (0.0, -0.012, 0.892), D, shake=0.0015)
+    ANIM.append(ANIM.pop(-2))
+    return D
+
+
+# ---------------------------------------------------------------- 06-09: convoy, storm, reef
+def fleet_rocks(roll=1.8, pitch=0.7, heave=0.25):
+    i = 0
+    for o in scene.objects:
+        if o.type == "MESH" and o.data.shape_keys and "fc" in o.data.shape_keys.key_blocks:
+            rock(o, roll, pitch, heave, 7 + (i * 1.7) % 2.2, i * 2.1)
+            i += 1
+
+
+def c06():
+    D = 4.7
+    living_ships()
+    scene_d()
+    fleet_rocks()
+    d = math.radians(-14)
+    v = (math.sin(d) * 4.4, -math.cos(d) * 4.4)
+    water_moves(v)
+    foam_moves(v)
+    dolly((70, -128, 124), (-16, 112, 0), (54, -100, 108), (-20, 122, 0), D)
+    return D
+
+
+def storm_sea(foam=0.30, seed=4, waves=7.5):
+    return sea(260, 20, waves, 21, 7, foam=foam, col=(0.010, 0.032, 0.036), chop=1.35, dirn=1.2, seed=seed, rough=0.12, foam_col=(0.55, 0.60, 0.60))
+
+
+def c07():
+    D = 4.5
+    storm_sky(0.32)
+    living_ships()
+    a = ship.make_ship("reefed", brace=-0.6, wind=1.2, seed=3, name="near")
+    b = ship.make_ship("reefed", brace=-0.6, wind=1.1, seed=8, name="far")
+    near = [(a, -6, 0, 0.35), (b, 62, 150, 0.15), (a, -88, 190, 0.05), (b, 10, 265, 0.2), (a, 130, 310, 0.1), (b, -60, 380, 0.12)]
+    for i, (o, x, y, yaw) in enumerate(near):
+        s = o if o.users_collection and i < 2 else inst(o, (0, 0, 0))
+        s.location, s.rotation_euler = (x, y, -1.2), (math.radians(-2), math.radians(11 + i % 3), yaw - 0.4)
+        rock(s, 5.5, 3.0, 1.2, 8.0 + i * 0.4, i * 1.7)
+        if i:  # the others draw away
+            p0, k = s.location.copy(), 3.0 + i * 0.6
+            ANIM.append(lambda t, s=s, p0=p0, k=k: setattr(s, "location", (p0.x + 0.5 * k * t, p0.y + k * t * 1.6, s.location.z)))
+    storm_sea(seed=11)
+    water_moves((0.8, -3.0), 1.0)
+    rain(((-46, 46), (-116, -60), (-4, 62)), 7000)
+    h = haze((0, 250, 60), (2400, 900, 160), 0.002, (0.58, 0.64, 0.68))
+    vs = next(n for n in h.data.materials[0].node_tree.nodes if n.type == "PRINCIPLED_VOLUME").inputs["Density"]
+    ANIM.append(lambda t: setattr(vs, "default_value", 0.0021 + 0.0085 * ease(t / 4.0)))
+    area("break_light", (-120, 420, 190), (0, 0, 10), 90, 8e5, (0.85, 0.92, 1.0))
+    camera((0, -120, 20), (0, 0, 18), 34)
+    dolly((-14, -122, 19), (6, 40, 17), (-8, -116, 17.5), (8, 40, 17), D, shake=0.25)
+    return D
+
+
+def c08():
+    D = 3.6
+    storm_sky(0.32)
+    living_ships()
+    s = ship.make_ship("reefed", brace=-0.7, wind=1.25, seed=3)
+    s.location, s.rotation_euler = (0, 0, -1.4), (math.radians(-3), math.radians(15), math.radians(118))
+    rock(s, 6.0, 3.5, 1.5, 6.5, 0.6, yaw=math.radians(-7.5))
+    storm_sea(seed=6, waves=8.5)
+    water_moves((3.4, -1.6), 1.0)
+    rain(((-46, 46), (-100, -48), (-4, 60)), 6500)
+    haze((0, 150, 60), (2400, 900, 150), 0.0026, (0.60, 0.66, 0.70))
+    area("break_light", (-120, 320, 170), (0, 0, 10), 90, 9e5, (0.85, 0.92, 1.0))
+    camera((0, -100, 12), (0, 0, 17), 38)
+    dolly((-20, -96, 10.5), (2, 0, 17), (-8, -93, 11.5), (-1, 0, 17), D, shake=0.3)
+    return D
+
+
+def c09():
+    D = 5.2
+    made = []
+
+    def f(*a, **k):
+        o, m = _make(*a, alive=True, split="fore", **k)
+        ship.breathe(o)
+        m.parent = o
+        made.append(m)
+        return o
+    ship.make_ship = f
+    scene_e()
+    drop("rain")
+    s, mast = next(o for o in O if o.name.startswith("ship") and o.data.shape_keys), made[0]
+    p = Vector((0, 16.2, 8.2))
+
+    def fall(t):  # the foremast goes over the side, slowly at first, then all at once
+        u = max(0.0, t - 0.9)
+        a = min(math.radians(86), 0.020 * u + 0.105 * u ** 2.35)
+        ax = Vector((-0.25, 1, 0)).normalized()
+        mast.matrix_local = Matrix.Translation(p) @ Matrix.Rotation(a, 4, ax) @ Matrix.Translation(-p)
+    ANIM.append(fall)
+    r0, l0 = s.rotation_euler.copy(), s.location.copy()
+
+    def pound(t):  # aground: heel grows, short hard lifts instead of a free roll
+        k = math.sin(TAU * t / 3.1)
+        s.rotation_euler = (r0.x + math.radians(-1.0 * ease(t / D) + 1.1 * k), r0.y + math.radians(9 * ease(t / D) + 1.6 * math.sin(TAU * t / 3.1 + 0.8)), r0.z)
+        s.location = l0 + Vector((0, 0, 0.45 * max(0, k) - 1.2 * ease(t / D)))
+    ANIM.append(pound)
+    w = scanned("flotsam", "weathered_planks", 1.6, tint=(0.30, 0.24, 0.19), rough=0.5)
+    r = random.Random(4)
+    for i in range(26):  # planks and spars washing out from her side
+        x, y = r.uniform(-30, 34), r.uniform(-26, -9)
+        o = box("wreckage", (x, y, 0.6), (r.uniform(0.25, 0.5), r.uniform(2, 6.5), 0.16), w, rot=(0, 0, r.uniform(0, PI)), bevel=0.02)
+        t0, z0 = r.uniform(0.4, 3.0), r.uniform(0, 6)
+
+        def g(t, o=o, x=x, y=y, t0=t0, z0=z0):
+            k = max(0.0, min(1.0, (t - t0) / 0.8))
+            o.location = (x + 0.5 * t, y - 0.7 * t, -2.4 + 3.2 * k + 0.7 * math.sin(t * 1.3 + z0))
+            o.rotation_euler = (0.22 * math.sin(t * 1.3 + z0), 0.18 * math.sin(t * 1.7 + z0), o.rotation_euler.z)
+        ANIM.append(g)
+    water_moves((0.8, 2.2), 1.0)
+    foam_moves((0.4, 1.8))
+    for o in scene.objects:  # spray bursts rise and fall
+        if o.name.split(".")[0] == "spray":
+            ph = r.uniform(0, 6)
+            ANIM.append(lambda t, o=o, ph=ph: setattr(o, "scale", (1, 1, 0.45 + 0.75 * max(0.0, math.sin(t * 1.9 + ph)) ** 0.7)))
+    rain(((-34, 34), (-112, -66), (-2, 48)), 5200)
+    dolly((18, -124, 13.5), (0, 0, 17.0), (12, -113, 13.0), (1, 0, 16.0), D, shake=0.22)
+    return D
+
+
+# ---------------------------------------------------------------- 10: dawn
+def c10():
+    D = 4.3
+    scene_f()
+    fig = [o for o in scene.objects if o.type == "MESH" and o.data.shape_keys and "idle" in o.data.shape_keys.key_blocks]
+    assert len(fig) == 6, len(fig)
+    for i, o in enumerate(fig):
+        if "sur4" not in o.name:
+            sway(o, 0.7, i * 5)
+    idle_all(3, 0.4)
+    water_moves((-0.5, 0), 1.0)
+    for i, o in enumerate([o for o in scene.objects if o.name.split(".")[0] == "swash"]):
+        move(o, lambda t, i=i: (1.5 * math.sin(t * 0.75 + i * 1.5), 0.3 * t, 0.05 * math.sin(t * 0.75 + i * 1.5)))
+    foam_moves((-0.25, 0.1))
+    dolly((-2.9, 10.2, 2.1), (2.0, 28, 1.9), (-2.0, 13.4, 1.95), (2.1, 28, 1.85), D)
+    return D
+
+
+# ---------------------------------------------------------------- 12-13: the harbour
+def wool(name, col, folds=1.0):
+    """Broadcloth: a scanned weave, dyed, with soft creases."""
+    m = scanned(name, "rough_linen", 0.22, tint=tuple(c * 2.2 for c in col), rough=0.94, bump=0.55, mono=True)
+    nt, b = nodes_of(m)
+    b.inputs["Sheen Weight"].default_value = 0.08
+    b.inputs["Sheen Roughness"].default_value = 0.5
+    old = b.inputs["Normal"].links[0].from_socket if b.inputs["Normal"].is_linked else None
+    co, mp, nz, bp = [nt.nodes.new("ShaderNode" + k) for k in ("TexCoord", "Mapping", "TexNoise", "Bump")]
+    mp.inputs["Scale"].default_value = (9, 9, 3.2)
+    mp.inputs["Rotation"].default_value = (0.35, 0.25, 0)
+    nz.inputs["Scale"].default_value, nz.inputs["Detail"].default_value, nz.inputs["Distortion"].default_value = 1.0, 3, 1.4
+    bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = 0.8, 0.022 * folds
+    nt.links.new(co.outputs["Object"], mp.inputs[0])
+    nt.links.new(mp.outputs[0], nz.inputs["Vector"])
+    nt.links.new(nz.outputs["Fac"], bp.inputs["Height"])
+    if old:
+        nt.links.new(old, bp.inputs["Normal"])
+    nt.links.new(bp.outputs[0], b.inputs["Normal"])
+    return m
+
+
+def captain():
+    """A post-captain seen from behind: broadcloth coat with long tails, worked-gold epaulettes and flat cuff lace. Faces +y."""
+    navy = (0.0085, 0.0115, 0.026)
+    rig, parts, objs = people.brit((0, 0, 0), PI, coat=navy, legs=(0.60, 0.58, 0.52), waist=0.84, hatk="cocked", hatc=(0.008, 0.008, 0.010), hair="short02", hairc=(0.10, 0.06, 0.035), pose_name="look_out", age="middle", seed=23, look=0.22, height=0.55, weight=0.42)
+    cloth_m = wool("broadcloth", navy)
+    coat = objs["male_elegantsuit01"]
+    coat.data.materials[0] = cloth_m
+    coat.data.materials[1] = wool("kersey", (0.34, 0.32, 0.27), 0.7)
+    sb = coat.modifiers.new("sub", "SUBSURF")
+    sb.levels = sb.render_levels = 2
+    tx = bpy.data.textures.new("creases", "CLOUDS")
+    tx.noise_scale, tx.noise_depth = 0.11, 2
+    dp = coat.modifiers.new("creases", "DISPLACE")
+    dp.texture, dp.strength, dp.mid_level, dp.texture_coords = tx, 0.020, 0.5, "GLOBAL"
+    gold = plain("wire", (0.50, 0.30, 0.075), 0.5, metal=0.75)
+    nt, b = nodes_of(gold)
+    co, wv, bp = [nt.nodes.new("ShaderNode" + k) for k in ("TexCoord", "TexNoise", "Bump")]
+    wv.inputs["Scale"].default_value, wv.inputs["Detail"].default_value = 420, 2
+    bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = 0.9, 0.002
+    nt.links.new(co.outputs["Object"], wv.inputs["Vector"])
+    nt.links.new(wv.outputs["Fac"], bp.inputs["Height"])
+    nt.links.new(bp.outputs[0], b.inputs["Normal"])
+    for o in O:  # hat lace in the same worked gold
+        if o.name.split(".")[0] in ("hatlace", "loop"):
+            o.data.materials[0] = gold
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    ev, Mi = coat.evaluated_get(dg), coat.matrix_world.inverted()
+
+    def hit(o, d):
+        ok, p, n, _ = ev.ray_cast(Mi @ Vector(o), (Mi.to_3x3() @ Vector(d)).normalized())
+        return coat.matrix_world @ p if ok else None
+    for side in "LR":
+        sh = bone_world(rig, f"upperarm01.{side}", tail=False)
+        out = Vector((sh.x, sh.y - 0.0, 0)) - Vector((rig.location.x, sh.y, 0))
+        out.z = 0
+        out.normalize()
+        fwd = Vector((0, 1, 0))
+        top = hit(sh + Vector((0, 0, 0.4)) + out * 0.01, (0, 0, -1)) or sh + Vector((0, 0, 0.05))
+        c = top + Vector((0, 0, 0.004))
+        inn = hit(Vector((sh.x, sh.y, sh.z + 0.4)) - out * 0.075, (0, 0, -1)) or c - out * 0.075
+        st = grid("strap", 12, 6, lambda u, v: tuple((inn + Vector((0, 0, 0.004))).lerp(c, u) + fwd * (v - 0.5) * 0.052 + Vector((0, 0, 0.004 * math.sin(v * PI)))), [gold])
+        st.modifiers.new("t", "SOLIDIFY").thickness = 0.004
+        k = c + out * 0.022
+        grid("crescent", 30, 6, lambda u, v: tuple(k + (out * math.cos((u - 0.5) * PI * 1.25) + fwd * math.sin((u - 0.5) * PI * 1.25)) * (0.050 * v + 0.004) + Vector((0, 0, 0.007 * (1 - v * v) - 0.016 * v * max(0, math.cos((u - 0.5) * PI * 1.25))))), [gold])
+        fr = []
+        r = random.Random(5)
+        for row in range(2):
+            for i in range(74):
+                a = (i / 73 - 0.5) * PI * 1.22
+                d = out * math.cos(a) + fwd * math.sin(a)
+                q = k + d * (0.050 - 0.006 * row) + Vector((0, 0, -0.012 * max(0, math.cos(a)) - 0.002))
+                L = r.uniform(0.046, 0.054)
+                j = Vector((r.uniform(-1, 1), r.uniform(-1, 1), 0)) * 0.0016
+                fr.append([q, q + d * 0.006 + Vector((0, 0, -0.012)), q + d * 0.007 + j + Vector((0, 0, -L * 0.6)), q + d * 0.006 + j * 2 + Vector((0, 0, -L))])
+        lines("bullion", fr, 0.0015, gold)
+        w0, w1 = bone_world(rig, f"lowerarm02.{side}", tail=True), bone_world(rig, f"lowerarm02.{side}", tail=False)
+        ax = (w1 - w0).normalized()
+        q = ax.to_track_quat("Z", "Y").to_matrix()
+        grid("cuff", 40, 4, lambda u, v: tuple(w0 + ax * (0.012 + 0.085 * v) + q @ Vector((math.cos(u * TAU), math.sin(u * TAU), 0)) * (0.043 + 0.007 * v + 0.0012 * math.sin(u * TAU * 5))), [cloth_m])
+        for z in (0.080, 0.060):  # two flat bands of lace
+            grid("lace", 40, 1, lambda u, v: tuple(w0 + ax * (0.012 + z + 0.011 * v) + q @ Vector((math.cos(u * TAU), math.sin(u * TAU), 0)) * (0.0520 + 0.0012 * math.sin(u * TAU * 5))), [gold])
+    # coat tails: two skirts meeting at a centre vent, deep side pleats, folds that swing a little
+    hip = bone_world(rig, "spine05", tail=False)
+    tails = []
+    for s in (-1, 1):
+        def tail(u, v, s=s, ph=0.0):
+            a = (0.02 + u * 1.55) * s  # 0 = centre of the back (toward -y), out to the hip
+            rx, ry = 0.168 + 0.050 * v, 0.128 + 0.075 * v
+            fold = (0.010 + 0.020 * v) * math.sin(u * 15 + 0.6 * s + 0.5 * v) * min(1, v * 3) + 0.012 * v * math.sin(u * 7 + ph)
+            z = 1.06 - v * (0.50 - 0.05 * u)
+            return (hip.x + math.sin(a) * (rx + fold) + 0.012 * v * math.sin(ph + s), hip.y - math.cos(a) * (ry + fold) - 0.02 * v * math.sin(ph * 1.0 + 0.8), z)
+        o = grid("tails", 44, 26, tail, [cloth_m])
+        o.shape_key_add(name="Basis")
+        for n, ph in (("c", 0.0), ("s", PI / 2)):
+            kb = o.shape_key_add(name=n)
+            kb.slider_min = -1
+            z_, p_ = grid("tmp", 44, 26, lambda u, v, ph=ph: tail(u, v, ph=ph), [cloth_m]), grid("tmp", 44, 26, lambda u, v, ph=ph: tail(u, v, ph=ph + PI), [cloth_m])
+            for i, (a, b_) in enumerate(zip(z_.data.vertices, p_.data.vertices)):
+                kb.data[i].co = o.data.vertices[i].co + (a.co - b_.co) / 2
+            O.remove(z_)
+            O.remove(p_)
+        o.modifiers.new("t", "SOLIDIFY").thickness = 0.005
+        tails.append(o)
+        p = tail(0.10, 0.02)
+        bt = cyl("btn", (p[0], p[1] - 0.006, p[2] - 0.01), 0.0105, 0.006, gold, rot=(PI / 2, 0, 0), verts=20)
+    for o in tails:
+        k = o.data.shape_keys.key_blocks
+        ANIM.append(lambda t, k=k: (setattr(k["c"], "value", 0.55 * math.cos(t * 1.5) * (0.6 + 0.4 * math.sin(t * 0.6))), setattr(k["s"], "value", 0.55 * math.sin(t * 1.5))))
+    # standing collar
+    nk, n1 = bone_world(rig, "neck01", tail=False), bone_world(rig, "neck01", tail=True)
+    ax = (n1 - nk).normalized()
+    co = grid("collar", 48, 6, lambda u, v: tuple(nk + ax * (-0.030 + v * 0.078) + Vector((math.sin((u - 0.5) * 5.4) * (0.082 - 0.004 * v), -math.cos((u - 0.5) * 5.4) * (0.080 + 0.004 * v) + 0.010, 0))), [cloth_m])
+    co.modifiers.new("t", "SOLIDIFY").thickness = 0.005
+    return rig
+
+
+def breath(rig, names=("chest", "spine02", "spine01")):
+    """Live figure: a slow breath and a slight turn of the head and shoulders."""
+    pb = {n: rig.pose.bones.get(n) for n in ("spine02", "head", "spine03")}
+    b0 = {n: p.matrix_basis.copy() for n, p in pb.items() if p}
+
+    def f(t):
+        for n, ang, ax in (("spine02", math.radians(0.8) * math.sin(t * 1.7), "X"), ("spine03", math.radians(0.7) * wob(t, 4, 0.3), "Y"), ("head", math.radians(4) * wob(t, 5, 0.25), "Y")):
+            if pb.get(n):
+                pb[n].matrix_basis = b0[n] @ Matrix.Rotation(ang, 4, ax)
+    ANIM.append(f)
+
+
+def rowboat(loc, yaw, sail=False):
+    wd = scanned("boatwood", "weathered_planks", 1.4, tint=(0.55, 0.42, 0.30))
+    P = [grid("hull", 24, 10, lambda u, v: ((1.0 * max(0.0, math.sin(u * PI)) ** 0.55) * math.sin((v - 0.5) * PI), (u - 0.5) * 6.4, 0.62 - 1.0 * math.cos((v - 0.5) * PI) * max(0.0, math.sin(u * PI)) ** 0.35 + 0.35 * abs(u - 0.5) ** 2 * 4), [wd])]
+    P += [box("thwart", (0, y, 0.38), (1.7, 0.26, 0.05), wd) for y in (-1.6, 0, 1.5)]
+    if sail:
+        P.append(rod("bmast", (0, 0.8, 0), (0, 0.6, 6.2), 0.06, wd))
+        P.append(grid("lug", 12, 12, lambda u, v: (0.55 * math.sin(u * PI) * math.sin(v * PI), 0.9 - u * 3.6, 5.9 - 0.6 * u - v * (4.4 - 0.4 * u)), [ship.sail_mat()], uv=True))
+    o = join(P, "rowboat")
+    o.location, o.rotation_euler.z = loc, yaw
+    C = people.cast("sea1", "sea2")
+    for n, y in (("sea1", -1.2), ("sea2", 1.0)):
+        c = inst(C[n], (0, y, -0.05), 0.3)
+        c.parent = o
+    rock(o, 3.0, 1.5, 0.08, 3.2, yaw * 3)
+    return o
+
+
+def harbour(z=-3.4):
+    """A crowded roadstead of the 1820s beyond a stone quay: ships at anchor, two under way, boats pulling between them."""
+    hdri("kloofendal_misty_morning_puresky", 0.80, 250, tint=(1.0, 0.94, 0.86))
+    living_ships()
+    A = ship.make_ship("furled", brace=0.05, name="moored")
+    B = ship.make_ship("furled", brace=-0.1, seed=4, name="moored2")
+    F = ship.make_ship("full", brace=0.4, name="sailing")
+    spots = [(A, -34, 92, 1.95, 0.80), (B, 40, 128, 1.15, 0.95), (A, 6, 205, 1.7, 1.0), (B, -88, 215, 1.35, 1.0), (A, 100, 250, 1.8, 1.0), (B, -28, 320, 1.4, 1.0), (A, 52, 370, 1.75, 1.0), (B, -140, 360, 1.6, 1.0), (F, 78, 470, 2.2, 1.0), (F, -84, 520, -1.0, 1.0)]
+    seen = set()
+    for i, (o, x, y, yaw, s) in enumerate(spots):
+        c = o if o.name not in seen else inst(o, (0, 0, 0))
+        seen.add(o.name)
+        c.scale, c.location, c.rotation_euler = (s, s, s), (x, y, z), (0, 0, yaw)
+        rock(c, 0.7, 0.25, 0.10, 6 + i % 3, i * 1.3)
+        if o is F:
+            d = Matrix.Rotation(yaw, 3, "Z") @ Vector((0, 1, 0)) * 2.4
+            p0 = c.location.copy()
+            ANIM.append(lambda t, c=c, d=d, p0=p0: setattr(c, "location", (p0.x + d.x * t, p0.y + d.y * t, c.location.z)))
+    for x, y, yaw, sl in ((-9, 34, 1.2, False), (12, 52, -1.0, False), (22, 80, 0.8, True), (-24, 60, 2.2, True), (3, 95, 1.7, False)):
+        o = rowboat((x, y, z + 0.05), yaw, sl)
+        d = Matrix.Rotation(yaw, 3, "Z") @ Vector((0, 1, 0)) * (1.1 if sl else 0.7)
+        p0 = o.location.copy()
+        ANIM.append(lambda t, o=o, d=d, p0=p0: setattr(o, "location", (p0.x + d.x * t, p0.y + d.y * t, o.location.z)))
+    w = sea(120, 16, 0.30, 4, 9, col=(0.025, 0.050, 0.052))
+    w.location = (0, 540, z)
+    water_moves((0.3, -0.4), 0.9)
+    hill = scanned("hill", "grass_ground", 30, tint=(0.40, 0.42, 0.33))
+    grid("far", 120, 16, lambda u, v: (-900 + u * 1800, 700 + v * 260, -6 + 62 * v ** 0.8 * (0.5 + 0.28 * math.sin(u * 9 + 1) + 0.2 * math.sin(u * 23))), [hill])
+    haze((0, 420, 30), (2200, 760, 120), 0.0010, (0.95, 0.90, 0.85))
+    sun(17, 235, 3.6, (1, 0.80, 0.56), 1.5)
+    gulls(11, (0, 60, 12), (40, 35, 9))
+    stone = scanned("quay", "white_sandstone_blocks_02", 2.6, tint=(0.52, 0.49, 0.44), bump=0.9)
+    cob = scanned("cobbles", "cobblestone_embedded_asphalt", 2.4, tint=(0.62, 0.58, 0.52), bump=1.0)
+    box("quayfloor", (0, -8, -0.25), (60, 22, 0.5), cob)
+    box("quaywall", (0, 2.4, -2.2), (60, 1.0, 4.0), stone)
+    return stone
+
+
+def c12():
+    D = 4.8
+    stone = harbour()
+    box("parapet", (0, 2.2, 0.36), (60, 0.55, 0.72), stone, bevel=0.03)
+    box("coping", (0, 2.2, 0.79), (60, 0.74, 0.14), stone, bevel=0.03)
+    iron = plain("bollard", (0.035, 0.033, 0.03), 0.5, metal=0.6)
+    cyl("bollard", (1.9, 0.9, 0.35), 0.17, 0.75, iron, r2=0.13)
+    ball("bcap", (1.9, 0.9, 0.74), 0.19, iron, scale=(1, 1, 0.6))
+    breath(captain())
+    camera((0, -5, 2), (0, 5, 1.5), 58, dof=4.4, fstop=5.6)
+    dolly((1.45, -4.5, 1.86), (0.22, 3.0, 1.86), (1.02, -3.9, 1.84), (0.16, 3.0, 1.88), D)
+    return D
+
+
+def c13():
+    """An idea made real: a ball hoisted up its mast on a signal tower above the harbour."""
+    D = 5.4
+    stone = harbour(-14)
+    wood, dark = plain("mastw", (0.42, 0.36, 0.28), 0.55), scanned("ballcanvas", "rough_linen", 0.7, tint=(0.085, 0.030, 0.024), rough=0.7, bump=0.7, mono=True)
+    iron, hemp = plain("iron", (0.05, 0.048, 0.045), 0.5, metal=0.7), plain("hemp", (0.30, 0.22, 0.13), 0.9)
+    drop("quayfloor", "quaywall")
+    cyl("tower", (0, 0, -8), 3.5, 16, stone, verts=64)
+    cyl("cornice", (0, 0, -0.1), 3.75, 0.35, stone, verts=64)
+    for k in range(20):
+        a = TAU * k / 20
+        rod("post", (math.cos(a) * 3.35, math.sin(a) * 3.35, 0), (math.cos(a) * 3.35, math.sin(a) * 3.35, 1.05), 0.028, iron)
+    for z in (0.55, 1.05):
+        ring("railr", (0, 0, z), 3.35, 0.024, iron)
+    cyl("mast", (0, 0, 5.2), 0.13, 10.4, wood, verts=24)
+    cyl("step", (0, 0, 0.2), 0.34, 0.4, iron)
+    for a in (0, PI / 2):
+        rod("arm", (-math.cos(a) * 0.8, -math.sin(a) * 0.8, 9.6), (math.cos(a) * 0.8, math.sin(a) * 0.8, 9.6), 0.028, iron)
+    ball("truck", (0, 0, 10.45), 0.13, plain("tr", (0.6, 0.38, 0.1), 0.4, metal=0.8))
+    e = link(O.new("lift", None))
+    b = [ball("timeball", (0, 0, 0), 0.76, dark, seg=64)] + [ring("seam", (0, 0, 0), 0.765, 0.009, plain("seamr", (0.02, 0.01, 0.008), 0.7), rot=(PI / 2, 0, k * PI / 8)) for k in range(8)] + [cyl("eye", (0, 0, 0.76), 0.2, 0.08, iron), cyl("eye", (0, 0, -0.76), 0.2, 0.08, iron)]
+    for o in b:
+        o.parent = e
+    z = lambda t: 3.0 + 4.9 * ease(t / 5.0)
+    ANIM.append(lambda t: setattr(e, "location", (0, 0, z(t))))
+    rope = cyl("halyard", (0.16, 0.0, 0), 0.012, 1.0, hemp)
+    down = cyl("halyard", (0.30, -0.35, 4.9), 0.012, 9.6, hemp)
+    down.rotation_euler = (0.09, 0.0, 0)
+    ANIM.append(lambda t: (setattr(rope, "location", (0.10, 0, (z(t) + 9.6) / 2 + 0.38)), setattr(rope, "scale", (1, 1, max(0.05, 9.6 - z(t) - 0.76)))))
+    C = people.cast("sea1", "sea3", "gent")
+    for i, (n, x, y, yaw) in enumerate((("sea3", 0.55, -1.15, PI + 0.2), ("sea1", -1.9, 0.6, 2.6), ("gent", 2.1, 0.7, 2.2))):
+        sway(inst(C[n], (x, y, 0.08), yaw), 1.0, i * 9)
+    idle_all(1, 0.6)
+    camera((0, 0, 0), (0, 1, 0), 34)
+    dolly((3.6, -10.8, 2.0), (0.35, 3, 4.6), (2.6, -9.6, 3.4), (0.25, 3, 5.9), D)
+    return D
+
+
+# ---------------------------------------------------------------- 14-15: Greenwich
+def time_ball(e_loc, dist, start, dur=1.15):
+    """The Greenwich ball as its own object: held at the top, then released, checked softly at the foot."""
+    dark = scanned("ballcanvas", "rough_linen", 0.7, tint=(0.085, 0.030, 0.024), rough=0.7, bump=0.7, mono=True)
+    e = link(O.new("lift", None))
+    for o in [ball("timeball", (0, 0, 0), 0.76, dark, seg=64)] + [ring("seam", (0, 0, 0), 0.765, 0.009, plain("seamr", (0.02, 0.01, 0.008), 0.7), rot=(PI / 2, 0, k * PI / 8)) for k in range(8)]:
+        o.parent = e
+
+    def f(t):
+        u = max(0.0, min(1.0, (t - start) / dur))
+        k = u * u * 1.18 if u < 0.80 else 1 - (1 - 0.80 ** 2 * 1.18) * ((1 - u) / 0.20) ** 1.6
+        e.location = (e_loc[0], e_loc[1], e_loc[2] - dist * min(1, k))
+    ANIM.append(f)
+    return e
+
+
+def c14():
+    D = 6.7
+    living_ships()
+    scene_i(timeball=False)
+    time_ball((-6.1, 2.4, 21.35), 3.75, 5.0)
+    i = 0
+    for o in scene.objects:
+        if o.type == "MESH" and o.data.shape_keys and "fc" in o.data.shape_keys.key_blocks:
+            rock(o, 0.6, 0.2, 0.08, 6, i)
+            if o.name.startswith("under_way"):
+                d = Matrix.Rotation(o.rotation_euler.z, 3, "Z") @ Vector((0, 1, 0)) * 2.6
+                p0 = o.location.copy()
+                ANIM.append(lambda t, o=o, d=d, p0=p0: setattr(o, "location", (p0.x + d.x * t, p0.y + d.y * t, o.location.z)))
+            i += 1
+    water_moves((0.5, 0), 0.8)
+    gulls(5, (-12, -45, 24), (25, 20, 5))
+    dolly((-12.8, 15.2, 22.6), (-7.1, 2.4, 19.9), (-11.4, 12.2, 21.9), (-7.0, 2.4, 19.7), 6.0)
+    return D
+
+
+def c15():
+    D = 2.4
+    hdri("kloofendal_48d_partly_cloudy_puresky", 0.85, 120, tint=(1.0, 0.95, 0.87))
+    sun(38, 160, 3.8, (1, 0.88, 0.70), 0.8)
+    grass = scanned("park", "grass_ground", 7, tint=(0.42, 0.50, 0.26), bump=0.6)
+    # the hill, drawn close: x across, +y away from the ship; the house faces the river (-y)
+    hz = lambda x, y: -2.5 + 30.5 * (1 / (1 + math.exp(-(y - 72) / 8))) + 1.2 * math.sin(x * 0.05)
+    grid("hill", 110, 90, lambda u, v: ((u - 0.5) * 700, 36 + v * 300, hz((u - 0.5) * 700, 36 + v * 300)), [grass])
+    X, Y, Z = 2.0, 108.0, hz(0, 108) - 0.4
+    flamsteed(Matrix.Translation((X, Y, Z)), timeball=False)
+    time_ball((X - 6.1, Y + 2.4, Z + 21.35), 3.75, 0.25, 1.25)
+    T = [tree(s, 12) for s in (1, 2, 3)]
+    r = random.Random(4)
+    for i in range(230):
+        x, y = r.uniform(-120, 120), r.uniform(42, 124) if i > 70 else r.uniform(39, 47)
+        if abs(x - X) < 15 and y > 66:
+            continue
+        inst(T[i % 3], (x, y, hz(x, y) - 0.4), r.uniform(0, 6), r.uniform(0.55, 1.05) if y > 47 else r.uniform(0.5, 0.8))
+    for i, t_ in enumerate(T):
+        t_.location = (-60 - 20 * i, 80, hz(-60, 80))
+    box("embankment", (0, 36.5, -2.0), (700, 1.2, 3.4), scanned("bank", "white_sandstone_blocks_02", 3.0, tint=(0.26, 0.25, 0.21)))
+    sea(80, 14, 0.25, 4, 5, col=(0.045, 0.055, 0.045), rough=0.12).location.z = -3.2
+    water_moves((0.8, 0), 0.8)
+    # our deck: planking, bulwark with a rail, shrouds, a table with the clock, the sailor bending to set it
+    dk = scanned("deckp", "wood_floor_deck", 2.2, tint=(0.95, 0.85, 0.7))
+    red, tar = scanned("bulw", "wood_table_worn", 1.6, tint=(0.70, 0.26, 0.17), rough=0.6), plain("tar", (0.02, 0.017, 0.014), 0.6)
+    e = link(O.new("deck", None))
+    P = [box("deckf", (0, 0, -0.05), (16, 5.4, 0.1), dk), box("bulwark", (0, 2.55, 0.38), (16, 0.16, 0.76), red), box("caprail", (0, 2.55, 0.80), (16, 0.36, 0.09), tar, bevel=0.02)]
+    P.append(lines("shrouds", [[(3.0 + i * 0.55, 2.75, 1.0), (4.6, 1.6, 16)] for i in range(5)] + [[(3.0 + (4.6 - 3.0) * k / 40, 2.75 - 1.15 * k / 40, 1 + 15 * k / 40), (5.2 + (4.6 - 5.2) * k / 40, 2.75 - 1.15 * k / 40, 1 + 15 * k / 40)] for k in range(1, 30)], 0.018, plain("rope", (0.035, 0.026, 0.018), 0.9)))
+    P.append(box("skylight", (0.35, 0.55, 0.42), (1.2, 0.8, 0.84), scanned("oak", "weathered_planks", 1.1, tint=(0.62, 0.45, 0.30)), bevel=0.03))
+    P.append(box("skytop", (0.35, 0.55, 0.86), (1.42, 1.02, 0.06), scanned("skyt", "wood_table_worn", 0.9, tint=(0.7, 0.42, 0.25)), bevel=0.015))
+    ch, zc, rg, _ = chrono_box((0.16, 0.36, 0.892), 0.25, lid=1.75, s=0.24)
+    bpy.context.view_layer.update()
+    dial(ch, zc, rg, s=0.24, hour=1, minute=0, sec=0)
+    rig, parts, objs = people.brit((-0.70, 0.46, 0.0), 1.66, coat=(0.012, 0.018, 0.05), legs=(0.58, 0.54, 0.45), hatk="round", pose_name="operate", age="middle", seed=31, garment="male_casualsuit01", look=0.55, tilt=-0.05)
+    objs["male_casualsuit01"].data.materials[0] = wool("jacket", (0.012, 0.018, 0.045))
+    breath(rig)
+    for o in list(scene.objects):
+        if o.parent is None and (o in P or o is ch or o is rig):
+            o.parent = e
+    rock(e, 0.35, 0.2, 0.03, 5.5)
+    haze((0, 200, 30), (900, 330, 90), 0.0007, (0.86, 0.87, 0.88))
+    camera((0.55, -1.75, 1.78), (-0.1, 30, 7), 45, dof=3.6, fstop=11)
+    dolly((0.52, -2.75, 1.66), (-1.4, 30, 7.6), (0.42, -2.55, 1.68), (-1.5, 30, 7.7), D)
+    return D
+
+
+# ---------------------------------------------------------------- 16: New York, about 1880
+def western_union():
+    """The Western Union Telegraph Building of 1875, 195 Broadway: 43 m walls in banded brick and granite, a three-storey
+    mansard, and the corner clock tower rising to 70 m, whose staff carried the noon time ball from 1877. Front at -y."""
+    brick, gran = scanned("wubrick", "red_brick", 1.7, tint=(0.62, 0.42, 0.34), bump=0.6), scanned("wugranite", "white_sandstone_blocks_02", 3.0, tint=(0.66, 0.63, 0.58), bump=0.5)
+    slate, iron = scanned("wuslate", "roof_slates_02", 2.2, tint=(0.5, 0.5, 0.54)), plain("wuiron", (0.06, 0.058, 0.055), 0.6, metal=0.5)
+    gl, wh = plain("wug", (0.012, 0.016, 0.02), 0.07), plain("wuw", (0.5, 0.48, 0.43), 0.5)
+    P = [box("wub", (0, 23, 21.5), (23, 46, 43), brick)]
+    lev = [0, 6.5, 12, 17, 22, 27, 32, 43]
+    for z in lev[1:]:
+        P.append(box("band", (0, 23, z), (24.0, 47, 0.7), gran, bevel=0.08))
+    for z in range(8, 43, 2):
+        P.append(box("stripe", (0, 23, z + 0.4), (23.12, 46.12, 0.32), gran))
+
+    def bay(cx, cy, z, w, h, side):  # side 0 = front (-y), 1 = +x, -1 = -x
+        d = lambda q: (cx, cy - q, z) if side == 0 else (cx + side * q, cy, z)
+        sz = lambda a, t, c: (a, t, c) if side == 0 else (t, a, c)
+        P.append(box("sur", d(0.10), sz(w + 0.7, 0.3, h + 0.7), gran, bevel=0.03))
+        P.append(box("gl", d(0.22), sz(w, 0.12, h), gl))
+        P.append(box("mul", d(0.29), sz(0.09, 0.06, h), wh))
+        P.append(box("mulh", d(0.29), sz(w, 0.06, 0.09), wh))
+        P.append(cyl("arch", d(0.12)[:2] + (z + h / 2,), w / 2 + 0.3, 0.3, gran, rot=(PI / 2, 0, 0) if side == 0 else (0, PI / 2, 0), verts=24))
+        P.append(cyl("archg", d(0.24)[:2] + (z + h / 2,), w / 2, 0.12, gl, rot=(PI / 2, 0, 0) if side == 0 else (0, PI / 2, 0), verts=24))
+    for a, b in zip(lev, lev[1:]):
+        h = (b - a) * 0.52
+        for i in range(5):
+            bay(-9.0 + i * 4.5, 0, (a + b) / 2 - 0.3, 2.1, h, 0)
+        for i in range(10):
+            for s in (-1, 1):
+                bay(s * 11.5, 2.6 + i * 4.5, (a + b) / 2 - 0.3, 2.1, h, s)
+    # mansard: steep slate sides, two rows of dormers, iron cresting
+    M0, M1 = (11.7, 0.0, 46.0, 43.6), (8.4, 3.6, 42.6, 57.5)
+    vs = [(sx * M[0], y, M[3]) for M in (M0, M1) for sx, y in ((-1, M[1]), (1, M[1]), (1, M[2]), (-1, M[2]))]
+    P.append(mesh("mansard", vs, [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7)], slate, smooth=False))
+    for row, z in enumerate((46.4, 51.8)):
+        k = (z - 43.6) / 13.9
+        w = 1.9 - 0.4 * row
+        for i in range(4 if row == 0 else 3):
+            x = (i - (3 if row == 0 else 2) / 2) * 5.0
+            y = 3.6 * k
+            P += [box("dorm", (x, y + 0.9, z), (w + 0.7, 2.6, 3.2), gran, bevel=0.05), box("dg", (x, y - 0.42, z), (w * 0.8, 0.12, 2.2), gl), mesh("ped", [(x - w * 0.8, y - 0.5, z + 1.6), (x + w * 0.8, y - 0.5, z + 1.6), (x, y - 0.5, z + 2.9), (x - w * 0.8, y + 2.6, z + 1.6), (x + w * 0.8, y + 2.6, z + 1.6), (x, y + 2.6, z + 2.9)], [(0, 1, 2), (0, 2, 5, 3), (1, 4, 5, 2)], gran, smooth=False)]
+        for i in range(8):
+            y = 4.6 + i * 5.2
+            for s in (-1, 1):
+                x = s * (11.7 - 3.3 * k)
+                P += [box("dorm", (x - s * 0.9, y, z), (2.6, w + 0.7, 3.2), gran, bevel=0.05), box("dg", (x + s * 0.42, y, z), (0.12, w * 0.8, 2.2), gl)]
+    for s in (-1, 1):
+        P.append(lines("crest", [[(s * 8.4, 3.6 + j * 0.8, 57.5), (s * 8.4, 3.6 + j * 0.8, 58.6)] for j in range(49)] + [[(s * 8.4, 3.6, 58.3), (s * 8.4, 42.6, 58.3)]], 0.05, iron))
+    # clock tower at the Broadway front
+    P += [box("ct", (0, 3.4, 52.5), (6.4, 6.4, 19), gran), box("ctc", (0, 3.4, 53.2), (7.3, 7.3, 0.6), gran, bevel=0.1), box("ctc2", (0, 3.4, 59.6), (7.6, 7.6, 0.7), gran, bevel=0.12), box("ctc3", (0, 3.4, 62.2), (6.8, 6.8, 0.5), gran, bevel=0.1)]
+    face, ink = plain("clockface", (0.70, 0.67, 0.58), 0.5), plain("clockink", (0.01, 0.01, 0.012), 0.5)
+    for ax in range(4):
+        R_ = Matrix.Translation((0, 3.4, 56.3)) @ Matrix.Rotation(ax * PI / 2, 4, "Z")
+        for o in [cyl("cf", (0, -3.3, 0), 1.75, 0.1, face, rot=(PI / 2, 0, 0), verts=48), ring("cr", (0, -3.34, 0), 1.85, 0.12, gran, rot=(PI / 2, 0, 0)), box("hh", (0, -3.40, 0.45), (0.16, 0.05, 1.1), ink), box("mh", (0, -3.42, 0.70), (0.10, 0.05, 1.55), ink)] + [box("tick", (math.sin(TAU * i / 12) * 1.5, -3.38, math.cos(TAU * i / 12) * 1.5), (0.08, 0.04, 0.32), ink, rot=(0, TAU * i / 12, 0)) for i in range(12)]:
+            o.matrix_world = R_ @ o.matrix_basis
+            P.append(o)
+    P.append(mesh("spire", [(-3.2, 0.2, 62.4), (3.2, 0.2, 62.4), (3.2, 6.6, 62.4), (-3.2, 6.6, 62.4), (-0.8, 2.6, 68.4), (0.8, 2.6, 68.4), (0.8, 4.2, 68.4), (-0.8, 4.2, 68.4)], [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7)], slate, smooth=False))
+    P += [box("gal", (0, 3.4, 68.6), (2.3, 2.3, 0.35), gran, bevel=0.05), cyl("staff", (0, 3.4, 73.4), 0.10, 9.6, plain("wustaff", (0.55, 0.52, 0.46), 0.5)), ball("knob", (0, 3.4, 78.3), 0.2, plain("wugilt", (0.6, 0.38, 0.1), 0.4, metal=0.8))]
+    return join(P, "western_union")
+
+
+def c16():
+    D = 3.8
+    hdri("kloofendal_48d_partly_cloudy_puresky", 0.80, 20, tint=(1.0, 0.94, 0.85), sat=0.85)
+    sun(46, 215, 4.0, (1, 0.88, 0.70), 0.8)
+    western_union()
+    cop = plain("copper", (0.42, 0.17, 0.075), 0.32, metal=0.95)
+    b = ball("timeball", (0, 3.4, 77.2), 0.535, cop, seg=48)
+    move(b, lambda t: (0, 0, -6.5 * min(1.0, 0.5 * 1.45 * max(0, t - 0.7) ** 2 / 3.6)))
+    r = random.Random(12)
+    roof, tin = plain("tar", (0.055, 0.05, 0.047), 0.95), plain("tincornice", (0.22, 0.17, 0.12), 0.8)
+    cols = [(0.30, 0.13, 0.085), (0.40, 0.33, 0.25), (0.24, 0.12, 0.09), (0.36, 0.30, 0.25), (0.20, 0.13, 0.10)]
+    wm = [windows_mat(f"ny{i}", 0.0, (2.0, 3.9), c, frac=0.46) for i, c in enumerate(cols)]
+    pots = scanned("chimney", "red_brick", 1.2, tint=(0.55, 0.4, 0.35))
+    for side in (-1, 1):  # both sides of Broadway, and blocks behind
+        for col in range(9):
+            y = -115.0
+            while y < 330:
+                w, h = r.uniform(8, 15), r.uniform(14, 23)
+                x = side * (11 + 13) + (0 if col == 0 else side * col * 27) - (0 if side < 0 else -12)
+                if not (abs(x) < 30 and -4 < y + w / 2 < 52) and not (col == 0 and side < 0 and y > -8 and y < 50 and x > -13):
+                    box("house", (x, y + w / 2, h / 2), (24, w - 0.1, h), wm[r.randrange(5)])
+                    box("hroof", (x, y + w / 2, h + 0.14), (23.4, w - 0.5, 0.12), roof)
+                    box("hcorn", (x, y + w / 2, h - 0.3), (25.2, w, 0.9), tin)
+                    for q in (-7, 7):
+                        if r.random() < 0.7:
+                            box("stack", (x + q, y + 1.0, h + 1.3), (1.5, 0.8, 2.6), pots)
+                y += w
+    st = scanned("street", "cobblestone_embedded_asphalt", 3, tint=(0.5, 0.47, 0.43))
+    box("ground", (0, 200, -0.2), (1600, 1400, 0.4), st)
+    wood = scanned("pole", "weathered_planks", 1.4, tint=(0.4, 0.3, 0.22))
+    wires, prev = [], None
+    for k in range(9):  # telegraph poles, many cross-arms
+        x, y = -13.5, -100 + k * 24
+        rod("tpole", (x, y, 0), (x, y, 25), 0.2, wood, 10)
+        arm = []
+        for a in range(8):
+            z = 24.4 - a * 0.75
+            box("arm", (x, y, z), (3.0, 0.12, 0.14), wood)
+            arm += [Vector((x + q, y, z + 0.12)) for q in (-1.4, -0.9, -0.45, 0.45, 0.9, 1.4)]
+        if prev:
+            wires += [sagged(p, q, 0.35, 8) for p, q in zip(prev, arm)]
+        prev = arm
+    lines("twires", wires, 0.012, plain("wire", (0.02, 0.02, 0.02), 0.6))
+    haze((0, 250, 40), (1700, 1100, 120), 0.0005, (0.90, 0.86, 0.80))
+    gulls(6, (6, 40, 66), (26, 30, 7), 5)
+    camera((0, 0, 0), (0, 1, 0), 82)
+    dolly((26, -92, 53), (0.8, 4, 64.5), (21, -85, 56), (0.4, 4, 65.5), D)
+    return D
+
+
+# ---------------------------------------------------------------- 17-18: Times Square, 1907
+TH = 110.0  # the tower's roof above the street; the flagpole top is about 128 m
+
+
+def times_tower():
+    """The Times building of 1904 from the square: a trapezoid 6.1 m wide at its north end (y 0), 17.8 m at 42nd Street
+    (y 42), 69 m high, with the campanile-like tower over the southern 18 m."""
+    stone, brick = scanned("limestone", "white_sandstone_blocks_02", 3.0, tint=(0.70, 0.62, 0.50), bump=0.5), windows_mat("times", 0.42, (2.05, 3.9), (0.42, 0.36, 0.28), strength=4.0, frac=0.46, seed=2)
+    wt = lambda y: 3.05 + (8.9 - 3.05) * y / 42
+
+    def prism(y0, y1, z0, z1, g, m, name):
+        a, b = wt(y0) + g, wt(y1) + g
+        return mesh(name, [(sx * w, y, z) for z in (z0, z1) for sx, w, y in ((-1, a, y0 - g), (1, a, y0 - g), (1, b, y1 + g), (-1, b, y1 + g))], [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7), (4, 5, 6, 7)], m, smooth=False)
+    prism(0, 42, 0, 69, 0, brick, "shaft")
+    prism(24, 42, 69, TH, 0, brick, "tower")
+    for z0, z1, g in ((0, 1.2, 0.35), (12.5, 13.5, 0.8), (13.5, 14.0, 0.45), (52, 52.7, 0.6), (66.2, 67, 0.5), (67, 68.4, 1.3), (68.4, 70.2, 0.45)):
+        prism(0, 42, z0, z1, g, stone, "course")
+    for z0, z1, g in ((74, 74.7, 0.5), (88, 88.8, 0.6), (102, 103, 0.8), (103, 104.6, 1.9), (104.6, 106, 1.2), (109.2, 110.0, 0.8), (110, 111.2, 0.25)):
+        prism(24, 42, z0, z1, g, stone, "tcourse")
+    lit = glow("archlight", (1, 0.62, 0.28), 1.3)
+    for y0, y1, z0, z1, n in ((0, 0, 14, 66, 3), (24, 24, 75, 102, 5)):
+        w = wt(y0)
+        for i in range(n + 1):  # north-face piers
+            x = -w + 2 * w * i / n
+            box("pier", (x, y0 - 0.18, (z0 + z1) / 2), (0.62, 0.5, z1 - z0), stone, bevel=0.05)
+    for i in range(5):  # tall arched windows under the tower's crown
+        x = -10.4 / 2 + 10.4 * i / 4
+        box("aw", (x, 23.72, 95), (1.35, 0.3, 9.5), lit)
+        cyl("awt", (x, 23.72, 99.75), 0.675, 0.3, lit, rot=(PI / 2, 0, 0), verts=24)
+        box("amull", (x, 23.55, 95.3), (0.12, 0.1, 10), stone)
+    for i in range(13):  # brackets of the great cornice
+        x = -(wt(24) + 0.4) + 2 * (wt(24) + 0.4) * i / 12
+        box("bracket", (x, 23.0, 102.2), (0.45, 1.5, 2.2), stone, bevel=0.1)
+    for sx in (-1, 1):  # corner turrets
+        for y in (24, 42):
+            cyl("turret", (sx * (wt(y) - 0.4), y + (0.4 if y == 24 else -0.4), 112.3), 0.95, 5, stone, verts=8, smooth=False)
+            cyl("tcap", (sx * (wt(y) - 0.4), y + (0.4 if y == 24 else -0.4), 115.7), 1.15, 2.4, stone, verts=8, r2=0.05, smooth=False)
+    pole = plain("pole", (0.60, 0.56, 0.48), 0.45)
+    cyl("flagpole", (0, 33, 119), 0.17, 18, pole, verts=24, r2=0.10)
+    ball("truck", (0, 33, 128.1), 0.24, plain("gilt", (0.7, 0.45, 0.15), 0.3, metal=0.9))
+    # floodlight on the crown, so the pole reads against the night
+    for sx in (-1, 1):
+        spot("crown", (sx * 5.5, 29, 111.6), (0, 33, 122), 14000, (1, 0.74, 0.46), 34, 0.8, 0.5)
+        area("wash", (sx * 26, -10, 62), (sx * 2, 26, 98), 10, 26000, (1, 0.70, 0.42))
+    return stone
+
+
+def ball_1907(power=2600):
+    """Iron ribs, wooden shell, a hundred 25-watt bulbs, 5 ft across; at the origin of the returned empty."""
+    e = link(O.new("ball1907", None))
+    rb = 0.76
+    iron, wood = plain("iron", (0.05, 0.048, 0.045), 0.5, metal=0.7), scanned("staves", "weathered_planks", 0.6, tint=(0.55, 0.42, 0.3))
+    P = [ball("shell", (0, 0, 0), rb * 0.90, wood, seg=40)] + [ring("rib", (0, 0, 0), rb, 0.017, iron, rot=(PI / 2, 0, k * PI / 10)) for k in range(10)]
+    bulb, ga = glow("bulb", (1.0, 0.66, 0.32), 220), PI * (3 - 5 ** 0.5)
+    for i in range(100):
+        z = 1 - 2 * (i + 0.5) / 100
+        n = Vector(((1 - z * z) ** 0.5 * math.cos(ga * i), (1 - z * z) ** 0.5 * math.sin(ga * i), z))
+        P.append(ball("bulb", n * (rb + 0.075), 0.040, bulb, seg=10))
+    P.append(point("ballglow", (0, -1.3, 0), power, (1, 0.62, 0.28), 0.7))
+    for o in P:
+        o.parent = e
+    return e
+
+
+def night_sky():
+    """City night: warm light pollution low down, deep blue overhead."""
+    world((0.012, 0.016, 0.034), 1.0)
+    nt = scene.world.node_tree
+    bg = next(n for n in nt.nodes if n.type == "BACKGROUND")
+    co, sx, rp = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeSeparateXYZ"), nt.nodes.new("ShaderNodeValToRGB")
+    nt.links.new(co.outputs["Generated"], sx.inputs[0])
+    nt.links.new(sx.outputs[2], rp.inputs[0])
+    el = rp.color_ramp.elements
+    el[0].position, el[0].color = 0.0, (0.085, 0.052, 0.034, 1)
+    el[1].position, el[1].color = 0.75, (0.006, 0.010, 0.026, 1)
+    m = el.new(0.22)
+    m.color = (0.026, 0.024, 0.036, 1)
+    nt.links.new(rp.outputs[0], bg.inputs["Color"])
+
+
+def longacre(crowd=900, seed=3):
+    """The square north of the tower at night, 31 December 1907: lit fronts, lamps, streetcar wires left out, no signs."""
+    night_sky()
+    r = random.Random(seed)
+    box("square", (0, 60, -0.2), (900, 1100, 0.4), scanned("paving", "asphalt_02", 7, tint=(0.55, 0.50, 0.44), rough=0.35))
+    for side in (-1, 1):
+        y, i = -190.0, 0
+        while y < 420:
+            w, h = r.uniform(12, 26), r.choice((16, 20, 24, 30, 36, 44))
+            x = side * (30 + 0.02 * (y + 190) + 13)
+            box("block", (x, y + w / 2, h / 2), (26, w - 0.4, h), windows_mat(f"bl{side}{i}", r.uniform(0.3, 0.7), (r.uniform(1.8, 2.6), r.uniform(3.4, 4.0)), r.choice(((0.16, 0.08, 0.055), (0.22, 0.19, 0.15), (0.12, 0.09, 0.075))), strength=3.6, seed=i * 3.1))
+            box("corn", (x, y + w / 2, h), (27.4, w, 0.9), plain("tin", (0.13, 0.11, 0.09), 0.8))
+            box("shop", (x - side * 13.1, y + w / 2, 2.3), (0.3, w * 0.84, 3.0), glow(f"shop{side}{i}", (1, r.uniform(0.55, 0.72), 0.28), r.uniform(1.0, 3)))
+            y += w
+            i += 1
+    iron = plain("iron", (0.05, 0.048, 0.045), 0.5, metal=0.7)
+    for i in range(26):
+        s = -1 if i % 2 else 1
+        y = -170 + (i // 2) * 17
+        x = s * (13 + 0.03 * (y + 170))
+        cyl("post", (x, y, 2.6), 0.10, 5.2, iron, verts=8)
+        ball("globe", (x, y, 5.5), 0.34, glow("globe", (1, 0.74, 0.42), 26), seg=16)
+        point("lampl", (x, y, 5.3), 1500, (1, 0.68, 0.36), 0.4)
+
+
+def hatted_crowd(cam_y, n=760, seed=8, near=2.7):
+    C = people.cast("m07b", "m07d", "m07e", "m07f", "f07a", "f07b", "f07c", "m07a", "m07c")
+    N = list(C)
+    r, placed = random.Random(seed), []
+    tries = 0
+    while len(placed) < n and tries < 60000:
+        tries += 1
+        d = near + 45 * r.random() ** 1.9
+        x = r.uniform(-1, 1) * (0.45 + d * 0.22)
+        if any((x - a) ** 2 + (d - b) ** 2 < 0.24 for a, b in placed) or (d < 4.2 and abs(x) < 0.42):
+            continue
+        placed.append((x, d))
+        nm = N[r.choice((0, 0, 1, 1, 2, 2, 3, 3, 4, 5, 6))] if r.random() < 0.93 or d < 4 else N[7 + r.randrange(2)]
+        o = inst(C[nm], (x, cam_y + d, 0), PI + r.uniform(-0.25, 0.25), r.uniform(0.95, 1.05))
+        if d < 14:
+            sway(o, 1.0, tries, 0.5)
+    idle_all(3, 0.5)
+
+
+def street_view(D, crowd=True):
+    cy = -172.0
+    if crowd:
+        hatted_crowd(cy)
+        area("faces", (0, cy + 13, 9), (0, cy + 5, 1.4), 8, 900, (1, 0.70, 0.40))
+        area("rimL", (-7, cy + 1, 5.5), (0, cy + 5, 1.5), 2.5, 900, (1, 0.72, 0.42))
+        area("rimR", (7, cy + 2, 5.0), (0, cy + 5, 1.5), 2.5, 520, (0.55, 0.68, 1.0))
+    camera((0, cy, 0.62), (0, 33, 80), 142)
+    dolly((0.15, cy - 0.35, 0.60), (0.4, 33, 80.0), (0.0, cy + 0.15, 0.66), (0.2, 33, 81.5), D)
+
+
+def c18():
+    D = 5.2
+    longacre()
+    times_tower()
+    e = ball_1907()
+    ANIM.append(lambda t: setattr(e, "location", (0, 33, 126.3 - 1.05 * t)))
+    street_view(D)
+    falling("snowflakes", 260, ((-12, 12), (-158, -110), (0, 34)), (0.3, 0.1, -0.8), 0.012, [plain("flake", (0.8, 0.85, 0.95), 0.9, emit=0.2)], wobble=0.8)
+    return D
+
+
+def c17a():
+    """The empty flagpole: from the square, craning up the tower."""
+    D = 3.7
+    longacre()
+    times_tower()
+    camera((0, 0, 0), (0, 1, 0), 118)
+    dolly((26, -150, 10), (0, 30, 84), (22, -146, 13), (0, 32, 104), D)
+    return D
+
+
+def c17b():
+    """The roof beside the bare pole, the lit city beyond."""
+    D = 3.7
+    longacre()
+    stone, R0 = times_tower(), TH + 1.2
+    box("roofdeck", (0, 33, R0 + 0.05), (16, 17.6, 0.15), scanned("gravel", "asphalt_02", 3, tint=(0.9, 0.85, 0.8)))
+    for y, w in ((24.2, 12.6), (41.8, 17.4)):
+        box("parap", (0, y, R0 + 1.35), (w, 0.45, 0.25), stone, bevel=0.03)
+        for i in range(int(w / 0.55)):
+            cyl("bal", (-w / 2 + 0.3 + i * 0.55, y, R0 + 0.75), 0.11, 1.0, stone, verts=10, r2=0.08)
+    r = random.Random(6)
+    ms = [windows_mat(f"city{i}", r.uniform(0.25, 0.6), (r.uniform(2.0, 2.8), 3.8), ((0.10, 0.07, 0.055), (0.13, 0.11, 0.09))[i % 2], strength=5.0, seed=i * 7) for i in range(8)]
+    for i in range(900):  # Manhattan running south
+        x, y = r.uniform(-900, 900), r.uniform(70, 1900)
+        h = r.choice((14, 16, 18, 20, 24, 30, 48)) * r.uniform(0.9, 1.15)
+        box("far", (round(x / 34) * 34, round(y / 30) * 30, h / 2), (27, 24, h), ms[i % 8])
+    C = people.cast("m07b", "m07e")
+    for i, (n, x, y, yaw) in enumerate((("m07b", -2.4, 30.4, PI - 0.7), ("m07e", 2.6, 31.2, PI + 0.8))):
+        sway(inst(C[n], (x, y, R0 + 0.12), yaw), 0.8, i * 7)
+    idle_all(1, 0.5)
+    lines("halyards", [[(0.22, 32.9, R0 + 1.2), (0.16, 33, 127.4)], [(-0.22, 32.9, R0 + 1.2), (-0.16, 33, 127.4)]], 0.012, plain("hemp", (0.35, 0.27, 0.16), 0.9))
+    area("roofl", (-5, 25, TH + 9), (0, 33, TH), 3, 700, (1, 0.72, 0.44))
+    camera((0, 0, 0), (0, 1, 0), 33)
+    dolly((9.5, 6, TH + 9.5), (-0.6, 40, TH + 6.0), (7.5, 8.5, TH + 8.2), (-0.4, 40, TH + 7.0), D)
+    return D
+
+
+# ---------------------------------------------------------------- 19: the potato
+def c19():
+    D = 10.8
+    scene_k()
+    drop("flakes")
+    g = link(O.new("load", None))
+    hook = Vector((0, 0, 15.6 + 24))
+    g.location = hook
+    for o in list(scene.objects):
+        if o.name.split(".")[0] in ("potato", "strap", "slings", "hookblock"):
+            mw = o.matrix_world.copy() if o.name != "potato" else o.matrix_basis.copy()
+            o.parent = g
+            o.matrix_parent_inverse = Matrix.Translation(-hook)
+
+    def f(t):
+        g.location = hook + Vector((0, 0, 3.6 - 0.46 * t))
+        g.rotation_euler = (0.006 * math.sin(t * 0.55), 0.008 * math.sin(t * 0.5 + 1), 0.05 * math.sin(t * 0.33))
+    ANIM.append(f)
+    i = 0
+    for o in list(scene.objects):
+        if o.type == "MESH" and o.data.shape_keys and "idle" in o.data.shape_keys.key_blocks and o.location.y < 6:
+            sway(o, 1.3, i * 3, 0.7)
+            i += 1
+    idle_all(4, 0.9)
+    falling("flakes", 700, ((-12, 12), (-9, 20), (0, 26)), (0.35, 0.1, -0.9), 0.022, [plain("flake", (0.8, 0.85, 0.95), 0.9, emit=0.25)], wobble=1.0)
+    dolly((1.6, -17.0, 1.75), (0, 2, 9.4), (0.6, -14.2, 1.75), (0, 2, 7.6), D)
+    return D
+
+
+if __name__ == "__main__":
+    render_clip(globals()[args.scene]())

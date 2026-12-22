@@ -16,6 +16,9 @@ p.add_argument("--out")
 p.add_argument("--samples", type=int, default=24)
 p.add_argument("--pct", type=int, default=100)
 p.add_argument("--cam", nargs=6, type=float, help="debug: camera pos xyz and look xyz")
+p.add_argument("--clip", action="store_true", help="render every frame of a clip into the folder --out")
+p.add_argument("--every", type=int, default=1, help="render every Nth frame (previews)")
+p.add_argument("--at", type=float, help="render one frame at this time in seconds")
 args = p.parse_args(sys.argv[sys.argv.index("--") + 1:])
 
 ASSETS = Path(__file__).resolve().parents[2] / "tools" / "blender" / "assets"
@@ -28,6 +31,11 @@ from bl_ext.blender_org.mpfb.services.humanservice import HumanService  # noqa: 
 from bl_ext.blender_org.mpfb.services.targetservice import TargetService  # noqa: E402
 
 scene = bpy.context.scene
+FPS = 30
+ANIM = []  # functions of the time in seconds, called before every frame
+WATER = []  # (sea object, ocean modifier)
+FLOW = []  # (noise W socket, rate): water noise that changes with time
+FOAM = {}  # foam patch object name -> its Mapping node, to scroll the pattern
 
 
 def setup_render():
@@ -136,7 +144,7 @@ def plain(name, col, rough=0.6, metal=0.0, emit=0.0, ecol=None, sheen=0.0, alpha
     return m
 
 
-def scanned(name, asset, tile, tint=(1, 1, 1), rough=None, bump=0.4):
+def scanned(name, asset, tile, tint=(1, 1, 1), rough=None, bump=0.4, mono=False):
     """A Poly Haven scan, box-projected in object space, multiplied by `tint`."""
     m = bpy.data.materials.new(name)
     m.use_fake_user = True
@@ -165,7 +173,10 @@ def scanned(name, asset, tile, tint=(1, 1, 1), rough=None, bump=0.4):
         mul = nt.nodes.new("ShaderNodeMix")
         mul.data_type, mul.blend_type = "RGBA", "MULTIPLY"
         mul.inputs["Factor"].default_value = 1.0
-        nt.links.new(d.outputs[0], mul.inputs[6])
+        bw = nt.nodes.new("ShaderNodeRGBToBW") if mono else None
+        if mono:
+            nt.links.new(d.outputs[0], bw.inputs[0])
+        nt.links.new((bw or d).outputs[0], mul.inputs[6])
         mul.inputs[7].default_value = (*tint, 1)
         nt.links.new(mul.outputs[2], b.inputs["Base Color"])
     else:
@@ -271,11 +282,9 @@ def link(o, parent=None):
 
 
 def box(name, center, size, mat, rot=(0, 0, 0), bevel=0.0):
-    bpy.ops.mesh.primitive_cube_add(size=1, location=center, rotation=rot)
-    o = bpy.context.active_object
-    o.name = name
-    o.scale = size
-    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    x, y, z = (s / 2 for s in size)
+    o = mesh(name, [(a, b, c) for c in (-z, z) for a, b in ((-x, -y), (x, -y), (x, y), (-x, y))], [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], [], smooth=False)
+    o.location, o.rotation_euler = center, rot
     if bevel:
         mod = o.modifiers.new("bevel", "BEVEL")
         mod.width, mod.segments = bevel, 2
@@ -877,6 +886,9 @@ def sea(size, res, waves, wind, repeat=1, seed=1, col=(0.006, 0.03, 0.04), foam=
     co = nt.nodes.new("ShaderNodeTexCoord")
     nz, bp = nt.nodes.new("ShaderNodeTexNoise"), nt.nodes.new("ShaderNodeBump")
     nz.inputs["Scale"].default_value, nz.inputs["Detail"].default_value = 1.6, 8
+    nz.noise_dimensions = "4D"
+    FLOW.append((nz.inputs["W"], 0.55))
+    WATER.append((o, m))
     bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = 0.35, 0.12
     nt.links.new(co.outputs["Object"], nz.inputs["Vector"])
     nt.links.new(nz.outputs["Fac"], bp.inputs["Height"])
@@ -936,7 +948,11 @@ def foam_patch(name, pts_f, nu, nv, density=0.5, col=(0.8, 0.84, 0.84), scale=0.
     co, uvn = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeSeparateXYZ")
     nz = nt.nodes.new("ShaderNodeTexNoise")
     nz.inputs["Scale"].default_value, nz.inputs["Detail"].default_value, nz.inputs["Roughness"].default_value = scale, 14, 0.72
-    nt.links.new(co.outputs["Object"], nz.inputs["Vector"])
+    mp = nt.nodes.new("ShaderNodeMapping")
+    nz.noise_dimensions = "4D"
+    FLOW.append((nz.inputs["W"], 0.35))
+    nt.links.new(co.outputs["Object"], mp.inputs[0])
+    nt.links.new(mp.outputs[0], nz.inputs["Vector"])
     nt.links.new(co.outputs["UV"], uvn.inputs[0])
 
     def op(kind, a, c):
@@ -957,7 +973,9 @@ def foam_patch(name, pts_f, nu, nv, density=0.5, col=(0.8, 0.84, 0.84), scale=0.
     cl = nt.nodes.new("ShaderNodeClamp")
     nt.links.new(op("MULTIPLY", a, 5.0), cl.inputs[0])
     nt.links.new(cl.outputs[0], b.inputs["Alpha"])
-    return grid(name, nu, nv, pts_f, m, uv=True)
+    o = grid(name, nu, nv, pts_f, m, uv=True)
+    FOAM[o.name] = mp
+    return o
 
 
 def finish(cam=None):
@@ -970,3 +988,166 @@ def finish(cam=None):
     scene.render.use_motion_blur = False
     scene.render.filepath = str(Path(args.out).resolve())
     bpy.ops.render.render(write_still=True)
+
+
+# ---------------------------------------------------------------- motion
+def ease(u):
+    """0..1 with a soft start and stop but no dead stretch in the middle."""
+    u = max(0.0, min(1.0, u))
+    return 0.35 * u + 0.65 * u * u * (3 - 2 * u)
+
+
+def wob(t, seed, rate=1.0):
+    """Smooth pseudo-random value in about -1..1."""
+    r = random.Random(seed)
+    return sum(math.sin(t * rate * r.uniform(0.6, 1.7) * TAU * 0.5 + r.uniform(0, TAU)) for _ in range(3)) / 2.2
+
+
+def water_moves(vel=(0, 0), speed=1.0):
+    """Waves evolve; the tiles slide by `vel` (m/s), which reads as the ship making way."""
+    base = [(o, m, o.location.copy()) for o, m in WATER]
+
+    def f(t):
+        for o, m, p0 in base:
+            m.time = 2.0 + t * speed
+            o.location = (p0.x + vel[0] * t, p0.y + vel[1] * t, p0.z)
+        for s, r in FLOW:
+            s.default_value = 5 + r * t
+    ANIM.append(f)
+
+
+def foam_moves(vel, only=""):
+    ms = [m for n, m in FOAM.items() if n.startswith(only)]
+
+    def f(t):
+        for m in ms:
+            m.inputs["Location"].default_value = (-vel[0] * t, -vel[1] * t, 0)
+    ANIM.append(f)
+
+
+def dolly(p0, l0, p1, l1, dur, shake=0.0):
+    """Eased move of the scene camera from (p0 looking at l0) to (p1 looking at l1)."""
+    c = scene.camera
+    p0, l0, p1, l1 = map(Vector, (p0, l0, p1, l1))
+
+    def f(t):
+        u = ease(t / dur)
+        p, q = p0.lerp(p1, u), l0.lerp(l1, u)
+        if shake:
+            p = p + Vector((wob(t, 1), wob(t, 2), wob(t, 3))) * shake
+        c.location = p
+        c.rotation_euler = (q - p).to_track_quat("-Z", "Y").to_euler()
+    ANIM.append(f)
+
+
+def orbit(center, a0, a1, r, z, look, dur):
+    c = scene.camera
+
+    def f(t):
+        a = a0 + (a1 - a0) * ease(t / dur)
+        p = Vector((center[0] + math.cos(a) * r, center[1] + math.sin(a) * r, z))
+        c.location, c.rotation_euler = p, (Vector(look) - p).to_track_quat("-Z", "Y").to_euler()
+    ANIM.append(f)
+
+
+def rock(o, roll=2.0, pitch=0.8, heave=0.3, period=7.0, phase=0.0, yaw=0.0):
+    """A ship working in a seaway, about its built attitude."""
+    l0, r0 = o.location.copy(), o.rotation_euler.copy()
+
+    def f(t):
+        a = TAU * t / period + phase
+        o.rotation_euler = (r0.x + math.radians(pitch) * math.sin(a * 1.31 + 0.7), r0.y + math.radians(roll) * math.sin(a), r0.z + yaw * t)
+        o.location.z = l0.z + heave * math.sin(a * 1.31 + 2.0)
+    ANIM.append(f)
+
+
+def falling(name, n, bounds, vel, size, mats, wobble=0.6, streak=None, seed=5, keep=None):
+    """n small quads (rain, snow, confetti) that fall and wrap inside `bounds` ((x0,x1),(y0,y1),(z0,z1))."""
+    import numpy as np
+    g = np.random.default_rng(seed)
+    lo, hi = np.array([b[0] for b in bounds]), np.array([b[1] for b in bounds])
+    p0, ph, sp = g.uniform(lo, hi, (n, 3)), g.uniform(0, TAU, (n, 3)), g.uniform(0.75, 1.25, (n, 1))
+    o = mesh(name, [(0, 0, 0)] * (4 * n), [(4 * i, 4 * i + 1, 4 * i + 2, 4 * i + 3) for i in range(n)], mats, [i % len(mats) for i in range(n)], smooth=False)
+    v = np.array(vel, float)
+
+    def f(t):
+        p = p0 + v * sp * t
+        p[:, 0] += wobble * np.sin(ph[:, 0] + t * 1.7) * 0.4
+        p[:, 1] += wobble * np.sin(ph[:, 1] + t * 1.3) * 0.4
+        p = lo + np.mod(p - lo, hi - lo)
+        if streak is not None:
+            a, b = np.tile(np.array(streak) * 0.5, (n, 1)) * sp, np.tile([size, 0, 0], (n, 1))
+        else:
+            q = ph + t * np.array([5.0, 3.6, 4.3]) * wobble
+            a = np.stack([np.cos(q[:, 0]) * np.cos(q[:, 1]), np.sin(q[:, 0]) * np.cos(q[:, 1]), np.sin(q[:, 1])], 1)
+            b = np.stack([-np.sin(q[:, 0]) * np.cos(q[:, 2]), np.cos(q[:, 0]) * np.cos(q[:, 2]), np.sin(q[:, 2])], 1)
+            a, b = a * size, b * size * 0.55
+        if keep is not None:
+            a = a * keep(p)[:, None]
+        o.data.vertices.foreach_set("co", np.stack([p - a - b, p + a - b, p + a + b, p - a + b], 1).ravel())
+        o.data.update()
+    ANIM.append(f)
+    return o
+
+
+def phases(objs, k=3, rate=0.35, seed=1):
+    """k independently timed copies of each baked figure; the 'idle' shape key drives small movement."""
+    out = []
+    for i, o in enumerate(objs):
+        for j in range(k):
+            c = o.copy()
+            c.data = o.data.copy()
+            out.append(c)
+            kb = c.data.shape_keys and c.data.shape_keys.key_blocks.get("idle")
+            if kb:
+                s = seed * 1000 + i * 17 + j
+                ANIM.append(lambda t, kb=kb, s=s: setattr(kb, "value", 0.5 + 0.5 * max(-1, min(1, wob(t, s, rate)))))
+    return out
+
+
+def sway(o, amp=0.8, seed=0, rate=0.45):
+    """Weight shifting: a small lean about the feet, which stay planted."""
+    r0 = o.rotation_euler.copy()
+
+    def f(t):
+        o.rotation_euler = (r0.x + math.radians(amp) * wob(t, seed, rate), r0.y + math.radians(amp) * wob(t, seed + 1, rate), r0.z)
+    ANIM.append(f)
+
+
+def flicker(lamp, flame=None, amp=0.10, seed=3):
+    e0, s0 = lamp.data.energy, flame.scale.copy() if flame else None
+
+    def f(t):
+        k = 1 + amp * wob(t, seed, 5.0) + amp * 0.5 * wob(t, seed + 1, 11.0)
+        lamp.data.energy = e0 * k
+        if flame:
+            flame.scale = (s0.x * (2 - k), s0.y * (2 - k), s0.z * (1 + (k - 1) * 2.2))
+    ANIM.append(f)
+
+
+def render_clip(dur):
+    """Still (default), one moment (--at), or every frame into a folder; finished frames are skipped, so a run can resume."""
+    if not args.clip:
+        for f in ANIM:
+            f(args.at or 0.0)
+        return finish()
+    import os
+    setup_render()
+    r = scene.render
+    r.use_motion_blur, r.use_persistent_data = False, True
+    r.image_settings.file_format, r.image_settings.color_mode, r.image_settings.compression = "PNG", "RGB", 30
+    out = Path(args.out).resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    n = round(dur * FPS)
+    for i in range(0, n, args.every):
+        p = out / f"{i:04d}.png"
+        if p.exists() and p.stat().st_size > 10000:
+            continue
+        for f in ANIM:
+            f(i / FPS)
+        scene.cycles.seed = i
+        r.filepath = str(out / f"{i:04d}.part.png")
+        bpy.ops.render.render(write_still=True)
+        os.replace(r.filepath, p)
+        print("FRAME", i, "of", n, flush=True)
+    (out / "DONE").write_text(str(n))

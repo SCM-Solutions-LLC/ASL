@@ -150,12 +150,13 @@ def ensign_mat():
     return m
 
 
-def make_ship(sails="full", brace=0.35, wind=1.0, seed=1, ensign=True, name="ship", lit=False):
+def _build(sails="full", brace=0.35, wind=1.0, seed=1, ensign=True, name="ship", lit=False, fph=0.0, sph=0.0, split=None):
     """sails: full, reefed (storm canvas, some blown out) or furled. brace: yard angle in radians."""
     R = random.Random(seed)
     black, band, copper, inner = [hull_mat(k) for k in ("black", "band", "copper", "inner")]
     deckm = scanned("deck", "wood_floor_deck", 2.4, tint=(0.95, 0.85, 0.7))
-    spar = plain("spar", (0.20, 0.105, 0.04), 0.45)
+    spar = scanned("spar", "weathered_planks", 2.6, tint=(0.62, 0.40, 0.22), rough=0.55, bump=0.25)
+    teak = scanned("teak", "weathered_planks", 0.9, tint=(0.60, 0.44, 0.29), bump=0.5)
     dark = plain("tarred", (0.02, 0.017, 0.014), 0.6)
     white = plain("shipwhite", (0.62, 0.58, 0.48), 0.5)
     gilt = plain("gilt", (0.62, 0.38, 0.10), 0.35, metal=0.6)
@@ -248,7 +249,10 @@ def make_ship(sails="full", brace=0.35, wind=1.0, seed=1, ensign=True, name="shi
     zd = lambda t: rail(t) - 1.35
     for y, sx, sy in ((9, 3.0, 2.6), (3.6, 2.4, 2.4), (-5.5, 2.6, 2.2)):
         t = (y + LEN / 2) / LEN
-        P.append(box("hatch", (0, y, zd(t) + 0.22), (sx, sy, 0.4), dark, bevel=0.04))
+        P.append(box("hatch", (0, y, zd(t) + 0.22), (sx, sy, 0.4), teak, bevel=0.04))
+        P.append(box("hatchwell", (0, y, zd(t) + 0.425), (sx - 0.3, sy - 0.3, 0.02), dark))
+        P += [box("grate", (-sx / 2 + 0.2 + i * 0.13, y, zd(t) + 0.45), (0.055, sy - 0.3, 0.05), teak) for i in range(int((sx - 0.3) / 0.13))]
+        P += [box("grate", (0, y - sy / 2 + 0.2 + i * 0.13, zd(t) + 0.452), (sx - 0.3, 0.055, 0.05), teak) for i in range(int((sy - 0.3) / 0.13))]
     P.append(cyl("capstan", (0, -8.2, zd(0.34) + 0.6), 0.5, 1.2, spar, r2=0.36))
     P.append(box("binnacle", (0, -18.4, zd(0.15) + 0.6), (1.3, 0.5, 1.2), spar, bevel=0.03))
     P.append(cyl("wheel", (0, -19.3, zd(0.14) + 0.95), 0.85, 0.12, spar, rot=(PI2, 0, 0), verts=20))
@@ -261,6 +265,7 @@ def make_ship(sails="full", brace=0.35, wind=1.0, seed=1, ensign=True, name="shi
     ropes, thin = [], []
     tops = {}
     for mk, (my, s) in MASTS.items():
+        mark = (len(P), len(ropes), len(thin))
         t = (my + LEN / 2) / LEN
         d = zd(t)
         rake = -0.03 if mk != "mizzen" else -0.06
@@ -307,7 +312,7 @@ def make_ship(sails="full", brace=0.35, wind=1.0, seed=1, ensign=True, name="shi
             def sf(u, v, z=z, zl=zl, L=L, Ll=Ll, bul=bul, ph=ph, pos=pos, q=q):
                 w = L * 0.90 * (1 - v) + Ll * 0.90 * v
                 x = (u - 0.5) * w
-                depth = bul * math.sin(math.pi * min(1, v * 0.86 + 0.06)) * (1 - (abs(u - 0.5) * 2) ** 2.4) + 0.10 * math.sin(u * 24 + ph) * v * (1 - v)
+                depth = bul * math.sin(math.pi * min(1, v * 0.86 + 0.06)) * (1 - (abs(u - 0.5) * 2) ** 2.4) + 0.10 * math.sin(u * 24 + ph) * v * (1 - v) + 0.013 * L * math.sin(u * 7 + v * 5 + ph - sph) * v ** 0.5 * (1.1 - v * 0.5)
                 arch = 0.10 * (z - zl) * (1 - (2 * u - 1) ** 2) * v ** 3  # curved foot
                 return tuple(pos(x * (1 - 0.05 * math.sin(math.pi * v)), 0.25 + depth, z - 0.15 - (z - zl) * v + arch))
             o = grid("sail", 36, 24, sf, [sm], uv=True)
@@ -351,6 +356,9 @@ def make_ship(sails="full", brace=0.35, wind=1.0, seed=1, ensign=True, name="shi
                 z = 6.4 + (rail(tt(y)) - 7.6) * 0.86
                 ropes.append([Vector((sx * (half(tt(y), z) + 0.6), y, z)), at(hz) + Vector((0, 0.7, 0))])
         tops[mk] = (at, H, d)
+        if mk == split:
+            Q, qr, qt = P[mark[0]:], ropes[mark[1]:], thin[mark[2]:]
+            del P[mark[0]:], ropes[mark[1]:], thin[mark[2]:]
     F, Mn, Mz = tops["fore"], tops["main"], tops["mizzen"]
     stays = [(F[0](F[1][1]), bs0.lerp(bs1, 0.78)), (F[0](F[1][2]), bs1), (F[0](F[1][3] - 1.5), jb), (Mn[0](Mn[1][1]), F[0](F[2] + 2)), (Mn[0](Mn[1][2]), F[0](F[1][1])), (Mn[0](Mn[1][3] - 1.5), F[0](F[1][2])),
              (Mz[0](Mz[1][1]), Mn[0](Mn[2] + 3)), (Mz[0](Mz[1][2]), Mn[0](Mn[1][1])), (Mz[0](Mz[1][3] - 1.5), Mn[0](Mn[1][2])), (bs1, Vector((0, LEN / 2 + 1.0, 1.2))), (jb, bs1 + Vector((0, 0.3, -4.5))), (bs1 + Vector((0, 0.3, -4.5)), Vector((0, LEN / 2 + 1.2, 2.4)))]
@@ -376,10 +384,52 @@ def make_ship(sails="full", brace=0.35, wind=1.0, seed=1, ensign=True, name="shi
         P.append(grid("driver", 18, 18, lambda u, v: tuple(g0.lerp(g1, u).lerp(b0.lerp(b1, u * 0.94), v) + Vector((sg * 1.2 * math.sin(3.14 * u) * math.sin(3.14 * v), 0, 0))), [sm], uv=True))
     if ensign:
         fl = g1 + Vector((0, -0.2, -0.3))
-        P.append(grid("ensign", 26, 10, lambda u, v: tuple(fl + Vector((sg * u * 2.2 + 0.35 * math.sin(u * 9 + v) * u, -u * 5.2, -2.9 * (1 - v) - 0.5 * u * u + 0.15 * math.sin(u * 7)))), [ensign_mat()], uv=True))
+        P.append(grid("ensign", 26, 10, lambda u, v: tuple(fl + Vector((sg * u * 2.2 + 0.45 * math.sin(u * 9 + v - fph) * u, -u * 5.2, -2.9 * (1 - v) - 0.5 * u * u + 0.18 * math.sin(u * 7 - fph) * u))), [ensign_mat()], uv=True))
     ropes.append([g1, b1])
     P += [lines("standing", ropes, 0.045, rope), lines("running", thin, 0.02, rope)]
+    if split:
+        return join(P, name), join(Q + [lines("qs", qr, 0.045, rope), lines("qt", qt, 0.02, rope)], name + "_mast")
     return join(P, name)
+
+
+def make_ship(sails="full", alive=False, split=None, **kw):
+    """The ship as one mesh. alive=True adds shape keys so the ensign streams and the canvas works; call ship.breathe(o)."""
+    kw["sails"] = sails
+    first = _build(split=split, **kw)
+    o, mast = first if split else (first, None)
+    if alive:
+        import numpy as np
+
+        def co(f, s):
+            q = _build(fph=f, sph=s, split=split, **kw)
+            q = q if split else (q,)
+            a = np.empty(len(q[0].data.vertices) * 3)
+            q[0].data.vertices.foreach_get("co", a)
+            for x in q:
+                bpy.data.objects.remove(x)
+            return a
+        p0 = np.empty(len(o.data.vertices) * 3)
+        o.data.vertices.foreach_get("co", p0)
+        cf, cs = (p0 - co(math.pi, 0)) / 2, (p0 - co(0, math.pi)) / 2
+        base = p0 - cf - cs
+        sf_, ss = co(PI2, 0) - (p0 - cf), co(0, PI2) - (p0 - cs)
+        o.data.vertices.foreach_set("co", base)
+        o.shape_key_add(name="Basis")
+        for n, d in (("fc", cf), ("fs", sf_), ("sc", cs), ("ss", ss)):
+            k = o.shape_key_add(name=n)
+            k.slider_min, k.slider_max = -1, 1
+            k.data.foreach_set("co", base + d)
+    return (o, mast) if split else o
+
+
+def breathe(o, flag=6.5, canvas=2.2, phase=0.0):
+    from kit import ANIM
+    k = o.data.shape_keys.key_blocks
+
+    def f(t):
+        a, b = flag * t + phase, canvas * t + phase
+        k["fc"].value, k["fs"].value, k["sc"].value, k["ss"].value = math.cos(a), math.sin(a), math.cos(b), math.sin(b)
+    ANIM.append(f)
 
 
 PI2 = math.pi / 2

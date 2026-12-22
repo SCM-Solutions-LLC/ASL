@@ -703,7 +703,7 @@ def uniform(rig, objs, gold):
 
 
 # ---------------------------------------------------------------- i: the Greenwich time ball
-def flamsteed(M=Matrix()):
+def flamsteed(M=Matrix(), timeball=True):
     """Flamsteed House (Wren, 1675-76), river front: brick with stone quoins, the tall Octagon Room, two turrets.
     The 1833 time ball stands on a mast on the eastern turret."""
     brick = scanned("brick", "red_brick", 1.7, tint=(0.66, 0.50, 0.42), bump=0.7)
@@ -754,8 +754,9 @@ def flamsteed(M=Matrix()):
     dark = plain("tball", (0.045, 0.014, 0.010), 0.42)
     P.append(cyl("mast", (mx, my, 19.2), 0.13, 7.2, wood, verts=20))
     P.append(cyl("collar", (mx, my, 16.5), 0.5, 0.35, lead))
-    P.append(ball("timeball", (mx, my, 20.4), 0.76, dark, seg=48))
-    for k in range(8):
+    if timeball:
+        P.append(ball("timeball", (mx, my, 20.4), 0.76, dark, seg=48))
+    for k in range(8 if timeball else 0):
         a = k * PI / 8
         P.append(ring("seam", (mx, my, 20.4), 0.763, 0.010, plain("seam", (0.02, 0.008, 0.006), 0.5), rot=(PI / 2, 0, a)))
     for a in (0, PI / 2):
@@ -798,11 +799,11 @@ def tree(seed, h=9.0):
     return join(P, "tree")
 
 
-def scene_i():
+def scene_i(timeball=True):
     hdri("kloofendal_48d_partly_cloudy_puresky", 0.85, 120, tint=(1.0, 0.95, 0.87))
     sun(38, 215, 3.8, (1, 0.88, 0.70), 0.8)
     # x east-west (east = -x), +y south, -y north to the river. The camera looks north past the house.
-    flamsteed()
+    flamsteed(timeball=timeball)
     grass = scanned("park", "grass_ground", 7, tint=(0.42, 0.50, 0.26), bump=0.6)
     hz = lambda x, y: -0.1 if y > -9 else -0.1 - 45 * (1 - math.exp(-(-9 - y) / 70)) + 1.0 * math.sin(x * 0.03) * min(1, (-9 - y) / 60)
     grid("hill", 90, 130, lambda u, v: ((u - 0.5) * 900, 40 - v * 700, hz((u - 0.5) * 900, 40 - v * 700)), [grass])
@@ -1103,7 +1104,9 @@ def scene_k():
     camera((1.0, -15.5, 1.75), (0, 2, 8.4), 36)
 
 
-if args.scene == "bake":
+if __name__ != "__main__":
+    pass
+elif args.scene == "bake":
     people.bake()
 elif args.scene == "lineup":
     hdri("kloofendal_48d_partly_cloudy_puresky", 1.0, 60)

@@ -6,7 +6,7 @@ import urllib.request as u
 from pathlib import Path
 
 A = Path(__file__).resolve().parents[2] / "tools" / "blender" / "assets"
-TEX = "damp_beach_sand_02 coast_sand_rocks_02 wood_floor_deck dark_paneled_wood wood_table_worn red_brick white_sandstone_blocks_02 asphalt_02 roof_slates_02 weathered_planks snow_02 rock_face_03 cobblestone_embedded_asphalt grass_ground".split()
+TEX = "damp_beach_sand_02 coast_sand_rocks_02 wood_floor_deck dark_paneled_wood wood_table_worn red_brick white_sandstone_blocks_02 asphalt_02 roof_slates_02 weathered_planks snow_02 rock_face_03 cobblestone_embedded_asphalt grass_ground rough_linen".split()
 HDR = "kloofendal_48d_partly_cloudy_puresky qwantani_dawn_puresky qwantani_night_puresky kloofendal_misty_morning_puresky wasteland_clouds_puresky".split()
 MOD = "seadogs_compass".split()
 

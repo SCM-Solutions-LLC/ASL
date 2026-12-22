@@ -76,7 +76,7 @@ def on_head(rig, objs, build):
 
 
 def hat(kind, col=(0.02, 0.02, 0.022)):
-    felt = plain("felt", col, 0.75, sheen=0.3)
+    felt = plain("beaver", col, 0.85) if kind == "cocked" else plain("felt", col, 0.75, sheen=0.3)
     gold = plain("lace", (0.75, 0.48, 0.12), 0.35, metal=0.7)
 
     def lathe(prof, mat, sx=1.0, sy=1.15, curl=0.0):
@@ -107,8 +107,6 @@ def hat(kind, col=(0.02, 0.02, 0.022)):
             return [lathe([(0.24, 0.02), (0.238, 0.03), (0.11, 0.02), (0.112, 0.09), (0.08, 0.12), (0.0, 0.122)], felt, sy=1.05, curl=0.03), ball("plume", (0.09, 0.02, 0.09), 0.07, plain("plume", tuple(min(1, c * 2 + 0.05) for c in col), 0.9), scale=(0.8, 1.4, 0.7), seg=12)]
         if kind == "shako":
             return [lathe([(0.108, -0.01), (0.106, 0.15), (0.112, 0.16), (0.0, 0.16)], felt), cyl("plate", (0, 0.122, 0.075), 0.035, 0.01, gold, rot=(math.pi / 2, 0, 0)), mesh("peak", [(-0.08, 0.10, 0.0), (0.08, 0.10, 0.0), (0.05, 0.175, -0.025), (-0.05, 0.175, -0.025)], [(0, 1, 2, 3)], felt)]
-        if kind == "cocked":
-            felt = plain("beaver", col, 0.85)
         if kind == "cocked":  # a captain's cocked hat worn fore and aft: two tall flaps pressed together, peaks front and back
             def fan(sx):
                 def f(u, v):
@@ -121,8 +119,8 @@ def hat(kind, col=(0.02, 0.02, 0.022)):
             s = []
             for sx in (1, -1):
                 s.append(grid("flap", 40, 12, fan(sx), [felt]))
-                s.append(lines("hatlace", [[fan(sx)(i / 40, 1.0) for i in range(41)]], 0.0065, gold))
-            s.append(lines("loop", [[(0.098, 0.05, 0.02), (0.075, 0.045, 0.07), (0.040, 0.04, 0.120)]], 0.006, gold))
+                s.append(lines("hatlace", [[fan(sx)(i / 40, 1.0) for i in range(41)]], 0.0035, gold))
+            s.append(lines("loop", [[(0.098, 0.05, 0.02), (0.075, 0.045, 0.07), (0.040, 0.04, 0.120)]], 0.0035, gold))
             s.append(cyl("cockade", (0.048, 0.04, 0.110), 0.028, 0.008, plain("cockade", (0.008, 0.008, 0.008), 0.5), rot=(0, math.pi / 2, 0)))
             s.append(ball("button", (0.100, 0.05, 0.02), 0.010, gold, seg=12))
             return s
@@ -171,6 +169,9 @@ CAST = {
     "m07d": dict(coat=(0.02, 0.02, 0.022), hatk="topper", pose_name="pockets", tilt=-0.5),
     "f07a": dict(sex="f", coat=(0.10, 0.025, 0.03), skirt=(0.10, 0.025, 0.03), hatk="wide", hatc=(0.04, 0.02, 0.02), pose_name="stand", tilt=-0.5),
     "f07b": dict(sex="f", age="young", coat=(0.03, 0.05, 0.08), skirt=(0.03, 0.05, 0.08), hatk="wide", hatc=(0.10, 0.09, 0.07), pose_name="cheer1"),
+    "m07e": dict(coat=(0.06, 0.055, 0.05), hatk="bowler", hatc=(0.03, 0.028, 0.026), pose_name="stand", tilt=-0.5),
+    "m07f": dict(coat=(0.028, 0.022, 0.018), hatk="bowler", pose_name="talk", tilt=-0.5, age="young"),
+    "f07c": dict(sex="f", coat=(0.07, 0.055, 0.04), skirt=(0.07, 0.055, 0.04), hatk="wide", hatc=(0.025, 0.02, 0.02), pose_name="hug", tilt=-0.5),
     "now1": dict(coat=(0.04, 0.10, 0.2), legs=(0.02, 0.025, 0.04), pose_name="cheer", hatk="cap", hatc=(0.3, 0.05, 0.04), garment="male_casualsuit01", age="young"),
     "now2": dict(coat=(0.28, 0.06, 0.04), legs=(0.02, 0.025, 0.04), pose_name="cheer1", garment="male_casualsuit01"),
     "now3": dict(sex="f", coat=(0.25, 0.2, 0.05), legs=(0.03, 0.03, 0.04), pose_name="cheer", garment="female_casualsuit01", age="young"),
@@ -185,6 +186,18 @@ def bake():
         spec = dict(spec)
         rig, parts, _ = brit(seed=11 + i, **spec)
         o = join(parts, "P_" + k)
+        # the same figure a moment later: head turned, arms shifted; blended by the "idle" shape key
+        pn = spec.get("pose_name", "stand")
+        up = "cheer" in pn
+        POSES["_later"] = {b: ((v[0] + (0.16 if up else 0.03) * (1 if ".L" in b else -0.7), v[1] + (0.22 if up else 0.07), v[2] - (0.22 if up else 0.0)) if isinstance(v, tuple) and "arm" in b else v) for b, v in POSES[pn].items()}
+        rig2, parts2, _ = brit(seed=11 + i, **{**spec, "pose_name": "_later", "look": spec.get("look", 0) + (0.12 if up else 0.30) * (1 if i % 2 else -1), "tilt": spec.get("tilt", 0) + 0.06})
+        o2 = join(parts2, "L_" + k)
+        if len(o2.data.vertices) == len(o.data.vertices):
+            o.shape_key_add(name="Basis")
+            kb = o.shape_key_add(name="idle")
+            kb.data.foreach_set("co", [c for v in o2.data.vertices for c in v.co])
+        else:
+            print("NO IDLE", k, len(o.data.vertices), len(o2.data.vertices))
         for x in list(bpy.data.objects):
             if x not in keep and x is not o:
                 bpy.data.objects.remove(x)
