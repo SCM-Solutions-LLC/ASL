@@ -1,0 +1,116 @@
+Why do we drop a ball on New Year's Eve?
+The first ball drops weren't for parties.
+They were there to keep ships on course.
+It's 1815.
+The Arniston is sailing to England with families and sick or disabled soldiers on board.
+But it's missing one thing: a clock accurate enough to navigate by.
+The owners reportedly call it a needless expense.
+At sea, that clock tells you how far east or west you are.
+Without one, the crew has to copy its position from the other ships.
+Then, off the tip of Africa, a storm separates them.
+They spot land, but think they've already passed the Cape of Good Hope.
+They turn northwest, expecting open ocean.
+Instead, a reef traps them close to shore, and the ship breaks apart.
+More than three hundred people die.
+Only six survive.
+But owning a clock isn't enough.
+It has to be right.
+One minute off, at the equator, puts you about seventeen miles from where you think you are.
+So a navy captain, Robert Wauchope, has an idea.
+Put a big ball on a pole above the harbor, and drop it at the same time every day.
+In 1833, one goes up in Greenwich, London.
+At one o'clock, it falls, and sailors set their clocks.
+The idea spreads, all the way to New York.
+And in 1907, the New York Times needs a new way to mark midnight, because the city has banned its fireworks.
+So it lowers a ball, like the sailors' signal, covered in a hundred light bulbs.
+Today, in Idaho, they drop a giant potato.
+Ships don't need time balls anymore.
+So why do you think we still keep the tradition alive?
+---
+SOURCES (every claim in the script, with the passage or figure behind it)
+
+Voice: kit_src/new-year-ball/narration_v3.wav (Huhnestly narrator clone, Qwen3-TTS 1.7B Base).
+The longer extracts and period details are in kit_src/new-year-ball/SOURCES.md.
+
+Sources, read on 2026-12-22 (ET):
+- AJ1816: "Loss of the Arniston. Cape Lagullas", sworn narrative of Charles Stewart Scott,
+  carpenter's mate, Cape Town, 27 June 1815, Asiatic Journal, vol. II, July 1816, pp. 32-34.
+  https://archive.org/details/in.ernet.dli.2015.530479
+- HALL1820: Basil Hall, Edinburgh Philosophical Journal, vol. 2, no. 4, April 1820, pp. 280-282.
+  https://archive.org/details/edinburghphiloso21820brew
+- HALL1840: Basil Hall, Fragments of Voyages and Travels (collected ed., 1840), pp. 87-88.
+  https://archive.org/details/india.history.resource.36928
+- RMG1: Royal Museums Greenwich, object 79752. https://www.rmg.co.uk/collections/objects/rmgc-object-79752
+- RMG2: Royal Museums Greenwich, object 247981. https://www.rmg.co.uk/collections/objects/rmgc-object-247981
+- SSM: South Street Seaport Museum, "Time Balls". https://southstreetseaportmuseum.org/time-balls/
+- TSA: Times Square Alliance, history of the New Year's Eve ball. https://www.timessquarenyc.org/nye/nye-history-times-square-ball
+- BRIT: Encyclopaedia Britannica, on the Times Square New Year's Eve ball. 
+  https://www.britannica.com/today-in-history/December-31-Times-Square-ball-drop
+- SMAG: Smithsonian magazine, 31 Dec 2024, on the first Times Square ball drop.
+  https://www.smithsonianmag.com/smart-news/the-first-ever-times-square-ball-drop-was-held-atop-the-new-york-times-headquarters-on-this-day-in-1907-starting-a-cherished-tradition-180985753/
+- NOAA: "Geodesy for the Layman". https://geodesy.noaa.gov/PUBS_LIB/Geodesy4Layman/geo4lay.pdf
+- IDA: Idaho New Year's Eve potato drop. https://idahopotatodrop.com/
+
+Claims:
+1. "Why do we drop a ball on New Year's Eve?" A question; the Times Square ball drop (TSA).
+2. "The first ball drops weren't for parties. They were there to keep ships on course." The first
+   time ball was Wauchope's at Portsmouth in 1829 (RMG1, SSM). The Greenwich ball of 1833 was "a time
+   signal for mariners" (RMG1). Wauchope: "There will be no port of any consequence into which a
+   ship can enter, where an accurate rate for the time-pieces on board may not be found" (SSM);
+   those timepieces were how a ship found its longitude (item 6).
+3. "It's 1815. The Arniston is sailing to England with families and sick or disabled soldiers on
+   board." Wrecked 30 May 1815 (AJ1816); "returning with invalids to the number of several
+   hundred, together with upwards of fifty women and children" (HALL1820). All three accounts say
+   "invalids"; an invalid is a sick or disabled person. None mentions wounds.
+4. "a clock accurate enough to navigate by": "She had no chronometer on board" (HALL1840).
+5. "The owners reportedly call it a needless expense": "the owners considered the expense needless"
+   (HALL1840, reporting the ship's master). HALL1820 says he does not know whether the cause was
+   ignorance or economy; the later, more specific account is used.
+6. "that clock tells you how far east or west you are": longitude by chronometer (HALL1840, SSM).
+7. "the crew has to copy its position from the other ships": "It was the daily practice to
+   telegraph the longitude to the Arniston" (HALL1820).
+8. "off the tip of Africa, a storm separates them": "parted company from the convoy, owing to
+   stress of weather" (AJ1816).
+9. "They spot land, but think they've already passed the Cape of Good Hope": "supposing the land
+   seen was near Table Bay" (AJ1816), which lies beyond the Cape for a ship sailing west; the
+   journal's editor and Hall both say the captain believed he had passed the Cape of Good Hope.
+10. "They turn northwest, expecting open ocean": "bore up N.W. and set the foresail, intending to run
+   for St. Helena" (AJ1816). Hall 1840 also gives a course to
+   the north and west.
+11. "a reef traps them close to shore, and the ship breaks apart": "Lagullas reef, which we could
+   not weather on either tack; being completely embayed"; "quite in pieces"; the shore "about a
+   mile and a half distant" (AJ1816).
+12. "More than three hundred people die. Only six survive.": "about 350 persons, only six men
+   reached the shore" (AJ1816). Hall's later book gives about 500 aboard; the lower figure is used.
+   HALL1820 says "only four or five sailors" survived; the sworn 1815 account says six.
+13. "One minute off, at the equator, puts you about seventeen miles from where you think you are":
+   equatorial circumference 24,901 miles (NOAA) / 1,440 minutes in a day = 17.3 miles.
+14. "a navy captain, Robert Wauchope, has an idea... a big ball on a pole... drop it at the same
+   time every day": "the invention of Captain Wauchope" (RMG1). No source says the Arniston
+   inspired him, and the script does not claim it.
+15. "In 1833, one goes up in Greenwich, London. At one o'clock, it falls, and sailors set their
+   clocks.": "dropped at 1pm every day, was mounted in 1833 as a time signal for mariners" (RMG1).
+16. "The idea spreads, all the way to New York.": noon time ball on the Western Union building
+   from September 1877 (SSM).
+17. "in 1907, the New York Times needs a new way to mark midnight, because the city has banned its
+   fireworks. So it lowers a ball, like the sailors' signal, covered in a hundred light bulbs.": iron and
+   wood ball, one hundred 25-watt bulbs, (SSM, TSA); after the fireworks ban (TSA, BRIT).
+   "Like" is a comparison only: Smithsonian magazine and Britannica (SMAG, BRIT) say the time ball was probably
+   the inspiration, and no source proves it.
+18. "Today, in Idaho, they drop a giant potato.": annual event, checked December 2026 (IDA).
+19. "Ships don't need time balls anymore.": "wireless noon signals can be used by almost every
+   steamer", so time balls were dismantled (SSM).
+20. "So why do you think we still keep the tradition alive?" Open question, no claim.
+
+On screen (A6), all illustrative and not to scale unless noted:
+- All scenes are 3D illustrations. Invented faces, dress colours, weather and camera distances are
+  listed in kit_src/new-year-ball/SOURCES.md.
+- Longitude globe (20.6-25.2 s): real coastlines and today's borders (Natural Earth). Labels
+  "LONDON TIME" and "NOON HERE". The dial is computed: at local noon on the ship, London time is
+  12:00 minus one hour for every 15 degrees east. The ship's path is illustrative.
+- Two capes map (33.2-36.2 s): Natural Earth. "WHERE THEY ARE" near Cape Agulhas and "WHERE THEY
+  THINK THEY ARE" off Table Bay (item 9), plus "Cape of Good Hope". Exact positions at that moment are not recorded.
+- One minute map (51.4-57.0 s): Natural Earth, coast of Gabon at the equator. "ONE MINUTE OFF",
+  "ABOUT 17 MILES", "YOU ARE HERE", "WHERE YOU THINK YOU ARE". The two ships are drawn 0.25 degrees
+  of longitude apart, to scale with the map; the ships themselves are not to scale.
+- End card, not voiced: "Follow for more science and history" with the channel handles.
