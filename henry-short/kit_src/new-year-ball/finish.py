@@ -1,7 +1,7 @@
 """Grade raw renders (soft bloom, vignette, fine grain).
   finish.py RAWDIR            stills a.jpg..k.jpg -> stills/ and contact_sheet.jpg
   finish.py --one IN OUT [night]
-  finish.py --clip FRAMESDIR OUT.mp4 [night]    30 fps H.264"""
+  finish.py --clip FRAMESDIR OUT.mp4 [night] [lift]    30 fps H.264; lift opens the shadows for phones"""
 import subprocess
 import sys
 from pathlib import Path
@@ -29,9 +29,10 @@ def blur(a, r):
 GAUSS = {}
 
 
-def grade(im, night=False, seed=1):
+def grade(im, night=False, seed=1, gamma=1.0):
     a = np.asarray(im.convert("RGB"), np.float32) / 255
     assert a.shape == (1920, 1080, 3), a.shape
+    a = a ** gamma
     b = blur((a - 0.72) / 0.28, 26) * 0.22
     if night:  # the bare bulbs flare: a tight halo and a wide warm one, from near-white pixels only
         hot = (a.min(2, keepdims=True) > 0.92) * np.ones(3, np.float32)
@@ -41,13 +42,13 @@ def grade(im, night=False, seed=1):
     return (np.clip(a, 0, 1) * 255).astype("uint8")
 
 
-def clip(src, dst, night):
+def clip(src, dst, night, gamma):
     fs = sorted(Path(src).glob("[0-9][0-9][0-9][0-9].png"))
     n = int((Path(src) / "DONE").read_text())
     assert len(fs) == n, f"{len(fs)} of {n} frames"
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920", "-r", "30", "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-maxrate", "30M", "-bufsize", "30M", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", "-an", str(dst)], stdin=subprocess.PIPE)
     for i, f in enumerate(fs):
-        p.stdin.write(grade(Image.open(f), night, i).tobytes())
+        p.stdin.write(grade(Image.open(f), night, i, gamma).tobytes())
     p.stdin.close()
     assert p.wait() == 0
     print(dst, n, "frames", round(Path(dst).stat().st_size / 1e6, 1), "MB")
@@ -70,9 +71,9 @@ def stills(raw):
 
 if __name__ == "__main__":
     v = sys.argv[1:]
-    night = v[-1] == "night"
+    night = "night" in v
     if v[0] == "--clip":
-        clip(v[1], v[2], night)
+        clip(v[1], v[2], night, 0.84 if "lift" in v else 1.0)
     elif v[0] == "--one":
         Image.fromarray(grade(Image.open(v[1]), night)).save(v[2], quality=92)
     else:
