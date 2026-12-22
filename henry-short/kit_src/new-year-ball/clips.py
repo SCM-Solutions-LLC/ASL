@@ -317,14 +317,20 @@ def c08():
 
 
 def c09():
+    import numpy as np
     D = 5.2
-    made = []
+    made, slack = [], []
 
     def f(*a, **k):
-        o, m = _make(*a, alive=True, split="fore", **k)
+        o, m, rig = _make(*a, alive=True, split="fore", **k)
         ship.breathe(o)
         m.parent = o
         made.append(m)
+        for g, w in rig:
+            g.parent = o
+            co = np.empty(len(w) * 3)
+            g.data.vertices.foreach_get("co", co)
+            slack.append((g.data, co.reshape(-1, 3), np.array(w)[:, None]))
         return o
     ship.make_ship = f
     scene_e()
@@ -348,7 +354,11 @@ def c09():
         u = max(0.0, t - 0.9)
         a = min(math.radians(86), 0.020 * u + 0.105 * u ** 2.35)
         ax = Vector((-0.25, 1, 0)).normalized()
-        mast.matrix_local = Matrix.Translation(p) @ Matrix.Rotation(a, 4, ax) @ Matrix.Translation(-p)
+        M = mast.matrix_local = Matrix.Translation(p) @ Matrix.Rotation(a, 4, ax) @ Matrix.Translation(-p)
+        A = np.array(M)
+        for me, co, w in slack:  # one end stays on the hull, the other goes with the mast
+            me.vertices.foreach_set("co", (co * (1 - w) + (co @ A[:3, :3].T + A[:3, 3]) * w).ravel())
+            me.update()
     ANIM.append(fall)
     r0, l0 = s.rotation_euler.copy(), s.location.copy()
 

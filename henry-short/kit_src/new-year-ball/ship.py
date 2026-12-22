@@ -263,6 +263,7 @@ def _build(sails="full", brace=0.35, wind=1.0, seed=1, ensign=True, name="ship",
 
     # masts, yards, sails, rigging
     ropes, thin = [], []
+    slack, slack_thin = [], []  # with split: rigging from hull to the falling mast, as (points, weight of each point)
     tops = {}
     for mk, (my, s) in MASTS.items():
         mark = (len(P), len(ropes), len(thin))
@@ -341,11 +342,17 @@ def _build(sails="full", brace=0.35, wind=1.0, seed=1, ensign=True, name="ship",
                 z = 6.4 + (rail(tt(y)) - 7.6) * 0.86
                 feet.append(Vector((sx * (half(tt(y), z) + 0.7), y, z)))
             head = at(H[1] + 0.3) + Vector((sx * 0.35, 0, 0))
-            ropes += [[ft, head] for ft in feet]
+            if mk == split:
+                slack += [([ft, head], (0, 1)) for ft in feet]
+            else:
+                ropes += [[ft, head] for ft in feet]
             k = 1
             while k * 0.42 < (head.z - feet[0].z) * 0.93:
                 fr = k * 0.42 / (head.z - feet[0].z)
-                thin.append([ft.lerp(head, fr) for ft in feet])
+                if mk == split:
+                    slack_thin.append(([ft.lerp(head, fr) for ft in feet], (fr,) * len(feet)))
+                else:
+                    thin.append([ft.lerp(head, fr) for ft in feet])
                 k += 1
             f2 = [at(H[1]) + Vector((sx * 2.5 * s, 0.7 - i * 0.55 * s, 0.1)) for i in range(4)]
             h2 = at(H[2] - 0.2) + Vector((sx * 0.2, 0.4, 0))
@@ -354,7 +361,11 @@ def _build(sails="full", brace=0.35, wind=1.0, seed=1, ensign=True, name="ship",
             for j, hz in enumerate((H[2], H[3] - 1.5)):  # backstays
                 y = my - 5.2 * s - j * 0.9
                 z = 6.4 + (rail(tt(y)) - 7.6) * 0.86
-                ropes.append([Vector((sx * (half(tt(y), z) + 0.6), y, z)), at(hz) + Vector((0, 0.7, 0))])
+                back = [Vector((sx * (half(tt(y), z) + 0.6), y, z)), at(hz) + Vector((0, 0.7, 0))]
+                if mk == split:
+                    slack.append((back, (0, 1)))
+                else:
+                    ropes.append(back)
         tops[mk] = (at, H, d)
         if mk == split:
             Q, qr, qt = P[mark[0]:], ropes[mark[1]:], thin[mark[2]:]
@@ -362,7 +373,9 @@ def _build(sails="full", brace=0.35, wind=1.0, seed=1, ensign=True, name="ship",
     F, Mn, Mz = tops["fore"], tops["main"], tops["mizzen"]
     stays = [(F[0](F[1][1]), bs0.lerp(bs1, 0.78)), (F[0](F[1][2]), bs1), (F[0](F[1][3] - 1.5), jb), (Mn[0](Mn[1][1]), F[0](F[2] + 2)), (Mn[0](Mn[1][2]), F[0](F[1][1])), (Mn[0](Mn[1][3] - 1.5), F[0](F[1][2])),
              (Mz[0](Mz[1][1]), Mn[0](Mn[2] + 3)), (Mz[0](Mz[1][2]), Mn[0](Mn[1][1])), (Mz[0](Mz[1][3] - 1.5), Mn[0](Mn[1][2])), (bs1, Vector((0, LEN / 2 + 1.0, 1.2))), (jb, bs1 + Vector((0, 0.3, -4.5))), (bs1 + Vector((0, 0.3, -4.5)), Vector((0, LEN / 2 + 1.2, 2.4)))]
-    ropes += [[a, b] for a, b in stays]
+    if split:  # the first three stays hang from the foremast, the next three end on it
+        slack += [([a, b], (1, 0) if i < 3 else (0, 1)) for i, (a, b) in enumerate(stays[:6])]
+    ropes += [[a, b] for a, b in (stays[6:] if split else stays)]
     P.append(rod("martingale", bs1, bs1 + Vector((0, 0.3, -4.5)), 0.12, spar))
 
     def tri(a, b, c, bulge, sg):  # fore-and-aft sail: head a, tack b, clew c
@@ -388,7 +401,19 @@ def _build(sails="full", brace=0.35, wind=1.0, seed=1, ensign=True, name="ship",
     ropes.append([g1, b1])
     P += [lines("standing", ropes, 0.045, rope), lines("running", thin, 0.02, rope)]
     if split:
-        return join(P, name), join(Q + [lines("qs", qr, 0.045, rope), lines("qt", qt, 0.02, rope)], name + "_mast")
+        rig = []
+        for g, rad in ((slack, 0.045), (slack_thin, 0.02)):
+            m = join([lines("slack", [p for p, _ in g], rad, rope)], name + "_slack")
+            w = [v for _, ws in g for v in ws]
+            assert len(m.data.vertices) % len(w) == 0
+            rig.append((m, [v for v in w for _ in range(len(m.data.vertices) // len(w))]))
+        if sails == "reefed":  # the staysail goes with its stay
+            jib = next(p for p in P if p.name.split(".")[0] == "jib")
+            P.remove(jib)
+            m = join([jib], name + "_slack")
+            zs = [v.co.z for v in m.data.vertices]
+            rig.append((m, [0.75 * (z - min(zs)) / (max(zs) - min(zs)) for z in zs]))
+        return join(P, name), join(Q + [lines("qs", qr, 0.045, rope), lines("qt", qt, 0.02, rope)], name + "_mast"), rig
     return join(P, name)
 
 
@@ -396,7 +421,7 @@ def make_ship(sails="full", alive=False, split=None, **kw):
     """The ship as one mesh. alive=True adds shape keys so the ensign streams and the canvas works; call ship.breathe(o)."""
     kw["sails"] = sails
     first = _build(split=split, **kw)
-    o, mast = first if split else (first, None)
+    o, mast, rig = first if split else (first, None, None)
     if alive:
         import numpy as np
 
@@ -405,7 +430,7 @@ def make_ship(sails="full", alive=False, split=None, **kw):
             q = q if split else (q,)
             a = np.empty(len(q[0].data.vertices) * 3)
             q[0].data.vertices.foreach_get("co", a)
-            for x in q:
+            for x in (*q[:2], *(m for m, _ in (q[2] if split else ()))):
                 bpy.data.objects.remove(x)
             return a
         p0 = np.empty(len(o.data.vertices) * 3)
@@ -419,7 +444,7 @@ def make_ship(sails="full", alive=False, split=None, **kw):
             k = o.shape_key_add(name=n)
             k.slider_min, k.slider_max = -1, 1
             k.data.foreach_set("co", base + d)
-    return (o, mast) if split else o
+    return (o, mast, rig) if split else o
 
 
 def breathe(o, flag=6.5, canvas=2.2, phase=0.0):
