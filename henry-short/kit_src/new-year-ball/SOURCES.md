@@ -43,7 +43,7 @@ Test-still stage. No animation has been rendered. Script lines 02b, 04d and 10a 
 - **Wauchope's pronunciation: weak.** No authoritative source was found. The voice says "WAW-kup". Wikipedia ("Don-Wauchope baronets") gives a "ch" as in "loch" and quotes an 1892 press report: "the proper pronunciation appears to be Woke-up".
 
 ## 2. Narration
-`narration.wav` (24 kHz mono), `transcript.txt`, `timings.json`. Huhnestly narrator clone, `public/vo/voice/huhnestly-narrator.wav`, through Qwen3-TTS 1.7B Base (Apache-2.0), one sentence per request, 0.42 s gaps, no time-stretching. Checked by re-transcription, pitch at line ends, and level at line ends. The installed VoiceStudio refused to clone with its 1.7B Base model, so the repo's `qwen_tts` route made it with the same reference. No take of the closing question (10b) rose in pitch; the one used ends almost level.
+`narration.wav` (24 kHz mono), `transcript.txt`, `timings.json`. Huhnestly narrator clone, `public/vo/voice/huhnestly-narrator.wav`, through Qwen3-TTS 1.7B Base (Apache-2.0), one sentence per request, 0.42 s gaps, no time-stretching. Checked by re-transcription, pitch at line ends, and level at line ends. The installed VoiceStudio refused to clone with its 1.7B Base model, so the repo's `qwen_tts` route made it with the same reference. Both questions (01a, 10b) rise at the end; the closing one rises only slightly.
 
 ## 3. Licences
 | Item | Source | Licence |

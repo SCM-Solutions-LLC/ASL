@@ -1,5 +1,5 @@
 {
- "length": 94.07,
+ "length": 93.9,
  "sample_rate": 24000,
  "gap": 0.42,
  "lines": [
@@ -240,11 +240,11 @@
   {
    "id": "10b",
    "start": 91.8,
-   "end": 93.72,
+   "end": 93.55,
    "text": "So what should your town drop?",
-   "take": "10x_s8",
-   "tail": 0.0021,
-   "gain": 0.57
+   "take": "10b_s18",
+   "tail": 0.0001,
+   "gain": 0.48
   }
  ]
 }
