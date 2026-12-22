@@ -2,8 +2,11 @@
 
 Status: **draft, not approved, nothing uploaded.**
 
-- Script and sources: `script/new-year-ball.txt`. Fact-check: `factcheck/new-year-ball.json`, 36 of 36 claims confirmed on the third pass. Passes 1 and 2 sent seven lines back for rewording.
+- Script and sources: `script/new-year-ball.txt`. Fact-check: `factcheck/new-year-ball.json`, 37 of 37 claims confirmed on the final script. Earlier passes sent lines back for rewording and moved the ship off Madagascar on the globe map.
 - Scenes: Blender, `kit_src/new-year-ball/`. Maps, clocks, end card, sound and edit: `kit_src/new-year-ball/edit/`.
+- Video: 1:44, SHA-256 `61c8e13723a3655ca9d3155ad159c3eec64631d67f2aeb4a2ed972386beba985`. Any change needs a new approval (F1).
+- **Check before posting:** the Idaho potato drop. It moved to Caldwell this year, and in December the sheriff asked the city to call it off; the mayor said it would go on. If it is cancelled, swap the potato line.
+- Claims 16, 17, 20 and 23 were confirmed from sources named in the fact-check report, not in the script's own list, because three cited pages would not open for the last checker.
 - Never say or imply that the Arniston wreck inspired the time ball. No source does.
 
 ## Captions, ready to paste
@@ -29,7 +32,7 @@ Sources:
 - "Loss of the Arniston", sworn survivor's account, Asiatic Journal, July 1816
 - Basil Hall, Edinburgh Philosophical Journal, April 1820; Fragments of Voyages and Travels, 1840
 - Royal Museums Greenwich, objects 79752 and 247981 (the Greenwich time ball, 1833)
-- South Street Seaport Museum, "Time Balls"
+- South Street Seaport Museum, "Time Balls"; National Maritime Museum Cornwall, "The Falmouth Time Ball"
 - Times Square Alliance, history of the New Year's Eve ball; Encyclopaedia Britannica
 - NOAA, Geodesy for the Layman (one minute is about 17 miles at the equator)
 Maps: Natural Earth, today's borders. Music: "GSF Discovery" by vitalezzz (CC0). Scenes are 3D illustrations, not to scale. Synthetic narration.

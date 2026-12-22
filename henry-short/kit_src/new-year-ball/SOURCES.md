@@ -1,6 +1,6 @@
 # Why a ball drops at New Year: sources, licences, period details
 
-Stills are in `stills/`, silent animated clips in `clips/`. Script lines 01b, 01c, 02b, 02d, 04b, 04c, 04d, 09c, 10a, 11a and 11b carry wording proposed by the project's assistant; Saawan has not yet approved it.
+Stills are in `stills/`, silent animated clips in `clips/`. The recorded wording is `narration_v5.wav`; Saawan chose the opening and asked for the closing question (22 Dec 2026).
 
 ## 1. Original sources for the script
 
