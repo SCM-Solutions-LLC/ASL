@@ -1,6 +1,6 @@
 # Why a ball drops at New Year: sources, licences, period details
 
-Stills are in `stills/`, silent animated clips in `clips/`. Script lines 02b, 04d and 10a carry corrections proposed by the project's assistant; Saawan has not yet approved their wording.
+Stills are in `stills/`, silent animated clips in `clips/`. Script lines 01b, 01c, 02b, 02d, 04b, 04c, 04d, 09c, 10a, 11a and 11b carry wording proposed by the project's assistant; Saawan has not yet approved it.
 
 ## 1. Original sources for the script
 
@@ -49,7 +49,9 @@ Stills are in `stills/`, silent animated clips in `clips/`. Script lines 02b, 04
 ## 2. Narration
 `narration.wav` (24 kHz mono), `transcript.txt`, `timings.json`. Huhnestly narrator clone, `public/vo/voice/huhnestly-narrator.wav`, through Qwen3-TTS 1.7B Base (Apache-2.0), one sentence per request, 0.42 s gaps, no time-stretching. Checked by re-transcription, pitch at line ends, and level at line ends. The installed VoiceStudio refused to clone with its 1.7B Base model, so the repo's `qwen_tts` route made it with the same reference. Both questions (01a, 10b) rise at the end; the closing one rises only slightly.
 
-`narration_v2.wav`, with `transcript_v2.txt` and `timings_v2.json`, is the version to use. Saawan asked for a more open-ended question, so line 10b ("So what should your town drop?") is replaced by 11a and 11b, worded by the project's assistant. Everything up to 11a is the same recording. 11a, "Ships don't need time balls anymore", rests on general knowledge: ships now take time from radio and satellite signals. No separate source was read for it.
+`narration_v3.wav`, with `transcript_v3.txt` and `timings_v3.json`, is the version to use. A separate fact check rejected lines 01b, 01c, 02b, 02d, 04b, 04c and 09c of version 2, so those seven were reworded and recorded again; every other line is the same take. The notes above on "wounded", "a different cape" and "north" describe the earlier wording.
+
+`narration_v2.wav`, with `transcript_v2.txt` and `timings_v2.json`, is the version before that. Saawan asked for a more open-ended question, so line 10b ("So what should your town drop?") is replaced by 11a and 11b, worded by the project's assistant. Everything up to 11a is the same recording. 11a, "Ships don't need time balls anymore", rests on general knowledge: ships now take time from radio and satellite signals. No separate source was read for it.
 
 ## 3. Licences
 | Item | Source | Licence |
