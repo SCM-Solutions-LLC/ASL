@@ -44,10 +44,12 @@ Stills are in `stills/`, silent animated clips in `clips/`. Script lines 02b, 04
 - "north" (04c): the ship bore up north-west.
 - "close to shore" (04d): about a mile and a half.
 - "More than three hundred" (05a): Scott gives about 350 aboard; Hall's later book says about 500.
-- **Wauchope's pronunciation: weak.** No authoritative source was found. The voice says "WAW-kup". Wikipedia ("Don-Wauchope baronets") gives a "ch" as in "loch" and quotes an 1892 press report: "the proper pronunciation appears to be Woke-up".
+- **Wauchope's pronunciation: Saawan approved "WAW-kup" on 22 December 2026; the evidence is weak.** No authoritative source was found. The voice says "WAW-kup". Wikipedia ("Don-Wauchope baronets") gives a "ch" as in "loch" and quotes an 1892 press report: "the proper pronunciation appears to be Woke-up".
 
 ## 2. Narration
 `narration.wav` (24 kHz mono), `transcript.txt`, `timings.json`. Huhnestly narrator clone, `public/vo/voice/huhnestly-narrator.wav`, through Qwen3-TTS 1.7B Base (Apache-2.0), one sentence per request, 0.42 s gaps, no time-stretching. Checked by re-transcription, pitch at line ends, and level at line ends. The installed VoiceStudio refused to clone with its 1.7B Base model, so the repo's `qwen_tts` route made it with the same reference. Both questions (01a, 10b) rise at the end; the closing one rises only slightly.
+
+`narration_v2.wav`, with `transcript_v2.txt` and `timings_v2.json`, is the version to use. Saawan asked for a more open-ended question, so line 10b ("So what should your town drop?") is replaced by 11a and 11b, worded by the project's assistant. Everything up to 11a is the same recording. 11a, "Ships don't need time balls anymore", rests on general knowledge: ships now take time from radio and satellite signals. No separate source was read for it.
 
 ## 3. Licences
 | Item | Source | Licence |
@@ -86,6 +88,7 @@ Every clip runs at real speed. Distances and sizes are changed for the frame whe
 | 13. Ball on a signal mast | The idea of a hoisted ball seen by ships | A made-up tower, not a picture of Portsmouth in 1829 |
 | 15. Thames deck | Ball falling on Flamsteed House, a mate at an open chronometer box | The hill is drawn far closer than the real half mile or so |
 | 16. New York about 1880 | The Western Union building described above, low blocks around it, noon on the clock | Ornament simplified, telegraph wires fewer, no signs |
+| 20. Today's ball from the crowd | Same ball as still a, on a pole above a building with plain light panels | The ball hangs far lower and closer than in life; no real sign or logo is shown |
 
 ## 5. Rebuild
 `tools/blender/fetch_assets.sh`, `python3 fetch_assets.py`, `blender -b --factory-startup --python scenes.py -- --scene bake`, `./render.sh RAWDIR 24 100 a b c d e f g h i j k`, then `python3 finish.py RAWDIR` (needs Pillow and numpy).
