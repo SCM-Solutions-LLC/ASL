@@ -523,7 +523,7 @@ def scene_e():
 
 
 # ---------------------------------------------------------------- f: dawn, six survivors
-def scene_f():
+def scene_f(loose=False):
     hdri("qwantani_dawn_puresky", 0.75, 285, tint=(1.0, 0.84, 0.70), sat=1.5)
     sand = scanned("sand", "damp_beach_sand_02", 5.5, tint=(0.75, 0.66, 0.55), bump=0.8)
     grid("beach", 220, 260, lambda u, v: ((u - 0.5) * 260, -40 + v * 300, beach_z((u - 0.5) * 260, -40 + v * 300)), [sand])
@@ -533,10 +533,11 @@ def scene_f():
     s.location = (400 + 14, 100, -0.75)
     for k in range(4):
         foam_patch("swash", lambda u, v, k=k: (12.5 + k * 8 + 2.6 * math.sin(u * 15 + k * 2) + 1.2 * math.sin(u * 47) + v * (3.0 + k), -38 + u * 280, (-0.62 if k == 0 else -0.28 + 0.5 * math.sin(v * PI))), 260, 8, 0.6, (0.75, 0.72, 0.70), scale=0.7)
-    C = people.cast("sur1", "sur2", "sur3", "sur4")
-    for n, x, y, yaw in (("sur4", -2.4, 25.0, 1.9), ("sur1", -0.8, 24.0, 2.3), ("sur2", 0.9, 25.6, 1.5), ("sur4", -4.2, 27.0, 1.3), ("sur3", 4.6, 31.5, 0.6), ("sur2", 6.4, 29.8, 2.0)):
+    who = ("cas4", "cas1", "cas2", "cas5", "cas3", "cas6") if loose else ("sur4", "sur1", "sur2", "sur4", "sur3", "sur2")
+    C = people.cast(*dict.fromkeys(who))
+    for n, (_, x, y, yaw) in zip(who, (("sur4", -2.4, 25.0, 1.9), ("sur1", -0.8, 24.0, 2.3), ("sur2", 0.9, 25.6, 1.5), ("sur4", -4.2, 27.0, 1.3), ("sur3", 4.6, 31.5, 0.6), ("sur2", 6.4, 29.8, 2.0))):
         o = inst(C[n], (x, y, beach_z(x, y) - 0.02), yaw)
-        if n == "sur4":
+        if n in ("sur4", "cas4", "cas5"):
             V = [v.co for v in o.data.vertices]
             lo = min(v.z for v in V)
             seat = min(v.z for v in V if v.y > -0.05) - lo
@@ -1108,6 +1109,9 @@ if __name__ != "__main__":
     pass
 elif args.scene == "bake":
     people.bake()
+    people.bake(people.CASTAWAYS, people.LIB2)
+elif args.scene == "bake_castaways":
+    people.bake(people.CASTAWAYS, people.LIB2)
 elif args.scene == "lineup":
     hdri("kloofendal_48d_partly_cloudy_puresky", 1.0, 60)
     for i_, o_ in enumerate(people.cast(*people.CAST).values()):

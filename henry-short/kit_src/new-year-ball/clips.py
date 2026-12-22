@@ -218,17 +218,12 @@ def c05b():
     return D
 
 
-def c11():
-    D = 4.5
-    scene_g()
-    cabin_alive()
-    e, hs = O["chrono"], [o for o in O if o.name.split(".")[0] == "hand"]
-    h = hs[0]  # the seconds hand is made first; it turns about its own small dial, in half-second beats
-    s, w = 0.2, 0.2
+def tick(w=0.2):
+    """The seconds hand of the chronometer (box width w) turns about its own small dial, in half-second beats."""
+    h = next(o for o in O if o.name.split(".")[0] == "hand")  # made first
     r = w * 0.385 * 0.86 * 0.955
     c = Vector((0, -r * 0.46, 0))
     m0 = h.matrix_local.copy()
-    M = e.matrix_world.copy()
 
     def f(t):
         n = math.floor(t * 2)
@@ -236,6 +231,13 @@ def c11():
         a = -TAU / 60 * k / 2
         h.matrix_local = m0 @ Matrix.Translation(c) @ Matrix.Rotation(a, 4, "Z") @ Matrix.Translation(-c)
     ANIM.append(f)
+
+
+def c11():
+    D = 4.5
+    scene_g()
+    cabin_alive()
+    tick()
     cam = scene.camera
     ANIM.append(lambda t: setattr(cam.data.dof, "focus_distance", (cam.location - Vector((0.0, -0.01, 0.905))).length))
     dolly((0.10, -0.40, 1.30), (0.0, 0.015, 0.89), (0.055, -0.27, 1.20), (0.0, -0.012, 0.892), D, shake=0.0015)
@@ -391,13 +393,13 @@ def c09():
 
 
 # ---------------------------------------------------------------- 10: dawn
-def c10():
+def c10(loose=False):
     D = 4.3
-    scene_f()
+    scene_f(loose)
     fig = [o for o in scene.objects if o.type == "MESH" and o.data.shape_keys and "idle" in o.data.shape_keys.key_blocks]
     assert len(fig) == 6, len(fig)
     for i, o in enumerate(fig):
-        if "sur4" not in o.name:
+        if o.name.split(".")[0] not in ("P_sur4", "P_cas4", "P_cas5"):
             sway(o, 0.7, i * 5)
     idle_all(3, 0.4)
     water_moves((-0.5, 0), 1.0)
@@ -407,6 +409,11 @@ def c10():
     scene.camera.data.lens = 47
     dolly((-2.6, 9.4, 2.15), (1.2, 28, 2.1), (-2.2, 11.4, 2.05), (1.0, 28, 2.05), D)
     return D
+
+
+def c10_v2():
+    """The same shot with the survivors in loose shirts and wide trousers."""
+    return c10(loose=True)
 
 
 # ---------------------------------------------------------------- 12-13: the harbour
@@ -683,13 +690,13 @@ def c14():
     return D
 
 
-def c15():
-    D = 2.4
+def greenwich_hill(rise=30.5, start=0.45, dur=1.15, trees_from=0):
+    """The park, the house and its time ball, drawn close, seen from the river."""
     hdri("kloofendal_48d_partly_cloudy_puresky", 0.85, 120, tint=(1.0, 0.95, 0.87))
     sun(38, 160, 3.8, (1, 0.88, 0.70), 0.8)
     grass = scanned("park", "grass_ground", 7, tint=(0.42, 0.50, 0.26), bump=0.6)
     # the hill, drawn close: x across, +y away from the ship; the house faces the river (-y)
-    hz = lambda x, y: -2.5 + 30.5 * (1 / (1 + math.exp(-(y - 72) / 8))) + 1.2 * math.sin(x * 0.05)
+    hz = lambda x, y: -2.5 + rise * (1 / (1 + math.exp(-(y - 72) / 8))) + 1.2 * math.sin(x * 0.05)
     grid("hill", 110, 90, lambda u, v: ((u - 0.5) * 700, 36 + v * 300, hz((u - 0.5) * 700, 36 + v * 300)), [grass])
     X, Y, Z = 2.0, 108.0, hz(0, 108) - 0.4
     flamsteed(Matrix.Translation((X, Y, Z)), timeball=False)
@@ -698,7 +705,7 @@ def c15():
     r = random.Random(4)
     for i in range(230):
         x, y = r.uniform(-120, 120), r.uniform(42, 124) if i > 70 else r.uniform(39, 47)
-        if abs(x - X) < 15 and y > 66:
+        if abs(x - X) < 15 and y > 66 or y < trees_from:
             continue
         inst(T[i % 3], (x, y, hz(x, y) - 0.4), r.uniform(0, 6), r.uniform(0.55, 1.05) if y > 47 else r.uniform(0.5, 0.8))
     for i, t_ in enumerate(T):
@@ -706,6 +713,11 @@ def c15():
     box("embankment", (0, 36.5, -2.0), (700, 1.2, 3.4), scanned("bank", "white_sandstone_blocks_02", 3.0, tint=(0.26, 0.25, 0.21)))
     sea(80, 14, 0.25, 4, 5, col=(0.045, 0.055, 0.045), rough=0.12).location.z = -3.2
     water_moves((0.8, 0), 0.8)
+
+
+def c15():
+    D = 2.4
+    greenwich_hill()
     # our deck: planking, bulwark with a rail, shrouds, a table with the clock, the sailor bending to set it
     dk = scanned("deckp", "wood_floor_deck", 2.2, tint=(0.95, 0.85, 0.7))
     red, tar = scanned("bulw", "wood_table_worn", 1.6, tint=(0.70, 0.26, 0.17), rough=0.6), plain("tar", (0.02, 0.017, 0.014), 0.6)
@@ -727,6 +739,40 @@ def c15():
     haze((0, 200, 30), (900, 330, 90), 0.0007, (0.86, 0.87, 0.88))
     camera((0.55, -1.75, 1.78), (-0.1, 30, 7), 45, dof=3.6, fstop=11)
     dolly((0.52, -2.75, 1.66), (-1.4, 30, 7.6), (0.42, -2.55, 1.68), (-1.5, 30, 7.7), D)
+    return D
+
+
+def c15_v2():
+    """The chronometer at one o'clock on a ship's desk in daylight; behind it, on the hill, the ball falls."""
+    D = 2.4
+    greenwich_hill(8.0, 0.5, 1.3, 68)
+    oak = scanned("desk", "wood_table_worn", 0.9, tint=(0.72, 0.46, 0.28), rough=0.5)
+    red, tar = scanned("bulw", "wood_table_worn", 1.6, tint=(0.70, 0.26, 0.17), rough=0.6), plain("tar", (0.02, 0.017, 0.014), 0.6)
+    e = link(O.new("deck", None))
+    e.location = (0, 30, 0)  # lying close under the bank
+    tilt = math.radians(38)  # a sloping chart desk, so the dial faces us
+    d = link(O.new("slope", None), e)
+    d.location, d.rotation_euler = (0, 0, 0.9), (tilt, 0, 0)
+    P = [box("deskt", (0, -0.05, -0.02), (1.5, 0.50, 0.04), oak, bevel=0.006), box("ledge", (0, -0.29, 0.008), (1.5, 0.025, 0.03), oak, bevel=0.004)]
+    for o in P:
+        o.parent = d
+    for o in (box("bulwark", (0, 1.6, 0.38), (16, 0.16, 0.9), red), box("caprail", (0, 1.6, 0.86), (16, 0.36, 0.09), tar, bevel=0.02)):
+        o.parent = e
+    ch, zc, rg, _ = chrono_box((0, 0, 0), 0.10, lid=1.95, s=0.2)
+    bpy.context.view_layer.update()
+    dial(ch, zc, rg, hour=1, minute=0, sec=59.5)  # reaches 60 as the ball is let go
+    ch.parent = d
+    tick()
+    for o in O:  # this close, the brass rings need a smooth outline
+        if o.name.split(".")[0] in ("bezel", "gimbal"):
+            o.modifiers.new("round", "SUBSURF").render_levels = 2
+    foot = [Vector((0.41 + i * 0.13, 1.7, 0.9)) for i in range(3)]
+    head = Vector((1.5, 1.5, 9))
+    lines("shrouds", [[p, head] for p in foot] + [[p.lerp(head, k * 0.045) for p in foot] for k in range(1, 16)], 0.011, tar).parent = e
+    rock(e, 0.25, 0.15, 0.004, 5.5)
+    haze((0, 200, 30), (900, 330, 90), 0.0007, (0.86, 0.87, 0.88))
+    camera((0, 0, 0), (0, 1, 0), 72, dof=0.72, fstop=40)
+    dolly((0.05, 29.22, 1.12), (-0.35, 40, 1.87), (0.04, 29.31, 1.115), (-0.35, 40, 1.87), D)
     return D
 
 

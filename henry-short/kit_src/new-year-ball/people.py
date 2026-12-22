@@ -7,7 +7,7 @@ import bmesh
 import bpy
 from kit import (ASSETS, FWD, POSES, TAU, ball, bone_world, box, cyl, eyes_at, face_frame, grid, inst, join, lines,
                  lumpy, mesh, person, plain, ring, scene, turn)
-from mathutils import Matrix, Vector
+from mathutils import Matrix, Vector, noise
 
 BRIT = [(1.0, 0.93, 0.88), (0.98, 0.88, 0.8), (0.9, 0.78, 0.68), (1.0, 0.9, 0.84)]
 FAIR = {"asian": 0.0, "caucasian": 1.0, "african": 0.0}
@@ -62,6 +62,71 @@ def gown(rig, col, top, r_hem=0.42, hem=0.03, r_top=0.17, seed=1, drop=0.0):
         z = zt + (base.z + hem - zt) * v
         return (c0.x * (1 - v) + base.x * v + math.cos(a) * r, c0.y * (1 - v) + base.y * v + math.sin(a) * r * 0.92, z)
     return grid("gown", 90, 14, f, [plain("gown", col, 0.85, sheen=0.3)])
+
+
+def wet_cloth(name, col):
+    """Coarse cloth, blotched with damp and soaked dark towards the ground."""
+    m = plain(name, tuple(col), 0.72, sheen=0.15)
+    nt = m.node_tree
+    b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    N = lambda k: nt.nodes.new("ShaderNode" + k)
+    co, sep, nz, mr, ad, mx = N("TexCoord"), N("SeparateXYZ"), N("TexNoise"), N("MapRange"), N("Math"), N("MixRGB")
+    nz.inputs["Scale"].default_value, nz.inputs["Detail"].default_value = 5.0, 4
+    mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = 0.35, 1.25
+    ad.operation = "ADD"
+    mx.inputs[1].default_value = (*(c * 0.38 for c in col), 1)
+    mx.inputs[2].default_value = (*col, 1)
+    nt.links.new(co.outputs["Object"], sep.inputs[0])
+    nt.links.new(co.outputs["Object"], nz.inputs["Vector"])
+    nt.links.new(nz.outputs[0], ad.inputs[0])
+    nt.links.new(sep.outputs["Z"], ad.inputs[1])
+    nt.links.new(ad.outputs[0], mr.inputs["Value"])
+    nt.links.new(mr.outputs[0], mx.inputs[0])
+    nt.links.new(mx.outputs[0], b.inputs["Base Color"])
+    return m
+
+
+def tube(name, keys, prof, mat, seed, folds=0.09, ragged=0.0, nu=40, nv=44):
+    """A loose cloth tube round the line through `keys`. prof: (v, half width, half depth) from top to hem."""
+    pts = [keys[min(len(keys) - 2, int(i / 30 * (len(keys) - 1)))].lerp(keys[min(len(keys) - 1, int(i / 30 * (len(keys) - 1)) + 1)], i / 30 * (len(keys) - 1) - min(len(keys) - 2, int(i / 30 * (len(keys) - 1)))) for i in range(31)]
+    for _ in range(6):  # round the elbow or knee
+        pts = [pts[0]] + [(pts[i - 1] + pts[i] * 2 + pts[i + 1]) / 4 for i in range(1, 30)] + [pts[-1]]
+    fr, x = [], Vector((1, 0, 0))
+    for i in range(31):
+        t = (pts[min(30, i + 1)] - pts[max(0, i - 1)]).normalized()
+        x = (x - t * x.dot(t)).normalized()
+        fr.append((x.copy(), t.cross(x)))
+
+    def f(u, v):
+        a = u * TAU
+        n = lambda k, z, s: noise.noise((math.cos(a) * k + seed * 7.3, math.sin(a) * k, v * z + s))
+        w = v * (1 - ragged * max(0.0, n(3.5, 0, 9) + 0.25 * math.sin(a * 11)) * v ** 6)
+        k = min(29, int(w * 30))
+        q = w * 30 - k
+        j = next(i for i in range(len(prof) - 1) if w <= prof[i + 1][0] or i == len(prof) - 2)
+        s = (w - prof[j][0]) / (prof[j + 1][0] - prof[j][0])
+        s = s * s * (3 - 2 * s)
+        rx, ry = (prof[j][i] * (1 - s) + prof[j + 1][i] * s for i in (1, 2))
+        g = 1 + folds * (1.5 * n(2.2, 3.0, 0) + 1.1 * n(4.5, 7.0, 4)) * min(1, v * 5)
+        return tuple(pts[k].lerp(pts[k + 1], q) + (fr[k][0] * math.cos(a) * rx + fr[k][1] * math.sin(a) * ry) * g)
+    o = grid(name, nu, nv, f, [mat])
+    o.modifiers.new("thick", "SOLIDIFY").thickness = 0.004
+    return o
+
+
+def loose(rig, shirt, legs, seed):
+    """A seaman's loose shirt, worn outside wide trousers, over the fitted garment."""
+    B = lambda n: bone_world(rig, n, tail=False)
+    a, b = wet_cloth("shirt", shirt), wet_cloth("slops", legs)
+    hip, chest = B("spine05"), B("spine01")
+    down = (hip - chest).normalized()
+    out = [tube("blouse", [chest - down * 0.03, B("spine03"), hip, hip + Vector((0, 0, -0.19))],
+                [(0, 0.13, 0.085), (0.18, 0.185, 0.135), (0.55, 0.195, 0.150), (1, 0.240, 0.205)], a, seed, 0.10, 0.10, 64)]
+    for i, s in enumerate("LR"):
+        el, wr, kn, ft = B("lowerarm01." + s), B("wrist." + s), B("lowerleg01." + s), B("foot." + s)
+        out.append(tube("sleeve", [B("upperarm01." + s), el, el.lerp(wr, 0.93)], [(0, 0.062, 0.066), (0.25, 0.080, 0.082), (0.8, 0.082, 0.082), (0.94, 0.050, 0.050), (1, 0.052, 0.052)], a, seed + 2 + i, 0.16, 0.0))
+        out.append(tube("slop", [B("upperleg01." + s), kn, kn.lerp(ft, 0.86)], [(0, 0.070, 0.080), (0.15, 0.092, 0.098), (0.5, 0.108, 0.112), (1, 0.118, 0.118)], b, seed + 4 + i, 0.13, 0.13))
+    return out
 
 
 def on_head(rig, objs, build):
@@ -135,7 +200,7 @@ def hat(kind, col=(0.02, 0.02, 0.022)):
     return b
 
 
-def brit(loc=(0, 0, 0), yaw=0.0, *, sex="m", age="middle", coat=(0.03, 0.04, 0.08), legs=None, waist=0.95, hatk=None, hatc=(0.02, 0.02, 0.022), skirt=None, skirt_top=0.62, garment=None, seed=1, hair=None, hairc=(0.10, 0.055, 0.025), **kw):
+def brit(loc=(0, 0, 0), yaw=0.0, *, sex="m", age="middle", coat=(0.03, 0.04, 0.08), legs=None, waist=0.95, hatk=None, hatc=(0.02, 0.02, 0.022), skirt=None, skirt_top=0.62, garment=None, slops=False, seed=1, hair=None, hairc=(0.10, 0.055, 0.025), **kw):
     r = random.Random(seed)
     g = garment or ("male_elegantsuit01" if sex == "m" else "female_elegantsuit01")
     hair = hair if hair is not None else ("short02" if sex == "m" else "braid01")
@@ -146,6 +211,8 @@ def brit(loc=(0, 0, 0), yaw=0.0, *, sex="m", age="middle", coat=(0.03, 0.04, 0.0
     parts = [bm, *objs.values()]
     if skirt:
         parts.append(gown(rig, skirt, skirt_top, seed=seed, r_hem=0.24 if kw.get("child") else 0.31))
+    if slops:
+        parts += loose(rig, coat, legs, seed)
     if hatk:
         parts += on_head(rig, objs, hat(hatk, hatc))
     return rig, parts, objs
@@ -184,12 +251,18 @@ CAST = {
     "now3": dict(sex="f", coat=(0.25, 0.2, 0.05), legs=(0.03, 0.03, 0.04), pose_name="cheer", garment="female_casualsuit01", age="young"),
     "now4": dict(coat=(0.05, 0.05, 0.055), legs=(0.03, 0.035, 0.06), pose_name="phone", garment="male_casualsuit01"),
 }
-LIB = ASSETS / "nyb_people.blend"
+LINEN, CHECK, FLANNEL, CANVAS, TARRY = (0.40, 0.36, 0.28), (0.11, 0.15, 0.22), (0.24, 0.07, 0.05), (0.33, 0.28, 0.20), (0.07, 0.075, 0.09)
+sl = lambda coat, legs, pose, **k: dict(coat=coat, legs=legs, pose_name=pose, garment="male_casualsuit01", shoes=None, slops=True, **k)
+CASTAWAYS = {  # the six survivors again, in loose shirts and wide trousers, wet and torn
+    "cas1": sl(LINEN, TARRY, "slump"), "cas2": sl(CHECK, CANVAS, "stand", tilt=0.35), "cas3": sl(LINEN, CANVAS, "stand", age="young"),
+    "cas4": sl(FLANNEL, CANVAS, "sit_sand"), "cas5": sl(LINEN, TARRY, "sit_sand", age="young"), "cas6": sl(FLANNEL, TARRY, "stand", tilt=0.2, age="old"),
+}
+LIB, LIB2 = ASSETS / "nyb_people.blend", ASSETS / "nyb_castaways.blend"
 
 
-def bake():
+def bake(who=CAST, lib=LIB):
     keep = set()
-    for i, (k, spec) in enumerate(CAST.items()):
+    for i, (k, spec) in enumerate(who.items()):
         spec = dict(spec)
         rig, parts, _ = brit(seed=11 + i, **spec)
         o = join(parts, "P_" + k)
@@ -213,11 +286,11 @@ def bake():
             m.use_fake_user = True
         print("BAKED", k, len(o.data.polygons), [round(c, 2) for c in o.dimensions])
     bpy.ops.file.pack_all()
-    bpy.data.libraries.write(str(LIB), keep, fake_user=True)
+    bpy.data.libraries.write(str(lib), keep, fake_user=True)
 
 
 def cast(*names):
     """The baked figures as {name: object}, unlinked: place copies with kit.inst."""
-    with bpy.data.libraries.load(str(LIB)) as (src, dst):
+    with bpy.data.libraries.load(str(LIB2 if names[0] in CASTAWAYS else LIB)) as (src, dst):
         dst.objects = ["P_" + n for n in names]
     return {o.name.split(".")[0][2:]: o for o in dst.objects}
