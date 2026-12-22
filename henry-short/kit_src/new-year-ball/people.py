@@ -3,6 +3,7 @@ gowns, coat tails and hats modelled here. Generic faces, no portraits. `cast()` 
 import math
 import random
 
+import bmesh
 import bpy
 from kit import (ASSETS, FWD, POSES, TAU, ball, bone_world, box, cyl, eyes_at, face_frame, grid, inst, join, lines,
                  lumpy, mesh, person, plain, ring, scene, turn)
@@ -27,6 +28,11 @@ def two_tone(obj, top, bottom, waist, rough=0.85):
         return m
     a, b = cloth(top), cloth(bottom)
     me = obj.data
+    bm = bmesh.new()  # cut the mesh at the waist first, so the hem is a clean line
+    bm.from_mesh(me)
+    bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-5, plane_co=(0, 0, waist), plane_no=(0, 0, 1))
+    bm.to_mesh(me)
+    bm.free()
     normal = None
     me.materials.clear()
     me.materials.append(a)
@@ -47,10 +53,11 @@ def gown(rig, col, top, r_hem=0.42, hem=0.03, r_top=0.17, seed=1, drop=0.0):
     zt = base.z + h * top
     c0 = bone_world(rig, "spine05", tail=False)
     ph, n = R.uniform(0, 6), 13
+    r_top = min(r_top, 0.105 * h / 1.45)  # the top edge sits just inside the bodice
 
     def f(u, v):
         a = u * TAU
-        r = r_top + (r_hem - r_top) * (v ** 0.75)
+        r = r_top + (r_hem - r_top) * (v ** 0.52)
         r *= 1 + 0.06 * v * math.sin(a * n + ph) + 0.05 * v * math.sin(a * 5 + ph * 2)
         z = zt + (base.z + hem - zt) * v
         return (c0.x * (1 - v) + base.x * v + math.cos(a) * r, c0.y * (1 - v) + base.y * v + math.sin(a) * r * 0.92, z)
