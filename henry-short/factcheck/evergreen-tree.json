@@ -1,38 +1,38 @@
 {
   "script": "script/evergreen-tree.txt",
-  "sha256": "8133546649cac9bb48f20928568cf1bbbd1892e269ae56a14349478f2ca7bcdf",
+  "sha256": "949e7dc5d9e2861e02f8143cb8742c31a7e335bbcf1f7c14f88d52f0adf1d671",
   "checked": "2026-12-22",
   "claims": [
     {
       "n": 1,
-      "claim": "Why do we hang shiny glass balls on a Christmas tree, wrap it in lights, and put a star on top? (hook; implied: these are usual decorations and each has a history; the script's answers: glass balls from Lauscha imitations of edible decorations, lights from candles then electric bulbs, star from the Nativity story)",
+      "claim": "Why do we hang shiny glass balls on a Christmas tree, wrap it in lights, and put a star on top? (hook; what a viewer who leaves at second two keeps: these are the usual decorations and they have a history. The script's answers: glass balls = Lauscha glass, first copies of edible decorations, later silvered; lights = candles, then electric bulbs; star = the Bible's Nativity story)",
       "where": "spoken (hook, A4)",
       "verdict": "confirmed",
       "source_checked": "https://www.britannica.com/plant/Christmas-tree",
-      "note": "Britannica: trees 'decorated with lights and ornaments'; 'Most Christmas trees feature strings of colored or white lights'; glass ornaments 'typically hung from the branches'; 'Trees are often topped with a star or an angel'. A viewer leaving at second two keeps only a true premise. The answers the script gives are checked in claims 12-21."
+      "note": "Britannica: 'Trees are often topped with a star or an angel'; 'Most Christmas trees feature strings of colored or white lights'; glass ornaments 'are typically hung from the branches'. The premise is true and the hook implies no origin (pagan or otherwise) for any decoration. The answers given later are each confirmed below (claims 19-21, 26)."
     },
     {
       "n": 2,
       "claim": "Let's start with a tree you could eat your way through.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "https://babel.hathitrust.org/cgi/ssd?id=uc1.c0000035865&seq=424 (ILN v.13, Christmas supplement 23 Dec 1848, p. 410, HathiTrust text view)",
-      "note": "ILN p. 410: 'receptacles for sweetmeats', 'Fancy cakes, gilt gingerbread, and eggs filled with sweetmeats', 'piles of sweets'. Fair; the tree also bore toys and dolls, which the line does not deny."
+      "source_checked": "https://babel.hathitrust.org/cgi/ssd?id=uc1.c0000035865&seq=424 (ILN v.13, 1848 Christmas supplement p. 410, HathiTrust text view)",
+      "note": "ILN p. 410: 'receptacles for sweetmeats', 'Fancy cakes, gilt gingerbread, and eggs filled with sweetmeats', 'piles of sweets'. Playful but fair (the tree also bore toys and dolls)."
     },
     {
       "n": 3,
-      "claim": "In 1848, the Illustrated London News printed this picture of Queen Victoria, her husband Prince Albert, and their children at Windsor Castle.",
+      "claim": "In 1848, the Illustrated London News printed this picture of Queen Victoria, her husband, Prince Albert, and their children at Windsor Castle.",
       "where": "spoken + on-screen: ILN engraving",
       "verdict": "confirmed",
-      "source_checked": "https://babel.hathitrust.org/cgi/ssd?id=uc1.c0000035865&seq=423 (ILN 23 Dec 1848, p. 409, engraving caption) ; https://www.rct.uk/articles/a-royal-christmas",
-      "note": "ILN p. 409 caption: 'CHRISTMAS TREE AT WINDSOR CASTLE.-DRAWN BY J. L. WILLIAMS.' in the 23 Dec 1848 Christmas supplement. The ILN text does not name the figures; Royal Collection Trust: 'In 1848, an illustration of their [Victoria and Albert's] family gathered around a decorated tree appeared in the Illustrated London News'. Engraving image itself could not be opened (HathiTrust image host blocked here; not in repo)."
+      "source_checked": "https://babel.hathitrust.org/cgi/ssd?id=uc1.c0000035865&seq=423 (ILN v.13, 1848, p. 409 caption) ; https://www.rct.uk/articles/a-royal-christmas",
+      "note": "ILN p. 409: 'CHRISTMAS TREE AT WINDSOR CASTLE.-DRAWN BY J. L. WILLIAMS.-(SEE NEXT PAGE.)' in the 1848 volume. The ILN text does not name the figures; Royal Collection Trust: 'In 1848, an illustration of their [Victoria and Albert's] family gathered around a decorated tree appeared in the Illustrated London News'. The engraving image could not be opened (HathiTrust image server refused automated access); the editor must use the p. 409 engraving."
     },
     {
       "n": 4,
       "claim": "Hanging from the branches were cakes, gingerbread, even eggs filled with candy.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "https://babel.hathitrust.org/cgi/ssd?id=uc1.c0000035865&seq=424 (ILN v.13, Christmas supplement 23 Dec 1848, p. 410, HathiTrust text view)",
+      "source_checked": "https://babel.hathitrust.org/cgi/ssd?id=uc1.c0000035865&seq=424 (ILN v.13, 1848 Christmas supplement p. 410, HathiTrust text view)",
       "note": "ILN: 'Fancy cakes, gilt gingerbread, and eggs filled with sweetmeats, are also suspended by variously-coloured ribbons from the branches.' 'Candy' for sweetmeats is a fair gloss."
     },
     {
@@ -40,107 +40,155 @@
       "claim": "The sweets had the children's names on them, to settle who got what.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "https://babel.hathitrust.org/cgi/ssd?id=uc1.c0000035865&seq=424 (ILN v.13, Christmas supplement 23 Dec 1848, p. 410, HathiTrust text view)",
-      "note": "ILN: 'The name of each recipient is affixed to the doll, bonbon, or other present intended for it, so that no difference of opinion in the choice of dainties may arise to disturb the equanimity of the illustrious juveniles.' Matches (names also on toys; omission narrows, does not change)."
+      "source_checked": "https://babel.hathitrust.org/cgi/ssd?id=uc1.c0000035865&seq=424 (ILN v.13, 1848 Christmas supplement p. 410, HathiTrust text view)",
+      "note": "ILN: 'The name of each recipient is affixed to the doll, bonbon, or other present intended for it, so that no difference of opinion in the choice of dainties may arise'. Names were also on toys; narrowing to sweets does not change the claim."
     },
     {
       "n": 6,
       "claim": "And guess who arranged the trees? The queen's candy maker.",
       "where": "spoken (question + answer)",
       "verdict": "confirmed",
-      "source_checked": "https://babel.hathitrust.org/cgi/ssd?id=uc1.c0000035865&seq=424 (ILN v.13, Christmas supplement 23 Dec 1848, p. 410, HathiTrust text view)",
-      "note": "ILN: 'The trees are constructed and arranged by Mr. Mawditt, the Queen's confectioner.' Confectioner = candy maker is acceptable. ILN adds the Queen and Prince planned and arranged the gifts on the table; the line is about the trees."
+      "source_checked": "https://babel.hathitrust.org/cgi/ssd?id=uc1.c0000035865&seq=424 (ILN v.13, 1848 Christmas supplement p. 410, HathiTrust text view)",
+      "note": "ILN: 'The trees are constructed and arranged by Mr. Mawditt, the Queen's confectioner.' Confectioner = candy maker is acceptable."
     },
     {
       "n": 7,
-      "claim": "And evergreens had a meaning of their own. (framing; does not claim this is why the Christmas tree is an evergreen)",
+      "claim": "And evergreens had a meaning of their own. (transition from the 1848 tree to the pre-Christian evergreen customs)",
       "where": "spoken",
       "verdict": "confirmed",
       "source_checked": "https://www.britannica.com/plant/Christmas-tree",
-      "note": "Introduces the next two lines as background. Britannica presents these evergreen and tree customs before stating 'The modern Christmas tree, though, originated in western Germany'. The line asserts only that evergreens carried meaning, which Britannica supports; it does not assert causation."
+      "note": "Asserts only that evergreens carried meaning, as Britannica's History section says. It does not say the royal tree or the Christmas tree descends from these customs; claim 14 marks the break explicitly."
     },
     {
       "n": 8,
       "claim": "Long before Christmas, ancient Egyptians, Chinese and Hebrews used evergreens as a symbol of eternal life.",
-      "where": "spoken",
+      "where": "spoken + on-screen: 3D evergreen forests, wreaths",
       "verdict": "confirmed",
       "source_checked": "https://www.britannica.com/plant/Christmas-tree",
-      "note": "Britannica: 'The use of evergreen trees, wreaths, and garlands to symbolize eternal life was a custom of the ancient Egyptians, Chinese, and Hebrews.' 'Long before Christmas' follows from 'ancient' (pre-Christian peoples)."
+      "note": "Britannica: 'The use of evergreen trees, wreaths, and garlands to symbolize eternal life was a custom of the ancient Egyptians, Chinese, and Hebrews.' 'Long before Christmas' follows from 'ancient'. Wreath visuals match 'wreaths, and garlands'."
     },
     {
       "n": 9,
+      "claim": "In ancient Rome, at the New Year, houses were decorated with greenery and lights, and presents were given to children and the poor.",
+      "where": "spoken + on-screen: 3D houses",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/topic/Saturnalia-Roman-festival",
+      "note": "Britannica 'Saturnalia': '...the kalends of January (January 1, the Roman New Year) when houses were decorated with greenery and lights, and presents were given to children and the poor.' Wording matches; the script rightly ties it to the Roman New Year, not to Saturnalia itself. It states no causal link to the tree (Britannica itself calls Saturnalia's influence on Christmas and New Year celebrations 'direct', so even an inferred link would not be false)."
+    },
+    {
+      "n": 10,
+      "claim": "In the north, Germanic peoples held a midwinter festival called Yule, with themes of light, fire and feasting.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/topic/Yule-festival",
+      "note": "Britannica 'Yule': 'winter festival observed historically by Germanic peoples ... coinciding with the winter solstice'; 'celebrated in Scandinavia and other regions of northern Europe'; 'Like most winter solstice festivals, themes of light, fire, and feasting are common threads' (summary: 'It involved themes of light, fire, and feasting'). Britannica says origins are unclear; the line claims only the themes it states, so it holds."
+    },
+    {
+      "n": 11,
       "claim": "Pagan Europeans worshipped trees, and in Scandinavia that lived on as a custom: decorating the house and barn with evergreens at New Year, to scare away the devil.",
       "where": "spoken",
       "verdict": "confirmed",
       "source_checked": "https://www.britannica.com/plant/Christmas-tree",
-      "note": "Britannica: 'Tree worship was common among the pagan Europeans and survived their conversion to Christianity in the Scandinavian customs of decorating the house and barn with evergreens at the New Year to scare away the Devil'. Wording matches."
-    },
-    {
-      "n": 10,
-      "claim": "So how did apples end up on a fir tree? One theory takes us back to medieval plays about Adam and Eve. How do you put the Garden of Eden on stage? Hang apples on a fir tree.",
-      "where": "spoken (question + answer)",
-      "verdict": "confirmed",
-      "source_checked": "https://www.britannica.com/plant/Christmas-tree",
-      "note": "Britannica: 'The main prop of a popular medieval play about Adam and Eve was a \"paradise tree,\" a fir tree hung with apples, that represented the Garden of Eden.' Britannica states it as the origin; the script's 'one theory' is narrower, which A3/A5 allow."
-    },
-    {
-      "n": 11,
-      "claim": "Around 1605, a writer in Strasbourg described real apples, paper roses and thin wafers hanging on Christmas trees.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "https://de.wikisource.org/wiki/Die_Gartenlaube_(1889)/Heft_51 (A. Tille, 'Noch einmal auf den Spuren des Weihnachtsbaums', Die Gartenlaube 1889 no. 51, pp. 867-868)",
-      "note": "Tille quotes the anonymous MS 'Memorabilia quaedam Argentorati observata', dated by him to early 1605: 'Auff Weihenachten richtett man Dannenbäum zu Straßburg in den stuben auff daran hencket man roßen auß vielfarbigem papier geschnitten, Aepfel, Oblaten, Zischgolt, Zucker etc.' Year, place and the three items match. The writer is anonymous; 'a writer' is correct."
+      "note": "Britannica: 'Tree worship was common among the pagan Europeans and survived their conversion to Christianity in the Scandinavian customs of decorating the house and barn with evergreens at the New Year to scare away the Devil'. 'Worshipped trees' for 'tree worship was common' is a fair simplification; 'lived on' = 'survived their conversion'."
     },
     {
       "n": 12,
-      "claim": "In the 1800s, glassblowers in Lauscha, Germany, made simple glass balls, and painted glass copies of the fruit and nuts people hung on their trees.",
-      "where": "spoken + on-screen: 3D glass apple, glass balls",
+      "claim": "In Germany, people also placed a Yule tree at the entrance or inside the house during the midwinter holidays.",
+      "where": "spoken + on-screen: 3D snowy houses",
       "verdict": "confirmed",
-      "source_checked": "https://www.glasmuseum-lauscha.de/christbaum.html",
-      "note": "Glasmuseum Lauscha: 'Der gläserne Christbaumschmuck kam ab den 1830er Jahren auf: Lauschaer Lampenglasbläser zuerst, stellten einfache Kugeln aus Glas her. Früchte und Nüsse aus bunt bemaltem Glas ... imitierten spielerisch den gewohnten, oft essbaren Christbaumschmuck.' Matches. The glass apple is a 3D illustration (noted in SOURCES)."
+      "source_checked": "https://www.britannica.com/plant/Christmas-tree",
+      "note": "Britannica: tree worship 'survived further in the custom, also observed in Germany, of placing a Yule tree at an entrance or inside the house during the midwinter holidays.' Wording matches; undated in both, and 'also' after 'lived on' keeps it a survival custom as Britannica frames it."
     },
     {
       "n": 13,
+      "claim": "And in Scandinavian languages, the word for Christmas is still a form of Yule.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/topic/Yule-festival",
+      "note": "Britannica 'Yule': 'some variant of \"Yule\" (e.g., Jul in Scandinavian languages) is the standard word for \"Christmas\"'; 'jul in Norwegian, Swedish, and Danish'."
+    },
+    {
+      "n": 14,
+      "claim": "The Christmas tree itself, though, took shape in Germany. (transition: marks that the pagan customs are parallel evergreen customs, not the tree's stated ancestor)",
+      "where": "spoken (implied causal link check)",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/plant/Christmas-tree",
+      "note": "Britannica: 'The modern Christmas tree, though, originated in western Germany', from the paradise tree merged with the Christmas pyramid by the 16th century. The 'though' keeps the pagan customs and the Christmas tree apart exactly as Britannica does; no causal link from the Yule tree to the Christmas tree is implied. 'Germany' for 'western Germany' is a fair simplification (Strasbourg, claim 17, was then in the German lands)."
+    },
+    {
+      "n": 15,
+      "claim": "One theory takes us back to medieval plays about Adam and Eve.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/plant/Christmas-tree",
+      "note": "Britannica: 'The main prop of a popular medieval play about Adam and Eve was a \"paradise tree\"'. Britannica states the paradise-tree origin plainly; 'one theory' is the narrower claim, which A3/A5 allow."
+    },
+    {
+      "n": 16,
+      "claim": "How do you put the Garden of Eden on stage? Hang apples on a fir tree.",
+      "where": "spoken (question + answer) + on-screen: 3D stage tree with apples",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/plant/Christmas-tree",
+      "note": "Britannica: 'a fir tree hung with apples, that represented the Garden of Eden.' Visual of a stage tree with apples matches; the size of the 3D apples is illustration, not a claim (note it as a 3D illustration in SOURCES/description per A6)."
+    },
+    {
+      "n": 17,
+      "claim": "Around 1605, a writer in Strasbourg described real apples, paper roses and thin wafers hanging on Christmas trees.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://de.wikisource.org/wiki/Die_Gartenlaube_(1889)/Heft_51 (A. Tille, Die Gartenlaube 1889, no. 51)",
+      "note": "Tille quotes the anonymous MS 'Memorabilia quaedam Argentorati observata', whose first sheet he dates to the start of 1605: 'Auff Weihenachten richtett man Dannenbäum zu Straßburg in den stuben auff daran hencket man roßen auß vielfarbigem papier geschnitten, Aepfel, Oblaten, Zischgolt, Zucker etc.' Year, place and items match (Oblaten = thin wafers); the writer is anonymous, so 'a writer' is right."
+    },
+    {
+      "n": 18,
+      "claim": "Now take a closer look at this apple, because it's made of glass.",
+      "where": "spoken + on-screen: 3D glass apple",
+      "verdict": "confirmed",
+      "source_checked": "https://www.glasmuseum-lauscha.de/christbaum.html",
+      "note": "Glasmuseum Lauscha: 'Früchte und Nüsse aus bunt bemaltem Glas ... imitierten spielerisch den gewohnten, oft essbaren Christbaumschmuck.' A glass apple is such a fruit."
+    },
+    {
+      "n": 19,
+      "claim": "In the 1800s, glassblowers in Lauscha, Germany, made simple glass balls, and painted glass copies of the fruit and nuts people hung on their trees.",
+      "where": "spoken + on-screen: 3D glass balls",
+      "verdict": "confirmed",
+      "source_checked": "https://www.glasmuseum-lauscha.de/christbaum.html",
+      "note": "Glasmuseum Lauscha: 'Der gläserne Christbaumschmuck kam ab den 1830er Jahren auf: Lauschaer Lampenglasbläser zuerst, stellten einfache Kugeln aus Glas her. Früchte und Nüsse aus bunt bemaltem Glas ... imitierten ... den gewohnten, oft essbaren Christbaumschmuck.' Matches; the line does not claim the balls themselves copied fruit."
+    },
+    {
+      "n": 20,
       "claim": "Later, they coated the insides with silver, turning each ornament into a tiny curved mirror.",
       "where": "spoken + on-screen: 3D mirrored ball",
       "verdict": "confirmed",
       "source_checked": "https://www.glasmuseum-lauscha.de/christbaum.html",
-      "note": "Glasmuseum Lauscha: 'Ab 1870 wurden die Kugeln und Formsachen mit einer Silbersalzlösung von innen verspiegelt.' Inside-silvered ball = curved mirror."
+      "note": "Glasmuseum Lauscha: 'Ab 1870 wurden die Kugeln und Formsachen mit einer Silbersalzlösung von innen verspiegelt.' An inside-silvered ball is a curved mirror."
     },
     {
-      "n": 14,
+      "n": 21,
       "claim": "And what did those mirrors reflect? Real candles, right there on the branches.",
-      "where": "spoken (question + answer) + on-screen: mirrored ball reflecting a candle",
+      "where": "spoken (question + answer) + on-screen: mirrored ball reflecting a candle, candles",
       "verdict": "confirmed",
-      "source_checked": "https://www.glasmuseum-lauscha.de/christbaum.html ; https://www.loc.gov/everyday-mysteries/browse-all-questions/item/who-invented-electric-christmas-lights ; https://www.britannica.com/plant/Christmas-tree",
-      "note": "Glasmuseum Lauscha (c. 1900): 'Der geschmückte Weihnachtsbaum im warmen Kerzenschein mit glänzenden, bunten Kugeln'. LOC: 'Before electric Christmas lights, families would use candles to light up their Christmas trees.' Britannica image caption: tree 'decorated with tinsel, red roses, and candles' in 1903."
+      "source_checked": "https://www.glasmuseum-lauscha.de/christbaum.html ; https://www.loc.gov/everyday-mysteries/browse-all-questions/item/who-invented-electric-christmas-lights ; https://babel.hathitrust.org/cgi/ssd?id=uc1.c0000035865&seq=424 (ILN v.13, 1848 Christmas supplement p. 410, HathiTrust text view)",
+      "note": "Glasmuseum Lauscha (c. 1900): 'Der geschmückte Weihnachtsbaum im warmen Kerzenschein mit glänzenden, bunten Kugeln'. LOC: 'Before electric Christmas lights, families would use candles to light up their Christmas trees.' ILN 1848: 'On each tier, or branch, are arranged a dozen wax tapers.' The line says what the mirrors reflected, not that silvering was invented for that purpose, so no unsupported causal claim."
     },
     {
-      "n": 15,
-      "claim": "Now watch that flame flicker in the tinsel. (implied: tinsel hung on candle-lit trees)",
-      "where": "spoken + on-screen: 3D tinsel",
-      "verdict": "confirmed",
-      "source_checked": "https://www.britannica.com/plant/Christmas-tree",
-      "note": "Britannica: German and Bohemian workshops (blown glass on sale 'as early as the 1870s') 'also created decorations made from tinsel'; caption of a 1903 tree 'decorated with tinsel, red roses, and candles'."
-    },
-    {
-      "n": 16,
+      "n": 22,
       "claim": "Of course, one flame could also set the whole tree on fire.",
       "where": "spoken",
       "verdict": "confirmed",
       "source_checked": "https://www.loc.gov/everyday-mysteries/browse-all-questions/item/who-invented-electric-christmas-lights",
-      "note": "LOC: lighting trees with candles 'was often dangerous and led to many home fires.' 'Could' states a risk."
+      "note": "LOC: candle-lit trees were 'often dangerous and led to many home fires.' 'Could' states a risk."
     },
     {
-      "n": 17,
+      "n": 23,
       "claim": "In 1882, Edison's partner Edward Johnson wrapped his tree in eighty electric bulbs, red, white and blue.",
       "where": "spoken + on-screen: 3D electric bulbs",
       "verdict": "confirmed",
       "source_checked": "https://www.loc.gov/everyday-mysteries/browse-all-questions/item/who-invented-electric-christmas-lights",
-      "note": "LOC: 'Edward H. Johnson put the very first string of electric Christmas tree lights together in 1882. Johnson, Edison's friend and partner ... hand-wired 80 red, white and blue light bulbs and wound them around his Christmas tree.' Year, relation, count, colours match."
+      "note": "LOC: 'Edward H. Johnson put the very first string of electric Christmas tree lights together in 1882. Johnson, Edison's friend and partner ... hand-wired 80 red, white and blue light bulbs and wound them around his Christmas tree.'"
     },
     {
-      "n": 18,
+      "n": 24,
       "claim": "He even made the whole tree spin.",
       "where": "spoken",
       "verdict": "confirmed",
@@ -148,44 +196,36 @@
       "note": "LOC: 'Not only was the tree illuminated with electricity, it also revolved.'"
     },
     {
-      "n": 19,
+      "n": 25,
       "claim": "Now look back at that newspaper picture. What's at the very top? An angel, holding a wreath in each hand.",
       "where": "spoken (question + answer) + on-screen: ILN engraving",
       "verdict": "confirmed",
-      "source_checked": "https://babel.hathitrust.org/cgi/ssd?id=uc1.c0000035865&seq=424 (ILN v.13, Christmas supplement 23 Dec 1848, p. 410, HathiTrust text view)",
-      "note": "ILN, describing the tree in 'the above Engraving': 'On the summit of the tree stands the small figure of an angel, with outstretched wings, holding in each hand a wreath.' The engraving image was not inspected (not in repo; image host blocked); edit should frame the top of the real engraving."
+      "source_checked": "https://babel.hathitrust.org/cgi/ssd?id=uc1.c0000035865&seq=424 (ILN v.13, 1848 Christmas supplement p. 410, HathiTrust text view)",
+      "note": "ILN p. 410, describing 'The Christmas Tree represented in the above Engraving': 'On the summit of the tree stands the small figure of an angel, with outstretched wings, holding in each hand a wreath.' Engraving image not inspected (host refused); the edit must frame the top of the real p. 409 engraving."
     },
     {
-      "n": 20,
+      "n": 26,
       "claim": "Other trees get a star instead, and both go back to the Bible's story of Jesus's birth.",
-      "where": "spoken",
+      "where": "spoken + on-screen: 3D star ornament",
       "verdict": "confirmed",
       "source_checked": "https://www.britannica.com/plant/Christmas-tree",
-      "note": "Britannica: 'Trees are often topped with a star or an angel, both of which harken back to the biblical accounts of Christ's birth'. Wording matches."
+      "note": "Britannica: 'Trees are often topped with a star or an angel, both of which harken back to the biblical accounts of Christ's birth'. No pagan origin is claimed for the star, consistent with the source."
     },
     {
-      "n": 21,
-      "claim": "Remember those names on the candy? There might be a name on your tree, too. Turn over that crooked little ornament, and there it is, in your own six-year-old handwriting.",
-      "where": "spoken + on-screen: handmade star ornament with a child's name (fictional)",
-      "verdict": "confirmed",
-      "source_checked": "https://babel.hathitrust.org/cgi/ssd?id=uc1.c0000035865&seq=424 (ILN v.13, Christmas supplement 23 Dec 1848, p. 410, HathiTrust text view)",
-      "note": "Not a factual claim: an addressed, fictional example (stated as such; 3D illustration noted in SOURCES, A6). The callback matches claim 5."
-    },
-    {
-      "n": 22,
+      "n": 27,
       "claim": "What's the story behind your favorite ornament?",
-      "where": "spoken",
+      "where": "spoken (closing question)",
       "verdict": "confirmed",
       "source_checked": "(no source needed)",
-      "note": "Closing question; no factual content."
+      "note": "Open question (G2); no factual content and implies no answer."
     },
     {
-      "n": 23,
+      "n": 28,
       "claim": "On-screen: the real ILN article text",
       "where": "on-screen: ILN article",
       "verdict": "confirmed",
-      "source_checked": "https://babel.hathitrust.org/cgi/ssd?id=uc1.c0000035865&seq=424 (ILN v.13, Christmas supplement 23 Dec 1848, p. 410, HathiTrust text view)",
-      "note": "The 'Christmas Tree at Windsor Castle' article is on p. 410 of the 23 Dec 1848 Christmas supplement; the quotes behind claims 4-6 and 19 are on that page. Any crop shown must come from it."
+      "source_checked": "https://babel.hathitrust.org/cgi/ssd?id=uc1.c0000035865&seq=424 (ILN v.13, 1848 Christmas supplement p. 410, HathiTrust text view)",
+      "note": "'The Christmas Tree at Windsor Castle' article is on p. 410 of the 1848 volume; quotes behind claims 4-6 and 25 are on that page. Any crop shown must come from it."
     }
   ]
 }
