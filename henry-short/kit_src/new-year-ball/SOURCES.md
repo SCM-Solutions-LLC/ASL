@@ -93,4 +93,4 @@ Every clip runs at real speed. Distances and sizes are changed for the frame whe
 ## 5. Rebuild
 `tools/blender/fetch_assets.sh`, `python3 fetch_assets.py`, `blender -b --factory-startup --python scenes.py -- --scene bake`, `./render.sh RAWDIR 24 100 a b c d e f g h i j k`, then `python3 finish.py RAWDIR` (needs Pillow and numpy).
 
-Clips: `./queue.sh FRAMES_ROOT 32 100 1 c01 c02 ...` renders frame by frame and resumes after a stop; `python3 finish.py --clip FRAMES_ROOT/c01 clips/01.mp4` grades and encodes. Add `night` for 17 and 18, and `lift` for 02, 05, 07, 08 and 09.
+Clips: `./queue.sh FRAMES_ROOT 32 100 1 c01 c02 ...` renders frame by frame and resumes after a stop; `python3 finish.py --clip FRAMES_ROOT/c01 clips/01.mp4` grades and encodes. Add `night` for 17 and 18, and `lift` for 02 and 05.
