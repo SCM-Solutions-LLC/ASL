@@ -8,12 +8,12 @@ Status: **draft, not approved, nothing uploaded.**
 
 ## Captions, ready to paste
 
-Closing question (same on every platform, G2): **Why do you think we still keep the tradition alive?**
+Closing question (same on every platform, G2): **What's your New Year's Eve tradition?**
 
 ### TikTok
 The first ball drops weren't for parties. 🚢 They had a much more serious job.
 
-Why do you think we still keep the tradition alive?
+What's your New Year's Eve tradition?
 
 #newyearseve #history #science #timessquare #didyouknow #huhnestly
 
@@ -23,7 +23,7 @@ Title: **Why Do We Drop a Ball on New Year's Eve?**
 Description:
 Long before Times Square, a falling ball had a serious job at sea. This is the story of a ship with a missing clock, a navy captain with an idea, and how it ended up over New York.
 
-Why do you think we still keep the tradition alive?
+What's your New Year's Eve tradition?
 
 Sources:
 - "Loss of the Arniston", sworn survivor's account, Asiatic Journal, July 1816
@@ -39,14 +39,14 @@ Maps: Natural Earth, today's borders. Music: "GSF Discovery" by vitalezzz (CC0).
 ### Instagram
 Every New Year's Eve, a ball drops over Times Square. The first ball drops weren't for parties. 🚢🕐
 
-Why do you think we still keep the tradition alive?
+What's your New Year's Eve tradition?
 
 #newyearseve #historyfacts #sciencefacts #timessquare #maritimehistory #huhnestly
 
 ### Facebook
 Every New Year's Eve, a ball drops over Times Square. But the first ball drops weren't for parties. They had a serious job at sea, and it starts with a ship that was missing one thing.
 
-Why do you think we still keep the tradition alive?
+What's your New Year's Eve tradition?
 
 ## Files
 - Video: `new-year-ball-v1.mp4` (project files)

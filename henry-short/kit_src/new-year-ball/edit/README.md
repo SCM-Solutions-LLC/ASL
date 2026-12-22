@@ -2,7 +2,7 @@
 
 1. In an empty work folder: `npm i world-atlas@2 topojson-client@3 d3-geo@3`, then copy in `graphics.html`,
    `graphics.js`, `Inter-Black.otf` and `LiberationSerif-Bold.ttf` (both from `public/fonts/`).
-2. `node graphics.js v g1 4.8 /tmp/nyb-edit/g1.mp4`, `v g2 4.2 .../g2.mp4`, `v g3 5.8 .../g3.mp4`,
+2. `node graphics.js v g1 4.8 /tmp/nyb-edit/g1.mp4`, `v g2 4.6 .../g2.mp4`, `v g3 5.8 .../g3.mp4`,
    and `node graphics.js PNG end 1.2 /tmp/nyb-edit/endcard`.
 3. `python3 build.py v3 OUT.mp4` cuts the clips to the narration's line times and adds the sound.
 4. `python3 cover.py OUTDIR` makes the cover and the thumbnail.
