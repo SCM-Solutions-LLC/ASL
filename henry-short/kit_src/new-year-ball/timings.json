@@ -1,0 +1,250 @@
+{
+ "length": 94.07,
+ "sample_rate": 24000,
+ "gap": 0.42,
+ "lines": [
+  {
+   "id": "01a",
+   "start": 0.15,
+   "end": 2.01,
+   "text": "Why do we drop a ball on New Year's Eve?",
+   "take": "01a_s1",
+   "tail": 0.0,
+   "gain": 0.47
+  },
+  {
+   "id": "01b",
+   "start": 2.43,
+   "end": 4.11,
+   "text": "It wasn't invented for a party.",
+   "take": "01b_s2",
+   "tail": 0.0,
+   "gain": 0.55
+  },
+  {
+   "id": "01c",
+   "start": 4.53,
+   "end": 6.31,
+   "text": "It was invented to save lives.",
+   "take": "01c_s1",
+   "tail": 0.0003,
+   "gain": 0.56
+  },
+  {
+   "id": "02a",
+   "start": 6.73,
+   "end": 7.87,
+   "text": "It's 1815.",
+   "take": "02a_s2",
+   "tail": 0.0013,
+   "gain": 0.56
+  },
+  {
+   "id": "02b",
+   "start": 8.29,
+   "end": 13.3,
+   "text": "The Arniston is sailing to England with families and sick or wounded soldiers on board.",
+   "take": "02b_s1",
+   "tail": 0.0001,
+   "gain": 0.69
+  },
+  {
+   "id": "02c",
+   "start": 13.72,
+   "end": 18.01,
+   "text": "But it's missing one thing: a clock accurate enough to navigate by.",
+   "take": "02c_s2",
+   "tail": 0.0025,
+   "gain": 0.51
+  },
+  {
+   "id": "02d",
+   "start": 18.43,
+   "end": 20.4,
+   "text": "The owners say it costs too much.",
+   "take": "02d_s1",
+   "tail": 0.0019,
+   "gain": 0.58
+  },
+  {
+   "id": "03a",
+   "start": 20.82,
+   "end": 24.98,
+   "text": "At sea, that clock tells you how far east or west you are.",
+   "take": "03a_s2",
+   "tail": 0.0,
+   "gain": 0.58
+  },
+  {
+   "id": "03b",
+   "start": 25.4,
+   "end": 29.06,
+   "text": "Without one, the crew has to copy its position from the other ships.",
+   "take": "03b_s4",
+   "tail": 0.0001,
+   "gain": 0.53
+  },
+  {
+   "id": "04a",
+   "start": 29.48,
+   "end": 32.92,
+   "text": "Then, off the tip of Africa, a storm separates them.",
+   "take": "04a_s2",
+   "tail": 0.0003,
+   "gain": 0.66
+  },
+  {
+   "id": "04b",
+   "start": 33.34,
+   "end": 35.96,
+   "text": "They spot land, but mistake it for a different cape.",
+   "take": "04b_s2",
+   "tail": 0.0002,
+   "gain": 0.55
+  },
+  {
+   "id": "04c",
+   "start": 36.38,
+   "end": 38.9,
+   "text": "They turn north, expecting open ocean.",
+   "take": "04c_s2",
+   "tail": 0.0006,
+   "gain": 0.48
+  },
+  {
+   "id": "04d",
+   "start": 39.32,
+   "end": 43.54,
+   "text": "Instead, a reef traps them close to shore, and the ship breaks apart.",
+   "take": "04d_s1",
+   "tail": 0.0001,
+   "gain": 0.64
+  },
+  {
+   "id": "05a",
+   "start": 43.96,
+   "end": 45.55,
+   "text": "More than three hundred people die.",
+   "take": "05a_s2",
+   "tail": 0.0003,
+   "gain": 0.49
+  },
+  {
+   "id": "05b",
+   "start": 45.97,
+   "end": 47.22,
+   "text": "Only six survive.",
+   "take": "05b_s1",
+   "tail": 0.0008,
+   "gain": 0.56
+  },
+  {
+   "id": "06a",
+   "start": 47.64,
+   "end": 49.49,
+   "text": "But owning a clock isn't enough.",
+   "take": "06a_s7",
+   "tail": 0.0,
+   "gain": 0.47
+  },
+  {
+   "id": "06b",
+   "start": 49.91,
+   "end": 51.16,
+   "text": "It has to be right.",
+   "take": "06b_s2",
+   "tail": 0.0,
+   "gain": 0.64
+  },
+  {
+   "id": "06c",
+   "start": 51.58,
+   "end": 56.71,
+   "text": "One minute off, at the equator, puts you about seventeen miles from where you think you are.",
+   "take": "06c_s1",
+   "tail": 0.0003,
+   "gain": 0.6
+  },
+  {
+   "id": "07a",
+   "start": 57.13,
+   "end": 60.95,
+   "text": "So a navy captain, Robert Wauchope, has an idea.",
+   "take": "07a_s6",
+   "tail": 0.0001,
+   "gain": 0.54
+  },
+  {
+   "id": "07b",
+   "start": 61.37,
+   "end": 65.78,
+   "text": "Put a big ball on a pole above the harbor, and drop it at the same time every day.",
+   "take": "07b_s2",
+   "tail": 0.0,
+   "gain": 0.5
+  },
+  {
+   "id": "08a",
+   "start": 66.2,
+   "end": 70.2,
+   "text": "In 1833, one goes up in Greenwich, London.",
+   "take": "08a_s2",
+   "tail": 0.0002,
+   "gain": 0.55
+  },
+  {
+   "id": "08b",
+   "start": 70.62,
+   "end": 73.5,
+   "text": "At one o'clock, it falls, and sailors set their clocks.",
+   "take": "08b_s2",
+   "tail": 0.0,
+   "gain": 0.56
+  },
+  {
+   "id": "09a",
+   "start": 73.92,
+   "end": 76.7,
+   "text": "The idea spreads, all the way to New York.",
+   "take": "09a_s1",
+   "tail": 0.0001,
+   "gain": 0.47
+  },
+  {
+   "id": "09b",
+   "start": 77.12,
+   "end": 83.0,
+   "text": "And in 1907, the New York Times needs a new way to mark midnight, because the city has banned its fireworks.",
+   "take": "09b_s1",
+   "tail": 0.0005,
+   "gain": 0.47
+  },
+  {
+   "id": "09c",
+   "start": 83.42,
+   "end": 87.54,
+   "text": "So it borrows the sailors' ball, and covers it in a hundred light bulbs.",
+   "take": "09c_s3",
+   "tail": 0.0024,
+   "gain": 0.63
+  },
+  {
+   "id": "10a",
+   "start": 87.96,
+   "end": 91.38,
+   "text": "Today, in Idaho, they drop a giant potato.",
+   "take": "10a_s1",
+   "tail": 0.0,
+   "gain": 0.6
+  },
+  {
+   "id": "10b",
+   "start": 91.8,
+   "end": 93.72,
+   "text": "So what should your town drop?",
+   "take": "10x_s8",
+   "tail": 0.0021,
+   "gain": 0.57
+  }
+ ]
+}
