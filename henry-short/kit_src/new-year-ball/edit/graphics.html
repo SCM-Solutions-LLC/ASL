@@ -52,7 +52,7 @@ const S={
  g1(t){bg(t);const R=mix(452,476,t/4.6),cx=540,cy=1120,c=mix(38,43,t/4.6);const pr=d3.geoOrthographic().rotate([-c,-9]).translate([cx,cy]).scale(R).clipAngle(90);pr.globe=1;
   g.save();g.shadowColor='rgba(20,8,0,.7)';g.shadowBlur=70;g.shadowOffsetY=26;g.fillStyle='#b99a68';g.beginPath();g.arc(cx,cy,R,0,7);g.fill();g.restore();
   g.save();g.beginPath();g.arc(cx,cy,R,0,7);g.clip();const P=map(pr,t,0);grat(P,15,.22);
-  const lon=mix(82,47,ph(t,.5,3.5)),lat=-24;
+  const lon=mix(82,66,ph(t,.5,3.5)),lat=-24;
   const k=ph(t,.15,.7);const poly=[];for(let a=-88;a<=88;a+=2)poly.push([0,a]);const p2=[];for(let a=88;a>=-88;a-=2)p2.push([lon,a]);
   g.beginPath();P({type:'Polygon',coordinates:[[...poly,...p2,[0,-88]]]});if(d3.geoArea({type:'Polygon',coordinates:[[...poly,...p2,[0,-88]]]})>6.28){g.beginPath();P({type:'Polygon',coordinates:[[...poly,...p2,[0,-88]].reverse()]})}g.fillStyle=`rgba(249,210,60,${.3*k})`;g.fill();
   const mer=(l,c,w)=>{g.beginPath();P({type:'LineString',coordinates:poly.map(p=>[l,p[1]])});g.strokeStyle=c;g.lineWidth=w;g.stroke()};mer(0,INK,7);g.save();g.shadowColor='rgba(40,20,0,.7)';g.shadowBlur=8;mer(lon,Y,11);g.restore();

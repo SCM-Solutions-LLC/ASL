@@ -1,295 +1,247 @@
 {
-  "script": "script/new-year-ball.txt",
-  "sha256": "3c62ee79621fe6b55490dfb4555da01878763d15c0f701335bacf382ea2f1008",
-  "checked": "2026-12-22",
-  "claims": [
-    {
-      "n": 1,
-      "claim": "Why do we drop a ball on New Year's Eve? (premise: a ball is dropped on New Year's Eve)",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Times Square Alliance, history of the ball",
-      "note": "Lowered every year since 1907 except 1942 and 1943. A question; at second two it leaves no false belief (A4)."
-    },
-    {
-      "n": 2,
-      "claim": "The first ball drops weren't for parties. They were there to keep ships on course.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Royal Museums Greenwich, object 79752; South Street Seaport Museum, 'Time Balls'; O'Byrne, A Naval Biographical Dictionary (1849), Wauchope entry, Wikisource transcription",
-      "note": "First time ball at Portsmouth in 1829; the balls were for checking chronometers, which SSM ties to 'accurate navigation'. 'Keep ships on course' is a fair plain-language reading. The script does not say the time ball caused the Times Square ball."
-    },
-    {
-      "n": 3,
-      "claim": "It's 1815 (the Arniston's voyage).",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Asiatic Journal vol. II, July 1816, pp. 32-34, full-text scan on archive.org (in.ernet.dli.2015.530479)",
-      "note": "Wrecked 30 May 1815; sworn 27 June 1815."
-    },
-    {
-      "n": 4,
-      "claim": "The Arniston is sailing to England.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Hall, Fragments of Voyages and Travels, 1840, pp. 87-88, full-text scan on archive.org (india.history.resource.36928); Asiatic Journal vol. II, July 1816, pp. 32-34, full-text scan on archive.org (in.ernet.dli.2015.530479)",
-      "note": "Inference, disclosed: Hall says a convoy of 'homeward-bound Indiamen from Ceylon' and a transport hired by Government 'to bring home invalid soldiers'. The passages read say 'home', not 'England'. 'Sailing home' would be the literal wording."
-    },
-    {
-      "n": 5,
-      "claim": "Families and sick or disabled soldiers are on board.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Hall, Fragments of Voyages and Travels, 1840, pp. 87-88, full-text scan on archive.org (india.history.resource.36928); Hall, Edinburgh Philosophical Journal vol. 2 no. 4, 1820, pp. 280-282, full-text scan on archive.org (edinburghphiloso21820brew); Asiatic Journal vol. II, July 1816, pp. 32-34, full-text scan on archive.org (in.ernet.dli.2015.530479)",
-      "note": "'Invalid soldiers'; women and children in all three accounts. The numbers of women and children differ between accounts and are not spoken."
-    },
-    {
-      "n": 6,
-      "claim": "The ship is missing a clock accurate enough to navigate by.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Hall, Fragments of Voyages and Travels, 1840, pp. 87-88, full-text scan on archive.org (india.history.resource.36928); Hall, Edinburgh Philosophical Journal vol. 2 no. 4, 1820, pp. 280-282, full-text scan on archive.org (edinburghphiloso21820brew)",
-      "note": "'She had no chronometer on board'; 'unprovided with a time-keeper'."
-    },
-    {
-      "n": 7,
-      "claim": "The owners reportedly call it a needless expense.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Hall, Fragments of Voyages and Travels, 1840, pp. 87-88, full-text scan on archive.org (india.history.resource.36928); Hall, Edinburgh Philosophical Journal vol. 2 no. 4, 1820, pp. 280-282, full-text scan on archive.org (edinburghphiloso21820brew)",
-      "note": "'The owners considered the expense needless', as the master told Hall. 'Reportedly' is needed: Hall in 1820 said he did not know the reason."
-    },
-    {
-      "n": 8,
-      "claim": "At sea, that clock tells you how far east or west you are.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Royal Museums Greenwich, 'What is longitude?'; South Street Seaport Museum, 'Time Balls'; NOAA, Geodesy for the Layman (PDF text)",
-      "note": "Simplified: the clock gives the reference time, which is compared with local time from the Sun or stars. The on-screen dial shows that comparison."
-    },
-    {
-      "n": 9,
-      "claim": "Without one, the crew has to copy its position from the other ships.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Hall, Edinburgh Philosophical Journal vol. 2 no. 4, 1820, pp. 280-282, full-text scan on archive.org (edinburghphiloso21820brew); Hall, Fragments of Voyages and Travels, 1840, pp. 87-88, full-text scan on archive.org (india.history.resource.36928)",
-      "note": "The longitude was signalled to the Arniston daily, and her master could 'learn his place'. What was copied is the longitude; the preceding line makes that clear. The only fallback Hall gives is dead reckoning."
-    },
-    {
-      "n": 10,
-      "claim": "Off the tip of Africa, a storm separates them.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Asiatic Journal vol. II, July 1816, pp. 32-34, full-text scan on archive.org (in.ernet.dli.2015.530479); Hall, Edinburgh Philosophical Journal vol. 2 no. 4, 1820, pp. 280-282, full-text scan on archive.org (edinburghphiloso21820brew); Hall, Fragments of Voyages and Travels, 1840, pp. 87-88, full-text scan on archive.org (india.history.resource.36928)",
-      "note": "Parted 'owing to stress of weather'; 'a violent gale scattered the ships' at the eastern edge of the Agulhas bank."
-    },
-    {
-      "n": 11,
-      "claim": "They spot land, but think they've already passed the Cape of Good Hope.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Asiatic Journal vol. II, July 1816, pp. 32-34, full-text scan on archive.org (in.ernet.dli.2015.530479); Hall, Edinburgh Philosophical Journal vol. 2 no. 4, 1820, pp. 280-282, full-text scan on archive.org (edinburghphiloso21820brew); Hall, Fragments of Voyages and Travels, 1840, pp. 87-88, full-text scan on archive.org (india.history.resource.36928)",
-      "note": "'Supposing the land seen was near Table Bay'; the editor and Hall both say the captain believed he was past the Cape."
-    },
-    {
-      "n": 12,
-      "claim": "They turn northwest, expecting open ocean.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Asiatic Journal vol. II, July 1816, pp. 32-34, full-text scan on archive.org (in.ernet.dli.2015.530479)",
-      "note": "'Bore up N.W. ... intending to run for St. Helena'. 'Expecting open ocean' follows from that intention."
-    },
-    {
-      "n": 13,
-      "claim": "A reef traps them close to shore, and the ship breaks apart.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Asiatic Journal vol. II, July 1816, pp. 32-34, full-text scan on archive.org (in.ernet.dli.2015.530479)",
-      "note": "'Lagullas reef, which we could not weather on either tack; being completely embayed'; 'quite in pieces'; shore about a mile and a half off. The cable was cut and the ship run ashore on purpose before she broke up; the script omits this but does not contradict it."
-    },
-    {
-      "n": 14,
-      "claim": "More than three hundred people die.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Asiatic Journal vol. II, July 1816, pp. 32-34, full-text scan on archive.org (in.ernet.dli.2015.530479); Hall, Fragments of Voyages and Travels, 1840, pp. 87-88, full-text scan on archive.org (india.history.resource.36928)",
-      "note": "About 350 aboard less six is about 344; 331 bodies reported buried. Hall's 1840 figure of about 500 aboard would also be more than three hundred."
-    },
-    {
-      "n": 15,
-      "claim": "Only six survive.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Asiatic Journal vol. II, July 1816, pp. 32-34, full-text scan on archive.org (in.ernet.dli.2015.530479); Hall, Fragments of Voyages and Travels, 1840, pp. 87-88, full-text scan on archive.org (india.history.resource.36928); Hall, Edinburgh Philosophical Journal vol. 2 no. 4, 1820, pp. 280-282, full-text scan on archive.org (edinburghphiloso21820brew)",
-      "note": "'Only six men reached the shore'; 'half-a-dozen seamen' (1840). Hall in 1820 wrote 'four or five'. The sworn account is the better source, and the disagreement is recorded in SOURCES."
-    },
-    {
-      "n": 16,
-      "claim": "Owning a clock isn't enough. It has to be right.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "South Street Seaport Museum, 'Time Balls'; Royal Museums Greenwich, object 247981",
-      "note": "Chronometers gained or lost and had to be rated in port."
-    },
-    {
-      "n": 17,
-      "claim": "One minute off, at the equator, puts you about seventeen miles from where you think you are.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "NOAA, Geodesy for the Layman (PDF text); Royal Museums Greenwich, 'What is longitude?'",
-      "note": "24,901 miles / 1,440 minutes = 17.29 statute miles (about 15 nautical miles)."
-    },
-    {
-      "n": 18,
-      "claim": "Robert Wauchope is a navy captain, and the ball is his idea.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Royal Museums Greenwich, object 79752; O'Byrne, A Naval Biographical Dictionary (1849), Wauchope entry, Wikisource transcription; South Street Seaport Museum, 'Time Balls'",
-      "note": "Post-rank (captain) from 6 June 1814; 'the invention of Captain Wauchope'. 'So' follows the general point about clocks being right; the script does not say the Arniston inspired him, and no source read says so."
-    },
-    {
-      "n": 19,
-      "claim": "The idea: put a big ball on a pole above the harbor, and drop it at the same time every day.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "South Street Seaport Museum, 'Time Balls'; Smithsonian magazine, 31 Dec 2024; Royal Museums Greenwich, object 79752",
-      "note": "SSM: balls on a flagpole 'close to the water's edge' at Portsmouth, one of them fixed and one falling. SM: descended 'at a given time of day'. The one-ball wording is a simplification."
-    },
-    {
-      "n": 20,
-      "claim": "In 1833, one goes up in Greenwich, London.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Royal Museums Greenwich, object 79752; Royal Museums Greenwich, object 247981; South Street Seaport Museum, 'Time Balls'",
-      "note": "Greenwich is named as in London today."
-    },
-    {
-      "n": 21,
-      "claim": "At one o'clock, it falls, and sailors set their clocks.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Royal Museums Greenwich, object 79752; Royal Museums Greenwich, object 247981; Times Square Alliance, history of the ball",
-      "note": "Dropped at 1pm daily. RMG2: chronometers 'needed to be set accurately before sailing'. RMG1 says it was used to check their rates; 'set' is supported by RMG2 and TSA."
-    },
-    {
-      "n": 22,
-      "claim": "The idea spreads, all the way to New York.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "South Street Seaport Museum, 'Time Balls'",
-      "note": "Balls in ports worldwide; New York's on the Western Union building from September 1877."
-    },
-    {
-      "n": 23,
-      "claim": "In 1907, the New York Times needs a new way to mark midnight, because the city has banned its fireworks.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Encyclopaedia Britannica, Today in History, December 31; Times Square Alliance, history of the ball",
-      "note": "Britannica: 'By 1907 the city banned fireworks', and Ochs asked for something 'less flammable'. TSA also gives the ban as the reason."
-    },
-    {
-      "n": 24,
-      "claim": "So it lowers a ball, like the sailors' signal.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Encyclopaedia Britannica, Today in History, December 31; Smithsonian magazine, 31 Dec 2024; Times Square Alliance, history of the ball",
-      "note": "Heard as a comparison. Britannica ('presumably') and Smithsonian ('may have') hedge the inspiration, so the line must not be strengthened to 'copied from' or 'inspired by'."
-    },
-    {
-      "n": 25,
-      "claim": "The ball is covered in a hundred light bulbs.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Times Square Alliance, history of the ball; South Street Seaport Museum, 'Time Balls'; Smithsonian magazine, 31 Dec 2024",
-      "note": "One hundred 25-watt bulbs."
-    },
-    {
-      "n": 26,
-      "claim": "Today, in Idaho, they drop a giant potato.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Idaho Potato Drop, organiser's site",
-      "note": "Current: December 2026 shuttle notice and 2026-2027 tickets. Annual New Year's Eve event in Caldwell; 'today' means nowadays."
-    },
-    {
-      "n": 27,
-      "claim": "Ships don't need time balls anymore.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "South Street Seaport Museum, 'Time Balls'",
-      "note": "New technology 'eliminated the need for mariners to recalibrate their chronometers, and therefore the need for public time signals'. This sentence is better support than the 1913 'wireless noon signals' quote in SOURCES item 19, which the page does not give as the reason for dismantling."
-    },
-    {
-      "n": 28,
-      "claim": "We still keep the tradition alive.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "Times Square Alliance, history of the ball; Idaho Potato Drop, organiser's site",
-      "note": "Premise of the closing question; both events are current."
-    },
-    {
-      "n": 29,
-      "claim": "LONDON TIME dial with NOON HERE at the ship, and London on the globe: when it is noon at the ship, London shows an earlier time the further east the ship is.",
-      "where": "on-screen: LONDON TIME / NOON HERE / London",
-      "verdict": "confirmed",
-      "source_checked": "Royal Museums Greenwich, 'What is longitude?'; NOAA, Geodesy for the Layman (PDF text)",
-      "note": "15 degrees of longitude per hour. Checked against the description and SOURCES; the rendered dial was not seen."
-    },
-    {
-      "n": 30,
-      "claim": "Cape of Good Hope, Cape Agulhas and Table Bay are where the map puts them.",
-      "where": "on-screen: Table Bay / Cape of Good Hope / Cape Agulhas",
-      "verdict": "confirmed",
-      "source_checked": "Natural Earth 1:10m coastline and region points, 1:50m countries (computed from the data); Encyclopaedia Britannica, 'Cape Town'; NASA Earth Observatory, 'The Treacherous and Productive Seas of Southern Africa'",
-      "note": "Natural Earth: Good Hope 18.44E 34.31S; Agulhas 19.99E 34.80S. Cape Town, on Table Bay, is about 30 miles north of the Cape of Good Hope. Checked against the description; the rendered map was not seen."
-    },
-    {
-      "n": 31,
-      "claim": "The ship is really just east of Cape Agulhas.",
-      "where": "on-screen: WHERE THEY ARE",
-      "verdict": "confirmed",
-      "source_checked": "Asiatic Journal vol. II, July 1816, pp. 32-34, full-text scan on archive.org (in.ernet.dli.2015.530479); Hall, Edinburgh Philosophical Journal vol. 2 no. 4, 1820, pp. 280-282, full-text scan on archive.org (edinburghphiloso21820brew); Hall, Fragments of Voyages and Travels, 1840, pp. 87-88, full-text scan on archive.org (india.history.resource.36928)",
-      "note": "The editor puts her east of both capes; Hall says nearly a hundred miles east of the Cape, in Struys Bay. The exact position when they turned is not recorded, as SOURCES says."
-    },
-    {
-      "n": 32,
-      "claim": "They think they are off Table Bay.",
-      "where": "on-screen: WHERE THEY THINK THEY ARE",
-      "verdict": "confirmed",
-      "source_checked": "Asiatic Journal vol. II, July 1816, pp. 32-34, full-text scan on archive.org (in.ernet.dli.2015.530479)",
-      "note": "'Supposing the land seen was near Table Bay'. Hall has them further west; the sworn account is used."
-    },
-    {
-      "n": 33,
-      "claim": "The equator crosses the coast of Gabon.",
-      "where": "on-screen: Equator",
-      "verdict": "confirmed",
-      "source_checked": "Natural Earth 1:10m coastline and region points, 1:50m countries (computed from the data)",
-      "note": "The coastline crosses 0 degrees at 9.35E, in Gabon."
-    },
-    {
-      "n": 34,
-      "claim": "A clock one minute off gives an error of about 17 miles.",
-      "where": "on-screen: ONE MINUTE OFF / ABOUT 17 MILES",
-      "verdict": "confirmed",
-      "source_checked": "NOAA, Geodesy for the Layman (PDF text); Royal Museums Greenwich, 'What is longitude?'",
-      "note": "0.25 degrees at the equator is 17.29 statute miles, matching the drawn separation stated in SOURCES."
-    },
-    {
-      "n": 35,
-      "claim": "With the clock one minute fast, the believed position is west of the true one.",
-      "where": "on-screen: YOU ARE HERE / WHERE YOU THINK YOU ARE",
-      "verdict": "confirmed",
-      "source_checked": "Royal Museums Greenwich, 'What is longitude?'",
-      "note": "Direction derived: a fast clock overstates Greenwich time relative to local time, so the computed longitude is too far west. Correct as described; the rendered map was not seen."
-    },
-    {
-      "n": 36,
-      "claim": "Follow for more science and history.",
-      "where": "on-screen: end card",
-      "verdict": "confirmed",
-      "source_checked": "none needed",
-      "note": "Invitation, no factual claim."
-    }
-  ]
+ "script": "script/new-year-ball.txt",
+ "sha256": "0e6d7e98bb1e2e41e13a7e7c923e7097ebd51041c8bc240f0d487cd449d457b5",
+ "checked": "2026-12-22",
+ "claims": [
+  {
+   "n": 1,
+   "claim": "Why do we drop a ball on New Year's Eve?",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "https://www.timessquarenyc.org/nye/nye-history-times-square-ball",
+   "note": "A question. Its premise, the annual Times Square ball drop, is confirmed."
+  },
+  {
+   "n": 2,
+   "claim": "The first ball drops weren't for parties. They were there to keep ships on course.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "https://www.rmg.co.uk/collections/objects/rmgc-object-79752; https://southstreetseaportmuseum.org/time-balls/",
+   "note": "RMG: first time ball, Wauchope's, Portsmouth 1829; the Greenwich ball was 'a time signal for mariners'. SSM: they aided captains in rating chronometers and 'facilitating accurate navigation'. True as heard at second two (A4)."
+  },
+  {
+   "n": 3,
+   "claim": "It's 1815. The Arniston is sailing to England with families and sick or disabled soldiers on board.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "https://archive.org/download/in.ernet.dli.2015.530479/2015.530479.asiatic-journal_djvu.txt (OCR text, pp. 32-34); https://archive.org/download/edinburghphiloso21820brew/edinburghphiloso21820brew_djvu.txt (OCR text, pp. 280-282); https://archive.org/download/india.history.resource.36928/36928_djvu.txt (OCR text, pp. 87-89)",
+   "note": "Wrecked 30 May 1815; 'invalids' of several regiments, women and children, including parents with children. 'Homeward-bound', hired 'to bring home invalid soldiers'."
+  },
+  {
+   "n": 4,
+   "claim": "But it's missing one thing: a clock accurate enough to navigate by.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "https://archive.org/download/india.history.resource.36928/36928_djvu.txt (OCR text, pp. 87-89); https://archive.org/download/edinburghphiloso21820brew/edinburghphiloso21820brew_djvu.txt (OCR text, pp. 280-282)",
+   "note": "'She had no chronometer on board'; 'unprovided with a time-keeper'."
+  },
+  {
+   "n": 5,
+   "claim": "The owners reportedly call it a needless expense.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "https://archive.org/download/india.history.resource.36928/36928_djvu.txt (OCR text, pp. 87-89); https://archive.org/download/edinburghphiloso21820brew/edinburghphiloso21820brew_djvu.txt (OCR text, pp. 280-282)",
+   "note": "'the owners considered the expense needless', told to Hall by the master. 'Reportedly' marks it as second-hand. Hall 1820 said he did not know the reason; SOURCES records this."
+  },
+  {
+   "n": 6,
+   "claim": "At sea, that clock tells you how far east or west you are.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "https://southstreetseaportmuseum.org/time-balls/; https://archive.org/download/india.history.resource.36928/36928_djvu.txt (OCR text, pp. 87-89)",
+   "note": "Longitude from correct time. Simplified (local time is also needed) but not false."
+  },
+  {
+   "n": 7,
+   "claim": "Without one, the crew has to copy its position from the other ships.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "https://archive.org/download/edinburghphiloso21820brew/edinburghphiloso21820brew_djvu.txt (OCR text, pp. 280-282); https://archive.org/download/india.history.resource.36928/36928_djvu.txt (OCR text, pp. 87-89)",
+   "note": "Longitude was telegraphed to her daily, and by this the master 'was enabled to learn his place so accurately'. Borderline: 'has to' is a little strong, since the fallback was dead reckoning, which she used after the separation. Optional tighter wording: 'the crew copies its position'."
+  },
+  {
+   "n": 8,
+   "claim": "Then, off the tip of Africa, a storm separates them.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "https://archive.org/download/in.ernet.dli.2015.530479/2015.530479.asiatic-journal_djvu.txt (OCR text, pp. 32-34); https://archive.org/download/edinburghphiloso21820brew/edinburghphiloso21820brew_djvu.txt (OCR text, pp. 280-282); https://archive.org/download/india.history.resource.36928/36928_djvu.txt (OCR text, pp. 87-89)",
+   "note": "'parted company from the convoy, owing to stress of weather'; 'a violent gale scattered the ships' near the Lagullas bank."
+  },
+  {
+   "n": 9,
+   "claim": "They spot land, but think they've already passed the Cape of Good Hope.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "https://archive.org/download/in.ernet.dli.2015.530479/2015.530479.asiatic-journal_djvu.txt (OCR text, pp. 32-34); https://archive.org/download/edinburghphiloso21820brew/edinburghphiloso21820brew_djvu.txt (OCR text, pp. 280-282); https://archive.org/download/india.history.resource.36928/36928_djvu.txt (OCR text, pp. 87-89)",
+   "note": "Land seen 29 May; on 30 May 'supposing the land seen was near Table Bay'. Hall: the commander conceived he had passed west of the Cape."
+  },
+  {
+   "n": 10,
+   "claim": "They turn northwest, expecting open ocean.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "https://archive.org/download/in.ernet.dli.2015.530479/2015.530479.asiatic-journal_djvu.txt (OCR text, pp. 32-34); https://archive.org/download/edinburghphiloso21820brew/edinburghphiloso21820brew_djvu.txt (OCR text, pp. 280-282)",
+   "note": "'bore up N.W. ... intending to run for St. Helena'. 'Expecting open ocean' is a fair inference from that destination, not a quotation."
+  },
+  {
+   "n": 11,
+   "claim": "Instead, a reef traps them close to shore, and the ship breaks apart.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "https://archive.org/download/in.ernet.dli.2015.530479/2015.530479.asiatic-journal_djvu.txt (OCR text, pp. 32-34)",
+   "note": "'Lagullas reef, which we could not weather on either tack; being completely embayed'; 'quite in pieces'; shore about a mile and a half off. Omits that the cable was cut to run her ashore; not contradicted."
+  },
+  {
+   "n": 12,
+   "claim": "More than three hundred people die.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "https://archive.org/download/in.ernet.dli.2015.530479/2015.530479.asiatic-journal_djvu.txt (OCR text, pp. 32-34); https://archive.org/download/india.history.resource.36928/36928_djvu.txt (OCR text, pp. 87-89)",
+   "note": "About 350 aboard, six reached shore; 331 bodies reported buried. Hall 1840 says about 500 aboard; 'more than three hundred' holds either way."
+  },
+  {
+   "n": 13,
+   "claim": "Only six survive.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "https://archive.org/download/in.ernet.dli.2015.530479/2015.530479.asiatic-journal_djvu.txt (OCR text, pp. 32-34); https://archive.org/download/india.history.resource.36928/36928_djvu.txt (OCR text, pp. 87-89); https://archive.org/download/edinburghphiloso21820brew/edinburghphiloso21820brew_djvu.txt (OCR text, pp. 280-282)",
+   "note": "'only six men reached the shore'; Hall 1840 'only half-a-dozen seamen'. Hall 1820's 'four or five' is recorded in SOURCES."
+  },
+  {
+   "n": 14,
+   "claim": "But owning a clock isn't enough. It has to be right.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "https://southstreetseaportmuseum.org/time-balls/; https://www.rmg.co.uk/collections/objects/rmgc-object-247981",
+   "note": "Chronometers varied in rate and had to be checked in port; they 'needed to be set accurately before sailing'."
+  },
+  {
+   "n": 15,
+   "claim": "One minute off, at the equator, puts you about seventeen miles from where you think you are.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "https://geodesy.noaa.gov/PUBS_LIB/Geodesy4Layman/geo4lay.pdf (first 15 of 103 pages)",
+   "note": "24,901 miles at the equator / 1,440 minutes = 17.29 statute miles."
+  },
+  {
+   "n": 16,
+   "claim": "So a navy captain, Robert Wauchope, has an idea.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "https://www.rmg.co.uk/collections/objects/rmgc-object-79752; https://southstreetseaportmuseum.org/time-balls/; https://www.smithsonianmag.com/smart-news/the-first-ever-times-square-ball-drop-was-held-atop-the-new-york-times-headquarters-on-this-day-in-1907-starting-a-cherished-tradition-180985753/",
+   "note": "'the invention of Captain Wauchope'; 'Royal Navy Captain Robert Wauchope'. 'So' follows the line about clock accuracy, which is the need SSM gives. No source ties him to the Arniston, and the script does not say so."
+  },
+  {
+   "n": 17,
+   "claim": "Put a big ball on a pole above the harbor, and drop it at the same time every day.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "https://southstreetseaportmuseum.org/time-balls/; https://www.smithsonianmag.com/smart-news/the-first-ever-times-square-ball-drop-was-held-atop-the-new-york-times-headquarters-on-this-day-in-1907-starting-a-cherished-tradition-180985753/",
+   "note": "Portsmouth: large balls on a flagpole close to the water's edge, one dropped at a set time. Simplified from two balls to one."
+  },
+  {
+   "n": 18,
+   "claim": "In 1833, one goes up in Greenwich, London.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "https://www.rmg.co.uk/collections/objects/rmgc-object-79752; https://www.rmg.co.uk/collections/objects/rmgc-object-247981",
+   "note": "Mounted and first used in 1833. TSA calls Greenwich the first time ball; RMG and SSM put Portsmouth first (1829). The script does not say Greenwich was first."
+  },
+  {
+   "n": 19,
+   "claim": "At one o'clock, it falls, and sailors set their clocks.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "https://www.rmg.co.uk/collections/objects/rmgc-object-79752; https://www.rmg.co.uk/collections/objects/rmgc-object-247981; https://www.timessquarenyc.org/nye/nye-history-times-square-ball",
+   "note": "'dropped at 1pm every day'; used to check and set ships' chronometers."
+  },
+  {
+   "n": 20,
+   "claim": "The idea spreads, all the way to New York.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "https://southstreetseaportmuseum.org/time-balls/",
+   "note": "Time balls worldwide by 1845; New York's Western Union ball from September 1877."
+  },
+  {
+   "n": 21,
+   "claim": "And in 1907, the New York Times needs a new way to mark midnight, because the city has banned its fireworks.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "https://www.timessquarenyc.org/nye/nye-history-times-square-ball; https://www.britannica.com/today-in-history/December-31-Times-Square-ball-drop",
+   "note": "TSA: 'the city banned the fireworks display', so Ochs arranged the ball. Britannica: 'By 1907 the city banned fireworks'. Both are later accounts; no 1907 record was read."
+  },
+  {
+   "n": 22,
+   "claim": "So it lowers a ball, like the sailors' signal, covered in a hundred light bulbs.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "https://www.timessquarenyc.org/nye/nye-history-times-square-ball; https://southstreetseaportmuseum.org/time-balls/; https://www.smithsonianmag.com/smart-news/the-first-ever-times-square-ball-drop-was-held-atop-the-new-york-times-headquarters-on-this-day-in-1907-starting-a-cherished-tradition-180985753/; https://www.britannica.com/today-in-history/December-31-Times-Square-ball-drop",
+   "note": "One hundred 25-watt bulbs. 'Like' is a comparison; the sources only call the time ball a presumed inspiration."
+  },
+  {
+   "n": 23,
+   "claim": "Ships don't need time balls anymore.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "https://southstreetseaportmuseum.org/time-balls/",
+   "note": "New technology 'eliminated ... the need for public time signals'."
+  },
+  {
+   "n": 24,
+   "claim": "Today, in Idaho, they drop a giant potato.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "https://idahopotatodrop.com/",
+   "note": "Organiser's page: 14th annual drop, Caldwell, Idaho; a crane 'drops' the '#GlowTato' at the New Year countdown, 2026-27 tickets on sale. The page text gives no size; 'giant' rests on the crane and the page's 'BIG' potatoes. It is a prop."
+  },
+  {
+   "n": 25,
+   "claim": "So what's your New Year's Eve tradition?",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "none needed",
+   "note": "A question; no factual claim."
+  },
+  {
+   "n": 26,
+   "claim": "London time runs behind the ship's noon by one hour per 15 degrees east; London marked at 0 longitude, 51.5 N",
+   "where": "on-screen: LONDON TIME / NOON HERE / London",
+   "verdict": "confirmed",
+   "source_checked": "kit_src/new-year-ball/edit/graphics.html (drawing code, not rendered frames); https://southstreetseaportmuseum.org/time-balls/",
+   "note": "Code computes 12:00 minus longitude/15. 360 degrees / 24 hours = 15 degrees an hour."
+  },
+  {
+   "n": 27,
+   "claim": "The ship's path on the longitude globe is at sea",
+   "where": "on-screen: NOON HERE (ship position)",
+   "verdict": "confirmed",
+   "source_checked": "kit_src/new-year-ball/edit/graphics.html, functions g1 and ship (drawing code); world-atlas countries-10m.json (Natural Earth), local copy; rendered frames of /tmp/ed/v1c.mp4, 21.7-26.2 s: 18 frames at 4 a second, plus full-size crops of the ship at 21.75, 23.3, 24.6, 25.4, 25.8 and 26.15 s",
+   "note": "Re-checked after the path end moved to 66 E. The coordinate, 82 E to 66 E at 24 S, is open sea all the way; nearest land is Rodrigues, about 540 km from the path's end. On screen the ship stays in the water: at its closest, the bowsprit tip is clear of Madagascar by roughly 18 px of 1080 or more. Late in the shot the bow sail passes over the small dots of Mauritius and Reunion; the hull stays south of them, and this does not read as a landing. The clock is right: 12:00 minus longitude/15 gives 6:32 at 82 E and 7:36 at 66 E, and the dial in the frames agrees (local mean time; sundial noon differs by up to about 16 minutes over the year). Labels LONDON TIME, NOON HERE (on the ship's meridian) and London (0 E, 51.5 N) are right."
+  },
+  {
+   "n": 28,
+   "claim": "Table Bay, Cape of Good Hope and Cape Agulhas are where the map puts them",
+   "where": "on-screen: Table Bay / Cape of Good Hope / Cape Agulhas",
+   "verdict": "confirmed",
+   "source_checked": "kit_src/new-year-ball/edit/graphics.html (drawing code, not rendered frames); world-atlas countries-10m.json (Natural Earth), local copy; https://archive.org/download/in.ernet.dli.2015.530479/2015.530479.asiatic-journal_djvu.txt (OCR text, pp. 32-34)",
+   "note": "Marker coordinates 18.43 E 33.87 S, 18.47 E 34.36 S and 20.0 E 34.83 S are right; the journal confirms Lagullas lies south of the Cape of Good Hope."
+  },
+  {
+   "n": 29,
+   "claim": "The ship was near Cape Agulhas while the crew believed it was off Table Bay",
+   "where": "on-screen: WHERE THEY ARE / WHERE THEY THINK THEY ARE",
+   "verdict": "confirmed",
+   "source_checked": "https://archive.org/download/in.ernet.dli.2015.530479/2015.530479.asiatic-journal_djvu.txt (OCR text, pp. 32-34); https://archive.org/download/edinburghphiloso21820brew/edinburghphiloso21820brew_djvu.txt (OCR text, pp. 280-282); https://archive.org/download/india.history.resource.36928/36928_djvu.txt (OCR text, pp. 87-89); kit_src/new-year-ball/edit/graphics.html (drawing code, not rendered frames); world-atlas countries-10m.json (Natural Earth), local copy",
+   "note": "'supposing the land seen was near Table Bay'; wrecked near Cape Lagullas, about a hundred miles east of the Cape. Both plotted points are at sea. Exact positions are not recorded, as SOURCES says."
+  },
+  {
+   "n": 30,
+   "claim": "One minute of clock error is about 17 miles at the equator, drawn to scale off Gabon",
+   "where": "on-screen: ONE MINUTE OFF / ABOUT 17 MILES / YOU ARE HERE / WHERE YOU THINK YOU ARE / Equator",
+   "verdict": "confirmed",
+   "source_checked": "https://geodesy.noaa.gov/PUBS_LIB/Geodesy4Layman/geo4lay.pdf (first 15 of 103 pages); kit_src/new-year-ball/edit/graphics.html (drawing code, not rendered frames); world-atlas countries-10m.json (Natural Earth), local copy",
+   "note": "The ships are at 9.2 E and 8.95 E on latitude 0: 0.25 degrees = 17.29 miles. Both points are at sea (coast at 9.35 E)."
+  }
+ ]
 }

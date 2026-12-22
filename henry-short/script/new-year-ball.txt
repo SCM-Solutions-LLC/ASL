@@ -25,11 +25,11 @@ And in 1907, the New York Times needs a new way to mark midnight, because the ci
 So it lowers a ball, like the sailors' signal, covered in a hundred light bulbs.
 Ships don't need time balls anymore.
 Today, in Idaho, they drop a giant potato.
-So what's your New Year's Eve tradition?
+So what do they drop where you live?
 ---
 SOURCES (every claim in the script, with the passage or figure behind it)
 
-Voice: kit_src/new-year-ball/narration_v4.wav (Huhnestly narrator clone, Qwen3-TTS 1.7B Base).
+Voice: kit_src/new-year-ball/narration_v5.wav (Huhnestly narrator clone, Qwen3-TTS 1.7B Base).
 The longer extracts and period details are in kit_src/new-year-ball/SOURCES.md.
 
 Sources, read on 2026-12-22 (ET):
@@ -100,17 +100,17 @@ Claims:
 18. "Today, in Idaho, they drop a giant potato.": annual event, checked December 2026 (IDA).
 19. "Ships don't need time balls anymore.": newer technology "eliminated the need for mariners to
    recalibrate their chronometers, and therefore the need for public time signals" (SSM).
-20. "So what's your New Year's Eve tradition?" Open question, no claim.
+20. "So what do they drop where you live?" Open question, no claim.
 
 On screen (A6), all illustrative and not to scale unless noted:
 - All scenes are 3D illustrations. Invented faces, dress colours, weather and camera distances are
   listed in kit_src/new-year-ball/SOURCES.md.
-- Longitude globe (20.6-25.2 s): real coastlines and today's borders (Natural Earth). Labels
+- Longitude globe (21.7-26.3 s): real coastlines and today's borders (Natural Earth). Labels
   "LONDON TIME" and "NOON HERE". The dial is computed: at local noon on the ship, London time is
   12:00 minus one hour for every 15 degrees east. The ship's path is illustrative.
-- Two capes map (33.2-36.2 s): Natural Earth. "WHERE THEY ARE" near Cape Agulhas and "WHERE THEY
+- Two capes map (34.2-38.5 s): Natural Earth. "WHERE THEY ARE" near Cape Agulhas and "WHERE THEY
   THINK THEY ARE" off Table Bay (item 9), plus "Cape of Good Hope". Exact positions at that moment are not recorded.
-- One minute map (51.4-57.0 s): Natural Earth, coast of Gabon at the equator. "ONE MINUTE OFF",
+- One minute map (53.8-59.4 s): Natural Earth, coast of Gabon at the equator. "ONE MINUTE OFF",
   "ABOUT 17 MILES", "YOU ARE HERE", "WHERE YOU THINK YOU ARE". The two ships are drawn 0.25 degrees
   of longitude apart, to scale with the map; the ships themselves are not to scale.
 - End card, not voiced: "Follow for more science and history" with the channel handles.

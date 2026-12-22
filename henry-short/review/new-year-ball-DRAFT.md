@@ -8,12 +8,12 @@ Status: **draft, not approved, nothing uploaded.**
 
 ## Captions, ready to paste
 
-Closing question (same on every platform, G2): **What's your New Year's Eve tradition?**
+Closing question (same on every platform, G2): **What do they drop where you live on New Year's Eve?**
 
 ### TikTok
 The first ball drops weren't for parties. 🚢 They had a much more serious job.
 
-What's your New Year's Eve tradition?
+What do they drop where you live on New Year's Eve?
 
 #newyearseve #history #science #timessquare #didyouknow #huhnestly
 
@@ -23,7 +23,7 @@ Title: **Why Do We Drop a Ball on New Year's Eve?**
 Description:
 Long before Times Square, a falling ball had a serious job at sea. This is the story of a ship with a missing clock, a navy captain with an idea, and how it ended up over New York.
 
-What's your New Year's Eve tradition?
+What do they drop where you live on New Year's Eve?
 
 Sources:
 - "Loss of the Arniston", sworn survivor's account, Asiatic Journal, July 1816
@@ -39,14 +39,14 @@ Maps: Natural Earth, today's borders. Music: "GSF Discovery" by vitalezzz (CC0).
 ### Instagram
 Every New Year's Eve, a ball drops over Times Square. The first ball drops weren't for parties. 🚢🕐
 
-What's your New Year's Eve tradition?
+What do they drop where you live on New Year's Eve?
 
 #newyearseve #historyfacts #sciencefacts #timessquare #maritimehistory #huhnestly
 
 ### Facebook
 Every New Year's Eve, a ball drops over Times Square. But the first ball drops weren't for parties. They had a serious job at sea, and it starts with a ship that was missing one thing.
 
-What's your New Year's Eve tradition?
+What do they drop where you live on New Year's Eve?
 
 ## Files
 - Video: `new-year-ball-v1.mp4` (project files)
