@@ -160,7 +160,7 @@ CAST = {
     # survivors
     "sur1": dict(coat=(0.33, 0.30, 0.25), legs=(0.10, 0.11, 0.14), pose_name="slump", garment="male_casualsuit01", shoes=None),
     "sur2": dict(coat=(0.08, 0.09, 0.13), legs=(0.36, 0.32, 0.26), pose_name="stand", garment="male_casualsuit01", shoes=None, tilt=0.35),
-    "sur3": dict(coat=(0.30, 0.27, 0.22), legs=(0.08, 0.08, 0.1), pose_name="walk", age="young", garment="male_casualsuit01", shoes=None),
+    "sur3": dict(coat=(0.30, 0.27, 0.22), legs=(0.08, 0.08, 0.1), pose_name="stand", age="young", garment="male_casualsuit01", shoes=None),
     "sur4": dict(coat=(0.20, 0.06, 0.05), legs=(0.32, 0.29, 0.24), pose_name="sit_sand", garment="male_casualsuit01", shoes=None),
     # 1907 and today
     "m07a": dict(coat=(0.018, 0.018, 0.02), hatk="bowler", pose_name="cheer1"),

@@ -18,6 +18,8 @@ p.add_argument("--pct", type=int, default=100)
 p.add_argument("--cam", nargs=6, type=float, help="debug: camera pos xyz and look xyz")
 p.add_argument("--clip", action="store_true", help="render every frame of a clip into the folder --out")
 p.add_argument("--every", type=int, default=1, help="render every Nth frame (previews)")
+p.add_argument("--first", type=int, default=0)
+p.add_argument("--count", type=int, default=0, help="stop after this many frames (tests)")
 p.add_argument("--at", type=float, help="render one frame at this time in seconds")
 args = p.parse_args(sys.argv[sys.argv.index("--") + 1:])
 
@@ -867,15 +869,21 @@ def sea(size, res, waves, wind, repeat=1, seed=1, col=(0.006, 0.03, 0.04), foam=
     """An Ocean-modifier sea with wave crests whitened by its foam layer. `size` in metres per tile."""
     me = bpy.data.meshes.new("sea")
     me.from_pydata([(0, 0, 0)], [], [])
-    o = link(bpy.data.objects.new("sea", me))
+    o = bpy.data.objects.new("seatile", me)
+    e = link(bpy.data.objects.new("sea", None))
+    c = bpy.data.collections.new("seatile")  # one simulated tile, instanced: an animated sea stays quick to rebuild
+    c.objects.link(o)
+    for i in range(repeat * repeat):
+        q = link(bpy.data.objects.new("seainst", None), e)
+        q.instance_type, q.instance_collection = "COLLECTION", c
+        q.location = ((i % repeat - (repeat - 1) / 2) * size, (i // repeat - (repeat - 1) / 2) * size, 0)
     m = o.modifiers.new("ocean", "OCEAN")
-    m.geometry_mode, m.repeat_x, m.repeat_y = "GENERATE", repeat, repeat
+    m.geometry_mode, m.repeat_x, m.repeat_y = "GENERATE", 1, 1
     m.resolution = m.viewport_resolution = res
     m.spatial_size, m.size = size, 1.0
     m.wave_scale, m.wind_velocity, m.choppiness, m.wave_scale_min = waves, wind, chop, small
     m.wave_alignment, m.wave_direction, m.damping = 0.4, dirn, 0.4
     m.random_seed, m.time = seed, 2.0
-    o.delta_location = (-(repeat - 1) / 2 * size, -(repeat - 1) / 2 * size, 0)  # tiles grow from one corner; centre them
     if foam:
         m.use_foam, m.foam_layer_name, m.foam_coverage = True, "foam", foam
     w = bpy.data.materials.new("sea")
@@ -884,11 +892,12 @@ def sea(size, res, waves, wind, repeat=1, seed=1, col=(0.006, 0.03, 0.04), foam=
     b.inputs["Base Color"].default_value = (*col, 1)
     b.inputs["Roughness"].default_value, b.inputs["IOR"].default_value = rough, 1.33
     co = nt.nodes.new("ShaderNodeTexCoord")
+    co.object = e  # ripples and foam run on across the tiles
     nz, bp = nt.nodes.new("ShaderNodeTexNoise"), nt.nodes.new("ShaderNodeBump")
     nz.inputs["Scale"].default_value, nz.inputs["Detail"].default_value = 1.6, 8
     nz.noise_dimensions = "4D"
     FLOW.append((nz.inputs["W"], 0.55))
-    WATER.append((o, m))
+    WATER.append((e, m))
     bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = 0.35, 0.12
     nt.links.new(co.outputs["Object"], nz.inputs["Vector"])
     nt.links.new(nz.outputs["Fac"], bp.inputs["Height"])
@@ -914,10 +923,10 @@ def sea(size, res, waves, wind, repeat=1, seed=1, col=(0.006, 0.03, 0.04), foam=
         nt.links.new(rmp.outputs[0], rr.inputs[0])
         nt.links.new(rr.outputs[0], b.inputs["Roughness"])
     o.data.materials.append(w)
-    return o
+    return e
 
 
-def haze(center, size, density, col=(0.8, 0.85, 0.9), aniso=0.3):
+def haze(center, size, density, col=(0.8, 0.85, 0.9), aniso=0.3, glow=0.0):
     m = bpy.data.materials.new("haze")
     m.use_nodes = True
     nt = m.node_tree
@@ -925,6 +934,7 @@ def haze(center, size, density, col=(0.8, 0.85, 0.9), aniso=0.3):
     v, out = nt.nodes.new("ShaderNodeVolumePrincipled"), nt.nodes.new("ShaderNodeOutputMaterial")
     v.inputs["Color"].default_value, v.inputs["Density"].default_value = (*col, 1), density
     v.inputs["Anisotropy"].default_value = aniso
+    v.inputs["Emission Color"].default_value, v.inputs["Emission Strength"].default_value = (*col, 1), glow * density  # thick murk settles to `glow`, not to black
     nt.links.new(v.outputs[0], out.inputs["Volume"])
     return box("haze", center, size, m)
 
@@ -939,7 +949,7 @@ def glow(name, col, strength):
     return m
 
 
-def foam_patch(name, pts_f, nu, nv, density=0.5, col=(0.8, 0.84, 0.84), scale=0.5):
+def foam_patch(name, pts_f, nu, nv, density=0.5, col=(0.8, 0.84, 0.84), scale=0.5, sharp=5.0):
     """Broken white water on a surface f(u, v): noise-cut alpha that fades at the edges."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
@@ -971,7 +981,7 @@ def foam_patch(name, pts_f, nu, nv, density=0.5, col=(0.8, 0.84, 0.84), scale=0.
         edge = op("MULTIPLY", edge, op("MULTIPLY", op("MULTIPLY", t, op("SUBTRACT", 1.0, t)), 4.0))
     a = op("SUBTRACT", op("ADD", nz.outputs["Fac"], op("MULTIPLY", edge, density)), 0.62)
     cl = nt.nodes.new("ShaderNodeClamp")
-    nt.links.new(op("MULTIPLY", a, 5.0), cl.inputs[0])
+    nt.links.new(op("MULTIPLY", a, sharp), cl.inputs[0])
     nt.links.new(cl.outputs[0], b.inputs["Alpha"])
     o = grid(name, nu, nv, pts_f, m, uv=True)
     FOAM[o.name] = mp
@@ -1139,15 +1149,16 @@ def render_clip(dur):
     out = Path(args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
     n = round(dur * FPS)
-    for i in range(0, n, args.every):
+    for i in list(range(args.first, n, args.every))[:args.count or None]:
         p = out / f"{i:04d}.png"
         if p.exists() and p.stat().st_size > 10000:
             continue
         for f in ANIM:
             f(i / FPS)
-        scene.cycles.seed = i
+        scene.cycles.seed = i if os.environ.get('SEED') == 'vary' else 7  # one noise pattern: the denoiser then stays steadier
         r.filepath = str(out / f"{i:04d}.part.png")
         bpy.ops.render.render(write_still=True)
         os.replace(r.filepath, p)
         print("FRAME", i, "of", n, flush=True)
-    (out / "DONE").write_text(str(n))
+    if not args.count:
+        (out / "DONE").write_text(str(n))

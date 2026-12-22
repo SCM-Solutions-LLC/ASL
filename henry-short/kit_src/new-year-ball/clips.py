@@ -62,7 +62,7 @@ def drop(*names):
 
 
 def rain(bounds, n=5000, vel=(3.4, 0.8, -9.5)):
-    return falling("rain", n, bounds, vel, 0.0035, [plain("rain", (0.55, 0.6, 0.63), 0.2, alpha=0.26)], wobble=0.0, streak=[v * 0.085 for v in vel])
+    return falling("rain", n, bounds, vel, 0.0055, [plain("rain", (0.55, 0.6, 0.63), 0.2, alpha=0.34)], wobble=0.0, streak=[v * 0.085 for v in vel])
 
 
 def gulls(n, center, spread, seed=2):
@@ -119,12 +119,12 @@ def storm_sky(strength=0.34, rot=150):
 
 def c02():
     D = 2.9
-    storm_sky(0.16, 60)
+    storm_sky(0.21, 60)
     sea(170, 23, 7.5, 21, 7, foam=0.26, col=(0.006, 0.018, 0.022), chop=1.35, dirn=1.2, seed=9, rough=0.12, foam_col=(0.50, 0.55, 0.56))
     water_moves((0.6, -2.2), 1.0)
-    rain(((-26, 26), (-28, 20), (-4, 34)), 5200)
+    rain(((-26, 26), (-28, 20), (-4, 34)), 9000)
     haze((0, 300, 60), (2400, 900, 150), 0.0028, (0.50, 0.57, 0.62))
-    area("break_light", (-90, 420, 190), (0, 0, 10), 90, 6e5, (0.85, 0.92, 1.0))
+    area("break_light", (-90, 420, 190), (0, 0, 10), 90, 1.3e5, (0.85, 0.92, 1.0))
     camera((0, -34, 8.5), (0, 60, 5), 32)
     dolly((0, -34, 9.0), (0, 60, 4.5), (1.2, -29, 7.6), (3, 60, 4.0), D, shake=0.10)
     return D
@@ -182,7 +182,7 @@ def c04():
     c.parent = s
     rock(s, 1.5, 0.6, 0.2, 7.5)
     z = dz(-12)
-    dolly((-1.9, -8.9, z + 1.55), (0.85, -4, z + 1.35), (-1.45, -8.3, z + 1.55), (0.85, -4, z + 1.40), D)
+    dolly((-1.95, -8.5, z + 1.72), (0.75, -4, z + 1.80), (-1.5, -7.75, z + 1.68), (0.75, -4, z + 1.82), D)
     return D
 
 
@@ -200,7 +200,8 @@ def c05a():
     scene_c()
     cabin_alive()
     scene.camera.data.dof.focus_distance = 1.0
-    dolly((0.30, -0.98, 1.66), (0.02, 0.0, 0.90), (0.20, -0.72, 1.56), (0.05, -0.04, 0.88), D, shake=0.003)
+    area("boxlight", (-0.45, -0.55, 1.75), (0.1, 0, 0.88), 0.35, 8.5, (1.0, 0.74, 0.46))
+    dolly((0.26, -0.86, 1.52), (0.04, 0.0, 0.90), (0.20, -0.60, 1.42), (0.08, -0.03, 0.88), D, shake=0.002)
     return D
 
 
@@ -208,6 +209,7 @@ def c05b():
     D = 4.1
     scene_c()
     cabin_alive()
+    area("boxlight", (-0.45, -0.55, 1.75), (0.1, 0, 0.88), 0.35, 8.5, (1.0, 0.74, 0.46))
     c = scene.camera
     c.data.lens = 62
     ANIM.append(lambda t: setattr(c.data.dof, "focus_distance", (c.location - Vector((0.10, -0.10, 0.85))).length))
@@ -273,7 +275,7 @@ def c07():
     living_ships()
     a = ship.make_ship("reefed", brace=-0.6, wind=1.2, seed=3, name="near")
     b = ship.make_ship("reefed", brace=-0.6, wind=1.1, seed=8, name="far")
-    near = [(a, -6, 0, 0.35), (b, 62, 150, 0.15), (a, -88, 190, 0.05), (b, 10, 265, 0.2), (a, 130, 310, 0.1), (b, -60, 380, 0.12)]
+    near = [(a, -6, 0, 0.35), (b, 50, 85, 0.15), (a, -68, 120, 0.05), (b, 16, 200, 0.2), (a, 105, 230, 0.1), (b, -50, 290, 0.12)]
     for i, (o, x, y, yaw) in enumerate(near):
         s = o if o.users_collection and i < 2 else inst(o, (0, 0, 0))
         s.location, s.rotation_euler = (x, y, -1.2), (math.radians(-2), math.radians(11 + i % 3), yaw - 0.4)
@@ -283,11 +285,15 @@ def c07():
             ANIM.append(lambda t, s=s, p0=p0, k=k: setattr(s, "location", (p0.x + 0.5 * k * t, p0.y + k * t * 1.6, s.location.z)))
     storm_sea(seed=11)
     water_moves((0.8, -3.0), 1.0)
-    rain(((-46, 46), (-116, -60), (-4, 62)), 7000)
-    h = haze((0, 250, 60), (2400, 900, 160), 0.002, (0.58, 0.64, 0.68))
-    vs = next(n for n in h.data.materials[0].node_tree.nodes if n.type == "PRINCIPLED_VOLUME").inputs["Density"]
-    ANIM.append(lambda t: setattr(vs, "default_value", 0.0021 + 0.0085 * ease(t / 4.0)))
-    area("break_light", (-120, 420, 190), (0, 0, 10), 90, 8e5, (0.85, 0.92, 1.0))
+    rain(((-46, 46), (-116, -60), (-4, 62)), 13000)
+    h = haze((0, 250, 60), (2400, 900, 160), 0.002, (0.58, 0.64, 0.68), glow=0.10)
+    vs = next(n for n in h.data.materials[0].node_tree.nodes if n.type == "PRINCIPLED_VOLUME").inputs
+
+    def thicken(t):
+        d = 0.0018 + 0.0068 * ease(t / 4.0)
+        vs["Density"].default_value, vs["Emission Strength"].default_value = d, 0.10 * d
+    ANIM.append(thicken)
+    area("break_light", (-120, 420, 190), (0, 0, 10), 240, 4.5e5, (0.85, 0.92, 1.0))
     camera((0, -120, 20), (0, 0, 18), 34)
     dolly((-14, -122, 19), (6, 40, 17), (-8, -116, 17.5), (8, 40, 17), D, shake=0.25)
     return D
@@ -302,9 +308,9 @@ def c08():
     rock(s, 6.0, 3.5, 1.5, 6.5, 0.6, yaw=math.radians(-7.5))
     storm_sea(seed=6, waves=8.5)
     water_moves((3.4, -1.6), 1.0)
-    rain(((-46, 46), (-100, -48), (-4, 60)), 6500)
+    rain(((-46, 46), (-100, -48), (-4, 60)), 12000)
     haze((0, 150, 60), (2400, 900, 150), 0.0026, (0.60, 0.66, 0.70))
-    area("break_light", (-120, 320, 170), (0, 0, 10), 90, 9e5, (0.85, 0.92, 1.0))
+    area("break_light", (-120, 320, 170), (0, 0, 10), 90, 1.5e5, (0.85, 0.92, 1.0))
     camera((0, -100, 12), (0, 0, 17), 38)
     dolly((-20, -96, 10.5), (2, 0, 17), (-8, -93, 11.5), (-1, 0, 17), D, shake=0.3)
     return D
@@ -323,6 +329,18 @@ def c09():
     ship.make_ship = f
     scene_e()
     drop("rain")
+    for o in list(scene.objects):
+        n = o.name.split(".")[0]
+        if o.type == "LIGHT" and o.data.type == "AREA":  # a dim break in the cloud, not a lamp
+            o.data.energy *= 0.2
+        if n == "break":  # surf on the reef: thinner, softer, and heaving with the swell
+            for q in o.data.materials[0].node_tree.nodes:
+                if q.type == "MATH" and q.operation == "MULTIPLY":
+                    v = round(q.inputs[1].default_value, 2)
+                    if not q.inputs[1].is_linked and v in (0.62, 5.0):
+                        q.inputs[1].default_value = 0.47 if v == 0.62 else 2.2
+            k = float(o.name.split(".")[1]) if "." in o.name else 0.0
+            move(o, lambda t, k=k: (0.6 * math.sin(t * 0.9 + k), 1.6 * math.sin(t * 1.1 + k * 1.9), 0.7 * math.sin(t * 1.5 + k * 2.1) - 0.3))
     s, mast = next(o for o in O if o.name.startswith("ship") and o.data.shape_keys), made[0]
     p = Vector((0, 16.2, 8.2))
 
@@ -357,7 +375,7 @@ def c09():
         if o.name.split(".")[0] == "spray":
             ph = r.uniform(0, 6)
             ANIM.append(lambda t, o=o, ph=ph: setattr(o, "scale", (1, 1, 0.45 + 0.75 * max(0.0, math.sin(t * 1.9 + ph)) ** 0.7)))
-    rain(((-34, 34), (-112, -66), (-2, 48)), 5200)
+    rain(((-34, 34), (-112, -66), (-2, 48)), 11000)
     dolly((18, -124, 13.5), (0, 0, 17.0), (12, -113, 13.0), (1, 0, 16.0), D, shake=0.22)
     return D
 
@@ -376,7 +394,8 @@ def c10():
     for i, o in enumerate([o for o in scene.objects if o.name.split(".")[0] == "swash"]):
         move(o, lambda t, i=i: (1.5 * math.sin(t * 0.75 + i * 1.5), 0.3 * t, 0.05 * math.sin(t * 0.75 + i * 1.5)))
     foam_moves((-0.25, 0.1))
-    dolly((-2.9, 10.2, 2.1), (2.0, 28, 1.9), (-2.0, 13.4, 1.95), (2.1, 28, 1.85), D)
+    scene.camera.data.lens = 47
+    dolly((-2.6, 9.4, 2.15), (1.2, 28, 2.1), (-2.2, 11.4, 2.05), (1.0, 28, 2.05), D)
     return D
 
 
@@ -638,7 +657,7 @@ def c14():
     D = 6.7
     living_ships()
     scene_i(timeball=False)
-    time_ball((-6.1, 2.4, 21.35), 3.75, 5.0)
+    time_ball((-6.1, 2.4, 21.35), 3.75, 4.75)
     i = 0
     for o in scene.objects:
         if o.type == "MESH" and o.data.shape_keys and "fc" in o.data.shape_keys.key_blocks:
@@ -664,7 +683,7 @@ def c15():
     grid("hill", 110, 90, lambda u, v: ((u - 0.5) * 700, 36 + v * 300, hz((u - 0.5) * 700, 36 + v * 300)), [grass])
     X, Y, Z = 2.0, 108.0, hz(0, 108) - 0.4
     flamsteed(Matrix.Translation((X, Y, Z)), timeball=False)
-    time_ball((X - 6.1, Y + 2.4, Z + 21.35), 3.75, 0.25, 1.25)
+    time_ball((X - 6.1, Y + 2.4, Z + 21.35), 3.75, 0.45, 1.15)
     T = [tree(s, 12) for s in (1, 2, 3)]
     r = random.Random(4)
     for i in range(230):
@@ -688,7 +707,7 @@ def c15():
     ch, zc, rg, _ = chrono_box((0.16, 0.36, 0.892), 0.25, lid=1.75, s=0.24)
     bpy.context.view_layer.update()
     dial(ch, zc, rg, s=0.24, hour=1, minute=0, sec=0)
-    rig, parts, objs = people.brit((-0.70, 0.46, 0.0), 1.66, coat=(0.012, 0.018, 0.05), legs=(0.58, 0.54, 0.45), hatk="round", pose_name="operate", age="middle", seed=31, garment="male_casualsuit01", look=0.55, tilt=-0.05)
+    rig, parts, objs = people.brit((-0.62, 0.44, 0.0), 1.66, coat=(0.012, 0.018, 0.05), legs=(0.58, 0.54, 0.45), hatk="round", pose_name="operate", age="middle", seed=31, garment="male_casualsuit01", look=0.55, tilt=-0.05)
     objs["male_casualsuit01"].data.materials[0] = wool("jacket", (0.012, 0.018, 0.045))
     breath(rig)
     for o in list(scene.objects):
@@ -816,7 +835,7 @@ def c16():
 TH = 110.0  # the tower's roof above the street; the flagpole top is about 128 m
 
 
-def times_tower():
+def times_tower(pole_light=14000):
     """The Times building of 1904 from the square: a trapezoid 6.1 m wide at its north end (y 0), 17.8 m at 42nd Street
     (y 42), 69 m high, with the campanile-like tower over the southern 18 m."""
     stone, brick = scanned("limestone", "white_sandstone_blocks_02", 3.0, tint=(0.70, 0.62, 0.50), bump=0.5), windows_mat("times", 0.42, (2.05, 3.9), (0.42, 0.36, 0.28), strength=4.0, frac=0.46, seed=2)
@@ -854,7 +873,7 @@ def times_tower():
     ball("truck", (0, 33, 128.1), 0.24, plain("gilt", (0.7, 0.45, 0.15), 0.3, metal=0.9))
     # floodlight on the crown, so the pole reads against the night
     for sx in (-1, 1):
-        spot("crown", (sx * 5.5, 29, 111.6), (0, 33, 122), 14000, (1, 0.74, 0.46), 34, 0.8, 0.5)
+        spot("crown", (sx * 5.5, 29, 111.6), (0, 33, 122), pole_light, (1, 0.74, 0.46), 34, 0.8, 0.5)
         area("wash", (sx * 26, -10, 62), (sx * 2, 26, 98), 10, 26000, (1, 0.70, 0.42))
     return stone
 
@@ -962,9 +981,9 @@ def c17a():
     """The empty flagpole: from the square, craning up the tower."""
     D = 3.7
     longacre()
-    times_tower()
-    camera((0, 0, 0), (0, 1, 0), 118)
-    dolly((26, -150, 10), (0, 30, 84), (22, -146, 13), (0, 32, 104), D)
+    times_tower(70000)
+    camera((0, 0, 0), (0, 1, 0), 135)
+    dolly((26, -150, 10), (0, 30, 86), (22, -146, 13), (0, 32, 108), D)
     return D
 
 
@@ -972,7 +991,7 @@ def c17b():
     """The roof beside the bare pole, the lit city beyond."""
     D = 3.7
     longacre()
-    stone, R0 = times_tower(), TH + 1.2
+    stone, R0 = times_tower(70000), TH + 1.2
     box("roofdeck", (0, 33, R0 + 0.05), (16, 17.6, 0.15), scanned("gravel", "asphalt_02", 3, tint=(0.9, 0.85, 0.8)))
     for y, w in ((24.2, 12.6), (41.8, 17.4)):
         box("parap", (0, y, R0 + 1.35), (w, 0.45, 0.25), stone, bevel=0.03)
@@ -1020,7 +1039,7 @@ def c19():
             i += 1
     idle_all(4, 0.9)
     falling("flakes", 700, ((-12, 12), (-9, 20), (0, 26)), (0.35, 0.1, -0.9), 0.022, [plain("flake", (0.8, 0.85, 0.95), 0.9, emit=0.25)], wobble=1.0)
-    dolly((1.6, -17.0, 1.75), (0, 2, 9.4), (0.6, -14.2, 1.75), (0, 2, 7.6), D)
+    dolly((1.5, -14.6, 1.75), (0, 2, 9.6), (0.5, -11.8, 1.75), (0, 2, 8.6), D)
     return D
 
 

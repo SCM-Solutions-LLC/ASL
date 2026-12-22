@@ -1,6 +1,6 @@
 # Why a ball drops at New Year: sources, licences, period details
 
-Test-still stage. No animation has been rendered. Script lines 02b, 04d and 10a carry corrections proposed by the project's assistant; Saawan has not yet approved their wording.
+Stills are in `stills/`, silent animated clips in `clips/`. Script lines 02b, 04d and 10a carry corrections proposed by the project's assistant; Saawan has not yet approved their wording.
 
 ## 1. Original sources for the script
 
@@ -33,6 +33,10 @@ Test-still stage. No animation has been rendered. Script lines 02b, 04d and 10a 
 **Idaho potato drop, now in Caldwell, not Boise.** Pages naming Caldwell for 31 December 2026: https://idahopotatodrop.com/ , https://fromboise.com/2026/12/01/new-years-eve-boise/ , https://thisisboise.com/boise-new-years-eve/ . Background on the move: https://www.ktvb.com/article/entertainment/events/potato-drop-officially-being-hosted-caldwell-exact-location-pending/277-48bb36b0-62b8-49b5-bb12-bfb7135f0e7f
 
 **One minute = about seventeen miles.** Arithmetic: 24,901 miles / 1,440 minutes = 17.3 miles at the equator.
+
+**The Times tower, 1907** (views j_v2, 17, 18). Site 137.84 ft on the west, 58.33 ft on 42nd Street, 143 ft on the east and 20 ft at the north end; northern part 228 ft high; the tower over the southern part about 362 ft above the street; limestone, cream brick and terracotta. https://en.wikipedia.org/wiki/One_Times_Square (secondary; it cites contemporary reports).
+
+**New York before 1907** (view 16). The Western Union Telegraph Building, 195 Broadway, dropped a noon time ball from 1877, released by telegraph from the Naval Observatory in Washington. Walls 140 ft, clock tower 230 ft, three-storey mansard, about 75 ft on Broadway by 150 ft on Dey Street; the ball was copper, about 42 in across, on a 22 ft staff. https://en.wikipedia.org/wiki/Western_Union_Telegraph_Building , https://untappedcities.com/2020/07/17/the-day-that-new-york-had-two-noons-a-century-after-losing-11-days/ (secondary; no primary document was read for this view).
 
 ### Where the script is looser than the sources
 - "wounded" (02b): the 1820 text says "invalids".
@@ -70,5 +74,20 @@ No photo, painting, logo or copyrighted text was used or committed. References w
 | j. 1907 | 5 ft iron and wood ball, 100 bulbs, flagpole, men lowering it by rope | Tower drawn at about 70 m, not its real 110 m, so the crowd reads on a phone |
 | k. Potato | Giant russet lowered by crane at night, small Idaho downtown, no Boise Capitol | Street is generic, not a copy of Caldwell |
 
+### Redone stills and the views made for the clips
+Every clip runs at real speed. Distances and sizes are changed for the frame where noted, so none of this is to scale (GUARDRAILS A6).
+| View | Built to match | Uncertain or changed on purpose |
+|---|---|---|
+| h_v2, clip 12. Wauchope from behind | Captain's undress coat with tails, two gold epaulettes, two bands of cuff lace, cocked hat; a roadstead of moored ships, boats and two ships under way | No named port. The moored ships share one hull model |
+| j_v2, clips 17-18. 1907 from the street | Tower at its real 110 m with an 18 m flagpole, seen from about 205 m to the north; the ball 5 ft across | Facade ornament is simplified. Pole height is estimated. The glow is stronger than life so the ball reads on a phone |
+| 02, 07, 08. Storm | Heavy south-coast sea, ships under reefed sail | Weather detail is invented |
+| 04. Deck | Soldiers in red coats, women, children and seamen, as in the 1820 account | Faces and dress colours are invented; everyone looks fit, though many soldiers were invalids |
+| 09. Reef | Foremast falling, timber washing out, no people in the water | The order in which she broke up is not recorded; she is shown in low daylight so she can be seen |
+| 13. Ball on a signal mast | The idea of a hoisted ball seen by ships | A made-up tower, not a picture of Portsmouth in 1829 |
+| 15. Thames deck | Ball falling on Flamsteed House, a mate at an open chronometer box | The hill is drawn far closer than the real half mile or so |
+| 16. New York about 1880 | The Western Union building described above, low blocks around it, noon on the clock | Ornament simplified, telegraph wires fewer, no signs |
+
 ## 5. Rebuild
 `tools/blender/fetch_assets.sh`, `python3 fetch_assets.py`, `blender -b --factory-startup --python scenes.py -- --scene bake`, `./render.sh RAWDIR 24 100 a b c d e f g h i j k`, then `python3 finish.py RAWDIR` (needs Pillow and numpy).
+
+Clips: `./queue.sh FRAMES_ROOT 32 100 1 c01 c02 ...` renders frame by frame and resumes after a stop; `python3 finish.py --clip FRAMES_ROOT/c01 clips/01.mp4` grades and encodes. Add `night` for 17 and 18.

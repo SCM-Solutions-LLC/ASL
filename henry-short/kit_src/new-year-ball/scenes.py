@@ -183,12 +183,12 @@ def scene_b():
     camera((57, 74, 27), (0.0, 14.5, 21.0), 38)
 
 
-def wake(M=None, density=0.42):
+def wake(M=None, density=0.42, sharp=5.0, col=(0.8, 0.84, 0.84)):
     """White water at the stem and along both sides."""
     out = []
     for s in (1, -1):
-        out.append(foam_patch("bow", lambda u, v, s=s: (s * (0.3 + 6.0 * max(0, 1 - ((u * 1.1) ** 0.45)) * 0 + ship.half(max(0.02, 0.995 - u * 0.95), 0.2) - 0.35 + v * (1.0 + 3.8 * u)), ship.LEN / 2 + 1.0 - u * 52, 0.55 + 0.8 * math.sin(min(1, u * 9) * PI) * (1 - v) - 0.15 * u), 60, 10, density + 0.12, scale=0.7))
-    out.append(foam_patch("stern", lambda u, v: ((v - 0.5) * (9 + 9 * u), -ship.LEN / 2 - u * 46, 0.35), 30, 16, density - 0.12, scale=1.1))
+        out.append(foam_patch("bow", lambda u, v, s=s: (s * (0.3 + 6.0 * max(0, 1 - ((u * 1.1) ** 0.45)) * 0 + ship.half(max(0.02, 0.995 - u * 0.95), 0.2) - 0.35 + v * (1.0 + 3.8 * u)), ship.LEN / 2 + 1.0 - u * 52, 0.55 + 0.8 * math.sin(min(1, u * 9) * PI) * (1 - v) - 0.15 * u), 60, 10, density + 0.12, col, 0.7, sharp))
+    out.append(foam_patch("stern", lambda u, v: ((v - 0.5) * (9 + 9 * u), -ship.LEN / 2 + 3 - u * 60, 0.75), 30, 16, density - 0.12, col, 1.1, sharp))
     if M:
         for o in out:
             o.matrix_world = M
@@ -479,9 +479,9 @@ def scene_d():
         c.location = (x, y, 0)
         c.rotation_euler = (0, math.radians(6 + i % 3), math.radians(-14 + (i * 37 % 9) - 4))
         bpy.context.view_layer.update()
-        wake(Matrix.Translation((x, y, 0.1)) @ Matrix.Rotation(c.rotation_euler.z, 4, "Z") @ Matrix.Scale(s, 4), 0.48)
-    sea(230, 18, 1.3, 9, 9, foam=0.0, col=(0.006, 0.04, 0.058)).location = (0, 250, 0)
-    haze((0, 700, 45), (5000, 4000, 130), 0.00055, (0.88, 0.9, 0.95))
+        wake(Matrix.Translation((x, y, 0.1)) @ Matrix.Rotation(c.rotation_euler.z, 4, "Z") @ Matrix.Scale(s, 4), 0.42, 2.4, (0.50, 0.58, 0.60))
+    sea(230, 18, 1.3, 9, 25, foam=0.0, col=(0.006, 0.04, 0.058)).location = (0, 1900, 0)
+    haze((0, 700, 45), (5000, 4000, 130), 0.0003, (0.70, 0.78, 0.88))
     camera((62, -118, 118), (-18, 118, 0), 28)
 
 
