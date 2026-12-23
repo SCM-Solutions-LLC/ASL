@@ -1280,7 +1280,12 @@ def c05b_v2():
     D = 4.2
     import acts
     z = office()
-    acting.play("o_master", (*acts.CAP, 0), PI)
+    cap = acting.play("o_master", (*acts.CAP, 0), PI)
+    ANIM[-1](1.5)
+    mats = [m.name.split(".")[0] for m in cap.data.materials]
+    for p in cap.data.polygons:  # breeches behind the coat tails take the coat's cloth, so that none shows through
+        if p.material_index == mats.index("kersey") and p.center.y > -0.02 and p.center.z > 0.62:
+            p.material_index = mats.index("broadcloth")
     acting.play("o_owner", (*acts.OWN, 0), 0)
     e, zc, rg, _ = chrono_box((0, 0, 0), 0, lid=1.92, s=0.22)
     bpy.context.view_layer.update()
