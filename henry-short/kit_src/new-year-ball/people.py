@@ -172,6 +172,8 @@ def hat(kind, col=(0.02, 0.02, 0.022)):
             return [lathe([(0.15, 0.0), (0.149, 0.012), (0.1, 0.012), (0.101, 0.05), (0.093, 0.095), (0.065, 0.122), (0.03, 0.131), (0.0, 0.132)], felt, curl=0.022)]
         if kind == "cap":
             return [lathe([(0.105, 0.0), (0.125, 0.045), (0.12, 0.06), (0.05, 0.07), (0.0, 0.068)], felt), mesh("peak", [(-0.07, 0.10, 0.012), (0.07, 0.10, 0.012), (0.045, 0.165, -0.004), (-0.045, 0.165, -0.004)], [(0, 1, 2, 3)], felt)]
+        if kind == "knit":  # a woolly hat with a turned-up edge and a bobble
+            return [lathe([(0.100, -0.050), (0.113, -0.046), (0.116, -0.022), (0.114, 0.002), (0.106, 0.004), (0.107, 0.035), (0.099, 0.068), (0.080, 0.096), (0.048, 0.115), (0.0, 0.121)], felt), ball("bobble", (0, 0, 0.142), 0.034, plain("bobble", (0.62, 0.58, 0.50), 0.95), seg=16)]
         if kind == "bonnet":
             return [lathe([(0.102, -0.05), (0.112, 0.02), (0.1, 0.075), (0.06, 0.11), (0.0, 0.118)], felt, sy=1.1),
                     grid("brim", 20, 5, lambda u, v: (math.cos((u * 1.1 - 0.05) * math.pi) * (0.112 + 0.05 * v), 0.06 + v * 0.11, 0.0 + math.sin((u * 1.1 - 0.05) * math.pi) * (0.10 + 0.045 * v) - 0.01), [felt])]
@@ -246,7 +248,7 @@ CAST = {
     "m07e": dict(coat=(0.06, 0.055, 0.05), hatk="bowler", hatc=(0.03, 0.028, 0.026), pose_name="stand", tilt=-0.5),
     "m07f": dict(coat=(0.028, 0.022, 0.018), hatk="bowler", pose_name="talk", tilt=-0.5, age="young"),
     "f07c": dict(sex="f", coat=(0.07, 0.055, 0.04), skirt=(0.07, 0.055, 0.04), hatk="wide", hatc=(0.025, 0.02, 0.02), pose_name="hug", tilt=-0.5),
-    "now1": dict(coat=(0.04, 0.10, 0.2), legs=(0.02, 0.025, 0.04), pose_name="cheer", hatk="cap", hatc=(0.3, 0.05, 0.04), garment="male_casualsuit01", age="young"),
+    "now1": dict(coat=(0.04, 0.10, 0.2), legs=(0.02, 0.025, 0.04), pose_name="cheer", hatk="knit", hatc=(0.34, 0.05, 0.04), garment="male_casualsuit01", age="young"),
     "now2": dict(coat=(0.28, 0.06, 0.04), legs=(0.02, 0.025, 0.04), pose_name="cheer1", garment="male_casualsuit01"),
     "now3": dict(sex="f", coat=(0.25, 0.2, 0.05), legs=(0.03, 0.03, 0.04), pose_name="cheer", garment="female_casualsuit01", age="young"),
     "now4": dict(coat=(0.05, 0.05, 0.055), legs=(0.03, 0.035, 0.06), pose_name="phone", garment="male_casualsuit01"),

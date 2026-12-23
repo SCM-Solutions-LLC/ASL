@@ -245,11 +245,11 @@ def hatter(side="R", a=1.0, wave=1.0, top=1.60):
         dn = K(t, (a + 4.1, 1.0), (a + 4.8, 0.0))
         sx = 1 if side == "L" else -1
         w = wave * sin((t - a) * 5.5) * off
-        o = (sx * (0.24 * off + 0.10 * w), -0.06 * off, 0.30 * off + 0.03 * abs(w))
+        o = (sx * (0.07 * off + 0.045 * w), -0.05 * off, 0.13 * off + 0.012 * abs(w))
         brim = (sx * 0.155 + o[0], -0.05 + o[1], top - 0.10 + o[2])
         r = h * dn if t > a + 4.1 else h
         return dict(nod=UPWARD(t, 0.4) * (0.75 if off else 1), look=0.25 * sin(t * 0.8 + a), lean=-0.02, side=-sx * 0.05 * off, drop=0.014 + 0.015 * up2(t * 5.5) * off, hat=(side, off) if off > 0 else None,
-                    **{"arm." + side: ("to", mix((sx * 0.27, -0.06, 0.80), brim, r), (0.9, 0.2, -0.3)), "fist." + side: 0.6 * r, "shrug." + side: 0.15 * off})
+                    **{"arm." + side: ("to", mix((sx * 0.27, -0.06, 0.80), brim, r), (0.9, 0.2, -0.3)), "fist." + side: 0.6 * r, "shrug." + side: 0.05 * off})
     return f
 
 
@@ -323,6 +323,39 @@ def n_hug(side, T=4.0):
     return f
 
 
+def f_front(t, T=5.25):
+    """Bounces, arms up; lets them drop, looks round laughing at a friend, claps, and throws them up again."""
+    p, b, _ = bounce(t, T, 10, 0.9)
+    w = TAU * t / T
+    q = 0.5 + 0.5 * max(-1, min(1, 3.0 * sin(w)))  # 1 arms high, 0 clapping low
+    c = abs(sin(PI * 14 * t / T))
+    v = sin(TAU * 7 * t / T)
+    arms = {f"arm.{s}": ("to", mix((sx * (0.04 + 0.12 * c), -0.32, 1.22 + 0.03 * b), (sx * 0.30 + 0.10 * v, -0.12, 1.90 + 0.03 * b), q), (0.9, -0.1, -0.35)) for s, sx in (("L", 1), ("R", -1))}
+    return dict(p, nod=-0.34 * q + 0.05 * (1 - q) + 0.05 * b, look=0.95 * (1 - q), twist=0.30 * (1 - q), side=0.07 * v * q, **arms)
+
+
+def f_lift(t, T=5.25):
+    """A child on the shoulders: holds its shins, bobs up and down and rocks from side to side."""
+    w = TAU * t / T
+    return dict(drop=0.02 + 0.05 * up2(6 * w), knees=0.1, side=0.05 * sin(3 * w), nod=-0.16, look=0.30 * sin(w),
+                **{"arm." + s: ("to", (sx * 0.15 + 0.02 * sin(3 * w), -0.24, 1.22 - 0.05 * up2(6 * w)), (0.9, 0.1, -0.5)) for s, sx in (("L", 1), ("R", -1))})
+
+
+def f_kid(t, T=5.25):
+    """Up there, both arms going, now looking round, now up at the ball."""
+    w = TAU * t / T
+    k, q = sin(7 * w), up2(2 * w)
+    return dict(pos=(0.045 * sin(3 * w), 0.07), rise=1.17 - 0.05 * up2(6 * w), side=0.06 * sin(3 * w), nod=-0.25, look=0.45 * sin(w + 2), alive=0.2, feet={"L": "free", "R": "free"},
+                **{"leg." + s: ((0.34, 1.0, -0.35), (-0.10, 0.10, -1)) for s in "LR"},
+                **{"arm." + s: ("dir", (0.60, 0.15, 0.35 + 0.5 * q), (0.30 + 0.30 * sx * k, 0.1, 0.9)) for s, sx in (("L", 1), ("R", -1))})
+
+
+def y_look(ph):
+    """Looks up, shifts from foot to foot, says something to the neighbour; hands down."""
+    return lambda t: dict(nod=UPWARD(t, 0.4) + 0.22 * K(t, (2.2 + ph, 0.0), (2.7 + ph, 1.0), (3.6 + ph, 1.0), (4.2 + ph, 0.0)), look=0.12 * sin(t * 0.9 + ph) + (0.6 if ph < 0.5 else -0.6) * K(t, (2.2 + ph, 0.0), (2.7 + ph, 1.0), (3.6 + ph, 1.0), (4.2 + ph, 0.0)), side=0.045 * sin(t * 1.7 + ph), drop=0.014 + 0.012 * up2(t * 3.4 + ph))
+
+
+KID = dict(coat=(0.50, 0.26, 0.03), legs=(0.03, 0.04, 0.08), child=True, age="young", waist=0.6, hatk="knit", hatc=(0.05, 0.16, 0.30), garment="male_casualsuit01")
 BR = dict(garment="male_elegantsuit01")
 civil = lambda col, cr=(0.62, 0.60, 0.55): lambda rig, objs: neck(rig, col, cr) + tails(rig, objs, col) + buttons(rig, objs)
 redcoat = lambda rig, objs: neck(rig, (0.62, 0.42, 0.06), (0.02, 0.02, 0.02), knot=False) + tails(rig, objs, (0.36, 0.02, 0.018), 0.34) + belts(rig, objs)
@@ -360,7 +393,9 @@ ACTS = {
     "h_haul": (CAST["sea3"], haul(0.85, -0.5, y=-0.50, hi=1.66), 5.6, dict(seed=22)), "h_haul2": (CAST["sea1"], haul(0.85, -0.3, y=-0.50, hi=1.66, ph=0.35, turn_at=glance), 5.6, dict(seed=20)), "h_shade": (GENT, shade, 5.6, dict(seed=15)),
     "w_watch": (dict(finish=post_captain, coat=(0.0085, 0.0115, 0.026), legs=(0.60, 0.58, 0.52), waist=0.84, hatk="cocked", hatc=(0.008, 0.008, 0.010), hairc=(0.10, 0.06, 0.035), height=0.55, weight=0.42), watch, 5.0, dict(seed=23)),
     "y_point": (CAST["m07f"], c07_point, 7.2, dict(seed=30)), "y_hat": (CAST["m07b"], hatter("R", 1.0), 7.2, dict(seed=26)), "y_hat2": (CAST["m07d"], hatter("L", 1.6), 7.2, dict(seed=28)), "y_hat3": (CAST["m07e"], hatter("R", 0.4, 1.4), 7.2, dict(seed=32)),
+    **{f"y_look{n[2:]}{n[0]}": (CAST[n], y_look(0.45 * (i % 3)), 7.2, dict(seed=60 + i)) for i, n in enumerate(("m07a", "m07b", "m07c", "m07d", "m07e", "m07f", "f07a", "f07b", "f07c"))},
     "y_turn": (CAST["f07a"], c07_turn, 7.2, dict(seed=29)), "y_clap": (CAST["f07c"], c07_clap, 7.2, dict(seed=34)), "y_clap2": (CAST["f07b"], c07_clap, 7.2, dict(seed=30)), "y_point2": (CAST["m07a"], c07_point, 7.2, dict(seed=25)), "y_hat4": (CAST["m07c"], hatter("R", 0.8, 1.2), 7.2, dict(seed=27)),
     "n_wave": (CAST["now1"], n_wave, 3.2, dict(seed=35, loop=True)), "n_jump": (CAST["now1"], n_jump, 2.6, dict(seed=35, loop=True)), "n_pump": (CAST["now2"], n_pump, 2.8, dict(seed=36, loop=True)), "n_clap": (CAST["now3"], n_clap, 2.8, dict(seed=37, loop=True)),
+    "f_front": (CAST["now1"], f_front, 5.25, dict(seed=35, loop=True)), "f_lift": (CAST["now4"], f_lift, 5.25, dict(seed=38, loop=True)), "f_kid": (KID, f_kid, 5.25, dict(seed=39, loop=True)),
     "n_wave3": (CAST["now3"], n_wave, 3.2, dict(seed=37, loop=True)), "n_point": (CAST["now4"], n_point, 4.0, dict(seed=38, loop=True)), "n_hugL": (CAST["now2"], n_hug("L"), 4.0, dict(seed=36, loop=True)), "n_hugR": (CAST["now3"], n_hug("R"), 4.0, dict(seed=37, loop=True)),
 }

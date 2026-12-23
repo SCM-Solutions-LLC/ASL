@@ -1303,8 +1303,8 @@ def c05b_v2():
     area("rim", (1.4, 1.2, 2.2), (0, 0.0, 1.2), 0.6, 20, (1.0, 0.66, 0.38))
     area("cool", (-1.45, 2.0, 1.95), (0, 0, 1.0), 0.9, 9, (0.45, 0.62, 1.0))
     haze((0, 0, 1.4), (8, 8, 2.8), 0.02, (1, 0.9, 0.8))
-    camera((0, 0, 0), (0, 1, 0), 62, dof=2.0, fstop=5.6)
-    dolly((-1.62, -1.40, 1.78), (0.075, -0.165, 1.12), (-1.55, -1.33, 1.76), (0.075, -0.165, 1.13), D, shake=0.0015)
+    camera((0, 0, 0), (0, 1, 0), 58, dof=2.0, fstop=5.6)
+    dolly((-1.62, -1.40, 1.78), (0.110, -0.214, 1.12), (-1.55, -1.33, 1.76), (0.110, -0.214, 1.13), D, shake=0.0015)
     return D
 
 
@@ -1379,17 +1379,17 @@ def c10_v3():
             ANIM.append(f)
     put("s_sitter", -1.30, 17.95, 0.45)
     put("s_helper", -1.30, 17.95, 0.45)
-    put("s_stagger", 1.10, 21.4, -0.40, acts.stagger)
-    put("s_sea", 0.30, 22.9, 0.05)
-    put("s_huddle", -1.20, 21.2, 0.7)
-    put("s_wipe", 2.15, 24.4, 0.2)
+    put("s_stagger", 0.52, 20.6, -0.40, acts.stagger)
+    put("s_sea", 0.40, 23.2, 0.05)
+    put("s_huddle", -0.38, 19.3, 0.7)
+    put("s_wipe", 1.40, 22.5, 0.2)
     drop("spar")  # the camera stands where it lay
     water_moves((-0.5, 0), 1.0)
     for i, o in enumerate([o for o in scene.objects if o.name.split(".")[0] == "swash"]):
         move(o, lambda t, i=i: (1.5 * math.sin(t * 0.75 + i * 1.5), 0.3 * t, 0.05 * math.sin(t * 0.75 + i * 1.5)))
     foam_moves((-0.25, 0.1))
-    scene.camera.data.lens = 66
-    dolly((-2.05, 12.1, 1.75), (0.6, 24, 1.30), (-1.85, 12.9, 1.68), (0.55, 24, 1.25), D)
+    scene.camera.data.lens = 68
+    dolly((-1.95, 13.0, 1.30), (0.58, 24, 1.66), (-1.84, 13.5, 1.26), (0.58, 24, 1.62), D)
     return D
 
 
@@ -1467,9 +1467,25 @@ def front_row(spots, hug, z=0.0, yaw=PI):
 
 def c18_v2():
     D = c18()
-    c = scene.camera.location  # the man whose elbow would cross the tower, right at the lens
-    min((o for o in scene.objects if o.name.startswith("P_") and not o.hide_render and o.location.x < c.x), key=lambda o: (o.location - c).length).hide_render = True
+    # only those whose head and shoulders we see lift a hat; the others look up with their hands down
+    cast = [o for o in scene.objects if o.name.startswith("P_") and not o.hide_render]
+    k, edge = scene.camera.data.lens / (36 * 9 / 16), {}
+    for t in (0, D / 2, D):
+        for f in ANIM:
+            f(t)
+        bpy.context.view_layer.update()
+        M = scene.camera.matrix_world.inverted()
+        for o in cast:
+            p = M @ (o.location + Vector((0, 0, 1.45)))
+            if not 0.16 < 0.5 + k * p.x / -p.z < 0.84:
+                edge[o.name] = o
     acting.crowd(Y07, 3, 4, cam=(0, -172))
+    calm = {}
+    for o in edge.values():
+        w = o.name[2:].split(".")[0]
+        if w not in calm:
+            calm[w] = acting.clock(f"y_look{w[2:]}{w[0]}", 0.0, 1.0)
+        o.data = calm[w]
     return D
 
 
@@ -1482,7 +1498,22 @@ def c19_v2():
 
 def c20_v2():
     D = c20()
+    cy, G = -31.0, -21.6
+    for o in list(scene.objects):  # room for the front row
+        if o.name.startswith("P_") and o.location.y < cy + 7.2 and abs(o.location.x) < 2.2:
+            o.hide_render = True
     acting.crowd(NOW, 4, 6, cam=(0.3, -31))
+    acting.play("f_front", (0.47, cy + 4.0, G), PI - 0.05, 1.3)
+    for n in ("f_lift", "f_kid"):
+        acting.play(n, (-0.42, cy + 4.7, G), PI + 0.06, 0.0)
+    for n in ("n_hugL", "n_hugR"):
+        acting.play(n, (0.25, cy + 6.3, G), PI, 0.5)
+    acting.play("n_point", (1.12, cy + 5.6, G), PI, 1.0)
+    acting.play("n_clap", (-1.15, cy + 6.0, G), PI, 0.3)
+    area("frontL", (-3.2, cy + 0.6, G + 4.2), (-0.3, cy + 4.6, G + 1.6), 1.6, 180, (1.0, 0.74, 0.50))
+    area("frontR", (3.0, cy + 1.2, G + 4.0), (0.5, cy + 4.6, G + 1.6), 1.6, 110, (0.62, 0.74, 1.0))
+    scene.camera.data.lens = 56
+    dolly((0.5, cy, G + 1.0), (0, 0, -7.4), (0.15, cy + 0.6, G + 1.1), (0, 0, -8.0), D)
     return D
 
 

@@ -973,16 +973,20 @@ def scene_k():
         return n.outputs["Fac"]
     rp = nt.nodes.new("ShaderNodeValToRGB")
     e = rp.color_ramp.elements
-    e[0].position, e[0].color = 0.32, (0.13, 0.060, 0.024, 1)
-    e[1].position, e[1].color = 0.70, (0.52, 0.31, 0.145, 1)
+    e[0].position, e[0].color = 0.32, (0.10, 0.036, 0.013, 1)
+    e[1].position, e[1].color = 0.70, (0.46, 0.215, 0.080, 1)
     x = e.new(0.5)
-    x.color = (0.34, 0.18, 0.075, 1)
+    x.color = (0.29, 0.120, 0.042, 1)
     nt.links.new(noise(4.5, 14, 0.72), rp.inputs[0])
-    nt.links.new(rp.outputs[0], b.inputs["Base Color"])
+    at, mx = nt.nodes.new("ShaderNodeAttribute"), nt.nodes.new("ShaderNodeVectorMath")
+    at.attribute_name, mx.operation = "eye", "SCALE"  # the skin darkens in the eyes
+    nt.links.new(rp.outputs[0], mx.inputs[0])
+    nt.links.new(at.outputs["Fac"], mx.inputs["Scale"])
+    nt.links.new(mx.outputs[0], b.inputs["Base Color"])
     b.inputs["Roughness"].default_value = 0.78
     b.inputs["Subsurface Weight"].default_value = 0.12
     b.inputs["Subsurface Scale"].default_value = 0.2
-    nt.links.new(rp.outputs[0], b.inputs["Emission Color"])
+    nt.links.new(mx.outputs[0], b.inputs["Emission Color"])
     b.inputs["Emission Strength"].default_value = 0.42
     bp = nt.nodes.new("ShaderNodeBump")
     bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = 0.6, 0.05
@@ -991,6 +995,7 @@ def scene_k():
     r = random.Random(8)
     eyes = [Vector((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, 1))).normalized() for _ in range(17)]
     eyes += [Vector((-0.2, -0.95, 0.25)).normalized(), Vector((0.55, -0.8, -0.2)).normalized(), Vector((-0.65, -0.72, -0.25)).normalized()]
+    eyes += [Vector(q).normalized() for q in ((0.15, -0.9, -0.42), (-0.32, -0.8, -0.55), (0.72, -0.62, 0.12), (-0.82, -0.5, 0.12), (0.40, -0.7, -0.75), (0.28, -0.95, 0.30))]
     ph = [r.uniform(0, 6) for _ in range(6)]
 
     def pt(u, v):
@@ -999,9 +1004,13 @@ def scene_k():
         q = 1 + 0.05 * math.sin(n.x * 3 + ph[0]) + 0.045 * math.sin(n.y * 4 + ph[1] + n.x * 2) + 0.035 * math.sin(n.z * 4 + ph[2])
         for k in eyes:
             d = (n - k).length
-            q -= 0.055 * math.exp(-(d / 0.075) ** 2) - 0.026 * math.exp(-((d - 0.14) / 0.055) ** 2)
+            q -= 0.075 * math.exp(-(d / 0.070) ** 2) - 0.034 * math.exp(-((d - 0.14) / 0.050) ** 2)
         return Vector((n.x * 2.75 * q + 0.10 * n.y, n.y * 1.55 * q, n.z * 1.62 * q + 0.16 * n.x * n.x))
     P = grid("potato", 220, 140, pt, [skin])
+    A = P.data.attributes.new("eye", "FLOAT", "POINT")
+    for i, v in enumerate(P.data.vertices):
+        n = Vector((v.co.x / 2.75, v.co.y / 1.55, v.co.z / 1.62)).normalized()
+        A.data[i].value = 1 - 0.80 * max(math.exp(-((n - k).length / 0.065) ** 2) for k in eyes)
     P.scale = (1.3, 1.3, 1.3)
     P.location, P.rotation_euler = (0, 0, 10.4), (0.10, -0.20, 0.22)
     steel, yellow = plain("cable", (0.10, 0.10, 0.11), 0.4, metal=0.9), plain("craney", (0.62, 0.36, 0.03), 0.45)
