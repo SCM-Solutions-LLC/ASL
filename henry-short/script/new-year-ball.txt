@@ -25,11 +25,13 @@ And in 1907, the New York Times needs a new way to mark midnight, because the ci
 So it lowers a ball, like the sailors' signal, covered in a hundred light bulbs.
 Ships don't need time balls anymore.
 Today, in Idaho, they drop a giant potato.
+In Alabama, it's a giant MoonPie.
+In Bermuda, it's an onion covered in lights.
 So what do they drop where you live?
 ---
 SOURCES (every claim in the script, with the passage or figure behind it)
 
-Voice: kit_src/new-year-ball/narration_v5.wav (Huhnestly narrator clone, Qwen3-TTS 1.7B Base).
+Voice: kit_src/new-year-ball/narration_v6.wav (Huhnestly narrator clone, Qwen3-TTS 1.7B Base).
 The longer extracts and period details are in kit_src/new-year-ball/SOURCES.md.
 
 Sources, read on 2026-12-22 (ET):
@@ -49,6 +51,12 @@ Sources, read on 2026-12-22 (ET):
 - SMAG: Smithsonian magazine, 31 Dec 2024, on the first Times Square ball drop.
   https://www.smithsonianmag.com/smart-news/the-first-ever-times-square-ball-drop-was-held-atop-the-new-york-times-headquarters-on-this-day-in-1907-starting-a-cherished-tradition-180985753/
 - NOAA: "Geodesy for the Layman". https://geodesy.noaa.gov/PUBS_LIB/Geodesy4Layman/geo4lay.pdf
+- MOB: Mobile County, "MoonPie Over Mobile New Year's Eve Celebration".
+  https://www.mobilecountyal.gov/community_events/moonpie-over-mobile-new-years-eve-celebration-2025-12-31/
+- STG: Corporation of St George, Bermuda, New Year's Eve celebration.
+  https://www.corpstgeorge.bm/thetown/newsandevents/676-join-us-for-the-2026-new-years-eve-celebration
+- RG: The Royal Gazette (Bermuda), "What the world drops on New Year's Eve", 30 Dec 2017.
+  https://www.royalgazette.com/other/news/article/20171230/what-the-world-drops-on-new-years-eve/
 - IDA: Idaho New Year's Eve potato drop. https://idahopotatodrop.com/
 
 Claims:
@@ -99,6 +107,10 @@ Claims:
    "Like" is a comparison only: Smithsonian magazine and Britannica (SMAG, BRIT) say the time ball was probably
    the inspiration, and no source proves it.
 18. "Today, in Idaho, they drop a giant potato.": annual event, checked December 2026 (IDA).
+18a. "In Alabama, it's a giant MoonPie.": the yearly drop of a 12-foot electric MoonPie from a 34-storey
+   building in Mobile, Alabama (MOB).
+18b. "In Bermuda, it's an onion covered in lights.": the yearly drop in King's Square, St George's (STG);
+   a papier-mache Bermuda onion covered in Christmas lights (RG).
 19. "Ships don't need time balls anymore.": newer technology "eliminated the need for mariners to
    recalibrate their chronometers, and therefore the need for public time signals" (SSM).
 20. "So what do they drop where you live?" Open question, no claim.
@@ -106,12 +118,14 @@ Claims:
 On screen (A6), all illustrative and not to scale unless noted:
 - All scenes are 3D illustrations. Invented faces, dress colours, weather and camera distances are
   listed in kit_src/new-year-ball/SOURCES.md.
-- Longitude globe (21.7-26.3 s): real coastlines and today's borders (Natural Earth). Labels
+- Longitude globe (21.5-26.1 s): real coastlines and today's borders (Natural Earth). Labels
   "LONDON TIME" and "NOON HERE". The dial is computed: at local noon on the ship, London time is
   12:00 minus one hour for every 15 degrees east. The ship's path is illustrative.
-- Two capes map (34.2-38.5 s): Natural Earth. "WHERE THEY ARE" near Cape Agulhas and "WHERE THEY
+- Two capes map (34.0-38.3 s): Natural Earth. "WHERE THEY ARE" near Cape Agulhas and "WHERE THEY
   THINK THEY ARE" off Table Bay (item 9), plus "Cape of Good Hope". Exact positions at that moment are not recorded.
-- One minute map (53.8-59.4 s): Natural Earth, coast of Gabon at the equator. "ONE MINUTE OFF",
+- One minute map (53.6-59.2 s): Natural Earth, coast of Gabon at the equator. "ONE MINUTE OFF",
   "ABOUT 17 MILES", "YOU ARE HERE", "WHERE YOU THINK YOU ARE". The two ships are drawn 0.25 degrees
   of longitude apart, to scale with the map; the ships themselves are not to scale.
+- The shipowner refusing the chronometer (after 17 s) is an invented staging of item 5; faces, office and
+  gestures are not recorded. The clock that ticks and fades shows what the ship did not have (item 4).
 - End card, not voiced: "Follow for more science and history" with the channel handles.
