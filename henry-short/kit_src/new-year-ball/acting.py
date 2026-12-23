@@ -454,10 +454,10 @@ def tailcoat(col, breeches, hang=True):
 
         def fall(u, v):  # stands up the neck, folds over and lies back down on the shoulders
             q = (u - 0.5) * 4.7
-            up = -0.045 + 0.088 * min(1, v / 0.5) if v < 0.5 else 0.043 - 0.072 * (v - 0.5) / 0.5
-            r = 0.080 + 0.006 * v / 0.5 if v < 0.5 else 0.088 + 0.030 * ((v - 0.5) / 0.5) ** 1.3
+            up = -0.045 + 0.072 * min(1, v / 0.5) if v < 0.5 else 0.027 - 0.066 * (v - 0.5) / 0.5
+            r = 0.080 + 0.006 * v / 0.5 if v < 0.5 else 0.088 + 0.042 * ((v - 0.5) / 0.5) ** 1.1
             return tuple(a + ax * up + V((math.sin(q) * r * 1.05, math.cos(q) * r + 0.010, 0)))
-        c = grid("collar", 48, 12, fall, [cloth])
+        c = grid("collar", 48, 12, fall, [plain("velvet", (0.010, 0.009, 0.010), 0.75, sheen=0.05)])
         c.modifiers.new("t", "SOLIDIFY").thickness = 0.004
         c["bone"] = "neck01"
         out += [c] + buttons(rig, objs, xs=(0.075,), z0=0.99, z1=1.20, n=5, r=0.012)

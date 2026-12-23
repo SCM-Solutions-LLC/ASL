@@ -345,7 +345,7 @@ def post_captain(rig, objs):
     return out
 
 
-MASTER = dict(finish=tailcoat((0.010, 0.012, 0.018), (0.42, 0.40, 0.35)), coat=(0.010, 0.012, 0.018), legs=(0.52, 0.49, 0.42), waist=0.84, age="middle", hairc=(0.12, 0.08, 0.05))
+MASTER = dict(finish=tailcoat((0.016, 0.030, 0.042), (0.42, 0.40, 0.35)), coat=(0.016, 0.030, 0.042), legs=(0.52, 0.49, 0.42), waist=0.84, age="middle", hairc=(0.12, 0.08, 0.05))
 OWNER = dict(finish=tailcoat((0.060, 0.030, 0.018), (0.10, 0.09, 0.08), hang=False), coat=(0.085, 0.045, 0.028), legs=(0.09, 0.085, 0.08), waist=0.84, age="old", hairc=(0.42, 0.40, 0.37), weight=0.72)
 GENT, SOL1, SOL2 = dict(CAST["gent"], finish=civil((0.05, 0.04, 0.03))), dict(CAST["sol1"], finish=redcoat), dict(CAST["sol2"], finish=redcoat)
 ACTS = {

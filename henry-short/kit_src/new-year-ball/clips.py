@@ -1303,8 +1303,8 @@ def c05b_v2():
     area("rim", (1.4, 1.2, 2.2), (0, 0.0, 1.2), 0.6, 20, (1.0, 0.66, 0.38))
     area("cool", (-1.45, 2.0, 1.95), (0, 0, 1.0), 0.9, 9, (0.45, 0.62, 1.0))
     haze((0, 0, 1.4), (8, 8, 2.8), 0.02, (1, 0.9, 0.8))
-    camera((0, 0, 0), (0, 1, 0), 66, dof=2.0, fstop=5.6)
-    dolly((-1.62, -1.40, 1.78), (0.045, -0.095, 1.10), (-1.55, -1.33, 1.76), (0.045, -0.095, 1.11), D, shake=0.0015)
+    camera((0, 0, 0), (0, 1, 0), 62, dof=2.0, fstop=5.6)
+    dolly((-1.62, -1.40, 1.78), (0.075, -0.165, 1.12), (-1.55, -1.33, 1.76), (0.075, -0.165, 1.13), D, shake=0.0015)
     return D
 
 
@@ -1377,19 +1377,19 @@ def c10_v3():
                 px, py = act(t)["pos"]
                 o.location.z = beach_z(x + px * math.cos(yaw) - py * math.sin(yaw), y + px * math.sin(yaw) + py * math.cos(yaw)) - 0.03
             ANIM.append(f)
-    put("s_sitter", -1.56, 17.8, 0.5)
-    put("s_helper", -1.56, 17.8, 0.5)
-    put("s_stagger", 2.16, 19.15, -1.25, acts.stagger)
-    put("s_sea", 0.27, 21.2, 0.05)
-    put("s_huddle", -1.57, 22.1, 0.7)
-    put("s_wipe", 2.27, 22.8, 0.2)
+    put("s_sitter", -1.30, 17.95, 0.45)
+    put("s_helper", -1.30, 17.95, 0.45)
+    put("s_stagger", 1.10, 21.4, -0.40, acts.stagger)
+    put("s_sea", 0.30, 22.9, 0.05)
+    put("s_huddle", -1.20, 21.2, 0.7)
+    put("s_wipe", 2.15, 24.4, 0.2)
     drop("spar")  # the camera stands where it lay
     water_moves((-0.5, 0), 1.0)
     for i, o in enumerate([o for o in scene.objects if o.name.split(".")[0] == "swash"]):
         move(o, lambda t, i=i: (1.5 * math.sin(t * 0.75 + i * 1.5), 0.3 * t, 0.05 * math.sin(t * 0.75 + i * 1.5)))
     foam_moves((-0.25, 0.1))
-    scene.camera.data.lens = 50
-    dolly((-2.05, 12.1, 1.75), (0.6, 24, 1.75), (-1.85, 12.9, 1.68), (0.55, 24, 1.75), D)
+    scene.camera.data.lens = 66
+    dolly((-2.05, 12.1, 1.75), (0.6, 24, 1.30), (-1.85, 12.9, 1.68), (0.55, 24, 1.25), D)
     return D
 
 
@@ -1405,10 +1405,10 @@ def c12_v2():
     fig = acting.play("w_watch", (0, 0, 0), -2.05)
     gold = plain("watchgold", (0.80, 0.52, 0.18), 0.22, metal=1.0)
     w = link(O.new("watch", None))
-    P = [cyl("case", (0, 0, 0), 0.026, 0.011, gold, verts=64), cyl("face", (0, 0, 0.0060), 0.0225, 0.0008, plain("enamel", (0.80, 0.78, 0.72), 0.25), verts=64), ring("bow", (0, 0.034, 0), 0.007, 0.0014, gold)]
+    P = [cyl("case", (0, 0, 0), 0.026, 0.011, gold, verts=64), cyl("face", (0, 0, 0.0060), 0.0195, 0.0008, plain("enamel", (0.80, 0.78, 0.72), 0.25), verts=64), ring("bow", (0, 0.034, 0), 0.007, 0.0014, gold)]
     ink = plain("ink", (0.01, 0.01, 0.012), 0.5)
     P += [box("hand", (0.004, 0.003, 0.0068), (0.0012, 0.011, 0.0004), ink, rot=(0, 0, -0.9)), box("hand", (-0.002, 0.007, 0.0069), (0.0009, 0.016, 0.0004), ink, rot=(0, 0, 0.3))]
-    P += [box("mark", (math.sin(TAU * i / 12) * 0.019, math.cos(TAU * i / 12) * 0.019, 0.0066), (0.0011, 0.004, 0.0003), ink, rot=(0, 0, -TAU * i / 12)) for i in range(12)]
+    P += [box("mark", (math.sin(TAU * i / 12) * 0.0165, math.cos(TAU * i / 12) * 0.0165, 0.0066), (0.0011, 0.004, 0.0003), ink, rot=(0, 0, -TAU * i / 12)) for i in range(12)]
     for o in P:
         o.parent = w
     acting.carry(w, "w_watch", "L", 0.0, fig, (0.050, -0.01, 0.050), face=(0.42, -0.05, 1.50))
@@ -1421,7 +1421,7 @@ def c12_v2():
         for i, p in enumerate(ch.data.splines[0].points):
             u = i / 13
             p.co = (*(a.lerp(b, u) - Vector((0, 0.012, 0.055)) * math.sin(u * PI)), 1)
-        w.scale = [1.15 * min(1, max(0.001, (t - 1.15) / 0.12))] * 3  # it is in the pocket until the hand comes away
+        w.scale = [1.45 * min(1, max(0.001, (t - 1.15) / 0.12))] * 3  # it is in the pocket until the hand comes away
         ch.hide_render = t < 1.2
     ANIM.append(chain)
     area("cheek", (-2.6, -2.4, 2.6), (0, 0, 1.5), 1.2, 60, (1.0, 0.86, 0.68))
@@ -1448,7 +1448,8 @@ def c13_v2():
     for n, h in (("h_haul", (0.90, 0.43)), ("h_haul2", (-0.95, 0.30))):
         acting.play(n, (R.x - 0.5 * h[0], R.y - 0.5 * h[1], 0.02), math.atan2(h[0], -h[1]))
     acting.play("h_shade", (-1.45, -0.55, 0.02), 0.75)
-    dolly((1.7, -5.3, 1.70), (0.05, 0, 2.35), (3.0, -9.4, 2.9), (0.20, 3, 5.7), D)
+    dolly((1.7, -5.3, 1.70), (0.05, 0, 2.25), (3.0, -9.4, 2.9), (0.20, 3, 5.7), D)
+    scene.camera.data.lens = 39
     return D
 
 
@@ -1768,8 +1769,8 @@ def c19c():
             bpy.data.objects.remove(o)
     acting.crowd(NOW, 4, 8, cam=(1.2, -13.8))
     front_row(((1.95, -10.6), (0.35, -10.9), (2.9, -10.0), (-1.75, -10.2)), (-0.65, -9.5))
-    dolly((1.5, -14.6, 1.75), (0, 2, 5.9), (1.0, -13.4, 1.75), (0, 2, 5.4), D)
-    scene.camera.data.lens = 45
+    dolly((1.5, -14.6, 1.75), (0, 2, 5.9), (1.0, -13.4, 1.75), (0, 2, 5.6), D)
+    scene.camera.data.lens = 56
     return D
 
 
