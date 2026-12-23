@@ -775,7 +775,7 @@ def model(name, loc=(0, 0, 0), size=None, rot=(0, 0, 0), only=None):
     return o
 
 
-def join(objs, name):
+def join(objs, name, keep=False):
     """Evaluated copies of `objs` (modifiers, pose and parents applied) as one mesh object at the origin."""
     import bmesh
     dg = bpy.context.evaluated_depsgraph_get()
@@ -805,7 +805,7 @@ def join(objs, name):
     for m in mats:
         me.materials.append(m)
     out = link(bpy.data.objects.new(name, me))
-    for o in list(objs):
+    for o in [] if keep else list(objs):
         bpy.data.objects.remove(o)
     return out
 

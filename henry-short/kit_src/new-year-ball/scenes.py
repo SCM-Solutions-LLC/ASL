@@ -444,13 +444,19 @@ def lantern(loc, h=0.30, power=8, yaw=0.4):
     point("lamp", (x, y, z + h * 0.38), power, (1, 0.52, 0.21), 0.015)
 
 
-def scene_c():
+def scene_c(clock=None):
+    """`clock`: None is the first version's empty box, True the chronometer in its box, False the bare chart."""
     hdri("qwantani_night_puresky", 0.5, 100, tint=(0.55, 0.75, 1.25))
     cabin()
     z = table_top()
     sea(80, 12, 0.7, 7, 5, col=(0.004, 0.012, 0.02)).location.z = -5
     chart((-0.08, 0.02, z), 1.15, 0.78, 0.10)
-    chrono_box((0.10, -0.10, z + 0.003), 0.30, lid=1.92, full=False, s=0.24)
+    if clock is None:
+        chrono_box((0.10, -0.10, z + 0.003), 0.30, lid=1.92, full=False, s=0.24)
+    elif clock:
+        e, zc, rg, _ = chrono_box((0.10, -0.10, z + 0.003), 0.14, lid=1.92, s=0.24)
+        bpy.context.view_layer.update()
+        dial(e, zc, rg, s=0.24, hour=10, minute=8, sec=20)
     lantern((-0.25, 0.06, z), 0.30, 5)
     model("seadogs_compass", (-0.20, -0.27, z + 0.006), 0.11, rot=(0, 0, 0.9))
     br = brass_mat(0.3)

@@ -1,0 +1,346 @@
+"""What each figure does, as functions of time for acting.bake. Figure space: x to the figure's left, -y ahead, z up.
+Figures that touch each other share one space and are played at the same spot."""
+from math import cos, pi as PI, sin, tau as TAU
+
+from acting import K, belts, buttons, mix, neck, swing, tails, walk
+from people import CAST, CASTAWAYS
+
+st = lambda x=0.105, y=0.06, z=0.0, yaw=0.13, pitch=0.0: (x, y, z, yaw, pitch)
+HANG = ("dir", (0.15, 0.02, -1), (0.05, 0.22, -1))
+blend = lambda a, b, u: ("blend", a, b, u)
+up2 = lambda x: 0.5 - 0.5 * cos(x)
+
+
+# ---------------------------------------------------------------- the deck, 1815
+def lady_child(t):
+    """Looks out to sea, feels the tug, turns and bends to the child, a hand to its cheek."""
+    a, b = K(t, (0.5, 0.0), (1.3, 1.0)), K(t, (1.0, 0.0), (2.2, 1.0))
+    tug = 0.05 * sin(t * 6.2) * K(t, (0, 1.0), (1.7, 0.25))
+    return dict(yaw=K(t, (0.5, 0.0), (1.8, 0.72)), twist=0.20 * a, look=K(t, (0, -0.55), (0.45, -0.45), (1.15, 0.35)), nod=K(t, (0, -0.05), (0.6, 0.0), (1.4, 0.45), (3.0, 0.40), (3.6, 0.5)),
+                lean=0.03 + 0.50 * b, drop=0.015 + 0.02 * b, feet={"L": st(0.10, 0.05, yaw=0.3), "R": st(-0.10, 0.10, yaw=-0.05)},
+                **{"arm.L": ("to", (0.36 + tug, -0.16, 0.70 - 0.02 * b), (0.5, -0.6, -0.4)), "palm.L": 0.4,
+                   "arm.R": ("to", mix((-0.20, -0.10, 0.76), (0.47, -0.42, 0.93 + 0.02 * sin(t * 4)), b), (0.35, -0.3, -1)), "fist.R": 0.1})
+
+
+def child_tug(t):
+    """Hangs on her hand, pulling and bobbing, looking up at her."""
+    k = K(t, (0, 1.0), (1.7, 0.25))
+    tug = 0.05 * sin(t * 6.2) * k
+    bob = abs(sin(t * 6.2)) * k
+    s = sin(t * 3.1) * k
+    return dict(pos=(0.66 + tug, -0.40), yaw=-1.15, lean=-0.14 * k, twist=0.2 * s, look=0.25, nod=-0.42 + 0.06 * sin(t * 2.5), drop=0.01 + 0.03 * bob,
+                feet={"L": (0.66 + 0.02, -0.40 - 0.07, 0.05 * max(0, s), -1.0, 0.4 * max(0, s)), "R": (0.66 + 0.05, -0.40 + 0.07, 0.05 * max(0, -s), -1.3, 0.4 * max(0, -s))},
+                **{"arm.R": ("to", (0.40 + tug, -0.19, 0.66), (0.5, -0.4, -0.8)), "arm.L": ("dir", (0.4, 0.2 + 0.4 * s, -1), (0.2, 0.7, -0.2 + 0.4 * s))})
+
+
+def run(dist, T, t0=-0.4, step=0.55):
+    def f(t):
+        p = walk(t, (0, 0), (0, -dist), t0, T, step=step, width=0.05, lift=0.13, soft=0.08)
+        s = p["swing"]
+        p.update(lean=0.16, look=0.25 * sin(t * 1.7), nod=-0.12, drop=p["drop"] + 0.02)
+        p["arm.L"] = ("dir", (0.22, 0.65 * s, -0.8), (-0.1, 0.75 + 0.3 * s, 0.35 + 0.3 * s))
+        p["arm.R"] = ("dir", (0.22, -0.65 * s, -0.8), (-0.1, 0.75 - 0.3 * s, 0.35 - 0.3 * s))
+        return p
+    return f
+
+
+def stroll(dist, T, t0=-0.6, step=0.58, look=0.0, arm=None, amp=0.8):
+    def f(t):
+        p = walk(t, (0, 0), (0, -dist), t0, T, step=step)
+        p.update(look=look + K(t, (0.8, 0.0), (1.5, 0.35), (2.6, 0.3), (3.3, 0.0)) * (1 if look >= 0 else -1), nod=0.04)
+        if arm:
+            p.update(arm)
+        return swing(p, amp)
+    return f
+
+
+def crutch(t):
+    """An invalid soldier: weight on the crutch, eases the bad leg, wipes his brow, looks up at the sails."""
+    w = K(t, (0, 0.0), (0.9, 1.0), (1.9, 0.2), (2.9, 0.9), (3.7, 0.4))
+    b = K(t, (0.7, 0.0), (1.4, 1.0), (2.2, 1.0), (2.9, 0.0))
+    return dict(pos=(-0.035 - 0.035 * w, 0.0), side=-0.07 - 0.07 * w, lean=0.10 + 0.03 * w, drop=0.02 + 0.012 * w, look=K(t, (0, 0.4), (0.9, 0.1), (2.3, 0.1), (3.0, -0.55)), nod=K(t, (0, 0.1), (1.2, 0.30), (2.2, 0.28), (3.0, -0.25)),
+                feet={"R": st(-0.10, 0.05), "L": st(0.13, 0.02, 0.0, 0.25, 0.32 + 0.10 * w)}, roll=-0.05,
+                **{"arm.R": ("to", (-0.265, -0.03, 0.80), (0.5, -0.9, -0.2)), "fist.R": 0.9, "shrug.R": 0.12, "arm.L": ("to", mix((0.27, -0.08, 0.78), (0.01 + 0.035 * sin(t * 6), -0.215, 1.43), b), (0.9, 0.0, -0.35)), "fist.L": 0.3})
+
+
+def haul(rate=1.0, look=-0.35, x=0.0, y=-0.36, hi=1.72, lo=0.98, ph=0.0, turn_at=None):
+    """Hand over hand down a rope hanging in front, the whole back in it."""
+    def f(t):
+        a = (t * rate + ph) % 1.0
+        p, z = {}, {}
+        for s, o, sx in (("L", 0.0, 1), ("R", 0.5, -1)):
+            q = (a + o) % 1.0
+            if q < 0.60:  # pulling down, hand closed
+                u = q / 0.60
+                u = u * u * (3 - 2 * u)
+                h, out, fist = hi + (lo - hi) * u, 0.0, 1.0
+            else:  # opens and goes up beside the rope
+                u = (q - 0.60) / 0.40
+                e = u * u * (3 - 2 * u)
+                h, out, fist = lo + (hi - lo) * e, sin(PI * u), 1.0 - 0.8 * sin(PI * u)
+            z[s] = h
+            p["arm." + s] = ("to", (x + sx * (0.045 + 0.12 * out), y + 0.05 + 0.10 * out, h - 0.10), (0.9, -0.3, -0.5))
+            p["fist." + s] = fist
+        d = (z["L"] - z["R"]) / (hi - lo)
+        dip = up2(2 * TAU * a + 0.8)
+        lk = turn_at(t) if turn_at else (look, 0.0)
+        return dict(p, lean=0.12 + 0.12 * dip, drop=0.035 + 0.055 * dip, twist=-0.16 * d, side=0.05 * d, nod=lk[0] + 0.08 * dip, look=lk[1], alive=0.4, feet={"L": st(0.13, -0.10, yaw=0.15), "R": st(-0.13, 0.20, yaw=-0.3, pitch=0.18 * dip)})
+    return f
+
+
+def talker(seed=0, other=1):
+    """A 4 s loop of easy talk: one hand explains, weight shifts, a look round."""
+    def f(t):
+        w = TAU * t / 4
+        a = up2(w + seed)
+        b = 0.5 + 0.5 * sin(2 * w + seed)
+        p = {"arm." + "LR"[seed % 2]: blend(HANG, ("dir", (0.25, 0.35, -0.9), (0.15 + 0.4 * b, 0.9, 0.15 + 0.35 * b)), 0.25 + 0.75 * a)}
+        return dict(p, look=0.35 * sin(w + seed * 2) * other, nod=0.08 * sin(3 * w), twist=0.12 * sin(w + seed), pos=(0.025 * sin(w + 1), 0), lean=0.04 + 0.03 * b, side=0.04 * sin(w + 1), drop=0.014)
+    return f
+
+
+# ---------------------------------------------------------------- the owner's office: world space, desk top at 0.78
+CAP, OWN = (0.06, -0.80), (0.0, 0.66)
+BOX = lambda t: K(t, (0.15, -0.26), (1.25, 0.03), (2.45, 0.03), (3.35, -0.24))
+c_ = lambda x, y, z: (CAP[0] - x, CAP[1] - y, z)  # world to the captain's space (he faces +y)
+o_ = lambda x, y, z: (x - OWN[0], y - OWN[1], z)
+
+
+def master(t):
+    """Slides the clock across the desk, waits, takes the refusal."""
+    y = BOX(t)
+    on = 1 - K(t, (1.35, 0.0), (2.0, 1.0))
+    sad = K(t, (2.5, 0.0), (3.6, 1.0))
+    open_ = K(t, (1.4, 0.0), (1.95, 1.0), (2.6, 1.0), (3.4, 0.0))
+    # his left hand is on the +x side of the box once he faces it
+    return dict(lean=K(t, (0, 0.20), (1.25, 0.42), (2.0, 0.20), (2.7, 0.18), (3.7, 0.08)), look=K(t, (0.9, 0.0), (1.6, -0.06)), nod=K(t, (0, 0.38), (0.9, 0.34), (1.5, 0.02), (2.5, 0.0), (3.5, 0.40)), drop=0.02 + 0.015 * sad, roll=0.06 * open_,
+                feet={"L": st(0.12, -0.12, yaw=0.1), "R": st(-0.12, 0.10, yaw=-0.2, pitch=0.10)},
+                **{"arm.L": ("to", mix(c_(-0.20, -0.42 + 0.12 * open_, 0.80 + 0.20 * open_), c_(-0.125, y - 0.17, 0.855), on), (0.6, -0.4, -0.7)), "arm.R": ("to", mix(c_(0.30, -0.42, 0.815), c_(0.125, y - 0.17, 0.855), on), (0.6, -0.4, -0.7)),
+                   "wrist.L": mix((0.10, 1, 0.25), (-0.25, 1, -0.12), on), "wrist.R": mix((0.0, 1, -0.25), (-0.25, 1, -0.12), on), "palm.L": 0.9 * open_})
+
+
+def owner(t):
+    """Seated. Bends to look, looks up, shakes the head, and pushes the clock back."""
+    y = BOX(t)
+    see = K(t, (0.5, 0.0), (1.2, 1.0), (1.55, 1.0), (2.0, 0.25))
+    no = K(t, (1.45, 0.0), (1.75, 1.0), (3.1, 0.8), (3.8, 0.1))
+    push = K(t, (2.15, 0.0), (2.6, 1.0), (3.4, 1.0), (3.95, 0.0))
+    stop = K(t, (1.35, 0.0), (1.75, 1.0), (2.15, 1.0), (2.6, 0.0))
+    palm = o_(-0.20 + 0.05 * sin((t - 1.4) * 9), 0.22, 1.08)
+    rest = o_(-0.24, 0.26, 0.815), o_(0.26, 0.24, 0.815)
+    return dict(drop=0.36, lean=0.10 + 0.22 * see + 0.20 * push, look=0.50 * no * sin((t - 1.5) * 7.6), nod=0.04 + 0.34 * see - 0.02 * no, side=0.04 * no, roll=0.05 * no * sin((t - 1.5) * 7.6 + 1),
+                feet={"L": st(0.13, -0.36), "R": st(-0.13, -0.32)}, alive=0.4,
+                **{"arm.R": ("to", mix(mix(rest[0], palm, stop), o_(-0.120, y + 0.17, 0.855), push), (0.8, -0.4, -0.5)), "arm.L": ("to", mix(rest[1], o_(0.120, y + 0.17, 0.855), push), (0.8, -0.4, -0.5)),
+                   "wrist.R": mix(mix((-0.4, 1, -0.10), (-0.1, 0.35, 1), stop), (-0.1, 1, 0.45), push), "palm.R": 0.5 * stop, "wrist.L": mix((-0.4, 1, -0.10), (-0.1, 1, 0.45), push), "fist.R": 0.15, "fist.L": 0.15})
+
+
+# ---------------------------------------------------------------- survivors
+def stagger(t):
+    """Up from the surf, bent, each step a little wrong; then hands to the knees."""
+    p = walk(t, (0, 0), (0, -2.0), -0.5, 3.1, step=0.42, width=0.13, lift=0.05, soft=0.12)
+    d = K(t, (2.9, 0.0), (3.9, 1.0))
+    p.update(lean=0.34 + 0.10 * sin(t * 2.7) + 0.42 * d, side=0.12 * sin(t * 3.1), nod=0.35 + 0.15 * sin(t * 2.2), look=0.2 * sin(t * 1.3), drop=p["drop"] + 0.05 + 0.03 * abs(sin(t * 3)) + 0.05 * d, yaw=p["yaw"] + 0.12 * sin(t * 1.9))
+    a = 0.35 * sin(t * 3.1)
+    y = p["pos"][1]
+    k = lambda sx: ("to", (sx * 0.15, y - 0.16, 0.56), (0.9, 0.1, 0.2))
+    if d > 0:
+        p["arm.L"], p["arm.R"] = (("to", mix((sx * 0.30, y - 0.30, 0.72), k(sx)[1], d), (0.9, 0.1, 0.0)) for sx in (1, -1))
+    else:
+        p["arm.L"], p["arm.R"] = (("to", (sx * (0.30 + 0.10 * sin(t * 3.1 + sx)), y - 0.30 - 0.12 * a * sx, 0.72 + 0.10 * a * sx), (0.9, 0.1, 0.0)) for sx in (1, -1))
+    return p
+
+
+def sitter(t):
+    """Lying back on his elbows, helped until he sits up and holds the helper's arm."""
+    u = K(t, (0.7, 0.0), (2.7, 1.0))
+    c = 0.04 * sin(t * 9) * K(t, (2.5, 0.0), (2.9, 1.0), (3.5, 1.0), (4.0, 0.0))  # coughs
+    return dict(drop=0.73, sit=-0.75 + 0.68 * u, lean=-0.10 + 0.55 * u + c, nod=0.45 - 0.05 * u + c, look=K(t, (2.7, 0.0), (3.5, 0.5)), alive=0.3,
+                feet={"L": (0.14, -0.55, 0, 0.2, 0), "R": (-0.12, -0.70, 0, -0.1, -0.1)}, **{"knee.L": (0.3, 0.3, 1), "knee.R": (0.2, 0.3, 1),
+                "arm.R": ("to", mix((-0.34, 0.34, 0.06), (-0.16, -0.40, 0.34), u), (0.8, -0.6, 0.2)), "arm.L": ("to", mix((0.33, 0.30, 0.08), (0.30, -0.20, 0.52), u), (0.8, -0.4, -0.2))})
+
+
+def helper(t):
+    """Kneels beside him, an arm behind his back, and lifts."""
+    u = K(t, (0.7, 0.0), (2.7, 1.0))
+    X = 0.60
+    return dict(pos=(X - 0.02 * u, 0.10), yaw=-PI / 2, drop=0.44 - 0.03 * u, lean=0.50 - 0.28 * u, look=-0.1, nod=0.42 - 0.12 * u + 0.05 * sin(t * 3), alive=0.3,
+                feet={"L": (X - 0.34, -0.06, 0, -PI / 2, 0), "R": (X + 0.36, 0.22, 0.0, -PI / 2, 0.9)}, **{"knee.L": (0.15, 1, 0.6), "knee.R": (0.0, 1, -0.5),
+                "arm.R": ("to", mix((0.16, 0.34, 0.30), (0.10, 0.22, 0.52), u), (0.6, -0.5, -0.4)), "arm.L": ("to", mix((0.26, -0.02, 0.36), (0.27, -0.14, 0.50), u), (0.7, -0.4, -0.4)), "fist.L": 0.3})
+
+
+spin = lambda p, a: (p[0] * cos(a) - p[1] * sin(a), p[0] * sin(a) + p[1] * cos(a), p[2])
+
+
+def to_sea(t):
+    """Turns round to the water, step by step, a hand to the brow."""
+    a, b, c = K(t, (0.5, 0.0), (1.2, 1.0)), K(t, (1.0, 0.0), (1.7, 1.0)), K(t, (0.4, 0.0), (1.9, 1.0))
+    l1, l2 = sin(PI * a) * 0.05, sin(PI * b) * 0.05
+    h = K(t, (1.8, 0.0), (2.7, 1.0))
+    Y = 1.5
+    return dict(yaw=Y * c, twist=0.35 * (c - b) + 0.1 * a, look=K(t, (0.1, 0.0), (0.9, 0.5), (1.9, 0.05), (3.0, -0.1), (4.0, 0.25)), nod=K(t, (0, 0.40), (1.2, 0.05), (2.6, -0.05)), lean=0.08, drop=0.03,
+                feet={"L": (0.105 * cos(Y * a) - 0.03 * sin(Y * a), 0.105 * sin(Y * a) + 0.03, l1, 0.13 + Y * a, 3 * l1), "R": (-0.105 * cos(Y * b) - 0.03 * sin(Y * b), -0.105 * sin(Y * b) + 0.03, l2, -0.13 + Y * b, 3 * l2)},
+                **{"arm.R": ("to", spin(mix((-0.26, -0.06, 0.78), (-0.09, -0.20, 1.50), h), Y * c + 0.35 * (c - b)), (0.9, 0.1, -0.3))})
+
+
+def huddle(t):
+    """Sits with arms round the knees, rocking, then lifts the head."""
+    h = K(t, (1.2, 1.0), (2.4, 0.0))
+    r = 0.05 * sin(t * 2.4)
+    return dict(drop=0.73, sit=-0.12 + r, lean=0.42 + 0.10 * h, nod=0.10 + 0.55 * h, look=K(t, (2.0, 0.0), (3.2, 0.7)), alive=0.3, feet={"L": (0.11, -0.42, 0, 0.1, 0), "R": (-0.11, -0.44, 0, -0.1, 0)},
+                **{"knee.L": (0.1, 0.3, 1), "knee.R": (0.1, 0.3, 1), "arm.L": ("to", (-0.02, -0.40, 0.30), (0.9, 0.0, -0.2)), "arm.R": ("to", (0.05, -0.36, 0.26), (0.9, 0.0, -0.2))})
+
+
+def straighten(t):
+    """Hands on knees, getting his breath; stands up, wipes his face, looks at the others."""
+    u = K(t, (0.8, 0.0), (2.0, 1.0))
+    w = K(t, (2.0, 0.0), (2.7, 1.0), (3.4, 1.0), (4.1, 0.0))
+    b = 0.03 * sin(t * 5.5) * (1 - 0.6 * u)
+    k = lambda sx: (sx * 0.15, -0.17, 0.55)
+    p = dict(lean=0.80 - 0.74 * u + b, drop=0.10 - 0.08 * u, nod=K(t, (0.8, 0.30), (2.0, -0.05), (2.7, 0.2), (3.5, 0.1)), look=K(t, (2.9, 0.0), (3.8, 0.6)), feet={"L": st(0.15, 0.02, yaw=0.2), "R": st(-0.15, 0.08, yaw=-0.2)})
+    p["arm.L"] = ("to", mix(k(1), (0.25, -0.08, 0.80), u), (0.9, -0.2, 0))
+    p["arm.R"] = ("to", mix(mix(k(-1), (-0.25, -0.08, 0.80), u), (-0.03 + 0.04 * sin(t * 6), -0.20, 1.44), w), (0.9, 0.1, -0.5))
+    return p
+
+
+# ---------------------------------------------------------------- the captain and the signal mast
+def watch(t):
+    """Eyes on the ships, a turn of the head, the watch from the waistcoat, a look at it, and up again."""
+    h = K(t, (0.7, 0.0), (1.7, 1.0))
+    lift = K(t, (1.2, 0.0), (2.1, 1.0), (3.4, 1.0), (4.4, 0.72))
+    down = K(t, (1.3, 0.0), (2.0, 1.0), (3.1, 1.0), (3.7, 0.0))
+    side = (0.30, -0.02, 0.76)
+    pocket, up = (0.10, -0.20, 0.98), (0.10, -0.33, 1.17)
+    return dict(look=K(t, (0, -0.45), (0.9, 0.30), (1.5, 0.12), (3.1, 0.08), (3.9, -0.40)), nod=-0.03 + 0.50 * down, lean=0.02 + 0.05 * down, drop=0.012, twist=0.05 * h,
+                feet={"L": st(0.12, 0.02, yaw=0.25), "R": st(-0.10, 0.08, yaw=-0.2)},
+                **{"arm.L": ("to", mix(mix(side, pocket, h), up, lift), (0.7, -0.5, -0.8)), "fist.L": 0.25 + 0.45 * h, "palm.L": -1.0 * lift, "arm.R": ("dir", (0.25, -0.32, -1), (-0.45, -0.30, -0.6))})
+
+
+def shade(t):
+    """Follows the ball up, a hand over the eyes, then points."""
+    h = K(t, (0.8, 0.0), (1.6, 1.0), (3.6, 1.0), (4.2, 0.0))
+    q = K(t, (3.7, 0.0), (4.5, 1.0))
+    a = ("to", mix(mix((-0.26, -0.06, 0.78), (-0.09, -0.21, 1.50), h if t < 3.7 else 1.0), (-0.24, -0.46, 1.72), q), (0.9, 0.1, -0.35))
+    return dict(nod=K(t, (0, 0.05), (1.2, -0.35), (5.4, -0.65)), look=K(t, (0, -0.3), (1.2, 0.1)), lean=K(t, (0.8, 0.02), (5.0, -0.12)), side=0.03 * sin(t), twist=-0.15 * h, feet={"L": st(0.14, 0.0, yaw=0.3), "R": st(-0.12, 0.10, yaw=-0.25)}, **{"arm.R": a, "fist.R": 0.1 + 0.4 * q})
+
+
+def glance(t):
+    return K(t, (0, -0.25), (1.2, -0.05), (2.0, -0.1), (3.0, -0.6), (5.2, -0.7)), K(t, (0, 0.2), (1.0, 0.7), (1.9, 0.6), (2.8, 0.0))
+
+
+# ---------------------------------------------------------------- crowds
+UPWARD = lambda t, a=0.8: K(t, (a, 0.02), (a + 0.8, -0.55))
+
+
+def c07_point(t):
+    q = K(t, (1.0, 0.0), (1.7, 1.0), (3.6, 1.0), (4.3, 0.0))
+    return dict(nod=UPWARD(t, 0.6), look=K(t, (0, -0.7), (0.5, -0.6), (1.2, 0.0), (2.2, 0.0), (2.7, 0.65), (3.3, 0.6), (3.9, 0.0)), lean=-0.03, twist=-0.18 * q, drop=0.014 + 0.012 * up2(t * 5) * q, **{"arm.R": blend(HANG, ("dir", (0.32, 0.55, 0.85), (0.12, 0.45 + 0.05 * sin(t * 6), 1)), q), "fist.R": 0.5 * q})
+
+
+def hatter(side="R", a=1.0, wave=1.0, top=1.60):
+    """Hat off and held up, waved, and back on."""
+    def f(t):
+        h = K(t, (a, 0.0), (a + 0.7, 1.0), (a + 1.6, 1.0))
+        off = K(t, (a + 0.7, 0.0), (a + 1.3, 1.0), (a + 3.4, 1.0), (a + 4.1, 0.0))
+        dn = K(t, (a + 4.1, 1.0), (a + 4.8, 0.0))
+        sx = 1 if side == "L" else -1
+        w = wave * sin((t - a) * 5.5) * off
+        o = (sx * (0.24 * off + 0.10 * w), -0.06 * off, 0.30 * off + 0.03 * abs(w))
+        brim = (sx * 0.155 + o[0], -0.05 + o[1], top - 0.10 + o[2])
+        r = h * dn if t > a + 4.1 else h
+        return dict(nod=UPWARD(t, 0.4) * (0.75 if off else 1), look=0.25 * sin(t * 0.8 + a), lean=-0.02, side=-sx * 0.05 * off, drop=0.014 + 0.015 * up2(t * 5.5) * off, hat=o if off > 0 else None,
+                    **{"arm." + side: ("to", mix((sx * 0.27, -0.06, 0.80), brim, r), (0.9, 0.2, -0.3)), "fist." + side: 0.6 * r, "shrug." + side: 0.15 * off})
+    return f
+
+
+def c07_turn(t):
+    """She turns to the one beside her, laughs, then looks up with a hand to her hat."""
+    h = K(t, (1.8, 0.0), (2.5, 1.0))
+    return dict(look=K(t, (0, 0.8), (1.1, 0.75), (1.9, 0.0), (3.6, 0.0), (4.2, -0.6), (5.2, -0.5), (6, 0)), nod=K(t, (0, 0.05), (0.4, -0.08), (0.8, 0.1), (1.2, 0.0), (2.0, -0.50)), twist=K(t, (0, 0.3), (1.3, 0.25), (2.1, 0.0)), lean=0.02 + 0.03 * sin(t * 8) * K(t, (0, 1.0), (1.4, 0.0)),
+                **{"arm.R": ("to", mix((-0.24, -0.08, 0.76), (-0.20, -0.12, 1.50), h), (0.9, 0.3, -0.4)), "arm.L": blend(HANG, ("dir", (0.15, 0.4, -0.9), (-0.6, 0.8, 0.2)), 0.7)})
+
+
+def c07_clap(t):
+    a = K(t, (1.0, 0.0), (1.6, 1.0))
+    c = abs(sin(t * 9)) * a
+    return dict(nod=UPWARD(t, 0.4), look=0.3 * sin(t * 0.9 + 2), drop=0.014 + 0.015 * up2(t * 4.5), side=0.03 * sin(t * 2.2), **{"arm." + s: ("to", mix((sx * 0.24, -0.08, 0.74), (sx * (0.035 + 0.12 * c), -0.30, 1.16), a), (0.8, -0.2, -0.7)) for s, sx in (("L", 1), ("R", -1))}, **{"wrist.L": (-0.1, 0.8, 0.7), "wrist.R": (-0.1, 0.8, 0.7)} if a > 0.5 else {})
+
+
+def bounce(t, T, n, amp=1.0, jump=0.0, ph=0.0):
+    """Up on the toes n times in T seconds, or a small jump."""
+    a = (t / T * n + ph) % 1.0
+    air = max(0.0, sin(TAU * a)) if jump else 0.0
+    b = up2(TAU * a)
+    z = jump * air
+    pit = 0.35 * amp * b if not jump else 0.55 * min(1, 3 * air)
+    return dict(drop=0.02 + 0.05 * amp * (1 - b) if not jump else 0.02 + 0.10 * max(0, -sin(TAU * a)) - z, feet={s: st(sx * 0.12, 0.05, z, 0.15 * sx, pit) for s, sx in (("L", 1), ("R", -1))}), b, air
+
+
+def n_wave(t, T=3.2):
+    p, b, _ = bounce(t, T, 6)
+    w = sin(TAU * 3 * t / T)
+    return dict(p, nod=-0.35 + 0.06 * b, look=0.25 * sin(TAU * t / T), side=0.08 * w, twist=0.08 * w, **{"arm.L": ("dir", (0.45 + 0.35 * w, 0.15, 0.85), (0.10 + 0.55 * w, 0.1, 1)), "arm.R": ("dir", (0.45 - 0.35 * w, 0.15, 0.85), (0.10 - 0.55 * w, 0.1, 1))})
+
+
+def n_pump(t, T=2.8):
+    p, b, _ = bounce(t, T, 6, 0.8, ph=0.3)
+    u = up2(TAU * 6 * t / T)
+    return dict(p, nod=-0.30, look=0.45 * sin(TAU * t / T + 1), twist=-0.12 * u, **{"arm.R": ("dir", (0.45, 0.25, 0.15 + 0.85 * u), (0.05, 0.10 + 0.25 * (1 - u), 1)), "fist.R": 1.0, "arm.L": ("dir", (0.35, 0.05 + 0.1 * u, -1), (0.25, 0.75, 0.1 * u))})
+
+
+def n_clap(t, T=2.8):
+    p, b, _ = bounce(t, T, 5, 0.6, ph=0.1)
+    c = abs(sin(PI * 9 * t / T))
+    a = {f"arm.{s}": ("to", (sx * (0.03 + 0.15 * c), -0.22, 1.56 + 0.03 * b), (1, 0.1, -0.1)) for s, sx in (("L", 1), ("R", -1))}
+    return dict(p, nod=-0.30, look=0.3 * sin(TAU * t / T + 2), side=0.05 * sin(TAU * t / T), **a, **{"wrist.L": (-0.1, 0.2, 1), "wrist.R": (-0.1, 0.2, 1)})
+
+
+def n_jump(t, T=2.6):
+    p, b, air = bounce(t, T, 4, jump=0.11)
+    return dict(p, nod=-0.30, look=0.15 * sin(TAU * t / T), lean=0.05 - 0.08 * air, **{"arm.L": ("dir", (0.40 + 0.2 * (1 - air), 0.2, 0.55 + 0.45 * air), (0.15, 0.1, 1)), "arm.R": ("dir", (0.45 + 0.2 * (1 - air), 0.15, 0.50 + 0.45 * air), (0.18, 0.12, 1)), "fist.L": 0.6, "fist.R": 0.8})
+
+
+def n_point(t, T=4.0):
+    """Points up, turns to a friend, talks, and points again."""
+    w = TAU * t / T
+    q = 0.5 + 0.5 * max(-1, min(1, 2.2 * sin(w)))
+    p, b, _ = bounce(t, T, 4, 0.5)
+    return dict(p, nod=-0.40 * q + 0.02, look=-0.75 * (1 - q), twist=-0.2 * (1 - q), **{"arm.L": blend(("dir", (0.25, 0.4, -0.9), (0.2, 0.9, 0.3)), ("dir", (0.25, 0.55, 0.85), (0.05, 0.5 + 0.06 * sin(6 * w), 1)), q), "fist.L": 0.5, "arm.R": ("dir", (0.2, 0.2, -1), (-0.3, 0.8, 0.1))})
+
+
+def n_hug(side, T=4.0):
+    """Two friends, an arm round each other, rocking from foot to foot; the free arms wave."""
+    sx = 1 if side == "L" else -1  # which side the friend is on
+
+    def f(t):
+        w = sin(TAU * 2 * t / T)
+        v = sin(TAU * 5 * t / T + sx)
+        o = "R" if side == "L" else "L"
+        X = -sx * 0.27 + 0.045 * w
+        ft = {s: (-sx * 0.27 + q * 0.10, 0.05, 0.035 * max(0, -q * w), 0.12 * q, 0.35 * max(0, -q * w)) for s, q in (("L", 1), ("R", -1))}
+        return dict(pos=(X, 0), feet=ft, drop=0.03, side=0.10 * w, look=sx * (0.30 + 0.35 * sin(TAU * t / T + 0.6 * sx)), nod=-0.20 + 0.12 * sin(TAU * t / T), alive=0.3,
+                    **{"arm." + side: ("to", (sx * 0.36 + 0.045 * w, 0.17, 1.17), (0.6, -0.9, 0.0)), "arm." + o: ("dir", (0.55 + 0.25 * v, 0.2, 0.75), (0.1 + 0.45 * v, 0.1, 1))})
+    return f
+
+
+BR = dict(garment="male_elegantsuit01")
+civil = lambda col, cr=(0.62, 0.60, 0.55): lambda rig, objs: neck(rig, col, cr) + tails(rig, objs, col) + buttons(rig, objs)
+redcoat = lambda rig, objs: neck(rig, (0.62, 0.42, 0.06), (0.02, 0.02, 0.02), knot=False) + tails(rig, objs, (0.36, 0.02, 0.018), 0.34) + belts(rig, objs)
+MASTER = dict(finish=civil((0.012, 0.018, 0.040)), coat=(0.012, 0.018, 0.040), legs=(0.42, 0.38, 0.30), waist=0.84, age="middle", hairc=(0.12, 0.08, 0.05))
+OWNER = dict(finish=lambda rig, objs: neck(rig, (0.085, 0.045, 0.028)) + buttons(rig, objs), coat=(0.085, 0.045, 0.028), legs=(0.09, 0.085, 0.08), waist=0.84, age="old", hairc=(0.42, 0.40, 0.37), weight=0.72)
+GENT, SOL1, SOL2 = dict(CAST["gent"], finish=civil((0.05, 0.04, 0.03))), dict(CAST["sol1"], finish=redcoat), dict(CAST["sol2"], finish=redcoat)
+ACTS = {
+    "d_lady": (CAST["lady2"], lady_child, 3.8, dict(seed=16)), "d_tug": (CAST["girl"], child_tug, 3.8, dict(seed=19)),
+    "d_run": (CAST["boy"], run(6.2, 4.6), 3.8, dict(seed=18)), "d_gent": (GENT, stroll(3.6, 4.6, look=0.25), 3.8, dict(seed=15)),
+    "d_lady1": (CAST["lady1"], stroll(3.3, 4.6, step=0.44, look=-0.3, arm={"arm.L": ("dir", (0.2, 0.3, -0.9), (-0.5, 0.8, 0.0)), "arm.R": ("dir", (0.2, 0.3, -0.9), (-0.5, 0.8, 0.0))}), 3.8, dict(seed=14)),
+    "d_crutch": (SOL2, crutch, 3.8, dict(seed=17)), "d_haul": (CAST["sea2"], haul(0.80), 3.8, dict(seed=21)),
+    "d_sail": (CAST["sea1"], stroll(3.2, 4.4), 3.8, dict(seed=20)), "d_talk": (SOL1, talker(0), 4.0, dict(seed=13, loop=True)), "d_talk2": (CAST["sea3"], talker(1, -1), 4.0, dict(seed=22, loop=True)),
+    "o_master": (MASTER, master, 4.2, dict(seed=31)), "o_owner": (OWNER, owner, 4.2, dict(seed=33)),
+    "s_stagger": (CASTAWAYS["cas1"], stagger, 4.4, dict(seed=11)), "s_helper": (CASTAWAYS["cas2"], helper, 4.4, dict(seed=12)), "s_sea": (CASTAWAYS["cas3"], to_sea, 4.4, dict(seed=13)),
+    "s_sitter": (CASTAWAYS["cas4"], sitter, 4.4, dict(seed=14)), "s_huddle": (CASTAWAYS["cas5"], huddle, 4.4, dict(seed=15)), "s_wipe": (CASTAWAYS["cas6"], straighten, 4.4, dict(seed=16)),
+    "h_haul": (CAST["sea3"], haul(0.85, -0.5), 5.6, dict(seed=22)), "h_haul2": (CAST["sea1"], haul(0.85, -0.3, ph=0.35, turn_at=glance), 5.6, dict(seed=20)), "h_shade": (GENT, shade, 5.6, dict(seed=15)),
+    "w_watch": (dict(coat=(0.0085, 0.0115, 0.026), legs=(0.60, 0.58, 0.52), waist=0.84, hatk="cocked", hatc=(0.008, 0.008, 0.010), hairc=(0.10, 0.06, 0.035), height=0.55, weight=0.42), watch, 5.0, dict(seed=23)),
+    "y_point": (CAST["m07f"], c07_point, 7.2, dict(seed=30)), "y_hat": (CAST["m07b"], hatter("R", 1.0), 7.2, dict(seed=26)), "y_hat2": (CAST["m07d"], hatter("L", 1.6), 7.2, dict(seed=28)), "y_hat3": (CAST["m07e"], hatter("R", 0.4, 1.4), 7.2, dict(seed=32)),
+    "y_turn": (CAST["f07a"], c07_turn, 7.2, dict(seed=29)), "y_clap": (CAST["f07c"], c07_clap, 7.2, dict(seed=34)), "y_clap2": (CAST["f07b"], c07_clap, 7.2, dict(seed=30)), "y_point2": (CAST["m07a"], c07_point, 7.2, dict(seed=25)), "y_hat4": (CAST["m07c"], hatter("R", 0.8, 1.2), 7.2, dict(seed=27)),
+    "n_wave": (CAST["now1"], n_wave, 3.2, dict(seed=35, loop=True)), "n_jump": (CAST["now1"], n_jump, 2.6, dict(seed=35, loop=True)), "n_pump": (CAST["now2"], n_pump, 2.8, dict(seed=36, loop=True)), "n_clap": (CAST["now3"], n_clap, 2.8, dict(seed=37, loop=True)),
+    "n_wave3": (CAST["now3"], n_wave, 3.2, dict(seed=37, loop=True)), "n_point": (CAST["now4"], n_point, 4.0, dict(seed=38, loop=True)), "n_hugL": (CAST["now2"], n_hug("L"), 4.0, dict(seed=36, loop=True)), "n_hugR": (CAST["now3"], n_hug("R"), 4.0, dict(seed=37, loop=True)),
+}

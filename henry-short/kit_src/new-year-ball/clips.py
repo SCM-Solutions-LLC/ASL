@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from scenes import *  # noqa: E402,F403
 import kit  # noqa: E402
+import acting  # noqa: E402
 import people  # noqa: E402
 import ship  # noqa: E402
 
@@ -442,6 +443,12 @@ def captain():
     """A post-captain seen from behind: broadcloth coat with long tails, worked-gold epaulettes and flat cuff lace. Faces +y."""
     navy = (0.0085, 0.0115, 0.026)
     rig, parts, objs = people.brit((0, 0, 0), PI, coat=navy, legs=(0.60, 0.58, 0.52), waist=0.84, hatk="cocked", hatc=(0.008, 0.008, 0.010), hair="short02", hairc=(0.10, 0.06, 0.035), pose_name="look_out", age="middle", seed=23, look=0.22, height=0.55, weight=0.42)
+    captain_trim(rig, objs)
+    return rig
+
+
+def captain_trim(rig, objs, navy=(0.0085, 0.0115, 0.026)):
+    """Broadcloth, lace, epaulettes, tails and collar for a figure in the pose it stands in."""
     cloth_m = wool("broadcloth", navy)
     coat = objs["male_elegantsuit01"]
     coat.data.materials[0] = cloth_m
@@ -1187,6 +1194,161 @@ def c20():
     falling("confetti", 2600, ((-14, 14), (cy + 4, 8), (G, 12)), (0.3, 0.1, -1.0), 0.045, cm, wobble=1.0, keep=lambda p: (p[:, 0] ** 2 + p[:, 1] ** 2 > 6.2).astype(float))
     camera((0, 0, 0), (0, 1, 0), 64)
     dolly((0.5, cy, G + 1.0), (0, 0, -4.4), (0.1, cy + 0.8, G + 1.1), (0, 0, -5.6), D)
+    return D
+
+
+def on_chart(clock):
+    """The chronometer in its box, big on the chart, and the same shot without it: dissolve.py joins the two."""
+    D = 4.2
+    scene_c(clock)
+    cabin_alive()
+    if clock:
+        tick(0.24)
+    cam = scene.camera
+    area("boxlight", (-0.45, -0.55, 1.75), (0.1, 0, 0.88), 0.35, 8.5, (1.0, 0.74, 0.46))
+    dolly((0.18, -0.54, 1.41), (0.088, -0.065, 0.90), (0.145, -0.45, 1.33), (0.09, -0.065, 0.89), D, shake=0.0015)
+    ANIM.append(lambda t: setattr(cam.data.dof, "focus_distance", (cam.location - Vector((0.10, -0.11, 0.90))).length))
+    return D
+
+
+def c05a_on():
+    return on_chart(True)
+
+
+def c05a_off():
+    return on_chart(False)
+
+
+def office():
+    """A shipowner's counting room about 1814: plain panelling, a desk, ledgers, a lamp, a window on the dusk. No writing anywhere."""
+    wall = scanned("panel", "dark_paneled_wood", 1.7, tint=(0.80, 0.66, 0.48), rough=0.55)
+    pl = plain("plaster", (0.30, 0.25, 0.17), 0.9)
+    fl = scanned("offloor", "wood_floor_deck", 2.0, tint=(0.55, 0.42, 0.28))
+    oak = scanned("oak", "wood_table_worn", 1.1, tint=(0.55, 0.34, 0.20), rough=0.45)
+    top = scanned("tabletop", "wood_table_worn", 0.9, tint=(0.70, 0.42, 0.25), rough=0.36)
+    box("floor", (0, 0, -0.05), (8, 8, 0.1), fl)
+    box("wainscot", (0, 2.3, 0.55), (8, 0.08, 1.1), wall)
+    box("rail", (0, 2.25, 1.12), (8, 0.07, 0.06), oak, bevel=0.01)
+    box("plaster", (0, 2.32, 2.0), (8, 0.06, 1.8), pl)
+    box("sidewall", (2.9, 0, 1.4), (0.08, 8, 2.9), pl)
+    box("ceil", (0, 0, 2.85), (8, 8, 0.08), pl)
+    z = 0.78
+    box("desk", (0, 0, z - 0.02), (1.70, 0.78, 0.04), top, bevel=0.008)
+    for x in (-0.62, 0.62):
+        box("pedestal", (x, 0.02, (z - 0.04) / 2), (0.40, 0.66, z - 0.04), oak, bevel=0.01)
+        for k in range(3):
+            box("drawer", (x, 0.355, 0.17 + 0.23 * k), (0.34, 0.02, 0.19), oak, bevel=0.006)
+    # shelf of plain ledgers behind the owner
+    R = random.Random(4)
+    for q in (1.42, 1.86):
+        box("shelf", (0.62, 2.12, q), (1.9, 0.30, 0.03), oak, bevel=0.004)
+        x = -0.28
+        while x < 1.48:
+            w, h = R.uniform(0.035, 0.075), R.uniform(0.27, 0.36)
+            c = R.choice(((0.16, 0.05, 0.03), (0.06, 0.07, 0.05), (0.13, 0.09, 0.05), (0.20, 0.15, 0.08), (0.05, 0.05, 0.07)))
+            if R.random() < 0.86:
+                box("ledger", (x + w / 2, 2.10, q + 0.015 + h / 2), (w * 0.94, 0.22, h), plain("lb%d" % (sum(c) * 100), c, 0.65), bevel=0.004)
+            x += w
+    # window, small panes, dusk outside
+    pw = plain("cream", (0.34, 0.29, 0.20), 0.5)
+    box("dusk", (-1.45, 2.275, 1.95), (1.0, 0.01, 1.30), glow("dusk", (0.10, 0.17, 0.34), 0.55))
+    for i in range(4):
+        box("bar", (-1.95 + i / 3, 2.25, 1.95), (0.045, 0.05, 1.34), pw)
+    for i in range(5):
+        box("bar", (-1.45, 2.25, 1.30 + i * 0.325), (1.04, 0.05, 0.04), pw)
+    # the owner's chair
+    for x in (-0.25, 0.25):
+        rod("post", (x, 0.98, 0), (x * 1.05, 1.06, 1.12), 0.021, oak, 12)
+        rod("leg", (x, 0.50, 0), (x, 0.50, 0.43), 0.021, oak, 12)
+    for q in (0.68, 0.86, 1.05):
+        box("slat", (0, 1.0 + 0.07 * q, q), (0.50, 0.018, 0.075), oak, bevel=0.006)
+    box("seat", (0, 0.74, 0.435), (0.54, 0.52, 0.035), oak, bevel=0.012)
+    lantern((-0.52, 0.22, z), 0.30, 12)
+    pg = plain("sheet", (0.62, 0.53, 0.38), 0.9)
+    for i, (x, y, a) in enumerate(((0.50, 0.10, 0.1), (0.53, 0.06, -0.12), (-0.38, -0.14, 0.35))):
+        box("paper", (x, y, z + 0.001 + 0.0015 * i), (0.20, 0.29, 0.0012), pg, rot=(0, 0, a))
+    box("book", (0.63, -0.16, z + 0.03), (0.26, 0.32, 0.05), plain("bk0", (0.12, 0.05, 0.03), 0.6), rot=(0, 0, 0.2), bevel=0.005)
+    pew = plain("pewter", (0.30, 0.30, 0.31), 0.35, metal=0.9)
+    cyl("inkwell", (0.36, 0.24, z + 0.022), 0.034, 0.044, pew, verts=40, r2=0.026)
+    rod("quill", (0.36, 0.24, z + 0.03), (0.42, 0.31, z + 0.24), 0.0022, plain("quill", (0.7, 0.68, 0.62), 0.8))
+    return z
+
+
+def c05b_v2():
+    """A shipmaster offers the chronometer; the owner looks, shakes the head and pushes it back. Staged from Hall's report."""
+    D = 4.2
+    import acts
+    z = office()
+    acting.play("o_master", (*acts.CAP, 0), PI)
+    acting.play("o_owner", (*acts.OWN, 0), 0)
+    e, zc, rg, _ = chrono_box((0, 0, 0), 0, lid=1.92, s=0.22)
+    bpy.context.view_layer.update()
+    dial(e, zc, rg, s=0.22, hour=10, minute=8, sec=20)
+    e.rotation_euler.z = -PI / 2 + 0.25
+    ANIM.append(lambda t: setattr(e, "location", (0, acts.BOX(t), z + 0.003)))
+    flicker(O["lamp"], O["flame"])
+    area("key", (-1.3, -0.2, 2.1), (0.05, 0.3, 1.1), 0.5, 26, (1.0, 0.72, 0.44))
+    area("rim", (1.6, 1.5, 2.3), (0, 0.2, 1.2), 0.6, 16, (1.0, 0.66, 0.38))
+    area("cool", (-1.45, 2.0, 1.95), (0, 0, 1.0), 0.9, 9, (0.45, 0.62, 1.0))
+    haze((0, 0, 1.4), (8, 8, 2.8), 0.02, (1, 0.9, 0.8))
+    camera((0, 0, 0), (0, 1, 0), 60, dof=2.7, fstop=4.5)
+    dolly((-1.80, -1.95, 2.02), (0.09, -0.08, 1.02), (-1.66, -1.80, 1.97), (0.08, -0.03, 1.04), D, shake=0.002)
+    return D
+
+
+def c04_v2():
+    """The deck again, a little closer, and everyone on it is doing something."""
+    D = 3.8
+    living_ships()
+    hdri("kloofendal_48d_partly_cloudy_puresky", 0.75, 200, tint=(1.0, 0.95, 0.88))
+    sun(28, 215, 4.4, (1, 0.83, 0.62), 0.8)
+    s = ship.make_ship("full", brace=0.42)
+    s.name = "ship"
+    dz = ship.deck_z
+
+    def put(name, x, y, yaw, off=0.0, sp=1.0):
+        return acting.play(name, (x, y, dz(y) + 0.03), yaw, off, sp, parent=s)
+    put("d_lady", 0.15, -3.75, 0.15)
+    put("d_tug", 0.15, -3.75, 0.15)
+    put("d_run", 3.6, -2.55, -1.52)
+    put("d_haul", -1.15, -3.5, 0.5)
+    c = put("d_crutch", 1.75, -3.55, -0.35)
+    put("d_gent", -2.1, -2.2, 1.50, 0.2)
+    put("d_lady1", -2.75, -1.9, 1.50)
+    put("d_sail", 3.9, -1.2, -1.35)
+    for i, (n, x, y, yaw) in enumerate((("d_talk", 3.55, -3.0, 1.1), ("d_talk2", 4.3, -2.6, -1.0), ("d_talk", -3.6, -4.2, 1.6), ("d_talk2", -4.4, -4.9, 2.4), ("d_talk2", -4.8, -8.6, -1.2), ("d_talk2", 4.6, -7.6, 1.4), ("d_talk", 0.6, 0.6, 0.3), ("d_talk", 1.5, 0.9, -0.8), ("d_talk2", -3.2, 1.2, 0.7), ("d_talk", -3.9, 3.8, 0.4), ("d_talk2", 5.0, 3.4, 1.5), ("d_talk", 1.0, 5.4, 0.2))):
+        put(n, x, y, yaw, i * 0.93, 0.9 + 0.05 * (i % 4))
+    hemp = plain("hemp", (0.30, 0.22, 0.12), 0.9)
+    R = lambda x, y, z, yw, q: Vector((x + q[0] * math.cos(yw) - q[1] * math.sin(yw), y + q[0] * math.sin(yw) + q[1] * math.cos(yw), z + q[2]))
+    p = R(-1.15, -3.5, dz(-3.5), 0.5, (0, -0.36, 0))
+    fall = lines("fall", [[p + Vector((0, 0, 0.05 + 0.25 * k)) for k in range(36)]], 0.013, hemp)
+    fall.parent = s
+    r = ring("coil", (p.x, p.y, dz(-3.5) + 0.06), 0.22, 0.026, hemp)
+    r.parent = s
+    ash = plain("ash", (0.34, 0.21, 0.10), 0.6)
+    for a, b, w in (((-0.275, -0.06, 0.0), (-0.255, -0.02, 1.24), 0.017), ((-0.255, -0.11, 1.245), (-0.255, 0.07, 1.245), 0.022), ((-0.30, -0.03, 0.80), (-0.22, -0.03, 0.80), 0.013)):
+        k = rod("crutch", a, b, w, ash, 14)
+        k.parent = c
+    wd = scanned("cask", "weathered_planks", 1.2, tint=(0.55, 0.40, 0.28))
+    for x, y, a in ((-3.7, -8.6, 0), (-4.4, -8.2, 1), (4.7, -5.6, 2)):
+        b = barrel((x, y, dz(y) + 0.5), a, wd)
+        b.rotation_euler = (0, PI / 2, a)
+        b.parent = s
+    for x, y in ((2.9, -8.4), (-5.2, -6.2), (5.3, -2.0)):
+        for k in range(5):
+            r = ring("coil", (x, y, dz(y) + 0.06 + k * 0.045), 0.34 - 0.012 * k, 0.028, hemp)
+            r.parent = s
+    for x, y, q in ((3.3, -6.6, 0.55), (-2.7, -5.9, 0.6)):
+        k = box("chest", (x, y, dz(y) + q * 0.36), (0.95, 0.5, q * 0.7), wd, rot=(0, 0, 0.3 * x), bevel=0.02)
+        k.parent = s
+    sea(190, 18, 1.5, 9, 5, foam=0.05, col=(0.008, 0.045, 0.06))
+    water_moves((0, -4.6))
+    haze((0, -300, 60), (3000, 3000, 160), 0.00022, (0.85, 0.88, 0.95))
+    c = camera((0, 0, 0), (0, 1, 0), 50, dof=3.6, fstop=4.5)
+    c.parent = s
+    rock(s, 1.5, 0.6, 0.2, 7.5)
+    z = dz(-12)
+    dolly((-1.35, -7.45, z + 1.70), (0.33, -3.0, z + 1.33), (-1.05, -6.95, z + 1.66), (0.36, -3.0, z + 1.30), D)
     return D
 
 

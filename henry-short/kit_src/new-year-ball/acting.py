@@ -1,0 +1,600 @@
+"""Real actions for the figures: planted steps, arms that reach a target, heads that turn.
+An act is a function of time returning a pose dict (see `apply`). It is sampled at RATE per second on the MakeHuman
+rig, and the whole clothed figure is saved as a mesh plus vertex positions per sample. Bake, then `play` it in a clip.
+  blender -b --factory-startup --python acting.py -- --bake NAME [NAME ...] [--sheet OUT.png]"""
+import json
+import math
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bpy
+import numpy as np
+import people
+from kit import ANIM, ASSETS, PI, TAU, bone_world, curl, cyl, grid, inst, join, link, plain, scene, turn, wob
+from mathutils import Matrix, Vector
+from mathutils.kdtree import KDTree
+
+RATE = 15
+DIR = ASSETS / "nyb_acts"
+V = Vector
+
+
+# ---------------------------------------------------------------- timing
+def K(t, *ks):
+    """Eased value through keys (time, value or tuple); holds before the first and after the last."""
+    if t <= ks[0][0]:
+        return ks[0][1]
+    for (a, p), (b, q) in zip(ks, ks[1:]):
+        if t < b:
+            u = (t - a) / (b - a)
+            u = u * u * u * (u * (6 * u - 15) + 10)
+            return tuple(x + (y - x) * u for x, y in zip(p, q)) if isinstance(p, tuple) else p + (q - p) * u
+    return ks[-1][1]
+
+
+def mix(a, b, u):
+    return tuple(x + (y - x) * u for x, y in zip(a, b)) if isinstance(a, tuple) else a + (b - a) * u
+
+
+def walk(t, p0, p1, t0, t1, step=0.62, width=0.085, soft=0.18, lift=0.07, first="L"):
+    """Steps along a line in figure space (x to its left, y backwards: figures face -y). Feet stay where they land."""
+    p0, p1 = V((*p0, 0)), V((*p1, 0))
+    D = (p1 - p0).length
+    d = (p1 - p0) / D
+    n = max(1, round(D / step))
+    L = D / n
+    u = (t - t0) / (t1 - t0)
+    if u <= 0:
+        s = 0.0
+    elif u >= 1:
+        s = D
+    else:  # even pace with a soft start and stop
+        k = 1 / (1 - soft)
+        s = D * (k * u * u / (2 * soft) if u < soft else k * (u - soft / 2) if u < 1 - soft else 1 - k * (1 - u) ** 2 / (2 * soft))
+    yaw = math.atan2(d.x, -d.y)  # facing along the path
+    left = V((math.cos(yaw), math.sin(yaw), 0))
+    at = {"L": 0.0, "R": 0.0}
+    up, pitch = {"L": 0.0, "R": 0.0}, {"L": 0.0, "R": 0.0}
+    order = ("L", "R") if first == "L" else ("R", "L")
+    for k in range(n):
+        f = order[k % 2]
+        land = min((k + 1.5) * L, D)
+        q = (s - k * L) / L
+        if q >= 1:
+            at[f] = land
+        elif q > 0:
+            w = min(1.0, q / 0.86)  # a moment with both feet down
+            e = w * w * (3 - 2 * w)
+            up[f] = lift * math.sin(PI * w) ** 1.2
+            pitch[f] = 0.55 * math.sin(PI * min(1, w * 1.5)) * (w < 0.67) - 0.22 * math.sin(PI * max(0, (w - 0.6) / 0.4))
+            at[f] += (land - at[f]) * e
+    feet = {f: (*(p0 + d * at[f] + left * width * (1 if f == "L" else -1))[:2], up[f], yaw, pitch[f]) for f in "LR"}
+    pace = 0 if u <= 0 or u >= 1 else min(1.0, 6 * u, 6 * (1 - u))
+    ph = PI * s / L * (1 if first == "L" else -1)
+    c = p0 + d * s + left * 0.018 * -math.cos(ph) * pace
+    sw = math.cos(ph) * pace
+    return dict(pos=(c.x, c.y), yaw=yaw, drop=0.018 + 0.022 * pace * abs(math.cos(ph)), feet=feet, twist=0.10 * sw, lean=0.05 * pace,
+                swing=sw, pace=pace)
+
+
+def swing(p, amp=1.0):
+    """Arms for a walk: opposite to the legs, elbows a little bent."""
+    s = p.get("swing", 0) * amp
+    p.setdefault("arm.L", ("dir", (0.15, -0.05 + 0.42 * s, -1), (0.03, 0.20 + 0.40 * max(0, s) + 0.12 * s, -1)))
+    p.setdefault("arm.R", ("dir", (0.15, -0.05 - 0.42 * s, -1), (0.03, 0.20 + 0.40 * max(0, -s) - 0.12 * s, -1)))
+    return p
+
+
+# ---------------------------------------------------------------- posing
+class Fig:
+    def __init__(self, spec, seed=1):
+        spec = dict(spec, pose_name="stand")
+        for k in ("look", "tilt"):
+            spec.pop(k, None)
+        self.child = spec.get("child", False)
+        self.slops = (spec["coat"], spec["legs"]) if spec.pop("slops", False) else None
+        self.finish = spec.pop("finish", None)
+        self.seed = seed
+        self.skirt = bool(spec.get("skirt"))
+        self.rig, parts, self.objs = people.brit(seed=seed, **spec)
+        if self.finish:
+            parts = parts + self.finish(self.rig, self.objs)
+        pb = self.pb = self.rig.pose.bones
+        self.body = [o for o in parts if o.parent == self.rig or o in self.objs.values() or o == parts[0]]
+        self.extra = [o for o in parts if o not in self.body]
+        bpy.context.view_layer.update()
+        self.b0 = {b.name: b.matrix.copy() for b in pb}  # the pose the hats and skirts were made in
+        dg = bpy.context.evaluated_depsgraph_get()
+        self.fix = []
+        for o in self.extra:
+            me = o.evaluated_get(dg).to_mesh()
+            co = np.empty(len(me.vertices) * 3, np.float32)
+            me.vertices.foreach_get("co", co)
+            M = np.array(o.matrix_world, np.float64)
+            self.fix.append((o, co.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3], self.bone_for(o)))
+        self.cloth = {}
+        if any(b.startswith("cloth") for _, _, b in self.fix):
+            self.coat = next(i for i, o in enumerate(self.body) if "suit" in o.name)
+            C = self.vert(self.body[self.coat], dg)
+            kd = KDTree(len(C))
+            for i, v in enumerate(C):
+                kd.insert(v, i)
+            kd.balance()
+            for o, c, b in self.fix:
+                if b.startswith("cloth"):
+                    ix = np.array([[i for _, i, _ in kd.find_n(v, 5)] for v in c])
+                    self.cloth[o.name] = (ix, c - C[ix].mean(1))
+        # rest data for the feet
+        for b in pb:
+            b.matrix_basis = Matrix()
+        bpy.context.view_layer.update()
+        self.foot0 = {s: (pb["foot." + s].matrix.copy(), pb["foot." + s].head.copy(), pb["foot." + s].tail.copy()) for s in "LR"}
+        self.hands = {}
+        for s in "LR":
+            for name, a in (("loose", (0.16, 0.22, 0.26, 0.30)), ("fist", (1.05, 1.1, 1.1, 1.1))):
+                for b in pb:
+                    b.matrix_basis = Matrix()
+                bpy.context.view_layer.update()
+                curl(self.rig, s, a)
+                self.hands[s, name] = {b.name: b.matrix_basis.to_quaternion() for b in pb if b.name.startswith("finger") and b.name.endswith(s)}
+        self.arm = [m for o in self.body for m in o.modifiers]
+        self.show = [m.show_viewport for m in self.arm]
+        self.loose = []
+        if self.slops:
+            for b in pb:
+                b.matrix_basis = Matrix()
+            self.loose = self._loose()
+            by = {}
+            for o in self.loose:
+                for sl in o.material_slots:
+                    by[sl.material.name.split(".")[0]] = sl.material
+            people.wet_cloth = lambda n, c: by[n]  # one set of materials, not one per sample
+
+    def _loose(self):
+        return people.loose(self.rig, *self.slops, self.seed)
+
+    def bone_for(self, o):
+        n = o.name.split(".")[0]
+        if n == "gown":
+            return "gown"
+        if o.get("bone"):
+            return o["bone"]
+        return "head"
+
+    @staticmethod
+    def vert(o, dg):
+        me = o.evaluated_get(dg).to_mesh()
+        co = np.empty(len(me.vertices) * 3, np.float32)
+        me.vertices.foreach_get("co", co)
+        M = np.array(o.matrix_world, np.float64)
+        return co.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
+
+    # -- small bone tools in armature space
+    def up(self):
+        bpy.context.view_layer.update()
+
+    def aim(self, bone, end, d):
+        a = self.pb[bone]
+        q = (self.pb[end].head - a.head).rotation_difference(d)
+        a.matrix = Matrix.Translation(a.head) @ q.to_matrix().to_4x4() @ a.matrix.to_3x3().to_4x4()
+        self.up()
+
+    def reach(self, hi, lo, end, target, pole):
+        a = self.pb[hi].head.copy()
+        l1, l2 = (self.pb[lo].head - a).length, (self.pb[end].head - self.pb[lo].head).length
+        d = target - a
+        r = max(abs(l1 - l2) + 0.02, min(d.length, (l1 + l2) * 0.9985))
+        d.normalize()
+        x = (l1 * l1 - l2 * l2 + r * r) / (2 * r)
+        h = math.sqrt(max(0, l1 * l1 - x * x))
+        p = pole - d * pole.dot(d)
+        p.normalize()
+        joint = a + d * x + p * h
+        self.aim(hi, lo, joint - a)
+        self.aim(lo, end, a + d * r - self.pb[lo].head)
+
+    def apply(self, p, t):
+        """pos, yaw, drop, feet, hip (tilt), lean, side, twist, look, nod, roll, arm.L/R, fist.L/R, palm.L/R"""
+        pb, rig, s0 = self.pb, self.rig, self.seed * 31
+        self.p = p
+        for m in self.arm:
+            m.show_viewport = False
+        for b in pb:
+            b.matrix_basis = Matrix()
+        g = lambda k, d=0.0: p.get(k, d)
+        x, y = g("pos", (0, 0))
+        calm = 1 - 0.7 * g("pace")
+        x += 0.014 * wob(t, s0, 0.35) * calm * g("alive", 1)
+        yaw = g("yaw")
+        rig.location = (x, y, -g("drop", 0.012) + g("rise"))
+        rig.rotation_euler = (0, 0, yaw)
+        self.up()
+        Mi = rig.matrix_world.inverted()
+        br = 0.012 * math.sin(t * 1.9 + s0)
+        if g("sit"):  # whole pelvis tipped back or forward
+            turn(rig, "root", (1, 0, 0), g("sit"))
+        ln = g("lean") + 0.012 * wob(t, s0 + 1, 0.4)
+        for b, w in (("spine05", 0.30), ("spine04", 0.2), ("spine03", 0.25), ("spine02", 0.25)):
+            M = Matrix.Rotation(ln * w + (br if b == "spine02" else 0), 3, "X") @ Matrix.Rotation(g("side") * w, 3, "Y") @ Matrix.Rotation(g("twist") * w, 3, "Z")
+            q = M.to_quaternion()
+            if abs(q.angle) > 1e-6:
+                turn(rig, b, q.axis, q.angle)
+        look, nod, roll = g("look") + 0.05 * wob(t, s0 + 2, 0.5) * g("alive", 1), g("nod") + 0.03 * wob(t, s0 + 3, 0.45), g("roll") + 0.02 * wob(t, s0 + 4, 0.4)
+        for b, w in (("neck01", 0.3), ("neck02", 0.2), ("head", 0.5)):
+            if b not in pb:
+                continue
+            q = (Matrix.Rotation(look * w, 3, "Z") @ Matrix.Rotation(nod * w, 3, "X") @ Matrix.Rotation(roll * w, 3, "Y")).to_quaternion()
+            turn(rig, b, q.axis, q.angle)
+        if self.child:
+            pb["head"].scale = (1.22,) * 3
+        feet = g("feet", None) or {}
+        for s, sx in (("L", 1), ("R", -1)):
+            R0, A0, B0 = self.foot0[s]
+            if feet.get(s) == "free":
+                th, sh = p["leg." + s]
+                self.aim("upperleg01." + s, "lowerleg01." + s, V((th[0] * sx, -th[1], th[2])))
+                self.aim("lowerleg01." + s, "foot." + s, V((sh[0] * sx, -sh[1], sh[2])))
+                continue
+            f = feet.get(s) or (A0.x + 0.012 * sx, A0.y, 0, 0.13 * sx, 0)
+            fx, fy, fz, fyaw, pit = f
+            Ry, Rx = Matrix.Rotation(fyaw, 3, "Z"), Matrix.Rotation(pit, 3, "X")
+            piv = V((A0.x, B0.y, 0)) if pit > 0 else V((A0.x, A0.y + 0.05, 0))  # heel lifts about the toes, toes lift about the heel
+            a = Rx @ (A0 - piv) + piv - V((A0.x, A0.y, 0))
+            w = V((fx, fy, fz)) + Ry @ a
+            tgt = Mi @ w
+            kp = p.get("knee." + s) or (0.10 + g("knees"), 1, 0)  # which way the knee points: (out, forward, up)
+            fw = (Mi.to_3x3() @ (Ry @ V((kp[0] * sx, -kp[1], kp[2])))).normalized()
+            self.reach("upperleg01." + s, "lowerleg01." + s, "foot." + s, tgt, fw)
+            R = Mi.to_3x3() @ Ry @ Rx @ R0.to_3x3()
+            pb["foot." + s].matrix = Matrix.Translation(pb["foot." + s].head) @ R.to_4x4()
+            self.up()
+            if pit > 0.05 and "toe1-1." + s in pb:  # toes stay on the ground while the heel lifts
+                for i in range(1, 6):
+                    if f"toe{i}-1.{s}" in pb:
+                        turn(rig, f"toe{i}-1.{s}", Mi.to_3x3() @ Ry @ V((1, 0, 0)), -pit * 0.8)
+        for s, sx in (("L", 1), ("R", -1)):
+            a = p.get("arm." + s, ("dir", (0.15, 0.02 + 0.03 * wob(t, s0 + 5 + sx, 0.4), -1), (0.05, 0.22 + 0.05 * wob(t, s0 + 8 + sx, 0.4), -1)))
+            if a[0] == "blend":  # ("blend", a, b, u): both given as directions
+                a = ("dir", mix(tuple(V(a[1][1]).normalized()), tuple(V(a[2][1]).normalized()), a[3]), mix(tuple(V(a[1][2]).normalized()), tuple(V(a[2][2]).normalized()), a[3]))
+            raise_ = 0
+            if a[0] == "dir":
+                raise_ = max(0, V(a[1]).normalized().z)
+            if raise_ or p.get("shrug." + s):
+                for b in ("clavicle." + s, "shoulder01." + s):
+                    if b in pb:
+                        turn(rig, b, (0, -1, 0), sx * (0.18 * raise_ + p.get("shrug." + s, 0)))
+            if a[0] == "dir":
+                self.aim("upperarm01." + s, "lowerarm01." + s, V((a[1][0] * sx, -a[1][1], a[1][2])))
+                self.aim("lowerarm01." + s, "wrist." + s, V((a[2][0] * sx, -a[2][1], a[2][2])))
+            else:  # ("to", point in figure space, elbow direction (out, forward, up) of the body)
+                pole = a[2] if len(a) > 2 else (0.5, -0.5, -0.8)
+                self.reach("upperarm01." + s, "lowerarm01." + s, "wrist." + s, Mi @ V(a[1]), V((pole[0] * sx, -pole[1], pole[2])))
+            pr = p.get("palm." + s, 0.0)  # roll of the hand about the forearm
+            if pr:
+                ax = (pb["wrist." + s].head - pb["lowerarm01." + s].head).normalized()
+                turn(rig, "lowerarm02." + s, ax, pr * sx * 0.5)
+                turn(rig, "wrist." + s, ax, pr * sx * 0.5)
+            wb = p.get("wrist." + s)
+            if wb:  # point the hand itself (out, forward, up)
+                self.aim("wrist." + s, "finger3-1." + s, V((wb[0] * sx, -wb[1], wb[2])))
+            u = p.get("fist." + s, 0.0)
+            for n, q in self.hands[s, "loose"].items():
+                pb[n].matrix_basis = q.slerp(self.hands[s, "fist"][n], u).to_matrix().to_4x4()
+        for m, v in zip(self.arm, self.show):
+            m.show_viewport = v
+        self.up()
+
+    @staticmethod
+    def flap(q, c, t):
+        """Coat tails swing a little, most at the hem."""
+        h = np.clip((c[:, 2].max() - c[:, 2]) / 0.4, 0, 1) ** 1.5
+        q[:, 1] += h * 0.014 * math.sin(t * 3.1)
+        q[:, 0] += h * 0.012 * math.sin(t * 2.3 + 1)
+        return q
+
+    @staticmethod
+    def clear(g, legs, hip, nu=91, gap=0.022, bins=48):
+        """Push the skirt out where a knee or shoe would come through."""
+        R = g.reshape(nu, -1, 3).transpose(1, 0, 2).copy()  # kit.grid stores columns; work on rings
+        for r in R:
+            c, z = r.mean(0), r[:, 2].mean()
+            if z > hip:
+                continue
+            L = legs[np.abs(legs[:, 2] - z) < 0.07][:, :2] - c[:2]
+            if not len(L):
+                continue
+            rad = np.hypot(*L.T)
+            L, rad = L[rad < 0.62], rad[rad < 0.62]
+            if not len(L):
+                continue
+            k = ((np.arctan2(L[:, 1], L[:, 0]) / TAU % 1) * bins).astype(int) % bins
+            m = np.zeros(bins)
+            np.maximum.at(m, k, rad + gap)
+            m = np.maximum.reduce([np.roll(m, i) for i in (-2, -1, 0, 1, 2)])
+            m = sum(np.roll(m, i) * w for i, w in ((-2, 0.1), (-1, 0.22), (0, 0.36), (1, 0.22), (2, 0.1)))
+            d = r[:, :2] - c[:2]
+            q = np.hypot(*d.T)
+            want = np.interp((np.arctan2(d[:, 1], d[:, 0]) / TAU % 1) * bins, np.arange(-1, bins + 1) + 0.5, np.concatenate((m[-1:], m, m[:1])))
+            r[:, :2] = c[:2] + d * np.maximum(1, want / np.maximum(q, 1e-3))[:, None]
+        return R.transpose(1, 0, 2).reshape(-1, 3)
+
+    def coords(self, t):
+        dg = bpy.context.evaluated_depsgraph_get()
+        out = []
+        for o in self.body:
+            out.append(self.vert(o, dg))
+        legs = np.concatenate(out)
+        W = lambda b, e="head": np.array(self.rig.matrix_world @ getattr(self.pb[b], e))
+        for s in "LR":  # hands and sleeves do not push the skirt
+            a, d = W("lowerarm01." + s), W("finger3-3." + s, "tail") - W("lowerarm01." + s)
+            u = np.clip((legs - a) @ d / (d @ d), 0, 1)[:, None]
+            legs = legs[np.linalg.norm(legs - a - u * d, axis=1) > 0.11]
+        hipz = W("upperleg01.L")[2] - 0.10
+        RM = self.rig.matrix_world
+        delta = lambda b: np.array(RM @ self.pb[b].matrix @ self.b0[b].inverted(), np.float64)
+        ap = lambda M, c: c @ M[:3, :3].T + M[:3, 3]
+        for o, c, b in self.fix:
+            if b == "gown":  # bodice end follows the ribs, the middle the hips, the hem the feet, a moment late
+                zt, zh = c[:, 2].max(), self.b0["upperleg01.L"].translation.z
+                up, hip = ap(delta("spine03"), c), ap(delta("root"), c)
+                hip[:, 2] = c[:, 2] * (RM.translation.z + zh) / zh
+                fc = sum(((RM @ self.pb["foot." + s].head) for s in "LR"), V()) / 2 - sum((self.b0["foot." + s].translation for s in "LR"), V()) / 2
+                a = self.rig.rotation_euler.z
+                R = np.array(((math.cos(a), math.sin(a), 0), (-math.sin(a), math.cos(a), 0), (0, 0, 1)))
+                low = c @ R + np.array((fc.x, fc.y, 0))
+                self.lag = getattr(self, "lag", low.mean(0)) * 0.72 + low.mean(0) * 0.28
+                w = np.clip((c[:, 2] - zh * 0.98) / (zt - zh * 0.98), 0, 1)[:, None]
+                w = w * w * (3 - 2 * w)
+                h = np.clip(1 - c[:, 2] / (zh * 0.98), 0, 1)[:, None] ** 1.3
+                b_ = hip * (1 - h) + (low + (self.lag - low.mean(0)) * np.array((0.8, 0.8, 0))) * h
+                fl = c[:, 0] * 0 + 1
+                ang = np.arctan2(c[:, 1], c[:, 0])
+                sway = 0.012 * np.sin(3 * ang + t * 2.6)[:, None] * h
+                r = c.copy()
+                r[:, 2] = 0
+                b_ += r * sway / 0.3 * fl[:, None]
+                out.append(self.clear(up * w + b_ * (1 - w), legs, hipz))
+            elif b.startswith("cloth"):
+                ix, off = self.cloth[o.name]
+                q = out[self.coat][ix].mean(1) + off @ delta(b.split(":")[1])[:3, :3].T
+                out.append(self.flap(q, c, t) if o.name.startswith("tails") else q)
+            else:
+                q = ap(delta(b), c)
+                if b == "head" and self.p.get("hat"):
+                    q = q + np.array(self.p["hat"])
+                out.append(q)
+        if self.slops:
+            for o in self._loose():
+                me = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
+                co = np.empty(len(me.vertices) * 3, np.float32)
+                me.vertices.foreach_get("co", co)
+                out.append(co.reshape(-1, 3).astype(np.float64))
+                bpy.data.objects.remove(o)
+        return np.concatenate(out).astype(np.float32)
+
+
+# ---------------------------------------------------------------- trimmings of the 1810s
+def on_chest(rig, objs, pts, back=False):
+    """Points (x, z) thrown onto the front of the coat, or its back."""
+    coat = next(o for k, o in objs.items() if "suit" in k)
+    ev = coat.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    Mi = coat.matrix_world.inverted()
+    out = []
+    for x, z in pts:
+        s = 1 if back else -1
+        ok, p, n, _ = ev.ray_cast(Mi @ V((x, 0.6 * s, z)), (Mi.to_3x3() @ V((0, -s, 0))).normalized())
+        out.append(coat.matrix_world @ p + V((0, 0.006 * s, 0)) if ok else V((x, 0.12 * s, z)))
+    return out
+
+
+def neck(rig, collar, cravat=(0.62, 0.60, 0.55), knot=True):
+    """A white neckcloth wound high, under a standing coat collar."""
+    B = lambda n, tail=False: bone_world(rig, n, tail)
+    a, top = B("neck01"), B("head")
+    ax = (top - a).normalized()
+    linen, cl = plain("neckcloth", cravat, 0.9, sheen=0.2), plain("collarc", collar, 0.85, sheen=0.2)
+    out = [grid("cravat", 40, 6, lambda u, v: tuple(a + ax * (-0.035 + 0.090 * v) + V((math.sin(u * TAU) * (0.074 - 0.006 * v), -math.cos(u * TAU) * (0.074 - 0.004 * v) + 0.004, 0)) * (1 + 0.03 * math.sin(v * 17 + math.sin(u * TAU) * 2))), [linen])]
+    if knot:
+        out.append(grid("frill", 14, 12, lambda u, v: tuple(a + V(((u - 0.5) * (0.035 + 0.055 * v), -0.074 - 0.035 * v - 0.010 * math.sin(u * 19) * v - 0.014 * math.sin(u * PI), -0.012 - 0.135 * v))), [linen]))
+    c = grid("collar", 44, 5, lambda u, v: tuple(a + ax * (-0.045 + v * 0.072) + V((math.sin((u - 0.5) * 4.9) * (0.086 + 0.004 * v), math.cos((u - 0.5) * 4.9) * (0.084 + 0.004 * v) + 0.008, 0))), [cl])
+    c.modifiers.new("t", "SOLIDIFY").thickness = 0.005
+    for o in out + [c]:
+        o["bone"] = "neck01"
+    out[-1]["bone"] = "cloth:spine01" if knot else "neck01"
+    return out + [c]
+
+
+def tails(rig, objs, col, length=0.50):
+    """Coat tails hung on the back of the coat; they follow the cloth they hang from."""
+    hip, m, out = bone_world(rig, "spine05", False), plain("tailcloth", col, 0.85, sheen=0.2), []
+    coat = next(o for k, o in objs.items() if "suit" in k)
+    ev, Mi = coat.evaluated_get(bpy.context.evaluated_depsgraph_get()), coat.matrix_world.inverted()
+    z0 = hip.z + 0.10
+
+    def reach(a):
+        d = V((math.sin(a), math.cos(a), 0))
+        ok, p, _, _ = ev.ray_cast(Mi @ (V((hip.x, hip.y, z0)) + d * 0.6), (Mi.to_3x3() @ -d).normalized())
+        return ((coat.matrix_world @ p) - V((hip.x, hip.y, z0))).length if ok else 0.13
+    for s in (-1, 1):  # figures face -y, so the tails hang on the +y side
+        rad = [reach((0.02 + i / 30 * 1.45) * s) for i in range(31)]
+
+        def f(u, v, s=s, rad=rad):
+            a = (0.02 + u * 1.45) * s
+            q = rad[round(u * 30)] + 0.007 + 0.045 * v ** 0.8 + (0.004 + 0.014 * v) * math.sin(u * 13 + s) * min(1, v * 3)
+            return (hip.x + math.sin(a) * q, hip.y + math.cos(a) * q, z0 - v * (length - 0.10 - 0.05 * u))
+        o = grid("tails", 30, 16, f, [m])
+        o.modifiers.new("t", "SOLIDIFY").thickness = 0.004
+        o["bone"] = "cloth:root"
+        out.append(o)
+    return out
+
+
+def buttons(rig, objs, col=(0.75, 0.50, 0.16), xs=(0.055,), z0=0.98, z1=1.22, n=5, r=0.011):
+    m, out = plain("buttonm", col, 0.3, metal=0.9), []
+    for x in xs:
+        for s in (-1, 1):
+            for p in on_chest(rig, objs, [(s * x * (1 + 0.5 * i / n), z0 + (z1 - z0) * i / (n - 1)) for i in range(n)]):
+                b = cyl("button", p, r, 0.006, m, rot=(PI / 2, 0, 0), verts=14)
+                b["bone"] = "cloth:spine02"
+                out.append(b)
+    return out
+
+
+def belts(rig, objs):
+    """White crossbelts and a brass plate over a red coat."""
+    m, out = plain("pipeclay", (0.68, 0.67, 0.62), 0.7), []
+    for s in (-1, 1):
+        A = [(s * (0.115 - 0.21 * i / 20), 1.315 - 0.36 * i / 20) for i in range(21)]
+        for back in (False, True):
+            L, R = on_chest(rig, objs, [(x - 0.021, z - 0.012 * s) for x, z in A], back), on_chest(rig, objs, [(x + 0.021, z + 0.012 * s) for x, z in A], back)
+            g = grid("belt", 1, 20, lambda u, v: tuple(L[round(v * 20)].lerp(R[round(v * 20)], u)), [m])
+            g.modifiers.new("t", "SOLIDIFY").thickness = 0.004
+            g["bone"] = "cloth:spine02"
+            out.append(g)
+    p = on_chest(rig, objs, [(0.0, 1.13)])[0]
+    b = cyl("plate", p + V((0, -0.004, 0)), 0.024, 0.006, plain("buttonm", (0.75, 0.50, 0.16), 0.3, metal=0.9), rot=(PI / 2, 0, 0))
+    b["bone"] = "cloth:spine02"
+    return out + [b]
+
+
+def bake(name, spec, act, dur, seed=1, loop=False):
+    before = set(bpy.data.objects)
+    F = Fig(spec, seed)
+    F.apply(act(0.0), 0.0)
+    o = join(F.body + F.extra + F.loose, "A_" + name, keep=True)
+    n = round(dur * RATE) + (9 if loop else 1)
+    S, tr = [], {"L": [], "R": [], "eye": []}
+    for x in F.loose:
+        bpy.data.objects.remove(x)
+    F.loose = []
+    for i in range(n):
+        F.apply(act(i / RATE), i / RATE)
+        S.append(F.coords(i / RATE))
+        for s in "LR":
+            m = F.rig.matrix_world @ F.pb["wrist." + s].matrix
+            k = F.rig.matrix_world @ F.pb["finger3-1." + s].head
+            tr[s].append([list(r) for r in m] + [list(k)])
+    S = np.stack(S)
+    if loop:  # the breathing is not periodic: the last 0.6 s runs into the start
+        n -= 9
+        w = np.linspace(0, 1, 10)[:9, None, None].astype(np.float32)
+        S[:9] = S[n:] * (1 - w) + S[:9] * w
+        S = S[:n]
+        tr = {k: v[:n] for k, v in tr.items()}
+    assert S.shape[1] == len(o.data.vertices), (S.shape, len(o.data.vertices))
+    DIR.mkdir(exist_ok=True)
+    np.save(DIR / f"{name}.npy", S)
+    (DIR / f"{name}.json").write_text(json.dumps(dict(rate=RATE, loop=loop, tracks=tr)))
+    for m in o.data.materials:
+        m.use_fake_user = True
+    if any(i.packed_file is None and i.source == "FILE" for i in bpy.data.images):
+        bpy.ops.file.pack_all()
+    bpy.data.libraries.write(str(DIR / f"{name}.blend"), {o}, fake_user=True)
+    for x in set(bpy.data.objects) - before - {o}:
+        bpy.data.objects.remove(x)
+    step = np.abs(np.diff(S, axis=0)).max()
+    print("BAKED", name, S.shape, "largest step between samples %.3f m" % step, flush=True)
+    return o, S
+
+
+# ---------------------------------------------------------------- playing
+_S = {}
+
+
+def sample(S, f, loop):
+    """Smooth (Catmull-Rom) positions at fractional sample f."""
+    n = len(S)
+    if loop:
+        f %= n
+        i, ix = int(f), lambda k: k % n
+    else:
+        f = max(0.0, min(n - 1.0001, f))
+        i, ix = int(f), lambda k: max(0, min(n - 1, k))
+    u = f - i
+    a, b, c, d = (S[ix(i + k)] for k in (-1, 0, 1, 2))
+    return b + 0.5 * u * (c - a + u * (2 * a - 5 * b + 4 * c - d + u * (3 * (b - c) + d - a)))
+
+
+def load(name):
+    if name not in _S:
+        with bpy.data.libraries.load(str(DIR / f"{name}.blend")) as (src, dst):
+            dst.objects = ["A_" + name]
+        j = json.loads((DIR / f"{name}.json").read_text())
+        _S[name] = (dst.objects[0], np.load(DIR / f"{name}.npy", mmap_mode="r"), j)
+    return _S[name]
+
+
+def clock(name, offset=0.0, speed=1.0):
+    """One mesh playing the act from `offset` seconds: share it among several copies in a crowd."""
+    o, S, j = load(name)
+    me = o.data.copy()
+
+    def f(t):
+        me.vertices.foreach_set("co", np.ascontiguousarray(sample(S, (t * speed + offset) * j["rate"], j["loop"]), np.float32).ravel())
+        me.update()
+    ANIM.append(f)
+    return me
+
+
+def play(name, loc=(0, 0, 0), yaw=0.0, offset=0.0, speed=1.0, s=1.0, parent=None):
+    o = link(bpy.data.objects.new("act_" + name, clock(name, offset, speed)))
+    o.location, o.rotation_euler, o.scale = loc, (0, 0, yaw), (s, s, s)
+    if parent:
+        o.parent = parent
+    return o
+
+
+def held(o, name, side, offset=0.0, M=Matrix(), parent=None):
+    """Keep prop `o` in the hand of a played figure (parent = the object returned by `play`)."""
+    j = load(name)[2]
+    T = j["tracks"][side]
+    o.parent = parent
+
+    def f(t):
+        x = max(0.0, min(len(T) - 1.0001, (t + offset) * j["rate"])) if not j["loop"] else ((t + offset) * j["rate"]) % len(T)
+        i = int(x)
+        A, B = (Matrix(T[k % len(T)][:4]) for k in (i, i + 1))
+        o.matrix_basis = A.lerp(B, x - i) @ M
+    ANIM.append(f)
+
+
+def sheet(items, out, n=8, dur=None, yaw=0.7, size=(200, 360), look=(0, 0, 0.9), width=2.3):
+    """A quick Workbench contact sheet: n moments of the acts, played together in their own frame."""
+    r = scene.render
+    r.engine, r.resolution_x, r.resolution_y, r.resolution_percentage = "BLENDER_WORKBENCH", *size, 100
+    scene.display.shading.light, scene.display.shading.color_type = "STUDIO", "OBJECT"
+    scene.display.shading.show_cavity = True
+    c = link(bpy.data.objects.new("cam", bpy.data.cameras.new("cam")))
+    c.data.type, c.data.ortho_scale = "ORTHO", width
+    L = V(look)
+    c.location = L + V((math.sin(yaw) * 6, -math.cos(yaw) * 6, 1.6))
+    c.rotation_euler = (L - c.location).to_track_quat("-Z", "Y").to_euler()
+    scene.camera = c
+    for i in range(n):
+        for f in ANIM:
+            f(dur * i / (n - 1))
+        r.filepath = f"{out}_{i:02d}.png"
+        bpy.ops.render.render(write_still=True)
+
+
+if __name__ == "__main__":
+    import os
+    import acts
+    names = os.environ["ACTS"].split()
+    todo = [k for k in acts.ACTS if any(k == n or (n.endswith("*") and k.startswith(n[:-1])) for n in names)]
+    if os.environ.get("BAKE", "1") == "1":
+        for k in todo:
+            spec, fn, dur, *rest = acts.ACTS[k]
+            kw = rest[0] if rest else {}
+            if "wet" not in globals():
+                wet = people.wet_cloth
+            people.wet_cloth = wet
+            sys.modules["acting"].bake(k, spec, fn, dur, **kw) if "acting" in sys.modules else bake(k, spec, fn, dur, **kw)
+    if os.environ.get("SHEET"):
+        for o in list(scene.objects):
+            bpy.data.objects.remove(o)
+        for k in todo:
+            play(k)
+        W = [float(x) for x in os.environ.get("VIEW", "0.7 2.3 0 0 0.9").split()]
+        sheet(None, os.environ["SHEET"], int(os.environ.get("N", 8)), max(acts.ACTS[k][2] for k in todo), W[0], look=W[2:5], width=W[1])
