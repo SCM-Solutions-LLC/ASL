@@ -1529,13 +1529,13 @@ def moonpie(c, R=1.85, bite=True):
     nodes_of(mallow)[1].inputs["Emission Strength"].default_value = 0.9
     H = R * 0.62  # whole thickness
     # edge profile: biscuit, a waist where the marshmallow bulges, biscuit
-    prof = [(0.0, 0.50), (0.45, 0.50), (0.80, 0.485), (0.93, 0.44), (0.985, 0.36), (1.0, 0.27), (0.985, 0.17), (0.95, 0.115), (0.962, 0.06), (0.968, 0.0)]
+    prof = [(0.0, 0.50), (0.45, 0.50), (0.80, 0.485), (0.93, 0.44), (0.985, 0.36), (1.0, 0.27), (0.985, 0.18), (0.94, 0.145), (0.90, 0.14), (0.90, 0.0)]
     prof = prof + [(r, -z) for r, z in reversed(prof[:-1])]
 
     def edge(a):  # how far the pie reaches at angle a: scalloped tooth marks where a bite is gone
         if not bite:
             return R
-        d = (a - 0.72 + PI) % TAU - PI
+        d = (a + 0.50 + PI) % TAU - PI
         if abs(d) > 0.56:
             return R
         k = d / 0.56
@@ -1551,9 +1551,10 @@ def moonpie(c, R=1.85, bite=True):
         rr = min(r * R, e) if e < R else r * R
         return (c[0] + math.cos(a) * rr, c[1] - z * H * (1 + 0.02 * math.sin(a * 5)), c[2] + math.sin(a) * rr)
     P = [grid("pie", N, 54, f, [choc])]
+    P.append(grid("mallowband", 200, 10, lambda u, v: (lambda a: (lambda e: (c[0] + math.cos(a) * e, c[1] - (v - 0.5) * 0.30 * H, c[2] + math.sin(a) * e))(min(edge(a), R) * (0.905 + 0.075 * math.sin(v * PI) ** 0.5 + 0.008 * math.sin(a * 23) * math.sin(v * PI))))(u * TAU), [mallow]))
     if bite:  # the bitten face shows what is inside
         for z0, z1, m in ((0.15, 0.44, crumb), (-0.15, 0.15, mallow), (-0.44, -0.15, crumb)):
-            P.append(grid("inside", 60, 6, lambda u, v, z0=z0, z1=z1: (lambda a, k: (c[0] + math.cos(a) * edge(a) * k, c[1] - (z0 + (z1 - z0) * v) * H, c[2] + math.sin(a) * edge(a) * k))(0.72 - 0.555 + 1.11 * u, 1.004 + (0.012 * math.sin(v * PI) if m is mallow else 0.006 * math.sin(u * 90 + v * 20))), [m]))
+            P.append(grid("inside", 60, 6, lambda u, v, z0=z0, z1=z1: (lambda a, k: (c[0] + math.cos(a) * edge(a) * k, c[1] - (z0 + (z1 - z0) * v) * H, c[2] + math.sin(a) * edge(a) * k))(-0.50 - 0.555 + 1.11 * u, 1.004 + (0.012 * math.sin(v * PI) if m is mallow else 0.006 * math.sin(u * 90 + v * 20))), [m]))
     bulb = glow("piebulb", (1.0, 0.80, 0.46), 26)
     for i in range(64):
         a = TAU * i / 64
@@ -1569,7 +1570,7 @@ def c19b():
     D = 4.4
     town_night(True)
     # the narrow end of a plain pale slab of the 1960s, thirty-four storeys, small dark windows
-    pale = scanned("slab", "white_sandstone_blocks_02", 6.0, tint=(0.74, 0.70, 0.64), bump=0.15)
+    pale = plain("slab", (0.42, 0.39, 0.34), 0.9)
     y0, w, h = 5.5, 13.5, 129.0
     box("tower", (-0.6, y0 + 12, h / 2), (w, 24, h), pale)
     dk, lt = plain("twd", (0.012, 0.014, 0.02), 0.1), glow("twl", (1.0, 0.72, 0.42), 2.4)
@@ -1582,7 +1583,7 @@ def c19b():
         spot("up", (x, y0 - 5, 0.8), (x * 0.9, y0, 22), 17000, q, 34, 0.8, 0.4)
     c = Vector((0.0, -1.6, 8.0))
     P = moonpie((0, 0, 0))
-    tip = Matrix.Translation(c) @ Matrix.Rotation(-0.34, 4, "Z") @ Matrix.Rotation(-0.10, 4, "X")
+    tip = Matrix.Translation(c) @ Matrix.Rotation(-0.62, 4, "Z") @ Matrix.Rotation(-0.10, 4, "X")
     for o in P:
         o.matrix_world = tip @ o.matrix_world
     steel = plain("cable", (0.10, 0.10, 0.11), 0.4, metal=0.9)
@@ -1619,15 +1620,15 @@ def onion(c, R=1.35):
     wv.inputs["Scale"].default_value, wv.inputs["Detail"].default_value = 9.0, 6
     nt.links.new(cb.outputs[0], wv.inputs["Vector"])
     e = rp.color_ramp.elements
-    e[0].position, e[0].color = 0.36, (0.30, 0.085, 0.015, 1)
-    e[1].position, e[1].color = 0.62, (0.80, 0.38, 0.09, 1)
+    e[0].position, e[0].color = 0.36, (0.36, 0.13, 0.03, 1)
+    e[1].position, e[1].color = 0.62, (0.88, 0.50, 0.16, 1)
     nt.links.new(wv.outputs["Fac"], rp.inputs[0])
     nt.links.new(rp.outputs[0], b.inputs["Base Color"])
     nt.links.new(rp.outputs[0], b.inputs["Emission Color"])
     b.inputs["Emission Strength"].default_value = 0.50
     b.inputs["Coat Weight"].default_value = 0.25
     # outline from the root plate to the tip of the neck: (radius, height), in units of R
-    prof = [(0.02, -0.80), (0.16, -0.80), (0.42, -0.74), (0.70, -0.58), (0.90, -0.34), (1.0, -0.04), (0.96, 0.24), (0.80, 0.49), (0.56, 0.68), (0.33, 0.83), (0.19, 0.99), (0.125, 1.18), (0.105, 1.38), (0.125, 1.56), (0.07, 1.66)]
+    prof = [(0.02, -0.80), (0.16, -0.80), (0.42, -0.74), (0.70, -0.58), (0.90, -0.34), (1.0, -0.04), (0.96, 0.24), (0.80, 0.49), (0.56, 0.68), (0.33, 0.83), (0.19, 0.99), (0.125, 1.18), (0.095, 1.34), (0.075, 1.50), (0.03, 1.62)]
 
     def at_(v):
         x = v * (len(prof) - 1)
@@ -1653,26 +1654,17 @@ def onion(c, R=1.35):
         roots.append([p0 + d * L * R * k / 4 + Vector((0.02 * math.sin(k * 2 + i), 0.02 * math.cos(k * 1.7 + i), 0)) for k in range(5)])
     P.append(lines("roots", roots, 0.010, plain("root", (0.62, 0.50, 0.32), 0.9)))
     wire, bulbs = [], [glow("ob%d" % i, q, 15) for i, q in enumerate(((1.0, 0.78, 0.42), (1.0, 0.86, 0.60)))]
-    green = plain("sprout", (0.05, 0.22, 0.04), 0.5)
-    nodes_of(green)[1].inputs["Emission Color"].default_value, nodes_of(green)[1].inputs["Emission Strength"].default_value = (0.10, 0.40, 0.06, 1), 0.35
-    tip = Vector((c[0] + 0.10 * R, c[1], c[2] + 1.52 * R))
-    for k in range(9):
-        a, L, lean = TAU * k / 9 + 0.3, R * rr.uniform(0.75, 1.05), rr.uniform(0.35, 0.75)
-        d = Vector((math.cos(a), math.sin(a), 0))
-        sd = Vector((-d.y, d.x, 0))
-        P.append(grid("leafo", 4, 14, lambda u, v: tuple(tip + d * (L * lean * v ** 1.3) + Vector((0, 0, L * (v - 0.62 * lean * v ** 3))) + sd * (u - 0.5) * 0.17 * R * (1 - v ** 3) + d * 0.05 * R * (1 - (2 * u - 1) ** 2)), [green]))
-    turns = 8
-    path = [pt(turns * k / 900 % 1.0, 0.075 + 0.70 * k / 900, 0.012) for k in range(901)]
-    wire.append(path)
+    for k in range(10):  # strings of bulbs down the ribs, from neck to root
+        path = [pt((k + 0.5) / 10, 0.10 + 0.66 * q / 60, 0.012) for q in range(61)]
+        wire.append(path)
+        run, last = 0.12 * (k % 2), Vector(path[0])
+        for q in path:
+            run += (Vector(q) - last).length
+            last = Vector(q)
+            if run > 0.24:
+                run = 0.0
+                P.append(ball("ol", q, 0.026, bulbs[k % 2], seg=10))
     P.append(lines("wire", wire, 0.006, plain("gwire", (0.01, 0.05, 0.02), 0.6)))
-    last = Vector(path[0])
-    run = 0.0
-    for k, q in enumerate(path):
-        run += (Vector(q) - last).length
-        last = Vector(q)
-        if run > 0.26:
-            run = 0.0
-            P.append(ball("ol", q, 0.027, bulbs[k % 2], seg=10))
     return P
 
 
@@ -1776,7 +1768,8 @@ def c19c():
             bpy.data.objects.remove(o)
     acting.crowd(NOW, 4, 8, cam=(1.2, -13.8))
     front_row(((1.95, -10.6), (0.35, -10.9), (2.9, -10.0), (-1.75, -10.2)), (-0.65, -9.5))
-    dolly((1.5, -14.6, 1.75), (0, 2, 6.3), (1.0, -13.4, 1.75), (0, 2, 5.7), D)
+    dolly((1.5, -14.6, 1.75), (0, 2, 5.9), (1.0, -13.4, 1.75), (0, 2, 5.4), D)
+    scene.camera.data.lens = 45
     return D
 
 
