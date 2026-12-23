@@ -366,7 +366,11 @@ class Fig:
             else:
                 q = ap(delta(b), c)
                 if b == "head" and self.p.get("hat"):
-                    q = q + np.array(self.p["hat"])
+                    side, u = self.p["hat"]  # held by the brim: the hat goes where the fingers are
+                    sx = 1 if side == "L" else -1
+                    k = np.argmax(c[:, 0] * sx)
+                    w = np.array(self.rig.matrix_world @ self.pb["finger2-2." + side].head)
+                    q = q + (w - q[k]) * min(1.0, 4 * u)
                 out.append(q)
         if self.slops:
             for o in self._loose():
@@ -462,7 +466,7 @@ def tailcoat(col, breeches, hang=True):
             x = (w1 - w0).normalized()
             q = x.to_track_quat("Z", "Y").to_matrix()
             k = grid("cuff", 40, 4, lambda u, v: tuple(w0 + x * (0.010 + 0.080 * v) + q @ V((math.cos(u * TAU), math.sin(u * TAU), 0)) * (0.046 + 0.006 * v)), [cloth])
-            fr = grid("cufflinen", 40, 2, lambda u, v: tuple(w0 + x * (-0.012 + 0.026 * v) + q @ V((math.cos(u * TAU), math.sin(u * TAU), 0)) * (0.037 + 0.003 * math.sin(u * TAU * 9) * (1 - v))), [plain("neckcloth", (0.62, 0.60, 0.55), 0.9, sheen=0.2)])
+            fr = grid("cufflinen", 40, 2, lambda u, v: tuple(w0 + x * (-0.012 + 0.026 * v) + q @ V((math.cos(u * TAU), math.sin(u * TAU), 0)) * 0.041), [plain("neckcloth", (0.62, 0.60, 0.55), 0.9, sheen=0.2)])
             k["bone"] = fr["bone"] = "lowerarm02." + s
             out += [k, fr]
         if hang:

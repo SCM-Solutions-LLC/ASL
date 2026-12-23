@@ -248,7 +248,7 @@ def hatter(side="R", a=1.0, wave=1.0, top=1.60):
         o = (sx * (0.24 * off + 0.10 * w), -0.06 * off, 0.30 * off + 0.03 * abs(w))
         brim = (sx * 0.155 + o[0], -0.05 + o[1], top - 0.10 + o[2])
         r = h * dn if t > a + 4.1 else h
-        return dict(nod=UPWARD(t, 0.4) * (0.75 if off else 1), look=0.25 * sin(t * 0.8 + a), lean=-0.02, side=-sx * 0.05 * off, drop=0.014 + 0.015 * up2(t * 5.5) * off, hat=o if off > 0 else None,
+        return dict(nod=UPWARD(t, 0.4) * (0.75 if off else 1), look=0.25 * sin(t * 0.8 + a), lean=-0.02, side=-sx * 0.05 * off, drop=0.014 + 0.015 * up2(t * 5.5) * off, hat=(side, off) if off > 0 else None,
                     **{"arm." + side: ("to", mix((sx * 0.27, -0.06, 0.80), brim, r), (0.9, 0.2, -0.3)), "fist." + side: 0.6 * r, "shrug." + side: 0.15 * off})
     return f
 

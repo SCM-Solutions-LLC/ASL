@@ -1303,7 +1303,7 @@ def c05b_v2():
     area("rim", (1.4, 1.2, 2.2), (0, 0.0, 1.2), 0.6, 20, (1.0, 0.66, 0.38))
     area("cool", (-1.45, 2.0, 1.95), (0, 0, 1.0), 0.9, 9, (0.45, 0.62, 1.0))
     haze((0, 0, 1.4), (8, 8, 2.8), 0.02, (1, 0.9, 0.8))
-    camera((0, 0, 0), (0, 1, 0), 74, dof=2.0, fstop=5.6)
+    camera((0, 0, 0), (0, 1, 0), 66, dof=2.0, fstop=5.6)
     dolly((-1.62, -1.40, 1.78), (0.045, -0.095, 1.10), (-1.55, -1.33, 1.76), (0.045, -0.095, 1.11), D, shake=0.0015)
     return D
 
@@ -1377,18 +1377,19 @@ def c10_v3():
                 px, py = act(t)["pos"]
                 o.location.z = beach_z(x + px * math.cos(yaw) - py * math.sin(yaw), y + px * math.sin(yaw) + py * math.cos(yaw)) - 0.03
             ANIM.append(f)
-    put("s_sitter", -1.35, 17.9, 0.75)
-    put("s_helper", -1.35, 17.9, 0.75)
-    put("s_stagger", 3.9, 20.6, -1.25, acts.stagger)
-    put("s_sea", 0.75, 20.4, 0.05)
-    put("s_huddle", -2.9, 22.6, 0.9)
-    put("s_wipe", 3.7, 24.6, 0.3)
+    put("s_sitter", -1.56, 17.8, 0.5)
+    put("s_helper", -1.56, 17.8, 0.5)
+    put("s_stagger", 2.16, 19.15, -1.25, acts.stagger)
+    put("s_sea", 0.27, 21.2, 0.05)
+    put("s_huddle", -1.57, 22.1, 0.7)
+    put("s_wipe", 2.27, 22.8, 0.2)
+    drop("spar")  # the camera stands where it lay
     water_moves((-0.5, 0), 1.0)
     for i, o in enumerate([o for o in scene.objects if o.name.split(".")[0] == "swash"]):
         move(o, lambda t, i=i: (1.5 * math.sin(t * 0.75 + i * 1.5), 0.3 * t, 0.05 * math.sin(t * 0.75 + i * 1.5)))
     foam_moves((-0.25, 0.1))
-    scene.camera.data.lens = 47
-    dolly((-2.2, 9.6, 2.05), (0.75, 24, 1.75), (-1.8, 11.0, 1.95), (0.65, 24, 1.70), D)
+    scene.camera.data.lens = 50
+    dolly((-2.05, 12.1, 1.75), (0.6, 24, 1.75), (-1.85, 12.9, 1.68), (0.55, 24, 1.75), D)
     return D
 
 
@@ -1410,7 +1411,7 @@ def c12_v2():
     P += [box("mark", (math.sin(TAU * i / 12) * 0.019, math.cos(TAU * i / 12) * 0.019, 0.0066), (0.0011, 0.004, 0.0003), ink, rot=(0, 0, -TAU * i / 12)) for i in range(12)]
     for o in P:
         o.parent = w
-    acting.carry(w, "w_watch", "L", 0.0, fig, (-0.01, -0.03, 0.035))
+    acting.carry(w, "w_watch", "L", 0.0, fig, (0.050, -0.01, 0.050), face=(0.42, -0.05, 1.50))
     ch = lines("chain", [[(0, 0, 0)] * 14], 0.0022, gold)
     ch.parent = fig
     a = Vector((-0.03, -0.155, 1.02))
@@ -1420,12 +1421,12 @@ def c12_v2():
         for i, p in enumerate(ch.data.splines[0].points):
             u = i / 13
             p.co = (*(a.lerp(b, u) - Vector((0, 0.012, 0.055)) * math.sin(u * PI)), 1)
-        w.scale = [min(1, max(0.001, (t - 1.15) / 0.12))] * 3  # it is in the pocket until the hand comes away
+        w.scale = [1.15 * min(1, max(0.001, (t - 1.15) / 0.12))] * 3  # it is in the pocket until the hand comes away
         ch.hide_render = t < 1.2
     ANIM.append(chain)
     area("cheek", (-2.6, -2.4, 2.6), (0, 0, 1.5), 1.2, 60, (1.0, 0.86, 0.68))
-    camera((0, -5, 2), (0, 5, 1.5), 58, dof=2.9, fstop=4.0)
-    dolly((-0.35, -3.35, 1.62), (-0.18, 0.4, 1.42), (-0.25, -2.75, 1.60), (-0.14, 0.4, 1.44), D)
+    camera((0, -5, 2), (0, 5, 1.5), 74, dof=2.3, fstop=4.0)
+    dolly((-1.05, -2.55, 1.66), (-0.24, 0.2, 1.47), (-0.95, -2.15, 1.64), (-0.23, 0.2, 1.47), D)
     return D
 
 
@@ -1447,12 +1448,20 @@ def c13_v2():
     for n, h in (("h_haul", (0.90, 0.43)), ("h_haul2", (-0.95, 0.30))):
         acting.play(n, (R.x - 0.5 * h[0], R.y - 0.5 * h[1], 0.02), math.atan2(h[0], -h[1]))
     acting.play("h_shade", (-1.45, -0.55, 0.02), 0.75)
-    dolly((2.3, -6.6, 1.75), (0.10, 0, 2.55), (3.0, -9.4, 2.9), (0.20, 3, 5.7), D)
+    dolly((1.7, -5.3, 1.70), (0.05, 0, 2.35), (3.0, -9.4, 2.9), (0.20, 3, 5.7), D)
     return D
 
 
 Y07 = {"m07b": ["y_hat"], "m07d": ["y_hat2"], "m07e": ["y_hat3"], "m07f": ["y_point"], "f07a": ["y_turn"], "f07b": ["y_clap2"], "f07c": ["y_clap"], "m07a": ["y_point2"], "m07c": ["y_hat4"]}
 NOW = {"now1": ["n_wave", "n_jump"], "now2": ["n_pump"], "now3": ["n_clap", "n_wave3"], "now4": ["n_point"]}
+
+
+def front_row(spots, hug, z=0.0, yaw=PI):
+    """Four people and two friends right in front of us."""
+    for (x, y), n, o in zip(spots, ("n_jump", "n_clap", "n_pump", "n_wave"), (0.3, 1.1, 0.7, 1.9)):
+        acting.play(n, (x, y, z), yaw + 0.12 * math.sin(x * 7), o)
+    for n in ("n_hugL", "n_hugR"):
+        acting.play(n, (*hug, z), yaw, 0.5)
 
 
 def c18_v2():
@@ -1464,12 +1473,310 @@ def c18_v2():
 def c19_v2():
     D = c19()
     acting.crowd(NOW, 4, 5, cam=(1.2, -13.8))
+    front_row(((1.05, -10.6), (-0.55, -10.9), (2.3, -10.2), (-1.5, -10.0)), (0.25, -9.6))
     return D
 
 
 def c20_v2():
     D = c20()
     acting.crowd(NOW, 4, 6, cam=(0.3, -31))
+    return D
+
+
+def town_night(keep_fronts):
+    """The potato's square without the potato, the crane or the snow."""
+    scene_k()
+    drop("flakes", "potato", "strap", "slings", "hookblock", "boom", "cab", "snowcap", "beam1", "beam2", "beam3")
+    if not keep_fronts:
+        drop("front", "corn", "shopf", "smull", "awning", "wsur", "wgl", "wbar")
+    O["ground"].data.materials[0] = scanned("paving", "cobblestone_embedded_asphalt", 3.0, tint=(0.42, 0.40, 0.38), bump=0.7)
+
+
+def coming_down(names, hook, z0, speed, turn=0.10):
+    """Everything in `names` hangs from one point and comes down slowly, turning a little."""
+    g = link(O.new("load", None))
+    g.location = hook
+    bpy.context.view_layer.update()
+    for o in names:
+        mw = o.matrix_world.copy()
+        o.parent = g
+        o.matrix_parent_inverse = Matrix.Translation(-hook)
+        o.matrix_basis = mw
+
+    def f(t):
+        g.location = hook + Vector((0, 0, z0 - speed * t))
+        g.rotation_euler = (0.008 * math.sin(t * 0.7), 0.010 * math.sin(t * 0.6 + 1), turn * math.sin(t * 0.55 - 0.6))
+    ANIM.append(f)
+
+
+def moonpie(c, R=1.85, bite=True):
+    """Two round biscuits with marshmallow between, all in chocolate, a rim of bulbs; its face toward -y. No lettering."""
+    choc = plain("choc", (0.085, 0.030, 0.012), 0.34, emit=0.0)
+    nt, b = nodes_of(choc)
+    b.inputs["Coat Weight"].default_value = 0.35
+    b.inputs["Emission Color"].default_value, b.inputs["Emission Strength"].default_value = (0.20, 0.062, 0.018, 1), 0.55
+    co, nz, bp = [nt.nodes.new("ShaderNode" + k) for k in ("TexCoord", "TexNoise", "Bump")]
+    nz.inputs["Scale"].default_value, nz.inputs["Detail"].default_value = 2.6, 5
+    bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = 0.5, 0.05
+    nt.links.new(co.outputs["Object"], nz.inputs["Vector"])
+    nt.links.new(nz.outputs["Fac"], bp.inputs["Height"])
+    nt.links.new(bp.outputs[0], b.inputs["Normal"])
+    crumb = plain("biscuit", (0.50, 0.27, 0.09), 0.9)
+    nodes_of(crumb)[1].inputs["Emission Color"].default_value = (0.9, 0.42, 0.12, 1)
+    nodes_of(crumb)[1].inputs["Emission Strength"].default_value = 0.35
+    mallow = plain("mallow", (0.86, 0.80, 0.68), 0.6)
+    nodes_of(mallow)[1].inputs["Emission Color"].default_value = (1.0, 0.86, 0.62, 1)
+    nodes_of(mallow)[1].inputs["Emission Strength"].default_value = 0.9
+    H = R * 0.62  # whole thickness
+    # edge profile: biscuit, a waist where the marshmallow bulges, biscuit
+    prof = [(0.0, 0.50), (0.45, 0.50), (0.80, 0.485), (0.93, 0.44), (0.985, 0.36), (1.0, 0.27), (0.985, 0.17), (0.95, 0.115), (0.962, 0.06), (0.968, 0.0)]
+    prof = prof + [(r, -z) for r, z in reversed(prof[:-1])]
+
+    def edge(a):  # how far the pie reaches at angle a: scalloped tooth marks where a bite is gone
+        if not bite:
+            return R
+        d = (a - 0.72 + PI) % TAU - PI
+        if abs(d) > 0.56:
+            return R
+        k = d / 0.56
+        return R * (0.50 + 0.50 * abs(k) ** 1.8 + 0.028 * abs(math.sin(k * 7.5)))
+    N = 240
+
+    def f(u, v):
+        a = u * TAU
+        i = min(len(prof) - 2, int(v * (len(prof) - 1)))
+        q = v * (len(prof) - 1) - i
+        r, z = (prof[i][j] + (prof[i + 1][j] - prof[i][j]) * q for j in (0, 1))
+        e = edge(a)
+        rr = min(r * R, e) if e < R else r * R
+        return (c[0] + math.cos(a) * rr, c[1] - z * H * (1 + 0.02 * math.sin(a * 5)), c[2] + math.sin(a) * rr)
+    P = [grid("pie", N, 54, f, [choc])]
+    if bite:  # the bitten face shows what is inside
+        for z0, z1, m in ((0.15, 0.44, crumb), (-0.15, 0.15, mallow), (-0.44, -0.15, crumb)):
+            P.append(grid("inside", 60, 6, lambda u, v, z0=z0, z1=z1: (lambda a, k: (c[0] + math.cos(a) * edge(a) * k, c[1] - (z0 + (z1 - z0) * v) * H, c[2] + math.sin(a) * edge(a) * k))(0.72 - 0.555 + 1.11 * u, 1.004 + (0.012 * math.sin(v * PI) if m is mallow else 0.006 * math.sin(u * 90 + v * 20))), [m]))
+    bulb = glow("piebulb", (1.0, 0.80, 0.46), 26)
+    for i in range(64):
+        a = TAU * i / 64
+        if edge(a) < R:
+            continue
+        for s in (-1, 1):
+            P.append(ball("pb", (c[0] + math.cos(a) * R * 1.0, c[1] + s * H * 0.40, c[2] + math.sin(a) * R * 1.0), 0.045, bulb, seg=10))
+    return P
+
+
+def c19b():
+    """Mobile, Alabama: the giant MoonPie comes down the side of a tall tower. Modelled from descriptions; no name or lettering."""
+    D = 4.4
+    town_night(True)
+    # the narrow end of a plain pale slab of the 1960s, thirty-four storeys, small dark windows
+    pale = scanned("slab", "white_sandstone_blocks_02", 6.0, tint=(0.74, 0.70, 0.64), bump=0.15)
+    y0, w, h = 5.5, 13.5, 129.0
+    box("tower", (-0.6, y0 + 12, h / 2), (w, 24, h), pale)
+    dk, lt = plain("twd", (0.012, 0.014, 0.02), 0.1), glow("twl", (1.0, 0.72, 0.42), 2.4)
+    rt = random.Random(3)
+    for f in range(34):
+        for k in range(6):
+            box("twin", (-0.6 + (k - 2.5) * 2.05, y0 - 0.02, 4.6 + f * 3.68), (0.85, 0.06, 1.7), lt if rt.random() < 0.2 else dk)
+        box("tband", (-0.6, y0 - 0.03, 2.9 + f * 3.68), (w, 0.06, 0.07), dk)
+    for x, q in ((-6.0, (0.25, 0.42, 1.0)), (-0.6, (1.0, 0.76, 0.48)), (4.8, (0.25, 0.42, 1.0))):
+        spot("up", (x, y0 - 5, 0.8), (x * 0.9, y0, 22), 17000, q, 34, 0.8, 0.4)
+    c = Vector((0.0, -1.6, 8.0))
+    P = moonpie((0, 0, 0))
+    tip = Matrix.Translation(c) @ Matrix.Rotation(-0.34, 4, "Z") @ Matrix.Rotation(-0.10, 4, "X")
+    for o in P:
+        o.matrix_world = tip @ o.matrix_world
+    steel = plain("cable", (0.10, 0.10, 0.11), 0.4, metal=0.9)
+    hook = c + Vector((0, 0, 4.2))
+    P.append(lines("slings", [[tip @ Vector((x, y, 1.72)), hook] for x in (-0.75, 0.75) for y in (-0.45, 0.45)] + [[hook, hook + Vector((0, 0, 60))]], 0.035, steel))
+    coming_down(P, hook, 1.7, 0.62)
+    area("pielight", (-3.5, -8.5, 5.0), (0, -1.6, 7.8), 3.0, 1100, (1.0, 0.86, 0.68))
+    spot("beam1", (-15, -9, 1.0), (0, -1.6, 8.3), 5200, (1, 0.80, 0.54), 26, 0.6, 0.5)
+    spot("beam2", (14, -11, 1.0), (0.4, -1.6, 8.0), 5200, (0.72, 0.82, 1), 26, 0.6, 0.5)
+    acting.crowd(NOW, 4, 7, cam=(1.2, -13.8))
+    front_row(((-0.15, -10.5), (1.65, -10.9), (-1.7, -10.3), (2.6, -10.0)), (0.85, -9.4))
+    cm = [glow(f"cg{i}", q, 0.6) for i, q in enumerate(((1, 0.85, 0.5), (0.9, 0.9, 1), (0.55, 0.25, 0.8), (0.2, 0.7, 0.35)))]
+    falling("confetti", 700, ((-10, 10), (-9, 14), (0, 24)), (0.3, 0.1, -1.0), 0.04, cm, wobble=1.0)
+    dolly((1.3, -14.6, 1.75), (0, 2, 8.6), (0.8, -13.2, 1.75), (0, 2, 7.8), D)
+    return D
+
+
+def onion(c, R=1.35):
+    """A Bermuda onion: a squat papery globe with ribs, a dried neck and a tuft of roots, netted in small lights."""
+    skin = plain("onionskin", (0.62, 0.30, 0.10), 0.42)
+    nt, b = nodes_of(skin)
+    co, sep, at, wv, rp = [nt.nodes.new("ShaderNode" + k) for k in ("TexCoord", "SeparateXYZ", "Math", "TexNoise", "ValToRGB")]
+    at.operation = "ARCTAN2"
+    cb = nt.nodes.new("ShaderNodeCombineXYZ")
+    nt.links.new(co.outputs["Object"], sep.inputs[0])
+    nt.links.new(sep.outputs["Y"], at.inputs[0])
+    nt.links.new(sep.outputs["X"], at.inputs[1])
+    nt.links.new(at.outputs[0], cb.inputs["X"])
+    mz = nt.nodes.new("ShaderNodeMath")
+    mz.operation = "MULTIPLY"
+    mz.inputs[1].default_value = 0.10
+    nt.links.new(sep.outputs["Z"], mz.inputs[0])
+    nt.links.new(mz.outputs[0], cb.inputs["Z"])
+    wv.inputs["Scale"].default_value, wv.inputs["Detail"].default_value = 9.0, 6
+    nt.links.new(cb.outputs[0], wv.inputs["Vector"])
+    e = rp.color_ramp.elements
+    e[0].position, e[0].color = 0.36, (0.30, 0.085, 0.015, 1)
+    e[1].position, e[1].color = 0.62, (0.80, 0.38, 0.09, 1)
+    nt.links.new(wv.outputs["Fac"], rp.inputs[0])
+    nt.links.new(rp.outputs[0], b.inputs["Base Color"])
+    nt.links.new(rp.outputs[0], b.inputs["Emission Color"])
+    b.inputs["Emission Strength"].default_value = 0.50
+    b.inputs["Coat Weight"].default_value = 0.25
+    # outline from the root plate to the tip of the neck: (radius, height), in units of R
+    prof = [(0.02, -0.80), (0.16, -0.80), (0.42, -0.74), (0.70, -0.58), (0.90, -0.34), (1.0, -0.04), (0.96, 0.24), (0.80, 0.49), (0.56, 0.68), (0.33, 0.83), (0.19, 0.99), (0.125, 1.18), (0.105, 1.38), (0.125, 1.56), (0.07, 1.66)]
+
+    def at_(v):
+        x = v * (len(prof) - 1)
+        i = min(len(prof) - 2, int(x))
+        q = x - i
+        p = [prof[max(0, min(len(prof) - 1, i + k))] for k in (-1, 0, 1, 2)]
+        return tuple(0.5 * (2 * p[1][j] + (p[2][j] - p[0][j]) * q + (2 * p[0][j] - 5 * p[1][j] + 4 * p[2][j] - p[3][j]) * q * q + (3 * p[1][j] - p[0][j] - 3 * p[2][j] + p[3][j]) * q ** 3) for j in (0, 1))
+
+    def pt(u, v, k=0.0):
+        a = u * TAU
+        r, z = at_(v)
+        r *= 1 + (0.020 + 0.06 * max(0, v - 0.7)) * math.sin(a * 11 + 0.5 * math.sin(a * 2)) * min(1, 8 * v)
+        bend = 0.16 * max(0, z - 0.95) ** 1.5
+        return (c[0] + (math.cos(a) * (r + k) + bend) * R, c[1] + math.sin(a) * (r + k) * R, c[2] + z * R)
+    P = [grid("onion", 160, 90, pt, [skin])]
+    rr = random.Random(4)
+    roots = []
+    for i in range(70):
+        a, q = rr.uniform(0, TAU), rr.uniform(0.0, 0.17)
+        L = rr.uniform(0.14, 0.30)
+        p0 = Vector((c[0] + math.cos(a) * q * R, c[1] + math.sin(a) * q * R, c[2] - 0.79 * R))
+        d = Vector((math.cos(a) * rr.uniform(0.1, 0.7), math.sin(a) * rr.uniform(0.1, 0.7), -1))
+        roots.append([p0 + d * L * R * k / 4 + Vector((0.02 * math.sin(k * 2 + i), 0.02 * math.cos(k * 1.7 + i), 0)) for k in range(5)])
+    P.append(lines("roots", roots, 0.010, plain("root", (0.62, 0.50, 0.32), 0.9)))
+    wire, bulbs = [], [glow("ob%d" % i, q, 15) for i, q in enumerate(((1.0, 0.78, 0.42), (1.0, 0.86, 0.60)))]
+    green = plain("sprout", (0.05, 0.22, 0.04), 0.5)
+    nodes_of(green)[1].inputs["Emission Color"].default_value, nodes_of(green)[1].inputs["Emission Strength"].default_value = (0.10, 0.40, 0.06, 1), 0.35
+    tip = Vector((c[0] + 0.10 * R, c[1], c[2] + 1.52 * R))
+    for k in range(9):
+        a, L, lean = TAU * k / 9 + 0.3, R * rr.uniform(0.75, 1.05), rr.uniform(0.35, 0.75)
+        d = Vector((math.cos(a), math.sin(a), 0))
+        sd = Vector((-d.y, d.x, 0))
+        P.append(grid("leafo", 4, 14, lambda u, v: tuple(tip + d * (L * lean * v ** 1.3) + Vector((0, 0, L * (v - 0.62 * lean * v ** 3))) + sd * (u - 0.5) * 0.17 * R * (1 - v ** 3) + d * 0.05 * R * (1 - (2 * u - 1) ** 2)), [green]))
+    turns = 8
+    path = [pt(turns * k / 900 % 1.0, 0.075 + 0.70 * k / 900, 0.012) for k in range(901)]
+    wire.append(path)
+    P.append(lines("wire", wire, 0.006, plain("gwire", (0.01, 0.05, 0.02), 0.6)))
+    last = Vector(path[0])
+    run = 0.0
+    for k, q in enumerate(path):
+        run += (Vector(q) - last).length
+        last = Vector(q)
+        if run > 0.26:
+            run = 0.0
+            P.append(ball("ol", q, 0.027, bulbs[k % 2], seg=10))
+    return P
+
+
+def c19c():
+    """St George's, Bermuda: the onion covered in lights comes down in front of the small town hall on the square."""
+    D = 4.4
+    town_night(False)
+    wall = plain("terracotta", (0.62, 0.27, 0.19), 0.9)
+    white, green = plain("bwhite", (0.74, 0.73, 0.70), 0.85), plain("shutter", (0.02, 0.10, 0.06), 0.6)
+    pane, dark = glow("bpane", (1.0, 0.70, 0.36), 3.0), plain("bdoor", (0.10, 0.045, 0.02), 0.5)
+    Y, W, H = 3.6, 12.5, 7.0
+
+    def house(cx, y, w, h, col, floors=2, bays=3, d=8.0, door=True):
+        box("hall", (cx, y + d / 2, h / 2), (w, d, h), col)
+        for k in range(9):  # the stepped, limewashed roof of the islands
+            f = k / 9
+            box("roofstep", (cx, y + d / 2, h + 0.16 + k * 0.27), (w * (1 - 0.62 * f) + 0.5, d * (1 - 0.92 * f) + 0.5, 0.28), white, bevel=0.03)
+        box("eave", (cx, y - 0.08, h - 0.12), (w + 0.3, 0.3, 0.26), white, bevel=0.03)
+        for fl in range(floors):
+            for b in range(bays):
+                x, z = cx + w * ((b + 0.5) / bays - 0.5) * 0.92, 1.9 + fl * (h / floors)
+                if door and fl == 0 and b == bays // 2:
+                    box("door", (x, y - 0.05, 1.45 + 0.5), (1.5, 0.12, 2.7), dark, bevel=0.02)
+                    box("surround", (x, y - 0.02, 2.05), (2.0, 0.10, 3.2), white, bevel=0.02)
+                    for q in range(4):
+                        box("step", (x, y - 0.35 - 0.32 * (3 - q), 0.08 + 0.15 * q), (3.2 - 0.2 * q, 0.7, 0.16), white, bevel=0.02)
+                    continue
+                box("sur", (x, y - 0.03, z), (1.35, 0.10, 2.0), white, bevel=0.02)
+                box("pane", (x, y - 0.07, z), (1.0, 0.08, 1.65), pane)
+                for m in (-0.17, 0.17):
+                    box("mull", (x + m, y - 0.12, z), (0.04, 0.03, 1.65), white)
+                for m in (-0.4, 0.0, 0.4):
+                    box("mull", (x, y - 0.12, z + m), (1.0, 0.03, 0.04), white)
+                for s in (-1, 1):
+                    box("shut", (x + s * 0.95, y - 0.08, z), (0.52, 0.07, 1.8), green, bevel=0.01)
+    house(0, Y, W, H, wall, bays=5, door=False)
+    # the gabled porch front in the middle, a round vent under its peak, white corners, steps up to the door
+    gw, gy, gh = 4.6, Y - 1.5, 7.2
+    box("gable", (0, gy + 1.0, gh / 2), (gw, 2.0, gh), wall)
+    mesh("peak", [(x, y, z) for y in (gy, gy + 2.6) for x, z in ((-gw / 2, gh), (gw / 2, gh), (0, gh + 1.9))], [(0, 1, 2), (5, 4, 3), (0, 3, 4, 1), (1, 4, 5, 2), (2, 5, 3, 0)], [wall], smooth=False)
+    for s in (-1, 1):
+        a, b = Vector((s * (gw / 2 + 0.25), gy - 0.1, gh - 0.12)), Vector((0, gy - 0.1, gh + 2.05))
+        rod("verge", a, b, 0.13, white, 8)
+        rod("gutter", a, a + Vector((0, 2.8, 0)), 0.13, white, 8)
+        for k in range(18):
+            box("quoin", (s * (gw / 2 - 0.12), gy - 0.02, 0.2 + k * 0.40), (0.42 if k % 2 else 0.30, 0.10, 0.36), white, bevel=0.01)
+            box("quoin", (s * (W / 2 - 0.12), Y - 0.02, 0.2 + k * 0.38), (0.42 if k % 2 else 0.30, 0.10, 0.34), white, bevel=0.01)
+        box("gpane", (s * 1.45, gy - 0.05, 5.1), (0.8, 0.08, 1.6), pane)
+        box("gsur", (s * 1.45, gy - 0.02, 5.1), (1.1, 0.08, 1.95), white)
+        for m in (-0.4, 0, 0.4):
+            box("gm", (s * 1.45, gy - 0.10, 5.1 + m), (0.8, 0.03, 0.04), white)
+        box("gm", (s * 1.45, gy - 0.10, 5.1), (0.04, 0.03, 1.6), white)
+    cyl("vent", (0, gy - 0.04, gh + 0.55), 0.46, 0.10, white, rot=(PI / 2, 0, 0), verts=48)
+    cyl("venth", (0, gy - 0.07, gh + 0.55), 0.34, 0.10, plain("ventd", (0.01, 0.01, 0.012), 0.9), rot=(PI / 2, 0, 0), verts=48)
+    box("door", (0, gy - 0.05, 2.35), (1.35, 0.12, 2.6), dark, bevel=0.02)
+    box("surround", (0, gy - 0.01, 2.45), (1.9, 0.10, 3.0), white, bevel=0.02)
+    for q in range(6):
+        box("step", (0, gy - 0.4 - 0.30 * (5 - q), 0.08 + 0.17 * q), (3.6 - 0.1 * q, 0.7, 0.18), white, bevel=0.02)
+    # warm bulbs along the edges of the building
+    eb = glow("edgeb", (1.0, 0.70, 0.36), 22)
+    E = [((-W / 2 - 0.2, Y - 0.35, H), (-gw / 2 - 0.3, Y - 0.35, H)), ((gw / 2 + 0.3, Y - 0.35, H), (W / 2 + 0.2, Y - 0.35, H)), ((-gw / 2 - 0.25, gy - 0.28, gh - 0.1), (0, gy - 0.28, gh + 2.1)), ((gw / 2 + 0.25, gy - 0.28, gh - 0.1), (0, gy - 0.28, gh + 2.1)),
+         ((-W / 2 - 0.05, Y - 0.15, 0.4), (-W / 2 - 0.05, Y - 0.15, H)), ((W / 2 + 0.05, Y - 0.15, 0.4), (W / 2 + 0.05, Y - 0.15, H)), ((-gw / 2 - 0.05, gy - 0.12, 1.2), (-gw / 2 - 0.05, gy - 0.12, gh)), ((gw / 2 + 0.05, gy - 0.12, 1.2), (gw / 2 + 0.05, gy - 0.12, gh))]
+    for a, b in E:
+        a, b = Vector(a), Vector(b)
+        m = int((b - a).length / 0.34)
+        for k in range(m + 1):
+            ball("eb", a.lerp(b, k / m), 0.035, eb, seg=8)
+    house(-13.8, Y + 3, 10.5, 6.4, plain("lemon", (0.72, 0.60, 0.34), 0.9), door=False)
+    house(14.2, Y + 3, 11.0, 6.6, plain("aqua", (0.34, 0.56, 0.52), 0.9), door=False)
+    # palms
+    trunk, leaf = plain("ptrunk", (0.20, 0.16, 0.12), 0.95), plain("pleaf", (0.03, 0.10, 0.035), 0.6)
+    rr = random.Random(9)
+    for px, py, h in ((-4.15, 1.6, 5.4), (4.0, 1.5, 5.9), (-8.2, 3.5, 8.0), (8.6, 3.2, 8.6)):
+        rod("trunk", (px, py, 0), (px + 0.3, py, h), 0.16, trunk, 12)
+        top = Vector((px + 0.3, py, h))
+        for k in range(17):
+            a, up, L = TAU * k / 17 + rr.uniform(-0.1, 0.1), rr.uniform(0.1, 1.0), rr.uniform(1.5, 2.1)
+            dr = Vector((math.cos(a), math.sin(a), 0))
+            sd = Vector((-dr.y, dr.x, 0))
+            grid("frond", 14, 2, lambda u, v: tuple(top + dr * L * u + Vector((0, 0, up * u * 1.6 - 2.3 * u * u)) + sd * (v - 0.5) * 0.75 * math.sin(PI * (0.08 + 0.9 * u)) + Vector((0, 0, -0.18 * abs(v - 0.5) * 2))), [leaf])
+    c = Vector((0.0, -0.75, 4.6))
+    P = onion(tuple(c), 1.18)
+    steel = plain("cable", (0.10, 0.10, 0.11), 0.4, metal=0.9)
+    hook = c + Vector((0.12, 0, 1.60 * 1.18))
+    rod("pole", (0.12, gy + 0.2, gh + 0.55), (0.12, c.y - 0.25, gh + 1.75), 0.055, white, 12)
+    pull = Vector((0.12, c.y, gh + 1.62))
+    ball("pulley", pull, 0.10, steel)
+    ln = cyl("line", (0, 0, 0), 0.016, 1.0, steel)
+    coming_down(P, hook, 1.75, 0.50, 0.25)
+    load = O["load"]
+
+    def pay(t):  # the line runs out over the pulley
+        a = load.location - Vector((0, 0, 0.3))
+        ln.location, ln.scale = (a + pull) / 2, (1, 1, (pull - a).length)
+    ANIM.append(pay)
+    area("onlight", (-3.5, -7.5, 4.0), (0, -0.7, 5.4), 2.5, 420, (1.0, 0.86, 0.68))
+    for x in (-13, -4.5, 4.5, 14):
+        spot("wash", (x, -3.5, 0.6), (x, 4, 5.0), 1500, (1.0, 0.78, 0.55), 80, 0.8, 0.4)
+    for o in list(scene.objects):  # nobody stands inside the buildings
+        if o.name.startswith("P_") and not o.hide_render and o.location.y > (-1.4 if abs(o.location.x) < 4 else 1.6):
+            bpy.data.objects.remove(o)
+    acting.crowd(NOW, 4, 8, cam=(1.2, -13.8))
+    front_row(((1.95, -10.6), (0.35, -10.9), (2.9, -10.0), (-1.75, -10.2)), (-0.65, -9.5))
+    dolly((1.5, -14.6, 1.75), (0, 2, 6.3), (1.0, -13.4, 1.75), (0, 2, 5.7), D)
     return D
 
 
