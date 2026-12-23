@@ -1479,6 +1479,8 @@ def c18_v2():
             p = M @ (o.location + Vector((0, 0, 1.45)))
             if not 0.16 < 0.5 + k * p.x / -p.z < 0.84:
                 edge[o.name] = o
+                if -p.z < 3.0 and p.x < 0:  # a shoulder right at the lens
+                    o.hide_render = True
     acting.crowd(Y07, 3, 4, cam=(0, -172))
     calm = {}
     for o in edge.values():
