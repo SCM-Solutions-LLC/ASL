@@ -1386,7 +1386,7 @@ def c10_v3():
     put("s_helper", -1.30, 17.95, 0.45)
     put("s_stagger", 0.52, 20.6, -0.40, acts.stagger)
     put("s_sea", 0.40, 23.2, 0.05)
-    put("s_huddle", -0.38, 19.3, 0.7)
+    put("s_huddle", -0.62, 16.9, 0.1)
     put("s_wipe", 1.40, 22.5, 0.2)
     drop("spar")  # the camera stands where it lay
     water_moves((-0.5, 0), 1.0)
@@ -1470,6 +1470,9 @@ def front_row(spots, hug, z=0.0, yaw=PI):
         acting.play(n, (x, y, z), yaw + 0.12 * math.sin(x * 7), o)
     for n in ("n_hugL", "n_hugR"):
         acting.play(n, (*hug, z), yaw, 0.5)
+    for o in scene.objects:  # nobody in the crowd stands in the same place
+        if o.name.startswith("P_") and ((o.location.xy - Vector(hug)).length < 0.85 or any((o.location.xy - Vector(q)).length < 0.55 for q in spots)):
+            o.hide_render = True
 
 
 def c18_v2():
