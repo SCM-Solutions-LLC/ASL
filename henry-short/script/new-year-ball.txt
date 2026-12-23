@@ -35,7 +35,7 @@ Voice: kit_src/new-year-ball/narration_v6.wav (Huhnestly narrator clone, Qwen3-T
 The longer extracts and period details are in kit_src/new-year-ball/SOURCES.md.
 
 Sources, read on 2026-12-22 (ET):
-- AJ1816: "Loss of the Arniston. Cape Lagullas", sworn narrative of Charles Stewart Scott,
+- AJ1816: "Loss of the Arniston. Cape Lagullas", narrative of Charles Stewart Scott,
   carpenter's mate, Cape Town, 27 June 1815, Asiatic Journal, vol. II, July 1816, pp. 32-34.
   https://archive.org/details/in.ernet.dli.2015.530479
 - HALL1820: Basil Hall, Edinburgh Philosophical Journal, vol. 2, no. 4, April 1820, pp. 280-282.
@@ -50,6 +50,14 @@ Sources, read on 2026-12-22 (ET):
   https://www.britannica.com/today-in-history/December-31-Times-Square-ball-drop
 - SMAG: Smithsonian magazine, 31 Dec 2024, on the first Times Square ball drop.
   https://www.smithsonianmag.com/smart-news/the-first-ever-times-square-ball-drop-was-held-atop-the-new-york-times-headquarters-on-this-day-in-1907-starting-a-cherished-tradition-180985753/
+- WAU: Robert Wauchope's own papers, Edinburgh New Philosophical Journal, vol. 8, 1830, pp. 160-162, 289-291.
+  https://archive.org/details/sim_the-edinburgh-new-philosophical-journal_january-april-1830_8
+- MCC: A. McCrossen, "Time Balls", Material Culture Review.
+  https://journals.lib.unb.ca/index.php/MCR/article/download/17860/22101?inline=1
+- NMMC: R. S. Hawkins, "The Falmouth Time Ball", Troze 3(2), National Maritime Museum Cornwall, 2012.
+  https://nmmc.co.uk/wp-content/uploads/2016/04/120330_The_Falmouth_Timeball.pdf
+- IPC: Idaho Potato Commission press release on the "giant Idaho Potato" drop.
+  https://idahopotato.com/pressroom/it-was-noisy-in-boise-with-new-years-eve-revelers-celebrating-as-a-giant-idaho-potato-dropped-at-midnight
 - NOAA: "Geodesy for the Layman". https://geodesy.noaa.gov/PUBS_LIB/Geodesy4Layman/geo4lay.pdf
 - MOB: Mobile County, "MoonPie Over Mobile New Year's Eve Celebration".
   https://www.mobilecountyal.gov/community_events/moonpie-over-mobile-new-years-eve-celebration-2025-12-31/
@@ -63,8 +71,8 @@ Claims:
 1. "Why do we drop a ball on New Year's Eve?" A question; the Times Square ball drop (TSA).
 2. "The first ball drops weren't for parties. They were there to keep ships on course." The first
    time ball was Wauchope's at Portsmouth in 1829 (RMG1, SSM). The Greenwich ball of 1833 was "a time
-   signal for mariners" (RMG1). Wauchope: "There will be no port of any consequence into which a
-   ship can enter, where an accurate rate for the time-pieces on board may not be found" (SSM);
+   signal for mariners" (RMG1). Wauchope proposed it so that ships in port
+   could rate their chronometers (WAU, SSM);
    those timepieces were how a ship found its longitude (item 6).
 3. "It's 1815. The Arniston is sailing home with families and sick or disabled soldiers on
    board." Wrecked 30 May 1815 (AJ1816); "returning with invalids to the number of several
@@ -84,35 +92,37 @@ Claims:
    seen was near Table Bay" (AJ1816), which lies beyond the Cape for a ship sailing west; the
    journal's editor and Hall both say the captain believed he had passed the Cape of Good Hope.
 10. "They turn northwest, expecting open ocean": "bore up N.W. and set the foresail, intending to run
-   for St. Helena" (AJ1816). Hall 1840 also gives a course to
+   for St. Helena" (AJ1816); "bore up and made all sail for St. Helena, judging themselves well round
+   the Cape" (HALL1840, also for item 9). Hall 1840 also gives a course to
    the north and west.
 11. "a reef traps them close to shore, and the ship breaks apart": "Lagullas reef, which we could
    not weather on either tack; being completely embayed"; "quite in pieces"; the shore "about a
    mile and a half distant" (AJ1816).
 12. "More than three hundred people die. Only six survive.": "about 350 persons, only six men
    reached the shore" (AJ1816). Hall's later book gives about 500 aboard; the lower figure is used.
-   HALL1820 says "only four or five sailors" survived; the sworn 1815 account says six.
+   HALL1820 says "only four or five sailors" survived; the 1815 account says six.
 13. "One minute off, at the equator, puts you about seventeen miles from where you think you are":
    equatorial circumference 24,901 miles (NOAA) / 1,440 minutes in a day = 17.3 miles.
 14. "a navy captain, Robert Wauchope, has an idea... a big ball on a pole... drop it at the same
-   time every day": "the invention of Captain Wauchope" (RMG1). No source says the Arniston
+   time every day": "the invention of Captain Wauchope" (RMG1); his own papers give his name, the pole and
+   the daily drop (WAU). No source says the Arniston
    inspired him, and the script does not claim it.
 15. "In 1833, one goes up in Greenwich, London. At one o'clock, it falls, and sailors set their
    clocks.": "dropped at 1pm every day, was mounted in 1833 as a time signal for mariners" (RMG1).
 16. "The idea spreads, all the way to New York.": noon time ball on the Western Union building
-   from September 1877 (SSM).
+   from September 1877 (SSM, MCC); about 150 time balls worldwide (NMMC).
 17. "in 1907, the New York Times needs a new way to mark midnight, because the city has banned its
    fireworks. So it lowers a ball, like the sailors' signal, covered in a hundred light bulbs.": iron and
    wood ball, one hundred 25-watt bulbs, (SSM, TSA); after the fireworks ban (TSA, BRIT).
    "Like" is a comparison only: Smithsonian magazine and Britannica (SMAG, BRIT) say the time ball was probably
    the inspiration, and no source proves it.
-18. "Today, in Idaho, they drop a giant potato.": annual event, checked December 2026 (IDA).
+18. "Today, in Idaho, they drop a giant potato.": annual event, checked December 2026 (IDA); "a giant Idaho Potato" (IPC).
 18a. "In Alabama, it's a giant MoonPie.": the yearly drop of a 12-foot electric MoonPie from a 34-storey
    building in Mobile, Alabama (MOB).
 18b. "In Bermuda, it's an onion covered in lights.": the yearly drop in King's Square, St George's (STG);
    the onion is "emblazoned with shiny lights" (RG, quoting the town manager).
 19. "Ships don't need time balls anymore.": newer technology "eliminated the need for mariners to
-   recalibrate their chronometers, and therefore the need for public time signals" (SSM).
+   recalibrate their chronometers, and therefore the need for public time signals" (SSM); superseded by wireless signals in the 1920s (NMMC).
 20. "So what do they drop where you live?" Open question, no claim.
 
 On screen (A6), all illustrative and not to scale unless noted:

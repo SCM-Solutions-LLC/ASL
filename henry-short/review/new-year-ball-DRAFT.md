@@ -29,7 +29,7 @@ Long before Times Square, a falling ball had a serious job at sea. This is the s
 What do they drop where you live on New Year's Eve?
 
 Sources:
-- "Loss of the Arniston", sworn survivor's account, Asiatic Journal, July 1816
+- "Loss of the Arniston", survivor's account, Asiatic Journal, July 1816
 - Basil Hall, Edinburgh Philosophical Journal, April 1820; Fragments of Voyages and Travels, 1840
 - Royal Museums Greenwich, objects 79752 and 247981 (the Greenwich time ball, 1833)
 - South Street Seaport Museum, "Time Balls"; National Maritime Museum Cornwall, "The Falmouth Time Ball"

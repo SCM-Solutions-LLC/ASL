@@ -4,7 +4,7 @@ Stills are in `stills/`, silent animated clips in `clips/`. The recorded wording
 
 ## 1. Original sources for the script
 
-**The wreck, sworn by a survivor.** *Asiatic Journal*, vol. II, July 1816, pp. 32-34, "Loss of the Arniston. Cape Lagullas": narrative of Charles Stewart Scott, carpenter's mate, sworn at Cape Town, 27 June 1815. Public domain. https://archive.org/details/in.ernet.dli.2015.530479 (second scan: https://archive.org/details/in.ernet.dli.2015.20795). OCR spelling corrected.
+**The wreck, told by a survivor.** *Asiatic Journal*, vol. II, July 1816, pp. 32-34, "Loss of the Arniston. Cape Lagullas": narrative of Charles Stewart Scott, carpenter's mate, dated Cape Town, 27 June 1815. Public domain. https://archive.org/details/in.ernet.dli.2015.530479 (second scan: https://archive.org/details/in.ernet.dli.2015.20795). OCR spelling corrected.
 - She sailed "under convoy of His Majesty's ship Africaine and Victor sloop of war, with six Indiamen"; about 26 May "the Arniston parted company from the convoy, owing to stress of weather"
 - "supposing the land seen was near Table Bay, the hands were turned out, bore up N.W. and set the foresail, intending to run for St. Helena"
 - "breakers were seen, called Lagullas reef, which we could not weather on either tack; being completely embayed, clewed up the sails, and cut away three anchors."
