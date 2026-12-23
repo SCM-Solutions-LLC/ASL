@@ -529,7 +529,7 @@ def scene_e():
 
 
 # ---------------------------------------------------------------- f: dawn, six survivors
-def scene_f(loose=False):
+def scene_f(loose=False, figures=True):
     hdri("qwantani_dawn_puresky", 0.75, 285, tint=(1.0, 0.84, 0.70), sat=1.5)
     sand = scanned("sand", "damp_beach_sand_02", 5.5, tint=(0.75, 0.66, 0.55), bump=0.8)
     grid("beach", 220, 260, lambda u, v: ((u - 0.5) * 260, -40 + v * 300, beach_z((u - 0.5) * 260, -40 + v * 300)), [sand])
@@ -541,7 +541,7 @@ def scene_f(loose=False):
         foam_patch("swash", lambda u, v, k=k: (12.5 + k * 8 + 2.6 * math.sin(u * 15 + k * 2) + 1.2 * math.sin(u * 47) + v * (3.0 + k), -38 + u * 280, (-0.62 if k == 0 else -0.28 + 0.5 * math.sin(v * PI))), 260, 8, 0.6, (0.75, 0.72, 0.70), scale=0.7)
     who = ("cas4", "cas1", "cas2", "cas5", "cas3", "cas6") if loose else ("sur4", "sur1", "sur2", "sur4", "sur3", "sur2")
     C = people.cast(*dict.fromkeys(who))
-    for n, (_, x, y, yaw) in zip(who, (("sur4", -2.4, 25.0, 1.9), ("sur1", -0.8, 24.0, 2.3), ("sur2", 0.9, 25.6, 1.5), ("sur4", -4.2, 27.0, 1.3), ("sur3", 4.6, 31.5, 0.6), ("sur2", 6.4, 29.8, 2.0))):
+    for n, (_, x, y, yaw) in () if not figures else zip(who, (("sur4", -2.4, 25.0, 1.9), ("sur1", -0.8, 24.0, 2.3), ("sur2", 0.9, 25.6, 1.5), ("sur4", -4.2, 27.0, 1.3), ("sur3", 4.6, 31.5, 0.6), ("sur2", 6.4, 29.8, 2.0))):
         o = inst(C[n], (x, y, beach_z(x, y) - 0.02), yaw)
         if n in ("sur4", "cas4", "cas5"):
             V = [v.co for v in o.data.vertices]
@@ -555,7 +555,7 @@ def scene_f(loose=False):
     r = random.Random(5)
     for i in range(75):
         x, y = r.gauss(5, 4.6), r.uniform(6, 95)
-        if (x + 1) ** 2 + (y - 26) ** 2 < 18:
+        if (x + 1) ** 2 + (y - 26) ** 2 < 18 or (not figures and abs(x - 0.6) < 4.2 and 16 < y < 25):
             continue
         L = r.uniform(0.8, 4.6)
         box("plank", (x, y, beach_z(x, y) + 0.05), (r.uniform(0.14, 0.32), L, r.uniform(0.05, 0.12)), w, rot=(r.uniform(-0.10, 0.10), r.uniform(-0.2, 0.2), r.uniform(0, PI)), bevel=0.01)
