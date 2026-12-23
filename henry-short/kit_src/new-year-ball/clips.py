@@ -1467,6 +1467,8 @@ def front_row(spots, hug, z=0.0, yaw=PI):
 
 def c18_v2():
     D = c18()
+    c = scene.camera.location  # the man whose elbow would cross the tower, right at the lens
+    min((o for o in scene.objects if o.name.startswith("P_") and not o.hide_render and o.location.x < c.x), key=lambda o: (o.location - c).length).hide_render = True
     acting.crowd(Y07, 3, 4, cam=(0, -172))
     return D
 
