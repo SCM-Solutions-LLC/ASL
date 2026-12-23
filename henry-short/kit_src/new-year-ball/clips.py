@@ -1459,6 +1459,8 @@ NOW = {"now1": ["n_wave", "n_jump"], "now2": ["n_pump"], "now3": ["n_clap", "n_w
 
 def front_row(spots, hug, z=0.0, yaw=PI):
     """Four people and two friends right in front of us."""
+    area("frontL", (-3.4, -14.0, z + 4.4), (-0.4, -10.4, z + 1.2), 1.6, 130, (1.0, 0.76, 0.52))
+    area("frontR", (3.8, -13.6, z + 4.2), (0.9, -10.4, z + 1.2), 1.6, 80, (0.66, 0.76, 1.0))
     for (x, y), n, o in zip(spots, ("n_jump", "n_clap", "n_pump", "n_wave"), (0.3, 1.1, 0.7, 1.9)):
         acting.play(n, (x, y, z), yaw + 0.12 * math.sin(x * 7), o)
     for n in ("n_hugL", "n_hugR"):
