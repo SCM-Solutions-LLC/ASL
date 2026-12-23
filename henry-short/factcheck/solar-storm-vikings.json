@@ -1,7 +1,7 @@
 {
   "script": "script/solar-storm-vikings.txt",
   "sha256": "3c95ce3354af62e22298499026c0dc36efeb394a17fd5d23cd7b79f479130efa",
-  "checked": "2026-12-15",
+  "checked": "2026-12-16",
   "claims": [
     {
       "n": 1,
@@ -287,25 +287,25 @@
       "n": 36,
       "claim": "...four hundred and seventy-one years before Columbus.",
       "where": "spoken",
-      "verdict": "unverified",
-      "source_checked": "https://www.britannica.com/biography/Christopher-Columbus: BLOCKED from this machine (proxy 403). Also searched K21, M13, B18, C22, NSUN: none gives the year 1492 (K21 says only 'before the voyages of Columbus'). K21 Supplementary PDF (static-content.springer.com) also blocked.",
-      "note": "Arithmetic 1492 - 1021 = 471 is right, but the cited source for 1492 (Britannica, COL) cannot be reached from this machine, and no other cited source gives 1492. To pass: add a source reachable here that meets A2 for Columbus's 1492 landfall (e.g. a scholarly edition of the Diario or an academic history, with DOI/edition), or have the owner's own read of COL accepted by a check that can open it."
+      "verdict": "confirmed",
+      "source_checked": "Saved record /tmp/srcs/britannica-columbus.txt of Encyclopaedia Britannica, 'Christopher Columbus', https://www.britannica.com/biography/Christopher-Columbus, read in a browser on the owner's own device (Mac) on 2026-12-16; this machine still cannot open britannica.com, so the page itself was not re-read here. Relied on verbatim quote 1, 'The fleet departed Palos on August 3, 1492', together with quote 2, 'on October 12 land was sighted from the Pinta' (recorded as being in the paragraph on the first voyage's Atlantic crossing). For the 1021 side: K21, doi:10.1038/s41586-021-03972-8, https://www.nature.com/articles/s41586-021-03972-8 (fetched 2026-12-16): 'Our result of ad 1021 for the cutting year ... before the voyages of Columbus'.",
+      "note": "1492: quote 1 dates the first voyage's departure to 3 Aug 1492; quote 2 has land sighted on 12 Oct of that same crossing, so 12 Oct 1492 (the record's non-quote summary also gives the first voyage as 1492-93 and the landfall island, Guanahani, as disputed but in the Bahamas, which are in the Americas). So COL supports Columbus first reaching the Americas in 1492. 1492 - 1021 = 471. 'Before Columbus' says no more than that: it means his 1492 arrival, as K21's 'before the voyages of Columbus' does, and names no island or exact day. A whole-year gap from two calendar years is the plain reading (A3). Limits: the year of the landfall comes from quote 1 plus the record's note on where quote 2 sits, not from one quote alone. A non-quote summary in the record puts Columbus on the Nina at the sighting; standard accounts have him on the Santa Maria. That line does not bear on 1492, but whoever next reads the page should check it."
     },
     {
       "n": 37,
       "claim": "1492 COLUMBUS",
       "where": "on-screen: timeline end label (item 13)",
-      "verdict": "unverified",
-      "source_checked": "https://www.britannica.com/biography/Christopher-Columbus: BLOCKED from this machine (proxy 403). Also searched K21, M13, B18, C22, NSUN: none gives the year 1492 (K21 says only 'before the voyages of Columbus'). K21 Supplementary PDF (static-content.springer.com) also blocked.",
-      "note": "Same as claim 36: 1492 not checkable against a reachable A2 source."
+      "verdict": "confirmed",
+      "source_checked": "Saved record /tmp/srcs/britannica-columbus.txt of Encyclopaedia Britannica, 'Christopher Columbus', https://www.britannica.com/biography/Christopher-Columbus, read in a browser on the owner's own device (Mac) on 2026-12-16; this machine still cannot open britannica.com, so the page itself was not re-read here. Relied on verbatim quote 1, 'The fleet departed Palos on August 3, 1492', together with quote 2, 'on October 12 land was sighted from the Pinta' (recorded as being in the paragraph on the first voyage's Atlantic crossing).",
+      "note": "Label pairs 1492 with Columbus at the end of the 1021-to-Columbus timeline (index.tsx Gap scene). COL supports 1492 as the year Columbus first reached the Americas (see claim 36). The label claims nothing further: no place and no exact day."
     },
     {
       "n": 38,
       "claim": "471 YEARS",
       "where": "on-screen: timeline tag (item 13)",
-      "verdict": "unverified",
-      "source_checked": "https://www.britannica.com/biography/Christopher-Columbus: BLOCKED from this machine (proxy 403). Also searched K21, M13, B18, C22, NSUN: none gives the year 1492 (K21 says only 'before the voyages of Columbus'). K21 Supplementary PDF (static-content.springer.com) also blocked.",
-      "note": "Depends on 1492 (claim 36). 1492 - 1021 = 471 arithmetic is correct."
+      "verdict": "confirmed",
+      "source_checked": "Saved record /tmp/srcs/britannica-columbus.txt of Encyclopaedia Britannica, 'Christopher Columbus', https://www.britannica.com/biography/Christopher-Columbus, read in a browser on the owner's own device (Mac) on 2026-12-16; this machine still cannot open britannica.com, so the page itself was not re-read here. Relied on verbatim quote 1, 'The fleet departed Palos on August 3, 1492', together with quote 2, 'on October 12 land was sighted from the Pinta' (recorded as being in the paragraph on the first voyage's Atlantic crossing). For 1021: K21, doi:10.1038/s41586-021-03972-8, https://www.nature.com/articles/s41586-021-03972-8 (fetched 2026-12-16).",
+      "note": "1492 (COL, see claim 36) - 1021 (K21) = 471; it matches the spoken 'four hundred and seventy-one years'. A year difference, which is fine as a whole-year gap."
     },
     {
       "n": 39,
