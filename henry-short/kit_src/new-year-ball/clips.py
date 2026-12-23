@@ -1206,6 +1206,7 @@ def on_chart(clock):
         tick(0.24)
     cam = scene.camera
     area("boxlight", (-0.45, -0.55, 1.75), (0.1, 0, 0.88), 0.35, 8.5, (1.0, 0.74, 0.46))
+    cam.data.lens = 52
     dolly((0.18, -0.54, 1.41), (0.088, -0.065, 0.90), (0.145, -0.45, 1.33), (0.09, -0.065, 0.89), D, shake=0.0015)
     ANIM.append(lambda t: setattr(cam.data.dof, "focus_distance", (cam.location - Vector((0.10, -0.11, 0.90))).length))
     return D
@@ -1263,7 +1264,7 @@ def office():
     for q in (0.68, 0.86, 1.05):
         box("slat", (0, 1.0 + 0.07 * q, q), (0.50, 0.018, 0.075), oak, bevel=0.006)
     box("seat", (0, 0.74, 0.435), (0.54, 0.52, 0.035), oak, bevel=0.012)
-    lantern((-0.52, 0.22, z), 0.30, 12)
+    lantern((-0.56, 0.24, z), 0.27, 12)
     pg = plain("sheet", (0.62, 0.53, 0.38), 0.9)
     for i, (x, y, a) in enumerate(((0.50, 0.10, 0.1), (0.53, 0.06, -0.12), (-0.38, -0.14, 0.35))):
         box("paper", (x, y, z + 0.001 + 0.0015 * i), (0.20, 0.29, 0.0012), pg, rot=(0, 0, a))
@@ -1284,15 +1285,26 @@ def c05b_v2():
     e, zc, rg, _ = chrono_box((0, 0, 0), 0, lid=1.92, s=0.22)
     bpy.context.view_layer.update()
     dial(e, zc, rg, s=0.22, hour=10, minute=8, sec=20)
-    e.rotation_euler.z = -PI / 2 + 0.25
-    ANIM.append(lambda t: setattr(e, "location", (0, acts.BOX(t), z + 0.003)))
+    tick(0.22)
+    # the box sits on a small sloping stand, its dial to the light and to us
+    yaw, tilt, w = -0.86, 0.40, 0.23
+    st = link(O.new("stand", None))
+    e.parent = st
+    e.location, e.rotation_euler = (0, 0, 0.012 + w / 2 * math.sin(tilt)), (tilt, 0, 0)
+    h = w * math.sin(tilt)
+    wd = scanned("slope", "wood_table_worn", 0.5, tint=(0.45, 0.24, 0.13), rough=0.4)
+    q = w / 2 * math.cos(tilt)
+    pr = mesh("wedge", [(x * w / 2, y, z) for x in (-1, 1) for y, z in ((-q, 0), (q, 0), (q, 0.010 + h), (-q, 0.010))], [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], [wd], smooth=False)
+    pr.parent = st
+    st.rotation_euler.z = yaw
+    ANIM.append(lambda t: setattr(st, "location", (0, acts.BOX(t), z + 0.001)))
     flicker(O["lamp"], O["flame"])
-    area("key", (-1.3, -0.2, 2.1), (0.05, 0.3, 1.1), 0.5, 26, (1.0, 0.72, 0.44))
-    area("rim", (1.6, 1.5, 2.3), (0, 0.2, 1.2), 0.6, 16, (1.0, 0.66, 0.38))
+    area("key", (-1.5, -0.1, 2.0), (0.05, 0.1, 1.15), 0.5, 30, (1.0, 0.72, 0.44))
+    area("rim", (1.4, 1.2, 2.2), (0, 0.0, 1.2), 0.6, 20, (1.0, 0.66, 0.38))
     area("cool", (-1.45, 2.0, 1.95), (0, 0, 1.0), 0.9, 9, (0.45, 0.62, 1.0))
     haze((0, 0, 1.4), (8, 8, 2.8), 0.02, (1, 0.9, 0.8))
-    camera((0, 0, 0), (0, 1, 0), 60, dof=2.7, fstop=4.5)
-    dolly((-1.80, -1.95, 2.02), (0.09, -0.08, 1.02), (-1.66, -1.80, 1.97), (0.08, -0.03, 1.04), D, shake=0.002)
+    camera((0, 0, 0), (0, 1, 0), 74, dof=2.0, fstop=5.6)
+    dolly((-1.62, -1.40, 1.78), (0.045, -0.095, 1.10), (-1.55, -1.33, 1.76), (0.045, -0.095, 1.11), D, shake=0.0015)
     return D
 
 
@@ -1349,6 +1361,115 @@ def c04_v2():
     rock(s, 1.5, 0.6, 0.2, 7.5)
     z = dz(-12)
     dolly((-1.35, -7.45, z + 1.70), (0.33, -3.0, z + 1.33), (-1.05, -6.95, z + 1.66), (0.36, -3.0, z + 1.30), D)
+    return D
+
+
+def c10_v3():
+    """Dawn, closer: six survivors, each doing one small human thing."""
+    D = 4.4
+    import acts
+    scene_f(True, figures=False)
+
+    def put(name, x, y, yaw, act=None):
+        o = acting.play(name, (x, y, beach_z(x, y) - 0.03), yaw)
+        if act:  # he walks: keep to the slope of the sand
+            def f(t):
+                px, py = act(t)["pos"]
+                o.location.z = beach_z(x + px * math.cos(yaw) - py * math.sin(yaw), y + px * math.sin(yaw) + py * math.cos(yaw)) - 0.03
+            ANIM.append(f)
+    put("s_sitter", -1.35, 17.9, 0.75)
+    put("s_helper", -1.35, 17.9, 0.75)
+    put("s_stagger", 3.9, 20.6, -1.25, acts.stagger)
+    put("s_sea", 0.75, 20.4, 0.05)
+    put("s_huddle", -2.9, 22.6, 0.9)
+    put("s_wipe", 3.7, 24.6, 0.3)
+    water_moves((-0.5, 0), 1.0)
+    for i, o in enumerate([o for o in scene.objects if o.name.split(".")[0] == "swash"]):
+        move(o, lambda t, i=i: (1.5 * math.sin(t * 0.75 + i * 1.5), 0.3 * t, 0.05 * math.sin(t * 0.75 + i * 1.5)))
+    foam_moves((-0.25, 0.1))
+    scene.camera.data.lens = 47
+    dolly((-2.2, 9.6, 2.05), (0.75, 24, 1.75), (-1.8, 11.0, 1.95), (0.65, 24, 1.70), D)
+    return D
+
+
+def c12_v2():
+    """Captain Wauchope looks round, takes out his watch, reads it, and looks up at the ships."""
+    D = 4.9
+    stone = harbour()
+    box("parapet", (0, 2.2, 0.36), (60, 0.55, 0.72), stone, bevel=0.03)
+    box("coping", (0, 2.2, 0.79), (60, 0.74, 0.14), stone, bevel=0.03)
+    iron = plain("bollard", (0.035, 0.033, 0.03), 0.5, metal=0.6)
+    cyl("bollard", (1.9, 0.9, 0.35), 0.17, 0.75, iron, r2=0.13)
+    ball("bcap", (1.9, 0.9, 0.74), 0.19, iron, scale=(1, 1, 0.6))
+    fig = acting.play("w_watch", (0, 0, 0), -2.05)
+    gold = plain("watchgold", (0.80, 0.52, 0.18), 0.22, metal=1.0)
+    w = link(O.new("watch", None))
+    P = [cyl("case", (0, 0, 0), 0.026, 0.011, gold, verts=64), cyl("face", (0, 0, 0.0060), 0.0225, 0.0008, plain("enamel", (0.80, 0.78, 0.72), 0.25), verts=64), ring("bow", (0, 0.034, 0), 0.007, 0.0014, gold)]
+    ink = plain("ink", (0.01, 0.01, 0.012), 0.5)
+    P += [box("hand", (0.004, 0.003, 0.0068), (0.0012, 0.011, 0.0004), ink, rot=(0, 0, -0.9)), box("hand", (-0.002, 0.007, 0.0069), (0.0009, 0.016, 0.0004), ink, rot=(0, 0, 0.3))]
+    P += [box("mark", (math.sin(TAU * i / 12) * 0.019, math.cos(TAU * i / 12) * 0.019, 0.0066), (0.0011, 0.004, 0.0003), ink, rot=(0, 0, -TAU * i / 12)) for i in range(12)]
+    for o in P:
+        o.parent = w
+    acting.carry(w, "w_watch", "L", 0.0, fig, (-0.01, -0.03, 0.035))
+    ch = lines("chain", [[(0, 0, 0)] * 14], 0.0022, gold)
+    ch.parent = fig
+    a = Vector((-0.03, -0.155, 1.02))
+
+    def chain(t):  # from the waistcoat to the watch, sagging
+        b = w.location
+        for i, p in enumerate(ch.data.splines[0].points):
+            u = i / 13
+            p.co = (*(a.lerp(b, u) - Vector((0, 0.012, 0.055)) * math.sin(u * PI)), 1)
+        w.scale = [min(1, max(0.001, (t - 1.15) / 0.12))] * 3  # it is in the pocket until the hand comes away
+        ch.hide_render = t < 1.2
+    ANIM.append(chain)
+    area("cheek", (-2.6, -2.4, 2.6), (0, 0, 1.5), 1.2, 60, (1.0, 0.86, 0.68))
+    camera((0, -5, 2), (0, 5, 1.5), 58, dof=2.9, fstop=4.0)
+    dolly((-0.35, -3.35, 1.62), (-0.18, 0.4, 1.42), (-0.25, -2.75, 1.60), (-0.14, 0.4, 1.44), D)
+    return D
+
+
+def c13_v2():
+    """The ball goes up hand over hand: two sailors on the halyard, a third shades his eyes to follow it."""
+    D = 5.5
+    c13()
+    ANIM.pop()  # that clip's camera
+    for o in scene.objects:
+        if o.name.split(".")[0] in ("P_sea1", "P_sea3", "P_gent"):  # the still figures of the first version
+            o.hide_render = True
+    hal = [o for o in scene.objects if o.name.split(".")[0] == "halyard"]
+    hal[1].hide_render = True
+    hemp = hal[1].data.materials[0]
+    R, top = Vector((0.55, -0.72, 1.30)), Vector((0.30, 0.0, 9.6))
+    lines("fall", [[R.lerp(top, k / 40 * 1.16 - 0.16) for k in range(41)]], 0.013, hemp)
+    for k in range(3):
+        ring("coil", (0.62, -0.84, 0.05 + 0.04 * k), 0.20 - 0.01 * k, 0.018, hemp)
+    for n, h in (("h_haul", (0.90, 0.43)), ("h_haul2", (-0.95, 0.30))):
+        acting.play(n, (R.x - 0.5 * h[0], R.y - 0.5 * h[1], 0.02), math.atan2(h[0], -h[1]))
+    acting.play("h_shade", (-1.45, -0.55, 0.02), 0.75)
+    dolly((2.3, -6.6, 1.75), (0.10, 0, 2.55), (3.0, -9.4, 2.9), (0.20, 3, 5.7), D)
+    return D
+
+
+Y07 = {"m07b": ["y_hat"], "m07d": ["y_hat2"], "m07e": ["y_hat3"], "m07f": ["y_point"], "f07a": ["y_turn"], "f07b": ["y_clap2"], "f07c": ["y_clap"], "m07a": ["y_point2"], "m07c": ["y_hat4"]}
+NOW = {"now1": ["n_wave", "n_jump"], "now2": ["n_pump"], "now3": ["n_clap", "n_wave3"], "now4": ["n_point"]}
+
+
+def c18_v2():
+    D = c18()
+    acting.crowd(Y07, 3, 4, cam=(0, -172))
+    return D
+
+
+def c19_v2():
+    D = c19()
+    acting.crowd(NOW, 4, 5, cam=(1.2, -13.8))
+    return D
+
+
+def c20_v2():
+    D = c20()
+    acting.crowd(NOW, 4, 6, cam=(0.3, -31))
     return D
 
 

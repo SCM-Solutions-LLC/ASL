@@ -123,7 +123,11 @@ class Fig:
             kd.balance()
             for o, c, b in self.fix:
                 if b.startswith("cloth"):
-                    ix = np.array([[i for _, i, _ in kd.find_n(v, 5)] for v in c])
+                    if o.name.startswith("tails"):  # they hang from the waist of the coat, not from the thighs
+                        top = np.where(C[:, 2] > c[:, 2].max() - 0.03)[0]
+                        ix = np.array([top[np.argsort(((C[top] - (v[0], v[1], c[:, 2].max())) ** 2).sum(1))[:24]] for v in c])
+                    else:
+                        ix = np.array([[i for _, i, _ in kd.find_n(v, 5)] for v in c])
                     self.cloth[o.name] = (ix, c - C[ix].mean(1))
         # rest data for the feet
         for b in pb:
@@ -430,6 +434,46 @@ def tails(rig, objs, col, length=0.50):
     return out
 
 
+def tailcoat(col, breeches, hang=True):
+    """A plain broadcloth coat of the 1810s: standing collar with a deep fall, white neckcloth, two rows of buttons, turned-back cuffs, long tails."""
+    def f(rig, objs):
+        import clips
+        cloth = clips.wool("broadcloth", col)
+        coat = next(o for k, o in objs.items() if "suit" in k)
+        coat.data.materials[0] = cloth
+        if len(coat.data.materials) > 1:
+            coat.data.materials[1] = clips.wool("kersey", breeches, 0.7)
+        bpy.context.view_layer.update()
+        out = neck(rig, col)[:2]
+        a = bone_world(rig, "neck01", False)
+        ax = (bone_world(rig, "head", False) - a).normalized()
+
+        def fall(u, v):  # stands up the neck, folds over and lies back down on the shoulders
+            q = (u - 0.5) * 4.7
+            up = -0.045 + 0.088 * min(1, v / 0.5) if v < 0.5 else 0.043 - 0.072 * (v - 0.5) / 0.5
+            r = 0.080 + 0.006 * v / 0.5 if v < 0.5 else 0.088 + 0.030 * ((v - 0.5) / 0.5) ** 1.3
+            return tuple(a + ax * up + V((math.sin(q) * r * 1.05, math.cos(q) * r + 0.010, 0)))
+        c = grid("collar", 48, 12, fall, [cloth])
+        c.modifiers.new("t", "SOLIDIFY").thickness = 0.004
+        c["bone"] = "neck01"
+        out += [c] + buttons(rig, objs, xs=(0.075,), z0=0.99, z1=1.20, n=5, r=0.012)
+        for s in "LR":
+            w0, w1 = bone_world(rig, "lowerarm02." + s, True), bone_world(rig, "lowerarm02." + s, False)
+            x = (w1 - w0).normalized()
+            q = x.to_track_quat("Z", "Y").to_matrix()
+            k = grid("cuff", 40, 4, lambda u, v: tuple(w0 + x * (0.010 + 0.080 * v) + q @ V((math.cos(u * TAU), math.sin(u * TAU), 0)) * (0.046 + 0.006 * v)), [cloth])
+            fr = grid("cufflinen", 40, 2, lambda u, v: tuple(w0 + x * (-0.012 + 0.026 * v) + q @ V((math.cos(u * TAU), math.sin(u * TAU), 0)) * (0.037 + 0.003 * math.sin(u * TAU * 9) * (1 - v))), [plain("neckcloth", (0.62, 0.60, 0.55), 0.9, sheen=0.2)])
+            k["bone"] = fr["bone"] = "lowerarm02." + s
+            out += [k, fr]
+        if hang:
+            T = tails(rig, objs, col)
+            for o in T:
+                o.data.materials[0] = cloth
+            out += T
+        return out
+    return f
+
+
 def buttons(rig, objs, col=(0.75, 0.50, 0.16), xs=(0.055,), z0=0.98, z1=1.22, n=5, r=0.011):
     m, out = plain("buttonm", col, 0.3, metal=0.9), []
     for x in xs:
@@ -557,6 +601,50 @@ def held(o, name, side, offset=0.0, M=Matrix(), parent=None):
         A, B = (Matrix(T[k % len(T)][:4]) for k in (i, i + 1))
         o.matrix_basis = A.lerp(B, x - i) @ M
     ANIM.append(f)
+
+
+def carry(o, name, side, offset, fig, d=(0, 0, 0), face=(0, -0.05, 1.52)):
+    """Prop `o` (its face along +z) at the knuckles of a played figure, moved by `d` in the figure's space and turned to its eyes."""
+    T = load(name)[2]["tracks"][side]
+    o.parent = fig
+
+    def f(t):
+        x = max(0.0, min(len(T) - 1.0001, (t + offset) * RATE))
+        i = int(x)
+        p = V(T[i][4]).lerp(V(T[i + 1][4]), x - i) + V(d)
+        o.location = p
+        o.rotation_euler = (V(face) - p).to_track_quat("Z", "Y").to_euler()
+    ANIM.append(f)
+
+
+def crowd(roles, k=3, seed=1, hug=None, cam=(0, 0)):
+    """Give every cast figure already standing in the scene something to do. `roles`: cast name -> acts, dealt so that
+    neighbours differ; k phases of each. `hug`: a spot (x, y, z, yaw) cleared for two friends."""
+    import random
+    R, obs = random.Random(seed), {}
+    for o in scene.objects:
+        if o.type == "MESH" and o.name.startswith("P_") and o.name[2:].split(".")[0] in roles and not o.hide_render:
+            obs.setdefault(o.name[2:].split(".")[0], []).append(o)
+    if hug:
+        x, y, z, yaw = hug
+        for L in obs.values():
+            for o in [o for o in L if math.hypot(o.location.x - x, o.location.y - y) < 0.72]:
+                L.remove(o)
+                bpy.data.objects.remove(o)
+        for n in ("n_hugL", "n_hugR"):
+            play(n, (x, y, z), yaw)
+    n = 0
+    for who, L in obs.items():
+        L.sort(key=lambda o: math.hypot(o.location.x - cam[0], o.location.y - cam[1]))
+        M = []
+        for j in range(k):
+            for a in roles[who]:
+                loop, dur = load(a)[2]["loop"], len(load(a)[1]) / RATE
+                M.append(clock(a, dur * j / k + R.random() * 0.4 if loop else 0.65 * j + R.random() * 0.3, R.uniform(0.92, 1.06)))
+        for i, o in enumerate(L):
+            o.data = M[i % len(M)] if i < 3 * len(M) else R.choice(M)
+            n += 1
+    print("CROWD", n, {k_: len(v) for k_, v in obs.items()}, flush=True)
 
 
 def sheet(items, out, n=8, dur=None, yaw=0.7, size=(200, 360), look=(0, 0, 0.9), width=2.3):

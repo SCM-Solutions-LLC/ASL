@@ -8,7 +8,7 @@ from PIL import Image
 A, B, O = map(Path, sys.argv[1:4])
 t0, t1 = map(float, sys.argv[4:6] or (2.4, 3.0))
 O.mkdir(parents=True, exist_ok=True)
-for p in sorted(B.glob("????.png")):
+for p in sorted({q.name: q for d in (A, B) for q in d.glob("????.png")}.values(), key=lambda q: q.name):
     u = min(1.0, max(0.0, (int(p.stem) / 30 - t0) / (t1 - t0)))
     u = u * u * (3 - 2 * u)
     f = [np.asarray(Image.open(d / p.name).convert("RGB"), float) for d, w in ((A, 1 - u), (B, u)) if w > 0]

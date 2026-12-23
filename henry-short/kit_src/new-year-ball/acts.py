@@ -2,7 +2,7 @@
 Figures that touch each other share one space and are played at the same spot."""
 from math import cos, pi as PI, sin, tau as TAU
 
-from acting import K, belts, buttons, mix, neck, swing, tails, walk
+from acting import K, belts, buttons, mix, neck, swing, tails, tailcoat, walk
 from people import CAST, CASTAWAYS
 
 st = lambda x=0.105, y=0.06, z=0.0, yaw=0.13, pitch=0.0: (x, y, z, yaw, pitch)
@@ -100,38 +100,39 @@ def talker(seed=0, other=1):
 
 
 # ---------------------------------------------------------------- the owner's office: world space, desk top at 0.78
-CAP, OWN = (0.06, -0.80), (0.0, 0.66)
-BOX = lambda t: K(t, (0.15, -0.26), (1.25, 0.03), (2.45, 0.03), (3.35, -0.24))
+CAP, OWN = (0.10, -0.74), (0.0, 0.60)
+BOX = lambda t: K(t, (0.10, -0.20), (0.95, 0.05), (2.25, 0.05), (2.95, -0.25))
 c_ = lambda x, y, z: (CAP[0] - x, CAP[1] - y, z)  # world to the captain's space (he faces +y)
 o_ = lambda x, y, z: (x - OWN[0], y - OWN[1], z)
 
 
 def master(t):
-    """Slides the clock across the desk, waits, takes the refusal."""
+    """Slides the clock across with the far hand, waits, and takes the refusal."""
     y = BOX(t)
-    on = 1 - K(t, (1.35, 0.0), (2.0, 1.0))
-    sad = K(t, (2.5, 0.0), (3.6, 1.0))
-    open_ = K(t, (1.4, 0.0), (1.95, 1.0), (2.6, 1.0), (3.4, 0.0))
-    # his left hand is on the +x side of the box once he faces it
-    return dict(lean=K(t, (0, 0.20), (1.25, 0.42), (2.0, 0.20), (2.7, 0.18), (3.7, 0.08)), look=K(t, (0.9, 0.0), (1.6, -0.06)), nod=K(t, (0, 0.38), (0.9, 0.34), (1.5, 0.02), (2.5, 0.0), (3.5, 0.40)), drop=0.02 + 0.015 * sad, roll=0.06 * open_,
-                feet={"L": st(0.12, -0.12, yaw=0.1), "R": st(-0.12, 0.10, yaw=-0.2, pitch=0.10)},
-                **{"arm.L": ("to", mix(c_(-0.20, -0.42 + 0.12 * open_, 0.80 + 0.20 * open_), c_(-0.125, y - 0.17, 0.855), on), (0.6, -0.4, -0.7)), "arm.R": ("to", mix(c_(0.30, -0.42, 0.815), c_(0.125, y - 0.17, 0.855), on), (0.6, -0.4, -0.7)),
-                   "wrist.L": mix((0.10, 1, 0.25), (-0.25, 1, -0.12), on), "wrist.R": mix((0.0, 1, -0.25), (-0.25, 1, -0.12), on), "palm.L": 0.9 * open_})
+    on = K(t, (1.05, 1.0), (1.55, 0.0), (2.45, 0.0), (2.85, 0.0))
+    ask = K(t, (1.05, 0.0), (1.6, 1.0), (2.3, 1.0), (3.0, 0.0))  # the open hand: please
+    sad = K(t, (2.6, 0.0), (3.4, 1.0))
+    push = c_(0.13, y - 0.19, 0.90)
+    return dict(lean=K(t, (0, 0.16), (0.95, 0.34), (1.6, 0.22), (2.6, 0.20), (3.4, 0.10)), look=K(t, (0.7, 0.05), (1.3, -0.05)), nod=K(t, (0, 0.30), (0.7, 0.24), (1.2, -0.02), (2.5, 0.0), (3.4, 0.62)), drop=0.02 + 0.03 * sad, roll=0.05 * ask,
+                feet={"L": st(0.12, -0.10, yaw=0.1), "R": st(-0.12, 0.10, yaw=-0.2, pitch=0.10)},
+                **{"arm.R": ("to", mix(mix((-0.24, -0.16, 0.84), c_(0.26, -0.30, 1.02 + 0.02 * sin(t * 5)), ask), push, on), (0.7, -0.3, -0.7)), "palm.R": 0.9 * ask,
+                   "arm.L": ("to", (0.25, -0.03, 0.79), (0.7, 0.7, -0.3)), "fist.L": 0.35, "shrug.L": -0.10 * sad, "shrug.R": -0.10 * sad, "wrist.R": mix((0.0, 1, 0.25), (0.1, 1, -0.05), on)})
 
 
 def owner(t):
-    """Seated. Bends to look, looks up, shakes the head, and pushes the clock back."""
+    """Seated. Bends to look, sits back, shakes the head with a palm up, and pushes the clock away."""
     y = BOX(t)
-    see = K(t, (0.5, 0.0), (1.2, 1.0), (1.55, 1.0), (2.0, 0.25))
-    no = K(t, (1.45, 0.0), (1.75, 1.0), (3.1, 0.8), (3.8, 0.1))
-    push = K(t, (2.15, 0.0), (2.6, 1.0), (3.4, 1.0), (3.95, 0.0))
-    stop = K(t, (1.35, 0.0), (1.75, 1.0), (2.15, 1.0), (2.6, 0.0))
-    palm = o_(-0.20 + 0.05 * sin((t - 1.4) * 9), 0.22, 1.08)
-    rest = o_(-0.24, 0.26, 0.815), o_(0.26, 0.24, 0.815)
-    return dict(drop=0.36, lean=0.10 + 0.22 * see + 0.20 * push, look=0.50 * no * sin((t - 1.5) * 7.6), nod=0.04 + 0.34 * see - 0.02 * no, side=0.04 * no, roll=0.05 * no * sin((t - 1.5) * 7.6 + 1),
+    see = K(t, (0.35, 0.0), (0.9, 1.0), (1.05, 1.0), (1.4, 0.0))
+    no = K(t, (1.05, 0.0), (1.25, 1.0), (3.2, 1.0), (3.8, 0.2))
+    stop = K(t, (1.0, 0.0), (1.4, 1.0), (2.0, 1.0), (2.3, 0.0))
+    push = K(t, (1.95, 0.0), (2.28, 1.0), (3.0, 1.0), (3.6, 0.0))
+    w = sin((t - 1.15) * 8.4)
+    rest = o_(-0.22, 0.24, 0.815), o_(0.24, 0.22, 0.815)
+    palm = o_(-0.17 + 0.04 * w * stop, 0.20, 1.13)
+    return dict(drop=0.36, lean=0.08 + 0.24 * see - 0.05 * stop + 0.26 * push, look=0.55 * no * w, nod=0.02 + 0.36 * see - 0.04 * no, side=0.03 * no, roll=0.04 * no * w,
                 feet={"L": st(0.13, -0.36), "R": st(-0.13, -0.32)}, alive=0.4,
-                **{"arm.R": ("to", mix(mix(rest[0], palm, stop), o_(-0.120, y + 0.17, 0.855), push), (0.8, -0.4, -0.5)), "arm.L": ("to", mix(rest[1], o_(0.120, y + 0.17, 0.855), push), (0.8, -0.4, -0.5)),
-                   "wrist.R": mix(mix((-0.4, 1, -0.10), (-0.1, 0.35, 1), stop), (-0.1, 1, 0.45), push), "palm.R": 0.5 * stop, "wrist.L": mix((-0.4, 1, -0.10), (-0.1, 1, 0.45), push), "fist.R": 0.15, "fist.L": 0.15})
+                **{"arm.R": ("to", mix(mix(rest[0], palm, stop), o_(-0.13, y + 0.19, 0.90), push), (0.8, -0.4, -0.5)), "arm.L": ("to", mix(rest[1], o_(0.11, y + 0.19, 0.90), push), (0.8, -0.4, -0.5)),
+                   "wrist.R": mix(mix((-0.4, 1, -0.10), (0.0, 0.25, 1), stop), (0.0, 1, 0.55), push), "wrist.L": mix((-0.4, 1, -0.10), (0.0, 1, 0.55), push), "fist.R": 0.15 * (1 - stop), "fist.L": 0.15})
 
 
 # ---------------------------------------------------------------- survivors
@@ -325,8 +326,27 @@ def n_hug(side, T=4.0):
 BR = dict(garment="male_elegantsuit01")
 civil = lambda col, cr=(0.62, 0.60, 0.55): lambda rig, objs: neck(rig, col, cr) + tails(rig, objs, col) + buttons(rig, objs)
 redcoat = lambda rig, objs: neck(rig, (0.62, 0.42, 0.06), (0.02, 0.02, 0.02), knot=False) + tails(rig, objs, (0.36, 0.02, 0.018), 0.34) + belts(rig, objs)
-MASTER = dict(finish=civil((0.012, 0.018, 0.040)), coat=(0.012, 0.018, 0.040), legs=(0.42, 0.38, 0.30), waist=0.84, age="middle", hairc=(0.12, 0.08, 0.05))
-OWNER = dict(finish=lambda rig, objs: neck(rig, (0.085, 0.045, 0.028)) + buttons(rig, objs), coat=(0.085, 0.045, 0.028), legs=(0.09, 0.085, 0.08), waist=0.84, age="old", hairc=(0.42, 0.40, 0.37), weight=0.72)
+
+
+def post_captain(rig, objs):
+    """The undress coat of scenes.uniform, every piece tied to the cloth or the limb it sits on."""
+    import bpy
+    from kit import plain
+    import scenes
+    had = set(bpy.data.objects)
+    scenes.uniform(rig, objs, plain("wire", (0.50, 0.30, 0.075), 0.5, metal=0.75))
+    out = [o for o in bpy.data.objects if o not in had]
+    for o in out:
+        n = o.name.split(".")[0]
+        bpy.context.view_layer.update()
+        c = sum(((o.matrix_world @ type(o.location)(v)) for v in o.bound_box), type(o.location)()) / 8
+        s = "L" if c.x > rig.location.x else "R"
+        o["bone"] = "neck01" if n in ("stock", "collar") else "lowerarm02." + s if n == "cuff" else "cloth:root" if n == "tails" else "cloth:shoulder01." + s if n in ("strap", "epaulette", "bullion") else "cloth:spine02"
+    return out
+
+
+MASTER = dict(finish=tailcoat((0.010, 0.012, 0.018), (0.42, 0.40, 0.35)), coat=(0.010, 0.012, 0.018), legs=(0.52, 0.49, 0.42), waist=0.84, age="middle", hairc=(0.12, 0.08, 0.05))
+OWNER = dict(finish=tailcoat((0.060, 0.030, 0.018), (0.10, 0.09, 0.08), hang=False), coat=(0.085, 0.045, 0.028), legs=(0.09, 0.085, 0.08), waist=0.84, age="old", hairc=(0.42, 0.40, 0.37), weight=0.72)
 GENT, SOL1, SOL2 = dict(CAST["gent"], finish=civil((0.05, 0.04, 0.03))), dict(CAST["sol1"], finish=redcoat), dict(CAST["sol2"], finish=redcoat)
 ACTS = {
     "d_lady": (CAST["lady2"], lady_child, 3.8, dict(seed=16)), "d_tug": (CAST["girl"], child_tug, 3.8, dict(seed=19)),
@@ -337,8 +357,8 @@ ACTS = {
     "o_master": (MASTER, master, 4.2, dict(seed=31)), "o_owner": (OWNER, owner, 4.2, dict(seed=33)),
     "s_stagger": (CASTAWAYS["cas1"], stagger, 4.4, dict(seed=11)), "s_helper": (CASTAWAYS["cas2"], helper, 4.4, dict(seed=12)), "s_sea": (CASTAWAYS["cas3"], to_sea, 4.4, dict(seed=13)),
     "s_sitter": (CASTAWAYS["cas4"], sitter, 4.4, dict(seed=14)), "s_huddle": (CASTAWAYS["cas5"], huddle, 4.4, dict(seed=15)), "s_wipe": (CASTAWAYS["cas6"], straighten, 4.4, dict(seed=16)),
-    "h_haul": (CAST["sea3"], haul(0.85, -0.5), 5.6, dict(seed=22)), "h_haul2": (CAST["sea1"], haul(0.85, -0.3, ph=0.35, turn_at=glance), 5.6, dict(seed=20)), "h_shade": (GENT, shade, 5.6, dict(seed=15)),
-    "w_watch": (dict(coat=(0.0085, 0.0115, 0.026), legs=(0.60, 0.58, 0.52), waist=0.84, hatk="cocked", hatc=(0.008, 0.008, 0.010), hairc=(0.10, 0.06, 0.035), height=0.55, weight=0.42), watch, 5.0, dict(seed=23)),
+    "h_haul": (CAST["sea3"], haul(0.85, -0.5, y=-0.50, hi=1.66), 5.6, dict(seed=22)), "h_haul2": (CAST["sea1"], haul(0.85, -0.3, y=-0.50, hi=1.66, ph=0.35, turn_at=glance), 5.6, dict(seed=20)), "h_shade": (GENT, shade, 5.6, dict(seed=15)),
+    "w_watch": (dict(finish=post_captain, coat=(0.0085, 0.0115, 0.026), legs=(0.60, 0.58, 0.52), waist=0.84, hatk="cocked", hatc=(0.008, 0.008, 0.010), hairc=(0.10, 0.06, 0.035), height=0.55, weight=0.42), watch, 5.0, dict(seed=23)),
     "y_point": (CAST["m07f"], c07_point, 7.2, dict(seed=30)), "y_hat": (CAST["m07b"], hatter("R", 1.0), 7.2, dict(seed=26)), "y_hat2": (CAST["m07d"], hatter("L", 1.6), 7.2, dict(seed=28)), "y_hat3": (CAST["m07e"], hatter("R", 0.4, 1.4), 7.2, dict(seed=32)),
     "y_turn": (CAST["f07a"], c07_turn, 7.2, dict(seed=29)), "y_clap": (CAST["f07c"], c07_clap, 7.2, dict(seed=34)), "y_clap2": (CAST["f07b"], c07_clap, 7.2, dict(seed=30)), "y_point2": (CAST["m07a"], c07_point, 7.2, dict(seed=25)), "y_hat4": (CAST["m07c"], hatter("R", 0.8, 1.2), 7.2, dict(seed=27)),
     "n_wave": (CAST["now1"], n_wave, 3.2, dict(seed=35, loop=True)), "n_jump": (CAST["now1"], n_jump, 2.6, dict(seed=35, loop=True)), "n_pump": (CAST["now2"], n_pump, 2.8, dict(seed=36, loop=True)), "n_clap": (CAST["now3"], n_clap, 2.8, dict(seed=37, loop=True)),
