@@ -2166,8 +2166,22 @@ def c19b_v4():
 
 
 c13_v4, c15_v4 = black_ball(c13_v2), black_ball(c15_v2)
+c19c_v4, c20_v5 = c19c_v3, c20_v4
+
+# captions cover the bottom quarter of the picture: these shots are framed higher (share of the height) and wider (lens factor)
+RAISE = {"c13_v4": (0.08, 1), "c15_v4": (0.17, 0.75), "c19_v5": (0.19, 1), "c19b_v4": (0.15, 1), "c19c_v4": (0.18, 1), "c20_v5": (0.18, 1)}
+
+
+def framed(name):
+    D = globals()[name]()
+    if name in RAISE:
+        up, wide = RAISE[name]
+        c = scene.camera.data
+        c.shift_y -= up
+        c.lens *= wide
+    return D
 
 
 if __name__ == "__main__":
     acting.TOY = acting.TOY or args.scene in toy.SOFT
-    render_clip(globals()[args.scene]())
+    render_clip(framed(args.scene))
