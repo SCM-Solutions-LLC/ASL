@@ -412,6 +412,13 @@ def make(name, o, S, tracks, rate, loop=False, vary=None, mix=False):
     Ed = Ed[old[Ed[:, 0]] & old[Ed[:, 1]]]
     deg = np.maximum(1, np.bincount(Ed.ravel(), minlength=len(idx)))
     tri = np.array([(p.vertices[0], p.vertices[1], p.vertices[2]) for p in m2.polygons if old[p.vertices[0]]])
+    # small metal things sit on the cloth and ride with the nearest bit of it, so that the plumper cloth does not swallow them
+    metal = set(ids("button", "wire")) - set(hat.tolist())
+    pin = np.array([k_ for k_, i in enumerate(idx) if i in metal], int)
+    if len(pin):
+        soft[pin] = puff[pin] = False
+        cl = np.flatnonzero(puff)
+        near_ = cl[[int(((X[idx[cl]] - X[idx[p]]) ** 2).sum(1).argmin()) for p in pin]]
     A0, seed = X[good], (sum(map(ord, name)) + 31 * (vary or 0)) % 97
     ty, tp = TURN.get(name, (0, 0))
     calm = CALM.get(name[0] if name[1] == "_" else "", {})
@@ -441,7 +448,10 @@ def make(name, o, S, tracks, rate, loop=False, vary=None, mix=False):
         fn = np.cross(q[tri[:, 1]] - q[tri[:, 0]], q[tri[:, 2]] - q[tri[:, 0]])
         nr = np.stack([np.bincount(tri.T.ravel(), np.tile(fn[:, i], 3), len(q)) for i in range(3)], 1)
         nr /= np.maximum(1e-12, np.linalg.norm(nr, axis=1))[:, None]
-        out = np.where(puff[:, None], q + 0.014 * nr, q)
+        new_ = np.where(puff[:, None], q + 0.014 * nr, q)
+        if len(pin):
+            new_[pin] = out[pin] + (new_ - out)[near_] + 0.004 * nr[near_]
+        out = new_
         extra = [c + h @ B.T]
         f = t * rate
         for sd, T in tracks.items():
