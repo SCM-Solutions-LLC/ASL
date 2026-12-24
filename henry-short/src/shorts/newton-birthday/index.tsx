@@ -181,9 +181,10 @@ const TwoDates: React.FC = () => {
   const k1 = inOut(ramp(f, a, F.dec));
   const k2 = inOut(ramp(f, F.france - 22, F.jan - 4));
   const k3 = inOut(ramp(f, F.two - 24, F.old));
+  const drift = ramp(f, a, F.old); // a slow push the whole way, so the map never stands still
   const lon = lerp(lerp(-1.0, -0.8, k1), 0.9, k2) + k3 * 1.6;
   const lat = lerp(lerp(52.2, 52.4, k1), 50.4, k2) - k3 * 0.7;
-  const scale = lerp(lerp(3400, 5000, k1), 4200, k2) * u * (1 - 0.28 * k3);
+  const scale = lerp(lerp(3400, 5000, k1), 4200, k2) * u * (1 - 0.28 * k3) * (1 + 0.16 * drift);
   const P = mapProj(W, H, lon, lat, scale);
   const [ex, ey] = P(WOOLSTHORPE) ?? [0, 0];
   const [px, py] = P(PARIS) ?? [0, 0];

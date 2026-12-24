@@ -835,10 +835,10 @@ def spring():
     xs = tiles([(str(n), (0.78, 0.70, 0.54)) for n in range(10, 23)])
     R = random.Random(2)
     for _ in range(240):
-        x, y = R.uniform(-1.4, 5.4), R.choice((R.uniform(0.3, 1.6), R.uniform(-0.9, -0.28)))
+        x, y = R.uniform(-1.4, 5.4), R.choice((R.uniform(0.3, 1.6), R.uniform(-0.95, -0.46)))
         Limb(0.012, 0.003, mat((0.16, 0.38, 0.08)), caps=(False, False)).set((x, y, 0), (x + R.uniform(-0.05, 0.05), y, R.uniform(0.06, 0.15)))
     for x in (xs["11"], xs["21"], xs["16"]):
-        text("MARCH", (x, 0.36, 0.01), 0.15, mat((0.95, 0.92, 0.80)), rot=(0.35, 0, 0), depth=0.012)
+        text("MARCH", (x, -0.36, 0.01), 0.17, mat((0.95, 0.92, 0.80)), rot=(0.35, 0, 0), depth=0.012)
     e = empty()
     lathe([(0, 0), (0.10, 0), (0.105, 0.03), (0.05, 0.06), (0, 0.065)], mat((0.20, 0.10, 0.05)), parent=e)
     Limb(0.016, 0.013, mat((0.12, 0.36, 0.07)), parent=e).set((0, 0, 0.05), (0, -0.01, 0.40))

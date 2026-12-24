@@ -3,10 +3,10 @@
 Status: **draft, not approved, nothing uploaded.** Made 23 Dec 2026 (ET) by the scheduled draft run.
 
 - Script: `script/newton-birthday.txt` (with its SOURCES block). Short: `src/shorts/newton-birthday/`, compositions `newton-birthday-Clay` (9:16) and `newton-birthday-ClayWide` (builds, not reviewed frame by frame).
-- Length: @LEN@. Voice: Qwen3-TTS channel voice, 158 words a minute, checked word by word with faster-whisper (every word matches the script).
+- Length: 1:55 (voice 1:51, then the follow card). Voice: Qwen3-TTS channel voice, 158 words a minute, checked word by word with faster-whisper (every word matches the script).
 - Structure: a newborn nobody expects to live, the reveal, why his birthday has two dates, and the turn: he later drafted a calendar that moved Christmas.
 - Visuals: clay scenes made for this short (`tools/blender/newton_birthday.py`), a map, Newton's portrait and a 1582 painting of Pope Gregory's calendar commission. No headline boxes, no on-screen credits.
-- Fact-check (`factcheck/newton-birthday.json`): @FC@
+- Fact-check (`factcheck/newton-birthday.json`): 39 of 39 claims confirmed on the final script, on-screen words, thumbnails and captions (24 Dec 2026). Three earlier passes led to small wording fixes, attribution in the captions and a new portrait: the first file was filed as a copy that turned out to date from 1992.
 
 ## Thumbnail / cover (asks, does not answer)
 
@@ -61,4 +61,10 @@ If you were born on Christmas Day, would you move your birthday, or keep it?
 
 Pictures: Isaac Newton by Godfrey Kneller, 1689, and a Siena panel of 1582-83 (both public domain). Map: Natural Earth, present-day borders. Clay scenes are illustrations.
 
-@NEEDS@
+## Needs Saawan
+
+1. Watch the video and say yes or list changes. Nothing is approved or uploaded.
+2. Open Newton's own draft once and find the line that moves Christmas "to the 1st of Ianuary or perhaps to the 2d": https://www.newtonproject.ox.ac.uk/view/texts/normalized/THEM00279 . The site is blocked for these runs, so the checker saw that line only as search-result text.
+3. To let later runs check it directly, allow `newtonproject.ox.ac.uk` (and `exhibitions.lib.cam.ac.uk`) in the drafts environment.
+4. The Belenkiy and Vila Echagüe paper was read only as an abstract. Lines 15 and 18 ("the Royal Society asked Newton", "stayed in his private papers") rest on it.
+5. The portrait photo is of a painting owned by the Earl of Portsmouth. The painting is public domain and Commons tags the photo the same way; the Cambridge page says it was reproduced there by permission.
