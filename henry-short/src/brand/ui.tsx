@@ -20,42 +20,8 @@ const useWindow = (from: number, to: number, swap: number) => {
   return Math.min(inn, outO);
 };
 
-/** White box, top left. Line 1 in ink, line 2 in red. On screen at frame 0 for the hook. */
-export const HeadlineBox: React.FC<{ line1: string; line2?: string; from?: number; to?: number }> = ({
-  line1,
-  line2,
-  from = 0,
-  to = Infinity,
-}) => {
-  const L = useLayout();
-  const h = brand(L).headline;
-  const o = useWindow(from, to, MOTION.headlineSwap);
-  const frame = useCurrentFrame();
-  const dx = from <= 0 ? 0 : interpolate(frame, [from, from + MOTION.headlineSwap], [-24, 0], { ...clamp, easing: out });
-  return (
-    <div
-      style={{
-        position: "absolute",
-        left: h.x,
-        top: h.y,
-        maxWidth: h.maxWidth,
-        background: COLOR.white,
-        padding: `${h.padY}px ${h.padX}px`,
-        fontFamily: CAPTION,
-        fontWeight: 900,
-        fontSize: h.fontSize,
-        lineHeight: 1.08,
-        letterSpacing: "-0.02em",
-        color: COLOR.ink,
-        opacity: o,
-        translate: `${dx}px 0px`,
-      }}
-    >
-      <div>{line1}</div>
-      {line2 ? <div style={{ color: COLOR.red }}>{line2}</div> : null}
-    </div>
-  );
-};
+/** Headline box, retired 2026-12-14 (owner): every video carries captions, so it draws nothing. Calls stay so old shorts still build. */
+export const HeadlineBox: React.FC<{ line1: string; line2?: string; from?: number; to?: number }> = () => null;
 
 /**
  * A thin white line from a yellow dot on the subject (x1,y1) to a label at (x2,y2). The dot pops,
