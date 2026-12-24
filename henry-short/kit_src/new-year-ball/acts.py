@@ -203,6 +203,54 @@ def straighten(t):
     return p
 
 
+# ---------------------------------------------------------------- the deck as she strikes (at HIT seconds)
+HIT = 1.2
+JOLT = lambda t, d=0.0, rest=0.4: K(t, (HIT + d, 0.0), (HIT + d + 0.28, 1.0), (HIT + d + 1.1, rest), (HIT + d + 1.9, rest + 0.12), (HIT + d + 3.0, rest))
+
+
+def scott(t):
+    """Charles Scott on a rope: braced, thrown against it, looks round at the mast, reaches out to the others, holds on again."""
+    j, sh = JOLT(t), 0.012 * sin(t * 9.0)
+    r = K(t, (2.35, 0.0), (2.85, 1.0), (3.75, 1.0), (4.25, 0.0))
+    w = K(t, (HIT, 0.0), (HIT + 0.35, 1.0))
+    hold = lambda x, z: (x + sh, -0.36, z - 0.10 * j)
+    return dict(pos=(0.05 * j, -0.05 * j), lean=0.10 + 0.30 * j, side=-0.10 * j + 0.10 * r, twist=-0.25 * r, drop=0.03 + 0.055 * j,
+                look=K(t, (0, 0.35), (0.7, 0.25), (1.35, -0.15), (1.9, -0.95), (2.4, -0.90), (2.9, -0.75), (3.8, -0.55), (4.3, 0.15)), nod=K(t, (0, -0.12), (1.2, 0.0), (1.5, 0.42), (2.0, -0.28), (2.6, -0.05), (4.3, 0.05)) - 0.25 * j,
+                feet={"L": st(0.16 + 0.05 * w, 0.03 - 0.05 * w, 0.03 * sin(PI * w), 0.30), "R": st(-0.15, 0.12, yaw=-0.30, pitch=0.12 * j)},
+                **{"arm.L": ("to", hold(0.035, 1.42), (0.7, -0.1, -1.0)), "fist.L": 1.0, "arm.R": ("to", mix(hold(-0.035, 1.12), (-0.60, -0.16, 1.32 + 0.03 * sin(t * 8)), r), (0.9, -0.3, -0.6)), "fist.R": 1.0 - 0.9 * r})
+
+
+def shelter(t):
+    """A mother bent over her child, both arms round it, thrown a little and holding tighter."""
+    j = JOLT(t, 0.05)
+    return dict(pos=(0.07 * j, 0.0), lean=0.34 + 0.16 * j + 0.02 * sin(t * 5), drop=0.05 + 0.07 * j, side=-0.08 * j, nod=K(t, (0, 0.15), (0.8, 0.0), (1.5, 0.50), (3.4, 0.42), (4.4, 0.25)), look=K(t, (0, 0.5), (0.9, 0.35), (1.5, 0.0), (3.2, 0.0), (4.2, -0.4)),
+                feet={"L": st(0.15, 0.06, yaw=0.25), "R": st(-0.14, 0.12, yaw=-0.25)},
+                **{"arm.L": ("to", (0.10 + 0.07 * j, -0.47, 0.86 - 0.05 * j), (0.9, -0.2, -0.4)), "wrist.L": (-1, 0.1, -0.1), "arm.R": ("to", (-0.10 + 0.07 * j, -0.47, 0.76 - 0.05 * j), (0.9, -0.2, -0.4)), "wrist.R": (-1, 0.1, -0.1)})
+
+
+def cling(t):
+    """The child, face against her, arms round her waist."""
+    j = JOLT(t, 0.05)
+    return dict(pos=(0.07 * j, -0.37), yaw=PI, lean=0.12 + 0.06 * j, nod=0.10, look=0.7 + 0.1 * sin(t * 2), drop=0.02 + 0.05 * j, feet={"L": (-0.08, -0.40, 0, PI, 0), "R": (0.08, -0.40, 0, PI, 0)},
+                **{"arm.L": ("to", (-0.17 + 0.07 * j, -0.12, 0.72), (0.9, 0.1, -0.3)), "arm.R": ("to", (0.17 + 0.07 * j, -0.12, 0.72), (0.9, 0.1, -0.3))})
+
+
+def embrace(t):
+    """Both arms round the mast, cheek to it (its axis stands 0.66 ahead)."""
+    j, f = JOLT(t, 0.03), 0.02 * sin(t * 7)
+    return dict(pos=(0.0, -0.08 * j), lean=0.20 + 0.12 * j, drop=0.05 + 0.15 * j, look=K(t, (0, 0.6), (1.2, 0.5), (1.7, -0.6), (3.0, -0.8), (4.2, -0.3)), nod=K(t, (1.2, 0.0), (1.6, 0.3), (2.2, -0.35), (4.2, -0.1)),
+                feet={"L": st(0.20, 0.10, yaw=0.3), "R": st(-0.18, 0.25, yaw=-0.3, pitch=0.2 * j)}, **{f"arm.{s}": ("to", (sx * 0.40, -0.52, 1.34 - 0.12 * j + f * sx), (1.0, 0.3, 0.0)) for s, sx in (("L", 1), ("R", -1))}, **{"fist.L": 0.3, "fist.R": 0.3})
+
+
+def at_rail(d=0.0, back=-0.7):
+    """Two hands on the rail (0.42 ahead, 1.30 up); flung on to it, ducks the water, looks back at the others."""
+    def f(t):
+        j = JOLT(t, d, 0.35)
+        return dict(pos=(0, -0.05 * j), lean=0.18 + 0.32 * j, drop=0.05 + 0.18 * j, nod=0.05 + 0.45 * K(t, (HIT + d, 0.0), (HIT + d + 0.25, 1.0), (HIT + d + 1.2, 0.1)), look=back * K(t, (2.4 + d, 0.0), (3.1 + d, 1.0)), side=0.05 * sin(t * 2.3 + d),
+                    feet={"L": st(0.18, 0.12, yaw=0.25), "R": st(-0.18, 0.30, yaw=-0.25, pitch=0.25 * j)}, **{f"arm.{s}": ("to", (sx * 0.27, -0.40, 1.33), (0.9, -0.2, 0.1)) for s, sx in (("L", 1), ("R", -1))}, **{"fist.L": 0.9, "fist.R": 0.9})
+    return f
+
+
 # ---------------------------------------------------------------- the captain and the signal mast
 def watch(t):
     """Eyes on the ships, a turn of the head, the watch from the waistcoat, a look at it, and up again."""
@@ -390,6 +438,8 @@ ACTS = {
     "o_master": (MASTER, master, 4.2, dict(seed=31)), "o_owner": (OWNER, owner, 4.2, dict(seed=33)),
     "s_stagger": (CASTAWAYS["cas1"], stagger, 4.4, dict(seed=11)), "s_helper": (CASTAWAYS["cas2"], helper, 4.4, dict(seed=12)), "s_sea": (CASTAWAYS["cas3"], to_sea, 4.4, dict(seed=13)),
     "s_sitter": (CASTAWAYS["cas4"], sitter, 4.4, dict(seed=14)), "s_huddle": (CASTAWAYS["cas5"], huddle, 4.4, dict(seed=15)), "s_wipe": (CASTAWAYS["cas6"], straighten, 4.4, dict(seed=16)),
+    "x_scott": (CASTAWAYS["cas5"], scott, 4.8, dict(seed=15)), "x_mother": (CAST["lady2"], shelter, 4.8, dict(seed=16)), "x_child": (CAST["girl"], cling, 4.8, dict(seed=19)),
+    "x_mast": (SOL1, embrace, 4.8, dict(seed=13)), "x_rail1": (SOL2, at_rail(0.0), 4.8, dict(seed=17)), "x_rail2": (CAST["sea1"], at_rail(0.08, 0.6), 4.8, dict(seed=20)),
     "h_haul": (CAST["sea3"], haul(0.85, -0.5, y=-0.50, hi=1.66), 5.6, dict(seed=22)), "h_haul2": (CAST["sea1"], haul(0.85, -0.3, y=-0.50, hi=1.66, ph=0.35, turn_at=glance), 5.6, dict(seed=20)), "h_shade": (GENT, shade, 5.6, dict(seed=15)),
     "w_watch": (dict(finish=post_captain, coat=(0.0085, 0.0115, 0.026), legs=(0.60, 0.58, 0.52), waist=0.84, hatk="cocked", hatc=(0.008, 0.008, 0.010), hairc=(0.10, 0.06, 0.035), height=0.55, weight=0.42), watch, 5.0, dict(seed=23)),
     "y_point": (CAST["m07f"], c07_point, 7.2, dict(seed=30)), "y_hat": (CAST["m07b"], hatter("R", 1.0), 7.2, dict(seed=26)), "y_hat2": (CAST["m07d"], hatter("L", 1.6), 7.2, dict(seed=28)), "y_hat3": (CAST["m07e"], hatter("R", 0.4, 1.4), 7.2, dict(seed=32)),

@@ -319,13 +319,13 @@ def c08():
     return D
 
 
-def c09():
+def breaking_ship(**extra):
+    """The next ship built has its foremast loose. Returns (made, slack) for `topple`."""
     import numpy as np
-    D = 5.2
     made, slack = [], []
 
     def f(*a, **k):
-        o, m, rig = _make(*a, alive=True, split="fore", **k)
+        o, m, rig = _make(*a, alive=True, split="fore", **{**k, **extra})
         ship.breathe(o)
         m.parent = o
         made.append(m)
@@ -336,6 +336,29 @@ def c09():
             slack.append((g.data, co.reshape(-1, 3), np.array(w)[:, None]))
         return o
     ship.make_ship = f
+    return made, slack
+
+
+def topple(mast, slack, t0=0.9):
+    """The foremast goes over the side, slowly at first, then all at once."""
+    import numpy as np
+    p = Vector((0, 16.2, 8.2))
+
+    def fall(t):
+        u = max(0.0, t - t0)
+        a = min(math.radians(86), 0.020 * u + 0.105 * u ** 2.35)
+        ax = Vector((-0.25, 1, 0)).normalized()
+        M = mast.matrix_local = Matrix.Translation(p) @ Matrix.Rotation(a, 4, ax) @ Matrix.Translation(-p)
+        A = np.array(M)
+        for me, co, w in slack:  # one end stays on the hull, the other goes with the mast
+            me.vertices.foreach_set("co", (co * (1 - w) + (co @ A[:3, :3].T + A[:3, 3]) * w).ravel())
+            me.update()
+    ANIM.append(fall)
+
+
+def c09():
+    D = 5.2
+    made, slack = breaking_ship()
     scene_e()
     drop("rain")
     for o in list(scene.objects):
@@ -351,18 +374,7 @@ def c09():
             k = float(o.name.split(".")[1]) if "." in o.name else 0.0
             move(o, lambda t, k=k: (0.6 * math.sin(t * 0.9 + k), 1.6 * math.sin(t * 1.1 + k * 1.9), 0.7 * math.sin(t * 1.5 + k * 2.1) - 0.3))
     s, mast = next(o for o in O if o.name.startswith("ship") and o.data.shape_keys), made[0]
-    p = Vector((0, 16.2, 8.2))
-
-    def fall(t):  # the foremast goes over the side, slowly at first, then all at once
-        u = max(0.0, t - 0.9)
-        a = min(math.radians(86), 0.020 * u + 0.105 * u ** 2.35)
-        ax = Vector((-0.25, 1, 0)).normalized()
-        M = mast.matrix_local = Matrix.Translation(p) @ Matrix.Rotation(a, 4, ax) @ Matrix.Translation(-p)
-        A = np.array(M)
-        for me, co, w in slack:  # one end stays on the hull, the other goes with the mast
-            me.vertices.foreach_set("co", (co * (1 - w) + (co @ A[:3, :3].T + A[:3, 3]) * w).ravel())
-            me.update()
-    ANIM.append(fall)
+    topple(mast, slack)
     r0, l0 = s.rotation_euler.copy(), s.location.copy()
 
     def pound(t):  # aground: heel grows, short hard lifts instead of a free roll
@@ -1817,6 +1829,117 @@ def c19c():
     dolly((1.5, -14.6, 1.75), (0, 2, 5.9), (1.0, -13.4, 1.75), (0, 2, 5.6), D)
     scene.camera.data.lens = 56
     return D
+
+
+def burst(name, n, src, vel, t0, size, mat, seed=1, spread=(1.6, 1.6, 2.2), over=0.35, floor=None):
+    """Water thrown up at t0: n drops from points of the box `src`, on ballistic paths, drawn as short streaks."""
+    import numpy as np
+    g = np.random.default_rng(seed)
+    lo, hi = np.array([b[0] for b in src]), np.array([b[1] for b in src])
+    p0, v0 = g.uniform(lo, hi, (n, 3)), np.array(vel) + g.normal(0, 1, (n, 3)) * np.array(spread)
+    st, sz = t0 + over * g.random((n, 1)), size * np.minimum(3.0, g.lognormal(0, 0.6, (n, 1)))
+    o = mesh(name, [(0, 0, 0)] * (4 * n), [(4 * i, 4 * i + 1, 4 * i + 2, 4 * i + 3) for i in range(n)], [mat], [0] * n, smooth=False)
+
+    def f(t):
+        q = np.maximum(t - st, 0)
+        p = p0 + (v0 * (1 - np.exp(-0.5 * q)) / 0.5) + np.array([0, 0, -4.9]) * q * q
+        v = v0 * np.exp(-0.5 * q) + np.array([0, 0, -9.8]) * q
+        on = (t > st) & (p[:, 2:] > (floor if floor is not None else -1e9))
+        a = (v * 0.010 + g_unit * sz) * on
+        b = side * sz * 0.5 * on
+        o.data.vertices.foreach_set("co", np.stack([p - a - b, p + a - b, p + a + b, p - a + b], 1).ravel())
+        o.data.update()
+    g_unit, side = g.normal(0, 0.5, (n, 3)), np.tile([1.0, 0.0, 0.0], (n, 1))
+    ANIM.append(f)
+    return o
+
+
+def c10w():
+    """On deck as the Arniston strikes: Charles Scott on a rope, a mother and child, men at the mast and the rail, the foremast going."""
+    import acts
+    D, H = 4.7, acts.HIT
+    made, slack = breaking_ship()
+    storm_sky(0.42, 150)
+    s = ship.make_ship("reefed", brace=-0.75, wind=1.2, seed=3)
+    s.location = (0, 0, -1.4)
+    dz = ship.deck_z
+    topple(made[0], slack, H + 0.15)
+
+    def att(t):  # heel, pitch (radians) and lift (m): two swells, then she strikes, lurches and hangs there
+        u = max(0.0, t - H)
+        k = 1 - math.exp(-u * 5)
+        return (math.radians(8 + 3.0 * math.sin(t * 1.6) * (1 - 0.8 * k) + 10 * k + 5 * math.exp(-u * 1.5) * math.sin(u * 7.5) + 1.2 * k * math.sin(u * 2.6)),
+                math.radians(-1.5 + 1.2 * math.sin(t * 1.3) + 3.2 * k + 1.8 * math.exp(-u * 1.8) * math.sin(u * 8.5)), 0.5 * math.sin(t * 1.5) * (1 - k) + 0.75 * k + 0.35 * math.exp(-u * 2) * math.sin(u * 9))
+    z0 = s.location.z
+
+    def work(t):
+        a, b, c = att(t)
+        s.rotation_euler, s.location.z = (b, a, 0), z0 + c
+    ANIM.append(work)
+
+    def put(name, x, y, yaw, off=0.0, keep=0.62):
+        o = acting.play(name, (x, y, dz(y) + 0.03), yaw, off, 1.0, parent=s)
+        o.rotation_mode = "QUATERNION"
+        ANIM.append(lambda t: setattr(o, "rotation_quaternion", (Matrix.Rotation(-keep * att(t)[0], 3, "Y") @ Matrix.Rotation(yaw, 3, "Z")).to_quaternion()))  # people lean back towards upright
+        return o
+    X, Y, W = 0.62, -3.95, 0.18
+    put("x_scott", X, Y, W, keep=0.0)
+    hemp = plain("hemp", (0.30, 0.22, 0.12), 0.8)
+    q = Vector((X + 0.36 * math.sin(W), Y - 0.36 * math.cos(W), dz(Y)))
+    rp = lines("fall", [[q + Vector((0, 0, 0.02 + 0.25 * k)) for k in range(36)]], 0.016, hemp)
+    rp.parent = s
+    put("x_mother", -0.62, -2.05, 0.35)
+    put("x_child", -0.62, -2.05, 0.35)
+    put("x_mast", 0.55, -0.42, -2.25)
+    edge = lambda y: ship.half((y + ship.LEN / 2) / ship.LEN, ship.rail((y + ship.LEN / 2) / ship.LEN)) - 0.22 - 0.42
+    for n, y, off in (("x_rail1", -1.2, 0.0), ("x_rail2", 0.4, 0.1), ("x_rail1", 3.2, 0.2), ("x_rail2", 5.0, 0.0)):
+        put(n, edge(y), y, PI / 2 + 0.05, off, 0.3)
+    storm_sea(seed=6, waves=8.5)
+    water_moves((3.0, -1.6), 1.0)
+    rain(((-7, 9), (-4.9, 9), (4, 17)), 5200, (4.2, 0.6, -10.5))
+    foam = plain("spray", (0.80, 0.86, 0.88), 0.35, alpha=0.42)
+    ex = edge(0) + 0.9
+    for i, (t0, y0, y1, n, v) in enumerate(((H + 0.05, -1.5, 6.0, 110000, 8.2), (H + 2.05, 0.5, 9.0, 70000, 6.6))):  # over the lee rail
+        burst("splash", n, ((ex, ex + 0.7), (y0, y1), (dz(0) - 0.6, dz(0) + 0.9)), (-2.3, 0.5, v), t0, 0.0042, foam, i + 3, floor=dz(0) - 0.3)
+    haze((0, 150, 60), (2400, 900, 150), 0.0024, (0.60, 0.66, 0.70))
+    area("break_light", (-120, 320, 170), (0, 0, 10), 90, 2.0e5, (0.85, 0.92, 1.0))
+    area("sky_key", (-3.4, -9.0, dz(0) + 5.0), (X, Y, dz(Y) + 1.4), 2.4, 760, (0.74, 0.86, 1.0))
+    area("rim", (3.8, 1.5, dz(0) + 5.0), (X, Y, dz(Y) + 1.4), 1.6, 260, (0.80, 0.90, 1.0))
+    c = camera((0, 0, 0), (0, 1, 0), 40, dof=2.45, fstop=5.6)
+
+    def shot(t):  # a hand-held camera on her deck: it goes with the ship but keeps half its balance
+        u = ease(t / D)
+        M = s.matrix_basis
+        jolt = math.exp(-max(0, t - H) * 2.6) * (t > H)
+        j = Vector([wob(t, i, 2.0) for i in (1, 2, 3)]) * 0.022 + Vector([math.sin((t - H) * w) for w in (31, 27, 36)]) * 0.05 * jolt
+        p = M @ (Vector((-0.55, -6.55, dz(-6.5) + 1.42)).lerp(Vector((-0.30, -6.15, dz(-6.5) + 1.34)), u) + j)
+        l = M @ (Vector((0.40, -3.6, dz(-3.6) + 1.62)).lerp(Vector((0.42, -3.6, dz(-3.6) + 1.58)), u) + j * 0.4)
+        f = (l - p).normalized()
+        up = (Vector((0, 0, 1)) * 0.72 + M.to_3x3() @ Vector((0, 0, 1)) * 0.28).normalized()
+        r_ = f.cross(up).normalized()
+        c.matrix_world = Matrix.Translation(p) @ Matrix((r_, r_.cross(f), -f)).transposed().to_4x4()
+    ANIM.append(shot)
+    return D
+
+
+def c18b_v2():
+    """The 1907 ball again, and this time it plainly comes down: in from the top of the picture, past the camera."""
+    c18b()
+    D = 3.6
+    e = O["ballclose"]
+    ANIM[-2] = lambda t: setattr(e, "location", (0, 33, 117.95 - 0.25 * t - 0.60 * t * ease(t / 1.0)))
+    ANIM.pop()
+    dolly((-1.8, 28.7, 115.2), (0.1, 33, 116.0), (-1.7, 28.85, 115.2), (0.1, 33, 115.75), D)
+    return D
+
+
+def c20_v3():
+    """The last 7 s of clip 20 with the ball falling the whole length of its pole; it lands at 5.4 s."""
+    c20_v2()
+    g = O["group"]
+    ANIM[0] = lambda t: setattr(g, "location", (0, 0, max(-7.1, 2.3 - 1.75 * (t - 3.5))))
+    ANIM[:] = [lambda t, f=f: f(t + 3.5) for f in ANIM]
+    return 7.0
 
 
 if __name__ == "__main__":
