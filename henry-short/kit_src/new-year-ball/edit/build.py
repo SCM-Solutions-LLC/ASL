@@ -14,7 +14,7 @@ mid=lambda i,f:L[i]['start']+(L[i]['end']-L[i]['start'])*f
 z16='crop=864:1536:20:190,scale=1080:1920:flags=lanczos'
 S=[('01',0),('03',s('01c')+.02),('02',mid('01c',.43)),('04s',s('02b')),('04',s('02b')+4.55),('05a',s('02b')+8.3),('05b',s('02b')+12.45),('G1',s('03a')),('07',s('04b')),('G2',mid('04b',.27)),('08',mid('04b',.82)),('09',s('04d')),('10w',mid('04d',.42)),('10',s('05b')),('11',s('06a')),('G3',s('06c')),('12',s('07a')),('13',s('07b')),('14',s('08a')),('15',mid('08a',.6)),('18',s('09b')),('18b',mid('09b',.58)),('19',s('10a')),('19b',s('10b')),('19c',s('10c')),('20',s('11b'))]
 SS={'20':3.0}  # clip 20_v3 comes in late, so its ball lands as the question ends
-PL=[('04s',1.2,4.5,.56,.38),('10',2.5,9,.8,.4)]  # yellow name plate CHARLES SCOTT: shot, from, to (s into the shot), centre x and top y as fractions
+PL=[('04s',1.2,4.5,.56,.38),('10',2.5,9,.8,.44)]  # yellow name plate CHARLES SCOTT: shot, from, to (s into the shot), centre x and top y as fractions
 dur=lambda p:float(sp.check_output(['ffprobe','-v','error','-show_entries','stream=nb_frames','-select_streams','v','-of','csv=p=0',p]).decode().strip().strip(','))/FPS
 seg=[];miss=[]
 for i,(n,t) in enumerate(S):
@@ -29,7 +29,7 @@ if OUT=='plan': sys.exit()
 CL='scale=out_chroma_loc=left,' if b'out_chroma_loc' in sp.run(['ffmpeg','-v','error','-h','filter=scale'],capture_output=True).stdout else ''  # older ffmpeg has no such option and does not need it; the check at the end catches dropped sound either way
 os.makedirs('/tmp/nyb-edit/seg',exist_ok=True)
 def one(x):
-    n,p,a,c,ss=x;f=f'/tmp/nyb-edit/seg/{n}.mp4';vf=('crop=1018:1810:31:110,scale=1080:1920:flags=lanczos,' if n=='G1' else '')+'setsar=1,'+CL+'format=yuv420p'  # the maps have centred chroma: a change between segments makes ffmpeg restart the final filters and drop about 3 s of sound
+    n,p,a,c,ss=x;f=f'/tmp/nyb-edit/seg/{n}.mp4';vf=(z16+',' if n=='16' else '')+'setsar=1,'+CL+'format=yuv420p'  # the maps have centred chroma: a change between segments makes ffmpeg restart the final filters and drop about 3 s of sound
     src=['-ss',f'{ss/FPS:.4f}','-i',p] if p else ['-f','lavfi','-i','color=0x444444:s=1080x1920:r=30']
     sp.run(['ffmpeg','-v','error','-y','-threads','2',*src,'-vf',vf,'-frames:v',str(c),'-r','30','-c:v','libx264','-preset','veryfast','-crf','12',f],check=True);return f
 fs=[f'/tmp/nyb-edit/seg/{x[0]}.mp4' for x in seg] if len(sys.argv)>3 else list(ThreadPoolExecutor(2).map(one,seg))
@@ -53,6 +53,21 @@ add(at['05a'][0],at['05b'][1],tk*0+sea,db(-47))
 add(*at['G1'],tk,db(-27))
 add(at['07'][0],at['10w'][1],storm,db(-24));add(*at['10'],sea,db(-39))
 add(at['11'][0],at['G3'][1],tk,db(-25));add(at['12'][0],at['13'][1],sea,db(-41));add(at['14'][0],at['15'][1],air,db(-42));add(at['18'][0],at['20'][1],air,db(-44))
+if os.environ.get('FX','1')=='1':  # accents: a crowd swell on each drop, a thud at the strike and when today's ball lands
+    import wave
+    def wav(nm):
+        w=wave.open(K+f'../../public/sfx/{nm}.wav');y=np.frombuffer(w.readframes(w.getnframes()),'<i2').astype('f4')/32768
+        if w.getnchannels()==2: y=y.reshape(-1,2).mean(1)
+        assert w.getframerate()==R;return y
+    def hit(t0,y,g):
+        i=int(t0*R);n=min(len(y),N-i);amb[i:i+n]+=(y[:n]*g)[:,None]
+    def cheer(a,b,g):
+        n=int((b-a)*R)+2;tt=np.arange(n)/R;y=np.zeros(n)
+        for q in range(14): y+=noise(n,300+q*170,700+q*260)*(.55+.45*np.sin(2*np.pi*tt*rng.uniform(.6,2.4)+rng.uniform(0,6.3)))
+        y/=np.sqrt((y**2).mean());add(a,b,y*np.minimum(1,.35+tt/(.6*(b-a))),g,fade=.5)
+    hit(at['10w'][0]+1.2,wav('thud'),db(-9));hit(at['10w'][0]+1.2,wav('rumble'),db(-14))
+    for nm,g in (('19',-31),('19b',-31),('19c',-31),('20',-29)): cheer(at[nm][0],at[nm][1],db(g))
+    hit(at['20'][0]+5.4-SS['20'],wav('thud'),db(-14))
 sp.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(R),'-ac','2','-i','-','/tmp/nyb-edit/amb.wav'],input=amb.astype('<f4').tobytes(),check=True)
 F=K+'../../public/fonts/Inter-Black.otf';pl=''.join(f",drawtext=fontfile={F}:text='CHARLES SCOTT':fontsize=46:fontcolor=0x3a2616:box=1:boxcolor=0xf9d23c:boxborderw=16:x={x}*w-tw/2:y={y}*h:enable='between(t,{at[n][0]+a:.3f},{min(at[n][1],at[n][0]+b)-.034:.3f})'" for n,a,b,x,y in PL)
 qa,qb=e('05b')+.05,s('05c',-.15)  # a beat of near silence after "Only six survive."
