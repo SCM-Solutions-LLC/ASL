@@ -2,9 +2,9 @@
 
 Status: **draft, not approved, nothing uploaded.**
 
-- Script and sources: `script/new-year-ball.txt`. Fact-check: `factcheck/new-year-ball.json`, 45 of 45 confirmed on the v2 script (29 spoken lines, 13 on-screen labels, 3 staged pictures). Earlier passes sent lines back for rewording and moved the ship off Madagascar on the globe map.
+- Script and sources: `script/new-year-ball.txt`. Fact-check: `factcheck/new-year-ball.json`, 44 of 44 confirmed on the v3 script (sha256 10b5398d…; every spoken line, the map tags, the CHARLES SCOTT name plate and the staged pictures). The on-screen times in the script's SOURCES block are from v2; the v3 times are in `kit_src/new-year-ball/edit/README.md`.
 - Scenes: Blender, `kit_src/new-year-ball/`. Maps, clocks, end card, sound and edit: `kit_src/new-year-ball/edit/`.
-- Video: `new-year-ball-v2.mp4`, 1:50, SHA-256 `d1d6d2a9d64eb1c8f630ad4e3ad51072e44e2bf62f21a161976c656ba08d639a`. It replaces v1: moving people, the owner's refusal, and the potato, MoonPie and onion ending. Any change needs a new approval (F1).
+- Video: `new-year-ball-v3.mp4`, 1:33, SHA-256 `84d5953e71b9c21bb3f3d513331244d627516f5e1a6d9e9cd049f9a20fc55c64`. It replaces v2 (1:50): the hook holds back its answer, Charles Scott (carpenter's mate, one of the six survivors) is introduced and followed, a close deck shot shows the ship striking, both balls visibly fall, the storm is louder, there is a beat of quiet after "Only six survive.", and the follow card is about 1.5 s. Any change needs a new approval (F1).
 - **Check before posting (about Dec 29):** the Idaho potato drop. It moved to Caldwell this year and the sheriff had asked the city to call it off, but on 23 Dec the city published its plan for 31 Dec (6 p.m., scaled back, no fireworks): https://www.yahoo.com/news/articles/idaho-potato-drop-details-unveiled-194232266.html . If it is cancelled, swap the potato line.
 - The onion line describes Bermuda's yearly tradition; the organiser had not confirmed the 2026 drop when we checked.
 - Never say or imply that the Arniston wreck inspired the time ball. No source does.
@@ -36,7 +36,7 @@ Sources:
 - Times Square Alliance, history of the New Year's Eve ball; Encyclopaedia Britannica
 - Idaho New Year's Eve potato drop; Mobile, Alabama MoonPie drop; Royal Gazette (Bermuda), 15 Dec 2023, on the St George's onion drop
 - NOAA, Geodesy for the Layman (one minute is about 17 miles at the equator)
-Maps: Natural Earth, today's borders. Music: "GSF Discovery" by vitalezzz (CC0). Scenes are 3D illustrations, not to scale. The office scene with the ship's owner is imagined, and the MoonPie and onion are simplified (the real MoonPie is a flat, round branded sign). Synthetic narration.
+Maps: Natural Earth, today's borders. Music: "GSF Discovery" by vitalezzz (CC0). Scenes are 3D illustrations, not to scale. No picture or description of Charles Scott survives, so his looks and what he is doing on deck are invented. The office scene with the ship's owner is imagined, and the MoonPie and onion are simplified (the real MoonPie is a flat, round branded sign). Synthetic narration.
 
 #newyearseve #history #shorts
 
@@ -53,8 +53,8 @@ Every New Year's Eve, a ball drops over Times Square. But the first ball drops w
 What do they drop where you live on New Year's Eve?
 
 ## Files
-- Video: `new-year-ball-v2.mp4` (project files; built by `kit_src/new-year-ball/edit/build.py`)
+- Video: `new-year-ball-v3.mp4` (project files; built by `kit_src/new-year-ball/edit/build.py`)
 - 9:16 cover: `new-year-ball-cover-1080x1920.png`
 - YouTube thumbnail: `new-year-ball-youtube-1280x720.jpg`
-- YouTube subtitles: `new-year-ball-v2.srt`
+- YouTube subtitles: `new-year-ball-v3.srt`
 - Upload settings: not made for kids; turn on TikTok's "AI-generated content" label (synthetic voice).

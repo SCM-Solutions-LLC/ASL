@@ -8,26 +8,28 @@ import numpy as np
 from concurrent.futures import ThreadPoolExecutor
 K=str(Path(__file__).resolve().parent.parent)+'/';V=sys.argv[1];OUT=sys.argv[2];FPS=30
 T=json.load(open(K+f'timings_{V}.json'));L={x['id']:x for x in T['lines']};s=lambda i,o=-.2:L[i]['start']+o;e=lambda i:L[i]['end']
-END=e('11b')+4.6
+END=e('11b')+1.9
 C=lambda n:next((p for x in('_v4','_v3','_v2','') if os.path.exists(p:=K+f'clips/{n}{x}.mp4')),None)  # newest version
 mid=lambda i,f:L[i]['start']+(L[i]['end']-L[i]['start'])*f
 z16='crop=864:1536:20:190,scale=1080:1920:flags=lanczos'
-S=[('01',0),('02',s('01c')+.02),('03',s('02a')),('04',mid('02b',.44)),('05a',s('02c')+1.04),('05b',mid('02c',.875)),('G1',s('03a')),('06',s('03b')),('07',s('04a')),('G2',s('04b')),('08',s('04c')),('09',s('04d')),('10',s('05a')),('11',s('06a')),('G3',s('06c')),('12',s('07a')),('13',s('07b')),('14',s('08a')),('15',mid('08b',.5)),('16',s('09a')),('17a',s('09b')),('17b',mid('09b',.52)),('18',s('09c')),('18b',mid('09c',.42)),('20',s('11a')),('19',s('10a')),('19b',s('10b')),('19c',s('10c')),('20b',s('11b'))]  # 20b: clip 20 carries on where its first part stopped
+S=[('01',0),('03',s('01c')+.02),('02',mid('01c',.43)),('04s',s('02b')),('04',s('02b')+4.55),('05a',s('02b')+8.3),('05b',s('02b')+12.45),('G1',s('03a')),('07',s('04b')),('G2',mid('04b',.27)),('08',mid('04b',.82)),('09',s('04d')),('10w',mid('04d',.42)),('10',s('05b')),('11',s('06a')),('G3',s('06c')),('12',s('07a')),('13',s('07b')),('14',s('08a')),('15',mid('08a',.6)),('18',s('09b')),('18b',mid('09b',.58)),('19',s('10a')),('19b',s('10b')),('19c',s('10c')),('20',s('11b'))]
+SS={'20':2.7}  # clip 20_v3 comes in late, so its ball lands as the question ends
+PL=[('04s',1.2,4.5,.56,.38),('10',2.5,9,.78,.475)]  # yellow name plate CHARLES SCOTT: shot, from, to (s into the shot), centre x and top y as fractions
 dur=lambda p:float(sp.check_output(['ffprobe','-v','error','-show_entries','stream=nb_frames','-select_streams','v','-of','csv=p=0',p]).decode().strip().strip(','))/FPS
 seg=[];miss=[]
 for i,(n,t) in enumerate(S):
-    ss=0;a=round(t*FPS);b=round((S[i+1][1] if i+1<len(S) else END)*FPS)
-    p=f'/tmp/nyb-edit/{n.lower()}.mp4' if n[0]=='G' else C(n.replace('20b','20'))
-    if n=='20b': ss=next(x[3] for x in seg if x[0]=='20')
+    ss=round(SS.get(n,0)*FPS);a=round(t*FPS);b=round((S[i+1][1] if i+1<len(S) else END)*FPS)
+    p=f'/tmp/nyb-edit/{n.lower()}.mp4' if n[0]=='G' else C(n)
     if p is None: miss.append(n)
     elif dur(p)*FPS-ss<b-a-.5: print(f'SHORT {n}: have {dur(p)-ss/FPS:.2f}, need {(b-a)/FPS:.2f}')
     seg.append((n,p,a,b-a,ss))
     print(f'{n:4} {a/FPS:6.2f} {(b-a)/FPS:5.2f}s', os.path.basename(p) if p else 'MISSING')
 if miss: print('missing',miss)
 if OUT=='plan': sys.exit()
+CL='scale=out_chroma_loc=left,' if b'out_chroma_loc' in sp.run(['ffmpeg','-v','error','-h','filter=scale'],capture_output=True).stdout else ''  # older ffmpeg has no such option and does not need it; the check at the end catches dropped sound either way
 os.makedirs('/tmp/nyb-edit/seg',exist_ok=True)
 def one(x):
-    n,p,a,c,ss=x;f=f'/tmp/nyb-edit/seg/{n}.mp4';vf=(z16+',' if n=='16' else '')+'setsar=1,scale=out_chroma_loc=left,format=yuv420p'  # the maps have centred chroma: a change between segments makes ffmpeg restart the final filters and drop about 3 s of sound
+    n,p,a,c,ss=x;f=f'/tmp/nyb-edit/seg/{n}.mp4';vf=(z16+',' if n=='16' else '')+'setsar=1,'+CL+'format=yuv420p'  # the maps have centred chroma: a change between segments makes ffmpeg restart the final filters and drop about 3 s of sound
     src=['-ss',f'{ss/FPS:.4f}','-i',p] if p else ['-f','lavfi','-i','color=0x444444:s=1080x1920:r=30']
     sp.run(['ffmpeg','-v','error','-y','-threads','2',*src,'-vf',vf,'-frames:v',str(c),'-r','30','-c:v','libx264','-preset','veryfast','-crf','12',f],check=True);return f
 fs=[f'/tmp/nyb-edit/seg/{x[0]}.mp4' for x in seg] if len(sys.argv)>3 else list(ThreadPoolExecutor(2).map(one,seg))
@@ -44,18 +46,20 @@ tk=np.zeros(N);k=np.arange(int(.035*R))/R
 for q,x in enumerate(np.arange(0,END-.1,.4)):
     c=np.exp(-k*260)*(np.sin(2*np.pi*(3100 if q%2 else 2500)*k)+.5*rng.standard_normal(len(k)));i=int(x*R);tk[i:i+len(k)]+=c
 db=lambda x:10**(x/20)
-add(*at['01'],air,db(-44))
-add(at['02'][0],at['02'][1],storm,db(-33))
-add(at['03'][0],at['04'][1],sea,db(-37))
+add(*at['01'],air,db(-44));add(*at['03'],sea,db(-39))
+add(at['02'][0],at['02'][1],storm,db(-27))
+add(at['04s'][0],at['04'][1],sea,db(-37))
 add(at['05a'][0],at['05b'][1],tk*0+sea,db(-47))
 add(*at['G1'],tk,db(-27))
-add(*at['06'],sea,db(-37));add(at['07'][0],at['09'][1],storm,db(-31));add(*at['10'],sea,db(-39))
-add(at['11'][0],at['G3'][1],tk,db(-25));add(at['12'][0],at['13'][1],sea,db(-41));add(at['14'][0],at['16'][1],air,db(-42));add(at['17a'][0],at['20b'][1],air,db(-44))
+add(at['07'][0],at['10w'][1],storm,db(-24));add(*at['10'],sea,db(-39))
+add(at['11'][0],at['G3'][1],tk,db(-25));add(at['12'][0],at['13'][1],sea,db(-41));add(at['14'][0],at['15'][1],air,db(-42));add(at['18'][0],at['20'][1],air,db(-44))
 sp.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(R),'-ac','2','-i','-','/tmp/nyb-edit/amb.wav'],input=amb.astype('<f4').tobytes(),check=True)
+F=K+'../../public/fonts/Inter-Black.otf';pl=''.join(f",drawtext=fontfile={F}:text='CHARLES SCOTT':fontsize=46:fontcolor=0x3a2616:box=1:boxcolor=0xf9d23c:boxborderw=16:x={x}*w-tw/2:y={y}*h:enable='between(t,{at[n][0]+a:.3f},{min(at[n][1],at[n][0]+b)-.034:.3f})'" for n,a,b,x,y in PL)
+qa,qb=e('05b')+.05,s('05c',-.15)  # a beat of near silence after "Only six survive."
 M=K+'../../public/music/discovery.mp3';ec=e('11b')+.35;ef=round(ec*FPS)
 sp.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','/tmp/nyb-edit/l.txt','-framerate','30','-i','/tmp/nyb-edit/endcard/%03d.png','-i',K+f'narration_{V}.wav','-i',M,'-i','/tmp/nyb-edit/amb.wav','-filter_complex',
- f"[1:v]setpts=PTS-STARTPTS+{ef}/30/TB[ec];[0:v][ec]overlay=0:0:eof_action=repeat:enable='gte(t,{ef/30:.4f})',format=yuv420p,scale=out_color_matrix=bt709:out_range=tv[v];"
- f"[2:a]aresample=48000,volume=7.5dB,apad,asplit[n][k];[3:a]aresample=48000,volume=0dB,afade=t=in:d=0.6,afade=t=out:st={END-2.2:.2f}:d=2.2[m];[m][4:a]amix=2:normalize=0[b];[b][k]sidechaincompress=threshold=0.03:ratio=1.8:attack=60:release=500[bd];[n][bd]amix=2:normalize=0,aformat=channel_layouts=stereo,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000[a]",
+ f"[1:v]setpts=PTS-STARTPTS+{ef}/30/TB[ec];[0:v][ec]overlay=0:0:eof_action=repeat:enable='gte(t,{ef/30:.4f})',format=yuv420p{pl},scale=out_color_matrix=bt709:out_range=tv[v];"
+ f"[2:a]aresample=48000,volume=7.5dB,apad,asplit[n][k];[3:a]aresample=48000,volume=0dB,afade=t=in:d=0.6,afade=t=out:st={END-2.2:.2f}:d=2.2[m];[m][4:a]amix=2:normalize=0,volume=eval=frame:volume='0.1+0.9*clip(max(({qa:.3f}-t)/0.35,(t-{qb:.3f})/0.45),0,1)'[b];[b][k]sidechaincompress=threshold=0.03:ratio=1.8:attack=60:release=500[bd];[n][bd]amix=2:normalize=0,aformat=channel_layouts=stereo,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000[a]",
  '-map','[v]','-map','[a]','-t',f'{END:.3f}','-c:v','libx264','-preset',os.environ.get('PRE','medium'),'-crf','17','-profile:v','high','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-r','30','-c:a','aac','-b:a','192k','-movflags','+faststart',OUT],check=True)
 n=int(sp.check_output(['ffprobe','-v','error','-select_streams','a','-show_entries','stream=nb_frames','-of','csv=p=0',OUT]).decode().strip().strip(','))*1024/R
 assert abs(n-END)<.1,f'sound dropped out: {n:.2f} s of {END:.2f} s'
