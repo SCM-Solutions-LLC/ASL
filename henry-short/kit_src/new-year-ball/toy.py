@@ -346,6 +346,24 @@ def make(name, o, S, tracks, rate, loop=False, vary=None, mix=False):
     drop = [f for f in bm.faces if base[f.material_index].startswith((*GONE, *HAIR)) or (base[f.material_index].startswith("Human.body") and all(inhead[v.index] or inhand[v.index] for v in f.verts)) or (base[f.material_index].startswith("glove"))]
     bmesh.ops.delete(bm, geom=drop, context="FACES")
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+    wool = [v for v in bm.verts if v.link_faces and base[v.link_faces[0].material_index].startswith("knitscarf")]
+    parts, seen = [], set()
+    for v in wool:  # the hanging ends of a scarf are stiff boards on a puppet: keep only what goes round the neck
+        if v not in seen:
+            seen.add(v)
+            part_, todo = [], [v]
+            while todo:
+                w = todo.pop()
+                part_.append(w)
+                for e in w.link_edges:
+                    o_ = e.other_vert(w)
+                    if o_ not in seen:
+                        seen.add(o_)
+                        todo.append(o_)
+            parts.append((sum(w.co.z for w in part_) / len(part_), part_))
+    if parts:
+        top = max(z for z, _ in parts)
+        bmesh.ops.delete(bm, geom=[w for z, p in parts if z < top - 0.08 for w in p], context="VERTS")
     for i, n in base.items():  # close the seams of a gown
         if n.startswith(("gown", "shirt", "slops")):
             bmesh.ops.remove_doubles(bm, verts=list({v for f in bm.faces if f.material_index == i for v in f.verts}), dist=2e-4)
