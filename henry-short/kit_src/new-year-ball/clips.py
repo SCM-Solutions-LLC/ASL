@@ -1315,7 +1315,7 @@ def c05b_v2():
     pr = mesh("wedge", [(x * w / 2, y, z) for x in (-1, 1) for y, z in ((-q, 0), (q, 0), (q, 0.010 + h), (-q, 0.010))], [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], [wd], smooth=False)
     pr.parent = st
     st.rotation_euler.z = yaw
-    ANIM.append(lambda t: setattr(st, "location", (0, acts.BOX(acting.beat(t)), z + 0.001)))
+    ANIM.append(lambda t: setattr(st, "location", (0, acts.BOX(t), z + 0.001)))
     flicker(O["lamp"], O["flame"])
     area("key", (-1.5, -0.1, 2.0), (0.05, 0.1, 1.15), 0.5, 30, (1.0, 0.72, 0.44))
     area("rim", (1.4, 1.2, 2.2), (0, 0.0, 1.2), 0.6, 20, (1.0, 0.66, 0.38))
@@ -1392,7 +1392,7 @@ def c10_v3():
         o = acting.play(name, (x, y, beach_z(x, y) - 0.03), yaw)
         if act:  # he walks: keep to the slope of the sand
             def f(t):
-                px, py = act(acting.beat(t))["pos"]
+                px, py = act(t)["pos"]
                 o.location.z = beach_z(x + px * math.cos(yaw) - py * math.sin(yaw), y + px * math.sin(yaw) + py * math.cos(yaw)) - 0.03
             ANIM.append(f)
     put("s_sitter", -1.30, 17.95, 0.45)
@@ -2099,7 +2099,7 @@ def c04s():
         o.parent = e
 
     def work(t):
-        x, z = acts.stroke(acting.beat(t))
+        x, z = acts.stroke(t)
         pl.location = (x, -0.42, 0.8235 + z)
     ANIM.append(work)
     z = dz(-6.5)

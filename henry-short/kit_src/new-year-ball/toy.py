@@ -1,4 +1,4 @@
-"""Stop-motion puppets: the same acted bodies, with a clay head instead of a lifelike one, moved on twos.
+"""Stop-motion puppets: the same acted bodies, with a clay head instead of a lifelike one, moving on every frame.
 The head is a simple shape with bead eyes, brows and a mouth cut from a sheet, driven by the act's own expressions."""
 import math
 from random import Random
@@ -7,13 +7,6 @@ import bmesh
 import bpy
 import numpy as np
 
-FPS = 12  # the puppets change pose this often; the camera stays smooth
-
-
-def step(t):
-    """The puppets' own clock: poses gather and hold, then snap on, and change twelve times a second."""
-    t = math.floor(t * FPS + 1e-4) / FPS
-    return max(0.0, t + 0.75 * math.sin(math.tau * 1.5 * t) / (math.tau * 1.5))
 
 # scenes played by puppets, and how much softer than the lifelike version the picture is outside the plane of focus
 SOFT = {"c04s_v3": 5, "c10w_v3": 5, "c04_v3": 4, "c05b_v4": 3, "c10_v5": 1.0, "c12_v4": 2.2, "c13_v3": 3, "c15_v3": 3, "c18_v3": 0.8, "c19_v4": 1.6, "c19b_v3": 1.6, "c19c_v3": 1.6, "c20_v4": 1.4}
@@ -183,9 +176,9 @@ class Head:
         bow = np.sqrt(np.clip(1 - a * a, 0.0, 1))
         u = -0.060 + 0.020 * smile * (1 - 0.65 * grin) * (a * a - 0.35) + (v - 0.8 * grin) * H * bow - 0.012 * opened * (1 - grin)
         out.append(np.stack([x, surf(x, u, 0.0016), u], 1))
-        show = grin > 0.35 and opened > 0.3
+        show = float(np.clip((grin - 0.3) * 5, 0, 1) * np.clip((opened - 0.25) * 6, 0, 1))
         top = -0.060 + 0.020 * smile * (1 - 0.65 * grin) * (a * a - 0.35) + (1 - 0.8 * grin) * H * bow - 0.012 * opened * (1 - grin)
-        u = top - 0.0015 - (0.5 - 0.5 * v) * 0.30 * (1.8 * H * bow)
+        u = top - 0.0015 - (0.5 - 0.5 * v) * 0.30 * show * (1.8 * H * bow)
         out.append(np.stack([x * 0.90, surf(x * 0.90, u, 0.0030), u], 1) if show else np.zeros((len(a), 3)))
         return np.vstack(out) * SIZE
 
@@ -434,8 +427,10 @@ def make(name, o, S, tracks, rate, loop=False, vary=None, mix=False):
         extra = [c + h @ B.T]
         f = t * rate
         for sd, T in tracks.items():
-            i = int(f) % len(T) if loop else max(0, min(len(T) - 1, int(round(f))))
-            W, kn = np.array(T[i][:4], float), np.array(T[i][4], float)
+            x = f % len(T) if loop else max(0.0, min(len(T) - 1.0001, f))
+            i, u = int(x), x % 1
+            p, q_ = T[i], T[(i + 1) % len(T)]  # between two samples, as the rest of the body
+            W, kn = (np.array(p[:4], float) * (1 - u) + np.array(q_[:4], float) * u), (np.array(p[4], float) * (1 - u) + np.array(q_[4], float) * u)
             y = kn - W[:3, 3]
             y /= np.linalg.norm(y)
             z = W[:3, 2] / np.linalg.norm(W[:3, 2])

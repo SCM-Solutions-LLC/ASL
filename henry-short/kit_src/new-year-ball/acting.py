@@ -704,14 +704,6 @@ def load(name):
 TOY = bool(os.environ.get("TOY"))  # puppets of toy.py in place of lifelike people
 
 
-def beat(t):
-    """Time as the figures keep it: what they hold must change when they do."""
-    if TOY:
-        import toy
-        return toy.step(t)
-    return t
-
-
 def clock(name, offset=0.0, speed=1.0, vary=None, mix=False):
     """One mesh playing the act from `offset` seconds: share it among several copies in a crowd."""
     o, S, j = load(name)
@@ -720,7 +712,7 @@ def clock(name, offset=0.0, speed=1.0, vary=None, mix=False):
         me, pose = toy.make(name, o, S, j["tracks"], j["rate"], j["loop"], vary, mix)
 
         def g(t):
-            x = toy.step(t) * speed + offset
+            x = t * speed + offset
             me.vertices.foreach_set("co", np.ascontiguousarray(pose(sample(S, x * j["rate"], j["loop"]), x), np.float32).ravel())
             me.update()
         ANIM.append(g)
@@ -749,7 +741,6 @@ def held(o, name, side, offset=0.0, M=Matrix(), parent=None):
     o.parent = parent
 
     def f(t):
-        t = beat(t)
         x = max(0.0, min(len(T) - 1.0001, (t + offset) * j["rate"])) if not j["loop"] else ((t + offset) * j["rate"]) % len(T)
         i = int(x)
         A, B = (Matrix(T[k % len(T)][:4]) for k in (i, i + 1))
@@ -763,7 +754,6 @@ def carry(o, name, side, offset, fig, d=(0, 0, 0), face=(0, -0.05, 1.52)):
     o.parent = fig
 
     def f(t):
-        t = beat(t)
         x = max(0.0, min(len(T) - 1.0001, (t + offset) * RATE))
         i = int(x)
         p = V(T[i][4]).lerp(V(T[i + 1][4]), x - i) + V(d)
