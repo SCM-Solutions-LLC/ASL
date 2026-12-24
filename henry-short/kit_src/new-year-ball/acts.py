@@ -225,9 +225,8 @@ def scott(t):
     w = K(t, (HIT, 0.0), (HIT + 0.35, 1.0))
     hold = lambda x, z: (x + sh, -0.36, z - 0.10 * j)
     hit, call = K(t, (HIT - 0.02, 0.0), (HIT + 0.14, 1.0), (HIT + 0.75, 0.0)), K(t, (2.35, 0.0), (2.75, 1.0), (3.7, 1.0), (4.2, 0.0))
-    scared = K(t, (0, 0.45), (HIT, 0.55), (HIT + 0.5, 1.0), (4.7, 0.9)) * (1 - hit)
     says = max(0.0, sin(t * 11)) * call
-    return dict(face={"fear": scared * (1 - 0.35 * call), "strain": 0.95 * hit + 0.25 * j * (1 - hit), "shout": 0.60 * call * (0.45 + 0.55 * says)}, breath=2.6,
+    return dict(face={"fear": 0.5 * (1 - w), "dread": w * K(t, (HIT, 0.9), (1.9, 0.75), (2.35, 0.75), (2.85, 1.0), (3.75, 0.95), (4.5, 0.65)), "strain": 0.6 * hit + 0.15 * j * (1 - hit), "mouth-open": 0.14 * says}, breath=2.6,
                 pos=(0.05 * j + 0.012 * sin(t * 1.6), -0.05 * j), lean=0.10 + 0.30 * j, side=-0.10 * j + 0.10 * r, twist=-0.25 * r, drop=0.03 + 0.055 * j,
                 look=K(t, (0, 0.35), (0.7, 0.25), (1.35, -0.15), (1.9, -0.95), (2.4, -0.90), (2.9, -0.75), (3.8, -0.55), (4.3, 0.15)), nod=K(t, (0, -0.12), (1.2, 0.0), (1.5, 0.42), (2.0, -0.28), (2.6, -0.05), (4.3, 0.05)) - 0.25 * j,
                 feet={"L": st(0.16 + 0.05 * w, 0.03 - 0.05 * w, 0.03 * sin(PI * w), 0.30), "R": st(-0.15, 0.12, yaw=-0.30, pitch=0.12 * j)},
@@ -261,7 +260,7 @@ def shelter(t):
     """A mother bent over her child, both arms round it, thrown a little and holding tighter."""
     j = JOLT(t, 0.05)
     hit = K(t, (HIT, 0.0), (HIT + 0.18, 1.0), (HIT + 1.2, 0.35))
-    return dict(face={"fear": 0.85 * (1 - 0.6 * hit), "strain": 0.5 * hit, "shut": hit * (t < HIT + 1.0), "grief": 0.5 * hit}, breath=2.6, pos=(0.07 * j, 0.0), lean=0.34 + 0.16 * j + 0.02 * sin(t * 5), drop=0.05 + 0.07 * j, side=-0.08 * j, nod=K(t, (0, -0.15), (0.8, -0.30), (1.5, 0.35), (2.3, -0.32), (3.4, -0.38), (4.4, -0.25)), look=K(t, (0, 0.5), (0.9, 0.35), (1.5, 0.0), (2.4, 0.45), (3.4, 0.30), (4.2, -0.2)),
+    return dict(face={"dread": 0.9 * (1 - 0.5 * hit), "strain": 0.5 * hit, "shut": hit * (t < HIT + 1.0), "grief": 0.5 * hit}, breath=2.6, pos=(0.07 * j, 0.0), lean=0.34 + 0.16 * j + 0.02 * sin(t * 5), drop=0.05 + 0.07 * j, side=-0.08 * j, nod=K(t, (0, -0.15), (0.8, -0.30), (1.5, 0.35), (2.3, -0.32), (3.4, -0.38), (4.4, -0.25)), look=K(t, (0, 0.5), (0.9, 0.35), (1.5, 0.0), (2.4, 0.45), (3.4, 0.30), (4.2, -0.2)),
                 feet={"L": st(0.15, 0.06, yaw=0.25), "R": st(-0.14, 0.12, yaw=-0.25)},
                 **{"arm.L": ("to", (0.10 + 0.07 * j, -0.47, 0.86 - 0.05 * j), (0.9, -0.2, -0.4)), "wrist.L": (-1, 0.1, -0.1), "arm.R": ("to", (-0.10 + 0.07 * j, -0.47, 0.76 - 0.05 * j), (0.9, -0.2, -0.4)), "wrist.R": (-1, 0.1, -0.1)})
 
@@ -269,14 +268,14 @@ def shelter(t):
 def cling(t):
     """The child, face against her, arms round her waist."""
     j = JOLT(t, 0.05)
-    return dict(face={"grief": 0.8, "fear": 0.4}, breath=2.4, pos=(0.07 * j, -0.37), yaw=PI, lean=0.12 + 0.06 * j, nod=0.10, look=0.7 + 0.1 * sin(t * 2), drop=0.02 + 0.05 * j, feet={"L": (-0.08, -0.40, 0, PI, 0), "R": (0.08, -0.40, 0, PI, 0)},
+    return dict(face={"grief": 0.6, "dread": 0.4}, breath=2.4, pos=(0.07 * j, -0.37), yaw=PI, lean=0.12 + 0.06 * j, nod=0.10, look=0.7 + 0.1 * sin(t * 2), drop=0.02 + 0.05 * j, feet={"L": (-0.08, -0.40, 0, PI, 0), "R": (0.08, -0.40, 0, PI, 0)},
                 **{"arm.L": ("to", (-0.17 + 0.07 * j, -0.12, 0.72), (0.9, 0.1, -0.3)), "arm.R": ("to", (0.17 + 0.07 * j, -0.12, 0.72), (0.9, 0.1, -0.3))})
 
 
 def embrace(t):
     """Both arms round the mast, cheek to it (its axis stands 0.66 ahead)."""
     j, f = JOLT(t, 0.03), 0.02 * sin(t * 7)
-    return dict(face={"fear": 1.0 - 0.6 * j, "strain": 0.6 * j}, breath=2.4, pos=(0.0, -0.08 * j), lean=0.20 + 0.12 * j, drop=0.05 + 0.15 * j, look=K(t, (0, 0.6), (1.2, 0.5), (1.7, -0.6), (3.0, -0.8), (4.2, -0.3)), nod=K(t, (1.2, 0.0), (1.6, 0.3), (2.2, -0.35), (4.2, -0.1)),
+    return dict(face={"dread": 1.0 - 0.6 * j, "strain": 0.6 * j}, breath=2.4, pos=(0.0, -0.08 * j), lean=0.20 + 0.12 * j, drop=0.05 + 0.15 * j, look=K(t, (0, 0.6), (1.2, 0.5), (1.7, -0.6), (3.0, -0.8), (4.2, -0.3)), nod=K(t, (1.2, 0.0), (1.6, 0.3), (2.2, -0.35), (4.2, -0.1)),
                 feet={"L": st(0.20, 0.10, yaw=0.3), "R": st(-0.18, 0.25, yaw=-0.3, pitch=0.2 * j)}, **{f"arm.{s}": ("to", (sx * 0.40, -0.52, 1.34 - 0.12 * j + f * sx), (1.0, 0.3, 0.0)) for s, sx in (("L", 1), ("R", -1))}, **{"fist.L": 0.3, "fist.R": 0.3})
 
 
@@ -284,7 +283,7 @@ def at_rail(d=0.0, back=-0.7):
     """Two hands on the rail (0.42 ahead, 1.30 up); flung on to it, ducks the water, looks back at the others."""
     def f(t):
         j = JOLT(t, d, 0.35)
-        return dict(face={"fear": 1.0 - 0.6 * j, "strain": 0.6 * j}, breath=2.4, pos=(0, -0.05 * j), lean=0.18 + 0.32 * j, drop=0.05 + 0.18 * j, nod=0.05 + 0.45 * K(t, (HIT + d, 0.0), (HIT + d + 0.25, 1.0), (HIT + d + 1.2, 0.1)), look=back * K(t, (2.4 + d, 0.0), (3.1 + d, 1.0)), side=0.05 * sin(t * 2.3 + d),
+        return dict(face={"dread": 1.0 - 0.6 * j, "strain": 0.6 * j}, breath=2.4, pos=(0, -0.05 * j), lean=0.18 + 0.32 * j, drop=0.05 + 0.18 * j, nod=0.05 + 0.45 * K(t, (HIT + d, 0.0), (HIT + d + 0.25, 1.0), (HIT + d + 1.2, 0.1)), look=back * K(t, (2.4 + d, 0.0), (3.1 + d, 1.0)), side=0.05 * sin(t * 2.3 + d),
                     feet={"L": st(0.18, 0.12, yaw=0.25), "R": st(-0.18, 0.30, yaw=-0.25, pitch=0.25 * j)}, **{f"arm.{s}": ("to", (sx * 0.27, -0.40, 1.33), (0.9, -0.2, 0.1)) for s, sx in (("L", 1), ("R", -1))}, **{"fist.L": 0.9, "fist.R": 0.9})
     return f
 

@@ -1534,11 +1534,13 @@ def townsfolk(seed=5):
 def town_row(spots, hug, z=0.0):
     """The nearest people: some look up at the drop, one takes a picture of herself with it, two friends turn to each other."""
     k = TOWN[0]
-    A = {"i": ("i_red", "i_cow", "i_film"), "m": ("m_gold", "m_jack", "m_film"), "b": ("b_navy", "b_coral", "b_film")}[k]
+    A = {"i": ("i_red", "i_cow", "i_film"), "m": ("m_gold", "m_jack", "m_stripe"), "b": ("b_print", "b_coral", "b_navy")}[k]
     B = {"i": ("i_plaid", "i_teal"), "m": ("m_grand", "m_green"), "b": ("b_yel", "b_grey")}[k]
     (x0, y0), (x1, y1), (x2, y2), (x3, y3) = spots
     if k == "i":  # the camera looks further to the right here
         (x1, y1), (x3, y3) = (1.68, -10.8), (2.75, -8.6)
+    if k == "b":
+        x3, y3 = 1.2, -8.2
     area("faces", (x1 + 0.3, y1 - 1.3, 2.3), (x1, y1, 1.6), 0.6, 14, (1.0, 0.84, 0.66))
     acting.play(A[0], (x0, y0, z), PI - 0.45, 0.2)
     acting.play(k + "_self", (x1, y1, z), 0.30, 0.3)
@@ -1547,7 +1549,12 @@ def town_row(spots, hug, z=0.0):
         acting.play(k + n, (x3, y3, z), PI - 0.2, 0.4)
     acting.play(B[0], (hug[0] - 0.36, hug[1], z), PI - 1.05, 0.0)
     acting.play(B[1], (hug[0] + 0.36, hug[1] + 0.1, z), PI + 1.05, 0.5)
-    acting.play(A[2], ((x0 + x2) / 2 + 0.1, max(y0, y2) + 1.1, z), PI + 0.15, 0.0)
+    if k == "b":  # the man in blazer, shorts and long socks stands clear, seen whole and half turned to us
+        acting.play(A[2], (0.55, -7.2, z), 0.75, 0.0)
+        for o in [o for o in scene.objects if o.name.startswith("P_") and (-10.2 < o.location.y < -7.0 and 0.0 < o.location.x < 1.9 or math.hypot(o.location.x - 0.55, o.location.y + 7.2) < 0.75)]:
+            bpy.data.objects.remove(o)
+    else:
+        acting.play(A[2], ((x0 + x2) / 2 + 0.1, max(y0, y2) + 1.1, z), PI + 0.15, 0.0)
 
 
 def front_row(spots, hug, z=0.0, yaw=PI):
@@ -2071,7 +2078,7 @@ def c04s():
 
 
 # the same shots with the re-baked figures: faces, breath and eyes come from acts.py
-c04s_v4, c10w_v4, c05b_v4, c10_v4, c12_v4 = c04s, c10w, c05b_v2, c10_v3, c12_v2
+c04s_v2, c10w_v2, c10_v4, c05b_v3, c12_v3 = c04s, c10w, c10_v3, c05b_v2, c12_v2
 
 
 def town(k, scene_):
@@ -2081,7 +2088,7 @@ def town(k, scene_):
     return f
 
 
-c19_v4, c19b_v4, c19c_v4 = town("i", c19_v2), town("m", c19b), town("b", c19c)
+c19_v3, c19b_v2, c19c_v2 = town("i", c19_v2), town("m", c19b), town("b", c19c)
 
 
 if __name__ == "__main__":

@@ -94,7 +94,8 @@ FACES = {  # expression -> weights of the MakeHuman expression units (CC0)
     "shout": {"mouth-open": 0.85, "mouth-corner-puller": 0.45, **_two("eyebrows-*-up", 0.8), **_two("eye-*-opened-up", 0.4)},
     "awe": {"mouth-open": 0.38, **_two("eyebrows-*-up", 0.9), **_two("eye-*-opened-up", 0.6)},
     "fear": {"mouth-open": 0.42, "mouth-retraction": 0.55, "mouth-depression-retraction": 0.35, **_two("eyebrows-*-inner-up", 1.0), **_two("eyebrows-*-up", 0.35), **_two("eye-*-opened-up", 0.9), "neck-platysma": 0.6},
-    "strain": {"mouth-retraction": 0.6, "mouth-parling": 0.5, "mouth-compression": 0.3, **_two("eyebrows-*-down", 0.9), **_two("eye-*-slit", 0.7), **_two("nose-*-elevation", 0.5), "neck-platysma": 0.8},
+    "dread": {"mouth-open": 0.24, "mouth-retraction": 0.10, **_two("eyebrows-*-inner-up", 1.0), **_two("eyebrows-*-up", 0.30), **_two("eye-*-opened-up", 0.35), "neck-platysma": 0.3},  # fear, held in: lips parted, no bared teeth
+    "strain": {"mouth-retraction": 0.20, "mouth-compression": 0.35, **_two("eyebrows-*-down", 0.45), **_two("eye-*-slit", 0.55), "neck-platysma": 0.5},
     "focus": {"mouth-compression": 0.55, **_two("eyebrows-*-down", 0.55), **_two("eye-*-slit", 0.35)},
     "grief": {"mouth-depression": 0.75, "mouth-open": 0.10, **_two("eyebrows-*-inner-up", 1.0), **_two("eyebrows-*-down", 0.25), **_two("eye-*-slit", 0.50)},
     "spent": {"mouth-open": 0.22, "mouth-depression": 0.25, **_two("eyebrows-*-inner-up", 0.45), **_two("eye-*-closure", 0.35)},
