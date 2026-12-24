@@ -4,7 +4,7 @@ Status: **draft, not approved, nothing uploaded.**
 
 - Script and sources: `script/new-year-ball.txt`. Fact-check: `factcheck/new-year-ball.json`, 44 of 44 confirmed on the v3 script (sha256 10b5398d…; every spoken line, the map tags, the CHARLES SCOTT name plate and the staged pictures). The on-screen times in the script's SOURCES block are from v2; the v3 times are in `kit_src/new-year-ball/edit/README.md`.
 - Scenes: Blender, `kit_src/new-year-ball/`. Maps, clocks, end card, sound and edit: `kit_src/new-year-ball/edit/`.
-- Video: `new-year-ball-v3.mp4`, 1:33, SHA-256 `84d5953e71b9c21bb3f3d513331244d627516f5e1a6d9e9cd049f9a20fc55c64`. It replaces v2 (1:50): the hook holds back its answer, Charles Scott (carpenter's mate, one of the six survivors) is introduced and followed, a close deck shot shows the ship striking, both balls visibly fall, the storm is louder, there is a beat of quiet after "Only six survive.", and the follow card is about 1.5 s. Any change needs a new approval (F1).
+- Video: `new-year-ball-v4.mp4`, 1:32, SHA-256 `0d89b6d93349dd5afd1850c838691a8fa57878b0c8ffb5d8835539244d8282c9`. v4 adds facial expressions and smoother movement in the close shots, crowds dressed for Idaho, Mobile and Bermuda, and a new take of the closing question (narration v8, same words). Since v2 (1:50): the hook holds back its answer, Charles Scott (carpenter's mate, one of the six survivors) is introduced and followed, a close deck shot shows the ship striking, both balls visibly fall, the storm is louder, there is a beat of quiet after "Only six survive.", and the follow card is about 1.5 s. Any change needs a new approval (F1).
 - **Check before posting (about Dec 29):** the Idaho potato drop. It moved to Caldwell this year and the sheriff had asked the city to call it off, but on 23 Dec the city published its plan for 31 Dec (6 p.m., scaled back, no fireworks): https://www.yahoo.com/news/articles/idaho-potato-drop-details-unveiled-194232266.html . If it is cancelled, swap the potato line.
 - The onion line describes Bermuda's yearly tradition; the organiser had not confirmed the 2026 drop when we checked.
 - Never say or imply that the Arniston wreck inspired the time ball. No source does.
@@ -36,7 +36,7 @@ Sources:
 - Times Square Alliance, history of the New Year's Eve ball; Encyclopaedia Britannica
 - Idaho New Year's Eve potato drop; Mobile, Alabama MoonPie drop; Royal Gazette (Bermuda), 15 Dec 2023, on the St George's onion drop
 - NOAA, Geodesy for the Layman (one minute is about 17 miles at the equator)
-Maps: Natural Earth, today's borders. Music: "GSF Discovery" by vitalezzz (CC0). Scenes are 3D illustrations, not to scale. No picture or description of Charles Scott survives, so his looks and what he is doing on deck are invented. The office scene with the ship's owner is imagined, and the MoonPie and onion are simplified (the real MoonPie is a flat, round branded sign). Synthetic narration.
+Maps: Natural Earth, today's borders. Music: "GSF Discovery" by vitalezzz (CC0). Scenes are 3D illustrations, not to scale. No picture or description of Charles Scott survives, so his looks and what he is doing on deck are invented. The crowds' clothes and everyone's expressions are illustrative. The office scene with the ship's owner is imagined, and the MoonPie and onion are simplified (the real MoonPie is a flat, round branded sign). Synthetic narration.
 
 #newyearseve #history #shorts
 
@@ -53,8 +53,8 @@ Every New Year's Eve, a ball drops over Times Square. But the first ball drops w
 What do they drop where you live on New Year's Eve?
 
 ## Files
-- Video: `new-year-ball-v3.mp4` (project files; built by `kit_src/new-year-ball/edit/build.py`)
+- Video: `new-year-ball-v4.mp4` (project files; built by `kit_src/new-year-ball/edit/build.py`)
 - 9:16 cover: `new-year-ball-cover-1080x1920.png`
 - YouTube thumbnail: `new-year-ball-youtube-1280x720.jpg`
-- YouTube subtitles: `new-year-ball-v3.srt`
+- YouTube subtitles: `new-year-ball-v4.srt`
 - Upload settings: not made for kids; turn on TikTok's "AI-generated content" label (synthetic voice).
