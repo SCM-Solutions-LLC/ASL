@@ -1,28 +1,23 @@
 Why do we drop a ball on New Year's Eve?
 The first ball drops weren't for parties.
-They were there to keep ships on course.
+They were built for sailors, to fix a problem that could sink a ship.
 It's 1815.
-The Arniston is sailing home with families and sick or disabled soldiers on board.
+Charles Scott is a carpenter's mate on the Arniston, a ship sailing home with families and sick or disabled soldiers.
 But it's missing one thing: a clock accurate enough to navigate by.
 The owners reportedly call it a needless expense.
 At sea, that clock tells you how far east or west you are.
-Without one, the crew has to copy its position from the other ships.
-Then, off the tip of Africa, a storm separates them.
-They spot land, but think they've already passed the Cape of Good Hope.
-They turn northwest, expecting open ocean.
+Without one, the crew copies its position from the other ships, until a storm off the tip of Africa separates them.
+They spot land, think they've already passed the Cape of Good Hope, and turn northwest, toward what should be open ocean.
 Instead, a reef traps them close to shore, and the ship breaks apart.
 More than three hundred people die.
 Only six survive.
-But owning a clock isn't enough.
-It has to be right.
+Scott is one of them.
+And a clock is only useful if it's right.
 One minute off, at the equator, puts you about seventeen miles from where you think you are.
 So a navy captain, Robert Wauchope, has an idea.
 Put a big ball on a pole above the harbor, and drop it at the same time every day.
-In 1833, one goes up in Greenwich, London.
-At one o'clock, it falls, and sailors set their clocks.
-The idea spreads, all the way to New York.
-And in 1907, the New York Times needs a new way to mark midnight, because the city has banned its fireworks.
-So it lowers a ball, like the sailors' signal, covered in a hundred light bulbs.
+In 1833, one goes up in Greenwich, and at one o'clock it falls, so sailors can set their clocks.
+In 1907, with its fireworks banned, the New York Times lowers a ball, like the sailors' signal, covered in a hundred light bulbs.
 Ships don't need time balls anymore.
 Today, in Idaho, they drop a giant potato.
 In Alabama, it's a giant MoonPie.
@@ -31,7 +26,7 @@ So what do they drop where you live?
 ---
 SOURCES (every claim in the script, with the passage or figure behind it)
 
-Voice: kit_src/new-year-ball/narration_v6.wav (Huhnestly narrator clone, Qwen3-TTS 1.7B Base).
+Voice: kit_src/new-year-ball/narration_v7.wav (Huhnestly narrator clone, Qwen3-TTS 1.7B Base).
 The longer extracts and period details are in kit_src/new-year-ball/SOURCES.md.
 
 Sources, read on 2026-12-22 (ET):
@@ -69,13 +64,16 @@ Sources, read on 2026-12-22 (ET):
 
 Claims:
 1. "Why do we drop a ball on New Year's Eve?" A question; the Times Square ball drop (TSA).
-2. "The first ball drops weren't for parties. They were there to keep ships on course." The first
+2. "The first ball drops weren't for parties. They were built for sailors, to fix a problem that could
+   sink a ship." The problem is a ship's clock that is wrong, so its longitude is wrong (items 6, 13);
+   Hall says of the Arniston that a chronometer, even a poor one, "would have saved" her (HALL1840). The first
    time ball was Wauchope's at Portsmouth in 1829 (RMG1, SSM). The Greenwich ball of 1833 was "a time
    signal for mariners" (RMG1). Wauchope proposed it so that ships in port
    could rate their chronometers (WAU, SSM);
    those timepieces were how a ship found its longitude (item 6).
-3. "It's 1815. The Arniston is sailing home with families and sick or disabled soldiers on
-   board." Wrecked 30 May 1815 (AJ1816); "returning with invalids to the number of several
+3. "It's 1815. Charles Scott is a carpenter's mate on the Arniston, a ship sailing home with families
+   and sick or disabled soldiers." "Charles Stewart Scott, late carpenter's mate of the Arniston
+   transport" (AJ1816). Wrecked 30 May 1815 (AJ1816); "returning with invalids to the number of several
    hundred, together with upwards of fifty women and children" (HALL1820); "hired as a transport by
    Government to bring home invalid soldiers" (HALL1840). All three accounts say
    "invalids"; an invalid is a sick or disabled person. None mentions wounds.
@@ -84,35 +82,35 @@ Claims:
    (HALL1840, reporting the ship's master). HALL1820 says he does not know whether the cause was
    ignorance or economy; the later, more specific account is used.
 6. "that clock tells you how far east or west you are": longitude by chronometer (HALL1840, SSM).
-7. "the crew has to copy its position from the other ships": "It was the daily practice to
+7. "the crew copies its position from the other ships": "It was the daily practice to
    telegraph the longitude to the Arniston" (HALL1820).
-8. "off the tip of Africa, a storm separates them": "parted company from the convoy, owing to
+8. "until a storm off the tip of Africa separates them": "parted company from the convoy, owing to
    stress of weather" (AJ1816).
-9. "They spot land, but think they've already passed the Cape of Good Hope": "supposing the land
+9. "They spot land, think they've already passed the Cape of Good Hope": "supposing the land
    seen was near Table Bay" (AJ1816), which lies beyond the Cape for a ship sailing west; the
    journal's editor and Hall both say the captain believed he had passed the Cape of Good Hope.
-10. "They turn northwest, expecting open ocean": "bore up N.W. and set the foresail, intending to run
+10. "and turn northwest, toward what should be open ocean": "bore up N.W. and set the foresail, intending to run
    for St. Helena" (AJ1816); "bore up and made all sail for St. Helena, judging themselves well round
    the Cape" (HALL1840, also for item 9). Hall 1840 also gives a course to
    the north and west.
 11. "a reef traps them close to shore, and the ship breaks apart": "Lagullas reef, which we could
    not weather on either tack; being completely embayed"; "quite in pieces"; the shore "about a
    mile and a half distant" (AJ1816).
-12. "More than three hundred people die. Only six survive.": "about 350 persons, only six men
+12. "More than three hundred people die. Only six survive. Scott is one of them.": the survivors' list
+   begins "C. S. Scott, carpenter's mate" (AJ1816); "about 350 persons, only six men
    reached the shore" (AJ1816). Hall's later book gives about 500 aboard; the lower figure is used.
    HALL1820 says "only four or five sailors" survived; the 1815 account says six.
-13. "One minute off, at the equator, puts you about seventeen miles from where you think you are":
+13. "And a clock is only useful if it's right.": a chronometer's error and rate had to be known, which
+   is what the time ball was for (WAU, SSM). "One minute off, at the equator, puts you about seventeen miles from where you think you are":
    equatorial circumference 24,901 miles (NOAA) / 1,440 minutes in a day = 17.3 miles.
 14. "a navy captain, Robert Wauchope, has an idea... a big ball on a pole... drop it at the same
    time every day": "the invention of Captain Wauchope" (RMG1); his own papers give his name, the pole and
    the daily drop (WAU). No source says the Arniston
    inspired him, and the script does not claim it.
-15. "In 1833, one goes up in Greenwich, London. At one o'clock, it falls, and sailors set their
+15. "In 1833, one goes up in Greenwich, and at one o'clock it falls, so sailors can set their
    clocks.": "dropped at 1pm every day, was mounted in 1833 as a time signal for mariners" (RMG1).
-16. "The idea spreads, all the way to New York.": noon time ball on the Western Union building
-   from September 1877 (SSM, MCC); about 150 time balls worldwide (NMMC).
-17. "in 1907, the New York Times needs a new way to mark midnight, because the city has banned its
-   fireworks. So it lowers a ball, like the sailors' signal, covered in a hundred light bulbs.": iron and
+17. "In 1907, with its fireworks banned, the New York Times lowers a ball, like the sailors' signal,
+   covered in a hundred light bulbs.": first lowered on 31 December 1907; iron and
    wood ball, one hundred 25-watt bulbs, (SSM, TSA); after the fireworks ban (TSA, BRIT).
    "Like" is a comparison only: Smithsonian magazine and Britannica (SMAG, BRIT) say the time ball was probably
    the inspiration, and no source proves it.
@@ -138,4 +136,6 @@ On screen (A6), all illustrative and not to scale unless noted:
   of longitude apart, to scale with the map; the ships themselves are not to scale.
 - The shipowner refusing the chronometer (after 17 s) is an invented staging of item 5; faces, office and
   gestures are not recorded. The clock that ticks and fades shows what the ship did not have (item 4).
+- Charles Scott on screen: which sailor he is on deck and on the beach is invented; no portrait or
+  description of him is known to us. The close shot of the deck in the storm is illustrative staging of item 11.
 - End card, not voiced: "Follow for more science and history" with the channel handles.
