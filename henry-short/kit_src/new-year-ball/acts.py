@@ -2,7 +2,7 @@
 Figures that touch each other share one space and are played at the same spot."""
 from math import cos, pi as PI, sin, tau as TAU
 
-from acting import K, belts, buttons, mix, neck, swing, tails, tailcoat, walk
+from acting import K, alive, belts, buttons, mix, neck, swing, tails, tailcoat, walk
 from people import CAST, CASTAWAYS
 
 st = lambda x=0.105, y=0.06, z=0.0, yaw=0.13, pitch=0.0: (x, y, z, yaw, pitch)
@@ -113,7 +113,8 @@ def master(t):
     ask = K(t, (1.05, 0.0), (1.6, 1.0), (2.3, 1.0), (3.0, 0.0))  # the open hand: please
     sad = K(t, (2.6, 0.0), (3.4, 1.0))
     push = c_(0.13, y - 0.19, 0.90)
-    return dict(lean=K(t, (0, 0.16), (0.95, 0.34), (1.6, 0.22), (2.6, 0.20), (3.4, 0.10)), look=K(t, (0.7, 0.05), (1.3, -0.05)), nod=K(t, (0, 0.30), (0.7, 0.24), (1.2, -0.02), (2.5, 0.0), (3.4, 0.62)), drop=0.02 + 0.03 * sad, roll=0.05 * ask,
+    say = ask * max(0.0, sin(t * 10.5))
+    return dict(face={"plead": ask + 0.35 * on, "say": 0.7 * say, "frown": sad, "mouth-compression": 0.5 * sad}, breath=1.0 + 1.6 * sad, lean=K(t, (0, 0.16), (0.95, 0.34), (1.6, 0.22), (2.6, 0.20), (3.4, 0.10)), look=K(t, (0.7, 0.05), (1.3, -0.05)), nod=K(t, (0, 0.30), (0.7, 0.24), (1.2, -0.02), (2.5, 0.0), (3.4, 0.62)), drop=0.02 + 0.03 * sad, roll=0.05 * ask,
                 feet={"L": st(0.12, -0.10, yaw=0.1), "R": st(-0.12, 0.10, yaw=-0.2, pitch=0.10)},
                 **{"arm.R": ("to", mix(mix((-0.24, -0.16, 0.84), c_(0.26, -0.30, 1.02 + 0.02 * sin(t * 5)), ask), push, on), (0.7, -0.3, -0.7)), "palm.R": 0.9 * ask,
                    "arm.L": ("to", (0.25, -0.03, 0.79), (0.7, 0.7, -0.3)), "fist.L": 0.35, "shrug.L": -0.10 * sad, "shrug.R": -0.10 * sad, "wrist.R": mix((0.0, 1, 0.25), (0.1, 1, -0.05), on)})
@@ -129,7 +130,8 @@ def owner(t):
     w = sin((t - 1.15) * 8.4)
     rest = o_(-0.22, 0.24, 0.815), o_(0.24, 0.22, 0.815)
     palm = o_(-0.17 + 0.04 * w * stop, 0.20, 1.13)
-    return dict(drop=0.36, lean=0.08 + 0.24 * see - 0.05 * stop + 0.26 * push, look=0.55 * no * w, nod=0.02 + 0.36 * see - 0.04 * no, side=0.03 * no, roll=0.04 * no * w,
+    say = max(0.0, sin((t - 1.1) * 9.5)) * no * (1 - push)
+    return dict(face={"focus": see, "frown": 0.9 * no + 0.25 * (1 - no) * (1 - see), "say": 0.75 * say, "shut": 0.45 * stop * (1 - see)}, breath=1.2, drop=0.36, lean=0.08 + 0.24 * see - 0.05 * stop + 0.26 * push, look=0.55 * no * w, nod=0.02 + 0.36 * see - 0.04 * no, side=0.03 * no, roll=0.04 * no * w,
                 feet={"L": st(0.13, -0.36), "R": st(-0.13, -0.32)}, alive=0.4,
                 **{"arm.R": ("to", mix(mix(rest[0], palm, stop), o_(-0.13, y + 0.19, 0.90), push), (0.8, -0.4, -0.5)), "arm.L": ("to", mix(rest[1], o_(0.11, y + 0.19, 0.90), push), (0.8, -0.4, -0.5)),
                    "wrist.R": mix(mix((-0.4, 1, -0.10), (0.0, 0.25, 1), stop), (0.0, 1, 0.55), push), "wrist.L": mix((-0.4, 1, -0.10), (0.0, 1, 0.55), push), "fist.R": 0.15 * (1 - stop), "fist.L": 0.15})
@@ -141,6 +143,7 @@ def stagger(t):
     p = walk(t, (0, 0), (0, -2.0), -0.5, 3.1, step=0.42, width=0.13, lift=0.05, soft=0.12)
     d = K(t, (2.9, 0.0), (3.9, 1.0))
     p.update(lean=0.34 + 0.10 * sin(t * 2.7) + 0.42 * d, side=0.12 * sin(t * 3.1), nod=0.35 + 0.15 * sin(t * 2.2), look=0.2 * sin(t * 1.3), drop=p["drop"] + 0.05 + 0.03 * abs(sin(t * 3)) + 0.05 * d, yaw=p["yaw"] + 0.12 * sin(t * 1.9))
+    p.update(face={"spent": 1.0, "strain": 0.45 * abs(sin(t * 3)) * (1 - d), "mouth-open": 0.25 * d}, breath=3.0)
     a = 0.35 * sin(t * 3.1)
     y = p["pos"][1]
     k = lambda sx: ("to", (sx * 0.15, y - 0.16, 0.56), (0.9, 0.1, 0.2))
@@ -154,17 +157,18 @@ def stagger(t):
 def sitter(t):
     """Lying back on his elbows, helped until he sits up and holds the helper's arm."""
     u = K(t, (0.7, 0.0), (2.7, 1.0))
-    c = 0.04 * sin(t * 9) * K(t, (2.5, 0.0), (2.9, 1.0), (3.5, 1.0), (4.0, 0.0))  # coughs
-    return dict(drop=0.73, sit=-0.75 + 0.68 * u, lean=-0.10 + 0.55 * u + c, nod=0.45 - 0.05 * u + c, look=K(t, (2.7, 0.0), (3.5, 0.5)), alive=0.3,
+    c = 0.04 * sin(t * 9) * K(t, (2.4, 0.0), (2.7, 1.0), (3.0, 1.0), (3.3, 0.0))  # coughs
+    v = K(t, (2.8, 0.0), (3.6, 1.0))  # then he puts a hand over his face
+    return dict(face={"spent": 0.9, "strain": 14 * abs(c) + 0.5 * u * (1 - u) * 4, "grief": 0.4 * u}, breath=2.6, drop=0.73, sit=-0.75 + 0.68 * u, lean=-0.10 + 0.55 * u + c, nod=0.45 - 0.05 * u + c + 0.12 * v + 0.03 * v * sin(t * 6), look=0.15 * v, alive=0.3,
                 feet={"L": (0.14, -0.55, 0, 0.2, 0), "R": (-0.12, -0.70, 0, -0.1, -0.1)}, **{"knee.L": (0.3, 0.3, 1), "knee.R": (0.2, 0.3, 1),
-                "arm.R": ("to", mix((-0.34, 0.34, 0.06), (-0.16, -0.40, 0.34), u), (0.8, -0.6, 0.2)), "arm.L": ("to", mix((0.33, 0.30, 0.08), (0.30, -0.20, 0.52), u), (0.8, -0.4, -0.2))})
+                "arm.R": ("to", mix(mix((-0.34, 0.34, 0.06), (-0.16, -0.40, 0.34), u), (-0.05, -0.335, 0.575), v), (0.8, -0.6 + 0.4 * v, 0.2 - 0.9 * v)), "wrist.R": mix(mix((0.1, -0.4, -0.9), (-0.3, 0.9, -0.3), u), (-0.35, 0.05, 1.0), v), "fist.R": 0.25, "arm.L": ("to", mix((0.33, 0.30, 0.08), (0.30, -0.20, 0.52), u), (0.8, -0.4, -0.2))})
 
 
 def helper(t):
     """Kneels beside him, an arm behind his back, and lifts."""
     u = K(t, (0.7, 0.0), (2.7, 1.0))
     X = 0.60
-    return dict(pos=(X - 0.02 * u, 0.10), yaw=-PI / 2, drop=0.44 - 0.03 * u, lean=0.50 - 0.28 * u, look=-0.1, nod=0.42 - 0.12 * u + 0.05 * sin(t * 3), alive=0.3,
+    return dict(face={"plead": 0.8, "strain": 2.4 * u * (1 - u), "say": 0.5 * max(0.0, sin(t * 7)) * u}, breath=2.0, pos=(X - 0.02 * u, 0.10), yaw=-PI / 2, drop=0.44 - 0.03 * u, lean=0.50 - 0.28 * u, look=-0.1, nod=0.42 - 0.12 * u + 0.05 * sin(t * 3), alive=0.3,
                 feet={"L": (X - 0.34, -0.06, 0, -PI / 2, 0), "R": (X + 0.36, 0.22, 0.0, -PI / 2, 0.9)}, **{"knee.L": (0.15, 1, 0.6), "knee.R": (0.0, 1, -0.5),
                 "arm.R": ("to", mix((0.16, 0.34, 0.30), (0.10, 0.22, 0.52), u), (0.6, -0.5, -0.4)), "arm.L": ("to", mix((0.26, -0.02, 0.36), (0.27, -0.14, 0.50), u), (0.7, -0.4, -0.4)), "fist.L": 0.3})
 
@@ -178,7 +182,7 @@ def to_sea(t):
     l1, l2 = sin(PI * a) * 0.05, sin(PI * b) * 0.05
     h = K(t, (1.8, 0.0), (2.7, 1.0))
     Y = 1.5
-    return dict(yaw=Y * c, twist=0.35 * (c - b) + 0.1 * a, look=K(t, (0.1, 0.0), (0.9, 0.5), (1.9, 0.05), (3.0, -0.1), (4.0, 0.25)), nod=K(t, (0, 0.40), (1.2, 0.05), (2.6, -0.05)), lean=0.08, drop=0.03,
+    return dict(face={"grief": 0.9}, breath=1.8, yaw=Y * c, twist=0.35 * (c - b) + 0.1 * a, look=K(t, (0.1, 0.0), (0.9, 0.5), (1.9, 0.05), (3.0, -0.1), (4.0, 0.25)), nod=K(t, (0, 0.40), (1.2, 0.05), (2.6, -0.05)), lean=0.08, drop=0.03,
                 feet={"L": (0.105 * cos(Y * a) - 0.03 * sin(Y * a), 0.105 * sin(Y * a) + 0.03, l1, 0.13 + Y * a, 3 * l1), "R": (-0.105 * cos(Y * b) - 0.03 * sin(Y * b), -0.105 * sin(Y * b) + 0.03, l2, -0.13 + Y * b, 3 * l2)},
                 **{"arm.R": ("to", spin(mix((-0.26, -0.06, 0.78), (-0.09, -0.20, 1.50), h), Y * c + 0.35 * (c - b)), (0.9, 0.1, -0.3))})
 
@@ -186,8 +190,11 @@ def to_sea(t):
 def huddle(t):
     """Sits with arms round the knees, rocking, then lifts the head."""
     h = K(t, (1.2, 1.0), (2.4, 0.0))
-    r = 0.05 * sin(t * 2.4)
-    return dict(drop=0.73, sit=-0.12 + r, lean=0.42 + 0.10 * h, nod=0.10 + 0.55 * h, look=K(t, (2.0, 0.0), (3.2, 0.7)), alive=0.3, feet={"L": (0.11, -0.42, 0, 0.1, 0), "R": (-0.11, -0.44, 0, -0.1, 0)},
+    r = 0.022 * sin(t * 1.7) + 0.012 * sin(t * 2.9 + 1)
+    sob = 0.035 * abs(sin(t * 7.5)) * h
+    up = 1 - h
+    return dict(face={"grief": 0.95, "shut": 0.95 * K(t, (1.5, 1.0), (2.5, 0.0), (3.35, 0.0), (3.55, 0.9), (3.8, 0.0)), "awe": 0.25 * up}, breath=1.6 + h, gaze=(0.0, -0.18 * up),
+                drop=0.73, sit=-0.12 + r, lean=0.42 + 0.10 * h + sob, nod=0.10 + 0.55 * h - 0.10 * K(t, (2.8, 0.0), (4.2, 1.0)), look=K(t, (2.0, 0.0), (3.4, 0.7)), roll=0.10 * up, alive=0.3, feet={"L": (0.11, -0.42, 0, 0.1, 0), "R": (-0.11, -0.44, 0, -0.1, 0)},
                 **{"knee.L": (0.1, 0.3, 1), "knee.R": (0.1, 0.3, 1), "arm.L": ("to", (-0.02, -0.40, 0.30), (0.9, 0.0, -0.2)), "arm.R": ("to", (0.05, -0.36, 0.26), (0.9, 0.0, -0.2))})
 
 
@@ -196,10 +203,13 @@ def straighten(t):
     u = K(t, (0.8, 0.0), (2.0, 1.0))
     w = K(t, (2.0, 0.0), (2.7, 1.0), (3.4, 1.0), (4.1, 0.0))
     b = 0.03 * sin(t * 5.5) * (1 - 0.6 * u)
+    cover = K(t, (2.0, 0.0), (2.6, 1.0))
     k = lambda sx: (sx * 0.15, -0.17, 0.55)
     p = dict(lean=0.80 - 0.74 * u + b, drop=0.10 - 0.08 * u, nod=K(t, (0.8, 0.30), (2.0, -0.05), (2.7, 0.2), (3.5, 0.1)), look=K(t, (2.9, 0.0), (3.8, 0.6)), feet={"L": st(0.15, 0.02, yaw=0.2), "R": st(-0.15, 0.08, yaw=-0.2)})
     p["arm.L"] = ("to", mix(k(1), (0.25, -0.08, 0.80), u), (0.9, -0.2, 0))
-    p["arm.R"] = ("to", mix(mix(k(-1), (-0.25, -0.08, 0.80), u), (-0.03 + 0.04 * sin(t * 6), -0.20, 1.44), w), (0.9, 0.1, -0.5))
+    p["face"], p["breath"] = {"spent": 1 - cover, "grief": cover, "shut": 0.9 * cover}, 2.8 - 1.2 * u
+    p["nod"] = p["nod"] + 0.35 * cover
+    p["arm.R"] = ("to", mix(mix(k(-1), (-0.25, -0.08, 0.80), u), (-0.045 + 0.008 * sin(t * 6), -0.225, 1.45), cover), (0.9, 0.1, -0.5))  # he covers his face
     return p
 
 
@@ -214,10 +224,14 @@ def scott(t):
     r = K(t, (2.35, 0.0), (2.85, 1.0), (3.75, 1.0), (4.25, 0.0))
     w = K(t, (HIT, 0.0), (HIT + 0.35, 1.0))
     hold = lambda x, z: (x + sh, -0.36, z - 0.10 * j)
-    return dict(pos=(0.05 * j, -0.05 * j), lean=0.10 + 0.30 * j, side=-0.10 * j + 0.10 * r, twist=-0.25 * r, drop=0.03 + 0.055 * j,
+    hit, call = K(t, (HIT - 0.02, 0.0), (HIT + 0.14, 1.0), (HIT + 0.75, 0.0)), K(t, (2.35, 0.0), (2.75, 1.0), (3.7, 1.0), (4.2, 0.0))
+    scared = K(t, (0, 0.45), (HIT, 0.55), (HIT + 0.5, 1.0), (4.7, 0.9)) * (1 - hit)
+    says = max(0.0, sin(t * 11)) * call
+    return dict(face={"fear": scared * (1 - 0.35 * call), "strain": 0.95 * hit + 0.25 * j * (1 - hit), "shout": 0.60 * call * (0.45 + 0.55 * says)}, breath=2.6,
+                pos=(0.05 * j + 0.012 * sin(t * 1.6), -0.05 * j), lean=0.10 + 0.30 * j, side=-0.10 * j + 0.10 * r, twist=-0.25 * r, drop=0.03 + 0.055 * j,
                 look=K(t, (0, 0.35), (0.7, 0.25), (1.35, -0.15), (1.9, -0.95), (2.4, -0.90), (2.9, -0.75), (3.8, -0.55), (4.3, 0.15)), nod=K(t, (0, -0.12), (1.2, 0.0), (1.5, 0.42), (2.0, -0.28), (2.6, -0.05), (4.3, 0.05)) - 0.25 * j,
                 feet={"L": st(0.16 + 0.05 * w, 0.03 - 0.05 * w, 0.03 * sin(PI * w), 0.30), "R": st(-0.15, 0.12, yaw=-0.30, pitch=0.12 * j)},
-                **{"arm.L": ("to", hold(0.035, 1.42), (0.7, -0.1, -1.0)), "fist.L": 1.0, "arm.R": ("to", mix(hold(-0.035, 1.12), (-0.60, -0.16, 1.32 + 0.03 * sin(t * 8)), r), (0.9, -0.3, -0.6)), "fist.R": 1.0 - 0.9 * r})
+                **{"arm.L": ("to", hold(0.075, 1.80), (1.0, 0.1, -0.5)), "wrist.L": (-1.0, 0.45, 0.15), "fist.L": 1.0, "arm.R": ("to", mix(hold(-0.075, 1.10), (-0.60, -0.16, 1.32 + 0.03 * sin(t * 8)), r), (0.9, -0.3, -0.6)), "wrist.R": mix((-1.0, 0.45, 0.10), (0.7, 0.6, 0.15), r), "fist.R": 1.0 - 0.9 * r})
 
 
 def stroke(t, T=1.05, a=2.1, b=3.05):
@@ -236,7 +250,9 @@ def carpenter(t):
     x, z = stroke(t)
     up = K(t, (1.95, 0.0), (2.45, 1.0), (3.0, 1.0), (3.45, 0.0))
     h = 0.945 + z
-    return dict(pos=(0.35 * x - 0.02, 0.0), lean=0.30 + 0.10 * x - 0.10 * up, twist=0.45 * x, side=0.10 * x, drop=0.05 + 0.03 * abs(x), look=0.35 * x * (1 - up) - 0.42 * up, nod=0.16 * (1 - up) - 0.10 * up,
+    glad = K(t, (2.15, 0.0), (2.75, 1.0), (3.3, 0.7), (4.4, 0.35))
+    return dict(face={"focus": 1.0 - up, "smile": 0.7 * glad, "mouth-corner-puller": 0.45 * glad, "mouth-open": 0.10 * glad, "mouth-parling": 0.10 * up}, breath=1.5, gaze=(-0.10 * up, 0.26 * (1 - up) - 0.06 * up),
+                pos=(0.35 * x - 0.02, 0.0), lean=0.30 + 0.10 * x - 0.10 * up, twist=0.45 * x, side=0.10 * x, drop=0.05 + 0.03 * abs(x), look=0.35 * x * (1 - up) - 0.42 * up, nod=0.16 * (1 - up) - 0.10 * up,
                 feet={"L": st(0.24, -0.02, yaw=0.45), "R": st(-0.22, 0.10, yaw=-0.25, pitch=0.25 * max(0, x))},
                 **{"arm.R": ("to", (x - 0.13, -0.36, h + 0.01), (0.8, -0.6, 0.0)), "wrist.R": (-0.8, 0.5, -0.35), "fist.R": 0.75, "arm.L": ("to", (x + 0.15, -0.35, h + 0.02), (0.9, -0.2, 0.0)), "wrist.L": (-0.75, 0.55, -0.45), "fist.L": 0.6})
 
@@ -244,7 +260,8 @@ def carpenter(t):
 def shelter(t):
     """A mother bent over her child, both arms round it, thrown a little and holding tighter."""
     j = JOLT(t, 0.05)
-    return dict(pos=(0.07 * j, 0.0), lean=0.34 + 0.16 * j + 0.02 * sin(t * 5), drop=0.05 + 0.07 * j, side=-0.08 * j, nod=K(t, (0, 0.15), (0.8, 0.0), (1.5, 0.50), (3.4, 0.42), (4.4, 0.25)), look=K(t, (0, 0.5), (0.9, 0.35), (1.5, 0.0), (3.2, 0.0), (4.2, -0.4)),
+    hit = K(t, (HIT, 0.0), (HIT + 0.18, 1.0), (HIT + 1.2, 0.35))
+    return dict(face={"fear": 0.85 * (1 - 0.6 * hit), "strain": 0.5 * hit, "shut": hit * (t < HIT + 1.0), "grief": 0.5 * hit}, breath=2.6, pos=(0.07 * j, 0.0), lean=0.34 + 0.16 * j + 0.02 * sin(t * 5), drop=0.05 + 0.07 * j, side=-0.08 * j, nod=K(t, (0, -0.15), (0.8, -0.30), (1.5, 0.35), (2.3, -0.32), (3.4, -0.38), (4.4, -0.25)), look=K(t, (0, 0.5), (0.9, 0.35), (1.5, 0.0), (2.4, 0.45), (3.4, 0.30), (4.2, -0.2)),
                 feet={"L": st(0.15, 0.06, yaw=0.25), "R": st(-0.14, 0.12, yaw=-0.25)},
                 **{"arm.L": ("to", (0.10 + 0.07 * j, -0.47, 0.86 - 0.05 * j), (0.9, -0.2, -0.4)), "wrist.L": (-1, 0.1, -0.1), "arm.R": ("to", (-0.10 + 0.07 * j, -0.47, 0.76 - 0.05 * j), (0.9, -0.2, -0.4)), "wrist.R": (-1, 0.1, -0.1)})
 
@@ -252,14 +269,14 @@ def shelter(t):
 def cling(t):
     """The child, face against her, arms round her waist."""
     j = JOLT(t, 0.05)
-    return dict(pos=(0.07 * j, -0.37), yaw=PI, lean=0.12 + 0.06 * j, nod=0.10, look=0.7 + 0.1 * sin(t * 2), drop=0.02 + 0.05 * j, feet={"L": (-0.08, -0.40, 0, PI, 0), "R": (0.08, -0.40, 0, PI, 0)},
+    return dict(face={"grief": 0.8, "fear": 0.4}, breath=2.4, pos=(0.07 * j, -0.37), yaw=PI, lean=0.12 + 0.06 * j, nod=0.10, look=0.7 + 0.1 * sin(t * 2), drop=0.02 + 0.05 * j, feet={"L": (-0.08, -0.40, 0, PI, 0), "R": (0.08, -0.40, 0, PI, 0)},
                 **{"arm.L": ("to", (-0.17 + 0.07 * j, -0.12, 0.72), (0.9, 0.1, -0.3)), "arm.R": ("to", (0.17 + 0.07 * j, -0.12, 0.72), (0.9, 0.1, -0.3))})
 
 
 def embrace(t):
     """Both arms round the mast, cheek to it (its axis stands 0.66 ahead)."""
     j, f = JOLT(t, 0.03), 0.02 * sin(t * 7)
-    return dict(pos=(0.0, -0.08 * j), lean=0.20 + 0.12 * j, drop=0.05 + 0.15 * j, look=K(t, (0, 0.6), (1.2, 0.5), (1.7, -0.6), (3.0, -0.8), (4.2, -0.3)), nod=K(t, (1.2, 0.0), (1.6, 0.3), (2.2, -0.35), (4.2, -0.1)),
+    return dict(face={"fear": 1.0 - 0.6 * j, "strain": 0.6 * j}, breath=2.4, pos=(0.0, -0.08 * j), lean=0.20 + 0.12 * j, drop=0.05 + 0.15 * j, look=K(t, (0, 0.6), (1.2, 0.5), (1.7, -0.6), (3.0, -0.8), (4.2, -0.3)), nod=K(t, (1.2, 0.0), (1.6, 0.3), (2.2, -0.35), (4.2, -0.1)),
                 feet={"L": st(0.20, 0.10, yaw=0.3), "R": st(-0.18, 0.25, yaw=-0.3, pitch=0.2 * j)}, **{f"arm.{s}": ("to", (sx * 0.40, -0.52, 1.34 - 0.12 * j + f * sx), (1.0, 0.3, 0.0)) for s, sx in (("L", 1), ("R", -1))}, **{"fist.L": 0.3, "fist.R": 0.3})
 
 
@@ -267,7 +284,7 @@ def at_rail(d=0.0, back=-0.7):
     """Two hands on the rail (0.42 ahead, 1.30 up); flung on to it, ducks the water, looks back at the others."""
     def f(t):
         j = JOLT(t, d, 0.35)
-        return dict(pos=(0, -0.05 * j), lean=0.18 + 0.32 * j, drop=0.05 + 0.18 * j, nod=0.05 + 0.45 * K(t, (HIT + d, 0.0), (HIT + d + 0.25, 1.0), (HIT + d + 1.2, 0.1)), look=back * K(t, (2.4 + d, 0.0), (3.1 + d, 1.0)), side=0.05 * sin(t * 2.3 + d),
+        return dict(face={"fear": 1.0 - 0.6 * j, "strain": 0.6 * j}, breath=2.4, pos=(0, -0.05 * j), lean=0.18 + 0.32 * j, drop=0.05 + 0.18 * j, nod=0.05 + 0.45 * K(t, (HIT + d, 0.0), (HIT + d + 0.25, 1.0), (HIT + d + 1.2, 0.1)), look=back * K(t, (2.4 + d, 0.0), (3.1 + d, 1.0)), side=0.05 * sin(t * 2.3 + d),
                     feet={"L": st(0.18, 0.12, yaw=0.25), "R": st(-0.18, 0.30, yaw=-0.25, pitch=0.25 * j)}, **{f"arm.{s}": ("to", (sx * 0.27, -0.40, 1.33), (0.9, -0.2, 0.1)) for s, sx in (("L", 1), ("R", -1))}, **{"fist.L": 0.9, "fist.R": 0.9})
     return f
 
@@ -280,7 +297,8 @@ def watch(t):
     down = K(t, (1.3, 0.0), (2.0, 1.0), (3.1, 1.0), (3.7, 0.0))
     side = (0.30, -0.02, 0.76)
     pocket, up = (0.10, -0.20, 0.98), (0.10, -0.33, 1.17)
-    return dict(look=K(t, (0, -0.45), (0.9, 0.30), (1.5, 0.12), (3.1, 0.08), (3.9, -0.40)), nod=-0.03 + 0.50 * down, lean=0.02 + 0.05 * down, drop=0.012, twist=0.05 * h,
+    idea = K(t, (3.0, 0.0), (3.9, 1.0))
+    return dict(face={"frown": 0.55 * (1 - idea), "focus": 0.6 * down, "smile": 0.75 * idea, "eyebrows-left-up": 0.6 * idea, "eyebrows-right-up": 0.6 * idea}, breath=1.2, pos=(0.018 * sin(t * 0.9), 0.0), side=0.03 * sin(t * 0.9 + 0.4), look=K(t, (0, -0.45), (0.9, 0.30), (1.5, 0.12), (3.1, 0.08), (3.9, -0.40)), nod=-0.03 + 0.50 * down, lean=0.02 + 0.05 * down, drop=0.012, twist=0.05 * h,
                 feet={"L": st(0.12, 0.02, yaw=0.25), "R": st(-0.10, 0.08, yaw=-0.2)},
                 **{"arm.L": ("to", mix(mix(side, pocket, h), up, lift), (0.7, -0.5, -0.8)), "fist.L": 0.25 + 0.45 * h, "palm.L": -1.0 * lift, "arm.R": ("dir", (0.25, -0.32, -1), (-0.45, -0.30, -0.6))})
 
@@ -450,20 +468,21 @@ def post_captain(rig, objs):
 MASTER = dict(finish=tailcoat((0.016, 0.030, 0.042), (0.42, 0.40, 0.35)), coat=(0.016, 0.030, 0.042), legs=(0.52, 0.49, 0.42), waist=0.84, age="middle", hairc=(0.12, 0.08, 0.05))
 OWNER = dict(finish=tailcoat((0.060, 0.030, 0.018), (0.10, 0.09, 0.08), hang=False), coat=(0.085, 0.045, 0.028), legs=(0.09, 0.085, 0.08), waist=0.84, age="old", hairc=(0.42, 0.40, 0.37), weight=0.72)
 GENT, SOL1, SOL2 = dict(CAST["gent"], finish=civil((0.05, 0.04, 0.03))), dict(CAST["sol1"], finish=redcoat), dict(CAST["sol2"], finish=redcoat)
+AWAKE = lambda spec: dict(spec, face=True)
 ACTS = {
     "d_lady": (CAST["lady2"], lady_child, 3.8, dict(seed=16)), "d_tug": (CAST["girl"], child_tug, 3.8, dict(seed=19)),
     "d_run": (CAST["boy"], run(6.2, 4.6), 3.8, dict(seed=18)), "d_gent": (GENT, stroll(3.6, 4.6, look=0.25), 3.8, dict(seed=15)),
     "d_lady1": (CAST["lady1"], stroll(3.3, 4.6, step=0.44, look=-0.3, arm={"arm.L": ("dir", (0.2, 0.3, -0.9), (-0.5, 0.8, 0.0)), "arm.R": ("dir", (0.2, 0.3, -0.9), (-0.5, 0.8, 0.0))}), 3.8, dict(seed=14)),
     "d_crutch": (SOL2, crutch, 3.8, dict(seed=17)), "d_haul": (CAST["sea2"], haul(0.80), 3.8, dict(seed=21)),
     "d_sail": (CAST["sea1"], stroll(3.2, 4.4), 3.8, dict(seed=20)), "d_talk": (SOL1, talker(0), 4.0, dict(seed=13, loop=True)), "d_talk2": (CAST["sea3"], talker(1, -1), 4.0, dict(seed=22, loop=True)),
-    "o_master": (MASTER, master, 4.2, dict(seed=31)), "o_owner": (OWNER, owner, 4.2, dict(seed=33)),
-    "s_stagger": (CASTAWAYS["cas1"], stagger, 4.4, dict(seed=11)), "s_helper": (CASTAWAYS["cas2"], helper, 4.4, dict(seed=12)), "s_sea": (CASTAWAYS["cas3"], to_sea, 4.4, dict(seed=13)),
-    "s_sitter": (CASTAWAYS["cas4"], sitter, 4.4, dict(seed=14)), "s_huddle": (CASTAWAYS["cas5"], huddle, 4.4, dict(seed=15)), "s_wipe": (CASTAWAYS["cas6"], straighten, 4.4, dict(seed=16)),
-    "x_plane": (CASTAWAYS["cas5"], carpenter, 4.8, dict(seed=15)),
-    "x_scott": (CASTAWAYS["cas5"], scott, 4.8, dict(seed=15)), "x_mother": (CAST["lady2"], shelter, 4.8, dict(seed=16)), "x_child": (CAST["girl"], cling, 4.8, dict(seed=19)),
-    "x_mast": (SOL1, embrace, 4.8, dict(seed=13)), "x_rail1": (SOL2, at_rail(0.0), 4.8, dict(seed=17)), "x_rail2": (CAST["sea1"], at_rail(0.08, 0.6), 4.8, dict(seed=20)),
+    "o_master": (dict(MASTER, face=True, fringe=0.011), alive(master), 4.2, dict(seed=31)), "o_owner": (dict(OWNER, face=True, fringe=0.011), alive(owner), 4.2, dict(seed=33)),
+    "s_stagger": (AWAKE(CASTAWAYS["cas1"]), alive(stagger), 4.4, dict(seed=11)), "s_helper": (AWAKE(CASTAWAYS["cas2"]), alive(helper), 4.4, dict(seed=12)), "s_sea": (AWAKE(CASTAWAYS["cas3"]), alive(to_sea), 4.4, dict(seed=13)),
+    "s_sitter": (AWAKE(CASTAWAYS["cas4"]), alive(sitter), 4.4, dict(seed=14)), "s_huddle": (AWAKE(CASTAWAYS["cas5"]), alive(huddle), 4.4, dict(seed=15)), "s_wipe": (AWAKE(CASTAWAYS["cas6"]), alive(straighten), 4.4, dict(seed=16)),
+    "x_plane": (dict(CASTAWAYS["cas5"], face=True, fringe=0.020), alive(carpenter), 4.8, dict(seed=15)),
+    "x_scott": (AWAKE(CASTAWAYS["cas5"]), alive(scott), 4.8, dict(seed=15)), "x_mother": (dict(CAST["lady2"], face=True, hatk=None), alive(shelter), 4.8, dict(seed=16)), "x_child": (AWAKE(CAST["girl"]), alive(cling), 4.8, dict(seed=19)),
+    "x_mast": (AWAKE(SOL1), alive(embrace), 4.8, dict(seed=13)), "x_rail1": (AWAKE(SOL2), alive(at_rail(0.0)), 4.8, dict(seed=17)), "x_rail2": (AWAKE(CAST["sea1"]), alive(at_rail(0.08, 0.6)), 4.8, dict(seed=20)),
     "h_haul": (CAST["sea3"], haul(0.85, -0.5, y=-0.50, hi=1.66), 5.6, dict(seed=22)), "h_haul2": (CAST["sea1"], haul(0.85, -0.3, y=-0.50, hi=1.66, ph=0.35, turn_at=glance), 5.6, dict(seed=20)), "h_shade": (GENT, shade, 5.6, dict(seed=15)),
-    "w_watch": (dict(finish=post_captain, coat=(0.0085, 0.0115, 0.026), legs=(0.60, 0.58, 0.52), waist=0.84, hatk="cocked", hatc=(0.008, 0.008, 0.010), hairc=(0.10, 0.06, 0.035), height=0.55, weight=0.42), watch, 5.0, dict(seed=23)),
+    "w_watch": (dict(face=True, fringe=0.009, finish=post_captain, coat=(0.0085, 0.0115, 0.026), legs=(0.60, 0.58, 0.52), waist=0.84, hatk="cocked", hatc=(0.008, 0.008, 0.010), hairc=(0.10, 0.06, 0.035), height=0.55, weight=0.42), alive(watch), 5.0, dict(seed=23)),
     "y_point": (CAST["m07f"], c07_point, 7.2, dict(seed=30)), "y_hat": (CAST["m07b"], hatter("R", 1.0), 7.2, dict(seed=26)), "y_hat2": (CAST["m07d"], hatter("L", 1.6), 7.2, dict(seed=28)), "y_hat3": (CAST["m07e"], hatter("R", 0.4, 1.4), 7.2, dict(seed=32)),
     **{f"y_look{n[2:]}{n[0]}": (CAST[n], y_look(0.45 * (i % 3)), 7.2, dict(seed=60 + i)) for i, n in enumerate(("m07a", "m07b", "m07c", "m07d", "m07e", "m07f", "f07a", "f07b", "f07c"))},
     "y_turn": (CAST["f07a"], c07_turn, 7.2, dict(seed=29)), "y_clap": (CAST["f07c"], c07_clap, 7.2, dict(seed=34)), "y_clap2": (CAST["f07b"], c07_clap, 7.2, dict(seed=30)), "y_point2": (CAST["m07a"], c07_point, 7.2, dict(seed=25)), "y_hat4": (CAST["m07c"], hatter("R", 0.8, 1.2), 7.2, dict(seed=27)),
@@ -471,3 +490,6 @@ ACTS = {
     "f_front": (CAST["now1"], f_front, 5.25, dict(seed=35, loop=True)), "f_lift": (CAST["now4"], f_lift, 5.25, dict(seed=38, loop=True)), "f_kid": (KID, f_kid, 5.25, dict(seed=39, loop=True)),
     "n_wave3": (CAST["now3"], n_wave, 3.2, dict(seed=37, loop=True)), "n_point": (CAST["now4"], n_point, 4.0, dict(seed=38, loop=True)), "n_hugL": (CAST["now2"], n_hug("L"), 4.0, dict(seed=36, loop=True)), "n_hugR": (CAST["now3"], n_hug("R"), 4.0, dict(seed=37, loop=True)),
 }
+import towns  # noqa: E402
+
+ACTS.update(towns.ACTS)

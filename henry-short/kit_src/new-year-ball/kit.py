@@ -3,6 +3,7 @@ Taken from tools/blender/carrion_world.py on branch draft/carrion-self-experimen
 models, sea, crowds and hats below. MPFB 2.0 (GPL program) builds the people; all assets are CC0."""
 import argparse
 import math
+import os
 import random
 import sys
 from pathlib import Path
@@ -996,6 +997,10 @@ def finish(cam=None):
         c.data.dof.use_dof = False
     setup_render()
     scene.render.use_motion_blur = False
+    if os.environ.get("CROP"):  # "left bottom right top" as fractions: only that part, for close looks at faces
+        r = scene.render
+        r.use_border = r.use_crop_to_border = True
+        r.border_min_x, r.border_min_y, r.border_max_x, r.border_max_y = map(float, os.environ["CROP"].split())
     scene.render.filepath = str(Path(args.out).resolve())
     bpy.ops.render.render(write_still=True)
 
@@ -1137,11 +1142,18 @@ def flicker(lamp, flame=None, amp=0.10, seed=3):
 
 def render_clip(dur):
     """Still (default), one moment (--at), or every frame into a folder; finished frames are skipped, so a run can resume."""
+    if not args.clip and os.environ.get("TIMES"):  # several moments of one scene: OUT gets the time before its suffix
+        out = args.out
+        for t in os.environ["TIMES"].split():
+            for f in ANIM:
+                f(float(t))
+            args.out = f"{Path(out).with_suffix('')}_{t}.jpg"
+            finish()
+        return
     if not args.clip:
         for f in ANIM:
             f(args.at or 0.0)
         return finish()
-    import os
     setup_render()
     r = scene.render
     r.use_motion_blur, r.use_persistent_data = False, True

@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bpy
 import numpy as np
 import people
-from kit import ANIM, ASSETS, PI, TAU, bone_world, curl, cyl, grid, inst, join, link, plain, scene, turn, wob
+from kit import ANIM, ASSETS, PI, TAU, bone_world, curl, cyl, grid, inst, join, link, pale, plain, scene, turn, wob
 from mathutils import Matrix, Vector
 from mathutils.kdtree import KDTree
 
@@ -86,10 +86,112 @@ def swing(p, amp=1.0):
     return p
 
 
+# ---------------------------------------------------------------- faces
+_two = lambda n, w: {n.replace("*", s): w for s in ("left", "right")}
+FACES = {  # expression -> weights of the MakeHuman expression units (CC0)
+    "smile": {"mouth-corner-puller": 0.75, "mouth-part-later": 0.15, **_two("eye-*-slit", 0.30), **_two("eyebrows-*-extern-up", 0.15)},
+    "laugh": {"mouth-corner-puller": 1.0, "mouth-open": 0.45, "mouth-upward-retraction": 0.35, **_two("eye-*-slit", 0.55), **_two("eyebrows-*-up", 0.35)},
+    "shout": {"mouth-open": 0.85, "mouth-corner-puller": 0.45, **_two("eyebrows-*-up", 0.8), **_two("eye-*-opened-up", 0.4)},
+    "awe": {"mouth-open": 0.38, **_two("eyebrows-*-up", 0.9), **_two("eye-*-opened-up", 0.6)},
+    "fear": {"mouth-open": 0.42, "mouth-retraction": 0.55, "mouth-depression-retraction": 0.35, **_two("eyebrows-*-inner-up", 1.0), **_two("eyebrows-*-up", 0.35), **_two("eye-*-opened-up", 0.9), "neck-platysma": 0.6},
+    "strain": {"mouth-retraction": 0.6, "mouth-parling": 0.5, "mouth-compression": 0.3, **_two("eyebrows-*-down", 0.9), **_two("eye-*-slit", 0.7), **_two("nose-*-elevation", 0.5), "neck-platysma": 0.8},
+    "focus": {"mouth-compression": 0.55, **_two("eyebrows-*-down", 0.55), **_two("eye-*-slit", 0.35)},
+    "grief": {"mouth-depression": 0.75, "mouth-open": 0.10, **_two("eyebrows-*-inner-up", 1.0), **_two("eyebrows-*-down", 0.25), **_two("eye-*-slit", 0.50)},
+    "spent": {"mouth-open": 0.22, "mouth-depression": 0.25, **_two("eyebrows-*-inner-up", 0.45), **_two("eye-*-closure", 0.35)},
+    "frown": {"mouth-depression": 0.55, "mouth-compression": 0.45, **_two("eyebrows-*-down", 1.0), **_two("eye-*-slit", 0.4), "nose-compression": 0.3},
+    "plead": {"mouth-open": 0.18, **_two("eyebrows-*-inner-up", 1.0), **_two("eyebrows-*-up", 0.3), **_two("eye-*-opened-up", 0.3)},
+    "shut": _two("eye-*-closure", 1.0), "say": {"mouth-open": 0.40, "mouth-protusion": 0.15},
+}
+UNITS = sorted({u for f in FACES.values() for u in f})
+
+
+class Face:
+    """The expression units of one figure, worked out for its skin, brows, lashes, teeth and tongue, driven by one shape key."""
+
+    def __init__(self, bm, objs, race):
+        from pathlib import Path as P
+        import kit
+        from kit import HumanService, TargetService
+        M = lambda f, k: HumanService.add_mhclo_asset(str(kit.MH / f), bm, asset_type=k, subdiv_levels=0)
+        self.new = {"teeth": M("teeth/teeth_base/teeth_base.mhclo", "Teeth"), "tongue": M("tongue/tongue01/tongue01.mhclo", "Tongue"), "lashes": M("eyelashes/eyelashes01/eyelashes01.mhclo", "Eyelashes")}
+        svc = sys.modules[HumanService.__module__]
+
+        def recipe(f):  # how the piece sits on the body
+            c = svc.Mhclo()
+            c.load(str(kit.MH / f))
+            return c
+        brow = next(k for k in objs if k.startswith("eyebrow"))
+        how = [recipe(f) for f in ("teeth/teeth_base/teeth_base.mhclo", "tongue/tongue01/tongue01.mhclo", "eyelashes/eyelashes01/eyelashes01.mhclo", f"eyebrows/{brow}/{brow}.mhclo")]
+        base = P(sys.modules[TargetService.__module__].__file__).parent.parent / "data/targets/expression/units" / race
+        follow = [*self.new.values(), objs[brow]]
+        co = lambda d: np.array([v.co for v in d], np.float32)
+        rest = [co(o.data.vertices) for o in follow]
+        b0 = co(bm.data.shape_keys.key_blocks[0].data)
+        self.units = {}
+        for u in UNITS:
+            TargetService.load_target(bm, str(base / f"{u}.target.gz"), weight=1.0, name="xp")
+            k = bm.data.shape_keys.key_blocks["xp"]
+            row = [co(k.data) - b0]
+            for o, q, h in zip(follow, rest, how):
+                h.clothes = o
+                svc.ClothesService.fit_clothes_to_human(o, bm, h, set_parent=False)
+                row.append(co(o.data.vertices) - q)
+            bm.shape_key_remove(k)
+            self.units[u] = row
+        for o, q in zip(follow, rest):
+            o.data.vertices.foreach_set("co", q.ravel())
+        self.keys = []
+        for o in (bm, *follow):
+            if not o.data.shape_keys:
+                o.shape_key_add(name="Basis")
+            k = o.shape_key_add(name="face", from_mix=False)
+            k.value = 1.0
+            self.keys.append((k, co(o.data.shape_keys.key_blocks[0].data)))
+        assert max(np.abs(r[0]).max() for r in self.units.values()) > 0.002, "expression units did nothing"
+
+    def set(self, mix_):
+        """mix_: {expression or unit: weight}"""
+        w = {}
+        for n, a in mix_.items():
+            for u, b in FACES.get(n, {n: 1.0}).items():
+                w[u] = w.get(u, 0) + a * b
+        for i, (k, b) in enumerate(self.keys):
+            c = b.copy()
+            for u, a in w.items():
+                if abs(a) > 1e-3:
+                    c += min(a, 1.1) * self.units[u][i]
+            k.data.foreach_set("co", c.ravel())
+
+
+def blink(t, seed):
+    """Lids: one quick blink every two to five seconds, now and then a double one."""
+    import random
+    R, x, v = random.Random(seed * 13 + 5), 0.4, 0.0
+    while x < t + 0.3:
+        for y in (x, x + 0.30) if R.random() < 0.2 else (x,):
+            v = max(v, K(t, (y - 0.07, 0.0), (y, 1.0), (y + 0.05, 1.0), (y + 0.17, 0.0)))
+        x += R.uniform(1.8, 4.6)
+    return v
+
+
+def alive(act):
+    """The act with the stiffness taken out: the eyes and head lead and settle, the trunk follows a little late and gives."""
+    def f(t):
+        p = act(t)
+        q = act(max(0.0, t - 0.14))
+        for k, a in (("look", 0.45), ("nod", 0.40), ("roll", 0.4), ("twist", -0.35), ("side", 0.25), ("lean", 0.20)):
+            if k in p or k in q:
+                p[k] = p.get(k, 0.0) + a * (p.get(k, 0.0) - q.get(k, 0.0))
+        p["gaze"] = p.get("gaze") or (max(-0.45, min(0.45, 2.2 * (p.get("look", 0.0) - q.get("look", 0.0)))), max(-0.3, min(0.3, 1.6 * (p.get("nod", 0.0) - q.get("nod", 0.0)))))
+        return p
+    return f
+
+
 # ---------------------------------------------------------------- posing
 class Fig:
     def __init__(self, spec, seed=1):
         spec = dict(spec, pose_name="stand")
+        faced, combed, fringe = spec.pop("face", False), spec.pop("bald", False), spec.pop("fringe", 0.026)
         for k in ("look", "tilt"):
             spec.pop(k, None)
         self.child = spec.get("child", False)
@@ -100,6 +202,17 @@ class Fig:
         self.rig, parts, self.objs = people.brit(seed=seed, **spec)
         if self.finish:
             parts = parts + self.finish(self.rig, self.objs)
+        self.face = None
+        if faced:
+            race = max(spec.get("race") or people.FAIR, key=(spec.get("race") or people.FAIR).get)
+            self.face = Face(parts[0], self.objs, race)
+            parts += self.face.new.values()
+            pale(self.face.new["teeth"], (0.80, 0.70, 0.55))
+            people.lived_in(parts[0], seed)
+            hk = next((k for k in self.objs if (people.kit_data / "hair" / k).is_dir()), None)
+            if hk and not combed:
+                parts.append(people.strands(self.objs, hk, spec.get("hairc", (0.10, 0.055, 0.025)), seed, length=fringe, lift=0.30 if fringe > 0.02 else 0.6))
+            self.objs.update(self.face.new)
         pb = self.pb = self.rig.pose.bones
         self.body = [o for o in parts if o.parent == self.rig or o in self.objs.values() or o == parts[0]]
         self.extra = [o for o in parts if o not in self.body]
@@ -215,7 +328,8 @@ class Fig:
         rig.rotation_euler = (0, 0, yaw)
         self.up()
         Mi = rig.matrix_world.inverted()
-        br = 0.012 * math.sin(t * 1.9 + s0)
+        rate = p.get("breath", 1.0)  # 1 at rest, 2 and more when winded
+        br = 0.012 * rate * math.sin(t * (1.5 + 0.9 * rate) + s0)
         if g("sit"):  # whole pelvis tipped back or forward
             turn(rig, "root", (1, 0, 0), g("sit"))
         ln = g("lean") + 0.012 * wob(t, s0 + 1, 0.4)
@@ -264,6 +378,8 @@ class Fig:
             raise_ = 0
             if a[0] == "dir":
                 raise_ = max(0, V(a[1]).normalized().z)
+            if self.face:
+                p = {**p, "shrug." + s: p.get("shrug." + s, 0.0) + 1.6 * max(0.0, br)}  # the shoulders rise with the breath
             if raise_ or p.get("shrug." + s):
                 for b in ("clavicle." + s, "shoulder01." + s):
                     if b in pb:
@@ -285,6 +401,16 @@ class Fig:
             u = p.get("fist." + s, 0.0)
             for n, q in self.hands[s, "loose"].items():
                 pb[n].matrix_basis = q.slerp(self.hands[s, "fist"][n], u).to_matrix().to_4x4()
+        if self.face:
+            gx, gy = p.get("gaze") or (0.0, 0.0)
+            gx, gy = gx + 0.05 * wob(t, s0 + 11, 0.9), gy + 0.03 * wob(t, s0 + 12, 0.8)
+            for s in "LR":
+                turn(rig, "eye." + s, (0, 0, 1), gx)
+                turn(rig, "eye." + s, (1, 0, 0), gy)
+            fx = dict(p.get("face") or {})
+            shut = max(fx.get("shut", 0.0), blink(t, self.seed))
+            fx["shut"] = shut
+            self.face.set(fx)
         for m, v in zip(self.arm, self.show):
             m.show_viewport = v
         self.up()

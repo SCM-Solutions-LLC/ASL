@@ -5,6 +5,7 @@ import random
 
 import bmesh
 import bpy
+from kit import MH as kit_data
 from kit import (ASSETS, FWD, POSES, TAU, ball, bone_world, box, cyl, eyes_at, face_frame, grid, inst, join, lines,
                  lumpy, mesh, person, plain, ring, scene, turn)
 from mathutils import Matrix, Vector, noise
@@ -42,6 +43,31 @@ def two_tone(obj, top, bottom, waist, rough=0.85):
         z = sum(zs[i] for i in f.vertices) / len(f.vertices)
         f.material_index = 0 if z > waist else 1
     return normal
+
+
+def cloth_folds(obj, g):
+    """The garment's own folds and seams (its CC0 normal and shadow maps) under our flat colours; never its printed picture."""
+    d = kit_data / "clothes" / g
+    nm, ao = d / f"{g}_normal.png", d / f"{g}_ao.png"
+    for i, m in enumerate(obj.data.materials):
+        m = obj.data.materials[i] = m.copy()
+        nt = m.node_tree
+        b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+        if nm.exists():
+            t, k = nt.nodes.new("ShaderNodeTexImage"), nt.nodes.new("ShaderNodeNormalMap")
+            t.image = bpy.data.images.load(str(nm), check_existing=True)
+            t.image.colorspace_settings.name = "Non-Color"
+            k.inputs["Strength"].default_value = 1.3
+            nt.links.new(t.outputs[0], k.inputs["Color"])
+            nt.links.new(k.outputs[0], b.inputs["Normal"])
+        if ao.exists():
+            t, x = nt.nodes.new("ShaderNodeTexImage"), nt.nodes.new("ShaderNodeMixRGB")
+            t.image = bpy.data.images.load(str(ao), check_existing=True)
+            x.blend_type = "MULTIPLY"
+            x.inputs[0].default_value = 0.85
+            x.inputs[1].default_value = b.inputs["Base Color"].default_value[:]
+            nt.links.new(t.outputs[0], x.inputs[2])
+            nt.links.new(x.outputs[0], b.inputs["Base Color"])
 
 
 def gown(rig, col, top, r_hem=0.42, hem=0.03, r_top=0.17, seed=1, drop=0.0):
@@ -174,6 +200,33 @@ def hat(kind, col=(0.02, 0.02, 0.022)):
             return [lathe([(0.105, 0.0), (0.125, 0.045), (0.12, 0.06), (0.05, 0.07), (0.0, 0.068)], felt), mesh("peak", [(-0.07, 0.10, 0.012), (0.07, 0.10, 0.012), (0.045, 0.165, -0.004), (-0.045, 0.165, -0.004)], [(0, 1, 2, 3)], felt)]
         if kind == "knit":  # a woolly hat with a turned-up edge and a bobble
             return [lathe([(0.100, -0.050), (0.113, -0.046), (0.116, -0.022), (0.114, 0.002), (0.106, 0.004), (0.107, 0.035), (0.099, 0.068), (0.080, 0.096), (0.048, 0.115), (0.0, 0.121)], felt), ball("bobble", (0, 0, 0.142), 0.034, plain("bobble", (0.62, 0.58, 0.50), 0.95), seg=16)]
+        if kind == "beanie":
+            return [lathe([(0.102, -0.055), (0.114, -0.050), (0.117, -0.018), (0.112, 0.010), (0.107, 0.012), (0.108, 0.045), (0.098, 0.085), (0.066, 0.112), (0.0, 0.122)], felt)]
+        if kind == "cowboy":  # a tall creased crown and a wide brim rolled up at the sides
+            def brim(u, v):
+                a, r = u * TAU, 0.098 + 0.112 * v
+                return (math.cos(a) * r * (1 - 0.10 * v), math.sin(a) * r * 1.22, 0.006 + 0.075 * (v ** 1.6) * abs(math.cos(a)) ** 2.2 - 0.022 * v * abs(math.sin(a)) ** 3)
+
+            def crown(u, v):
+                a = u * TAU
+                q = math.cos(min(1.0, max(0.0, (v - 0.72) / 0.28)) * math.pi / 2)
+                z = 0.135 * min(1, v / 0.72) + 0.022 * math.sin(max(0.0, v - 0.72) / 0.28 * math.pi / 2)
+                k = 1 - 0.16 * min(1, v / 0.72)
+                return (math.cos(a) * 0.100 * k * q, math.sin(a) * 0.116 * k * q, z - 0.040 * (1 - q) * (abs(math.cos(a)) < 2) * (v > 0.72))
+            return [grid("hat", 48, 6, brim, [felt]), grid("hat", 48, 18, crown, [felt]), grid("band", 48, 1, lambda u, v: (math.cos(u * TAU) * 0.1015, math.sin(u * TAU) * 0.1175, 0.008 + 0.022 * v), [plain("hatband", (0.05, 0.025, 0.012), 0.5)])]
+        if kind == "panama":
+            return [lathe([(0.158, 0.0), (0.156, 0.008), (0.100, 0.010), (0.101, 0.045), (0.101, 0.046), (0.095, 0.095), (0.075, 0.112), (0.0, 0.104)], felt, curl=0.012), grid("band", 48, 1, lambda u, v: (math.cos(u * TAU) * 0.1035, math.sin(u * TAU) * 0.119, 0.010 + 0.026 * v), [plain("ribbon", (0.012, 0.014, 0.05), 0.5)])]
+        if kind == "party":  # a paper cone with a spiral stripe and a tuft
+            two = [felt, plain("stripe", (0.85, 0.62, 0.10), 0.35)]
+            c = grid("cone", 40, 24, lambda u, v: (math.cos(u * TAU) * 0.062 * (1 - v), math.sin(u * TAU) * 0.062 * (1 - v) - 0.01, 0.052 + 0.185 * v), two)
+            for f in c.data.polygons:
+                x, y, z = f.center
+                f.material_index = int(((math.atan2(y + 0.01, x) / TAU) + z * 9) * 2) % 2
+            return [c, ball("tuft", (0, -0.01, 0.245), 0.022, two[1], seg=10)]
+        if kind == "band":  # a glittering head band with two bobbing stars
+            g_ = plain("glit", (0.80, 0.55, 0.12), 0.25, metal=0.9)
+            hoop = [(math.cos(a) * 0.098, 0.0, math.sin(a) * 0.115 - 0.01) for a in [math.pi * i / 24 for i in range(25)]]
+            return [lines("hoop", [hoop], 0.006, g_), lines("wire", [[(s * 0.05, 0, 0.09), (s * 0.075, 0, 0.18)] for s in (-1, 1)], 0.002, g_), *[ball("star", (s * 0.075, 0, 0.19), 0.026, felt, seg=5) for s in (-1, 1)]]
         if kind == "bonnet":
             return [lathe([(0.102, -0.05), (0.112, 0.02), (0.1, 0.075), (0.06, 0.11), (0.0, 0.118)], felt, sy=1.1),
                     grid("brim", 20, 5, lambda u, v: (math.cos((u * 1.1 - 0.05) * math.pi) * (0.112 + 0.05 * v), 0.06 + v * 0.11, 0.0 + math.sin((u * 1.1 - 0.05) * math.pi) * (0.10 + 0.045 * v) - 0.01), [felt])]
@@ -202,14 +255,86 @@ def hat(kind, col=(0.02, 0.02, 0.022)):
     return b
 
 
+def strands(objs, hair, col, seed=1, n=5200, length=0.026, lift=0.30):
+    """Loose hairs over the MakeHuman hair, combed away from the crown: they break the smooth cap and its outline."""
+    from random import Random
+    R, o = Random(seed), objs[hair]
+    dg = bpy.context.evaluated_depsgraph_get()
+    e = o.evaluated_get(dg)
+    me, M = e.to_mesh(), o.matrix_world
+    me.calc_loop_triangles()
+    P = [M @ v.co for v in me.vertices]
+    top = max(P, key=lambda p: p.z)
+    mid = sum(P, Vector()) / len(P)
+    T = [t.vertices[:] for t in me.loop_triangles]
+    W = [((P[b] - P[a]).cross(P[c] - P[a])).length for a, b, c in T]
+    e.to_mesh_clear()
+    V, F = [], []
+    for a, b, c in R.choices(T, W, k=n):
+        u, v = R.random(), R.random()
+        if u + v > 1:
+            u, v = 1 - u, 1 - v
+        p = P[a] + (P[b] - P[a]) * u + (P[c] - P[a]) * v
+        nrm = (P[b] - P[a]).cross(P[c] - P[a]).normalized()
+        if nrm.dot(p - mid) < 0:
+            nrm.negate()
+        d = p - top + Vector((0, 0, -0.03))
+        d = (d - nrm * d.dot(nrm)).normalized() + Vector([R.gauss(0, 0.28) for _ in range(3)])
+        d = (d + nrm * lift * R.random()).normalized()
+        side = d.cross(nrm).normalized() * R.uniform(0.0005, 0.0011)
+        L, k = length * R.uniform(0.5, 1.4), len(V)
+        p = p - nrm * 0.003
+        for q, w in ((0, 1.0), (0.5, 0.8), (1.0, 0.1)):
+            x = p + d * L * q + Vector((0, 0, -0.35 * L * q * q))
+            V += [x - side * w, x + side * w]
+        F += [(k, k + 1, k + 3, k + 2), (k + 2, k + 3, k + 5, k + 4)]
+    m = [plain("strand", tuple(round(c * f, 3) for c in col), 0.42) for f in (0.6, 1.0, 1.7)]
+    h = mesh("strands", V, F, m, [(i // 2) % 3 for i in range(len(F))])
+    h["bone"] = "head"
+    return h
+
+
+def lived_in(bm, seed=1):
+    """Pores, uneven tone and shine on the skin, laid out in its texture space so nothing slides when the figure moves."""
+    for slot in bm.material_slots:
+        nt = slot.material.node_tree
+        b = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if b is None or not b.inputs["Base Color"].links:
+            continue
+        N = lambda k: nt.nodes.new("ShaderNode" + k)
+        uv, pore, blot, bp, mr, mx = N("TexCoord"), N("TexNoise"), N("TexNoise"), N("Bump"), N("MapRange"), N("MixRGB")
+        pore.inputs["Scale"].default_value, pore.inputs["Detail"].default_value = 420, 3
+        blot.inputs["Scale"].default_value, blot.inputs["Detail"].default_value = 26 + seed % 7, 5
+        bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = 0.22, 0.0012
+        mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = 0.3, 0.7
+        mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 0.40, 0.62
+        mx.blend_type = "MULTIPLY"
+        mx.inputs[0].default_value = 0.55
+        rp = N("ValToRGB")
+        rp.color_ramp.elements[0].position, rp.color_ramp.elements[0].color = 0.35, (0.80, 0.60, 0.54, 1)
+        rp.color_ramp.elements[1].position, rp.color_ramp.elements[1].color = 0.62, (1.0, 1.0, 1.0, 1)
+        src = b.inputs["Base Color"].links[0].from_socket
+        for t in (pore, blot):
+            nt.links.new(uv.outputs["UV"], t.inputs["Vector"])
+        nt.links.new(pore.outputs[0], bp.inputs["Height"])
+        nt.links.new(bp.outputs[0], b.inputs["Normal"])
+        nt.links.new(blot.outputs[0], mr.inputs["Value"])
+        nt.links.new(mr.outputs[0], b.inputs["Roughness"])
+        nt.links.new(blot.outputs[0], rp.inputs[0])
+        nt.links.new(src, mx.inputs[1])
+        nt.links.new(rp.outputs[0], mx.inputs[2])
+        nt.links.new(mx.outputs[0], b.inputs["Base Color"])
+
+
 def brit(loc=(0, 0, 0), yaw=0.0, *, sex="m", age="middle", coat=(0.03, 0.04, 0.08), legs=None, waist=0.95, hatk=None, hatc=(0.02, 0.02, 0.022), skirt=None, skirt_top=0.62, garment=None, slops=False, seed=1, hair=None, hairc=(0.10, 0.055, 0.025), **kw):
     r = random.Random(seed)
     g = garment or ("male_elegantsuit01" if sex == "m" else "female_elegantsuit01")
     hair = hair if hair is not None else ("short02" if sex == "m" else "braid01")
-    rig, bm, objs = person(loc, yaw, sex=sex, age=age, clothes=(g,), shoes=kw.pop("shoes", "shoes02"), hair=hair, race=FAIR, skin=SKINS[(sex, age)],
+    rig, bm, objs = person(loc, yaw, sex=sex, age=age, clothes=(g,), shoes=kw.pop("shoes", "shoes02"), hair=hair, race=kw.pop("race", FAIR), skin=kw.pop("skin", SKINS[(sex, age)]),
                            tone=kw.pop("tone", r.choice(BRIT)), tint={hair: hairc} if hair else None, seed=seed, **kw)
     if g in objs:
         two_tone(objs[g], coat, legs or coat, waist)
+        cloth_folds(objs[g], g)
     parts = [bm, *objs.values()]
     if skirt:
         parts.append(gown(rig, skirt, skirt_top, seed=seed, r_hem=0.24 if kw.get("child") else 0.31))

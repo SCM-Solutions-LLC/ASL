@@ -62,6 +62,7 @@ Stills are in `stills/`, silent animated clips in `clips/`. The recorded wording
 |---|---|---|
 | Textures, skies and models listed in `fetch_assets.py` | https://polyhaven.com | CC0 |
 | Bodies, clothes, hair, skins | MakeHuman / MPFB core assets, fetched by `tools/blender/fetch_assets.sh` | CC0 |
+| Face expressions, teeth, tongue, lashes, cloth folds | Expression units and garment maps bundled with MPFB; its LICENSE.md, part C, releases bundled assets under CC0 (read 24 Dec 2026) | CC0 |
 | Ships, ball, buildings, clock, uniform, potato, hats | Modelled in code here | Own work |
 | Helpers in `kit.py` | This repo, branch `draft/carrion-self-experiment` | Own work |
 
@@ -105,6 +106,8 @@ Every clip runs at real speed. Distances and sizes are changed for the frame whe
 | 18b_v2, 20_v3. The balls again | Same scenes as 18b and 20 | The speeds are for the frame: the real ball of today takes about a minute, and the 1907 speed is not recorded. In 20_v3 the confetti falls before the ball lands |
 | 19b. MoonPie, Mobile | A lit twelve-foot disc coming down on cables beside a pale 34-storey slab with small windows | The real one is a flat upright sign with the brand's artwork; ours is a plain chocolate-coated sandwich biscuit with a bite out, and no name. The real one stops on a low roof, not above a square. The tower and street are simplified |
 | 19c. Onion, St George's | A light-covered onion lowered from a pole at the gable of a terracotta town hall with white corners, stepped white roof and green shutters, on an open square | The coat of arms, cannons and twin side stairs are left out; the steps are straight. The onion is drawn larger than it looks in photos. Its lights are all warm white, its earlier look; for the last drop, after repairs in 2025, it had a gold centre and coloured lights |
+| 04s_v4, 10w_v4, 05b_v4, 10_v4, 12_v4. Faces and movement | Same scenes, people and timing as the earlier versions | Every expression is invented acting. No source records how Charles Scott, the other survivors, the shipmaster, the owner or Captain Wauchope looked or felt at these moments |
+| 19_v4, 19b_v4, 19c_v4. The three crowds | Winter coats and hats for a cold Idaho night, light jackets, beads and party hats for Mobile, blazers with Bermuda shorts and long socks for St George's | Dress, ages and looks are illustrative, not taken from photographs of the events, and nobody shown is a real person. The people are made in `towns.py`, own work, on the same CC0 figures. No brand or slogan is shown |
 
 ## 5. Rebuild
 `tools/blender/fetch_assets.sh`, `python3 fetch_assets.py`, `blender -b --factory-startup --python scenes.py -- --scene bake`, `./render.sh RAWDIR 24 100 a b c d e f g h i j k`, then `python3 finish.py RAWDIR` (needs Pillow and numpy).

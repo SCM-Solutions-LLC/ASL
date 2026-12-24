@@ -1474,14 +1474,93 @@ Y07 = {"m07b": ["y_hat"], "m07d": ["y_hat2"], "m07e": ["y_hat3"], "m07f": ["y_po
 NOW = {"now1": ["n_wave", "n_jump"], "now2": ["n_pump"], "now3": ["n_clap", "n_wave3"], "now4": ["n_point"]}
 
 
+TOWN = [None]  # set while a scene is built: "i", "m" or "b", the crowd of towns.py that belongs there
+
+
+def own_colours(me, legs):
+    """Everyone who shares this mesh gets a top, a hat and a scarf of their own colour (and shorts, where they wear them)."""
+    n = 0
+    for i, m in enumerate(me.materials):
+        k = m.name.split(".")[0] if m else ""
+        n += k == "cloth"
+        if k not in ("felt", "knitscarf", "stripe") and not (k == "cloth" and (n == 1 or legs)):
+            continue
+        m = me.materials[i] = m.copy()
+        nt = m.node_tree
+        b = next(x for x in nt.nodes if x.type == "BSDF_PRINCIPLED")
+        N = lambda t: nt.nodes.new("ShaderNode" + t)
+        o, h, v, ml, fr = N("ObjectInfo"), N("HueSaturation"), N("MapRange"), N("Math"), N("Math")
+        col = b.inputs["Base Color"]
+        if col.links:
+            nt.links.new(col.links[0].from_socket, h.inputs["Color"])
+        else:
+            h.inputs["Color"].default_value = col.default_value[:]
+        ml.operation, ml.inputs[1].default_value = "MULTIPLY", 1 + 2.7 * i  # a hat need not match its coat
+        fr.operation = "FRACT"
+        nt.links.new(o.outputs["Random"], ml.inputs[0])
+        nt.links.new(ml.outputs[0], fr.inputs[0])
+        nt.links.new(fr.outputs[0], h.inputs["Hue"])
+        v.inputs["To Min"].default_value, v.inputs["To Max"].default_value = 0.65, 1.25
+        nt.links.new(o.outputs["Random"], v.inputs["Value"])
+        nt.links.new(v.outputs["Result"], h.inputs["Value"])
+        h.inputs["Saturation"].default_value = 0.72 if k == "cloth" else 0.5
+        nt.links.new(h.outputs[0], col)
+
+
+def townsfolk(seed=5):
+    """Turn every stand-in of the crowd into someone from this town, neighbours different, each at another moment."""
+    import towns
+    k = TOWN[0]
+    who = [n for n in towns.FOLK if n.startswith(k + "_") and not n.endswith("_self")]
+    R = random.Random(seed)
+    M = {n: [acting.clock(n, 0.55 * j + 0.3 * R.random(), R.uniform(0.92, 1.05)) for j in range(4)] for n in who}
+    for n in who:
+        for me in M[n]:
+            own_colours(me, n in ("b_navy", "b_grey", "b_film"))  # the men in Bermuda shorts
+    L = sorted((o for o in scene.objects if o.type == "MESH" and o.name.startswith("P_") and not o.hide_render), key=lambda o: o.location.y)
+    bag = []
+    for o in L:
+        if not bag:
+            bag = who * 2
+            R.shuffle(bag)
+        n = bag.pop()
+        o.data = R.choice(M[n])
+        o.rotation_euler.z += R.uniform(-0.45, 0.45)
+        s = R.uniform(0.95, 1.05)
+        o.scale = (s, s, s)
+    print("TOWN", k, len(L), "people", len(who), "different", flush=True)
+
+
+def town_row(spots, hug, z=0.0):
+    """The nearest people: some look up at the drop, one takes a picture of herself with it, two friends turn to each other."""
+    k = TOWN[0]
+    A = {"i": ("i_red", "i_cow", "i_film"), "m": ("m_gold", "m_jack", "m_film"), "b": ("b_navy", "b_coral", "b_film")}[k]
+    B = {"i": ("i_plaid", "i_teal"), "m": ("m_grand", "m_green"), "b": ("b_yel", "b_grey")}[k]
+    (x0, y0), (x1, y1), (x2, y2), (x3, y3) = spots
+    if k == "i":  # the camera looks further to the right here
+        (x1, y1), (x3, y3) = (1.68, -10.8), (2.75, -8.6)
+    area("faces", (x1 + 0.3, y1 - 1.3, 2.3), (x1, y1, 1.6), 0.6, 14, (1.0, 0.84, 0.66))
+    acting.play(A[0], (x0, y0, z), PI - 0.45, 0.2)
+    acting.play(k + "_self", (x1, y1, z), 0.30, 0.3)
+    acting.play(A[1], (x2, y2, z), PI + 0.5, 0.9)
+    for n in ("_lift", "_sit"):
+        acting.play(k + n, (x3, y3, z), PI - 0.2, 0.4)
+    acting.play(B[0], (hug[0] - 0.36, hug[1], z), PI - 1.05, 0.0)
+    acting.play(B[1], (hug[0] + 0.36, hug[1] + 0.1, z), PI + 1.05, 0.5)
+    acting.play(A[2], ((x0 + x2) / 2 + 0.1, max(y0, y2) + 1.1, z), PI + 0.15, 0.0)
+
+
 def front_row(spots, hug, z=0.0, yaw=PI):
     """Four people and two friends right in front of us."""
     area("frontL", (-3.4, -14.0, z + 4.4), (-0.4, -10.4, z + 1.2), 1.6, 130, (1.0, 0.76, 0.52))
     area("frontR", (3.8, -13.6, z + 4.2), (0.9, -10.4, z + 1.2), 1.6, 80, (0.66, 0.76, 1.0))
-    for (x, y), n, o in zip(spots, ("n_jump", "n_clap", "n_pump", "n_wave"), (0.3, 1.1, 0.7, 1.9)):
-        acting.play(n, (x, y, z), yaw + 0.12 * math.sin(x * 7), o)
-    for n in ("n_hugL", "n_hugR"):
-        acting.play(n, (*hug, z), yaw, 0.5)
+    if TOWN[0]:
+        town_row(spots, hug, z)
+    else:
+        for (x, y), n, o in zip(spots, ("n_jump", "n_clap", "n_pump", "n_wave"), (0.3, 1.1, 0.7, 1.9)):
+            acting.play(n, (x, y, z), yaw + 0.12 * math.sin(x * 7), o)
+        for n in ("n_hugL", "n_hugR"):
+            acting.play(n, (*hug, z), yaw, 0.5)
     for o in scene.objects:  # nobody in the crowd stands in the same place
         if o.name.startswith("P_") and ((o.location.xy - Vector(hug)).length < 0.85 or any((o.location.xy - Vector(q)).length < 0.55 for q in spots)):
             o.hide_render = True
@@ -1515,7 +1594,7 @@ def c18_v2():
 
 def c19_v2():
     D = c19()
-    acting.crowd(NOW, 4, 5, cam=(1.2, -13.8))
+    townsfolk() if TOWN[0] else acting.crowd(NOW, 4, 5, cam=(1.2, -13.8))
     front_row(((1.05, -10.6), (-0.55, -10.9), (2.3, -10.2), (-1.5, -10.0)), (0.25, -9.6))
     return D
 
@@ -1651,7 +1730,7 @@ def c19b():
     area("pielight", (-3.5, -8.5, 5.0), (0, -1.6, 7.8), 3.0, 1100, (1.0, 0.86, 0.68))
     spot("beam1", (-15, -9, 1.0), (0, -1.6, 8.3), 5200, (1, 0.80, 0.54), 26, 0.6, 0.5)
     spot("beam2", (14, -11, 1.0), (0.4, -1.6, 8.0), 5200, (0.72, 0.82, 1), 26, 0.6, 0.5)
-    acting.crowd(NOW, 4, 7, cam=(1.2, -13.8))
+    townsfolk() if TOWN[0] else acting.crowd(NOW, 4, 7, cam=(1.2, -13.8))
     front_row(((-0.15, -10.5), (1.65, -10.9), (-1.7, -10.3), (2.6, -10.0)), (0.85, -9.4))
     cm = [glow(f"cg{i}", q, 0.6) for i, q in enumerate(((1, 0.85, 0.5), (0.9, 0.9, 1), (0.55, 0.25, 0.8), (0.2, 0.7, 0.35)))]
     falling("confetti", 700, ((-10, 10), (-9, 14), (0, 24)), (0.3, 0.1, -1.0), 0.04, cm, wobble=1.0)
@@ -1824,7 +1903,7 @@ def c19c():
     for o in list(scene.objects):  # nobody stands inside the buildings
         if o.name.startswith("P_") and not o.hide_render and o.location.y > (-1.4 if abs(o.location.x) < 4 else 1.6):
             bpy.data.objects.remove(o)
-    acting.crowd(NOW, 4, 8, cam=(1.2, -13.8))
+    townsfolk() if TOWN[0] else acting.crowd(NOW, 4, 8, cam=(1.2, -13.8))
     front_row(((1.95, -10.6), (0.35, -10.9), (2.9, -10.0), (-1.75, -10.2)), (-0.65, -9.5))
     dolly((1.5, -14.6, 1.75), (0, 2, 5.9), (1.0, -13.4, 1.75), (0, 2, 5.6), D)
     scene.camera.data.lens = 56
@@ -1989,6 +2068,20 @@ def c04s():
     scene.camera.data.lens, scene.camera.data.dof.focus_distance = 47, 2.75
     dolly((-0.30, -6.75, z + 1.34), (0.54, -3.95, z + 1.46), (-0.12, -6.35, z + 1.32), (0.57, -3.95, z + 1.44), D)
     return D
+
+
+# the same shots with the re-baked figures: faces, breath and eyes come from acts.py
+c04s_v4, c10w_v4, c05b_v4, c10_v4, c12_v4 = c04s, c10w, c05b_v2, c10_v3, c12_v2
+
+
+def town(k, scene_):
+    def f():
+        TOWN[0] = k
+        return scene_()
+    return f
+
+
+c19_v4, c19b_v4, c19c_v4 = town("i", c19_v2), town("m", c19b), town("b", c19c)
 
 
 if __name__ == "__main__":
