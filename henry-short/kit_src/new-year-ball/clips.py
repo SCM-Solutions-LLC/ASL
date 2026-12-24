@@ -2125,7 +2125,13 @@ c19_v3, c19b_v2, c19c_v2 = town("i", c19_v2), town("m", c19b), town("b", c19c)
 
 # the same shots again with the clay puppets of toy.py in softer, model-like sets
 c04s_v3, c10w_v3, c04_v3, c05b_v4, c10_v5, c12_v4 = c04s, c10w, c04_v2, c05b_v2, c10_v3, c12_v2
-c13_v3, c15_v3, c18_v3, c20_v4 = c13_v2, c15_v2, c18_v2, town("n", c20_v3)
+c13_v3, c15_v3, c20_v4 = c13_v2, c15_v2, town("n", c20_v3)
+
+
+def c18_v3():
+    D = c18_v2()
+    scene.camera.data.dof.focus_distance = 150  # the lit ball on the far tower stays sharp, the hats in front go soft
+    return D
 c19_v4, c19b_v3, c19c_v3 = c19_v3, c19b_v2, c19c_v2
 
 
