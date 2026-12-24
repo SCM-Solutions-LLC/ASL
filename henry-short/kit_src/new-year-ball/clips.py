@@ -1942,5 +1942,54 @@ def c20_v3():
     return 7.0
 
 
+def c04s():
+    """Fair weather on the same deck: Charles Scott, carpenter's mate, planing a plank."""
+    import acts
+    c04_v2()
+    ANIM.pop()  # that clip's camera
+    D = 4.7
+    s, dz = O["ship"], ship.deck_z
+    for o in scene.objects:  # clear his place
+        if o.name.split(".")[0] in ("act_d_lady", "act_d_tug", "act_d_crutch", "act_d_haul", "act_d_gent", "fall", "crutch") or (o.name.startswith("coil") and (o.location.xy - Vector((-1.0, -3.8))).length < 1.0):
+            o.hide_render = True
+    X, Y, W = 0.62, -3.95, 0.10
+    e = link(O.new("bench", None))
+    e.parent, e.location, e.rotation_euler = s, (X, Y, dz(Y) + 0.03), (0, 0, W)
+    acting.play("x_plane", (X, Y, dz(Y) + 0.03), W, parent=s)
+    deal, ash = scanned("deal", "weathered_planks", 0.9, tint=(2.6, 1.95, 1.25), rough=0.6), plain("beech", (0.36, 0.20, 0.085), 0.45)
+    P = [box("deal", (0.02, -0.42, 0.80), (1.75, 0.22, 0.045), deal, bevel=0.003)]
+    for x in (-0.62, 0.62):
+        P.append(box("horse", (x, -0.42, 0.745), (0.09, 0.62, 0.065), deal, bevel=0.004))
+        P += [rod("leg", (x + a * 0.02, -0.42 + b * 0.24, 0.72), (x + a * 0.16, -0.42 + b * 0.33, 0.0), 0.024, ash, 8) for a in (-1, 1) for b in (-1, 1)]
+    pl = link(O.new("plane", None))
+    steel = plain("iron", (0.35, 0.35, 0.36), 0.3, metal=1.0)
+    Q = [box("stock", (0, 0, 0.034), (0.36, 0.066, 0.064), ash, bevel=0.004), box("wedge", (-0.02, 0, 0.082), (0.02, 0.044, 0.07), ash, rot=(0, -0.7, 0), bevel=0.003),
+         box("blade", (-0.034, 0, 0.088), (0.004, 0.046, 0.10), steel, rot=(0, -0.7, 0)), box("tote", (-0.125, 0, 0.095), (0.03, 0.026, 0.085), ash, rot=(0, 0.25, 0), bevel=0.008)]
+    for o in Q:
+        o.parent = pl
+    r = random.Random(3)
+    wood = plain("shaving", (0.80, 0.60, 0.36), 0.6)
+    for i in range(26):  # shavings on the plank and round his feet
+        on = i < 7
+        x, y, z = (r.uniform(-0.75, 0.75), r.uniform(-0.50, -0.47), 0.835) if on else (r.uniform(-0.8, 0.8), r.uniform(-0.8, -0.1), 0.012)
+        R0, n, w = r.uniform(0.010, 0.022), r.uniform(1.0, 2.2), r.uniform(0.016, 0.034)
+        o = grid("curl", 36, 1, lambda u, v: ((R0 + 0.006 * u) * math.cos(TAU * n * u), (v - 0.5) * w + 0.012 * u, R0 + (R0 + 0.006 * u) * math.sin(TAU * n * u)), [wood])
+        o.location, o.rotation_euler = (x, y, z), (0, 0, r.uniform(0, PI))
+        P.append(o)
+    for o in P + [pl]:
+        o.parent = e
+
+    def work(t):
+        x, z = acts.stroke(t)
+        pl.location = (x, -0.42, 0.8235 + z)
+    ANIM.append(work)
+    z = dz(-6.5)
+    k = area("scott_key", (-1.9, -6.6, z + 2.7), (X, Y, dz(Y) + 1.4), 1.6, 95, (1.0, 0.88, 0.72))
+    k.parent = s
+    scene.camera.data.lens, scene.camera.data.dof.focus_distance = 47, 2.75
+    dolly((-0.30, -6.75, z + 1.34), (0.54, -3.95, z + 1.46), (-0.12, -6.35, z + 1.32), (0.57, -3.95, z + 1.44), D)
+    return D
+
+
 if __name__ == "__main__":
     render_clip(globals()[args.scene]())

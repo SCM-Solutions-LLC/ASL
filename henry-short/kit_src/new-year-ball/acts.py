@@ -220,6 +220,27 @@ def scott(t):
                 **{"arm.L": ("to", hold(0.035, 1.42), (0.7, -0.1, -1.0)), "fist.L": 1.0, "arm.R": ("to", mix(hold(-0.035, 1.12), (-0.60, -0.16, 1.32 + 0.03 * sin(t * 8)), r), (0.9, -0.3, -0.6)), "fist.R": 1.0 - 0.9 * r})
 
 
+def stroke(t, T=1.05, a=2.1, b=3.05):
+    """The plane on the plank: (x, height). Two strokes, a pause from a to b while he looks up, and on."""
+    u = t / T if t < a else a / T if t < b else (t - b + a) / T
+    u %= 1.0
+    if u < 0.58:
+        q = u / 0.58
+        return -0.26 + 0.56 * q * q * (3 - 2 * q), 0.0
+    q = (u - 0.58) / 0.42
+    return 0.30 - 0.56 * q * q * (3 - 2 * q), 0.035 * sin(PI * q)
+
+
+def carpenter(t):
+    """Charles Scott at his trade: planes a plank lying across in front of him, looks up, and goes on."""
+    x, z = stroke(t)
+    up = K(t, (1.95, 0.0), (2.45, 1.0), (3.0, 1.0), (3.45, 0.0))
+    h = 0.945 + z
+    return dict(pos=(0.35 * x - 0.02, 0.0), lean=0.30 + 0.10 * x - 0.10 * up, twist=0.45 * x, side=0.10 * x, drop=0.05 + 0.03 * abs(x), look=0.35 * x * (1 - up) - 0.42 * up, nod=0.16 * (1 - up) - 0.10 * up,
+                feet={"L": st(0.24, -0.02, yaw=0.45), "R": st(-0.22, 0.10, yaw=-0.25, pitch=0.25 * max(0, x))},
+                **{"arm.R": ("to", (x - 0.13, -0.36, h + 0.01), (0.8, -0.6, 0.0)), "wrist.R": (-0.8, 0.5, -0.35), "fist.R": 0.75, "arm.L": ("to", (x + 0.15, -0.35, h + 0.02), (0.9, -0.2, 0.0)), "wrist.L": (-0.75, 0.55, -0.45), "fist.L": 0.6})
+
+
 def shelter(t):
     """A mother bent over her child, both arms round it, thrown a little and holding tighter."""
     j = JOLT(t, 0.05)
@@ -438,6 +459,7 @@ ACTS = {
     "o_master": (MASTER, master, 4.2, dict(seed=31)), "o_owner": (OWNER, owner, 4.2, dict(seed=33)),
     "s_stagger": (CASTAWAYS["cas1"], stagger, 4.4, dict(seed=11)), "s_helper": (CASTAWAYS["cas2"], helper, 4.4, dict(seed=12)), "s_sea": (CASTAWAYS["cas3"], to_sea, 4.4, dict(seed=13)),
     "s_sitter": (CASTAWAYS["cas4"], sitter, 4.4, dict(seed=14)), "s_huddle": (CASTAWAYS["cas5"], huddle, 4.4, dict(seed=15)), "s_wipe": (CASTAWAYS["cas6"], straighten, 4.4, dict(seed=16)),
+    "x_plane": (CASTAWAYS["cas5"], carpenter, 4.8, dict(seed=15)),
     "x_scott": (CASTAWAYS["cas5"], scott, 4.8, dict(seed=15)), "x_mother": (CAST["lady2"], shelter, 4.8, dict(seed=16)), "x_child": (CAST["girl"], cling, 4.8, dict(seed=19)),
     "x_mast": (SOL1, embrace, 4.8, dict(seed=13)), "x_rail1": (SOL2, at_rail(0.0), 4.8, dict(seed=17)), "x_rail2": (CAST["sea1"], at_rail(0.08, 0.6), 4.8, dict(seed=20)),
     "h_haul": (CAST["sea3"], haul(0.85, -0.5, y=-0.50, hi=1.66), 5.6, dict(seed=22)), "h_haul2": (CAST["sea1"], haul(0.85, -0.3, y=-0.50, hi=1.66, ph=0.35, turn_at=glance), 5.6, dict(seed=20)), "h_shade": (GENT, shade, 5.6, dict(seed=15)),
