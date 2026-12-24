@@ -78,7 +78,7 @@ class Head:
         k = o * (RX, RF, RU)
         k[:, 0] *= 1 + 0.10 * np.clip(-k[:, 2] / RU, -0.6, 1)
         if hat:  # the crown is inside the hat
-            k *= (1 - 0.24 * np.clip(o[:, 2] * 2.2 - 0.35, 0, 1))[:, None]
+            k *= (1 - 0.24 * np.clip(o[:, 2] * 2.2 - (1.0 if hat == "bonnet" else 0.35), 0, 1))[:, None]
         fix = [put(k, of, 0)]
         s, sf = orb(16, 10)
         fix.append(put(s * (0.0150, 0.018, 0.0155) + (0, surf(0, -0.020, 0.005), -0.020), sf, 0))  # nose
@@ -120,7 +120,7 @@ class Head:
         if style == "bob":
             thick += 0.016 * np.clip(-up, 0, 1) * t * (1 - front)
         if hat:  # nothing may come through the crown
-            thick = np.where(up > 0.20, -0.045, thick)
+            thick = np.where(up > (0.62 if hat == "bonnet" else 0.20), -0.045, thick)
         q = h * (RX, RF, RU) + h * (thick + groove)[:, None]
         q[:, 0] *= 1 + 0.10 * np.clip(-q[:, 2] / RU, -0.6, 1)
         fix.append(put(q, hf, 1))
@@ -335,7 +335,7 @@ def make(name, o, S, tracks, rate, loop=False, vary=None, mix=False):
         inhand |= (a > 0.0) & (np.linalg.norm(X - w, axis=1) < 0.24) & (np.linalg.norm(X - w - a[:, None] * d, axis=1) < 0.12)
     inhead = (q[:, 2] > -0.105) & (np.linalg.norm(q, axis=1) < 0.21)
     hair, hseed, hc, col = look(name, spec, vary, mix)
-    H = Head(hair, len(hat) > 0 and spec.get("hatk") not in ("party", "band", "bonnet", "straw"), spec.get("age"), spec.get("sex") == "f", hseed)
+    H = Head(hair, len(hat) > 0 and spec.get("hatk") not in ("party", "band") and (spec.get("hatk") or True), spec.get("age"), spec.get("sex") == "f", hseed)
     m2 = me.copy()
     bm = bmesh.new()
     bm.from_mesh(m2)
