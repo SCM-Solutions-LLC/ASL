@@ -35,6 +35,8 @@ export type Short = {
   /** Drawn over the whole frame, in output px: title cards, stamps, banners. */
   ui?: (L: Layout) => React.ReactNode;
   sfx?: { at: number; name: string; volume?: number }[];
+  /** Volume of the bed under the read, when the default (0.18) is too quiet. */
+  musicLevel?: number;
   /** The category bed under the read: a file in public/music/, without its extension. */
   music?:
     | "space"

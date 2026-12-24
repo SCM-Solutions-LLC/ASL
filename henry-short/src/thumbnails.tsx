@@ -511,6 +511,29 @@ const VikingsYouTube: React.FC = () => (
   </AbsoluteFill>
 );
 
+// Newton's Christmas birthday: a hand lifts Christmas off December 25. Who, where to and why stay in
+// the video. The pictures are 64-sample stills of the short's own "move" scene.
+const NewtonTag: React.FC<{ size: number }> = ({ size }) => (
+  <div style={{ display: "inline-block", background: "#f9d23c", color: "#121212", textShadow: "none", fontFamily: CAPTION, fontWeight: 900, fontSize: size, padding: "8px 30px", lineHeight: 1.05, whiteSpace: "nowrap", boxShadow: "0 20px 60px rgba(0,0,0,0.5)" }}>WHY MOVE IT?</div>
+);
+const NewtonCover: React.FC = () => (
+  <AbsoluteFill style={{ background: "#0c0908", overflow: "hidden" }}>
+    <Img src={staticFile("img/newton-birthday/thumb-move-tall.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "contrast(1.05) brightness(1.55) saturate(1.05)", transform: "scale(1.38)", transformOrigin: "0% 40%" }} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 34%, rgba(0,0,0,0) 66%, rgba(0,0,0,0.5) 100%)" }} />
+    <div style={{ ...word(112), top: 270, whiteSpace: "nowrap" }}>HE WAS BORN</div>
+    <div style={{ ...word(112), top: 388, whiteSpace: "nowrap" }}>ON CHRISTMAS</div>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 1370, textAlign: "center" }}><NewtonTag size={112} /></div>
+  </AbsoluteFill>
+);
+const NewtonYouTube: React.FC = () => (
+  <AbsoluteFill style={{ background: "#0c0908", overflow: "hidden" }}>
+    <Img src={staticFile("img/newton-birthday/thumb-move-wide.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "contrast(1.05) brightness(1.5) saturate(1.05)" }} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.55) 72%, rgba(0,0,0,0.6) 100%)" }} />
+    <div style={{ position: "absolute", left: 0, right: 0, top: 434, textAlign: "center", fontFamily: CAPTION, fontWeight: 900, fontSize: 108, color: "#fff", textShadow: SHADOW, lineHeight: 1.04, whiteSpace: "nowrap" }}>BORN ON CHRISTMAS</div>
+    <div style={{ position: "absolute", left: 0, right: 0, textAlign: "center", bottom: 34 }}><NewtonTag size={82} /></div>
+  </AbsoluteFill>
+);
+
 export const THUMBS: { id: string; component: React.FC; width?: number; height?: number }[] = [
   { id: "thumb-altar-stone", component: AltarStone },
   { id: "thumb-deepest-hole-long", component: DeepestHole },
@@ -525,4 +548,6 @@ export const THUMBS: { id: string; component: React.FC; width?: number; height?:
   { id: "thumb-geminids-youtube", component: GeminidsYouTube, width: 1280, height: 720 },
   { id: "thumb-solar-storm-vikings", component: VikingsCover },
   { id: "thumb-solar-storm-vikings-youtube", component: VikingsYouTube, width: 1280, height: 720 },
+  { id: "thumb-newton-birthday", component: NewtonCover },
+  { id: "thumb-newton-birthday-youtube", component: NewtonYouTube, width: 1280, height: 720 },
 ];
