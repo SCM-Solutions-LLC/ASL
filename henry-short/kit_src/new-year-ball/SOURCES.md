@@ -1,6 +1,6 @@
 # Why a ball drops at New Year: sources, licences, period details
 
-Stills are in `stills/`, silent animated clips in `clips/`. The recorded wording is `narration_v6.wav`; Saawan chose the opening and asked for the closing question (22 Dec 2026).
+Stills are in `stills/`, silent animated clips in `clips/`. The recorded wording is `narration_v7.wav` (24 Dec 2026).
 
 ## 1. Original sources for the script
 
@@ -49,7 +49,7 @@ Stills are in `stills/`, silent animated clips in `clips/`. The recorded wording
 ## 2. Narration
 `narration.wav` (24 kHz mono), `transcript.txt`, `timings.json`. Huhnestly narrator clone, `public/vo/voice/huhnestly-narrator.wav`, through Qwen3-TTS 1.7B Base (Apache-2.0), one sentence per request, 0.42 s gaps, no time-stretching. Checked by re-transcription, pitch at line ends, and level at line ends. The installed VoiceStudio refused to clone with its 1.7B Base model, so the repo's `qwen_tts` route made it with the same reference. Both questions (01a, 10b) rise at the end; the closing one rises only slightly.
 
-`narration_v6.wav`, with `transcript_v6.txt` and `timings_v6.json`, is the version to use (22 Dec 2026: Saawan picked the potato, MoonPie and onion ending). Clip 05b, the owner refusing the clock, is invented staging; 19b and 19c simplify the real MoonPie and onion. About version 5: Saawan asked for a closing question about what drops where the viewer lives, so 11b is now "So what do they drop where you live?", worded by the project's assistant. 02b now says "sailing home", which is what the period sources say. Every other line is the same take as in version 4.
+`narration_v7.wav`, with `transcript_v7.txt` and `timings_v7.json`, is the version to use (24 Dec 2026: Charles Scott named, second half shortened). Before it: `narration_v6.wav`, with `transcript_v6.txt` and `timings_v6.json`, was used in video v2 (22 Dec 2026: Saawan picked the potato, MoonPie and onion ending). Clip 05b, the owner refusing the clock, is invented staging; 19b and 19c simplify the real MoonPie and onion. About version 5: Saawan asked for a closing question about what drops where the viewer lives, so 11b is now "So what do they drop where you live?", worded by the project's assistant. 02b now says "sailing home", which is what the period sources say. Every other line is the same take as in version 4.
 
 `narration_v4.wav`, with `transcript_v4.txt` and `timings_v4.json`, is the version before that. Saawan rejected the version 3 question and asked for one about the viewer's own New Year tradition, keeping the potato. Line 11b is now "So what's your New Year's Eve tradition?", worded by the project's assistant, and 11a comes before 10a. Every other line is the same take as in version 3.
 
@@ -99,6 +99,10 @@ Every clip runs at real speed. Distances and sizes are changed for the frame whe
 | 18b. The 1907 ball close to | A hundred round bulbs on an iron and wood ball five feet across, as sourced for still j | How the bulbs were spaced and the pattern of the iron ribs are guesses; the city beyond is generic |
 | 20. Today's ball from the crowd | Same ball as still a, on a pole above a building with plain light panels | The ball hangs far lower and closer than in life; no real sign or logo is shown |
 | 04_v2, 05a_v2, 05b_v2, 10_v3, 12_v2, 13_v2, 18_v2, 19_v2, 20_v2. Moving people | The same views; every person now acts. Movements are made in `acting.py` and `acts.py`, own work, on the same CC0 figures | The meeting in 05b is staged: Hall reports the owners' refusal, not a scene, and the faces and room are invented. The master wears a plain dark tailcoat of the 1810s with no naval marks |
+| 04s. Charles Scott at work | "Carpenter's mate of the Arniston" (1816 account); soldiers, seamen, women and children on board, as in clip 04 | All of the staging is invented: planing a plank on trestles, his face, age, hair and clothes. No portrait or description of him is known to us |
+| 10w. On deck as she strikes | The ship embayed on the reef in a gale, with families and soldiers aboard; the foremast goes over the side | Who stood where, the rope, the reaching out and the clothes are invented. The survivors' account has the masts go some hours after she struck; the clip shows both at once. Nobody is shown hurt |
+| 10_v3. Which survivor is Scott | He heads the 1816 list of the six | The seated man at front right is named as Scott; which man he was, and how he looked, is invented. He is the same figure as in 04s and 10w |
+| 18b_v2, 20_v3. The balls again | Same scenes as 18b and 20 | The balls come down much faster than the real ones |
 | 19b. MoonPie, Mobile | A lit twelve-foot disc coming down on cables beside a pale 34-storey slab with small windows | The real one is a flat upright sign with the brand's artwork; ours is a plain chocolate-coated sandwich biscuit with a bite out, and no name. The real one stops on a low roof, not above a square. The tower and street are simplified |
 | 19c. Onion, St George's | A light-covered onion lowered from a pole at the gable of a terracotta town hall with white corners, stepped white roof and green shutters, on an open square | The coat of arms, cannons and twin side stairs are left out; the steps are straight. The onion is drawn larger than it looks in photos. Its lights are all warm white, its earlier look; for the last drop, after repairs in 2025, it had a gold centre and coloured lights |
 
