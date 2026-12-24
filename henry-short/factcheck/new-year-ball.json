@@ -273,7 +273,7 @@
       "where": "on-screen: name plate",
       "verdict": "confirmed",
       "source_checked": "Asiatic Journal vol. II, July 1816, pp. 32-34 (full text), https://archive.org/details/in.ernet.dli.2015.530479",
-      "note": "He is a real carpenter's mate of the Arniston and a survivor, so the name is right in both places; the source gives it in full as Charles Stewart Scott. Which figure he is and how he looks are invented, and the SOURCES block says so. Judged as a string: the plate was not in any picture seen. The plate should sit on the same figure in every deck shot, and the post description should say his appearance is invented."
+      "note": "He is a real carpenter's mate of the Arniston and a survivor, so the name is right in both places; the source gives it in full as Charles Stewart Scott. Which figure he is and how he looks are invented, and the SOURCES block says so. Judged as a string: the plate was not in any picture seen. The figure is the same in 04s, 10w and 10_v3, so the plate belongs on him; the sailor in 04_v2 was not checked as the same figure. The post description should say his appearance is invented."
     },
     {
       "n": 35,
@@ -295,9 +295,9 @@
       "n": 37,
       "claim": "In fair weather on deck, Charles Scott planes a plank on two trestles, looks up and goes on, with red-coated soldiers, a sailor, a woman and a boy behind him",
       "where": "picture: 04s",
-      "verdict": "unverified",
-      "source_checked": "Asiatic Journal vol. II, July 1816, pp. 32-34 (full text), https://archive.org/details/in.ernet.dli.2015.530479; Basil Hall, Edinburgh Philosophical Journal 2(4), 1820, pp. 280-282 (full text), https://archive.org/details/edinburghphiloso21820brew; Basil Hall, Fragments of Voyages and Travels, 1840, p. 87 onward (full text), https://archive.org/details/india.history.resource.36928; kit_src/new-year-ball/clips.py and acts.py (scene code); kit_src/new-year-ball/clips/04_v2.mp4 (same deck, frames)",
-      "note": "Not confirmed because no 04s clip, frame or test picture existed to look at on 24 December 2026. The staging as described agrees with the sources: Scott was a carpenter's mate, and soldiers, seamen, women and children were aboard. His looks, clothes and this task are not recorded. To pass: view the finished clip, and add the planing to the invented staging listed in SOURCES, which now covers only which sailor he is."
+      "verdict": "confirmed",
+      "source_checked": "Asiatic Journal vol. II, July 1816, pp. 32-34 (full text), https://archive.org/details/in.ernet.dli.2015.530479; Basil Hall, Fragments of Voyages and Travels, 1840, p. 87 onward (full text), https://archive.org/details/india.history.resource.36928; kit_src/new-year-ball/clips/04s.mp4 (frames); kit_src/new-year-ball/SOURCES.md row 04s",
+      "note": "Finished clip viewed. Scott was a carpenter's mate, and soldiers, seamen, women and children were aboard, so a man planing wood on this deck is a fair picture of the line. The task, his face, age, hair and clothes are invented, and the 04s row says so accurately. The passengers all look fit, which the row for clip 04 discloses."
     },
     {
       "n": 38,
@@ -312,24 +312,24 @@
       "claim": "On deck in the storm: Scott on a rope, a mother and child, soldiers and a sailor holding on; the foremast falls as the ship strikes",
       "where": "picture: 10w",
       "verdict": "confirmed",
-      "source_checked": "Asiatic Journal vol. II, July 1816, pp. 32-34 (full text), https://archive.org/details/in.ernet.dli.2015.530479; Basil Hall, Fragments of Voyages and Travels, 1840, p. 87 onward (full text), https://archive.org/details/india.history.resource.36928; review/new-year-ball-10w-test.jpg; kit_src/new-year-ball/frames/c10w (first 49 frames; still rendering)",
-      "note": "Women, children, soldiers and heavy weather are recorded. Hall says the masts went at once; the survivors say about four hours later, so the timing follows Hall. The survivors also say the sails were clewed up, while some are shown set. Scott's gestures are invented and the block calls the shot illustrative. The mast's fall was seen in the test picture, not in a finished clip."
+      "source_checked": "Asiatic Journal vol. II, July 1816, pp. 32-34 (full text), https://archive.org/details/in.ernet.dli.2015.530479; Basil Hall, Fragments of Voyages and Travels, 1840, p. 87 onward (full text), https://archive.org/details/india.history.resource.36928; kit_src/new-year-ball/clips/10w.mp4 (frames); kit_src/new-year-ball/SOURCES.md row 10w",
+      "note": "Finished clip viewed. Women, children, soldiers, very strong wind and a heavy sea are recorded. The masts went about four hours after she struck by the survivors' account, but at once by Hall's; the 10w row discloses the difference. It also discloses the invented positions, rope, gestures and clothes. Not listed: some sails are shown set, while the survivors had clewed them up before she struck. That does not change what a viewer takes from the shot."
     },
     {
       "n": 40,
       "claim": "Six men in torn shirts on a beach at dawn with wreckage, one named as Scott",
       "where": "picture: 10_v3",
       "verdict": "confirmed",
-      "source_checked": "Asiatic Journal vol. II, July 1816, pp. 32-34 (full text), https://archive.org/details/in.ernet.dli.2015.530479; kit_src/new-year-ball/clips/10_v3.mp4 (frames)",
-      "note": "Six figures counted. The survivors describe a beach covered with wreckage at daylight. The bodies they also describe are left out, which does not mislead about the count."
+      "source_checked": "Asiatic Journal vol. II, July 1816, pp. 32-34 (full text), https://archive.org/details/in.ernet.dli.2015.530479; kit_src/new-year-ball/clips/10_v3.mp4 (frames); kit_src/new-year-ball/SOURCES.md row 10_v3",
+      "note": "Six figures counted. The survivors describe a beach covered with wreckage at daylight. The bodies they also describe are left out, which does not mislead about the count. The 10_v3 row correctly says that which man is Scott, and how he looked, is invented; the scene code confirms he is the same figure as in 04s and 10w."
     },
     {
       "n": 41,
       "claim": "1907 ball of iron and wood with a hundred round bulbs, coming down a rooftop pole at night by ropes",
       "where": "picture: 18b_v2",
       "verdict": "confirmed",
-      "source_checked": "https://www.timessquarenyc.org/nye/nye-history-times-square-ball; NPR, 31 December 2024 (secondary, supporting only); kit_src/new-year-ball/clips/18b.mp4 (frames); kit_src/new-year-ball/clips.py (18b_v2 scene code)",
-      "note": "Material, bulb count and flagpole match the organiser; NPR says it was lowered by hand with rope. No 18b_v2 file existed yet. The code shows it is the 18b scene, which was viewed, with only the ball's movement changed. Bulb spacing and skyline are generic."
+      "source_checked": "https://www.timessquarenyc.org/nye/nye-history-times-square-ball; NPR, 31 December 2024 (secondary, supporting only); kit_src/new-year-ball/clips/18b_v2.mp4 (frames); kit_src/new-year-ball/SOURCES.md rows 18b and 18b_v2, 20_v3",
+      "note": "Finished clip viewed. Material, bulbs and flagpole match the organiser; NPR says the ball was lowered by hand with rope. Bulb spacing, ribs and skyline are disclosed as guesses or generic. The disclosure row says the ball falls much faster than the real one. No source opened gives the speed in 1907, so for this ball the row should say the speed is not recorded. The picture itself does not mislead."
     },
     {
       "n": 42,
@@ -346,6 +346,14 @@
       "verdict": "confirmed",
       "source_checked": "https://www.royalgazette.com/general/news/article/20231215/st-george-prepares-for-new-years-eve-celebrations/; Royal Gazette, 2 January 2026 and 14 January 2026 (with photos); kit_src/new-year-ball/clips/19c.mp4 (frames)",
       "note": "Royal Gazette photos show the lit onion at the gable of the terracotta hall with white corners. The coat of arms, side stairs and cannons are left out. At the last drop it had a gold centre and coloured lights. The kit SOURCES.md discloses this."
+    },
+    {
+      "n": 44,
+      "claim": "Today's crystal ball comes down a pole above a building with plain light panels, before a cheering crowd, over 'So what do they drop where you live?'",
+      "where": "picture: 20_v3",
+      "verdict": "confirmed",
+      "source_checked": "https://www.timessquarenyc.org/nye/nye-history-times-square-ball; kit_src/new-year-ball/clips/20_v3.mp4 (frames); kit_src/new-year-ball/SOURCES.md rows a, 20 and 18b_v2, 20_v3",
+      "note": "Finished clip viewed. The organiser describes a 12.5-foot ball of 5,280 round crystals and LED lights that starts down at 11:59 p.m., so the real descent takes about a minute; here it lands in about five seconds, and the disclosure row says it is much faster. The rows also disclose that the ball hangs lower and closer than in life, that the light pattern is invented and that no real sign or logo is shown. Confetti falls before the ball lands, a small liberty that is not listed."
     }
   ]
 }
