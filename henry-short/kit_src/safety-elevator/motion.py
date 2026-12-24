@@ -76,3 +76,43 @@ def walk(start, yaw, k, s, stride=0.40):
     ph = s / stride * math.pi
     body = A(start, float) + d * s + A([0, 0, -0.075 - 0.016 * math.cos(2 * ph)]) + side * 0.018 * math.sin(ph)
     return body, feet, toe, ph
+
+
+class Trek:
+    """Walk D metres in W seconds, stop with both feet side by side, then turn on the spot by small steps.
+    Every footfall is planned, so a shoe is either still or in one eased swing, and the body never jumps."""
+
+    def __init__(self, start, yaw, D, W, k=1.0, turn=0.0, turn_at=0.1, stride=0.42, w=0.095):
+        self.a, self.yaw, self.D, self.W, self.turn, self.t1 = A(start, float), yaw, D, W, turn, W + turn_at
+        d, side = rz(yaw) @ A([0, -1.0, 0]), rz(yaw) @ A([1.0, 0, 0])
+        n = max(2, round(D / stride))
+        self.d, L = d, D / n
+        self.T = T = W / (n + 0.6)
+        self.v = L / T
+        P = lambda s, x: self.a + d * s + side * x * w * k  # noqa: E731
+        self.now = {"L": P(-0.15 * L, 1), "R": P(-1.0 * L, -1)}
+        self.steps = [("RL"[i % 2], i * T, T, P(min(D, (i + 1) * L), -1 if i % 2 == 0 else 1), 0.07) for i in range(n + 1)]
+        if turn:
+            f = self.steps[-1][0]
+            end = self.a + d * D
+            for j in range(4):
+                f = "L" if f == "R" else "R"
+                y = yaw + turn * min(1.0, (j + 1) / 3)
+                self.steps.append((f, self.t1 + 0.16 * j, 0.22, end + rz(y) @ A([(1 if f == "L" else -1) * w * k, 0, 0]), 0.03))
+
+    def at(self, t):
+        """(body position, yaw, feet in the world, toe pitch, arm swing -1 to 1)"""
+        h = 0.07
+        s = self.D - h * math.log1p(math.exp(min(60, (self.D - self.v * t) / h))) if self.D - self.v * t < 50 * h else self.v * t
+        feet, toe = dict(self.now), {"L": 0.0, "R": 0.0}
+        for f, t0, T, p, up in self.steps:
+            u = (t - t0) / T
+            if u >= 1:
+                feet[f] = p
+            elif u > 0:
+                feet[f] = feet[f] + (p - feet[f]) * ease(u) + A([0, 0, up * math.sin(math.pi * u) ** 2])
+                toe[f] = 5.0 * up * math.sin(math.pi * u) ** 2
+        env = 1 - ease((t - self.W + self.T) / (1.6 * self.T))
+        ph = math.pi * t / self.T
+        body = self.a + self.d * s + A([0, 0, env * (-0.045 - 0.014 * math.cos(2 * ph))])
+        return body, self.yaw + self.turn * ease((t - self.t1) / 0.70), feet, toe, env * math.cos(ph)

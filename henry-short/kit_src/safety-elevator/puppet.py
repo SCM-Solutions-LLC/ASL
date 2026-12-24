@@ -368,7 +368,7 @@ class Puppet:
             self._co(o, c + (self.eb[o.name] * BIG) @ B.T, at, yaw)
         for s in "LR":
             wr, d = end[s]
-            V, F = fist(*grip[s], wr, d) if s in grip else mitt(wr, d, 1 if s == "L" else -1)
+            V, F = fist(*grip[s], wr, d) if s in grip else mitt(wr, d, 1 if s == "L" else -1, tuple(M["fa" + s][0] @ A([0, -1.0, 0])))
             me = self.hands[s].data
             if len(me.vertices) != len(V):
                 me.clear_geometry()
@@ -389,9 +389,9 @@ class Puppet:
         o.data.update()
 
 
-def mitt(wr, d, side):
+def mitt(wr, d, side, thumb=None):
     """A relaxed hand of clay, a little curled, thumb forward."""
-    f = A([-0.6 * side, -0.5, 0.8])  # never along a hand in any of our poses, so the thumb cannot flip over
+    f = A(thumb or [-0.6 * side, -0.5, 0.8], float)  # never along a hand in any of our poses, so the thumb cannot flip over
     f = unit(f - d * (f @ d))
     P = [capsule(wr - d * 0.01, wr + d * 0.055, 0.040, 0.047, flat=0.95, ref=f), capsule(wr + d * 0.07, wr + d * 0.115 + f * 0.018, 0.042, 0.030, ref=f), capsule(wr + d * 0.03 + f * 0.035, wr + d * 0.085 + f * 0.062, 0.019, 0.016, ref=f)]
     return merge(P)
