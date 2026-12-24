@@ -64,6 +64,7 @@ Stills are in `stills/`, silent animated clips in `clips/`. The recorded wording
 | Bodies, clothes, hair, skins | MakeHuman / MPFB core assets, fetched by `tools/blender/fetch_assets.sh` | CC0 |
 | Face expressions, teeth, tongue, lashes, cloth folds | Expression units and garment maps bundled with MPFB; its LICENSE.md, part C, releases bundled assets under CC0 (read 24 Dec 2026) | CC0 |
 | Ships, ball, buildings, clock, uniform, potato, hats | Modelled in code here | Own work |
+| Clay puppets and miniature sets | Modelled in code in `toy.py`, on the same CC0 bodies; look after our own KFC short | Own work |
 | Helpers in `kit.py` | This repo, branch `draft/carrion-self-experiment` | Own work |
 
 No photo, painting, logo or copyrighted text was used or committed. References were read, not copied.

@@ -3,6 +3,7 @@ An act is a function of time returning a pose dict (see `apply`). It is sampled 
 rig, and the whole clothed figure is saved as a mesh plus vertex positions per sample. Bake, then `play` it in a clip.
   blender -b --factory-startup --python acting.py -- --bake NAME [NAME ...] [--sheet OUT.png]"""
 import json
+import os
 import math
 import sys
 from pathlib import Path
@@ -700,9 +701,22 @@ def load(name):
     return _S[name]
 
 
+TOY = bool(os.environ.get("TOY"))  # puppets of toy.py in place of lifelike people
+
+
 def clock(name, offset=0.0, speed=1.0):
     """One mesh playing the act from `offset` seconds: share it among several copies in a crowd."""
     o, S, j = load(name)
+    if TOY:
+        import toy
+        me, pose = toy.make(name, o, S, j["tracks"], j["rate"], j["loop"])
+
+        def g(t):
+            x = toy.step(t) * speed + offset
+            me.vertices.foreach_set("co", np.ascontiguousarray(pose(sample(S, x * j["rate"], j["loop"]), x), np.float32).ravel())
+            me.update()
+        ANIM.append(g)
+        return me
     me = o.data.copy()
 
     def f(t):

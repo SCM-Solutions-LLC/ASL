@@ -1541,7 +1541,7 @@ def town_row(spots, hug, z=0.0):
         (x1, y1), (x3, y3) = (1.68, -10.8), (2.75, -8.6)
     if k == "b":
         x3, y3 = 1.2, -8.2
-    area("faces", (x1 + 0.3, y1 - 1.3, 2.3), (x1, y1, 1.6), 0.6, 14, (1.0, 0.84, 0.66))
+    area("faces", (x1 + 0.3, y1 - 1.3, 2.3), (x1, y1, 1.6), 0.6, 45 if acting.TOY else 14, (1.0, 0.84, 0.66))
     acting.play(A[0], (x0, y0, z), PI - 0.45, 0.2)
     acting.play(k + "_self", (x1, y1, z), 0.30, 0.3)
     acting.play(A[1], (x2, y2, z), PI + 0.5, 0.9)
