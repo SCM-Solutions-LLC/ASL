@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 K=str(Path(__file__).resolve().parent.parent)+'/';V=sys.argv[1];OUT=sys.argv[2];FPS=30
 T=json.load(open(K+f'timings_{V}.json'));L={x['id']:x for x in T['lines']};s=lambda i,o=-.2:L[i]['start']+o;e=lambda i:L[i]['end']
 END=e('11b')+1.9
-C=lambda n:next((p for x in('_v4','_v3','_v2','') if os.path.exists(p:=K+f'clips/{n}{x}.mp4')),None)  # newest version
+C=lambda n:next((p for x in('_v5','_v4','_v3','_v2','') if os.path.exists(p:=K+f'clips/{n}{x}.mp4')),None)  # newest version
 mid=lambda i,f:L[i]['start']+(L[i]['end']-L[i]['start'])*f
 z16='crop=864:1536:20:190,scale=1080:1920:flags=lanczos'
 S=[('01',0),('03',s('01c')+.02),('02',mid('01c',.43)),('04s',s('02b')),('04',s('02b')+4.55),('05a',s('02b')+8.3),('05b',s('02b')+12.45),('G1',s('03a')),('07',s('04b')),('G2',mid('04b',.27)),('08',mid('04b',.82)),('09',s('04d')),('10w',mid('04d',.42)),('10',s('05b')),('11',s('06a')),('G3',s('06c')),('12',s('07a')),('13',s('07b')),('14',s('08a')),('15',mid('08a',.6)),('18',s('09b')),('18b',mid('09b',.58)),('19',s('10a')),('19b',s('10b')),('19c',s('10c')),('20',s('11b'))]
