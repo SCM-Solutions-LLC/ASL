@@ -1,0 +1,311 @@
+{
+  "script": "script/newton-birthday.txt",
+  "sha256": "4dac3ac0a7728104f2cf9ea72602cc889b33b0377cdc9066a520ef96944f5ff7",
+  "checked": "2026-12-24",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "A baby born on Christmas Day grew up and wrote a plan to move Christmas. (hook)",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Conduitt, Keynes MS 130.02 (THEM00165), raw saved copy, read; Newton's draft, Newton Project THEM00279: page blocked here; read only as web-search result text of the page (partly quoted, partly summarised)",
+      "note": "Conduitt: 'born upon Christmas day in the year 1642'. The draft proposes moving the feast. A4: 'wrote a plan' does not claim it was adopted, so an early swiper is left with something true (Christmas Day by the English calendar)."
+    },
+    {
+      "n": 2,
+      "claim": "At first he looked unlikely to live at all.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Conduitt, Keynes MS 130.02 (THEM00165), raw saved copy, read",
+      "note": "'so unlikely to live'. The next line attributes the story to Newton."
+    },
+    {
+      "n": 3,
+      "claim": "The way he told it, two women were sent to a neighbour to fetch something for him.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Conduitt, Keynes MS 130.02 (THEM00165), raw saved copy, read",
+      "note": "'two women who were sent to a neighbour for something for him'; Newton had it from his mother. Attribution satisfies A5."
+    },
+    {
+      "n": 4,
+      "claim": "On the way, they simply sat down.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Conduitt, Keynes MS 130.02 (THEM00165), raw saved copy, read",
+      "note": "'sate down on a stile by the way'."
+    },
+    {
+      "n": 5,
+      "claim": "There was no need to hurry, they said. The baby wouldn't last until they got back.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Conduitt, Keynes MS 130.02 (THEM00165), raw saved copy, read",
+      "note": "'they need not make haste, for the child would be dead before they could get back'. Fair paraphrase, not presented as a quotation."
+    },
+    {
+      "n": 6,
+      "claim": "That baby was Isaac Newton, who grew up to work out the law of gravity.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Newton Project, Life and Work at a Glance, raw saved copy, relevant entries read",
+      "note": "1686: 'Fully formulates his theory of universal gravitation'."
+    },
+    {
+      "n": 7,
+      "claim": "In England, he was born on December 25, 1642.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Newton Project, Life and Work at a Glance, raw saved copy, relevant entries read; Conduitt, Keynes MS 130.02 (THEM00165), raw saved copy, read",
+      "note": "'Christmas Day 1642 by the Julian calendar'."
+    },
+    {
+      "n": 8,
+      "claim": "Across the sea in France, that very same day was January 4, 1643.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Newton Project, Life and Work at a Glance, raw saved copy, relevant entries read; Paris Observatory (media4.obspm.fr, aim.obspm.fr) and IMCCE pages, seen only as web-search result text",
+      "note": "4 January 1643 by the Gregorian calendar; France went from 9 to 20 December 1582, so it was on it by 1643."
+    },
+    {
+      "n": 9,
+      "claim": "Europe was running on two calendars.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Newton Project, Life and Work at a Glance, raw saved copy, relevant entries read",
+      "note": "'two calendars were in use in Europe'."
+    },
+    {
+      "n": 10,
+      "claim": "The old one went back to Julius Caesar, and its year was about eleven minutes too long.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Britannica, Gregorian and Julian calendar entries, raw saved copy, relevant passages read",
+      "note": "Established by Caesar; year overestimated by 11 minutes 14 seconds."
+    },
+    {
+      "n": 11,
+      "claim": "By 1582, spring was arriving ten days earlier than the Church's calendar said.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Britannica, Gregorian and Julian calendar entries, raw saved copy, relevant passages read",
+      "note": "Equinox falling on March 11 against March 21."
+    },
+    {
+      "n": 12,
+      "claim": "Pope Gregory the Thirteenth deleted ten days. In Rome, October 4 was followed by October 15.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Britannica, Gregorian and Julian calendar entries, raw saved copy, relevant passages read; Paris Observatory (media4.obspm.fr, aim.obspm.fr) and IMCCE pages, seen only as web-search result text",
+      "note": "'advancing the calendar 10 days after October 4, 1582, the day following being reckoned as October 15'; an Observatory page gives the same for Rome."
+    },
+    {
+      "n": 13,
+      "claim": "Protestant England refused, and kept the old calendar for another hundred and seventy years.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Britannica, Gregorian and Julian calendar entries, raw saved copy, relevant passages read; R. Poole on the 1583 debate, as web-search result text",
+      "note": "Britannica: Protestant countries initially refused; Great Britain changed in 1752; 1752-1582=170. Poole himself writes of 'the English rejection of the Gregorian calendar in 1583'. Nuance to record in SOURCES: councillors and the Queen favoured reform, the bishops blocked it."
+    },
+    {
+      "n": 14,
+      "claim": "Around 1700, the Royal Society asked Newton for advice, and he worked out a calendar of his own.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Belenkiy & Vila Echagüe 2005, doi 10.1098/rsnr.2005.0096: abstract and catalogue records seen only as web-search result text; full paper not read; Royal Society catalogue MS/247 as search-result text",
+      "note": "The Society asked him to respond to Leibniz's letter of February 1700; he developed a reform proposal. The Newton Project dates the papers '1699 and later', so 'and' rather than 'so' is right."
+    },
+    {
+      "n": 15,
+      "claim": "In one draft, he moved Christmas, from December 25 to January 1.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Newton's draft, Newton Project THEM00279: page blocked here; read only as web-search result text of the page (partly quoted, partly summarised)",
+      "note": "Result text quotes 'Christmas day from the 25th of December to the 1st of Ianuary or perhaps to the 2d'. It is a proposal, and 'in one draft' says so."
+    },
+    {
+      "n": 16,
+      "claim": "Or perhaps January 2, he wrote, so it wouldn't get mixed up with New Year's Day.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Newton's draft, Newton Project THEM00279: page blocked here; read only as web-search result text of the page (partly quoted, partly summarised)",
+      "note": "Result text quotes 'that it may be distinguished from New years day'."
+    },
+    {
+      "n": 17,
+      "claim": "England never used it. The plan stayed in his private papers.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Belenkiy & Vila Echagüe 2005, doi 10.1098/rsnr.2005.0096: abstract and catalogue records seen only as web-search result text; full paper not read; Royal Society catalogue MS/247 as search-result text",
+      "note": "Proposal 'found among his unpublished manuscripts'; England moved to the Gregorian calendar instead. Newton did give the Society a paper on 3 April 1700 for the reply to Leibniz; the catalogue title and one secondary account describe solar and lunar motions, not this plan. Its full text was not read."
+    },
+    {
+      "n": 18,
+      "claim": "In 1752, Britain finally switched to the calendar France was using, and eleven days vanished overnight.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Calendar (New Style) Act 1750, saved Wikisource text (not scan-backed); the legislation.gov.uk record of the Act, seen as search-result text, agrees; Britannica, Gregorian and Julian calendar entries, raw saved copy, relevant passages read",
+      "note": "Day after 2 September is the 14th, 'omitting for that Time only the 11 intermediate nominal Days'."
+    },
+    {
+      "n": 19,
+      "claim": "Newton had been gone for twenty-five years.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Newton Project, Life and Work at a Glance, raw saved copy, relevant entries read",
+      "note": "Died 20/31 March 1727; 1752-1727=25."
+    },
+    {
+      "n": 20,
+      "claim": "Today, his birthday has two dates: December 25, and January 4.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Newton Project, Life and Work at a Glance, raw saved copy, relevant entries read",
+      "note": "Same day in two calendars."
+    },
+    {
+      "n": 21,
+      "claim": "Name tag ISAAC NEWTON over the painted portrait",
+      "where": "on-screen: ISAAC NEWTON",
+      "verdict": "fix",
+      "source_checked": "Isaac Newton Institute page 'Portrait of Isaac Newton' and Art UK record 195301, both as web-search result text; public/SOURCES.json; the image file viewed",
+      "note": "The sitter is right, but the provenance is not. SOURCES.json says this is the Isaac Newton Institute's copy, by James Thornhill, public domain. The Institute and Art UK say its copy was painted by Barrington Bramley (b. 1950) and unveiled in July 1992, so it is probably in copyright. Replace the image with a photo of Kneller's 1689 original or another copy with checked rights, or establish that this file is a different painting; correct the script SOURCES block and public/SOURCES.json. Also a D1/D2 blocker."
+    },
+    {
+      "n": 22,
+      "claim": "Map tags DEC 25, 1642 (England) and JAN 4, 1643 (France)",
+      "where": "on-screen: map",
+      "verdict": "confirmed",
+      "source_checked": "Newton Project, Life and Work at a Glance, raw saved copy, relevant entries read; Paris Observatory (media4.obspm.fr, aim.obspm.fr) and IMCCE pages, seen only as web-search result text",
+      "note": "As the spoken lines."
+    },
+    {
+      "n": 23,
+      "claim": "Britain in the old-calendar colour; France, Spain, Portugal, Italy in the new-calendar colour",
+      "where": "on-screen: map",
+      "verdict": "confirmed",
+      "source_checked": "Britannica, Gregorian and Julian calendar entries, raw saved copy, relevant passages read; Paris Observatory (media4.obspm.fr, aim.obspm.fr) and IMCCE pages, seen only as web-search result text",
+      "note": "Italian states, Portugal and Spain within a year; France December 1582; Great Britain 1752. Modern borders simplify: search text notes Strasbourg changed only in 1682. The YouTube, Instagram and Facebook texts disclose present-day borders; the TikTok caption does not (A6)."
+    },
+    {
+      "n": 24,
+      "claim": "Caesar bust beside a clock, 11 MINUTES TOO LONG",
+      "where": "on-screen: 11 MINUTES TOO LONG",
+      "verdict": "confirmed",
+      "source_checked": "Britannica, Gregorian and Julian calendar entries, raw saved copy, relevant passages read",
+      "note": "11 min 14 s a year; the voice supplies 'its year'."
+    },
+    {
+      "n": 25,
+      "claim": "MARCH day tiles, daffodil stepping back from 21 to 11",
+      "where": "on-screen: MARCH",
+      "verdict": "confirmed",
+      "source_checked": "Britannica, Gregorian and Julian calendar entries, raw saved copy, relevant passages read",
+      "note": "Equinox dates March 21 (325) and March 11 (16th century)."
+    },
+    {
+      "n": 26,
+      "claim": "POPE GREGORY XIII over a Siena panel of 1582-83",
+      "where": "on-screen: POPE GREGORY XIII",
+      "verdict": "confirmed",
+      "source_checked": "Image file viewed; Museo Galileo exhibition page as web-search result text",
+      "note": "Inscription names GREGORIVS XIII PONTIFEX MAXIMVS and the reform; the exhibition page dates the panel July 1582 to June 1583 and shows the Pope chairing the committee."
+    },
+    {
+      "n": 27,
+      "claim": "Tear-off calendar OCT 4 to OCT 15",
+      "where": "on-screen: OCT 4 / OCT 15",
+      "verdict": "confirmed",
+      "source_checked": "Britannica, Gregorian and Julian calendar entries, raw saved copy, relevant passages read",
+      "note": "As spoken."
+    },
+    {
+      "n": 28,
+      "claim": "Year counter 1582 to 1752 with Britain in the old-calendar colour",
+      "where": "on-screen: 1582 / 1752",
+      "verdict": "confirmed",
+      "source_checked": "Britannica, Gregorian and Julian calendar entries, raw saved copy, relevant passages read; Calendar (New Style) Act 1750, saved Wikisource text (not scan-backed); the legislation.gov.uk record of the Act, seen as search-result text, agrees",
+      "note": "Matches the reform and the British change."
+    },
+    {
+      "n": 29,
+      "claim": "Holly token moved from December 25 to JAN 1, then JAN 2",
+      "where": "on-screen: day tiles",
+      "verdict": "confirmed",
+      "source_checked": "Newton's draft, Newton Project THEM00279: page blocked here; read only as web-search result text of the page (partly quoted, partly summarised)",
+      "note": "Matches the two dates in the draft."
+    },
+    {
+      "n": 30,
+      "claim": "Tear-off calendar SEPT 2 to SEPT 14",
+      "where": "on-screen: SEPT 2 / SEPT 14",
+      "verdict": "confirmed",
+      "source_checked": "Calendar (New Style) Act 1750, saved Wikisource text (not scan-backed); the legislation.gov.uk record of the Act, seen as search-result text, agrees",
+      "note": "Exact dates in the Act."
+    },
+    {
+      "n": 31,
+      "claim": "Two blocks DEC 25 and JAN 4",
+      "where": "on-screen: DEC 25 / JAN 4",
+      "verdict": "confirmed",
+      "source_checked": "Newton Project, Life and Work at a Glance, raw saved copy, relevant entries read",
+      "note": "As spoken."
+    },
+    {
+      "n": 32,
+      "claim": "HE WAS BORN ON CHRISTMAS / WHY MOVE IT? and BORN ON CHRISTMAS / WHY MOVE IT?",
+      "where": "on-screen: thumbnails",
+      "verdict": "confirmed",
+      "source_checked": "Conduitt, Keynes MS 130.02 (THEM00165), raw saved copy, read; Newton's draft, Newton Project THEM00279: page blocked here; read only as web-search result text of the page (partly quoted, partly summarised)",
+      "note": "True by the English calendar; the question matches the draft plan."
+    },
+    {
+      "n": 33,
+      "claim": "Title: The Christmas Baby Who Wrote a Plan to Move Christmas",
+      "where": "upload text",
+      "verdict": "confirmed",
+      "source_checked": "Conduitt, Keynes MS 130.02 (THEM00165), raw saved copy, read; Newton's draft, Newton Project THEM00279: page blocked here; read only as web-search result text of the page (partly quoted, partly summarised)",
+      "note": "As the hook."
+    },
+    {
+      "n": 34,
+      "claim": "The women sent to fetch something for him didn't even hurry back. (TikTok, Instagram); ... looked so unlikely to live that the two women ... didn't hurry back (YouTube, Facebook)",
+      "where": "upload text",
+      "verdict": "fix",
+      "source_checked": "Conduitt, Keynes MS 130.02 (THEM00165), raw saved copy, read",
+      "note": "A family story Newton told in old age is given as plain fact, without the script's 'the way he told it' (A5). Add the attribution in all four texts, e.g. 'As he later told it, the women sent to fetch something for him didn't even hurry back.'"
+    },
+    {
+      "n": 35,
+      "claim": "He grew up, and years later he wrote a plan to move Christmas; his birthday has two dates.",
+      "where": "upload text",
+      "verdict": "confirmed",
+      "source_checked": "Newton's draft, Newton Project THEM00279: page blocked here; read only as web-search result text of the page (partly quoted, partly summarised); Newton Project, Life and Work at a Glance, raw saved copy, relevant entries read",
+      "note": "Papers dated 1699 and later, when he was in his late fifties."
+    },
+    {
+      "n": 36,
+      "claim": "Picture credit: Isaac Newton, copy after Godfrey Kneller, 1689 (public domain); 'portrait after Godfrey Kneller, 1689 ... public domain'",
+      "where": "upload text",
+      "verdict": "fix",
+      "source_checked": "Isaac Newton Institute page 'Portrait of Isaac Newton' and Art UK record 195301, both as web-search result text; public/SOURCES.json; the image file viewed",
+      "note": "'Public domain' is contradicted if this is the Institute's copy, as SOURCES.json states: that copy is by Barrington Bramley, 1992. Swap the image, then credit the new one with its real maker, date and rights (YouTube, Instagram, Facebook)."
+    },
+    {
+      "n": 37,
+      "claim": "Picture credit: Pope Gregory XIII and the commission for the reform of the calendar, Siena, 1582-83 (public domain)",
+      "where": "upload text",
+      "verdict": "confirmed",
+      "source_checked": "Image file viewed; Museo Galileo exhibition page as web-search result text",
+      "note": "Subject and date match; a sixteenth-century panel."
+    },
+    {
+      "n": 38,
+      "claim": "Source list: Conduitt, Newton draft, Belenkiy & Vila Echagüe, Newton Project, Act, Britannica",
+      "where": "upload text",
+      "verdict": "confirmed",
+      "source_checked": "Newton Project catalogue, journal records and legislation.gov.uk record as web-search result text; saved copies",
+      "note": "Shelfmarks, date c. 1727-8, volume 59, pages 223-254 and 24 Geo. 2 c. 23 all match."
+    }
+  ]
+}
