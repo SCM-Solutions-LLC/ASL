@@ -2165,11 +2165,17 @@ def c19b_v4():
     return c19b_v2()
 
 
+def c19b_v5():
+    D = c19b_v4()
+    O["confetti"].hide_render = True  # no source shows confetti at Mobile's midnight drop
+    return D
+
+
 c13_v4, c15_v4 = black_ball(c13_v2), black_ball(c15_v2)
 c19c_v4, c20_v5 = c19c_v3, c20_v4
 
 # captions cover the bottom quarter of the picture: these shots are framed higher (share of the height) and wider (lens factor)
-RAISE = {"c13_v4": (0.08, 1), "c15_v4": (0.17, 0.75), "c19_v5": (0.19, 1), "c19b_v4": (0.15, 1), "c19c_v4": (0.18, 1), "c20_v5": (0.18, 1)}
+RAISE = {"c13_v4": (0.08, 1), "c15_v4": (0.17, 0.75), "c19_v5": (0.19, 1), "c19b_v4": (0.15, 1), "c19b_v5": (0.15, 1), "c19c_v4": (0.18, 1), "c20_v5": (0.18, 1)}
 
 
 def framed(name):

@@ -9,7 +9,7 @@ import numpy as np
 
 
 # scenes played by puppets, and how much softer than the lifelike version the picture is outside the plane of focus
-SOFT = {"c04s_v3": 5, "c10w_v3": 5, "c04_v3": 4, "c05b_v4": 3, "c10_v5": 1.0, "c12_v4": 2.2, "c13_v3": 3, "c15_v3": 3, "c13_v4": 3, "c19c_v4": 1.6, "c20_v5": 1.4, "c15_v4": 3, "c19_v5": 1.6, "c19b_v4": 1.6, "c18_v3": 0.35, "c19_v4": 1.6, "c19b_v3": 1.6, "c19c_v3": 1.6, "c20_v4": 1.4}
+SOFT = {"c04s_v3": 5, "c10w_v3": 5, "c04_v3": 4, "c05b_v4": 3, "c10_v5": 1.0, "c12_v4": 2.2, "c13_v3": 3, "c15_v3": 3, "c13_v4": 3, "c19c_v4": 1.6, "c20_v5": 1.4, "c15_v4": 3, "c19_v5": 1.6, "c19b_v4": 1.6, "c19b_v5": 1.6, "c18_v3": 0.35, "c19_v4": 1.6, "c19b_v3": 1.6, "c19c_v3": 1.6, "c20_v4": 1.4}
 SCOTT = ("x_scott", "x_plane", "s_huddle")
 TURN = {"o_master": (0.50, 0.0), "w_watch": (0.12, 0.0), "s_huddle": (-0.50, 0.12)}  # a head turned a little towards us: yaw, pitch
 CALM = {"d": dict(smile=0.7), "y": dict(awe=0.3, smile=0.7), "n": dict(laugh=0.6, smile=0.3), "f": dict(laugh=0.6, smile=0.3), "h": dict(smile=0.4)}  # acts made before faces were
