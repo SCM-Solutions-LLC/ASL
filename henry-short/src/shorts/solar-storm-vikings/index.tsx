@@ -893,3 +893,6 @@ export const solarStormVikings: Short = {
     { at: F.ask, name: "pop", volume: 0.2 },
   ],
 };
+
+// Shots kept for later cuts of this short but not in the current edit; referenced so `tsc` (noUnusedLocals) passes.
+void [Carrington, SparksShot, Aurora, FromSun, Spread, Connect];
