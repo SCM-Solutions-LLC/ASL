@@ -4,8 +4,8 @@ Status: **draft, not approved, nothing uploaded.**
 
 - Script and sources: `script/new-year-ball.txt`. Fact-check: `factcheck/new-year-ball.json`, 45 of 45 confirmed on the v2 script (29 spoken lines, 13 on-screen labels, 3 staged pictures). Earlier passes sent lines back for rewording and moved the ship off Madagascar on the globe map.
 - Scenes: Blender, `kit_src/new-year-ball/`. Maps, clocks, end card, sound and edit: `kit_src/new-year-ball/edit/`.
-- Video: `new-year-ball-v2.mp4`, 1:50, SHA-256 `d41cf8dbd5ed171f01c2b610dc2cec56ba683e06cb2a8c9ddc75c28389b96b6e`. It replaces v1: moving people, the owner's refusal, and the potato, MoonPie and onion ending. Any change needs a new approval (F1).
-- **Check before posting:** the Idaho potato drop. It moved to Caldwell this year, and in December the sheriff asked the city to call it off; the mayor said it would go on. If it is cancelled, swap the potato line.
+- Video: `new-year-ball-v2.mp4`, 1:50, SHA-256 `d1d6d2a9d64eb1c8f630ad4e3ad51072e44e2bf62f21a161976c656ba08d639a`. It replaces v1: moving people, the owner's refusal, and the potato, MoonPie and onion ending. Any change needs a new approval (F1).
+- **Check before posting (about Dec 29):** the Idaho potato drop. It moved to Caldwell this year and the sheriff had asked the city to call it off, but on 23 Dec the city published its plan for 31 Dec (6 p.m., scaled back, no fireworks): https://www.yahoo.com/news/articles/idaho-potato-drop-details-unveiled-194232266.html . If it is cancelled, swap the potato line.
 - The onion line describes Bermuda's yearly tradition; the organiser had not confirmed the 2026 drop when we checked.
 - Never say or imply that the Arniston wreck inspired the time ball. No source does.
 
@@ -53,7 +53,7 @@ Every New Year's Eve, a ball drops over Times Square. But the first ball drops w
 What do they drop where you live on New Year's Eve?
 
 ## Files
-- Video: `new-year-ball-v2.mp4` (built by `kit_src/new-year-ball/edit/build.py`, not in git)
+- Video: `new-year-ball-v2.mp4` (project files; built by `kit_src/new-year-ball/edit/build.py`)
 - 9:16 cover: `new-year-ball-cover-1080x1920.png`
 - YouTube thumbnail: `new-year-ball-youtube-1280x720.jpg`
 - YouTube subtitles: `new-year-ball-v2.srt`

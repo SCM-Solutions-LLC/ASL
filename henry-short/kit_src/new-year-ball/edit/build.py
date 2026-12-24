@@ -12,7 +12,7 @@ END=e('11b')+4.6
 C=lambda n:next((p for x in('_v4','_v3','_v2','') if os.path.exists(p:=K+f'clips/{n}{x}.mp4')),None)  # newest version
 mid=lambda i,f:L[i]['start']+(L[i]['end']-L[i]['start'])*f
 z16='crop=864:1536:20:190,scale=1080:1920:flags=lanczos'
-S=[('01',0),('02',s('01c')+.02),('03',s('02a')),('04',mid('02b',.44)),('05a',s('02c')),('05b',mid('02c',.875)),('G1',s('03a')),('06',s('03b')),('07',s('04a')),('G2',s('04b')),('08',s('04c')),('09',s('04d')),('10',s('05a')),('11',s('06a')),('G3',s('06c')),('12',s('07a')),('13',s('07b')),('14',s('08a')),('15',mid('08b',.5)),('16',s('09a')),('17a',s('09b')),('17b',mid('09b',.52)),('18',s('09c')),('18b',mid('09c',.42)),('20',s('11a')),('19',s('10a')),('19b',s('10b')),('19c',s('10c')),('20b',s('11b'))]  # 20b: clip 20 carries on where its first part stopped
+S=[('01',0),('02',s('01c')+.02),('03',s('02a')),('04',mid('02b',.44)),('05a',s('02c')+1.04),('05b',mid('02c',.875)),('G1',s('03a')),('06',s('03b')),('07',s('04a')),('G2',s('04b')),('08',s('04c')),('09',s('04d')),('10',s('05a')),('11',s('06a')),('G3',s('06c')),('12',s('07a')),('13',s('07b')),('14',s('08a')),('15',mid('08b',.5)),('16',s('09a')),('17a',s('09b')),('17b',mid('09b',.52)),('18',s('09c')),('18b',mid('09c',.42)),('20',s('11a')),('19',s('10a')),('19b',s('10b')),('19c',s('10c')),('20b',s('11b'))]  # 20b: clip 20 carries on where its first part stopped
 dur=lambda p:float(sp.check_output(['ffprobe','-v','error','-show_entries','stream=nb_frames','-select_streams','v','-of','csv=p=0',p]).decode().strip().strip(','))/FPS
 seg=[];miss=[]
 for i,(n,t) in enumerate(S):
