@@ -27,7 +27,7 @@ if miss: print('missing',miss)
 if OUT=='plan': sys.exit()
 os.makedirs('/tmp/nyb-edit/seg',exist_ok=True)
 def one(x):
-    n,p,a,c,ss=x;f=f'/tmp/nyb-edit/seg/{n}.mp4';vf=(z16+',' if n=='16' else '')+'setsar=1,format=yuv420p'
+    n,p,a,c,ss=x;f=f'/tmp/nyb-edit/seg/{n}.mp4';vf=(z16+',' if n=='16' else '')+'setsar=1,scale=out_chroma_loc=left,format=yuv420p'  # the maps have centred chroma: a change between segments makes ffmpeg restart the final filters and drop about 3 s of sound
     src=['-ss',f'{ss/FPS:.4f}','-i',p] if p else ['-f','lavfi','-i','color=0x444444:s=1080x1920:r=30']
     sp.run(['ffmpeg','-v','error','-y','-threads','2',*src,'-vf',vf,'-frames:v',str(c),'-r','30','-c:v','libx264','-preset','veryfast','-crf','12',f],check=True);return f
 fs=[f'/tmp/nyb-edit/seg/{x[0]}.mp4' for x in seg] if len(sys.argv)>3 else list(ThreadPoolExecutor(2).map(one,seg))
@@ -57,4 +57,6 @@ sp.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i','/tmp/nyb-edit
  f"[1:v]setpts=PTS-STARTPTS+{ef}/30/TB[ec];[0:v][ec]overlay=0:0:eof_action=repeat:enable='gte(t,{ef/30:.4f})',format=yuv420p,scale=out_color_matrix=bt709:out_range=tv[v];"
  f"[2:a]aresample=48000,volume=7.5dB,apad,asplit[n][k];[3:a]aresample=48000,volume=0dB,afade=t=in:d=0.6,afade=t=out:st={END-2.2:.2f}:d=2.2[m];[m][4:a]amix=2:normalize=0[b];[b][k]sidechaincompress=threshold=0.03:ratio=1.8:attack=60:release=500[bd];[n][bd]amix=2:normalize=0,aformat=channel_layouts=stereo,loudnorm=I=-15:TP=-1.5:LRA=11,aresample=48000[a]",
  '-map','[v]','-map','[a]','-t',f'{END:.3f}','-c:v','libx264','-preset',os.environ.get('PRE','medium'),'-crf','17','-profile:v','high','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-r','30','-c:a','aac','-b:a','192k','-movflags','+faststart',OUT],check=True)
+n=int(sp.check_output(['ffprobe','-v','error','-select_streams','a','-show_entries','stream=nb_frames','-of','csv=p=0',OUT]).decode().strip().strip(','))*1024/R
+assert abs(n-END)<.1,f'sound dropped out: {n:.2f} s of {END:.2f} s'
 json.dump({'seg':[(n,a/FPS,c/FPS) for n,_,a,c,_s in seg],'end':END},open('/tmp/nyb-edit/cut.json','w'))

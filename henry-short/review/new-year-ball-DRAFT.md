@@ -4,7 +4,7 @@ Status: **draft, not approved, nothing uploaded.**
 
 - Script and sources: `script/new-year-ball.txt`. Fact-check: `factcheck/new-year-ball.json`, 45 of 45 confirmed on the v2 script (29 spoken lines, 13 on-screen labels, 3 staged pictures). Earlier passes sent lines back for rewording and moved the ship off Madagascar on the globe map.
 - Scenes: Blender, `kit_src/new-year-ball/`. Maps, clocks, end card, sound and edit: `kit_src/new-year-ball/edit/`.
-- Video: 1:44, SHA-256 `61c8e13723a3655ca9d3155ad159c3eec64631d67f2aeb4a2ed972386beba985`. Any change needs a new approval (F1).
+- Video: `new-year-ball-v2.mp4`, 1:50, SHA-256 `d41cf8dbd5ed171f01c2b610dc2cec56ba683e06cb2a8c9ddc75c28389b96b6e`. It replaces v1: moving people, the owner's refusal, and the potato, MoonPie and onion ending. Any change needs a new approval (F1).
 - **Check before posting:** the Idaho potato drop. It moved to Caldwell this year, and in December the sheriff asked the city to call it off; the mayor said it would go on. If it is cancelled, swap the potato line.
 - The onion line describes Bermuda's yearly tradition; the organiser had not confirmed the 2026 drop when we checked.
 - Never say or imply that the Arniston wreck inspired the time ball. No source does.
@@ -53,8 +53,8 @@ Every New Year's Eve, a ball drops over Times Square. But the first ball drops w
 What do they drop where you live on New Year's Eve?
 
 ## Files
-- Video: `new-year-ball-v1.mp4` (project files)
+- Video: `new-year-ball-v2.mp4` (built by `kit_src/new-year-ball/edit/build.py`, not in git)
 - 9:16 cover: `new-year-ball-cover-1080x1920.png`
 - YouTube thumbnail: `new-year-ball-youtube-1280x720.jpg`
-- YouTube subtitles: `new-year-ball-v1.srt`
+- YouTube subtitles: `new-year-ball-v2.srt`
 - Upload settings: not made for kids; turn on TikTok's "AI-generated content" label (synthetic voice).
