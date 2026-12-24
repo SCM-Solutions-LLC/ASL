@@ -1,0 +1,883 @@
+{
+ "generated_by": "tools/tts.py --engine qwen3 --seed 0 --tempo 1.0",
+ "script": "script/mpemba-effect.txt",
+ "audio": "public/vo/mpemba-effect.wav",
+ "sha256": "303311562037d0e274a28dfbe822dbab49f7410b5ea09797acb03693fbacbbaf",
+ "words": [
+  {
+   "text": "A",
+   "start": 0.0,
+   "end": 0.21
+  },
+  {
+   "text": "schoolboy",
+   "start": 0.21,
+   "end": 0.623
+  },
+  {
+   "text": "put",
+   "start": 0.623,
+   "end": 0.884
+  },
+  {
+   "text": "hot",
+   "start": 0.884,
+   "end": 1.145
+  },
+  {
+   "text": "milk",
+   "start": 1.145,
+   "end": 1.431
+  },
+  {
+   "text": "in",
+   "start": 1.431,
+   "end": 1.667
+  },
+  {
+   "text": "a",
+   "start": 1.667,
+   "end": 1.877
+  },
+  {
+   "text": "freezer,",
+   "start": 1.877,
+   "end": 2.239
+  },
+  {
+   "text": "and",
+   "start": 2.239,
+   "end": 2.5
+  },
+  {
+   "text": "what",
+   "start": 2.5,
+   "end": 2.786
+  },
+  {
+   "text": "happened",
+   "start": 2.786,
+   "end": 3.173
+  },
+  {
+   "text": "next",
+   "start": 3.173,
+   "end": 3.46
+  },
+  {
+   "text": "got",
+   "start": 3.46,
+   "end": 3.721
+  },
+  {
+   "text": "him",
+   "start": 3.721,
+   "end": 3.982
+  },
+  {
+   "text": "laughed",
+   "start": 3.982,
+   "end": 4.343
+  },
+  {
+   "text": "at.",
+   "start": 4.343,
+   "end": 4.579
+  },
+  {
+   "text": "Scientists",
+   "start": 4.8,
+   "end": 5.326
+  },
+  {
+   "text": "are",
+   "start": 5.326,
+   "end": 5.642
+  },
+  {
+   "text": "still",
+   "start": 5.642,
+   "end": 6.019
+  },
+  {
+   "text": "arguing",
+   "start": 6.019,
+   "end": 6.457
+  },
+  {
+   "text": "about",
+   "start": 6.457,
+   "end": 6.834
+  },
+  {
+   "text": "it.",
+   "start": 6.834,
+   "end": 7.119
+  },
+  {
+   "text": "His",
+   "start": 7.52,
+   "end": 8.022
+  },
+  {
+   "text": "name",
+   "start": 8.022,
+   "end": 8.572
+  },
+  {
+   "text": "was",
+   "start": 8.572,
+   "end": 9.074
+  },
+  {
+   "text": "Erasto",
+   "start": 9.074,
+   "end": 9.721
+  },
+  {
+   "text": "Mpemba.",
+   "start": 9.721,
+   "end": 10.369
+  },
+  {
+   "text": "In",
+   "start": 10.64,
+   "end": 10.927
+  },
+  {
+   "text": "1963,",
+   "start": 10.927,
+   "end": 11.276
+  },
+  {
+   "text": "he",
+   "start": 11.276,
+   "end": 11.564
+  },
+  {
+   "text": "and",
+   "start": 11.564,
+   "end": 11.882
+  },
+  {
+   "text": "his",
+   "start": 11.882,
+   "end": 12.2
+  },
+  {
+   "text": "schoolmates",
+   "start": 12.2,
+   "end": 12.731
+  },
+  {
+   "text": "made",
+   "start": 12.731,
+   "end": 13.08
+  },
+  {
+   "text": "ice",
+   "start": 13.08,
+   "end": 13.398
+  },
+  {
+   "text": "cream",
+   "start": 13.398,
+   "end": 13.778
+  },
+  {
+   "text": "from",
+   "start": 13.778,
+   "end": 14.127
+  },
+  {
+   "text": "boiled",
+   "start": 14.127,
+   "end": 14.537
+  },
+  {
+   "text": "milk,",
+   "start": 14.537,
+   "end": 14.886
+  },
+  {
+   "text": "left",
+   "start": 14.886,
+   "end": 15.235
+  },
+  {
+   "text": "to",
+   "start": 15.235,
+   "end": 15.523
+  },
+  {
+   "text": "cool",
+   "start": 15.523,
+   "end": 15.872
+  },
+  {
+   "text": "before",
+   "start": 15.872,
+   "end": 16.282
+  },
+  {
+   "text": "it",
+   "start": 16.282,
+   "end": 16.57
+  },
+  {
+   "text": "went",
+   "start": 16.57,
+   "end": 16.919
+  },
+  {
+   "text": "in",
+   "start": 16.919,
+   "end": 17.206
+  },
+  {
+   "text": "the",
+   "start": 17.206,
+   "end": 17.525
+  },
+  {
+   "text": "freezer.",
+   "start": 17.525,
+   "end": 17.966
+  },
+  {
+   "text": "One",
+   "start": 18.32,
+   "end": 18.622
+  },
+  {
+   "text": "day,",
+   "start": 18.622,
+   "end": 18.925
+  },
+  {
+   "text": "racing",
+   "start": 18.925,
+   "end": 19.315
+  },
+  {
+   "text": "for",
+   "start": 19.315,
+   "end": 19.618
+  },
+  {
+   "text": "the",
+   "start": 19.618,
+   "end": 19.92
+  },
+  {
+   "text": "last",
+   "start": 19.92,
+   "end": 20.252
+  },
+  {
+   "text": "ice",
+   "start": 20.252,
+   "end": 20.554
+  },
+  {
+   "text": "tray,",
+   "start": 20.554,
+   "end": 20.886
+  },
+  {
+   "text": "he",
+   "start": 20.886,
+   "end": 21.159
+  },
+  {
+   "text": "put",
+   "start": 21.159,
+   "end": 21.462
+  },
+  {
+   "text": "his",
+   "start": 21.462,
+   "end": 21.764
+  },
+  {
+   "text": "milk",
+   "start": 21.764,
+   "end": 22.096
+  },
+  {
+   "text": "in",
+   "start": 22.096,
+   "end": 22.369
+  },
+  {
+   "text": "while",
+   "start": 22.369,
+   "end": 22.73
+  },
+  {
+   "text": "it",
+   "start": 22.73,
+   "end": 23.003
+  },
+  {
+   "text": "was",
+   "start": 23.003,
+   "end": 23.306
+  },
+  {
+   "text": "still",
+   "start": 23.306,
+   "end": 23.667
+  },
+  {
+   "text": "hot.",
+   "start": 23.667,
+   "end": 23.969
+  },
+  {
+   "text": "An",
+   "start": 24.24,
+   "end": 24.516
+  },
+  {
+   "text": "hour",
+   "start": 24.516,
+   "end": 24.851
+  },
+  {
+   "text": "and",
+   "start": 24.851,
+   "end": 25.157
+  },
+  {
+   "text": "a",
+   "start": 25.157,
+   "end": 25.403
+  },
+  {
+   "text": "half",
+   "start": 25.403,
+   "end": 25.738
+  },
+  {
+   "text": "later,",
+   "start": 25.738,
+   "end": 26.103
+  },
+  {
+   "text": "his",
+   "start": 26.103,
+   "end": 26.408
+  },
+  {
+   "text": "had",
+   "start": 26.408,
+   "end": 26.714
+  },
+  {
+   "text": "frozen.",
+   "start": 26.714,
+   "end": 27.108
+  },
+  {
+   "text": "Another",
+   "start": 27.36,
+   "end": 27.768
+  },
+  {
+   "text": "boy's",
+   "start": 27.768,
+   "end": 28.12
+  },
+  {
+   "text": "cooler",
+   "start": 28.12,
+   "end": 28.5
+  },
+  {
+   "text": "mix",
+   "start": 28.5,
+   "end": 28.794
+  },
+  {
+   "text": "was",
+   "start": 28.794,
+   "end": 29.089
+  },
+  {
+   "text": "still",
+   "start": 29.089,
+   "end": 29.44
+  },
+  {
+   "text": "a",
+   "start": 29.44,
+   "end": 29.678
+  },
+  {
+   "text": "thick",
+   "start": 29.678,
+   "end": 30.029
+  },
+  {
+   "text": "liquid.",
+   "start": 30.029,
+   "end": 30.409
+  },
+  {
+   "text": "His",
+   "start": 30.96,
+   "end": 31.424
+  },
+  {
+   "text": "teacher",
+   "start": 31.424,
+   "end": 32.067
+  },
+  {
+   "text": "said,",
+   "start": 32.067,
+   "end": 32.576
+  },
+  {
+   "text": "\"You",
+   "start": 32.576,
+   "end": 33.039
+  },
+  {
+   "text": "were",
+   "start": 33.039,
+   "end": 33.548
+  },
+  {
+   "text": "confused.",
+   "start": 33.548,
+   "end": 34.236
+  },
+  {
+   "text": "That",
+   "start": 34.56,
+   "end": 34.932
+  },
+  {
+   "text": "cannot",
+   "start": 34.932,
+   "end": 35.37
+  },
+  {
+   "text": "happen.\"",
+   "start": 35.37,
+   "end": 35.807
+  },
+  {
+   "text": "Years",
+   "start": 35.807,
+   "end": 36.212
+  },
+  {
+   "text": "later,",
+   "start": 36.212,
+   "end": 36.617
+  },
+  {
+   "text": "he",
+   "start": 36.617,
+   "end": 36.923
+  },
+  {
+   "text": "asked",
+   "start": 36.923,
+   "end": 37.328
+  },
+  {
+   "text": "a",
+   "start": 37.328,
+   "end": 37.602
+  },
+  {
+   "text": "visiting",
+   "start": 37.602,
+   "end": 38.105
+  },
+  {
+   "text": "physicist",
+   "start": 38.105,
+   "end": 38.641
+  },
+  {
+   "text": "why,",
+   "start": 38.641,
+   "end": 38.98
+  },
+  {
+   "text": "and",
+   "start": 38.98,
+   "end": 39.319
+  },
+  {
+   "text": "the",
+   "start": 39.319,
+   "end": 39.659
+  },
+  {
+   "text": "class",
+   "start": 39.659,
+   "end": 40.063
+  },
+  {
+   "text": "laughed.",
+   "start": 40.063,
+   "end": 40.534
+  },
+  {
+   "text": "But",
+   "start": 40.72,
+   "end": 40.984
+  },
+  {
+   "text": "the",
+   "start": 40.984,
+   "end": 41.247
+  },
+  {
+   "text": "physicist",
+   "start": 41.247,
+   "end": 41.664
+  },
+  {
+   "text": "had",
+   "start": 41.664,
+   "end": 41.928
+  },
+  {
+   "text": "it",
+   "start": 41.928,
+   "end": 42.166
+  },
+  {
+   "text": "tested,",
+   "start": 42.166,
+   "end": 42.507
+  },
+  {
+   "text": "and",
+   "start": 42.507,
+   "end": 42.77
+  },
+  {
+   "text": "the",
+   "start": 42.77,
+   "end": 43.034
+  },
+  {
+   "text": "hot",
+   "start": 43.034,
+   "end": 43.298
+  },
+  {
+   "text": "water",
+   "start": 43.298,
+   "end": 43.612
+  },
+  {
+   "text": "froze",
+   "start": 43.612,
+   "end": 43.927
+  },
+  {
+   "text": "first.",
+   "start": 43.927,
+   "end": 44.242
+  },
+  {
+   "text": "In",
+   "start": 44.72,
+   "end": 45.099
+  },
+  {
+   "text": "1969,",
+   "start": 45.099,
+   "end": 45.56
+  },
+  {
+   "text": "they",
+   "start": 45.56,
+   "end": 46.021
+  },
+  {
+   "text": "published",
+   "start": 46.021,
+   "end": 46.684
+  },
+  {
+   "text": "it",
+   "start": 46.684,
+   "end": 47.064
+  },
+  {
+   "text": "together.",
+   "start": 47.064,
+   "end": 47.687
+  },
+  {
+   "text": "Today",
+   "start": 48.32,
+   "end": 48.684
+  },
+  {
+   "text": "it's",
+   "start": 48.684,
+   "end": 49.019
+  },
+  {
+   "text": "called",
+   "start": 49.019,
+   "end": 49.413
+  },
+  {
+   "text": "the",
+   "start": 49.413,
+   "end": 49.719
+  },
+  {
+   "text": "Mpemba",
+   "start": 49.719,
+   "end": 50.113
+  },
+  {
+   "text": "effect.",
+   "start": 50.113,
+   "end": 50.507
+  },
+  {
+   "text": "But",
+   "start": 50.88,
+   "end": 51.226
+  },
+  {
+   "text": "in",
+   "start": 51.226,
+   "end": 51.539
+  },
+  {
+   "text": "2016,",
+   "start": 51.539,
+   "end": 51.919
+  },
+  {
+   "text": "a",
+   "start": 51.919,
+   "end": 52.198
+  },
+  {
+   "text": "careful",
+   "start": 52.198,
+   "end": 52.678
+  },
+  {
+   "text": "British",
+   "start": 52.678,
+   "end": 53.158
+  },
+  {
+   "text": "study",
+   "start": 53.158,
+   "end": 53.571
+  },
+  {
+   "text": "found",
+   "start": 53.571,
+   "end": 53.984
+  },
+  {
+   "text": "hot",
+   "start": 53.984,
+   "end": 54.33
+  },
+  {
+   "text": "water",
+   "start": 54.33,
+   "end": 54.744
+  },
+  {
+   "text": "didn't",
+   "start": 54.744,
+   "end": 55.19
+  },
+  {
+   "text": "cool",
+   "start": 55.19,
+   "end": 55.57
+  },
+  {
+   "text": "to",
+   "start": 55.57,
+   "end": 55.883
+  },
+  {
+   "text": "freezing",
+   "start": 55.883,
+   "end": 56.396
+  },
+  {
+   "text": "point",
+   "start": 56.396,
+   "end": 56.809
+  },
+  {
+   "text": "any",
+   "start": 56.809,
+   "end": 57.155
+  },
+  {
+   "text": "faster.",
+   "start": 57.155,
+   "end": 57.602
+  },
+  {
+   "text": "So",
+   "start": 58.4,
+   "end": 58.745
+  },
+  {
+   "text": "we",
+   "start": 58.745,
+   "end": 59.09
+  },
+  {
+   "text": "tested",
+   "start": 59.09,
+   "end": 59.583
+  },
+  {
+   "text": "it",
+   "start": 59.583,
+   "end": 59.928
+  },
+  {
+   "text": "ourselves.",
+   "start": 59.928,
+   "end": 60.531
+  },
+  {
+   "text": "Two",
+   "start": 60.8,
+   "end": 61.184
+  },
+  {
+   "text": "mugs,",
+   "start": 61.184,
+   "end": 61.605
+  },
+  {
+   "text": "the",
+   "start": 61.605,
+   "end": 61.99
+  },
+  {
+   "text": "same",
+   "start": 61.99,
+   "end": 62.411
+  },
+  {
+   "text": "amount",
+   "start": 62.411,
+   "end": 62.907
+  },
+  {
+   "text": "of",
+   "start": 62.907,
+   "end": 63.254
+  },
+  {
+   "text": "water.",
+   "start": 63.254,
+   "end": 63.712
+  },
+  {
+   "text": "One",
+   "start": 63.92,
+   "end": 64.328
+  },
+  {
+   "text": "just",
+   "start": 64.328,
+   "end": 64.776
+  },
+  {
+   "text": "boiled,",
+   "start": 64.776,
+   "end": 65.302
+  },
+  {
+   "text": "one",
+   "start": 65.302,
+   "end": 65.71
+  },
+  {
+   "text": "from",
+   "start": 65.71,
+   "end": 66.158
+  },
+  {
+   "text": "the",
+   "start": 66.158,
+   "end": 66.566
+  },
+  {
+   "text": "tap.",
+   "start": 66.566,
+   "end": 66.974
+  },
+  {
+   "text": "So,",
+   "start": 67.2,
+   "end": 67.538
+  },
+  {
+   "text": "hot",
+   "start": 67.538,
+   "end": 67.911
+  },
+  {
+   "text": "or",
+   "start": 67.911,
+   "end": 68.249
+  },
+  {
+   "text": "cold:",
+   "start": 68.249,
+   "end": 68.659
+  },
+  {
+   "text": "which",
+   "start": 68.659,
+   "end": 69.105
+  },
+  {
+   "text": "one",
+   "start": 69.105,
+   "end": 69.478
+  },
+  {
+   "text": "wins",
+   "start": 69.478,
+   "end": 69.888
+  },
+  {
+   "text": "in",
+   "start": 69.888,
+   "end": 70.226
+  },
+  {
+   "text": "your",
+   "start": 70.226,
+   "end": 70.636
+  },
+  {
+   "text": "freezer?",
+   "start": 70.636,
+   "end": 71.154
+  }
+ ]
+}

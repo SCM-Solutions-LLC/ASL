@@ -5,6 +5,7 @@ import { useLayout } from "./layout";
 import { GRS, Planet } from "./shorts/great-red-spot/planet";
 import { ThreeOrbit, companionOnScreen } from "./shorts/betelgeuse/three";
 import { BURST_Y, Diorama, toScreen, type V3 } from "./shorts/tunguska/three";
+import { MpembaCover, MpembaYouTube } from "./shorts/mpemba-effect/thumb";
 import { WoodScene } from "./shorts/solar-storm-vikings/three";
 
 // Custom 9:16 thumbnails for the uploaded shorts, rendered with `npx remotion still thumb-<slug> --scale=2`
@@ -521,6 +522,8 @@ export const THUMBS: { id: string; component: React.FC; width?: number; height?:
   { id: "thumb-voyager-light-day", component: VoyagerCover },
   { id: "thumb-tunguska", component: TunguskaCover },
   { id: "thumb-tunguska-youtube", component: TunguskaYouTube, width: 1280, height: 720 },
+  { id: "thumb-mpemba-effect", component: MpembaCover },
+  { id: "thumb-mpemba-effect-youtube", component: MpembaYouTube, width: 1280, height: 720 },
   { id: "thumb-geminids", component: GeminidsCover },
   { id: "thumb-geminids-youtube", component: GeminidsYouTube, width: 1280, height: 720 },
   { id: "thumb-solar-storm-vikings", component: VikingsCover },
