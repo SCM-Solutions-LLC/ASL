@@ -1,6 +1,6 @@
 # Why a ball drops at New Year: sources, licences, period details
 
-Stills are in `stills/`, silent animated clips in `clips/`. The recorded wording is `narration_v7.wav` (24 Dec 2026).
+Stills are in `stills/`, silent animated clips in `clips/`. The recorded wording is `narration_v8.wav` (24 Dec 2026).
 
 ## 1. Original sources for the script
 
@@ -49,7 +49,7 @@ Stills are in `stills/`, silent animated clips in `clips/`. The recorded wording
 ## 2. Narration
 `narration.wav` (24 kHz mono), `transcript.txt`, `timings.json`. Huhnestly narrator clone, `public/vo/voice/huhnestly-narrator.wav`, through Qwen3-TTS 1.7B Base (Apache-2.0), one sentence per request, 0.42 s gaps, no time-stretching. Checked by re-transcription, pitch at line ends, and level at line ends. The installed VoiceStudio refused to clone with its 1.7B Base model, so the repo's `qwen_tts` route made it with the same reference. Both questions (01a, 10b) rise at the end; the closing one rises only slightly.
 
-`narration_v7.wav`, with `transcript_v7.txt` and `timings_v7.json`, is the version to use (24 Dec 2026: Charles Scott named, second half shortened). Before it: `narration_v6.wav`, with `transcript_v6.txt` and `timings_v6.json`, was used in video v2 (22 Dec 2026: Saawan picked the potato, MoonPie and onion ending). Clip 05b, the owner refusing the clock, is invented staging; 19b and 19c simplify the real MoonPie and onion. About version 5: Saawan asked for a closing question about what drops where the viewer lives, so 11b is now "So what do they drop where you live?", worded by the project's assistant. 02b now says "sailing home", which is what the period sources say. Every other line is the same take as in version 4.
+`narration_v8.wav`, with `transcript_v8.txt` and `timings_v8.json`, is the version to use (24 Dec 2026). It is version 7 with only the closing question (11b) replaced by take C, `takes/11b_C_line.wav`, which Saawan picked by ear; the words are the same. Before it: `narration_v7.wav`, with `transcript_v7.txt` and `timings_v7.json` (24 Dec 2026: Charles Scott named, second half shortened). Before that: `narration_v6.wav`, with `transcript_v6.txt` and `timings_v6.json`, was used in video v2 (22 Dec 2026: Saawan picked the potato, MoonPie and onion ending). Clip 05b, the owner refusing the clock, is invented staging; 19b and 19c simplify the real MoonPie and onion. About version 5: Saawan asked for a closing question about what drops where the viewer lives, so 11b is now "So what do they drop where you live?", worded by the project's assistant. 02b now says "sailing home", which is what the period sources say. Every other line is the same take as in version 4.
 
 `narration_v4.wav`, with `transcript_v4.txt` and `timings_v4.json`, is the version before that. Saawan rejected the version 3 question and asked for one about the viewer's own New Year tradition, keeping the potato. Line 11b is now "So what's your New Year's Eve tradition?", worded by the project's assistant, and 11a comes before 10a. Every other line is the same take as in version 3.
 
