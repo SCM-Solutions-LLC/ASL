@@ -446,11 +446,11 @@ def platform():
     cut = A([0, 0, tie[2] + 0.12])
     feet = stance(base, yaw, k, 0.112)
 
-    def act(t, dz=0.0):
+    def act(t, dz=0.0, cut_=1.0):
         """0 to 3 s: the hat goes up, the knife comes to the rope. After that: a look at the rope, a look at us, two slow strokes."""
         up = A([0, 0, dz])
         bs, ct, f0 = base + up, cut + up, {s: p + up for s, p in feet.items()}
-        saw = 0.055 * math.sin(math.tau * 0.75 * (t - 4.1)) * float(keys(t, (3.9, 0), (4.4, 1)))
+        saw = cut_ * 0.055 * math.sin(math.tau * 0.75 * (t - 4.1)) * float(keys(t, (3.9, 0), (4.4, 1)))
         lean = keys(t, (0.2, (0, 0)), (1.0, (0.0, -0.05)), (1.5, (0, -0.04)), (2.4, (0, 0.05)))
         shift = A([0.035 * lean[1] / 0.05 + 0.006 * wob(t, 1), 0.006 * wob(t, 2), -0.012 + 0.008 * wob(t, 3, 1.2)])
         at, ft = planted(bs, yaw, k, shift, f0)

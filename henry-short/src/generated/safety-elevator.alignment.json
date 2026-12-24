@@ -1,0 +1,1113 @@
+{
+ "generated_by": "tools/tts.py --engine qwen3 --seed 0 --tempo 1.0 --trim 0.25 + tools/align-whisper.py",
+ "script": "script/safety-elevator.txt",
+ "audio": "public/vo/safety-elevator.wav",
+ "sha256": "07a37e4593e81637aac95edb39e3575eff800767178b2d12d8e9e3aa285521f0",
+ "words": [
+  {
+   "text": "New",
+   "start": 0.0,
+   "end": 0.52
+  },
+  {
+   "text": "York,",
+   "start": 0.52,
+   "end": 0.78
+  },
+  {
+   "text": "1854.",
+   "start": 0.78,
+   "end": 2.24
+  },
+  {
+   "text": "A",
+   "start": 2.24,
+   "end": 3.52
+  },
+  {
+   "text": "man",
+   "start": 3.52,
+   "end": 3.72
+  },
+  {
+   "text": "stands",
+   "start": 3.72,
+   "end": 4.02
+  },
+  {
+   "text": "on",
+   "start": 4.02,
+   "end": 4.34
+  },
+  {
+   "text": "a",
+   "start": 4.34,
+   "end": 4.42
+  },
+  {
+   "text": "platform,",
+   "start": 4.42,
+   "end": 4.66
+  },
+  {
+   "text": "high",
+   "start": 4.66,
+   "end": 5.38
+  },
+  {
+   "text": "above",
+   "start": 5.38,
+   "end": 5.7
+  },
+  {
+   "text": "a",
+   "start": 5.7,
+   "end": 5.8
+  },
+  {
+   "text": "crowd.",
+   "start": 5.8,
+   "end": 6.06
+  },
+  {
+   "text": "One",
+   "start": 6.86,
+   "end": 7.14
+  },
+  {
+   "text": "rope",
+   "start": 7.14,
+   "end": 7.44
+  },
+  {
+   "text": "is",
+   "start": 7.44,
+   "end": 7.7
+  },
+  {
+   "text": "holding",
+   "start": 7.7,
+   "end": 7.96
+  },
+  {
+   "text": "him",
+   "start": 7.96,
+   "end": 8.2
+  },
+  {
+   "text": "up.",
+   "start": 8.2,
+   "end": 8.42
+  },
+  {
+   "text": "And",
+   "start": 9.3,
+   "end": 9.52
+  },
+  {
+   "text": "he's",
+   "start": 9.52,
+   "end": 9.74
+  },
+  {
+   "text": "about",
+   "start": 9.74,
+   "end": 9.94
+  },
+  {
+   "text": "to",
+   "start": 9.94,
+   "end": 10.16
+  },
+  {
+   "text": "cut",
+   "start": 10.16,
+   "end": 10.4
+  },
+  {
+   "text": "it",
+   "start": 10.4,
+   "end": 10.52
+  },
+  {
+   "text": "himself.",
+   "start": 10.52,
+   "end": 10.8
+  },
+  {
+   "text": "To",
+   "start": 11.34,
+   "end": 11.54
+  },
+  {
+   "text": "see",
+   "start": 11.54,
+   "end": 11.7
+  },
+  {
+   "text": "why,",
+   "start": 11.7,
+   "end": 12.06
+  },
+  {
+   "text": "try",
+   "start": 12.06,
+   "end": 12.7
+  },
+  {
+   "text": "solving",
+   "start": 12.7,
+   "end": 13.08
+  },
+  {
+   "text": "his",
+   "start": 13.08,
+   "end": 13.32
+  },
+  {
+   "text": "problem.",
+   "start": 13.32,
+   "end": 13.68
+  },
+  {
+   "text": "You're",
+   "start": 14.74,
+   "end": 14.9
+  },
+  {
+   "text": "fitting",
+   "start": 14.9,
+   "end": 15.06
+  },
+  {
+   "text": "out",
+   "start": 15.06,
+   "end": 15.3
+  },
+  {
+   "text": "a",
+   "start": 15.3,
+   "end": 15.38
+  },
+  {
+   "text": "factory,",
+   "start": 15.38,
+   "end": 15.76
+  },
+  {
+   "text": "and",
+   "start": 15.76,
+   "end": 16.18
+  },
+  {
+   "text": "you",
+   "start": 16.18,
+   "end": 16.34
+  },
+  {
+   "text": "need",
+   "start": 16.34,
+   "end": 16.48
+  },
+  {
+   "text": "heavy",
+   "start": 16.48,
+   "end": 16.74
+  },
+  {
+   "text": "machines",
+   "start": 16.74,
+   "end": 17.2
+  },
+  {
+   "text": "upstairs.",
+   "start": 17.2,
+   "end": 17.62
+  },
+  {
+   "text": "So",
+   "start": 18.86,
+   "end": 19.16
+  },
+  {
+   "text": "you",
+   "start": 19.16,
+   "end": 19.3
+  },
+  {
+   "text": "build",
+   "start": 19.3,
+   "end": 19.46
+  },
+  {
+   "text": "a",
+   "start": 19.46,
+   "end": 19.58
+  },
+  {
+   "text": "platform,",
+   "start": 19.58,
+   "end": 19.96
+  },
+  {
+   "text": "and",
+   "start": 19.96,
+   "end": 20.56
+  },
+  {
+   "text": "pull",
+   "start": 20.56,
+   "end": 20.74
+  },
+  {
+   "text": "it",
+   "start": 20.74,
+   "end": 20.88
+  },
+  {
+   "text": "up",
+   "start": 20.88,
+   "end": 20.96
+  },
+  {
+   "text": "with",
+   "start": 20.96,
+   "end": 21.12
+  },
+  {
+   "text": "a",
+   "start": 21.12,
+   "end": 21.2
+  },
+  {
+   "text": "rope.",
+   "start": 21.2,
+   "end": 21.38
+  },
+  {
+   "text": "But",
+   "start": 21.92,
+   "end": 22.14
+  },
+  {
+   "text": "ropes",
+   "start": 22.14,
+   "end": 22.32
+  },
+  {
+   "text": "break.",
+   "start": 22.32,
+   "end": 22.72
+  },
+  {
+   "text": "And",
+   "start": 23.66,
+   "end": 24.04
+  },
+  {
+   "text": "when",
+   "start": 24.04,
+   "end": 24.2
+  },
+  {
+   "text": "one",
+   "start": 24.2,
+   "end": 24.4
+  },
+  {
+   "text": "does,",
+   "start": 24.4,
+   "end": 24.62
+  },
+  {
+   "text": "everything",
+   "start": 25.08,
+   "end": 25.38
+  },
+  {
+   "text": "falls.",
+   "start": 25.38,
+   "end": 25.82
+  },
+  {
+   "text": "So",
+   "start": 26.78,
+   "end": 27.24
+  },
+  {
+   "text": "you",
+   "start": 27.24,
+   "end": 27.4
+  },
+  {
+   "text": "buy",
+   "start": 27.4,
+   "end": 27.56
+  },
+  {
+   "text": "a",
+   "start": 27.56,
+   "end": 27.7
+  },
+  {
+   "text": "thicker",
+   "start": 27.7,
+   "end": 27.92
+  },
+  {
+   "text": "rope.",
+   "start": 27.92,
+   "end": 28.22
+  },
+  {
+   "text": "But",
+   "start": 28.64,
+   "end": 28.84
+  },
+  {
+   "text": "a",
+   "start": 28.84,
+   "end": 28.92
+  },
+  {
+   "text": "thick",
+   "start": 28.92,
+   "end": 29.06
+  },
+  {
+   "text": "rope",
+   "start": 29.06,
+   "end": 29.32
+  },
+  {
+   "text": "can",
+   "start": 29.32,
+   "end": 29.54
+  },
+  {
+   "text": "still",
+   "start": 29.54,
+   "end": 29.8
+  },
+  {
+   "text": "snap.",
+   "start": 29.8,
+   "end": 30.08
+  },
+  {
+   "text": "Then",
+   "start": 30.62,
+   "end": 30.78
+  },
+  {
+   "text": "you",
+   "start": 30.78,
+   "end": 30.9
+  },
+  {
+   "text": "see",
+   "start": 30.9,
+   "end": 31.12
+  },
+  {
+   "text": "it.",
+   "start": 31.12,
+   "end": 31.28
+  },
+  {
+   "text": "Stop",
+   "start": 32.16,
+   "end": 32.52
+  },
+  {
+   "text": "trying",
+   "start": 32.52,
+   "end": 32.9
+  },
+  {
+   "text": "to",
+   "start": 32.9,
+   "end": 33.04
+  },
+  {
+   "text": "save",
+   "start": 33.04,
+   "end": 33.24
+  },
+  {
+   "text": "the",
+   "start": 33.24,
+   "end": 33.4
+  },
+  {
+   "text": "rope.",
+   "start": 33.4,
+   "end": 33.58
+  },
+  {
+   "text": "Catch",
+   "start": 34.0,
+   "end": 34.22
+  },
+  {
+   "text": "the",
+   "start": 34.22,
+   "end": 34.42
+  },
+  {
+   "text": "platform.",
+   "start": 34.42,
+   "end": 34.64
+  },
+  {
+   "text": "So",
+   "start": 35.54,
+   "end": 36.0
+  },
+  {
+   "text": "you",
+   "start": 36.0,
+   "end": 36.12
+  },
+  {
+   "text": "run",
+   "start": 36.12,
+   "end": 36.32
+  },
+  {
+   "text": "two",
+   "start": 36.32,
+   "end": 36.56
+  },
+  {
+   "text": "rails",
+   "start": 36.56,
+   "end": 36.82
+  },
+  {
+   "text": "up",
+   "start": 36.82,
+   "end": 37.04
+  },
+  {
+   "text": "the",
+   "start": 37.04,
+   "end": 37.16
+  },
+  {
+   "text": "sides,",
+   "start": 37.16,
+   "end": 37.48
+  },
+  {
+   "text": "and",
+   "start": 37.48,
+   "end": 38.14
+  },
+  {
+   "text": "cut",
+   "start": 38.14,
+   "end": 38.36
+  },
+  {
+   "text": "teeth",
+   "start": 38.36,
+   "end": 38.64
+  },
+  {
+   "text": "into",
+   "start": 38.64,
+   "end": 38.88
+  },
+  {
+   "text": "them,",
+   "start": 38.88,
+   "end": 39.18
+  },
+  {
+   "text": "like",
+   "start": 39.44,
+   "end": 39.72
+  },
+  {
+   "text": "a",
+   "start": 39.72,
+   "end": 39.84
+  },
+  {
+   "text": "saw.",
+   "start": 39.84,
+   "end": 40.04
+  },
+  {
+   "text": "Then",
+   "start": 40.58,
+   "end": 40.78
+  },
+  {
+   "text": "you",
+   "start": 40.78,
+   "end": 40.9
+  },
+  {
+   "text": "tie",
+   "start": 40.9,
+   "end": 41.12
+  },
+  {
+   "text": "a",
+   "start": 41.12,
+   "end": 41.3
+  },
+  {
+   "text": "strong",
+   "start": 41.3,
+   "end": 41.62
+  },
+  {
+   "text": "spring",
+   "start": 41.62,
+   "end": 41.94
+  },
+  {
+   "text": "to",
+   "start": 41.94,
+   "end": 42.18
+  },
+  {
+   "text": "the",
+   "start": 42.18,
+   "end": 42.28
+  },
+  {
+   "text": "rope.",
+   "start": 42.28,
+   "end": 42.46
+  },
+  {
+   "text": "While",
+   "start": 43.22,
+   "end": 43.68
+  },
+  {
+   "text": "the",
+   "start": 43.68,
+   "end": 43.82
+  },
+  {
+   "text": "rope",
+   "start": 43.82,
+   "end": 44.0
+  },
+  {
+   "text": "pulls,",
+   "start": 44.0,
+   "end": 44.3
+  },
+  {
+   "text": "the",
+   "start": 44.62,
+   "end": 44.68
+  },
+  {
+   "text": "spring",
+   "start": 44.68,
+   "end": 44.9
+  },
+  {
+   "text": "is",
+   "start": 44.9,
+   "end": 45.12
+  },
+  {
+   "text": "held",
+   "start": 45.12,
+   "end": 45.28
+  },
+  {
+   "text": "back,",
+   "start": 45.28,
+   "end": 45.58
+  },
+  {
+   "text": "and",
+   "start": 45.58,
+   "end": 45.82
+  },
+  {
+   "text": "the",
+   "start": 45.82,
+   "end": 45.94
+  },
+  {
+   "text": "platform",
+   "start": 45.94,
+   "end": 46.18
+  },
+  {
+   "text": "slides",
+   "start": 46.18,
+   "end": 46.62
+  },
+  {
+   "text": "freely.",
+   "start": 46.62,
+   "end": 47.04
+  },
+  {
+   "text": "But",
+   "start": 47.6,
+   "end": 47.7
+  },
+  {
+   "text": "the",
+   "start": 47.7,
+   "end": 47.82
+  },
+  {
+   "text": "moment",
+   "start": 47.82,
+   "end": 48.12
+  },
+  {
+   "text": "the",
+   "start": 48.12,
+   "end": 48.32
+  },
+  {
+   "text": "rope",
+   "start": 48.32,
+   "end": 48.5
+  },
+  {
+   "text": "goes",
+   "start": 48.5,
+   "end": 48.72
+  },
+  {
+   "text": "slack,",
+   "start": 48.72,
+   "end": 49.08
+  },
+  {
+   "text": "the",
+   "start": 49.5,
+   "end": 49.66
+  },
+  {
+   "text": "spring",
+   "start": 49.66,
+   "end": 49.94
+  },
+  {
+   "text": "lets",
+   "start": 49.94,
+   "end": 50.24
+  },
+  {
+   "text": "go,",
+   "start": 50.24,
+   "end": 50.68
+  },
+  {
+   "text": "and",
+   "start": 50.68,
+   "end": 51.2
+  },
+  {
+   "text": "catches",
+   "start": 51.2,
+   "end": 51.58
+  },
+  {
+   "text": "slam",
+   "start": 51.58,
+   "end": 52.0
+  },
+  {
+   "text": "into",
+   "start": 52.0,
+   "end": 52.3
+  },
+  {
+   "text": "the",
+   "start": 52.3,
+   "end": 52.46
+  },
+  {
+   "text": "teeth.",
+   "start": 52.46,
+   "end": 52.68
+  },
+  {
+   "text": "It",
+   "start": 53.22,
+   "end": 53.7
+  },
+  {
+   "text": "works.",
+   "start": 53.7,
+   "end": 53.92
+  },
+  {
+   "text": "But",
+   "start": 53.98,
+   "end": 54.78
+  },
+  {
+   "text": "who",
+   "start": 54.78,
+   "end": 55.04
+  },
+  {
+   "text": "would",
+   "start": 55.04,
+   "end": 55.18
+  },
+  {
+   "text": "trust",
+   "start": 55.18,
+   "end": 55.42
+  },
+  {
+   "text": "it",
+   "start": 55.42,
+   "end": 55.68
+  },
+  {
+   "text": "with",
+   "start": 55.68,
+   "end": 55.8
+  },
+  {
+   "text": "their",
+   "start": 55.8,
+   "end": 55.96
+  },
+  {
+   "text": "life?",
+   "start": 55.96,
+   "end": 56.26
+  },
+  {
+   "text": "So",
+   "start": 57.06,
+   "end": 57.26
+  },
+  {
+   "text": "you",
+   "start": 57.26,
+   "end": 57.4
+  },
+  {
+   "text": "take",
+   "start": 57.4,
+   "end": 57.62
+  },
+  {
+   "text": "it",
+   "start": 57.62,
+   "end": 57.74
+  },
+  {
+   "text": "to",
+   "start": 57.74,
+   "end": 57.86
+  },
+  {
+   "text": "a",
+   "start": 57.86,
+   "end": 57.96
+  },
+  {
+   "text": "world's",
+   "start": 57.96,
+   "end": 58.3
+  },
+  {
+   "text": "fair.",
+   "start": 58.3,
+   "end": 58.5
+  },
+  {
+   "text": "You",
+   "start": 59.68,
+   "end": 60.0
+  },
+  {
+   "text": "ride",
+   "start": 60.0,
+   "end": 60.24
+  },
+  {
+   "text": "up,",
+   "start": 60.24,
+   "end": 60.5
+  },
+  {
+   "text": "in",
+   "start": 60.78,
+   "end": 61.12
+  },
+  {
+   "text": "front",
+   "start": 61.12,
+   "end": 61.26
+  },
+  {
+   "text": "of",
+   "start": 61.26,
+   "end": 61.42
+  },
+  {
+   "text": "everyone.",
+   "start": 61.42,
+   "end": 61.7
+  },
+  {
+   "text": "And",
+   "start": 62.28,
+   "end": 62.56
+  },
+  {
+   "text": "you",
+   "start": 62.56,
+   "end": 62.7
+  },
+  {
+   "text": "cut",
+   "start": 62.7,
+   "end": 62.86
+  },
+  {
+   "text": "the",
+   "start": 62.86,
+   "end": 63.0
+  },
+  {
+   "text": "rope.",
+   "start": 63.0,
+   "end": 63.18
+  },
+  {
+   "text": "The",
+   "start": 63.78,
+   "end": 63.86
+  },
+  {
+   "text": "platform",
+   "start": 63.86,
+   "end": 64.16
+  },
+  {
+   "text": "doesn't",
+   "start": 64.16,
+   "end": 64.66
+  },
+  {
+   "text": "fall.",
+   "start": 64.66,
+   "end": 64.88
+  },
+  {
+   "text": "Three",
+   "start": 65.36,
+   "end": 65.62
+  },
+  {
+   "text": "years",
+   "start": 65.62,
+   "end": 65.94
+  },
+  {
+   "text": "later,",
+   "start": 65.94,
+   "end": 66.3
+  },
+  {
+   "text": "a",
+   "start": 66.58,
+   "end": 66.72
+  },
+  {
+   "text": "New",
+   "start": 66.72,
+   "end": 66.86
+  },
+  {
+   "text": "York",
+   "start": 66.86,
+   "end": 67.12
+  },
+  {
+   "text": "store",
+   "start": 67.12,
+   "end": 67.4
+  },
+  {
+   "text": "puts",
+   "start": 67.4,
+   "end": 67.7
+  },
+  {
+   "text": "one",
+   "start": 67.7,
+   "end": 67.92
+  },
+  {
+   "text": "in",
+   "start": 67.92,
+   "end": 68.06
+  },
+  {
+   "text": "for",
+   "start": 68.06,
+   "end": 68.22
+  },
+  {
+   "text": "its",
+   "start": 68.22,
+   "end": 68.36
+  },
+  {
+   "text": "shoppers.",
+   "start": 68.36,
+   "end": 68.54
+  },
+  {
+   "text": "That",
+   "start": 69.38,
+   "end": 69.5
+  },
+  {
+   "text": "man",
+   "start": 69.5,
+   "end": 69.76
+  },
+  {
+   "text": "was",
+   "start": 69.76,
+   "end": 70.0
+  },
+  {
+   "text": "Elisha",
+   "start": 70.0,
+   "end": 70.56
+  },
+  {
+   "text": "Otis.",
+   "start": 70.56,
+   "end": 70.9
+  },
+  {
+   "text": "Next",
+   "start": 71.86,
+   "end": 72.34
+  },
+  {
+   "text": "time",
+   "start": 72.34,
+   "end": 72.66
+  },
+  {
+   "text": "you're",
+   "start": 72.66,
+   "end": 72.84
+  },
+  {
+   "text": "in",
+   "start": 72.84,
+   "end": 73.02
+  },
+  {
+   "text": "an",
+   "start": 73.02,
+   "end": 73.1
+  },
+  {
+   "text": "elevator,",
+   "start": 73.1,
+   "end": 73.36
+  },
+  {
+   "text": "look",
+   "start": 74.02,
+   "end": 74.18
+  },
+  {
+   "text": "for",
+   "start": 74.18,
+   "end": 74.36
+  },
+  {
+   "text": "his",
+   "start": 74.36,
+   "end": 74.48
+  },
+  {
+   "text": "name.",
+   "start": 74.48,
+   "end": 74.76
+  },
+  {
+   "text": "But",
+   "start": 75.48,
+   "end": 75.54
+  },
+  {
+   "text": "back",
+   "start": 75.54,
+   "end": 75.78
+  },
+  {
+   "text": "in",
+   "start": 75.78,
+   "end": 75.94
+  },
+  {
+   "text": "1854,",
+   "start": 75.94,
+   "end": 76.82
+  },
+  {
+   "text": "would",
+   "start": 76.82,
+   "end": 77.14
+  },
+  {
+   "text": "you",
+   "start": 77.14,
+   "end": 77.26
+  },
+  {
+   "text": "have",
+   "start": 77.26,
+   "end": 77.38
+  },
+  {
+   "text": "stood",
+   "start": 77.38,
+   "end": 77.6
+  },
+  {
+   "text": "up",
+   "start": 77.6,
+   "end": 77.76
+  },
+  {
+   "text": "there",
+   "start": 77.76,
+   "end": 77.94
+  },
+  {
+   "text": "with",
+   "start": 77.94,
+   "end": 78.08
+  },
+  {
+   "text": "him?",
+   "start": 78.08,
+   "end": 78.26
+  }
+ ]
+}

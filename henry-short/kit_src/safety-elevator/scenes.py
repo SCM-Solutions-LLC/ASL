@@ -185,7 +185,7 @@ def shot_hook():
     p0 = cam.location.copy()
 
     def frame(t):
-        P["act"](t * 0.60)
+        P["act"](t * 0.60, 0, 0)
         for c in P["people"]:
             react(c, t * 0.8)
         stroll(late, t)
@@ -200,7 +200,7 @@ def shot_rope():
     p0 = cam.location.copy()
 
     def frame(t):
-        P["act"](1.75 + t * 0.85 if t < 2.6 else 1.75 + 2.6 * 0.85 + (t - 2.6) * 0.85)
+        P["act"](1.75 + t * 0.85, 0, 0)
         cam.location = p0 + V((0, 0.10 * t, 0))
     return frame
 
@@ -222,7 +222,7 @@ def shot_ride():
     return frame
 
 
-CUT = 1.55  # the rope parts, seconds into the shot
+CUT = 1.30  # the rope parts, seconds into the shot
 
 
 def shot_cut():
@@ -236,12 +236,12 @@ def shot_cut():
         u = t - CUT
         drop = -0.055 * float(keys(u, (0.02, 0), (0.12, 1))) + 0.010 * math.exp(-9 * max(0, u - 0.12)) * math.sin(38 * max(0, u - 0.12))
         q = 1.0 * float(keys(u, (0.0, 0), (0.09, 1))) + 0.10 * math.exp(-10 * max(0, u - 0.09)) * math.sin(45 * max(0, u - 0.09))
-        a = 4.05 + t * 1.0 if u < 0 else 4.05 + CUT + min(u, 0.10) + 0.62 * max(0, u - 0.10)
+        a = 4.0 + 0.72 * t if u < 0 else 4.0 + 0.72 * CUT + 0.72 * u
         P["act"](a, 0.083 + drop)
         P["car"].place(z0 + drop)
         P["car"].spring(q)
         zc = z0 + Car.TIE + 0.12
-        pops = [float(keys(t, (CUT - w, 0), (CUT - w + 0.16, 1))) for w in (0.85, 0.42, 0.04)]
+        pops = [float(keys(t, (CUT - w, 0), (CUT - w + 0.16, 1))) for w in (0.80, 0.40, 0.04)]
         P["line"].set((0, 0, z0 + drop + Car.TIE - 0.04), (0, 0, 10.5), zc + 0.0, pops, 0.75 * (1 - math.exp(-7 * max(0, u))) * (1 + 0.10 * math.sin(9 * max(0, u))), low_len=0.16)
         s = 0.012 * math.exp(-6 * max(0, u)) * (u > 0)
         cam.location = p0 + V((s * math.sin(70 * u), 0.05 * t, s * math.cos(83 * u)))
@@ -261,7 +261,7 @@ def shot_holds():
         P["line"].set((0, 0, 2.778 + Car.TIE - 0.04), (0.05 * math.sin(2.2 * t), 0, 10.5), 5.0, (1, 1, 1), 1.0 + 0.05 * math.sin(5 * t) * math.exp(-t), low_len=0.16)
         for c in P["people"]:
             c["act"], c["face"] = ("cheer" if int(c["seed"]) % 3 else "clutch"), dict(smile=0.9, awe=0.7, laugh=0.4)
-            c["when"] = 0.35 + (c["seed"] * 0.37) % 0.7
+            c["when"] = 0.10 + (c["seed"] * 0.37) % 0.55
             react(c, t)
         cam.location = p0 + V((0, 0.12 * t, 0))
     return frame
@@ -296,15 +296,20 @@ def shot_problem():
     m.set((0.55, 0.0, 0))
     crate((2.05, 0.25, 0), (0.7, 0.6, 0.55), wood("cratewood", (0.36, 0.20, 0.085)), 0.2)
     cam = camera((0.35, -7.2, 1.8), (-0.05, 0.4, 1.12), 50, 1.6, (0, -0.2, 1.4))
-    p0, W = cam.location.copy(), 2.0
+    p0, W = cam.location.copy(), 2.5
     go = Trek((-2.35, -0.55, 0), math.pi / 2, 1.72, W, him.size, -0.75)
 
     def frame(t):
         at, yaw, feet, toe, arms = go.at(t)
         K = lambda *k: tuple((W + a, b) for a, b in k)  # noqa: E731
-        play(him, t, at, yaw, 1.5, feet=feet, toe=toe, arms=arms, L=K((0.1, (0.24, -0.06, 0.77)), (0.7, (0.27, -0.33, 1.00)), (1.4, (0.27, -0.33, 1.00)), (1.9, (0.30, -0.34, 1.42))), R=K((1.0, IDLE["R"]), (1.6, (-0.10, -0.24, 1.22))), head=K((-1, (0.10, 0, 0)), (0.2, (0, 0, 0)), (0.7, (0.25, -0.22, 0)), (1.3, (0.25, -0.22, 0)), (1.85, (0.75, 0.42, 0.06))),
-             face=dict(smile=K((0.6, 0.35), (1.5, 0)), awe=K((1.4, 0), (1.9, 0.45)), plead=K((1.5, 0), (2.0, 0.5))), gaze=K((0.0, (0, 0)), (0.4, (0.4, -0.5)), (1.1, (0.4, -0.5)), (1.4, (0.5, 0.9))))
-        cam.location = p0 + V((0.03 * t, 0.10 * t, 0))
+        play(him, t, at, yaw, 1.5, feet=feet, toe=toe, arms=arms, L=K((0.1, (0.24, -0.06, 0.77)), (0.7, (0.27, -0.33, 1.00)), (2.3, (0.27, -0.33, 1.00)), (2.9, (0.30, -0.34, 1.42))), R=K((2.0, IDLE["R"]), (2.6, (-0.10, -0.24, 1.22))), head=K((-1, (0.10, 0, 0)), (0.2, (0, 0, 0)), (0.7, (0.25, -0.22, 0)), (2.2, (0.25, -0.22, 0)), (2.8, (0.75, 0.42, 0.06))),
+             face=dict(smile=K((0.6, 0.35), (1.5, 0)), awe=K((2.3, 0), (2.8, 0.45)), plead=K((2.4, 0), (2.9, 0.5))), gaze=K((0.0, (0, 0)), (0.4, (0.4, -0.5)), (2.0, (0.4, -0.5)), (2.3, (0.5, 0.9))))
+        if t < 3.5:
+            cam.location = p0 + V((0.03 * t, 0.10 * t, 0))
+        else:  # cut to a nearer view, then tilt up with his eyes to the loft
+            cam.location = (0.30, -5.7 + 0.06 * t, 1.75)
+            up = float(keys(t, (W + 2.3, 0), (W + 3.6, 1)))
+            cam.rotation_euler = (V((-0.05, 0.4, 0.82 + 0.45 * up)) - cam.location).to_track_quat("-Z", "Y").to_euler()
     return frame
 
 
@@ -358,7 +363,7 @@ def shot_hoist():
     return frame
 
 
-SNAP = 1.15
+SNAP = 0.95
 
 
 def shot_snap():
@@ -373,7 +378,7 @@ def shot_snap():
         z = 1.95 + 0.05 * min(t, SNAP) - (3.6 * max(0, u) ** 2)
         car.place(z)
         m.set((0.0, 0.10, z))
-        pops = [float(keys(t, (a, 0), (a + 0.20, 1))) for a in (0.15, 0.62, SNAP - 0.10)]
+        pops = [float(keys(t, (a, 0), (a + 0.20, 1))) for a in (0.12, 0.50, SNAP - 0.10)]
         line.set((0, 0, z + 1.86), (0, 0, 5.15), 4.42, pops, 0.32 * (1 - math.exp(-8 * max(0, u))), low_len=4.42 - (1.95 + 0.05 * min(t, SNAP)) - 1.86, low_path=lambda s: A([0.10 * math.sin(5 * s) * min(1, 6 * max(0, u)) * s, 0, 0]) + (0, 0, z + 1.86 + s * (1 - 0.25 * min(1, 3 * max(0, u)))))
         cam.location = p0 + V((0.006 * math.sin(60 * t) * (0 < u < 0.25), 0.10 * t, 0))
     return frame
@@ -386,7 +391,7 @@ def shot_fall():
     dust = Puffs((0, -0.75, 0.1), 18)
     cam = camera((0.55, -7.8, 1.9), (0.02, 0, 1.45), 46, 1.6, (0, 0, 1.2))
     p0 = cam.location.copy()
-    z0, g, fl = 2.35, 6.5, 0.18
+    z0, g, fl = 2.35, 4.6, 0.18
     hit = math.sqrt(2 * (z0 - fl) / g)
 
     def frame(t):
@@ -412,7 +417,7 @@ def shot_fall():
     return frame
 
 
-THICK = 2.75
+THICK = 3.35
 
 
 def shot_thick():
@@ -453,11 +458,11 @@ def shot_idea():
     car.place(0.20, 1.25, 1.0)
     cam = camera((0.14, -3.9, 1.80), (0.10, 0, 1.34), 58, 1.5, (0, -0.25, 1.7))
     p0 = cam.location.copy()
-    at, D = A([-0.18, 0, 0]), 2.5  # D: he lets go
+    at, D = A([-0.18, 0, 0]), 2.9  # D: he lets go
 
     def frame(t):
-        h = play(him, t, at, 0.0, 1.0, L=((0.0, (0.07, -0.37, 1.13)), (D, (0.07, -0.37, 1.13)), (D + 0.35, (0.17, -0.33, 1.00)), (3.4, (0.17, -0.33, 1.00)), (4.0, (0.36, -0.30, 1.24))), R=((0.0, (-0.11, -0.35, 1.05)), (D, (-0.11, -0.35, 1.05)), (D + 0.4, (-0.20, -0.20, 0.90))),
-                 head=((0.0, (0.05, -0.24, 0.05)), (0.9, (0.05, -0.24, 0.05)), (1.5, (0.0, 0.02, -0.05)), (2.9, (0.0, 0.03, -0.05)), (3.5, (0.55, -0.02, 0.0))), gaze=((0.0, (0.1, -0.9)), (0.75, (0.1, -0.9)), (1.05, (0.0, 0.25)), (2.8, (0, 0.1)), (3.1, (0.9, 0))),
+        h = play(him, t, at, 0.0, 1.0, L=((0.0, (0.07, -0.37, 1.13)), (D, (0.07, -0.37, 1.13)), (D + 0.35, (0.17, -0.33, 1.00)), (3.6, (0.17, -0.33, 1.00)), (4.2, (0.36, -0.30, 1.24))), R=((0.0, (-0.11, -0.35, 1.05)), (D, (-0.11, -0.35, 1.05)), (D + 0.4, (-0.20, -0.20, 0.90))),
+                 head=((0.0, (0.05, -0.24, 0.05)), (0.9, (0.05, -0.24, 0.05)), (1.5, (0.0, 0.02, -0.05)), (3.2, (0.0, 0.03, -0.05)), (3.75, (0.55, -0.02, 0.0))), gaze=((0.0, (0.1, -0.9)), (0.75, (0.1, -0.9)), (1.05, (0.0, 0.25)), (3.05, (0, 0.1)), (3.3, (0.9, 0))),
                  face=dict(plead=((0.0, 0.6), (0.9, 0.5), (1.3, 0)), awe=((0.8, 0), (1.25, 0.75), (2.2, 0.35)), smile=((1.7, 0), (2.4, 0.7), (3.4, 0.7), (4.0, 1.0))), grip={"L": (None, (0.75, -0.2, 0.62)), "R": (None, (0.75, -0.2, 0.62))} if t < D else None, wrist=0.0 if t < D else 0.075 * (1 - float(keys(t, (D, 0), (D + 0.35, 1)))))
         g = him.size * (h["L"] + h["R"]) / 2 + at
         f = max(0, t - D)
@@ -484,7 +489,7 @@ def shot_rails():
     him, R_, tool = inventor(), rails(6.2, 0.02), saw()
     cam = camera((0.10, -5.9, 1.9), (0.04, 0, 1.18), 48, 1.6, (0.4, -0.2, 1.7))
     p0 = cam.location.copy()
-    G, B = 1.25, 1.35  # rails up; teeth begin
+    G, B = 2.0, 2.5  # rails up; teeth begin
 
     def frame(t):
         up = float(keys(t, (0.05, 0.02), (G, 1)))
@@ -498,8 +503,8 @@ def shot_rails():
         at, yaw = A([0.06, -0.62, 0]), -1.15 + math.pi  # he faces the right-hand rail
         yaw = 1.45
         hand = A([0.02, -0.33, 1.02])
-        w = play(him, t, at, yaw, 1.0, L=tuple((a, b) for a, b in ((0, (0.12, -0.32, 1.12)),)), R=((0, (-0.05, -0.30, 1.05)),), head=((0.0, (0.1, 0.45, 0)), (G, (0.0, 0.35, 0)), (B + 0.2, (0, -0.06, 0.04)), (3.2, (0, -0.02, 0.04)), (3.9, (0.0, 0.45, 0))), gaze=((G, (0, 0.5)), (B, (0, -0.4)), (3.2, (0, -0.2)), (3.6, (0, 0.8))),
-                 face=dict(smile=((0, 0.5), (1.4, 0.2), (3.4, 0.7)), focus=((1.2, 0), (1.6, 0.7), (3.2, 0.6), (3.6, 0))), lean=(0.06, 0), twist=0.25 * st / 0.13 * 0.4, grip={"R": (A([-0.05, -0.30 - st, 1.05]), (0, 0, 1.0))})
+        w = play(him, t, at, yaw, 1.0, L=tuple((a, b) for a, b in ((0, (0.12, -0.32, 1.12)),)), R=((0, (-0.05, -0.30, 1.05)),), head=((0.0, (0.1, 0.45, 0)), (G, (0.0, 0.35, 0)), (B + 0.2, (0, -0.06, 0.04)), (4.0, (0, -0.02, 0.04)), (4.6, (0.0, 0.45, 0))), gaze=((G, (0, 0.5)), (B, (0, -0.4)), (4.0, (0, -0.2)), (4.3, (0, 0.8))),
+                 face=dict(smile=((0, 0.5), (2.3, 0.2), (4.3, 0.7)), focus=((2.1, 0), (2.5, 0.35), (4.1, 0.3), (4.5, 0))), lean=(0.06, 0), twist=0.25 * st / 0.13 * 0.4, grip={"R": (A([-0.05, -0.30 - st, 1.05]), (0, 0, 1.0))})
         g = A(at) + rz(yaw) @ (A([-0.05, -0.30 - st, 1.05]) * him.size)
         for o in tool:
             o.location, o.rotation_euler = g, (0, 0, yaw - math.pi / 2)
@@ -564,7 +569,7 @@ def shot_slide():
     return frame
 
 
-SLACK = 0.95
+SLACK, BITE = 2.2, 1.95  # the rope parts; how much later the catches bite
 
 
 def shot_bite():
@@ -578,18 +583,21 @@ def shot_bite():
 
     def frame(t):
         u = t - SLACK
-        fall = min(0.10, 3.4 * max(0, u) ** 2)
-        z = rest + 0.10 - fall + 0.012 * math.exp(-9 * max(0, u - 0.17)) * abs(math.sin(30 * max(0, u - 0.17))) * (u > 0.17)
-        q = float(keys(u, (0.0, 0), (0.15, 1))) + 0.12 * math.exp(-9 * max(0, u - 0.15)) * math.sin(46 * max(0, u - 0.15))
+        # shown in slow motion up to the bite, so the order can be followed: rope, spring, catches
+        fall = 0.07 * float(keys(u, (0, 0), (BITE - 0.05, 1))) + 0.05 * float(keys(u, (BITE - 0.12, 0), (BITE + 0.06, 1)))
+        v = max(0, u - BITE - 0.05)
+        z = rest + 0.12 - fall + 0.012 * math.exp(-9 * v) * abs(math.sin(30 * v))
+        q = 0.42 * float(keys(u, (0.45, 0), (1.35, 1))) + 0.58 * float(keys(u, (BITE - 0.10, 0), (BITE + 0.03, 1))) + 0.10 * math.exp(-9 * v) * math.sin(46 * v)
         car.place(z)
         car.spring(q)
         sl = float(keys(u, (-0.02, 0), (0.9, 1)))
-        pops = [float(keys(t, (a, 0), (a + 0.14, 1))) for a in (0.30, 0.62, SLACK - 0.10)]
+        pops = [float(keys(t, (a, 0), (a + 0.14, 1))) for a in (0.75, 1.45, SLACK - 0.10)]
         top = z + Car.TIE
-        line.set((0, 0, top - 0.03), (0, 0, 9.0), rest + 0.10 + Car.TIE + 0.36, pops, 1.2 * (1 - math.exp(-6 * max(0, u))), low_len=0.39, low_path=lambda s: A([0.95 * sl * s * s * 1.2, -0.15 * sl * s, top - 0.03 + s * (1 - 0.35 * sl * s / 0.39)]))
+        line.set((0, 0, top - 0.03), (0, 0, 9.0), rest + 0.12 + Car.TIE + 0.36, pops, 1.2 * (1 - math.exp(-6 * max(0, u))), low_len=0.39, low_path=lambda s: A([0.95 * sl * s * s * 1.2, -0.15 * sl * s, top - 0.03 + s * (1 - 0.35 * sl * s / 0.39)]))
         dust.set(-1)
-        k = 0.016 * math.exp(-6 * max(0, u - 0.15)) * (u > 0.15)
-        cam.location = p0 + V((k * math.sin(75 * u), 0.10 * t, k * math.cos(83 * u) - 2.92 + rest + 1.78 + 0.02))
+        k = 0.014 * math.exp(-6 * max(0, u - BITE)) * (u > BITE)
+        near = float(keys(u, (0.3, 0), (BITE, 1)))
+        cam.location = p0 + V((0.20 * near + k * math.sin(75 * u), 0.85 * near + 0.04 * t, k * math.cos(83 * u) - 2.92 + rest + 1.80))
     return frame
 
 
