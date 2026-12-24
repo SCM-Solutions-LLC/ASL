@@ -2,9 +2,9 @@
 
 Status: **draft, not approved, nothing uploaded.**
 
-- Script and sources: `script/new-year-ball.txt`. Fact-check: `factcheck/new-year-ball.json`, 44 of 44 confirmed on the v3 script (sha256 10b5398d…; every spoken line, the map tags, the CHARLES SCOTT name plate and the staged pictures). The on-screen times in the script's SOURCES block are from v2; the v3 times are in `kit_src/new-year-ball/edit/README.md`.
+- Script and sources: `script/new-year-ball.txt`. Fact-check: `factcheck/new-year-ball.json`, 45 of 45 confirmed on the v3 script and the v6 pictures (sha256 10b5398d…; every spoken line, the map tags, the CHARLES SCOTT name plate and the staged pictures). The on-screen times in the script's SOURCES block are from v2; the v3 times are in `kit_src/new-year-ball/edit/README.md`.
 - Scenes: Blender, `kit_src/new-year-ball/`. Maps, clocks, end card, sound and edit: `kit_src/new-year-ball/edit/`.
-- Video: `new-year-ball-v5.mp4`, 1:32, SHA-256 `a78b5a842b9deda2f30c672926d69a072f7cf763039ea898510603391e7f4de4`. v5 shows every person as a clay puppet in softened, model-like sets (Saawan chose this on 24 Dec after the realistic figures looked creepy), moving smoothly on every frame, with crowds dressed for Idaho, Mobile and Bermuda and a new take of the closing question (narration v8, same words). Since v2 (1:50): the hook holds back its answer, Charles Scott (carpenter's mate, one of the six survivors) is introduced and followed, a close deck shot shows the ship striking, both balls visibly fall, the storm is louder, there is a beat of quiet after "Only six survive.", and the follow card is about 1.5 s. Any change needs a new approval (F1).
+- Video: `new-year-ball-v6.mp4`, 1:32, SHA-256 `e0546cbe5ca4a547125ead6aa2892cd9408a8dd920c9104dd79a44df1bc197ab`. v6 keeps key content out of the bottom quarter for captions and adds crowd and impact sounds. It shows every person as a clay puppet in softened, model-like sets (Saawan chose this on 24 Dec after the realistic figures looked creepy), moving smoothly on every frame, with crowds dressed for Idaho, Mobile and Bermuda and a new take of the closing question (narration v8, same words). Since v2 (1:50): the hook holds back its answer, Charles Scott (carpenter's mate, one of the six survivors) is introduced and followed, a close deck shot shows the ship striking, both balls visibly fall, the storm is louder, there is a beat of quiet after "Only six survive.", and the follow card is about 1.5 s. Any change needs a new approval (F1).
 - **Check before posting (about Dec 29):** the Idaho potato drop. It moved to Caldwell this year and the sheriff had asked the city to call it off, but on 23 Dec the city published its plan for 31 Dec (6 p.m., scaled back, no fireworks): https://www.yahoo.com/news/articles/idaho-potato-drop-details-unveiled-194232266.html . If it is cancelled, swap the potato line.
 - The onion line describes Bermuda's yearly tradition; the organiser had not confirmed the 2026 drop when we checked.
 - Never say or imply that the Arniston wreck inspired the time ball. No source does.
@@ -53,8 +53,8 @@ Every New Year's Eve, a ball drops over Times Square. But the first ball drops w
 What do they drop where you live on New Year's Eve?
 
 ## Files
-- Video: `new-year-ball-v5.mp4` (project files; built by `kit_src/new-year-ball/edit/build.py`)
+- Video: `new-year-ball-v6.mp4` (project files; built by `kit_src/new-year-ball/edit/build.py`)
 - 9:16 cover: `new-year-ball-cover-1080x1920.png`
 - YouTube thumbnail: `new-year-ball-youtube-1280x720.jpg`
-- YouTube subtitles: `new-year-ball-v5.srt`
+- YouTube subtitles: `new-year-ball-v6.srt`
 - Upload settings: not made for kids; turn on TikTok's "AI-generated content" label (synthetic voice).
