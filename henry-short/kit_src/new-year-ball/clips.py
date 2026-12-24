@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from scenes import *  # noqa: E402,F403
 import kit  # noqa: E402
+import toy  # noqa: E402
 import acting  # noqa: E402
 import people  # noqa: E402
 import ship  # noqa: E402
@@ -1314,7 +1315,7 @@ def c05b_v2():
     pr = mesh("wedge", [(x * w / 2, y, z) for x in (-1, 1) for y, z in ((-q, 0), (q, 0), (q, 0.010 + h), (-q, 0.010))], [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], [wd], smooth=False)
     pr.parent = st
     st.rotation_euler.z = yaw
-    ANIM.append(lambda t: setattr(st, "location", (0, acts.BOX(t), z + 0.001)))
+    ANIM.append(lambda t: setattr(st, "location", (0, acts.BOX(acting.beat(t)), z + 0.001)))
     flicker(O["lamp"], O["flame"])
     area("key", (-1.5, -0.1, 2.0), (0.05, 0.1, 1.15), 0.5, 30, (1.0, 0.72, 0.44))
     area("rim", (1.4, 1.2, 2.2), (0, 0.0, 1.2), 0.6, 20, (1.0, 0.66, 0.38))
@@ -1391,7 +1392,7 @@ def c10_v3():
         o = acting.play(name, (x, y, beach_z(x, y) - 0.03), yaw)
         if act:  # he walks: keep to the slope of the sand
             def f(t):
-                px, py = act(t)["pos"]
+                px, py = act(acting.beat(t))["pos"]
                 o.location.z = beach_z(x + px * math.cos(yaw) - py * math.sin(yaw), y + px * math.sin(yaw) + py * math.cos(yaw)) - 0.03
             ANIM.append(f)
     put("s_sitter", -1.30, 17.95, 0.45)
@@ -1405,6 +1406,8 @@ def c10_v3():
     for i, o in enumerate([o for o in scene.objects if o.name.split(".")[0] == "swash"]):
         move(o, lambda t, i=i: (1.5 * math.sin(t * 0.75 + i * 1.5), 0.3 * t, 0.05 * math.sin(t * 0.75 + i * 1.5)))
     foam_moves((-0.25, 0.1))
+    if acting.TOY:  # the faces are simple shapes: let some light into them
+        area("faces", (-2.6, 13.2, 3.0), (0.2, 19.5, 0.9), 2.5, 150, (1.0, 0.80, 0.64))
     scene.camera.data.lens = 68
     dolly((-1.95, 13.0, 1.30), (0.58, 24, 1.66), (-1.84, 13.5, 1.26), (0.58, 24, 1.62), D)
     return D
@@ -1419,7 +1422,7 @@ def c12_v2():
     iron = plain("bollard", (0.035, 0.033, 0.03), 0.5, metal=0.6)
     cyl("bollard", (1.9, 0.9, 0.35), 0.17, 0.75, iron, r2=0.13)
     ball("bcap", (1.9, 0.9, 0.74), 0.19, iron, scale=(1, 1, 0.6))
-    fig = acting.play("w_watch", (0, 0, 0), -2.05)
+    fig = acting.play("w_watch", (0, 0, 0), -1.42 if acting.TOY else -2.05)
     gold = plain("watchgold", (0.80, 0.52, 0.18), 0.22, metal=1.0)
     w = link(O.new("watch", None))
     P = [cyl("case", (0, 0, 0), 0.026, 0.011, gold, verts=64), cyl("face", (0, 0, 0.0060), 0.0195, 0.0008, plain("enamel", (0.80, 0.78, 0.72), 0.25), verts=64), ring("bow", (0, 0.034, 0), 0.007, 0.0014, gold)]
@@ -1511,9 +1514,9 @@ def townsfolk(seed=5):
     """Turn every stand-in of the crowd into someone from this town, neighbours different, each at another moment."""
     import towns
     k = TOWN[0]
-    who = [n for n in towns.FOLK if n.startswith(k + "_") and not n.endswith("_self")]
+    who = [n for n in towns.FOLK if n.startswith(("i" if k == "n" else k) + "_") and not (k == "n" and n == "i_cow") and not n.endswith("_self")]
     R = random.Random(seed)
-    M = {n: [acting.clock(n, 0.55 * j + 0.3 * R.random(), R.uniform(0.92, 1.05)) for j in range(4)] for n in who}
+    M = {n: [acting.clock(n, 0.55 * j + 0.3 * R.random(), R.uniform(0.92, 1.05), j, k == "n") for j in range(4)] for n in who}
     for n in who:
         for me in M[n]:
             own_colours(me, n in ("b_navy", "b_grey", "b_film"))  # the men in Bermuda shorts
@@ -1526,6 +1529,8 @@ def townsfolk(seed=5):
         n = bag.pop()
         o.data = R.choice(M[n])
         o.rotation_euler.z += R.uniform(-0.45, 0.45)
+        if acting.TOY and R.random() < (0.5 if k == "b" else 0.32):  # turned to a neighbour or to us
+            o.rotation_euler.z += R.choice((-1, 1)) * R.uniform(1.5, 2.9)
         s = R.uniform(0.95, 1.05)
         o.scale = (s, s, s)
     print("TOWN", k, len(L), "people", len(who), "different", flush=True)
@@ -1542,11 +1547,11 @@ def town_row(spots, hug, z=0.0):
     if k == "b":
         x3, y3 = 1.2, -8.2
     area("faces", (x1 + 0.3, y1 - 1.3, 2.3), (x1, y1, 1.6), 0.6, 45 if acting.TOY else 14, (1.0, 0.84, 0.66))
-    acting.play(A[0], (x0, y0, z), PI - 0.45, 0.2)
+    acting.play(A[0], (x0, y0, z), (-1.15 if k == "b" else -1.75) if acting.TOY else PI - 0.45, 0.2)
     acting.play(k + "_self", (x1, y1, z), 0.30, 0.3)
     acting.play(A[1], (x2, y2, z), PI + 0.5, 0.9)
     for n in ("_lift", "_sit"):
-        acting.play(k + n, (x3, y3, z), PI - 0.2, 0.4)
+        acting.play(k + n, (x3, y3, z), 0.55 if acting.TOY and k == "b" else PI - 0.2, 0.4)
     acting.play(B[0], (hug[0] - 0.36, hug[1], z), PI - 1.05, 0.0)
     acting.play(B[1], (hug[0] + 0.36, hug[1] + 0.1, z), PI + 1.05, 0.5)
     if k == "b":  # the man in blazer, shorts and long socks stands clear, seen whole and half turned to us
@@ -1612,6 +1617,8 @@ def c20_v2():
     for o in list(scene.objects):  # room for the front row
         if o.name.startswith("P_") and o.location.y < cy + 7.2 and abs(o.location.x) < 2.2:
             o.hide_render = True
+    if TOWN[0] == "n":
+        return new_york(D, cy, G)
     acting.crowd(NOW, 4, 6, cam=(0.3, -31))
     acting.play("f_front", (0.47, cy + 4.0, G), PI - 0.05, 1.3)
     for n in ("f_lift", "f_kid"):
@@ -1622,6 +1629,32 @@ def c20_v2():
     acting.play("n_clap", (-1.15, cy + 6.0, G), PI, 0.3)
     area("frontL", (-3.2, cy + 0.6, G + 4.2), (-0.3, cy + 4.6, G + 1.6), 1.6, 180, (1.0, 0.74, 0.50))
     area("frontR", (3.0, cy + 1.2, G + 4.0), (0.5, cy + 4.6, G + 1.6), 1.6, 110, (0.62, 0.74, 1.0))
+    scene.camera.data.lens = 56
+    dolly((0.5, cy, G + 1.0), (0, 0, -7.4), (0.15, cy + 0.6, G + 1.1), (0, 0, -8.0), D)
+    return D
+
+
+def new_york(D, cy, G):
+    """The crowd of clip 20 as puppets: winter clothes, all sorts of people, some of them turned to each other or to us."""
+    townsfolk(11)
+
+    def put(n, x, y, yaw, off, vary):
+        o = acting.play(n, (x, cy + y, G), yaw, off, 1.0, vary=vary, mix=True)
+        if n != "f_front":
+            own_colours(o.data, False)
+    put("f_front", 0.52, 4.0, PI - 0.05, 1.3, 1)
+    for n in ("i_lift", "i_sit"):  # one family: the same skin
+        o = acting.play(n, (-0.50, cy + 4.9, G), PI + 0.25, 0.0)
+    put("i_self", 0.02, 4.9, 0.25, 0.3, 3)
+    put("i_teal", 0.95, 5.5, -1.9, 0.6, 2)
+    put("i_plaid", 1.35, 5.9, 1.9, 0.2, 5)
+    put("i_film", -1.15, 5.8, PI - 0.5, 0.3, 4)
+    put("i_kid", 0.35, 5.9, PI - 0.3, 0.8, 7)
+    for o in scene.objects:
+        if o.name.startswith("P_") and any((o.location.xy - Vector(q)).length < 0.6 for q in ((0.52, cy + 4.0), (-0.5, cy + 4.9), (0.02, cy + 4.9), (0.95, cy + 5.5), (1.35, cy + 5.9), (-1.15, cy + 5.8), (0.35, cy + 5.9))):
+            o.hide_render = True
+    area("frontL", (-3.2, cy + 0.6, G + 4.2), (-0.3, cy + 5.0, G + 1.4), 1.6, 330, (1.0, 0.78, 0.58))
+    area("frontR", (3.0, cy + 1.2, G + 4.0), (0.5, cy + 5.0, G + 1.4), 1.6, 200, (0.66, 0.76, 1.0))
     scene.camera.data.lens = 56
     dolly((0.5, cy, G + 1.0), (0, 0, -7.4), (0.15, cy + 0.6, G + 1.1), (0, 0, -8.0), D)
     return D
@@ -2066,7 +2099,7 @@ def c04s():
         o.parent = e
 
     def work(t):
-        x, z = acts.stroke(t)
+        x, z = acts.stroke(acting.beat(t))
         pl.location = (x, -0.42, 0.8235 + z)
     ANIM.append(work)
     z = dz(-6.5)
@@ -2090,6 +2123,12 @@ def town(k, scene_):
 
 c19_v3, c19b_v2, c19c_v2 = town("i", c19_v2), town("m", c19b), town("b", c19c)
 
+# the same shots again with the clay puppets of toy.py in softer, model-like sets
+c04s_v3, c10w_v3, c04_v3, c05b_v4, c10_v5, c12_v4 = c04s, c10w, c04_v2, c05b_v2, c10_v3, c12_v2
+c13_v3, c15_v3, c18_v3, c20_v4 = c13_v2, c15_v2, c18_v2, town("n", c20_v3)
+c19_v4, c19b_v3, c19c_v3 = c19_v3, c19b_v2, c19c_v2
+
 
 if __name__ == "__main__":
+    acting.TOY = acting.TOY or args.scene in toy.SOFT
     render_clip(globals()[args.scene]())

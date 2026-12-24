@@ -15,6 +15,13 @@ def step(t):
     t = math.floor(t * FPS + 1e-4) / FPS
     return max(0.0, t + 0.75 * math.sin(math.tau * 1.5 * t) / (math.tau * 1.5))
 
+# scenes played by puppets, and how much softer than the lifelike version the picture is outside the plane of focus
+SOFT = {"c04s_v3": 5, "c10w_v3": 5, "c04_v3": 4, "c05b_v4": 3, "c10_v5": 1.0, "c12_v4": 2.2, "c13_v3": 3, "c15_v3": 3, "c18_v3": 0.8, "c19_v4": 1.6, "c19b_v3": 1.6, "c19c_v3": 1.6, "c20_v4": 1.4}
+SCOTT = ("x_scott", "x_plane", "s_huddle")
+TURN = {"o_master": (0.50, 0.0), "w_watch": (0.12, 0.0), "s_huddle": (-0.50, 0.12)}  # a head turned a little towards us: yaw, pitch
+CALM = {"d": dict(smile=0.7), "y": dict(awe=0.3, smile=0.7), "n": dict(laugh=0.6, smile=0.3), "f": dict(laugh=0.6, smile=0.3), "h": dict(smile=0.4)}  # acts made before faces were
+
+
 GONE = ("Human.low-poly", "Human.eyebrow", "Human.teeth", "Human.tongue", "Human.eyelashes", "strand")
 HAIR = ("Human.short", "Human.bob", "Human.afro", "Human.braid", "Human.long", "Human.ponytail")
 RX, RF, RU = 0.108, 0.112, 0.132
@@ -63,6 +70,7 @@ class Head:
     """Clay head in its own frame: x to the figure's left, f forward, u up; origin between the eyes and the back of the skull."""
 
     def __init__(self, hair, hat, old, female, seed):
+        style = hair
         self.P, self.F, self.M, n = [], [], [], 0
         R = Random(seed)
 
@@ -76,6 +84,8 @@ class Head:
         o, of = orb(40, 28)
         k = o * (RX, RF, RU)
         k[:, 0] *= 1 + 0.10 * np.clip(-k[:, 2] / RU, -0.6, 1)
+        if hat:  # the crown is inside the hat
+            k *= (1 - 0.24 * np.clip(o[:, 2] * 2.2 - 0.35, 0, 1))[:, None]
         fix = [put(k, of, 0)]
         s, sf = orb(16, 10)
         fix.append(put(s * (0.0150, 0.018, 0.0155) + (0, surf(0, -0.020, 0.005), -0.020), sf, 0))  # nose
@@ -90,15 +100,39 @@ class Head:
         h, hf = orb(72, 30)
         a, up = np.arctan2(h[:, 0], h[:, 1]), h[:, 2]
         front = np.clip(np.cos(a), 0, 1)
+        lump = np.sin(h[:, 0] * 16 + seed) * np.sin(h[:, 1] * 16) * np.sin(h[:, 2] * 16 + 1)
         low = {"b": -0.80, "l": -1.0, "a": -0.55}.get(hair[0], -0.70)
         rim = 0.42 * front ** 1.5 + (low if female or hair[0] in "bla" else -0.26) * (1 - front ** 0.6) + 0.10 * np.sin(a * 5 + seed) * front
         t = np.clip((up - rim) / 0.16, 0, 1)
-        thick = (0.030 if hair[0] == "a" else 0.016) * np.sqrt(t) * (0.55 if hat else 1) - 0.010 * (1 - t)
-        groove = 0.0035 * np.sin(a * 17 + 2.0 * np.sin(up * 5 + seed)) * t
+        if style in ("crop", "ring"):
+            rim = (0.50 if style == "crop" else 0.1) * front ** 1.2 - 0.30 * (1 - front ** 0.6)
+            t = np.clip((up - rim) / 0.12, 0, 1)
+        if style == "ring":  # bald on top
+            t = np.clip((up + 0.45) / 0.14, 0, 1) * np.clip((0.42 - up) / 0.14, 0, 1) * np.clip((0.45 - front) / 0.2, 0, 1)
+        deep = {"afro": 0.040, "curls": 0.026, "crop": 0.009, "ring": 0.018, "bun": 0.012}.get(style, 0.016)
+        thick = deep * np.sqrt(t) * (0.55 if hat else 1) - 0.010 * (1 - t)
+        side = 1 if seed % 2 else -1
+        if style == "part":
+            thick += 0.016 * t * np.clip(np.sin((side * h[:, 0] + 0.35) * 2.4), -0.5, 1) * np.clip(up, 0, 1)
+            groove = 0.0035 * np.sin(h[:, 1] * 17 + side * h[:, 0] * 5) * t
+        elif style == "quiff":
+            thick += 0.022 * t * np.clip(front * 1.3 - 0.2, 0, 1) * np.clip(up * 1.6 - 0.5, 0, 1)
+            groove = 0.0035 * np.sin(h[:, 0] * 19 + 2 * h[:, 1]) * t
+        elif style in ("curls", "afro"):
+            groove = 0.012 * lump * t
+        elif style == "crop":
+            groove = 0.002 * lump * t
+        else:
+            groove = 0.0035 * np.sin(a * 17 + 2.0 * np.sin(up * 5 + seed)) * t
+        if style == "bob":
+            thick += 0.016 * np.clip(-up, 0, 1) * t * (1 - front)
+        if hat:  # nothing may come through the crown
+            thick = np.where(up > 0.20, -0.045, thick)
         q = h * (RX, RF, RU) + h * (thick + groove)[:, None]
         q[:, 0] *= 1 + 0.10 * np.clip(-q[:, 2] / RU, -0.6, 1)
-        if not old == "bald":
-            fix.append(put(q, hf, 1))
+        fix.append(put(q, hf, 1))
+        if style == "bun" and not hat:
+            fix.append(put(s * (0.050, 0.044, 0.046) + (0, -0.078, 0.135), sf, 1))
         if hair.startswith(("braid", "pony")):
             for i in range(9):
                 fix.append(put(s * (0.022 - 0.0012 * i, 0.020, 0.021) + (0.006 * (-1) ** i, -RF - 0.012 + 0.004 * i, -0.02 - 0.030 * i), sf, 1))
@@ -115,6 +149,7 @@ class Head:
         for _ in (0, 1):
             put(self.brow[0], self.brow[1], 1)
         put(np.zeros((len(self.sheet), 3)), sh, 3)
+        put(np.zeros((len(self.sheet), 3)), sh, 5)  # the upper teeth of a laugh
         self.sheet = np.array(self.sheet)
         self.n = n
         self.skew = R.uniform(-1, 1)
@@ -134,7 +169,7 @@ class Head:
         for sx in (-1, 1):
             b = self.brow[0] * (0.024, 0.008, 0.0062)
             i = -sx * b[:, 0] / 0.024  # +1 at the inner end
-            b[:, 2] += 0.013 * i * (worry - cross + 0.35 * max(0.0, smile)) - 0.004 * i * i
+            b[:, 2] += 0.013 * i * (worry - 0.6 * cross + 0.35 * max(0.0, smile)) - 0.004 * i * i
             c = (sx * 0.042, 0.034 + 0.012 * high - 0.007 * cross)
             b[:, 0] += c[0]
             b[:, 2] += c[1]
@@ -148,6 +183,10 @@ class Head:
         bow = np.sqrt(np.clip(1 - a * a, 0.0, 1))
         u = -0.060 + 0.020 * smile * (1 - 0.65 * grin) * (a * a - 0.35) + (v - 0.8 * grin) * H * bow - 0.012 * opened * (1 - grin)
         out.append(np.stack([x, surf(x, u, 0.0016), u], 1))
+        show = grin > 0.35 and opened > 0.3
+        top = -0.060 + 0.020 * smile * (1 - 0.65 * grin) * (a * a - 0.35) + (1 - 0.8 * grin) * H * bow - 0.012 * opened * (1 - grin)
+        u = top - 0.0015 - (0.5 - 0.5 * v) * 0.30 * (1.8 * H * bow)
+        out.append(np.stack([x * 0.90, surf(x * 0.90, u, 0.0030), u], 1) if show else np.zeros((len(a), 3)))
         return np.vstack(out) * SIZE
 
 
@@ -203,7 +242,32 @@ def tint(spec):
     return tuple(math.exp(q) for q in v)
 
 
-def make(name, o, S, tracks, rate, loop=False):
+def look(name, spec, vary, mix):
+    """Hair and skin of one puppet: from the cast list, and changed for the 2nd, 3rd ... double of the same person."""
+    hair, sex, hc, col = spec.get("hair") or "short02", spec.get("sex", "m"), spec.get("hairc", (0.10, 0.055, 0.025)), tint(spec)
+    r = Random(f"{name}{vary}")
+    if name in SCOTT:
+        return hair, 3, hc, col
+    if mix and vary is not None:
+        race = r.choice(("african", "caucasian", "asian", "mix", "mix2"))
+        col = tint(dict(race={"mix": {"african": 0.5, "caucasian": 0.5}, "mix2": {"african": 0.12, "caucasian": 0.5, "asian": 0.38}}.get(race, {race: 1.0})))
+        hc = r.choice(((0.03, 0.02, 0.015), (0.05, 0.028, 0.015)) + (((0.32, 0.17, 0.06), (0.16, 0.05, 0.02), (0.20, 0.19, 0.18)) if race == "caucasian" else ()))
+    dark = col[0] < 0.36
+    if sex == "f":
+        pool = ("afro", "braid", "bun", "curls", "long") if dark else ("bob", "long", "pony", "bun", "curls", "braid")
+        first = {"bob02": "bun", "bob01": "bob", "afro01": "afro"}.get(hair, hair)
+    else:
+        pool = ("crop", "curls", "afro", "crop") if dark else ("part", "quiff", "crop", "curls", "short")
+        first = {"short01": "crop" if dark else "part", "short04": "curls" if dark else "quiff", "afro01": "afro"}.get(hair) or r.choice(pool)
+        if spec.get("age") == "old":
+            pool, first = pool + ("ring",), r.choice(("ring", "part"))
+    if vary:
+        first = r.choice(pool)
+        col = tuple(min(0.75, c * r.uniform(0.82, 1.2)) for c in col)
+    return first, r.randrange(1000), hc, col
+
+
+def make(name, o, S, tracks, rate, loop=False, vary=None, mix=False):
     """Mesh, and a function (positions of the acted mesh, time) -> positions of the puppet."""
     import acts
     tracks = {k: tracks[k] for k in "LR"}
@@ -277,7 +341,8 @@ def make(name, o, S, tracks, rate, loop=False):
         a = (X - w) @ d
         inhand |= (a > 0.0) & (np.linalg.norm(X - w, axis=1) < 0.24) & (np.linalg.norm(X - w - a[:, None] * d, axis=1) < 0.12)
     inhead = (q[:, 2] > -0.105) & (np.linalg.norm(q, axis=1) < 0.21)
-    H = Head(spec.get("hair") or "short02", len(hat) > 0, spec.get("age"), spec.get("sex") == "f", sum(map(ord, name)))
+    hair, hseed, hc, col = look(name, spec, vary, mix)
+    H = Head(hair, len(hat) > 0 and spec.get("hatk") not in ("party", "band", "bonnet", "straw"), spec.get("age"), spec.get("sex") == "f", hseed)
     m2 = me.copy()
     bm = bmesh.new()
     bm.from_mesh(m2)
@@ -305,12 +370,11 @@ def make(name, o, S, tracks, rate, loop=False):
         for f in MF:
             if len(set(f)) == len(f):
                 g = bm.faces.new([new[H.n + j * len(MV) + i] for i in f])
-                g.material_index, g.smooth = k + 5, True
+                g.material_index, g.smooth = k + 6, True
     for f in bm.faces:
         f.smooth = True
     bm.to_mesh(m2)
     bm.free()
-    col = tint(spec)
     for i, n in base.items():
         if n.startswith("Human.body"):
             m2.materials[i] = clay("clayskin", col)
@@ -319,8 +383,7 @@ def make(name, o, S, tracks, rate, loop=False):
         elif not n.startswith((*GONE, *HAIR, "bead", "phone", "screen", "glove", "brass", "gold")):
             m2.materials[i] = clay(n.split(".")[0], tuple(spec["coat"]) if n.startswith("shirt") else tuple(spec["legs"]) if n.startswith("slops") else flat(me.materials[i]), 0.75, 0.30)
     k_ = 0.45 if col[0] > 0.35 else 0.10
-    hc = spec.get("hairc", (0.10, 0.055, 0.025))
-    for m in (clay("clayskin", col), clay("clayhair", tuple(max(0.012, c) for c in hc), 0.7, 0.6), clay("bead", (0.004, 0.004, 0.005), 0.08, 0.0), clay("mouth", (0.20, 0.016, 0.018) if k_ > 0.3 else (0.26, 0.022, 0.025), 0.5, 0.0), clay("cheek", tuple(c * (1 - k_) + k_ * d for c, d in zip(col, (0.80, 0.10, 0.09))), 0.7, 0.2)):
+    for m in (clay("clayskin", col), clay("clayhair", tuple(max(0.012, c) for c in hc), 0.7, 0.6), clay("bead", (0.004, 0.004, 0.005), 0.08, 0.0), clay("mouth", (0.20, 0.016, 0.018) if k_ > 0.3 else (0.26, 0.022, 0.025), 0.5, 0.0), clay("cheek", tuple(c * (1 - k_) + k_ * d for c, d in zip(col, (0.80, 0.10, 0.09))), 0.7, 0.2), clay("clayteeth", (0.80, 0.76, 0.66), 0.5, 0.0)):
         m2.materials.append(m)
     gl = [flat(me.materials[i]) for i, n in base.items() if n.startswith("glove")]
     m2.materials.append(clay("clayglove", gl[0], 0.85) if gl else clay("clayskin", col))
@@ -338,7 +401,9 @@ def make(name, o, S, tracks, rate, loop=False):
     Ed = Ed[old[Ed[:, 0]] & old[Ed[:, 1]]]
     deg = np.maximum(1, np.bincount(Ed.ravel(), minlength=len(idx)))
     tri = np.array([(p.vertices[0], p.vertices[1], p.vertices[2]) for p in m2.polygons if old[p.vertices[0]]])
-    A0, seed = X[good], sum(map(ord, name)) % 97
+    A0, seed = X[good], (sum(map(ord, name)) + 31 * (vary or 0)) % 97
+    ty, tp = TURN.get(name, (0, 0))
+    calm = CALM.get(name[0] if name[1] == "_" else "", {})
     grow = 1.20 * size * BIG
 
     def pose(P, t):
@@ -352,12 +417,13 @@ def make(name, o, S, tracks, rate, loop=False):
         if name.endswith("_sit"):  # sits on a bigger head
             lift[2] = 0.15
         B = R @ fr.T  # columns: x, f, u in the world
+        B = B @ np.array([[math.cos(ty), -math.sin(ty), 0], [math.sin(ty), math.cos(ty), 0], [0, 0, 1]]) @ np.array([[1, 0, 0], [0, math.cos(tp), -math.sin(tp)], [0, math.sin(tp), math.cos(tp)]])
         a = act(t)
-        h = H.at(a.get("face", {}), acting.blink(t, seed), a.get("gaze", (0, 0))) * size * BIG
+        h = H.at(a.get("face") or calm, acting.blink(t + 1.5 + seed % 11 * 0.43, seed), a.get("gaze", (0, 0))) * size * BIG
         out = np.empty((len(idx), 3))
         if len(hat):
             P = P.copy()
-            P[hat] = c + (P[hat] - c) * grow + B[:, 2] * 0.034
+            P[hat] = c + (P[hat] - c) * grow + B[:, 2] * (0.060 if spec.get("hatk") == "cocked" else 0.044)
         out[old] = P[idx[old]]
         q = soften(out, Ed, deg, soft, 7)
         q = soften(q, Ed, deg, bare, 22)

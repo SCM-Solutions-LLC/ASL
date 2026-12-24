@@ -1140,11 +1140,16 @@ def flicker(lamp, flame=None, amp=0.10, seed=3):
     ANIM.append(f)
 
 
+def toy_scenes():
+    import toy
+    return toy.SOFT
+
+
 def render_clip(dur):
     """Still (default), one moment (--at), or every frame into a folder; finished frames are skipped, so a run can resume."""
-    if os.environ.get("MINI"):  # the set as a table-top model, see toy.py
+    if os.environ.get("MINI") or args.scene in toy_scenes():  # the set as a table-top model, see toy.py
         import toy
-        toy.miniature(scene, soft=float(os.environ["MINI"]))
+        toy.miniature(scene, soft=float(os.environ.get("MINI") or toy.SOFT[args.scene]))
     if not args.clip and os.environ.get("TIMES"):  # several moments of one scene: OUT gets the time before its suffix
         out = args.out
         for t in os.environ["TIMES"].split():
