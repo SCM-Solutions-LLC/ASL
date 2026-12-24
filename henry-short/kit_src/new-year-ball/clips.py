@@ -1686,8 +1686,12 @@ def coming_down(names, hook, z0, speed, turn=0.10):
     ANIM.append(f)
 
 
-def moonpie(c, R=1.85, bite=True):
+BITE = [True]
+
+
+def moonpie(c, R=1.85):
     """Two round biscuits with marshmallow between, all in chocolate, a rim of bulbs; its face toward -y. No lettering."""
+    bite = BITE[0]
     choc = plain("choc", (0.085, 0.030, 0.012), 0.34, emit=0.0)
     nt, b = nodes_of(choc)
     b.inputs["Coat Weight"].default_value = 0.35
@@ -2132,7 +2136,36 @@ def c18_v3():
     D = c18_v2()
     scene.camera.data.dof.focus_distance = 150  # the lit ball on the far tower stays sharp, the hats in front go soft
     return D
+
+
 c19_v4, c19b_v3, c19c_v3 = c19_v3, c19b_v2, c19c_v2
+
+
+# after the fact-check of the clay pictures: a black time ball, the potato lit from inside, a whole MoonPie
+def black_ball(shot):
+    def f():
+        D = shot()
+        black = plain("ballblack", (0.030, 0.026, 0.024), 0.7)
+        for o in scene.objects:
+            if o.name.startswith("timeball"):
+                o.data.materials[0] = black
+        return D
+    return f
+
+
+def c19_v5():
+    D = c19_v3()
+    b = nodes_of(bpy.data.materials["russet"])[1]
+    b.inputs["Emission Strength"].default_value = 2.4
+    return D
+
+
+def c19b_v4():
+    BITE[0] = False
+    return c19b_v2()
+
+
+c13_v4, c15_v4 = black_ball(c13_v2), black_ball(c15_v2)
 
 
 if __name__ == "__main__":
