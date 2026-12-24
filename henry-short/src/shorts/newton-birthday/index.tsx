@@ -280,6 +280,7 @@ export const newtonBirthday: Short = {
   looks: [{ id: "Clay", Set: () => null, cast: () => [] }],
   ui: () => <Ui />,
   music: "history",
+  musicLevel: 0.25,
   sfx: [
     { at: F.down, name: "thud", volume: 0.14 },
     { at: F.isaac, name: "whoosh", volume: 0.2 },

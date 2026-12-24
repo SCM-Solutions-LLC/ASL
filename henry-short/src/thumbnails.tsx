@@ -518,8 +518,8 @@ const NewtonTag: React.FC<{ size: number }> = ({ size }) => (
 );
 const NewtonCover: React.FC = () => (
   <AbsoluteFill style={{ background: "#0c0908", overflow: "hidden" }}>
-    <Img src={staticFile("img/newton-birthday/thumb-move-tall.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "contrast(1.06) brightness(1.15) saturate(1.1)" }} />
-    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.1) 34%, rgba(0,0,0,0) 66%, rgba(0,0,0,0.5) 100%)" }} />
+    <Img src={staticFile("img/newton-birthday/thumb-move-tall.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "contrast(1.05) brightness(1.55) saturate(1.05)", transform: "scale(1.38)", transformOrigin: "0% 40%" }} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0) 34%, rgba(0,0,0,0) 66%, rgba(0,0,0,0.5) 100%)" }} />
     <div style={{ ...word(112), top: 270, whiteSpace: "nowrap" }}>HE WAS BORN</div>
     <div style={{ ...word(112), top: 388, whiteSpace: "nowrap" }}>ON CHRISTMAS</div>
     <div style={{ position: "absolute", left: 0, right: 0, top: 1370, textAlign: "center" }}><NewtonTag size={112} /></div>
@@ -527,10 +527,10 @@ const NewtonCover: React.FC = () => (
 );
 const NewtonYouTube: React.FC = () => (
   <AbsoluteFill style={{ background: "#0c0908", overflow: "hidden" }}>
-    <Img src={staticFile("img/newton-birthday/thumb-move-wide.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "contrast(1.06) brightness(1.15) saturate(1.1)" }} />
-    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.12) 42%, rgba(0,0,0,0) 70%, rgba(0,0,0,0.4) 100%)" }} />
-    <div style={{ position: "absolute", left: 0, right: 0, top: 34, textAlign: "center", fontFamily: CAPTION, fontWeight: 900, fontSize: 84, color: "#fff", textShadow: SHADOW, lineHeight: 1.04, whiteSpace: "nowrap" }}>BORN ON CHRISTMAS</div>
-    <div style={{ position: "absolute", right: 36, bottom: 36 }}><NewtonTag size={82} /></div>
+    <Img src={staticFile("img/newton-birthday/thumb-move-wide.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", filter: "contrast(1.05) brightness(1.5) saturate(1.05)" }} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.55) 72%, rgba(0,0,0,0.6) 100%)" }} />
+    <div style={{ position: "absolute", left: 0, right: 0, top: 434, textAlign: "center", fontFamily: CAPTION, fontWeight: 900, fontSize: 108, color: "#fff", textShadow: SHADOW, lineHeight: 1.04, whiteSpace: "nowrap" }}>BORN ON CHRISTMAS</div>
+    <div style={{ position: "absolute", left: 0, right: 0, textAlign: "center", bottom: 34 }}><NewtonTag size={82} /></div>
   </AbsoluteFill>
 );
 
