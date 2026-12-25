@@ -1073,6 +1073,7 @@ def shot_03():
     run = Trek((M[0], M[1], 0), YT, float(np.linalg.norm((T - M)[:2])), 0.55)
     RUN0 = 3.3
     cam = camera((2.75, -0.32, 1.24), (0.9, 0.22, 1.0), 30, 3.5, (1.30, 0.05, 1.2))
+    lamp("AREA", (2.45, -0.70, 1.75), 45, (1.0, 0.92, 0.80), 1.2, look=(1.30, 0.05, 1.45))  # a little more light on the nearest man's face
     p0 = cam.location.copy()
 
     def grip_pick(p, P, Y, u, parts):
@@ -1093,10 +1094,10 @@ def shot_03():
             wipe = float(keys(t, (2.25, 0), (2.55, 1), (2.85, 1), (3.05, 0)))
             play(w1, t, P1, Yw - 0.25 * kneel, 1.0, crouch=0.46 * kneel, lean=((2.05, (0.18, 0)), (2.5, (0.06, 0)), (3.8, (0.30, 0.08))),
                  L=((2.05, (0.10, -0.30, 1.0)), (2.6, (0.18, -0.18, 0.95)), (3.8, (0.20, -0.25, 0.75))),
-                 R=tuple(A([-0.20, -0.20, 1.0]) * (1 - wipe) + A([-0.02, -0.14, 1.66]) * wipe) if t < 3.1 else ((3.1, (-0.20, -0.22, 0.95)), (3.8, (-0.22, -0.25, 0.70))),
+                 R=tuple(A([-0.20, -0.20, 1.0]) * (1 - wipe) + A([-0.03, -0.20, 1.57]) * wipe) if t < 3.1 else ((3.1, (-0.20, -0.22, 0.95)), (3.8, (-0.22, -0.25, 0.70))),
                  head=((2.05, (0.0, -0.10, 0)), (2.5, (0.0, 0.18, 0.05)), (3.0, (0.1, -0.05, 0)), (3.8, (0.2, -0.30, 0.1))),
                  gaze=((2.0, (0, -0.3)), (2.5, (0, 0.2)), (3.2, (0.2, -0.5))), face=dict(spent=((2.0, 0.6), (3.0, 0.9)), strain=((2.0, 0.4), (2.6, 0.0)), shut=((3.4, 0.0), (4.0, 0.5))))
-            fall = float(keys(t, (2.75, 0), (3.05, 1)))  # the pick slips and falls flat beside him
+            fall = float(keys(t, (2.05, 0), (2.30, 1)))  # he lets the pick fall flat beside him before he wipes his brow: the handle never crosses his chest
             h0, d0 = pick_pose(swing(2.05, 0.0, 1.0 + 0.12 * 2.05))
             g = world_of_at(P1, Yw, w1.size, h0 - d0 * 0.12)
             hold_all(picks[0], g * (1 - fall) + (P1 + rz(Yw) @ A([0.30, -0.40, 0.02])) * fall, unit_(rz(Yw) @ (A([0, -0.8, -0.6]) * (1 - fall) + A([1.0, -0.3, 0.0]) * fall)))
