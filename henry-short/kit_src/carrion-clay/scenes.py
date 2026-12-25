@@ -680,12 +680,53 @@ def shot_10():
     return frame
 
 
+def shot_11():
+    """Friend 1 stops writing and looks up at Carrión: realisation. Push in on the friend's face, Carrión soft in the foreground."""
+    ward("night")
+    Y = -math.pi / 2
+    W = bed(CARRION_BED, Y, made=False)
+    drape(W)
+    table_lamp((WARD_X + 0.48, -1.06, 0))
+    lamp("AREA", (1.2, 0.9, 1.7), 35, (0.95, 0.75, 0.55), 1.5, (1.7, -0.7, 1.4))  # fill on the friend's face
+    him, f1 = carrion(night=True), friend(1)
+    yellowing(him)(1.0)
+    P1 = A([WARD_X + 0.17, -0.74, 0])
+    Y1 = toward(P1, W((0, 0.42, 0)))
+    cloth = box((0, 0, 0), (0.15, 0.08, 0.025), clay("wetcloth", (0.80, 0.80, 0.76), 0.9, 0.05), 0.01)
+    book = group(notebook((0, 0, 0)), "book")
+    f1_pen = pen()
+    face1 = world_of_at(P1, Y1, f1.size, (0, 0, 1.45))
+    p0 = V((1.64, 0.58, 1.42))  # just past his head, on the aisle side: it stays a soft shape at the frame's edge
+    cam = camera(tuple(p0), tuple(face1), 42, 2.0, tuple(face1))
+    LOOK = 0.75
+
+    def frame(t):
+        in_bed(him, t, W, Y, 1.0, head=((0, (0.30, 0.05, 0.08)), (2.0, (0.25, 0.00, 0.10))), face=dict(spent=0.8, shut=0.5), L=(0.10, -0.26, 0.92), R=(-0.10, -0.26, 0.92))
+        on_head = eyes(him) + A([0, 0, 0.058]) + rz(Y) @ A([0, -0.03, 0])
+        cloth.location, cloth.rotation_euler = V(tuple(on_head)), (0.25, 0, Y)
+        read = world_of_at(P1, Y1, f1.size, (0.0, -0.30, 1.05)) + A([0, 0, -0.04 * float(keys(t, (LOOK, 0), (LOOK + 0.5, 1)))])
+        book.location = V(tuple(read))
+        rot_to(book, Y1, -0.55 + 0.2 * float(keys(t, (LOOK, 0), (LOOK + 0.5, 1))))
+        moving = float(keys(t, (0, 1), (LOOK - 0.2, 1), (LOOK, 0)))  # the pen stops
+        wnib = read + rz(Y1) @ A([0.02 * math.sin(7 * t) * moving, 0.02, 0.02])
+        g = frame_of(f1, P1, Y1, wnib) + A([-0.02, 0.05, 0.07])
+        play(f1, t, P1, Y1, 2.0, lean=((0, (0.10, 0)), (LOOK, (0.10, 0)), (LOOK + 0.6, (-0.04, 0))),
+             L=tuple(frame_of(f1, P1, Y1, read) + A([0.11, 0, -0.01])), R=tuple(g), grip={"R": (g, (0.1, 0.5, 0.8))},
+             head=((0, (0.0, 0.40, 0)), (LOOK, (0.0, 0.40, 0)), (LOOK + 0.45, (0.10, 0.02, 0.0)), (2.4, (0.12, 0.0, 0.04))),
+             gaze=((0, (0, 0.8)), (LOOK - 0.1, (0, 0.8)), (LOOK + 0.15, (0.5, 0.1)), (2.0, (0.5, 0.1))),
+             face=dict(focus=((0, 0.7), (LOOK, 0.6), (LOOK + 0.3, 0.0)), awe=((LOOK, 0.0), (LOOK + 0.4, 0.7), (2.2, 0.5)), dread=((LOOK + 0.3, 0.0), (1.6, 0.6)), grief=((1.6, 0.0), (2.8, 0.35))))
+        d1 = unit_(rz(Y1) @ A([0.1, 0.5, 0.8]))
+        hold_all(f1_pen, wnib - d1 * 0.145, d1)
+        cam.location = p0 + (V(tuple(face1)) - p0) * 0.08 * t  # push in on his face
+    return frame
+
+
 def world_of_at(at, yaw, size, q):
     """world_of before the actor has been posed (from where he stands)."""
     return A([at[0], at[1], -0.012]) + rz(yaw) @ (A(q, float) * size)
 
 
-SHOTS = {"01a-plea": shot_01a, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07, "09-fever": shot_09, "10-notebook": shot_10}
+SHOTS = {"01a-plea": shot_01a, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07, "09-fever": shot_09, "10-notebook": shot_10, "11-caught": shot_11}
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 ap = argparse.ArgumentParser()
