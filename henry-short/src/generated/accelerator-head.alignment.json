@@ -1,1333 +1,1333 @@
 {
  "script": "script/accelerator-head.txt",
  "audio": "public/vo/accelerator-head.wav",
- "generated_by": "tools/tts.py qwen3 (Qwen3-TTS-12Hz-1.7B-Base, narrator clone, seeds 0) + tools/align-whisper.py",
- "sha256": "f1ad346adc49a4aa5158203da34d0f87d20b5cf3c7b573d63fe38d0c255c96c6",
+ "generated_by": "Qwen3-TTS-12Hz-1.7B-Base cloning public/vo/voice/huhnestly-narrator-male.wav, one line per take, seed 0 (line 20: seed 2) + tools/align-whisper.py",
+ "sha256": "e584fd8a971db240d4ddd11e98748b9c7a0142cfb9443d808d030b0f0d2d6f32",
  "words": [
   {
    "text": "In",
    "start": 0.0,
-   "end": 0.12
+   "end": 0.14
   },
   {
    "text": "1978,",
-   "start": 0.12,
-   "end": 0.84
+   "start": 0.14,
+   "end": 0.82
   },
   {
    "text": "a",
-   "start": 0.98,
-   "end": 1.34
+   "start": 1.44,
+   "end": 1.74
   },
   {
    "text": "physicist",
-   "start": 1.34,
-   "end": 1.68
+   "start": 1.74,
+   "end": 2.08
   },
   {
    "text": "leaned",
-   "start": 1.68,
-   "end": 2.16
+   "start": 2.08,
+   "end": 2.52
   },
   {
    "text": "into",
-   "start": 2.16,
-   "end": 2.5
+   "start": 2.52,
+   "end": 2.84
   },
   {
    "text": "a",
-   "start": 2.5,
-   "end": 2.62
+   "start": 2.84,
+   "end": 2.96
   },
   {
    "text": "particle",
-   "start": 2.62,
-   "end": 2.86
+   "start": 2.96,
+   "end": 3.14
   },
   {
    "text": "accelerator",
-   "start": 2.86,
-   "end": 3.44
+   "start": 3.14,
+   "end": 3.82
   },
   {
    "text": "to",
-   "start": 3.44,
-   "end": 3.78
+   "start": 3.82,
+   "end": 4.14
   },
   {
    "text": "fix",
-   "start": 3.78,
-   "end": 3.96
+   "start": 4.14,
+   "end": 4.36
   },
   {
    "text": "a",
-   "start": 3.96,
-   "end": 4.1
+   "start": 4.36,
+   "end": 4.48
   },
   {
    "text": "fault.",
-   "start": 4.1,
-   "end": 4.34
+   "start": 4.48,
+   "end": 4.7
   },
   {
    "text": "The",
-   "start": 5.06,
-   "end": 5.14
+   "start": 5.22,
+   "end": 5.26
   },
   {
    "text": "beam",
-   "start": 5.14,
-   "end": 5.3
+   "start": 5.26,
+   "end": 5.44
   },
   {
    "text": "was",
-   "start": 5.3,
-   "end": 5.48
+   "start": 5.44,
+   "end": 5.64
   },
   {
    "text": "still",
-   "start": 5.48,
-   "end": 5.72
+   "start": 5.64,
+   "end": 5.86
   },
   {
    "text": "on,",
-   "start": 5.72,
-   "end": 5.96
+   "start": 5.86,
+   "end": 6.1
   },
   {
    "text": "and",
-   "start": 6.26,
-   "end": 6.52
+   "start": 6.1,
+   "end": 6.32
   },
   {
    "text": "it",
-   "start": 6.52,
-   "end": 6.6
+   "start": 6.32,
+   "end": 6.42
   },
   {
    "text": "went",
-   "start": 6.6,
-   "end": 6.72
+   "start": 6.42,
+   "end": 6.54
   },
   {
    "text": "straight",
-   "start": 6.72,
-   "end": 6.98
+   "start": 6.54,
+   "end": 6.86
   },
   {
    "text": "through",
-   "start": 6.98,
-   "end": 7.28
+   "start": 6.86,
+   "end": 7.2
   },
   {
    "text": "his",
-   "start": 7.28,
-   "end": 7.46
+   "start": 7.2,
+   "end": 7.34
   },
   {
    "text": "head.",
-   "start": 7.46,
-   "end": 7.7
+   "start": 7.34,
+   "end": 7.54
   },
   {
    "text": "So",
-   "start": 8.56,
-   "end": 8.72
+   "start": 8.32,
+   "end": 8.46
   },
   {
    "text": "what",
-   "start": 8.72,
-   "end": 8.94
+   "start": 8.46,
+   "end": 8.6
   },
   {
    "text": "does",
-   "start": 8.94,
-   "end": 9.1
+   "start": 8.6,
+   "end": 8.68
   },
   {
    "text": "that",
-   "start": 9.1,
-   "end": 9.24
+   "start": 8.68,
+   "end": 8.84
   },
   {
    "text": "do",
-   "start": 9.24,
-   "end": 9.48
+   "start": 8.84,
+   "end": 9.08
   },
   {
    "text": "to",
-   "start": 9.48,
-   "end": 9.64
+   "start": 9.08,
+   "end": 9.22
   },
   {
    "text": "a",
-   "start": 9.64,
-   "end": 9.76
+   "start": 9.22,
+   "end": 9.34
   },
   {
    "text": "person?",
-   "start": 9.76,
-   "end": 10.08
+   "start": 9.34,
+   "end": 9.64
   },
   {
    "text": "Anatoli",
-   "start": 10.08,
-   "end": 11.275
+   "start": 9.64,
+   "end": 10.459
   },
   {
    "text": "Bugorski",
-   "start": 11.275,
-   "end": 12.62
+   "start": 10.459,
+   "end": 11.38
   },
   {
    "text": "works",
-   "start": 12.62,
-   "end": 12.88
+   "start": 11.38,
+   "end": 11.62
   },
   {
    "text": "on",
-   "start": 12.88,
-   "end": 13.14
+   "start": 11.62,
+   "end": 11.84
   },
   {
    "text": "a",
-   "start": 13.14,
-   "end": 13.22
+   "start": 11.84,
+   "end": 11.9
   },
   {
    "text": "machine",
-   "start": 13.22,
-   "end": 13.5
+   "start": 11.9,
+   "end": 12.2
   },
   {
    "text": "that",
-   "start": 13.5,
-   "end": 13.74
+   "start": 12.2,
+   "end": 12.42
   },
   {
    "text": "fires",
-   "start": 13.74,
-   "end": 14.08
+   "start": 12.42,
+   "end": 12.76
   },
   {
    "text": "protons,",
-   "start": 14.08,
-   "end": 14.68
+   "start": 12.76,
+   "end": 13.32
   },
   {
    "text": "tiny",
-   "start": 15.1,
-   "end": 15.34
+   "start": 13.76,
+   "end": 14.0
   },
   {
    "text": "pieces",
-   "start": 15.34,
-   "end": 15.76
+   "start": 14.0,
+   "end": 14.42
   },
   {
    "text": "of",
+   "start": 14.42,
+   "end": 14.62
+  },
+  {
+   "text": "atoms,",
+   "start": 14.62,
+   "end": 14.82
+  },
+  {
+   "text": "at",
+   "start": 15.42,
+   "end": 15.52
+  },
+  {
+   "text": "almost",
+   "start": 15.52,
+   "end": 15.76
+  },
+  {
+   "text": "the",
    "start": 15.76,
    "end": 15.96
   },
   {
-   "text": "atoms,",
-   "start": 15.96,
-   "end": 16.2
-  },
-  {
-   "text": "at",
-   "start": 16.74,
-   "end": 16.86
-  },
-  {
-   "text": "almost",
-   "start": 16.86,
-   "end": 17.16
-  },
-  {
-   "text": "the",
-   "start": 17.16,
-   "end": 17.42
-  },
-  {
    "text": "speed",
-   "start": 17.42,
-   "end": 17.66
+   "start": 15.96,
+   "end": 16.18
   },
   {
    "text": "of",
-   "start": 17.66,
-   "end": 17.82
+   "start": 16.18,
+   "end": 16.32
   },
   {
    "text": "light.",
-   "start": 17.82,
-   "end": 18.04
+   "start": 16.32,
+   "end": 16.56
   },
   {
    "text": "When",
-   "start": 18.72,
-   "end": 19.1
+   "start": 17.2,
+   "end": 17.52
   },
   {
    "text": "a",
-   "start": 19.1,
-   "end": 19.22
+   "start": 17.52,
+   "end": 17.62
   },
   {
    "text": "detector",
-   "start": 19.22,
-   "end": 19.48
+   "start": 17.62,
+   "end": 17.86
   },
   {
    "text": "fails,",
-   "start": 19.48,
-   "end": 20.02
+   "start": 17.86,
+   "end": 18.4
   },
   {
    "text": "he",
-   "start": 20.66,
-   "end": 20.8
+   "start": 18.96,
+   "end": 19.08
   },
   {
    "text": "asks",
-   "start": 20.8,
-   "end": 21.06
+   "start": 19.08,
+   "end": 19.34
   },
   {
    "text": "for",
-   "start": 21.06,
-   "end": 21.36
+   "start": 19.34,
+   "end": 19.68
   },
   {
    "text": "the",
-   "start": 21.36,
-   "end": 21.46
+   "start": 19.68,
+   "end": 19.78
   },
   {
    "text": "beam",
-   "start": 21.46,
-   "end": 21.64
+   "start": 19.78,
+   "end": 19.98
   },
   {
    "text": "to",
-   "start": 21.64,
-   "end": 21.86
+   "start": 19.98,
+   "end": 20.18
   },
   {
    "text": "be",
-   "start": 21.86,
-   "end": 21.98
+   "start": 20.18,
+   "end": 20.3
   },
   {
    "text": "switched",
-   "start": 21.98,
-   "end": 22.24
+   "start": 20.3,
+   "end": 20.58
   },
   {
    "text": "off",
-   "start": 22.24,
-   "end": 22.52
+   "start": 20.58,
+   "end": 20.86
   },
   {
    "text": "in",
-   "start": 22.52,
-   "end": 22.68
+   "start": 20.86,
+   "end": 21.04
   },
   {
    "text": "five",
-   "start": 22.68,
-   "end": 22.92
+   "start": 21.04,
+   "end": 21.32
   },
   {
    "text": "minutes.",
-   "start": 22.92,
-   "end": 23.26
+   "start": 21.32,
+   "end": 21.64
   },
   {
    "text": "But",
-   "start": 24.0,
-   "end": 24.26
+   "start": 22.46,
+   "end": 22.72
   },
   {
    "text": "he",
-   "start": 24.26,
-   "end": 24.36
+   "start": 22.72,
+   "end": 22.8
   },
   {
    "text": "gets",
-   "start": 24.36,
-   "end": 24.52
+   "start": 22.8,
+   "end": 22.94
   },
   {
    "text": "there",
-   "start": 24.52,
-   "end": 24.76
+   "start": 22.94,
+   "end": 23.18
   },
   {
    "text": "early.",
-   "start": 24.76,
-   "end": 25.08
+   "start": 23.18,
+   "end": 23.42
   },
   {
    "text": "The",
-   "start": 25.94,
-   "end": 26.06
+   "start": 24.46,
+   "end": 24.56
   },
   {
    "text": "warning",
-   "start": 26.06,
-   "end": 26.28
+   "start": 24.56,
+   "end": 24.82
   },
   {
    "text": "light",
-   "start": 26.28,
-   "end": 26.56
+   "start": 24.82,
+   "end": 25.08
   },
   {
    "text": "is",
-   "start": 26.56,
-   "end": 26.72
+   "start": 25.08,
+   "end": 25.34
   },
   {
    "text": "out.",
-   "start": 26.72,
-   "end": 26.94
+   "start": 25.34,
+   "end": 25.64
   },
   {
    "text": "The",
-   "start": 27.64,
-   "end": 27.76
+   "start": 26.08,
+   "end": 26.2
   },
   {
    "text": "door",
-   "start": 27.76,
-   "end": 27.92
+   "start": 26.2,
+   "end": 26.36
   },
   {
    "text": "is",
-   "start": 27.92,
-   "end": 28.1
+   "start": 26.36,
+   "end": 26.56
   },
   {
    "text": "unlocked.",
-   "start": 28.1,
-   "end": 28.34
+   "start": 26.56,
+   "end": 26.82
   },
   {
    "text": "He",
-   "start": 29.06,
-   "end": 29.58
+   "start": 26.82,
+   "end": 27.68
   },
   {
    "text": "leans",
-   "start": 29.58,
-   "end": 29.82
+   "start": 27.68,
+   "end": 27.9
   },
   {
    "text": "in,",
-   "start": 29.82,
-   "end": 30.14
+   "start": 27.9,
+   "end": 28.22
   },
   {
    "text": "and",
-   "start": 30.14,
-   "end": 30.68
+   "start": 28.22,
+   "end": 28.78
   },
   {
    "text": "sees",
-   "start": 30.68,
-   "end": 30.96
+   "start": 28.78,
+   "end": 29.0
   },
   {
    "text": "what",
-   "start": 30.96,
-   "end": 31.24
+   "start": 29.0,
+   "end": 29.26
   },
   {
    "text": "he'll",
-   "start": 31.24,
-   "end": 31.36
+   "start": 29.26,
+   "end": 29.4
   },
   {
    "text": "call",
-   "start": 31.36,
-   "end": 31.64
+   "start": 29.4,
+   "end": 29.68
   },
   {
    "text": "a",
-   "start": 31.64,
-   "end": 31.76
+   "start": 29.68,
+   "end": 29.8
   },
   {
    "text": "flash",
-   "start": 31.76,
-   "end": 31.96
+   "start": 29.8,
+   "end": 30.04
   },
   {
    "text": "brighter",
-   "start": 31.96,
-   "end": 32.46
+   "start": 30.04,
+   "end": 30.52
   },
   {
    "text": "than",
-   "start": 32.46,
-   "end": 32.76
+   "start": 30.52,
+   "end": 30.82
   },
   {
    "text": "a",
-   "start": 32.76,
-   "end": 32.86
+   "start": 30.82,
+   "end": 30.88
   },
   {
    "text": "thousand",
-   "start": 32.86,
-   "end": 33.16
+   "start": 30.88,
+   "end": 31.24
   },
   {
    "text": "suns.",
-   "start": 33.16,
-   "end": 33.82
+   "start": 31.24,
+   "end": 31.88
   },
   {
    "text": "He",
-   "start": 34.82,
-   "end": 35.2
+   "start": 32.56,
+   "end": 32.96
   },
   {
    "text": "feels",
-   "start": 35.2,
-   "end": 35.44
+   "start": 32.96,
+   "end": 33.22
   },
   {
    "text": "no",
-   "start": 35.44,
-   "end": 35.7
+   "start": 33.22,
+   "end": 33.46
   },
   {
    "text": "pain",
-   "start": 35.7,
-   "end": 36.0
+   "start": 33.46,
+   "end": 33.76
   },
   {
    "text": "at",
-   "start": 36.0,
-   "end": 36.18
+   "start": 33.76,
+   "end": 33.94
   },
   {
    "text": "all.",
-   "start": 36.18,
-   "end": 36.38
+   "start": 33.94,
+   "end": 34.12
   },
   {
    "text": "On",
-   "start": 37.14,
-   "end": 37.32
+   "start": 34.98,
+   "end": 35.2
   },
   {
    "text": "autopilot,",
-   "start": 37.32,
-   "end": 37.96
+   "start": 35.2,
+   "end": 35.74
   },
   {
    "text": "he",
-   "start": 38.3,
-   "end": 38.48
+   "start": 36.2,
+   "end": 36.44
   },
   {
    "text": "finishes",
-   "start": 38.48,
-   "end": 38.78
+   "start": 36.44,
+   "end": 36.68
   },
   {
    "text": "the",
-   "start": 38.78,
-   "end": 39.1
+   "start": 36.68,
+   "end": 36.92
   },
   {
    "text": "repair,",
-   "start": 39.1,
-   "end": 39.3
+   "start": 36.92,
+   "end": 37.16
   },
   {
    "text": "and",
-   "start": 39.3,
-   "end": 40.08
+   "start": 37.16,
+   "end": 37.72
   },
   {
    "text": "leaves",
-   "start": 40.08,
-   "end": 40.28
+   "start": 37.72,
+   "end": 37.92
   },
   {
    "text": "a",
-   "start": 40.28,
-   "end": 40.46
+   "start": 37.92,
+   "end": 38.08
   },
   {
    "text": "note",
-   "start": 40.46,
-   "end": 40.68
+   "start": 38.08,
+   "end": 38.26
   },
   {
    "text": "in",
-   "start": 40.68,
-   "end": 40.84
+   "start": 38.26,
+   "end": 38.42
   },
   {
    "text": "the",
-   "start": 40.84,
-   "end": 40.94
+   "start": 38.42,
+   "end": 38.52
   },
   {
    "text": "logbook.",
-   "start": 40.94,
-   "end": 41.4
+   "start": 38.52,
+   "end": 38.9
   },
   {
    "text": "But",
-   "start": 42.22,
-   "end": 42.36
+   "start": 39.7,
+   "end": 40.02
   },
   {
    "text": "that",
-   "start": 42.36,
-   "end": 42.54
+   "start": 40.02,
+   "end": 40.2
   },
   {
    "text": "night,",
-   "start": 42.54,
-   "end": 42.8
+   "start": 40.2,
+   "end": 40.46
   },
   {
    "text": "half",
-   "start": 43.32,
-   "end": 43.44
+   "start": 40.96,
+   "end": 41.18
   },
   {
    "text": "his",
-   "start": 43.44,
-   "end": 43.66
+   "start": 41.18,
+   "end": 41.38
   },
   {
    "text": "face",
-   "start": 43.66,
-   "end": 43.94
+   "start": 41.38,
+   "end": 41.64
   },
   {
    "text": "swells",
-   "start": 43.94,
-   "end": 44.22
+   "start": 41.64,
+   "end": 42.0
   },
   {
    "text": "up.",
-   "start": 44.22,
-   "end": 44.48
+   "start": 42.0,
+   "end": 42.26
   },
   {
    "text": "Doctors",
-   "start": 45.28,
-   "end": 45.8
+   "start": 42.9,
+   "end": 43.34
   },
   {
    "text": "find",
-   "start": 45.8,
-   "end": 46.14
+   "start": 43.34,
+   "end": 43.58
   },
   {
    "text": "one",
-   "start": 46.14,
-   "end": 46.44
+   "start": 43.58,
+   "end": 43.86
   },
   {
    "text": "wound",
-   "start": 46.44,
-   "end": 46.7
+   "start": 43.86,
+   "end": 44.12
   },
   {
    "text": "at",
-   "start": 46.7,
-   "end": 46.9
+   "start": 44.12,
+   "end": 44.34
   },
   {
    "text": "the",
-   "start": 46.9,
-   "end": 46.98
+   "start": 44.34,
+   "end": 44.42
   },
   {
    "text": "back",
-   "start": 46.98,
-   "end": 47.14
+   "start": 44.42,
+   "end": 44.62
   },
   {
    "text": "of",
-   "start": 47.14,
-   "end": 47.28
+   "start": 44.62,
+   "end": 44.76
   },
   {
    "text": "his",
-   "start": 47.28,
-   "end": 47.4
+   "start": 44.76,
+   "end": 44.88
   },
   {
    "text": "head,",
-   "start": 47.4,
-   "end": 47.62
+   "start": 44.88,
+   "end": 45.1
   },
   {
    "text": "and",
-   "start": 47.62,
-   "end": 48.0
+   "start": 45.1,
+   "end": 45.5
   },
   {
    "text": "another",
-   "start": 48.0,
-   "end": 48.2
+   "start": 45.5,
+   "end": 45.74
   },
   {
    "text": "by",
-   "start": 48.2,
-   "end": 48.5
+   "start": 45.74,
+   "end": 46.04
   },
   {
    "text": "his",
-   "start": 48.5,
-   "end": 48.64
+   "start": 46.04,
+   "end": 46.2
   },
   {
    "text": "nose.",
-   "start": 48.64,
-   "end": 48.88
+   "start": 46.2,
+   "end": 46.44
   },
   {
    "text": "The",
-   "start": 49.72,
-   "end": 49.94
+   "start": 47.34,
+   "end": 47.56
   },
   {
    "text": "dose",
-   "start": 49.94,
-   "end": 50.14
+   "start": 47.56,
+   "end": 47.76
   },
   {
    "text": "along",
-   "start": 50.14,
-   "end": 50.4
+   "start": 47.76,
+   "end": 48.02
   },
   {
    "text": "that",
-   "start": 50.4,
-   "end": 50.7
+   "start": 48.02,
+   "end": 48.32
   },
   {
    "text": "line",
-   "start": 50.7,
-   "end": 50.98
+   "start": 48.32,
+   "end": 48.6
   },
   {
    "text": "was",
-   "start": 50.98,
-   "end": 51.16
+   "start": 48.6,
+   "end": 48.78
   },
   {
    "text": "hundreds",
-   "start": 51.16,
-   "end": 51.44
+   "start": 48.78,
+   "end": 49.06
   },
   {
    "text": "of",
-   "start": 51.44,
-   "end": 51.7
+   "start": 49.06,
+   "end": 49.34
   },
   {
    "text": "times",
-   "start": 51.7,
-   "end": 51.92
+   "start": 49.34,
+   "end": 49.56
   },
   {
    "text": "what",
-   "start": 51.92,
-   "end": 52.22
+   "start": 49.56,
+   "end": 49.86
   },
   {
    "text": "it",
-   "start": 52.22,
-   "end": 52.34
+   "start": 49.86,
+   "end": 49.98
   },
   {
    "text": "takes",
-   "start": 52.34,
-   "end": 52.54
+   "start": 49.98,
+   "end": 50.16
   },
   {
    "text": "to",
-   "start": 52.54,
-   "end": 52.76
+   "start": 50.16,
+   "end": 50.34
   },
   {
    "text": "kill",
-   "start": 52.76,
-   "end": 52.94
+   "start": 50.34,
+   "end": 50.52
   },
   {
    "text": "a",
-   "start": 52.94,
-   "end": 53.06
+   "start": 50.52,
+   "end": 50.62
   },
   {
    "text": "person.",
-   "start": 53.06,
-   "end": 53.36
+   "start": 50.62,
+   "end": 50.92
   },
   {
    "text": "His",
-   "start": 54.08,
-   "end": 54.6
+   "start": 51.7,
+   "end": 51.88
   },
   {
    "text": "doctors",
-   "start": 54.6,
-   "end": 54.88
+   "start": 51.88,
+   "end": 52.22
   },
   {
    "text": "expect",
-   "start": 54.88,
-   "end": 55.46
+   "start": 52.22,
+   "end": 52.6
   },
   {
    "text": "him",
-   "start": 55.46,
-   "end": 55.68
+   "start": 52.6,
+   "end": 52.84
   },
   {
    "text": "to",
-   "start": 55.68,
-   "end": 55.78
+   "start": 52.84,
+   "end": 52.98
   },
   {
    "text": "die,",
-   "start": 55.78,
-   "end": 56.04
+   "start": 52.98,
+   "end": 53.22
   },
   {
    "text": "and",
-   "start": 56.52,
-   "end": 56.74
+   "start": 53.78,
+   "end": 53.92
   },
   {
    "text": "so",
-   "start": 56.74,
-   "end": 56.94
+   "start": 53.92,
+   "end": 54.08
   },
   {
    "text": "does",
-   "start": 56.94,
-   "end": 57.1
+   "start": 54.08,
+   "end": 54.24
   },
   {
    "text": "he.",
-   "start": 57.1,
-   "end": 57.32
+   "start": 54.24,
+   "end": 54.46
   },
   {
    "text": "But",
-   "start": 58.16,
-   "end": 58.68
+   "start": 55.04,
+   "end": 55.52
   },
   {
    "text": "he",
-   "start": 58.68,
-   "end": 58.78
+   "start": 55.52,
+   "end": 55.64
   },
   {
    "text": "doesn't.",
-   "start": 58.78,
-   "end": 59.14
+   "start": 55.64,
+   "end": 56.06
   },
   {
    "text": "Why?",
-   "start": 59.9,
-   "end": 60.16
+   "start": 56.72,
+   "end": 57.08
   },
   {
    "text": "Radiation",
-   "start": 61.12,
-   "end": 61.64
+   "start": 57.94,
+   "end": 58.42
   },
   {
    "text": "sickness",
-   "start": 61.64,
-   "end": 62.12
+   "start": 58.42,
+   "end": 58.9
   },
   {
    "text": "usually",
-   "start": 62.12,
-   "end": 62.54
+   "start": 58.9,
+   "end": 59.36
   },
   {
    "text": "takes",
-   "start": 62.54,
-   "end": 62.98
+   "start": 59.36,
+   "end": 59.72
   },
   {
    "text": "a",
-   "start": 62.98,
-   "end": 63.12
+   "start": 59.72,
+   "end": 59.86
   },
   {
    "text": "big",
-   "start": 63.12,
-   "end": 63.34
+   "start": 59.86,
+   "end": 60.04
   },
   {
    "text": "dose",
-   "start": 63.34,
-   "end": 63.6
+   "start": 60.04,
+   "end": 60.32
   },
   {
    "text": "to",
-   "start": 63.6,
-   "end": 63.84
+   "start": 60.32,
+   "end": 60.56
   },
   {
    "text": "most",
-   "start": 63.84,
-   "end": 64.02
+   "start": 60.56,
+   "end": 60.74
   },
   {
    "text": "of",
-   "start": 64.02,
-   "end": 64.18
+   "start": 60.74,
+   "end": 60.92
   },
   {
    "text": "your",
-   "start": 64.18,
-   "end": 64.28
+   "start": 60.92,
+   "end": 61.0
   },
   {
    "text": "body.",
-   "start": 64.28,
-   "end": 64.56
+   "start": 61.0,
+   "end": 61.3
   },
   {
    "text": "That",
-   "start": 65.26,
-   "end": 65.42
+   "start": 62.04,
+   "end": 62.2
   },
   {
    "text": "destroys",
-   "start": 65.42,
-   "end": 65.72
+   "start": 62.2,
+   "end": 62.48
   },
   {
    "text": "your",
-   "start": 65.72,
-   "end": 66.08
+   "start": 62.48,
+   "end": 62.84
   },
   {
    "text": "bone",
-   "start": 66.08,
-   "end": 66.28
+   "start": 62.84,
+   "end": 63.04
   },
   {
    "text": "marrow,",
-   "start": 66.28,
-   "end": 66.54
+   "start": 63.04,
+   "end": 63.38
   },
   {
    "text": "and",
-   "start": 66.54,
-   "end": 66.92
+   "start": 63.84,
+   "end": 64.0
   },
   {
    "text": "without",
-   "start": 66.92,
-   "end": 67.06
+   "start": 64.0,
+   "end": 64.18
   },
   {
    "text": "it,",
-   "start": 67.06,
-   "end": 67.42
+   "start": 64.18,
+   "end": 64.44
   },
   {
    "text": "you",
-   "start": 67.64,
-   "end": 67.72
+   "start": 64.44,
+   "end": 64.58
   },
   {
    "text": "can't",
-   "start": 67.72,
-   "end": 67.98
+   "start": 64.58,
+   "end": 64.82
   },
   {
    "text": "fight",
-   "start": 67.98,
-   "end": 68.12
+   "start": 64.82,
+   "end": 64.96
   },
   {
    "text": "infection.",
-   "start": 68.12,
-   "end": 68.3
+   "start": 64.96,
+   "end": 65.14
   },
   {
    "text": "But",
-   "start": 69.58,
-   "end": 69.7
+   "start": 66.14,
+   "end": 66.48
   },
   {
    "text": "this",
-   "start": 69.7,
-   "end": 69.88
+   "start": 66.48,
+   "end": 66.6
   },
   {
    "text": "beam",
-   "start": 69.88,
-   "end": 70.08
+   "start": 66.6,
+   "end": 66.82
   },
   {
    "text": "was",
-   "start": 70.08,
-   "end": 70.32
+   "start": 66.82,
+   "end": 67.0
   },
   {
    "text": "tiny:",
-   "start": 70.32,
-   "end": 70.56
+   "start": 67.0,
+   "end": 67.26
   },
   {
    "text": "two",
-   "start": 71.18,
-   "end": 71.42
+   "start": 67.84,
+   "end": 68.0
   },
   {
    "text": "millimetres",
-   "start": 71.42,
-   "end": 71.92
+   "start": 68.0,
+   "end": 68.42
   },
   {
    "text": "by",
-   "start": 71.92,
-   "end": 72.18
+   "start": 68.42,
+   "end": 68.66
   },
   {
    "text": "three.",
-   "start": 72.18,
-   "end": 72.48
+   "start": 68.66,
+   "end": 68.92
   },
   {
    "text": "It",
-   "start": 73.7,
-   "end": 73.86
+   "start": 69.9,
+   "end": 70.02
   },
   {
    "text": "hit",
-   "start": 73.86,
-   "end": 74.0
+   "start": 70.02,
+   "end": 70.14
   },
   {
    "text": "one",
-   "start": 74.0,
-   "end": 74.32
+   "start": 70.14,
+   "end": 70.46
   },
   {
    "text": "narrow",
-   "start": 74.32,
-   "end": 74.5
+   "start": 70.46,
+   "end": 70.74
   },
   {
    "text": "line,",
-   "start": 74.5,
-   "end": 74.92
+   "start": 70.74,
+   "end": 71.28
   },
   {
    "text": "and",
-   "start": 74.92,
-   "end": 75.5
+   "start": 71.28,
+   "end": 72.02
   },
   {
    "text": "missed",
-   "start": 75.5,
-   "end": 75.66
+   "start": 72.02,
+   "end": 72.2
   },
   {
    "text": "the",
-   "start": 75.66,
-   "end": 75.86
+   "start": 72.2,
+   "end": 72.4
   },
   {
    "text": "rest",
-   "start": 75.86,
-   "end": 76.04
+   "start": 72.4,
+   "end": 72.6
   },
   {
    "text": "of",
-   "start": 76.04,
-   "end": 76.24
+   "start": 72.6,
+   "end": 72.78
   },
   {
    "text": "him.",
-   "start": 76.24,
-   "end": 76.38
+   "start": 72.78,
+   "end": 72.9
   },
   {
    "text": "That",
-   "start": 77.2,
-   "end": 77.52
+   "start": 73.56,
+   "end": 73.7
   },
   {
    "text": "line",
-   "start": 77.52,
-   "end": 77.84
+   "start": 73.7,
+   "end": 73.98
   },
   {
    "text": "still",
-   "start": 77.84,
-   "end": 78.12
+   "start": 73.98,
+   "end": 74.22
   },
   {
    "text": "cost",
-   "start": 78.12,
-   "end": 78.5
+   "start": 74.22,
+   "end": 74.58
   },
   {
    "text": "him",
-   "start": 78.5,
-   "end": 78.74
+   "start": 74.58,
+   "end": 74.78
   },
   {
    "text": "the",
-   "start": 78.74,
-   "end": 78.86
+   "start": 74.78,
+   "end": 74.88
   },
   {
    "text": "hearing",
-   "start": 78.86,
-   "end": 79.08
+   "start": 74.88,
+   "end": 75.14
   },
   {
    "text": "in",
-   "start": 79.08,
-   "end": 79.3
+   "start": 75.14,
+   "end": 75.36
   },
   {
    "text": "his",
-   "start": 79.3,
-   "end": 79.42
+   "start": 75.36,
+   "end": 75.46
   },
   {
    "text": "left",
-   "start": 79.42,
-   "end": 79.62
+   "start": 75.46,
+   "end": 75.66
   },
   {
    "text": "ear,",
-   "start": 79.62,
-   "end": 79.92
+   "start": 75.66,
+   "end": 75.9
   },
   {
    "text": "and",
-   "start": 79.92,
-   "end": 80.5
+   "start": 75.9,
+   "end": 76.6
   },
   {
    "text": "left",
-   "start": 80.5,
-   "end": 80.7
+   "start": 76.6,
+   "end": 76.78
   },
   {
    "text": "half",
-   "start": 80.7,
-   "end": 81.08
+   "start": 76.78,
+   "end": 77.08
   },
   {
    "text": "his",
-   "start": 81.08,
-   "end": 81.38
+   "start": 77.08,
+   "end": 77.26
   },
   {
    "text": "face",
-   "start": 81.38,
-   "end": 81.62
+   "start": 77.26,
+   "end": 77.46
   },
   {
    "text": "paralysed.",
-   "start": 81.62,
-   "end": 83.06
+   "start": 77.46,
+   "end": 78.9
   },
   {
    "text": "But",
-   "start": 83.06,
-   "end": 83.54
+   "start": 78.9,
+   "end": 79.16
   },
   {
    "text": "a",
-   "start": 83.54,
-   "end": 83.64
+   "start": 79.16,
+   "end": 79.28
   },
   {
    "text": "year",
-   "start": 83.64,
-   "end": 83.86
+   "start": 79.28,
+   "end": 79.48
   },
   {
    "text": "and",
-   "start": 83.86,
-   "end": 84.06
+   "start": 79.48,
+   "end": 79.64
   },
   {
    "text": "a",
-   "start": 84.06,
-   "end": 84.1
+   "start": 79.64,
+   "end": 79.7
   },
   {
    "text": "half",
-   "start": 84.1,
-   "end": 84.26
+   "start": 79.7,
+   "end": 79.88
   },
   {
    "text": "later,",
-   "start": 84.26,
-   "end": 84.56
+   "start": 79.88,
+   "end": 80.16
   },
   {
    "text": "he",
-   "start": 84.78,
-   "end": 84.86
+   "start": 80.64,
+   "end": 80.7
   },
   {
    "text": "went",
-   "start": 84.86,
-   "end": 85.0
+   "start": 80.7,
+   "end": 80.82
   },
   {
    "text": "back",
-   "start": 85.0,
-   "end": 85.24
+   "start": 80.82,
+   "end": 81.0
   },
   {
    "text": "to",
-   "start": 85.24,
-   "end": 85.44
+   "start": 81.0,
+   "end": 81.18
   },
   {
    "text": "work.",
-   "start": 85.44,
-   "end": 85.66
+   "start": 81.18,
+   "end": 81.38
   },
   {
    "text": "And",
-   "start": 86.5,
-   "end": 86.9
+   "start": 81.98,
+   "end": 82.46
   },
   {
    "text": "decades",
-   "start": 86.9,
-   "end": 87.22
+   "start": 82.46,
+   "end": 82.78
   },
   {
    "text": "on,",
-   "start": 87.22,
-   "end": 87.56
+   "start": 82.78,
+   "end": 83.14
   },
   {
    "text": "he",
-   "start": 87.88,
-   "end": 88.02
+   "start": 83.34,
+   "end": 83.4
   },
   {
    "text": "was",
-   "start": 88.02,
-   "end": 88.12
+   "start": 83.4,
+   "end": 83.5
   },
   {
    "text": "still",
-   "start": 88.12,
-   "end": 88.36
+   "start": 83.5,
+   "end": 83.74
   },
   {
    "text": "planning",
-   "start": 88.36,
-   "end": 88.72
+   "start": 83.74,
+   "end": 84.12
   },
   {
    "text": "experiments",
-   "start": 88.72,
-   "end": 89.1
+   "start": 84.12,
+   "end": 84.5
   },
   {
    "text": "on",
-   "start": 89.1,
-   "end": 89.56
+   "start": 84.5,
+   "end": 84.96
   },
   {
    "text": "the",
-   "start": 89.56,
-   "end": 89.66
+   "start": 84.96,
+   "end": 85.04
   },
   {
    "text": "very",
-   "start": 89.66,
-   "end": 89.9
+   "start": 85.04,
+   "end": 85.2
   },
   {
    "text": "same",
-   "start": 89.9,
-   "end": 90.2
+   "start": 85.2,
+   "end": 85.5
   },
   {
    "text": "machine.",
-   "start": 90.2,
-   "end": 90.54
+   "start": 85.5,
+   "end": 85.9
   },
   {
    "text": "If",
-   "start": 91.74,
-   "end": 92.22
+   "start": 86.9,
+   "end": 87.38
   },
   {
    "text": "that",
-   "start": 92.22,
-   "end": 92.38
+   "start": 87.38,
+   "end": 87.5
   },
   {
    "text": "happened",
-   "start": 92.38,
-   "end": 92.66
+   "start": 87.5,
+   "end": 87.78
   },
   {
    "text": "to",
-   "start": 92.66,
-   "end": 92.88
+   "start": 87.78,
+   "end": 88.02
   },
   {
    "text": "you,",
-   "start": 92.88,
-   "end": 93.2
+   "start": 88.02,
+   "end": 88.22
   },
   {
    "text": "could",
-   "start": 93.46,
-   "end": 93.68
+   "start": 88.36,
+   "end": 88.44
   },
   {
    "text": "you",
-   "start": 93.68,
-   "end": 93.8
+   "start": 88.44,
+   "end": 88.56
   },
   {
    "text": "walk",
-   "start": 93.8,
-   "end": 94.0
+   "start": 88.56,
+   "end": 88.76
   },
   {
    "text": "back",
-   "start": 94.0,
-   "end": 94.22
+   "start": 88.76,
+   "end": 88.96
   },
   {
    "text": "in?",
-   "start": 94.22,
-   "end": 94.44
+   "start": 88.96,
+   "end": 89.18
   }
  ]
 }
