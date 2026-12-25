@@ -569,12 +569,28 @@ def yellowing(p):
 
 
 def drape(W):
-    """The top of the blanket pulled up to his chin: a soft fold over his chest."""
-    v, f = egg((0, 0.30, 0.86), (0.34, 0.13, 0.30))
-    q = A(v)
-    q[:, 1] -= 0.10 * (q[:, 2] - 0.86)  # leans back with him
-    return mesh("drape", [W(x) for x in q], f, clay("blanket2", (0.30, 0.34, 0.40), 0.9, 0.10))
+    """The blanket pulled up over his chest: a soft sheet lying flat on the body from the lap to under his arms, its sides wrapping his flanks."""
+    VV, a, b = [], 15, 9
+    for i in range(a):
+        for j in range(b):
+            u, w = -1 + 2 * i / (a - 1), j / (b - 1)
+            side = max(0.0, abs(u) - 0.6) / 0.4
+            VV.append(W((0.32 * u, 0.22 + 0.08 * w + 0.10 * side, 0.64 + 0.36 * w - 0.06 * side + 0.008 * math.sin(7 * u + 4 * w))))
+    F = [(i * b + j, i * b + j + 1, (i + 1) * b + j + 1, (i + 1) * b + j) for i in range(a - 1) for j in range(b - 1)]
+    m = mesh("drape", VV, F, clay("blanket2", (0.30, 0.34, 0.40), 0.9, 0.10))
+    m.modifiers.new("s", "SOLIDIFY").thickness = 0.03
+    return m
 
+
+def brow_cloth():
+    """A folded wet cloth across the brow: a strip bent round the forehead, its middle at the origin, curving back along +y."""
+    R, VV, a = 0.10, [], 11
+    for i in range(a):
+        g = -1.0 + 2.0 * i / (a - 1)
+        VV += [(R * math.sin(g), R * (1 - math.cos(g)), z) for z in (-0.022, 0.022)]
+    m = mesh("wetcloth", VV, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(a - 1)], clay("wetcloth", (0.80, 0.80, 0.76), 0.9, 0.05))
+    m.modifiers.new("s", "SOLIDIFY").thickness = 0.012
+    return m
 
 def shot_09():
     """In bed, blanket to the chin, shivering. Friend 1 lays a cloth on his forehead. From 3.0 his face and hands slowly turn
@@ -589,7 +605,7 @@ def shot_09():
     tint = yellowing(him)
     P1 = A([WARD_X + 0.17, -0.74, 0])
     Y1 = toward(P1, W((0, 0.42, 0)))
-    cloth = box((0, 0, 0), (0.15, 0.08, 0.025), clay("wetcloth", (0.80, 0.80, 0.76), 0.9, 0.05), 0.01)
+    cloth = brow_cloth()
     cam = camera((0.55, 0.55, 1.80), (1.86, -0.18, 1.00), 30, 2.4, (1.85, -0.3, 1.1))
     p0 = cam.location.copy()
     start = world_of_at(P1, Y1, f1.size, (-0.20, -0.20, 0.95))
@@ -601,7 +617,7 @@ def shot_09():
         in_bed(him, t, W, Y, 1.0, lean=A([-0.16, 0]) + sh, head=A([0.15, 0.02, 0.0]) + 0.6 * A([0, sh[0], sh[1]]),
                face=dict(spent=0.6, dread=0.35), gaze=((0, (0.4, 0.0)), (1.0, (0.6, 0.3)), (2.0, (0.2, 0.0))),
                L=(0.10, -0.26, 0.92), R=(-0.10, -0.26, 0.92))  # hands under the blanket
-        on_head = eyes(him) + A([0, 0, 0.058]) + rz(Y) @ A([0, -0.03, 0])
+        on_head = eyes(him) + A([0, 0, 0.050]) + rz(Y) @ A([0, -0.006, 0])  # on the brow, not in front of it
         placed = t >= 1.25
         c = on_head if placed else keys(t, (0.3, start), (1.25, on_head))
         reach = frame_of(f1, P1, Y1, c + A([0, 0, 0.03]))
@@ -610,7 +626,7 @@ def shot_09():
              head=((0, (0.0, -0.30, 0)), (3.4, (0.0, -0.32, 0)), (4.2, (0.08, -0.12, 0.10))), gaze=(0, -0.6),
              face=dict(focus=((0, 0.7), (3.5, 0.6), (4.1, 0.0)), plead=0.25, awe=((3.5, 0.0), (4.1, 0.6)), fear=((3.6, 0.0), (4.3, 0.45))))
         cloth.location = V(tuple(c))
-        cloth.rotation_euler = (0.25 if placed else 0.0, 0, Y)
+        cloth.rotation_euler = (-0.30 if placed else 0.0, 0, Y)  # tilted back with his head
         cam.location = p0 + (V((1.80, -0.30, 1.00)) - p0) * 0.025 * t  # a slow push in
     return frame
 
@@ -649,7 +665,7 @@ def shot_10():
     yellowing(him)(1.0)
     P1 = A([WARD_X + 0.17, -0.74, 0])
     Y1 = toward(P1, W((0, 0.42, 0)))
-    cloth = box((0, 0, 0), (0.15, 0.08, 0.025), clay("wetcloth", (0.80, 0.80, 0.76), 0.9, 0.05), 0.01)
+    cloth = brow_cloth()
     book = group(notebook((0, 0, 0)), "book")
     his_pen, f1_pen = pen(), pen()
     cam = camera((0.55, 0.50, 1.75), (1.88, -0.24, 1.02), 28, 2.4, (1.85, -0.25, 1.05))
@@ -667,8 +683,8 @@ def shot_10():
                L=keys(t, (0, (0.15, -0.35, 1.12)), (1.8, (0.15, -0.35, 1.10)), (2.2, (0.10, -0.28, 0.94))),
                grip={"R": (nib + A([-0.02, 0.06, 0.08]) + tremble + jerk, (0.2, 0.6, 0.8))} if t < SLIP + 0.1 else None,
                R=(-0.10, -0.28, 0.94))
-        on_head = eyes(him) + A([0, 0, 0.058]) + rz(Y) @ A([0, -0.03, 0])
-        cloth.location, cloth.rotation_euler = V(tuple(on_head)), (0.25, 0, Y)
+        on_head = eyes(him) + A([0, 0, 0.050]) + rz(Y) @ A([0, -0.006, 0])  # on the brow, not in front of it
+        cloth.location, cloth.rotation_euler = V(tuple(on_head)), (-0.30, 0, Y)
         page = world_of(him, (0.0, -0.37, 1.12))  # where the notebook rests on the blanket at his chest
         slide = float(keys(t, (SLIP + 0.15, 0), (CATCH, 1)))
         f1_read = world_of_at(P1, Y1, f1.size, (0.0, -0.30, 1.05))
@@ -719,7 +735,7 @@ def shot_11():
     yellowing(him)(1.0)
     P1 = A([WARD_X + 0.17, -0.74, 0])
     Y1 = toward(P1, W((0, 0.42, 0)))
-    cloth = box((0, 0, 0), (0.15, 0.08, 0.025), clay("wetcloth", (0.80, 0.80, 0.76), 0.9, 0.05), 0.01)
+    cloth = brow_cloth()
     book = group(notebook((0, 0, 0)), "book")
     f1_pen = pen()
     face1 = world_of_at(P1, Y1, f1.size, (0, 0, 1.45))
@@ -729,8 +745,8 @@ def shot_11():
 
     def frame(t):
         in_bed(him, t, W, Y, 1.0, head=((0, (0.30, 0.05, 0.08)), (2.0, (0.25, 0.00, 0.10))), face=dict(spent=0.8, shut=0.5), L=(0.10, -0.26, 0.92), R=(-0.10, -0.26, 0.92))
-        on_head = eyes(him) + A([0, 0, 0.058]) + rz(Y) @ A([0, -0.03, 0])
-        cloth.location, cloth.rotation_euler = V(tuple(on_head)), (0.25, 0, Y)
+        on_head = eyes(him) + A([0, 0, 0.050]) + rz(Y) @ A([0, -0.006, 0])  # on the brow, not in front of it
+        cloth.location, cloth.rotation_euler = V(tuple(on_head)), (-0.30, 0, Y)
         read = world_of_at(P1, Y1, f1.size, (0.0, -0.30, 1.05)) + A([0, 0, -0.04 * float(keys(t, (LOOK, 0), (LOOK + 0.5, 1)))])
         book.location = V(tuple(read))
         rot_to(book, Y1, -0.55 + 0.2 * float(keys(t, (LOOK, 0), (LOOK + 0.5, 1))))
