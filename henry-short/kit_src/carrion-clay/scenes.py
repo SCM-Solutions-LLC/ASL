@@ -14,7 +14,7 @@ import numpy as np
 from mathutils import Vector as V
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from puppet import fuse, pen_hand  # noqa: E402
+from puppet import WRITE_K, fuse, pen_hand  # noqa: E402
 from kit import A, FPS, S, SIZE, Puppet, Trek, blink, box, camera, capsule, clay, egg, keys, lamp, merge, mesh, planted, rot, rz, setup, spring, stance, tube, wob, world  # noqa: E402
 
 IDLE = {"L": (0.25, -0.07, 0.75), "R": (-0.25, -0.07, 0.75)}
@@ -31,7 +31,7 @@ def k_(v):
     return v if isinstance(v, (list, tuple)) and v and isinstance(v[0], tuple) else ((0, v),)
 
 
-def play(p, t, at, yaw=0.0, sd=1.0, L=None, R=None, head=(0, 0, 0), face=None, gaze=(0, 0), lean=(0, 0), crouch=0.0, twist=0.0, grip=None, poles=None, feet=None, f=1.5, z=1.0, toe=None, arms=0.0, still=1.0, palm=None):
+def play(p, t, at, yaw=0.0, sd=1.0, L=None, R=None, head=(0, 0, 0), face=None, gaze=(0, 0), lean=(0, 0), crouch=0.0, twist=0.0, grip=None, poles=None, feet=None, f=1.5, z=1.0, toe=None, arms=0.0, still=1.0, palm=None, down=None, write=None):
     """One actor: arms are critically damped springs (z=1.0, no overshoot), head and eyes eased. No idle sway or wobble:
     a resting actor is still except for blinks and gaze; life comes from one clear, eased move at a time, then a hold.
     lean[0] > 0 bends forward. Hands are in the actor's own frame (x to his left, -y forward, z up, standing height)."""
@@ -45,9 +45,11 @@ def play(p, t, at, yaw=0.0, sd=1.0, L=None, R=None, head=(0, 0, 0), face=None, g
     for s, c in [(s, c) for s, (c, _) in g.items()]:  # the wrist sits behind the fist, towards the shoulder
         d = c - A([0.17 if s == "L" else -0.17, 0, 1.18])
         hands[s] = c - d / np.linalg.norm(d) * 0.075
+    for s, (nib, R_) in (write or {}).items():  # the wrist where the writing hand needs it
+        hands[s] = nib + R_ @ (pen_hand()[3] * WRITE_K)
     p.pose(b, yaw, keys(t, *k_(lean)), hands, poles or {}, ft,
            keys(t, *k_(head)), fc, blink(t, sd), keys(t, *k_(gaze)), g,
-           float(keys(t, *k_(twist))) - 0.08 * arms, swing=(0.0, 0.0), toe=toe, palm=palm)
+           float(keys(t, *k_(twist))) - 0.08 * arms, swing=(0.0, 0.0), toe=toe, palm=palm, down=down, write=write)
     p.now, p.yaw = b, yaw
     return hands
 
@@ -278,6 +280,7 @@ def seated(p, t, at, yaw, sd, **kw):
     """A doctor sitting behind the desk, hands on it unless keyed."""
     kw.setdefault("L", REST_L)
     kw.setdefault("R", REST_R)
+    kw.setdefault("down", {"L": (0, 0, 1), "R": (0, 0, 1)})  # palms on the desk
     return play(p, t, at, yaw, sd, crouch=SIT, **kw)
 
 
@@ -693,6 +696,12 @@ def rot_to(o, yaw, pitch):
     o.rotation_euler = (pitch, 0, yaw)
 
 
+def page_axes(pitch):
+    """The writer's page in his own frame: columns = along the line (his right), up the page, off the page. pitch < 0 raises the far edge, as in rot_to."""
+    c, s = math.cos(pitch), math.sin(-pitch)
+    return np.column_stack([(-1, 0, 0), (0, -c, s), (0, s, c)])
+
+
 def shot_10():
     """He tries to write in bed; the pen slips from his fingers. Friend 1 catches the notebook as it slides, nods, and writes."""
     ward("night")
@@ -716,13 +725,15 @@ def shot_10():
         # him: notebook on the blanket at his chest, pen in his right hand; the hand jerks, the pen drops
         jerk = A([0, 0.02, -0.05]) * float(keys(t, (SLIP - 0.05, 0), (SLIP + 0.1, 1)))
         tremble = A([0.0, 0.0, 0.0])  # no buzz: his weakness reads in the face and the slip
-        nib = A([-0.02, -0.37, 1.12]) + A([0.0, 0.565, 0.825]) * 0.022  # resting on the page (its normal, tipped up to him), not writing
+        page_ = page_axes(-0.6)
+        nib = A([0.0, -0.37, 1.12]) + page_ @ A([0.045, -0.01, 0.020])  # resting on the right-hand page, not writing
+        wrist = nib + jerk + page_ @ (pen_hand()[3] * WRITE_K)
         in_bed(him, t, W, Y, 1.0, head=((0, (0.0, -0.30, 0)), (SLIP, (0.0, -0.35, 0)), (CATCH, (0.35, 0.0, 0.05)), (3.0, (0.25, -0.05, 0.08))),
                face=dict(spent=0.7, focus=((0, 0.6), (SLIP, 0.5), (SLIP + 0.3, 0.0)), dread=((SLIP, 0.1), (SLIP + 0.3, 0.5)), plead=((CATCH, 0.0), (3.0, 0.5))),
                gaze=((0, (0.0, -0.8)), (SLIP + 0.2, (0.3, -0.6)), (CATCH + 0.2, (0.6, 0.0))),
                L=keys(t, (0, (0.15, -0.35, 1.12)), (1.8, (0.15, -0.35, 1.10)), (2.2, (0.10, -0.28, 0.94))),
-               grip={"R": (nib + unit_(A([0.2, 0.6, 0.8])) * 0.085 + tremble + jerk, (0.2, 0.6, 0.8))} if t < SLIP + 0.1 else None,  # held well up the pen: the nib shows on the page
-               R=(-0.10, -0.28, 0.94))
+               write={"R": (nib + tremble + jerk, page_)} if t < SLIP + 0.1 else None,
+               R=tuple(wrist + (A([-0.10, -0.28, 0.94]) - wrist) * float(keys(t, (SLIP + 0.1, 0), (SLIP + 0.55, 1)))))  # then the empty hand sinks to the blanket
         on_head = eyes(him) + A([0, 0, 0.050]) + rz(Y) @ A([0, -0.006, 0])  # on the brow, not in front of it
         cloth.location, cloth.rotation_euler = V(tuple(on_head)), (-0.30, 0, Y)
         page = world_of(him, (0.0, -0.37, 1.12))  # where the notebook rests on the blanket at his chest
@@ -739,25 +750,28 @@ def shot_10():
         # his pen: in his fingers, then falling onto the blanket
         if t < SLIP + 0.1:
             tip = world_of(him, nib + tremble + jerk)
-            d = unit_(rz(Y) @ A([-0.2, -0.6, -0.8]))  # end to nib: the holder rises from the page up through his fist
+            d = -rz(Y) @ page_ @ pen_hand()[2]  # end to nib
         else:
             u = float(keys(t, (SLIP + 0.1, 0), (SLIP + 0.5, 1)))
             j1 = A([0, 0.02, -0.05])  # where the jerk left it
             tip = world_of(him, (nib + j1) * (1 - u) + A([-0.06, -0.40, 0.86]) * u + A([0, 0, 0.04 * math.sin(math.pi * u)]))  # drops from his fingers to the blanket
-            d = unit_(rz(Y) @ (A([-0.2, -0.6, -0.8]) * (1 - u) + A([1.0, 0.6, 0.05]) * u))  # and tips over to lie flat
+            d = unit_(rz(Y) @ (-page_ @ pen_hand()[2] * (1 - u) + A([1.0, 0.6, 0.05]) * u))  # and tips over to lie flat
         hold_all(his_pen, tip - d * 0.145, d)
         # Friend 1: steps in to catch with both hands, straightens, nods, writes
         book_w = A(book.location[:])
         reach = frame_of(f1, P1, Y1, book_w)
         writing = t > 3.3
-        wnib = f1_read + rz(Y1) @ A([0.01, 0.02, 0.02])  # the pen held to the page, still
+        page1 = page_axes(-0.55)
+        wnib = f1_read + rz(Y1) @ page1 @ A([0.045, -0.01, 0.020])  # the pen held to the page, still
+        fnib = frame_of(f1, P1, Y1, wnib)
+        edge = reach + A([-0.10, 0, 0])
         play(f1, t, P1, Y1, 2.0, lean=((0, (0.08, 0)), (SLIP + 0.2, (0.08, 0)), (CATCH, (0.28, 0)), (2.8, (0.10, 0))),
              L=((SLIP + 0.2, (0.18, -0.10, 0.82)), (CATCH - 0.05, tuple(reach + A([0.10, 0, 0])))) if t < CATCH else tuple(frame_of(f1, P1, Y1, book_w) + A([0.11, 0, -0.01])),
-             R=tuple(frame_of(f1, P1, Y1, wnib) + A([-0.02, 0.05, 0.07])) if writing else ((SLIP + 0.2, (-0.18, -0.10, 0.82)), (CATCH - 0.05, tuple(reach + A([-0.10, 0, 0])))),
-             grip={"R": (frame_of(f1, P1, Y1, wnib) + A([-0.02, 0.05, 0.07]), (0.1, 0.5, 0.8))} if writing else None,
+             R=((SLIP + 0.2, (-0.18, -0.10, 0.82)), (CATCH - 0.05, tuple(edge))) if t < 2.9 else tuple(edge + (fnib + page1 @ (pen_hand()[3] * WRITE_K) - edge) * float(keys(t, (2.9, 0), (3.3, 1)))),
+             write={"R": (fnib, page1)} if writing else None,
              head=((0, (0.0, -0.20, 0)), (CATCH, (0.0, -0.40, 0)), (2.85, (0.0, -0.10, 0)), (3.0, (0.0, -0.30, 0)), (3.15, (0.0, -0.10, 0)), (3.3, (0.0, -0.40, 0))),
              gaze=((0, (0, -0.5)), (2.6, (-0.4, -0.1)), (3.3, (0, -0.8))), face=dict(focus=((0, 0.5), (CATCH, 0.8)), plead=0.3, grief=((2.6, 0.0), (3.0, 0.3))))
-        d1 = unit_(rz(Y1) @ A([0.1, 0.5, 0.8]))
+        d1 = -rz(Y1) @ page1 @ pen_hand()[2]
         hold_all(f1_pen, (wnib - d1 * 0.145) if writing else world_of_at(P1, Y1, f1.size, (-0.24, 0.05, 1.02)), d1 if writing else A([0, 0, -1.0]))
     return frame  # camera locked
 
@@ -789,16 +803,16 @@ def shot_11():
         cloth.location, cloth.rotation_euler = V(tuple(on_head)), (-0.30, 0, Y)
         read = world_of_at(P1, Y1, f1.size, (0.0, -0.30, 1.05)) + A([0, 0, -0.04 * float(keys(t, (LOOK, 0), (LOOK + 0.5, 1)))])
         book.location = V(tuple(read))
-        rot_to(book, Y1, -0.55 + 0.2 * float(keys(t, (LOOK, 0), (LOOK + 0.5, 1))))
-        moving = float(keys(t, (0, 1), (LOOK - 0.2, 1), (LOOK, 0)))  # the pen stops
-        wnib = read + rz(Y1) @ A([0.0, 0.02, 0.02])  # no writing: the pen rests still on the page from frame 0
-        g = frame_of(f1, P1, Y1, wnib) + A([-0.02, 0.05, 0.07])
+        tip_ = -0.55 + 0.2 * float(keys(t, (LOOK, 0), (LOOK + 0.5, 1)))
+        rot_to(book, Y1, tip_)
+        page1 = page_axes(tip_)
+        wnib = read + rz(Y1) @ page1 @ A([0.045, -0.01, 0.020])  # no writing: the pen rests still on the page from frame 0
         play(f1, t, P1, Y1, 2.0, lean=((0, (0.10, 0)), (LOOK, (0.10, 0)), (LOOK + 0.6, (-0.04, 0))),
-             L=tuple(frame_of(f1, P1, Y1, read) + A([0.11, 0, -0.01])), R=tuple(g), grip={"R": (g, (0.1, 0.5, 0.8))},
+             L=tuple(frame_of(f1, P1, Y1, read) + A([0.11, 0, -0.01])), write={"R": (frame_of(f1, P1, Y1, wnib), page1)},
              head=((0, (0.0, -0.40, 0)), (LOOK, (0.0, -0.40, 0)), (LOOK + 0.45, (0.10, -0.06, 0.0)), (2.4, (0.12, -0.08, 0.04))),
              gaze=((0, (0, -0.8)), (LOOK - 0.1, (0, -0.8)), (LOOK + 0.15, (0.5, -0.1)), (2.0, (0.5, -0.1))),
              face=dict(focus=((0, 0.7), (LOOK, 0.6), (LOOK + 0.3, 0.0)), awe=((LOOK, 0.0), (LOOK + 0.4, 0.7), (2.2, 0.5)), dread=((LOOK + 0.3, 0.0), (1.6, 0.6)), grief=((1.6, 0.0), (2.8, 0.35))))
-        d1 = unit_(rz(Y1) @ A([0.1, 0.5, 0.8]))
+        d1 = -rz(Y1) @ page1 @ pen_hand()[2]
         hold_all(f1_pen, wnib - d1 * 0.145, d1)
     return frame  # camera locked: his look up carries the shot
 
@@ -956,7 +970,7 @@ def shot_17():
 
     def frame(t):
         breath = 0.003 * math.sin(math.tau * t / 3.2)  # a breath: about 2 px at full size
-        play(him, t, H, Y, 1.0, crouch=SIT, feet=feet0, R=(-0.22, -0.34, 1.085), L=(0.22, -0.34, 1.085), lean=(0.14 + breath, 0),  # forearms on the table, hands loose: no open palm
+        play(him, t, H, Y, 1.0, crouch=SIT, feet=feet0, R=(-0.22, -0.34, 1.085), L=(0.22, -0.34, 1.085), down={"L": (0, 0, 1), "R": (0, 0, 1)}, lean=(0.14 + breath, 0),  # forearms and palms on the table
              head=((0, (0.0, 0.02, 0)), (1.5, (0.0, 0.02, 0)), (1.9, (0.0, -0.22, 0)), (2.3, (0.0, -0.22, 0)), (3.0, (0.0, 0.04, 0)), (6.5, (0.0, 0.05, 0.02))),
              gaze=((0, (0.0, 0.0)), (1.5, (0.0, 0.0)), (1.8, (0.0, -0.7)), (2.3, (0.0, -0.7)), (3.0, (0.0, 0.0))),  # at us, down at the lancet, back up into the lens
              face=dict(focus=((0, 0.4), (1.5, 0.5), (2.2, 0.7), (3.0, 0.4)), plead=((0, 0.20), (2.4, 0.20), (3.0, 0.50), (6.5, 0.45)), smile=((3.2, 0.0), (4.5, 0.10)),
@@ -992,7 +1006,7 @@ def shot_05():
         up = float(keys(t, (2.6, 0), (3.1, 1), (4.3, 1), (4.8, 0.6)))
         shrug = lambda r, x: tuple(A(r) * (1 - up) + A([x, -0.40, 1.30]) * up)  # palms up in front of his chest  # noqa: E731
         seated(b, t, DB, 0.0, 3.0, L=shrug(REST_L, 0.15), R=shrug(REST_R, -0.15),
-               palm=None,  # loosely closed hands: the open ones read as claws
+               down={"L": (0.9 * up, 0, 1 - 0.6 * up), "R": (-0.9 * up, 0, 1 - 0.6 * up)},  # palms on the desk, turned in as the hands come up: open palms read as claws
                head=((0, (0.0, -0.30, 0)), (2.0, (0.0, -0.30, 0)), (2.4, (0.45, -0.05, 0)), (3.0, (0.35, 0.0, -0.12)), (4.0, (0.35, 0.0, -0.10))),
                gaze=((0, (0, -0.7)), (2.3, (0.6, 0)), (3.2, (0.4, 0))), face=dict(frown=((2.4, 0.0), (3.0, 0.4)), plead=((2.6, 0.0), (3.1, 0.4)), smile=0.0))
     return frame  # camera locked

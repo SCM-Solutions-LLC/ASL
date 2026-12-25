@@ -1,4 +1,5 @@
 """Whole clay puppets that need no scanned body: coats, trousers and gowns are rolled from primitives, fused into one skin and bent by joints."""
+import functools
 import math
 from random import Random
 
@@ -334,7 +335,7 @@ class Puppet:
         s.thickness = 0.014
         return [(o, None)]
 
-    def pose(self, at=(0, 0, 0), yaw=0.0, lean=(0, 0), hands=None, poles=None, feet=None, head=(0, 0, 0), face=None, shut=0.0, gaze=(0, 0), grip=None, twist=0.0, swing=(0, 0), toe=None, palm=None):
+    def pose(self, at=(0, 0, 0), yaw=0.0, lean=(0, 0), hands=None, poles=None, feet=None, head=(0, 0, 0), face=None, shut=0.0, gaze=(0, 0), grip=None, twist=0.0, swing=(0, 0), toe=None, palm=None, down=None, write=None):
         """hands and feet in the puppet's own frame (metres, before `size`), head = yaw, pitch up, tilt."""
         hands, poles, feet, grip = hands or {}, poles or {}, feet or {}, grip or {}
         R0 = rot("X", lean[0]) @ rot("Y", lean[1])
@@ -382,16 +383,20 @@ class Puppet:
         for s in "LR":
             wr, d = end[s]
             sd = 1 if s == "L" else -1
-            kind = "fist" if s in grip else "flat" if s in (palm or {}) else "mitt"
-            V, F = fist(*grip[s], wr, d) if kind == "fist" else flat(wr, d, palm[s], sd) if kind == "flat" else mitt(wr, d, sd, tuple(M["fa" + s][0] @ A([0, -1.0, 0])))
+            kind = "write" if s in (write or {}) else "fist" if s in grip else "flat" if s in (palm or {}) else "down" if s in (down or {}) else "mitt"
+            if kind == "write":  # write[s] = (nib, the page's axes as columns): the hand sits on the page, the arm only follows it
+                V, F = pen_hand()[:2]
+                mark, V = V, V * WRITE_K @ write[s][1].T + write[s][0]
+            else:
+                V, F = down_hand(wr, d, down[s], sd) if kind == "down" else fist(*grip[s], wr, d) if kind == "fist" else flat(wr, d, palm[s], sd) if kind == "flat" else mitt(wr, d, sd, tuple(M["fa" + s][0] @ A([0, -1.0, 0])))
             me = self.hands[s].data
             if len(me.vertices) != len(V) or me.get("kind") != kind:  # rebuilt whenever the hand type changes, not only its vertex count
                 me.clear_geometry()
                 me.from_pydata([tuple(v) for v in V], [], [f for f in F if len(set(f)) == len(f)])
                 me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
                 me["kind"] = kind
-                down, o = A([0.0, 0.0, -1.0]), A([0.0, 0, 0])  # marks laid out on a hand in one fixed pose, whichever frame a render starts on
-                rest(me, fist((0, 0, -0.085), (0, 1, 0), o, down)[0] if kind == "fist" else flat(o, down, (A([0.0, -1.0, 0]), down), sd)[0] if kind == "flat" else mitt(o, down, sd)[0])
+                dn, o = A([0.0, 0.0, -1.0]), A([0.0, 0, 0])  # marks laid out on a hand in one fixed pose, whichever frame a render starts on
+                rest(me, mark if kind == "write" else down_hand(o, A([0.0, -1.0, 0]), (0, 0, 1), sd)[0] if kind == "down" else fist((0, 0, -0.085), (0, 1, 0), o, dn)[0] if kind == "fist" else flat(o, dn, (A([0.0, -1.0, 0]), dn), sd)[0] if kind == "flat" else mitt(o, dn, sd)[0])
             self._co(self.hands[s], V, at, yaw)
         return self
 
@@ -432,7 +437,25 @@ def flat(wr, d, n, side):
     return merge(P)
 
 
+def down_hand(wr, d, n, side):
+    """A hand at rest: the back of it faces n (up, on a desk), the fingers side by side and bent down over the edge of the palm, the thumb along them."""
+    n = unit(A(n, float))
+    d = unit(d - n * (d @ n) * 0.85)
+    n = unit(n - d * (n @ d))
+    s, wr = np.cross(d, n) * side, wr + n * 0.012  # s: towards the thumb
+    P = [capsule(wr - d * 0.012, wr + d * 0.062, 0.040, 0.047, flat=0.62, ref=s)]
+    for o, L in zip((-1.5, -0.5, 0.5, 1.5), (0.026, 0.033, 0.035, 0.030)):
+        b = wr + d * 0.062 + s * 0.0215 * o + n * 0.004
+        m = b + d * L - n * 0.007
+        P += [capsule(b, m, 0.0185, 0.0180, 12, 4), capsule(m, m + d * 0.010 - n * 0.026, 0.0180, 0.0160, 12, 4)]
+    P.append(capsule(wr + d * 0.018 + s * 0.036 - n * 0.006, wr + d * 0.066 + s * 0.055 - n * 0.018, 0.020, 0.0165, 12, 4))
+    return merge(P)
 
+
+WRITE_K = 0.85  # the writing hand's size on a figure
+
+
+@functools.lru_cache(1)
 def pen_hand():
     """A right hand writing, seen as the writer sees it: x to the right, y up the page, z off the paper, the nib at the origin.
     Thumb and forefinger pinch the pen, the other fingers curl under and rest on the page. Returns V, F, the pen's direction and the wrist."""
@@ -449,6 +472,7 @@ def pen_hand():
     P.append(capsule((0.116, -0.096, 0.044), wrist + (0.03, -0.05, 0), 0.036, 0.032))
     V, F = fuse(P, 0.004, 5)
     return lump(V, 0.0012, 22), F, d, wrist
+
 
 def fist(c, axis, wr, d):
     """Four rolled fingers and a thumb closed round a bar through c along `axis`."""
