@@ -1,0 +1,1333 @@
+{
+ "script": "script/accelerator-head.txt",
+ "audio": "public/vo/accelerator-head.wav",
+ "generated_by": "tools/tts.py qwen3 (Qwen3-TTS-12Hz-1.7B-Base, narrator clone, seeds 0) + tools/align-whisper.py",
+ "sha256": "f1ad346adc49a4aa5158203da34d0f87d20b5cf3c7b573d63fe38d0c255c96c6",
+ "words": [
+  {
+   "text": "In",
+   "start": 0.0,
+   "end": 0.12
+  },
+  {
+   "text": "1978,",
+   "start": 0.12,
+   "end": 0.84
+  },
+  {
+   "text": "a",
+   "start": 0.98,
+   "end": 1.34
+  },
+  {
+   "text": "physicist",
+   "start": 1.34,
+   "end": 1.68
+  },
+  {
+   "text": "leaned",
+   "start": 1.68,
+   "end": 2.16
+  },
+  {
+   "text": "into",
+   "start": 2.16,
+   "end": 2.5
+  },
+  {
+   "text": "a",
+   "start": 2.5,
+   "end": 2.62
+  },
+  {
+   "text": "particle",
+   "start": 2.62,
+   "end": 2.86
+  },
+  {
+   "text": "accelerator",
+   "start": 2.86,
+   "end": 3.44
+  },
+  {
+   "text": "to",
+   "start": 3.44,
+   "end": 3.78
+  },
+  {
+   "text": "fix",
+   "start": 3.78,
+   "end": 3.96
+  },
+  {
+   "text": "a",
+   "start": 3.96,
+   "end": 4.1
+  },
+  {
+   "text": "fault.",
+   "start": 4.1,
+   "end": 4.34
+  },
+  {
+   "text": "The",
+   "start": 5.06,
+   "end": 5.14
+  },
+  {
+   "text": "beam",
+   "start": 5.14,
+   "end": 5.3
+  },
+  {
+   "text": "was",
+   "start": 5.3,
+   "end": 5.48
+  },
+  {
+   "text": "still",
+   "start": 5.48,
+   "end": 5.72
+  },
+  {
+   "text": "on,",
+   "start": 5.72,
+   "end": 5.96
+  },
+  {
+   "text": "and",
+   "start": 6.26,
+   "end": 6.52
+  },
+  {
+   "text": "it",
+   "start": 6.52,
+   "end": 6.6
+  },
+  {
+   "text": "went",
+   "start": 6.6,
+   "end": 6.72
+  },
+  {
+   "text": "straight",
+   "start": 6.72,
+   "end": 6.98
+  },
+  {
+   "text": "through",
+   "start": 6.98,
+   "end": 7.28
+  },
+  {
+   "text": "his",
+   "start": 7.28,
+   "end": 7.46
+  },
+  {
+   "text": "head.",
+   "start": 7.46,
+   "end": 7.7
+  },
+  {
+   "text": "So",
+   "start": 8.56,
+   "end": 8.72
+  },
+  {
+   "text": "what",
+   "start": 8.72,
+   "end": 8.94
+  },
+  {
+   "text": "does",
+   "start": 8.94,
+   "end": 9.1
+  },
+  {
+   "text": "that",
+   "start": 9.1,
+   "end": 9.24
+  },
+  {
+   "text": "do",
+   "start": 9.24,
+   "end": 9.48
+  },
+  {
+   "text": "to",
+   "start": 9.48,
+   "end": 9.64
+  },
+  {
+   "text": "a",
+   "start": 9.64,
+   "end": 9.76
+  },
+  {
+   "text": "person?",
+   "start": 9.76,
+   "end": 10.08
+  },
+  {
+   "text": "Anatoli",
+   "start": 10.08,
+   "end": 11.275
+  },
+  {
+   "text": "Bugorski",
+   "start": 11.275,
+   "end": 12.62
+  },
+  {
+   "text": "works",
+   "start": 12.62,
+   "end": 12.88
+  },
+  {
+   "text": "on",
+   "start": 12.88,
+   "end": 13.14
+  },
+  {
+   "text": "a",
+   "start": 13.14,
+   "end": 13.22
+  },
+  {
+   "text": "machine",
+   "start": 13.22,
+   "end": 13.5
+  },
+  {
+   "text": "that",
+   "start": 13.5,
+   "end": 13.74
+  },
+  {
+   "text": "fires",
+   "start": 13.74,
+   "end": 14.08
+  },
+  {
+   "text": "protons,",
+   "start": 14.08,
+   "end": 14.68
+  },
+  {
+   "text": "tiny",
+   "start": 15.1,
+   "end": 15.34
+  },
+  {
+   "text": "pieces",
+   "start": 15.34,
+   "end": 15.76
+  },
+  {
+   "text": "of",
+   "start": 15.76,
+   "end": 15.96
+  },
+  {
+   "text": "atoms,",
+   "start": 15.96,
+   "end": 16.2
+  },
+  {
+   "text": "at",
+   "start": 16.74,
+   "end": 16.86
+  },
+  {
+   "text": "almost",
+   "start": 16.86,
+   "end": 17.16
+  },
+  {
+   "text": "the",
+   "start": 17.16,
+   "end": 17.42
+  },
+  {
+   "text": "speed",
+   "start": 17.42,
+   "end": 17.66
+  },
+  {
+   "text": "of",
+   "start": 17.66,
+   "end": 17.82
+  },
+  {
+   "text": "light.",
+   "start": 17.82,
+   "end": 18.04
+  },
+  {
+   "text": "When",
+   "start": 18.72,
+   "end": 19.1
+  },
+  {
+   "text": "a",
+   "start": 19.1,
+   "end": 19.22
+  },
+  {
+   "text": "detector",
+   "start": 19.22,
+   "end": 19.48
+  },
+  {
+   "text": "fails,",
+   "start": 19.48,
+   "end": 20.02
+  },
+  {
+   "text": "he",
+   "start": 20.66,
+   "end": 20.8
+  },
+  {
+   "text": "asks",
+   "start": 20.8,
+   "end": 21.06
+  },
+  {
+   "text": "for",
+   "start": 21.06,
+   "end": 21.36
+  },
+  {
+   "text": "the",
+   "start": 21.36,
+   "end": 21.46
+  },
+  {
+   "text": "beam",
+   "start": 21.46,
+   "end": 21.64
+  },
+  {
+   "text": "to",
+   "start": 21.64,
+   "end": 21.86
+  },
+  {
+   "text": "be",
+   "start": 21.86,
+   "end": 21.98
+  },
+  {
+   "text": "switched",
+   "start": 21.98,
+   "end": 22.24
+  },
+  {
+   "text": "off",
+   "start": 22.24,
+   "end": 22.52
+  },
+  {
+   "text": "in",
+   "start": 22.52,
+   "end": 22.68
+  },
+  {
+   "text": "five",
+   "start": 22.68,
+   "end": 22.92
+  },
+  {
+   "text": "minutes.",
+   "start": 22.92,
+   "end": 23.26
+  },
+  {
+   "text": "But",
+   "start": 24.0,
+   "end": 24.26
+  },
+  {
+   "text": "he",
+   "start": 24.26,
+   "end": 24.36
+  },
+  {
+   "text": "gets",
+   "start": 24.36,
+   "end": 24.52
+  },
+  {
+   "text": "there",
+   "start": 24.52,
+   "end": 24.76
+  },
+  {
+   "text": "early.",
+   "start": 24.76,
+   "end": 25.08
+  },
+  {
+   "text": "The",
+   "start": 25.94,
+   "end": 26.06
+  },
+  {
+   "text": "warning",
+   "start": 26.06,
+   "end": 26.28
+  },
+  {
+   "text": "light",
+   "start": 26.28,
+   "end": 26.56
+  },
+  {
+   "text": "is",
+   "start": 26.56,
+   "end": 26.72
+  },
+  {
+   "text": "out.",
+   "start": 26.72,
+   "end": 26.94
+  },
+  {
+   "text": "The",
+   "start": 27.64,
+   "end": 27.76
+  },
+  {
+   "text": "door",
+   "start": 27.76,
+   "end": 27.92
+  },
+  {
+   "text": "is",
+   "start": 27.92,
+   "end": 28.1
+  },
+  {
+   "text": "unlocked.",
+   "start": 28.1,
+   "end": 28.34
+  },
+  {
+   "text": "He",
+   "start": 29.06,
+   "end": 29.58
+  },
+  {
+   "text": "leans",
+   "start": 29.58,
+   "end": 29.82
+  },
+  {
+   "text": "in,",
+   "start": 29.82,
+   "end": 30.14
+  },
+  {
+   "text": "and",
+   "start": 30.14,
+   "end": 30.68
+  },
+  {
+   "text": "sees",
+   "start": 30.68,
+   "end": 30.96
+  },
+  {
+   "text": "what",
+   "start": 30.96,
+   "end": 31.24
+  },
+  {
+   "text": "he'll",
+   "start": 31.24,
+   "end": 31.36
+  },
+  {
+   "text": "call",
+   "start": 31.36,
+   "end": 31.64
+  },
+  {
+   "text": "a",
+   "start": 31.64,
+   "end": 31.76
+  },
+  {
+   "text": "flash",
+   "start": 31.76,
+   "end": 31.96
+  },
+  {
+   "text": "brighter",
+   "start": 31.96,
+   "end": 32.46
+  },
+  {
+   "text": "than",
+   "start": 32.46,
+   "end": 32.76
+  },
+  {
+   "text": "a",
+   "start": 32.76,
+   "end": 32.86
+  },
+  {
+   "text": "thousand",
+   "start": 32.86,
+   "end": 33.16
+  },
+  {
+   "text": "suns.",
+   "start": 33.16,
+   "end": 33.82
+  },
+  {
+   "text": "He",
+   "start": 34.82,
+   "end": 35.2
+  },
+  {
+   "text": "feels",
+   "start": 35.2,
+   "end": 35.44
+  },
+  {
+   "text": "no",
+   "start": 35.44,
+   "end": 35.7
+  },
+  {
+   "text": "pain",
+   "start": 35.7,
+   "end": 36.0
+  },
+  {
+   "text": "at",
+   "start": 36.0,
+   "end": 36.18
+  },
+  {
+   "text": "all.",
+   "start": 36.18,
+   "end": 36.38
+  },
+  {
+   "text": "On",
+   "start": 37.14,
+   "end": 37.32
+  },
+  {
+   "text": "autopilot,",
+   "start": 37.32,
+   "end": 37.96
+  },
+  {
+   "text": "he",
+   "start": 38.3,
+   "end": 38.48
+  },
+  {
+   "text": "finishes",
+   "start": 38.48,
+   "end": 38.78
+  },
+  {
+   "text": "the",
+   "start": 38.78,
+   "end": 39.1
+  },
+  {
+   "text": "repair,",
+   "start": 39.1,
+   "end": 39.3
+  },
+  {
+   "text": "and",
+   "start": 39.3,
+   "end": 40.08
+  },
+  {
+   "text": "leaves",
+   "start": 40.08,
+   "end": 40.28
+  },
+  {
+   "text": "a",
+   "start": 40.28,
+   "end": 40.46
+  },
+  {
+   "text": "note",
+   "start": 40.46,
+   "end": 40.68
+  },
+  {
+   "text": "in",
+   "start": 40.68,
+   "end": 40.84
+  },
+  {
+   "text": "the",
+   "start": 40.84,
+   "end": 40.94
+  },
+  {
+   "text": "logbook.",
+   "start": 40.94,
+   "end": 41.4
+  },
+  {
+   "text": "But",
+   "start": 42.22,
+   "end": 42.36
+  },
+  {
+   "text": "that",
+   "start": 42.36,
+   "end": 42.54
+  },
+  {
+   "text": "night,",
+   "start": 42.54,
+   "end": 42.8
+  },
+  {
+   "text": "half",
+   "start": 43.32,
+   "end": 43.44
+  },
+  {
+   "text": "his",
+   "start": 43.44,
+   "end": 43.66
+  },
+  {
+   "text": "face",
+   "start": 43.66,
+   "end": 43.94
+  },
+  {
+   "text": "swells",
+   "start": 43.94,
+   "end": 44.22
+  },
+  {
+   "text": "up.",
+   "start": 44.22,
+   "end": 44.48
+  },
+  {
+   "text": "Doctors",
+   "start": 45.28,
+   "end": 45.8
+  },
+  {
+   "text": "find",
+   "start": 45.8,
+   "end": 46.14
+  },
+  {
+   "text": "one",
+   "start": 46.14,
+   "end": 46.44
+  },
+  {
+   "text": "wound",
+   "start": 46.44,
+   "end": 46.7
+  },
+  {
+   "text": "at",
+   "start": 46.7,
+   "end": 46.9
+  },
+  {
+   "text": "the",
+   "start": 46.9,
+   "end": 46.98
+  },
+  {
+   "text": "back",
+   "start": 46.98,
+   "end": 47.14
+  },
+  {
+   "text": "of",
+   "start": 47.14,
+   "end": 47.28
+  },
+  {
+   "text": "his",
+   "start": 47.28,
+   "end": 47.4
+  },
+  {
+   "text": "head,",
+   "start": 47.4,
+   "end": 47.62
+  },
+  {
+   "text": "and",
+   "start": 47.62,
+   "end": 48.0
+  },
+  {
+   "text": "another",
+   "start": 48.0,
+   "end": 48.2
+  },
+  {
+   "text": "by",
+   "start": 48.2,
+   "end": 48.5
+  },
+  {
+   "text": "his",
+   "start": 48.5,
+   "end": 48.64
+  },
+  {
+   "text": "nose.",
+   "start": 48.64,
+   "end": 48.88
+  },
+  {
+   "text": "The",
+   "start": 49.72,
+   "end": 49.94
+  },
+  {
+   "text": "dose",
+   "start": 49.94,
+   "end": 50.14
+  },
+  {
+   "text": "along",
+   "start": 50.14,
+   "end": 50.4
+  },
+  {
+   "text": "that",
+   "start": 50.4,
+   "end": 50.7
+  },
+  {
+   "text": "line",
+   "start": 50.7,
+   "end": 50.98
+  },
+  {
+   "text": "was",
+   "start": 50.98,
+   "end": 51.16
+  },
+  {
+   "text": "hundreds",
+   "start": 51.16,
+   "end": 51.44
+  },
+  {
+   "text": "of",
+   "start": 51.44,
+   "end": 51.7
+  },
+  {
+   "text": "times",
+   "start": 51.7,
+   "end": 51.92
+  },
+  {
+   "text": "what",
+   "start": 51.92,
+   "end": 52.22
+  },
+  {
+   "text": "it",
+   "start": 52.22,
+   "end": 52.34
+  },
+  {
+   "text": "takes",
+   "start": 52.34,
+   "end": 52.54
+  },
+  {
+   "text": "to",
+   "start": 52.54,
+   "end": 52.76
+  },
+  {
+   "text": "kill",
+   "start": 52.76,
+   "end": 52.94
+  },
+  {
+   "text": "a",
+   "start": 52.94,
+   "end": 53.06
+  },
+  {
+   "text": "person.",
+   "start": 53.06,
+   "end": 53.36
+  },
+  {
+   "text": "His",
+   "start": 54.08,
+   "end": 54.6
+  },
+  {
+   "text": "doctors",
+   "start": 54.6,
+   "end": 54.88
+  },
+  {
+   "text": "expect",
+   "start": 54.88,
+   "end": 55.46
+  },
+  {
+   "text": "him",
+   "start": 55.46,
+   "end": 55.68
+  },
+  {
+   "text": "to",
+   "start": 55.68,
+   "end": 55.78
+  },
+  {
+   "text": "die,",
+   "start": 55.78,
+   "end": 56.04
+  },
+  {
+   "text": "and",
+   "start": 56.52,
+   "end": 56.74
+  },
+  {
+   "text": "so",
+   "start": 56.74,
+   "end": 56.94
+  },
+  {
+   "text": "does",
+   "start": 56.94,
+   "end": 57.1
+  },
+  {
+   "text": "he.",
+   "start": 57.1,
+   "end": 57.32
+  },
+  {
+   "text": "But",
+   "start": 58.16,
+   "end": 58.68
+  },
+  {
+   "text": "he",
+   "start": 58.68,
+   "end": 58.78
+  },
+  {
+   "text": "doesn't.",
+   "start": 58.78,
+   "end": 59.14
+  },
+  {
+   "text": "Why?",
+   "start": 59.9,
+   "end": 60.16
+  },
+  {
+   "text": "Radiation",
+   "start": 61.12,
+   "end": 61.64
+  },
+  {
+   "text": "sickness",
+   "start": 61.64,
+   "end": 62.12
+  },
+  {
+   "text": "usually",
+   "start": 62.12,
+   "end": 62.54
+  },
+  {
+   "text": "takes",
+   "start": 62.54,
+   "end": 62.98
+  },
+  {
+   "text": "a",
+   "start": 62.98,
+   "end": 63.12
+  },
+  {
+   "text": "big",
+   "start": 63.12,
+   "end": 63.34
+  },
+  {
+   "text": "dose",
+   "start": 63.34,
+   "end": 63.6
+  },
+  {
+   "text": "to",
+   "start": 63.6,
+   "end": 63.84
+  },
+  {
+   "text": "most",
+   "start": 63.84,
+   "end": 64.02
+  },
+  {
+   "text": "of",
+   "start": 64.02,
+   "end": 64.18
+  },
+  {
+   "text": "your",
+   "start": 64.18,
+   "end": 64.28
+  },
+  {
+   "text": "body.",
+   "start": 64.28,
+   "end": 64.56
+  },
+  {
+   "text": "That",
+   "start": 65.26,
+   "end": 65.42
+  },
+  {
+   "text": "destroys",
+   "start": 65.42,
+   "end": 65.72
+  },
+  {
+   "text": "your",
+   "start": 65.72,
+   "end": 66.08
+  },
+  {
+   "text": "bone",
+   "start": 66.08,
+   "end": 66.28
+  },
+  {
+   "text": "marrow,",
+   "start": 66.28,
+   "end": 66.54
+  },
+  {
+   "text": "and",
+   "start": 66.54,
+   "end": 66.92
+  },
+  {
+   "text": "without",
+   "start": 66.92,
+   "end": 67.06
+  },
+  {
+   "text": "it,",
+   "start": 67.06,
+   "end": 67.42
+  },
+  {
+   "text": "you",
+   "start": 67.64,
+   "end": 67.72
+  },
+  {
+   "text": "can't",
+   "start": 67.72,
+   "end": 67.98
+  },
+  {
+   "text": "fight",
+   "start": 67.98,
+   "end": 68.12
+  },
+  {
+   "text": "infection.",
+   "start": 68.12,
+   "end": 68.3
+  },
+  {
+   "text": "But",
+   "start": 69.58,
+   "end": 69.7
+  },
+  {
+   "text": "this",
+   "start": 69.7,
+   "end": 69.88
+  },
+  {
+   "text": "beam",
+   "start": 69.88,
+   "end": 70.08
+  },
+  {
+   "text": "was",
+   "start": 70.08,
+   "end": 70.32
+  },
+  {
+   "text": "tiny:",
+   "start": 70.32,
+   "end": 70.56
+  },
+  {
+   "text": "two",
+   "start": 71.18,
+   "end": 71.42
+  },
+  {
+   "text": "millimetres",
+   "start": 71.42,
+   "end": 71.92
+  },
+  {
+   "text": "by",
+   "start": 71.92,
+   "end": 72.18
+  },
+  {
+   "text": "three.",
+   "start": 72.18,
+   "end": 72.48
+  },
+  {
+   "text": "It",
+   "start": 73.7,
+   "end": 73.86
+  },
+  {
+   "text": "hit",
+   "start": 73.86,
+   "end": 74.0
+  },
+  {
+   "text": "one",
+   "start": 74.0,
+   "end": 74.32
+  },
+  {
+   "text": "narrow",
+   "start": 74.32,
+   "end": 74.5
+  },
+  {
+   "text": "line,",
+   "start": 74.5,
+   "end": 74.92
+  },
+  {
+   "text": "and",
+   "start": 74.92,
+   "end": 75.5
+  },
+  {
+   "text": "missed",
+   "start": 75.5,
+   "end": 75.66
+  },
+  {
+   "text": "the",
+   "start": 75.66,
+   "end": 75.86
+  },
+  {
+   "text": "rest",
+   "start": 75.86,
+   "end": 76.04
+  },
+  {
+   "text": "of",
+   "start": 76.04,
+   "end": 76.24
+  },
+  {
+   "text": "him.",
+   "start": 76.24,
+   "end": 76.38
+  },
+  {
+   "text": "That",
+   "start": 77.2,
+   "end": 77.52
+  },
+  {
+   "text": "line",
+   "start": 77.52,
+   "end": 77.84
+  },
+  {
+   "text": "still",
+   "start": 77.84,
+   "end": 78.12
+  },
+  {
+   "text": "cost",
+   "start": 78.12,
+   "end": 78.5
+  },
+  {
+   "text": "him",
+   "start": 78.5,
+   "end": 78.74
+  },
+  {
+   "text": "the",
+   "start": 78.74,
+   "end": 78.86
+  },
+  {
+   "text": "hearing",
+   "start": 78.86,
+   "end": 79.08
+  },
+  {
+   "text": "in",
+   "start": 79.08,
+   "end": 79.3
+  },
+  {
+   "text": "his",
+   "start": 79.3,
+   "end": 79.42
+  },
+  {
+   "text": "left",
+   "start": 79.42,
+   "end": 79.62
+  },
+  {
+   "text": "ear,",
+   "start": 79.62,
+   "end": 79.92
+  },
+  {
+   "text": "and",
+   "start": 79.92,
+   "end": 80.5
+  },
+  {
+   "text": "left",
+   "start": 80.5,
+   "end": 80.7
+  },
+  {
+   "text": "half",
+   "start": 80.7,
+   "end": 81.08
+  },
+  {
+   "text": "his",
+   "start": 81.08,
+   "end": 81.38
+  },
+  {
+   "text": "face",
+   "start": 81.38,
+   "end": 81.62
+  },
+  {
+   "text": "paralysed.",
+   "start": 81.62,
+   "end": 83.06
+  },
+  {
+   "text": "But",
+   "start": 83.06,
+   "end": 83.54
+  },
+  {
+   "text": "a",
+   "start": 83.54,
+   "end": 83.64
+  },
+  {
+   "text": "year",
+   "start": 83.64,
+   "end": 83.86
+  },
+  {
+   "text": "and",
+   "start": 83.86,
+   "end": 84.06
+  },
+  {
+   "text": "a",
+   "start": 84.06,
+   "end": 84.1
+  },
+  {
+   "text": "half",
+   "start": 84.1,
+   "end": 84.26
+  },
+  {
+   "text": "later,",
+   "start": 84.26,
+   "end": 84.56
+  },
+  {
+   "text": "he",
+   "start": 84.78,
+   "end": 84.86
+  },
+  {
+   "text": "went",
+   "start": 84.86,
+   "end": 85.0
+  },
+  {
+   "text": "back",
+   "start": 85.0,
+   "end": 85.24
+  },
+  {
+   "text": "to",
+   "start": 85.24,
+   "end": 85.44
+  },
+  {
+   "text": "work.",
+   "start": 85.44,
+   "end": 85.66
+  },
+  {
+   "text": "And",
+   "start": 86.5,
+   "end": 86.9
+  },
+  {
+   "text": "decades",
+   "start": 86.9,
+   "end": 87.22
+  },
+  {
+   "text": "on,",
+   "start": 87.22,
+   "end": 87.56
+  },
+  {
+   "text": "he",
+   "start": 87.88,
+   "end": 88.02
+  },
+  {
+   "text": "was",
+   "start": 88.02,
+   "end": 88.12
+  },
+  {
+   "text": "still",
+   "start": 88.12,
+   "end": 88.36
+  },
+  {
+   "text": "planning",
+   "start": 88.36,
+   "end": 88.72
+  },
+  {
+   "text": "experiments",
+   "start": 88.72,
+   "end": 89.1
+  },
+  {
+   "text": "on",
+   "start": 89.1,
+   "end": 89.56
+  },
+  {
+   "text": "the",
+   "start": 89.56,
+   "end": 89.66
+  },
+  {
+   "text": "very",
+   "start": 89.66,
+   "end": 89.9
+  },
+  {
+   "text": "same",
+   "start": 89.9,
+   "end": 90.2
+  },
+  {
+   "text": "machine.",
+   "start": 90.2,
+   "end": 90.54
+  },
+  {
+   "text": "If",
+   "start": 91.74,
+   "end": 92.22
+  },
+  {
+   "text": "that",
+   "start": 92.22,
+   "end": 92.38
+  },
+  {
+   "text": "happened",
+   "start": 92.38,
+   "end": 92.66
+  },
+  {
+   "text": "to",
+   "start": 92.66,
+   "end": 92.88
+  },
+  {
+   "text": "you,",
+   "start": 92.88,
+   "end": 93.2
+  },
+  {
+   "text": "could",
+   "start": 93.46,
+   "end": 93.68
+  },
+  {
+   "text": "you",
+   "start": 93.68,
+   "end": 93.8
+  },
+  {
+   "text": "walk",
+   "start": 93.8,
+   "end": 94.0
+  },
+  {
+   "text": "back",
+   "start": 94.0,
+   "end": 94.22
+  },
+  {
+   "text": "in?",
+   "start": 94.22,
+   "end": 94.44
+  }
+ ]
+}
