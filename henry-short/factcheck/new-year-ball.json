@@ -1,0 +1,375 @@
+{
+  "script": "script/new-year-ball.txt",
+  "sha256": "10b5398dc198160341cf4e8c60006a7f3bbe86e858cb23b7afad85499e8b01cd",
+  "checked": "2026-12-24",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "Why do we drop a ball on New Year's Eve? (implies a ball is dropped on New Year's Eve)",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.timessquarenyc.org/nye/nye-history-times-square-ball; https://www.timessquarenyc.org/nye/nye-faq",
+      "note": "The Times Square ball has been lowered on New Year's Eve since 1907, except 1942 and 1943. The question promises an origin, and the video gives one."
+    },
+    {
+      "n": 2,
+      "claim": "The first ball drops weren't for parties.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.rmg.co.uk/collections/objects/rmgc-object-79752; Wauchope, Edinburgh New Philosophical Journal 8, 1830, pp. 160-162 and 289-291, https://archive.org/details/sim_the-edinburgh-new-philosophical-journal_january-april-1830_8; https://southstreetseaportmuseum.org/time-balls/",
+      "note": "The first public time ball was the 1829 trial at Portsmouth, a time signal for ships."
+    },
+    {
+      "n": 3,
+      "claim": "They were built for sailors, to fix a problem that could sink a ship.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Wauchope, Edinburgh New Philosophical Journal 8, 1830, pp. 160-162 and 289-291, https://archive.org/details/sim_the-edinburgh-new-philosophical-journal_january-april-1830_8; https://www.rmg.co.uk/collections/objects/rmgc-object-79752; Hall, Edinburgh Philosophical Journal 2(4), 1820, pp. 280-282, https://archive.org/details/edinburghphiloso21820brew",
+      "note": "Wauchope wanted ships to be able to check their chronometers and linked poor use of them to loss of life and property. Hall blames the loss of the Arniston on the lack of one."
+    },
+    {
+      "n": 4,
+      "claim": "In 1815, Charles Scott is a carpenter's mate on the Arniston.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Asiatic Journal vol. 2, July 1816, pp. 32-34, https://archive.org/details/in.ernet.dli.2015.530479",
+      "note": "The narrative is by Charles Stewart Scott, late carpenter's mate of the transport. The wreck was on 30 May 1815."
+    },
+    {
+      "n": 5,
+      "claim": "The Arniston is sailing home with families and sick or disabled soldiers.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Asiatic Journal vol. 2, July 1816, pp. 32-34, https://archive.org/details/in.ernet.dli.2015.530479; Hall, Edinburgh Philosophical Journal 2(4), 1820, pp. 280-282, https://archive.org/details/edinburghphiloso21820brew; Hall, Fragments of Voyages and Travels (1840), pp. 87-88, https://archive.org/details/india.history.resource.36928",
+      "note": "All three describe a ship bringing invalids home from Ceylon with women and children aboard."
+    },
+    {
+      "n": 6,
+      "claim": "The ship is missing a clock accurate enough to navigate by.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Hall, Fragments of Voyages and Travels (1840), pp. 87-88, https://archive.org/details/india.history.resource.36928; Hall, Edinburgh Philosophical Journal 2(4), 1820, pp. 280-282, https://archive.org/details/edinburghphiloso21820brew",
+      "note": "Hall says in both accounts that there was no chronometer on board."
+    },
+    {
+      "n": 7,
+      "claim": "The owners reportedly call it a needless expense.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Hall, Fragments of Voyages and Travels (1840), pp. 87-88, https://archive.org/details/india.history.resource.36928; Hall, Edinburgh Philosophical Journal 2(4), 1820, pp. 280-282, https://archive.org/details/edinburghphiloso21820brew",
+      "note": "The 1840 book gives this as what the master told Hall. The 1820 article leaves the reason open, so the word reportedly is needed and is there."
+    },
+    {
+      "n": 8,
+      "claim": "Without it, the crew can't be sure how far east or west they are.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Hall, Edinburgh Philosophical Journal 2(4), 1820, pp. 280-282, https://archive.org/details/edinburghphiloso21820brew; Hall, Fragments of Voyages and Travels (1840), pp. 87-88, https://archive.org/details/india.history.resource.36928; https://southstreetseaportmuseum.org/time-balls/",
+      "note": "Longitude depended on knowing the time accurately. The ship had relied on other ships signalling the longitude until a gale scattered them."
+    },
+    {
+      "n": 9,
+      "claim": "Off the tip of Africa they spot land and think they've already passed the Cape of Good Hope.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Asiatic Journal vol. 2, July 1816, pp. 32-34, https://archive.org/details/in.ernet.dli.2015.530479; Hall, Fragments of Voyages and Travels (1840), pp. 87-88, https://archive.org/details/india.history.resource.36928",
+      "note": "Land was seen on 29 May and taken to be near Table Bay. The journal's editor and Hall both say the captain thought he was past the Cape."
+    },
+    {
+      "n": 10,
+      "claim": "They turn northwest, toward what should be open ocean.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Asiatic Journal vol. 2, July 1816, pp. 32-34, https://archive.org/details/in.ernet.dli.2015.530479; Hall, Fragments of Voyages and Travels (1840), pp. 87-88, https://archive.org/details/india.history.resource.36928",
+      "note": "The narrative gives a north-west course at 2:30 am, meant for St Helena."
+    },
+    {
+      "n": 11,
+      "claim": "A reef traps them close to shore, and the ship breaks apart.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Asiatic Journal vol. 2, July 1816, pp. 32-34, https://archive.org/details/in.ernet.dli.2015.530479",
+      "note": "The ship could not clear the reef on either tack and was embayed. She was then run ashore on purpose as the last chance, about a mile and a half out, and broke up. The script leaves out that last decision but says nothing against it."
+    },
+    {
+      "n": 12,
+      "claim": "More than three hundred people die.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Asiatic Journal vol. 2, July 1816, pp. 32-34, https://archive.org/details/in.ernet.dli.2015.530479",
+      "note": "About 350 aboard and six survivors gives about 344 dead. Hall's later figure for those aboard is higher, so the wording is safe."
+    },
+    {
+      "n": 13,
+      "claim": "Only six survive.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Asiatic Journal vol. 2, July 1816, pp. 32-34, https://archive.org/details/in.ernet.dli.2015.530479; Hall, Edinburgh Philosophical Journal 2(4), 1820, pp. 280-282, https://archive.org/details/edinburghphiloso21820brew",
+      "note": "The survivor's own account says six. Hall's 1820 article gives four or five from memory; the first-hand account is the better source."
+    },
+    {
+      "n": 14,
+      "claim": "Scott is one of the six.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Asiatic Journal vol. 2, July 1816, pp. 32-34, https://archive.org/details/in.ernet.dli.2015.530479",
+      "note": "He heads the list of survivors."
+    },
+    {
+      "n": 15,
+      "claim": "A clock is only useful if it's right.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Wauchope, Edinburgh New Philosophical Journal 8, 1830, pp. 160-162 and 289-291, https://archive.org/details/sim_the-edinburgh-new-philosophical-journal_january-april-1830_8; https://southstreetseaportmuseum.org/time-balls/; https://www.rmg.co.uk/collections/objects/rmgc-object-247981",
+      "note": "Chronometers had to be checked and their rate found before sailing, which is what the time ball was for."
+    },
+    {
+      "n": 16,
+      "claim": "One minute off, at the equator, puts you about seventeen miles from where you think you are.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://geodesy.noaa.gov/PUBS_LIB/Geodesy4Layman/geo4lay.pdf",
+      "note": "The equatorial circumference given is 24,901 miles. Divided by 1,440 minutes this is 17.3 statute miles."
+    },
+    {
+      "n": 17,
+      "claim": "A navy captain, Robert Wauchope, has an idea.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Wauchope, Edinburgh New Philosophical Journal 8, 1830, pp. 160-162 and 289-291, https://archive.org/details/sim_the-edinburgh-new-philosophical-journal_january-april-1830_8; https://www.rmg.co.uk/collections/objects/rmgc-object-79752; https://southstreetseaportmuseum.org/time-balls/",
+      "note": "He signs as a Royal Navy captain, and the museum credits him with the invention. The word so follows on from the clock error; the script does not say the wreck inspired him."
+    },
+    {
+      "n": 18,
+      "claim": "Put a big ball on a pole above the harbor, and drop it at the same time every day.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Wauchope, Edinburgh New Philosophical Journal 8, 1830, pp. 160-162 and 289-291, https://archive.org/details/sim_the-edinburgh-new-philosophical-journal_january-april-1830_8; https://nmmc.co.uk/wp-content/uploads/2016/04/120330_The_Falmouth_Timeball.pdf; https://www.rmg.co.uk/collections/objects/rmgc-object-79752",
+      "note": "He describes a ball four or five feet wide on a flagstaff in sight of the anchored ships, dropped at a fixed time. For places without a regular observer he allowed that it need not be daily; the normal scheme and the Greenwich ball are daily."
+    },
+    {
+      "n": 19,
+      "claim": "In 1833, one goes up in Greenwich, and sailors set their clocks by it.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.rmg.co.uk/collections/objects/rmgc-object-79752; https://www.rmg.co.uk/collections/objects/rmgc-object-247981",
+      "note": "Mounted in 1833 and dropped at 1 pm daily as a time signal for mariners on the Thames."
+    },
+    {
+      "n": 20,
+      "claim": "In 1907, with its fireworks banned, the New York Times lowers a ball.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.timessquarenyc.org/nye/nye-history-times-square-ball; https://www.britannica.com/today-in-history/December-31-Times-Square-ball-drop",
+      "note": "The city banned the fireworks and Ochs, owner of the paper, had a lit ball lowered at midnight on 31 December 1907."
+    },
+    {
+      "n": 21,
+      "claim": "The 1907 ball is like the sailors' signal.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/today-in-history/December-31-Times-Square-ball-drop; Smithsonian magazine, 31 Dec 2024, https://www.smithsonianmag.com/smart-news/the-first-ever-times-square-ball-drop-was-held-atop-the-new-york-times-headquarters-on-this-day-in-1907-starting-a-cherished-tradition-180985753/; https://www.timessquarenyc.org/nye/nye-history-times-square-ball",
+      "note": "A comparison only. The sources call the time ball a probable inspiration, not a proven one, and the script does not claim more."
+    },
+    {
+      "n": 22,
+      "claim": "The 1907 ball is covered in a hundred light bulbs.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.timessquarenyc.org/nye/nye-history-times-square-ball; https://southstreetseaportmuseum.org/time-balls/; Smithsonian magazine, 31 Dec 2024, https://www.smithsonianmag.com/smart-news/the-first-ever-times-square-ball-drop-was-held-atop-the-new-york-times-headquarters-on-this-day-in-1907-starting-a-cherished-tradition-180985753/",
+      "note": "All three give one hundred 25-watt bulbs or one hundred bulbs."
+    },
+    {
+      "n": 23,
+      "claim": "Today, in Idaho, they drop a giant potato.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://idahopotatodrop.com/; https://idahopotato.com/pressroom/it-was-noisy-in-boise-with-new-years-eve-revelers-celebrating-as-a-giant-idaho-potato-dropped-at-midnight",
+      "note": "The event site announces this year's drop, now in Caldwell. It was in Boise before; the script names only the state."
+    },
+    {
+      "n": 24,
+      "claim": "In Alabama, it's a giant MoonPie.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mobilecountyal.gov/community_events/moonpie-over-mobile-new-years-eve-celebration-2025-12-31/; https://www.britannica.com/today-in-history/December-31-Times-Square-ball-drop",
+      "note": "A 12-foot electric MoonPie comes down a 34-storey building in Mobile. The county calendar also lists the event for 31 December 2026."
+    },
+    {
+      "n": 25,
+      "claim": "In Bermuda, it's an onion covered in lights.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.corpstgeorge.bm/thetown/newsandevents/676-join-us-for-the-2026-new-years-eve-celebration; https://www.royalgazette.com/general/news/article/20231215/st-george-prepares-for-new-years-eve-celebrations/; https://www.gotobermuda.com/our-island/festivals-holidays/bermudas-top-events",
+      "note": "The yearly onion drop in St George's; the newspaper and the tourism site both describe the onion as lit."
+    },
+    {
+      "n": 26,
+      "claim": "LONDON TIME dial and NOON HERE: at local noon on the ship, London time is earlier the further east the ship is, and the gap shrinks as she sails west.",
+      "where": "on-screen: G1 globe",
+      "verdict": "confirmed",
+      "source_checked": "https://southstreetseaportmuseum.org/time-balls/; Hall, Edinburgh Philosophical Journal 2(4), 1820, pp. 280-282, https://archive.org/details/edinburghphiloso21820brew",
+      "note": "The arithmetic holds at 15 degrees an hour: about 82, 72.5 and 66 degrees east go with about 6:32, 7:10 and 7:35. The path is marked illustrative in the script file."
+    },
+    {
+      "n": 27,
+      "claim": "WHERE THEY ARE near Cape Agulhas; WHERE THEY THINK THEY ARE off Table Bay; Cape of Good Hope",
+      "where": "on-screen: G2 map",
+      "verdict": "confirmed",
+      "source_checked": "Asiatic Journal vol. 2, July 1816, pp. 32-34, https://archive.org/details/in.ernet.dli.2015.530479",
+      "note": "The journal places the ship east of both capes while the land was taken to be near Table Bay. The capes are drawn in the right places. Exact positions are not recorded, and the script file says so."
+    },
+    {
+      "n": 28,
+      "claim": "ONE MINUTE OFF; ABOUT 17 MILES; YOU ARE HERE; WHERE YOU THINK YOU ARE",
+      "where": "on-screen: G3 map",
+      "verdict": "confirmed",
+      "source_checked": "https://geodesy.noaa.gov/PUBS_LIB/Geodesy4Layman/geo4lay.pdf",
+      "note": "One minute is a quarter of a degree, 17.3 miles at the equator. The dial is one minute fast, which puts the reckoned position to the west, as drawn."
+    },
+    {
+      "n": 29,
+      "claim": "A lit crystal ball comes down a pole over Times Square at night while confetti falls and a crowd cheers. At 2.07-4.67 s this plays under the line that the first ball drops weren't for parties.",
+      "where": "picture: 01, 20 (opening part, 2.07-4.67 s) and 20 (end)",
+      "verdict": "confirmed",
+      "source_checked": "https://www.timessquarenyc.org/nye/nye-history-times-square-ball; https://www.timessquarenyc.org/nye/nye-faq; Interviews with the Times Square confetti organiser: https://www.nbcnewyork.com/news/local/new-years-eve-confetti-times-square-treb-heining/6437494/ and https://www.timeout.com/newyork/things-to-do/joy-experts-treb-heining",
+      "note": "The look matches the present ball with its round crystals and lights. The descent lasts 60 seconds, and the confetti is released about 20 seconds before midnight, so both can be in the air together. At 2.07 s it is the modern party the line is contrasted with: it carries on from the opening shot and shows today's ball and screens, so it does not pass for an early ball drop."
+    },
+    {
+      "n": 30,
+      "claim": "A period sailing ship at sea, then a ship on rocks in a storm with a mast falling, under the words about a problem that could sink a ship.",
+      "where": "picture: 03 and 02 (clip 09 from 2.0 s in, 6.50-8.83 s)",
+      "verdict": "confirmed",
+      "source_checked": "Wauchope, Edinburgh New Philosophical Journal 8, 1830, pp. 160-162 and 289-291, https://archive.org/details/sim_the-edinburgh-new-philosophical-journal_january-april-1830_8; Hall, Fragments of Voyages and Travels (1840), pp. 87-88, https://archive.org/details/india.history.resource.36928; Hall, Edinburgh Philosophical Journal 2(4), 1820, pp. 280-282, https://archive.org/details/edinburghphiloso21820brew",
+      "note": "The pairing says that not knowing the time at sea could wreck a ship. Wauchope ties poor use of chronometers to loss of life and property, and Hall says a chronometer would have saved the Arniston. The ship is unnamed here and is later seen as the Arniston, so it is a look ahead. Neither words nor picture say that this wreck led to the time ball, for which there is no source."
+    },
+    {
+      "n": 31,
+      "claim": "On the Arniston: Scott working wood on deck, with soldiers, women, children and sailors aboard.",
+      "where": "picture: 04s and 04",
+      "verdict": "confirmed",
+      "source_checked": "Asiatic Journal vol. 2, July 1816, pp. 32-34, https://archive.org/details/in.ernet.dli.2015.530479; Hall, Edinburgh Philosophical Journal 2(4), 1820, pp. 280-282, https://archive.org/details/edinburghphiloso21820brew",
+      "note": "His trade and the kinds of people aboard are recorded. Faces and which figure is Scott are invented, as the script file states."
+    },
+    {
+      "n": 32,
+      "claim": "A boxed marine chronometer; in 05a it fades away.",
+      "where": "picture: 05a and 11",
+      "verdict": "confirmed",
+      "source_checked": "Hall, Fragments of Voyages and Travels (1840), pp. 87-88, https://archive.org/details/india.history.resource.36928; Hall, Edinburgh Philosophical Journal 2(4), 1820, pp. 280-282, https://archive.org/details/edinburghphiloso21820brew",
+      "note": "The fading shows what the ship did not have. In 11 it stands for a clock that must be right."
+    },
+    {
+      "n": 33,
+      "claim": "An owner in an office pushes a chronometer back to a standing man.",
+      "where": "picture: 05b",
+      "verdict": "confirmed",
+      "source_checked": "Hall, Fragments of Voyages and Travels (1840), pp. 87-88, https://archive.org/details/india.history.resource.36928",
+      "note": "The refusal is reported by Hall. The room, faces and gestures are invented, the script file says so, and the narration says reportedly."
+    },
+    {
+      "n": 34,
+      "claim": "Several ships in a storm drift apart and fade into the murk.",
+      "where": "picture: 07",
+      "verdict": "confirmed",
+      "source_checked": "Asiatic Journal vol. 2, July 1816, pp. 32-34, https://archive.org/details/in.ernet.dli.2015.530479; Hall, Edinburgh Philosophical Journal 2(4), 1820, pp. 280-282, https://archive.org/details/edinburghphiloso21820brew",
+      "note": "The ship lost her convoy to bad weather around 26 May, before land was seen. Four ships are in view and the convoy had more; no number is claimed. The brighter grade reads as a grey day; the hour is not recorded and none is claimed."
+    },
+    {
+      "n": 35,
+      "claim": "The ship alone in heavy weather with torn sails.",
+      "where": "picture: 08",
+      "verdict": "confirmed",
+      "source_checked": "Asiatic Journal vol. 2, July 1816, pp. 32-34, https://archive.org/details/in.ernet.dli.2015.530479",
+      "note": "The narrative says most of the sails had been blown away by then. She turned north-west at 2:30 am and held that course until 10 am, so the brighter grade, which reads as a grey day, suits the later part of that run. Only waves are on the horizon."
+    },
+    {
+      "n": 36,
+      "claim": "The ship among breakers near land with her masts standing; then Scott, women, children and soldiers on the tilting deck as a mast and rigging come down behind.",
+      "where": "picture: 09 and 10w",
+      "verdict": "confirmed",
+      "source_checked": "Asiatic Journal vol. 2, July 1816, pp. 32-34, https://archive.org/details/in.ernet.dli.2015.530479; Hall, Fragments of Voyages and Travels (1840), pp. 87-88, https://archive.org/details/india.history.resource.36928; Hall, Edinburgh Philosophical Journal 2(4), 1820, pp. 280-282, https://archive.org/details/edinburghphiloso21820brew",
+      "note": "Breakers, reef, lost masts and the people aboard are recorded. She struck soon after 4 pm, so grey daylight fits the brighter shot 09. The accounts differ on the masts: Scott puts their loss at about 8 pm, after dark, while Hall's 1840 book says they went as she struck and his 1820 article has them cut away before that. The daylight fall follows Hall. The rain, the angle of the deck and the close view are staging."
+    },
+    {
+      "n": 37,
+      "claim": "Six men on a beach at first light, with wreckage and one post standing in the sea.",
+      "where": "picture: 10",
+      "verdict": "confirmed",
+      "source_checked": "Asiatic Journal vol. 2, July 1816, pp. 32-34, https://archive.org/details/in.ernet.dli.2015.530479",
+      "note": "Six men got ashore on planks; at daylight only the stern post could be seen and the beach was covered in wreckage. The bodies are left out."
+    },
+    {
+      "n": 38,
+      "claim": "Wauchope as a naval captain: two epaulettes, two rows of lace on the cuff, cocked hat, harbour with warships.",
+      "where": "picture: 12",
+      "verdict": "confirmed",
+      "source_checked": "Wauchope, Edinburgh New Philosophical Journal 8, 1830, pp. 160-162 and 289-291, https://archive.org/details/sim_the-edinburgh-new-philosophical-journal_january-april-1830_8; https://www.rmg.co.uk/collections/research-guides/research-guide-u1-uniforms-national-maritime-museum-collection; https://www.rmg.co.uk/collections/objects/rmgc-object-71312",
+      "note": "The museum gives captains two rows of cuff lace and, from 1812, two epaulettes. His face is invented."
+    },
+    {
+      "n": 39,
+      "claim": "A single black ball is hoisted on a pole on a platform above a harbour full of ships.",
+      "where": "picture: 13",
+      "verdict": "confirmed",
+      "source_checked": "Wauchope, Edinburgh New Philosophical Journal 8, 1830, pp. 160-162 and 289-291, https://archive.org/details/sim_the-edinburgh-new-philosophical-journal_january-april-1830_8; https://nmmc.co.uk/wp-content/uploads/2016/04/120330_The_Falmouth_Timeball.pdf",
+      "note": "Black canvas and a flagstaff in view of shipping match his papers. The apparatus tried at Portsmouth had a second, fixed ball; his 1829 letter also describes the plan with one ball, and the narration is about the idea, not Portsmouth."
+    },
+    {
+      "n": 40,
+      "claim": "A red ball drops on the mast of Flamsteed House, Greenwich, at one o'clock, in view of ships on the Thames.",
+      "where": "picture: 14 and 15",
+      "verdict": "confirmed",
+      "source_checked": "https://www.rmg.co.uk/collections/objects/rmgc-object-79752; https://www.rmg.co.uk/collections/objects/rmgc-object-247981",
+      "note": "Colour, building, weather vane, hour and purpose agree with the museum's records."
+    },
+    {
+      "n": 41,
+      "claim": "1907: a lit iron and wood ball comes down the flagpole on the Times tower at night above a crowd, with no fireworks.",
+      "where": "picture: 18 and 18b",
+      "verdict": "confirmed",
+      "source_checked": "https://www.timessquarenyc.org/nye/nye-history-times-square-ball; https://southstreetseaportmuseum.org/time-balls/; Smithsonian magazine, 31 Dec 2024, https://www.smithsonianmag.com/smart-news/the-first-ever-times-square-ball-drop-was-held-atop-the-new-york-times-headquarters-on-this-day-in-1907-starting-a-cherished-tradition-180985753/",
+      "note": "Materials, bulbs, flagpole, tower and midnight crowd are all described."
+    },
+    {
+      "n": 42,
+      "claim": "A giant glowing potato hangs from a crane over a winter crowd in an Idaho downtown.",
+      "where": "picture: 19",
+      "verdict": "confirmed",
+      "source_checked": "https://idahopotatodrop.com/; https://idahopotato.com/pressroom/it-was-noisy-in-boise-with-new-years-eve-revelers-celebrating-as-a-giant-idaho-potato-dropped-at-midnight",
+      "note": "The site describes a glowing potato lowered by a crane company in downtown Caldwell. That event is confetti-free; the few specks in the sky read as stars or light snow."
+    },
+    {
+      "n": 43,
+      "claim": "A giant lit MoonPie is lowered down the front of a tall building over a crowd with Mardi Gras beads.",
+      "where": "picture: 19b",
+      "verdict": "confirmed",
+      "source_checked": "https://www.mobilecountyal.gov/community_events/moonpie-over-mobile-new-years-eve-celebration-2025-12-31/; https://www.fox10tv.com/2026/01/01/thousands-gather-moon-pie-over-mobile-new-years-celebration/",
+      "note": "Size, building, crowd and the Mardi Gras link are described. Checked on the re-rendered clip 19b_v5, in which nothing falls from the sky."
+    },
+    {
+      "n": 44,
+      "claim": "A string-lit onion is lowered at the front of the gabled town hall in St George's, with palms and a crowd.",
+      "where": "picture: 19c",
+      "verdict": "confirmed",
+      "source_checked": "https://www.gotobermuda.com/our-island/festivals-holidays/bermudas-top-events; https://www.royalgazette.com/general/news/article/20231215/st-george-prepares-for-new-years-eve-celebrations/; https://bernews.com/tag/st-georges-nye-party/",
+      "note": "The tourism site says it is lowered from the top of the town hall. Photographs on the news site show the same gable, round window, white trim and palms; the wall there looks more orange-red than pink, and the onion has a green top."
+    },
+    {
+      "n": 45,
+      "claim": "Follow for more science and history",
+      "where": "on-screen: end card",
+      "verdict": "confirmed",
+      "source_checked": "script/new-year-ball.txt",
+      "note": "A request to viewers, with no factual claim to source."
+    },
+    {
+      "n": 46,
+      "claim": "CHARLES SCOTT (name plate on the carpenter on deck and on one of the six survivors on the beach)",
+      "where": "on-screen: name plate, shots 04s and 10",
+      "verdict": "confirmed",
+      "source_checked": "Asiatic Journal vol. 2, July 1816, pp. 32-34, https://archive.org/details/in.ernet.dli.2015.530479",
+      "note": "His name, trade and survival are recorded. On the beach the plate now lies across the legs of the man in the pale shirt, the same figure as on deck, and touches no one else. Which man he is, and his looks, are invented, as the script file states."
+    }
+  ]
+}
