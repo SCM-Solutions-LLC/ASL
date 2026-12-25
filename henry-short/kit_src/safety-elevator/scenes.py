@@ -15,7 +15,7 @@ from mathutils import Vector as V
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kit import *  # noqa: E402,F403
-from kit import A, FPS, S, Car, Trek, Puppet, Rope, blink, box, camera, capsule, clay, co, crate, crowd, egg, glow, hall, keys, lamp, merge, mesh, planted, platform, rails, react, rot, rz, setup, spring, stance, stroll, tube, wob, wood, world  # noqa: E402
+from kit import A, FPS, S, Car, Trek, Puppet, Rope, blink, box, camera, capsule, clay, co, crate, crowd, egg, glow, hall, keys, lamp, merge, mesh, planted, platform, rails, react, rot, rz, setup, spring, stance, tube, wob, wood, world  # noqa: E402
 
 IDLE = {"L": (0.25, -0.07, 0.75), "R": (-0.25, -0.07, 0.75)}
 
@@ -180,7 +180,6 @@ def fair(people):
 
 def shot_hook():
     P = fair(True)
-    late = dict(p=Puppet(71, "m", "fair", "quiff", (0.20, 0.09, 0.03), (0.16, 0.075, 0.030), (0.10, 0.20, 0.22), (0.10, 0.09, 0.09), "top", (0.05, 0.030, 0.020), size=1.0), at=A([-2.35, 1.25, 0.0]), yaw=1.45, turn=-0.75)
     cam = camera((0.50, -8.4, 2.55), (-0.03, 0, 2.62), 47, 1.1, (-0.3, -0.4, 4.6))
     p0 = cam.location.copy()
 
@@ -188,7 +187,6 @@ def shot_hook():
         P["act"](t * 0.60, 0, 0)
         for c in P["people"]:
             react(c, t * 0.8)
-        stroll(late, t)
         cam.location = p0 + V((0, 0.10 * t, 0.02 * t))
     return frame
 

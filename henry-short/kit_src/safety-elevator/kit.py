@@ -14,7 +14,7 @@ from mathutils import Vector as V
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 bpy.ops.wm.read_factory_settings(use_empty=True)
 from head import clay  # noqa: E402
-from motion import Trek, blink, keys, planted, rz, spring, stance, walk, wob  # noqa: E402
+from motion import Trek, blink, keys, planted, rz, spring, stance, wob  # noqa: E402
 from puppet import A, Puppet, capsule, egg, lump, merge, mesh, rot  # noqa: E402
 
 FPS = 30
@@ -414,17 +414,6 @@ def react(c, t):
     calm = dict(smile=0.35, awe=0.15)
     face = {n: calm.get(n, 0) * (1 - q) + c["face"].get(n, 0) * q for n in {*calm, *c["face"]}}
     p.pose(at, c["yaw"], (-0.04 - 0.05 * q + 0.015 * wob(t, sd, 0.8), 0.030 * wob(t, sd + 1, 0.8)), hands, {}, feet, (0.10 * wob(t, sd + 3, 0.6), c["pitch"] * (0.80 + 0.20 * q), 0.07 * wob(t, sd + 4, 0.6)), face, blink(t, sd), (0, 0.6), swing=(0.02 * wob(t - 0.2, sd), 0.025 * wob(t - 0.2, sd + 1, 0.8)))
-
-
-def stroll(c, t):
-    """A latecomer walking in, looking up."""
-    p, k = c["p"], c["p"].size
-    s = 0.80 * t + 0.1
-    at, feet, toe, ph = walk(c["at"], c["yaw"], k, s)
-    b = at
-    f = {q: rz(-c["yaw"]) @ (v - b) / k for q, v in feet.items()}
-    m = math.sin(ph)
-    p.pose(b, c["yaw"], (0.05, 0.02 * m), {"L": (0.24, -0.06 + 0.17 * m, 0.77 + 0.03 * abs(m)), "R": (-0.24, -0.06 - 0.17 * m, 0.77 + 0.03 * abs(m))}, {}, f, (c["turn"], 0.36, 0.03 * m), dict(awe=0.6, smile=0.2), blink(t, 3.3), (0, 0.6), twist=-0.10 * m, toe=toe)
 
 
 def platform():
