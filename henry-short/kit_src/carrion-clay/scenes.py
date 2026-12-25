@@ -480,8 +480,9 @@ def bed(B, yaw, made=True, used=True):
     return W
 
 
-def ward(mood="day"):
-    """A long ward of 1885: pale plaster, tall windows down both walls, iron beds head to the wall. mood: day, night, morning."""
+def ward(mood="day", patients=False):
+    """A long ward of 1885: pale plaster, tall windows down both walls, iron beds head to the wall. mood: day, night, morning.
+    patients: the other beds hold sleeping patients (a head on the pillow, legs under the blanket)."""
     sky = {"day": ((0.80, 0.88, 1.0), 1.3), "night": ((0.10, 0.14, 0.30), 0.5), "morning": ((1.0, 0.86, 0.62), 1.8)}[mood]
     world((0.6, 0.66, 0.75) if mood != "night" else (0.12, 0.14, 0.22), {"day": 0.35, "night": 0.06, "morning": 0.30}[mood])
     plaster, dado = clay("wardwall", (0.58, 0.60, 0.52), 0.85, 0.08, far=True), clay("warddado", (0.22, 0.30, 0.27), 0.8, 0.08, far=True)
@@ -508,7 +509,11 @@ def ward(mood="day"):
     for x in (-WARD_X, WARD_X):
         for y in WARD_Y:
             if (x, y) != CARRION_BED:
-                bed((x, y), -math.pi / 2 if x > 0 else math.pi / 2)
+                Wb = bed((x, y), -math.pi / 2 if x > 0 else math.pi / 2, made=not patients)
+                if patients:
+                    i = int(3 * x + 7 * y) % 4
+                    mesh("sleeper", *egg(Wb((0, 0.62, 0.80)), (0.11, 0.11, 0.12)), clay(f"sleeperskin{i}", ((0.55, 0.36, 0.24), (0.66, 0.46, 0.32), (0.42, 0.27, 0.17), (0.60, 0.42, 0.28))[i], 0.8, 0.05))
+                    mesh("sleeperhair", *egg(Wb((0, 0.68, 0.84)), (0.115, 0.10, 0.10)), clay(f"sleeperhair{i}", ((0.05, 0.04, 0.03), (0.30, 0.28, 0.26), (0.10, 0.06, 0.03), (0.55, 0.55, 0.52))[i], 0.9, 0.05))
     lamp("AREA", (0, -3.5, 2.2), {"day": 40, "night": 8, "morning": 30}[mood], (0.9, 0.85, 0.8), 3.0, (0, 1, 1.2))
 
 
@@ -736,6 +741,29 @@ def apparatus(name="apparatus"):
     return group(parts, name)
 
 
+def shot_02():
+    """The ward by day. Carrión walks towards us between the beds, a notebook held to his chest; he stops and looks at the one empty, made bed."""
+    ward("day", patients=True)
+    bed(CARRION_BED, -math.pi / 2, made=True, used=False)
+    him = carrion()
+    book = group(notebook((0, 0, 0), open_=False), "book")
+    go = Trek((0.30, 3.10, 0), 0.0, 2.85, 2.55, turn=0.55, turn_at=0.20)
+    cam = camera((-0.35, -2.40, 1.60), (0.95, 0.80, 0.85), 34, 3.0, (0.30, 0.3, 1.4))  # across the aisle: the right-hand row, with the one empty bed, reads
+    p0 = cam.location.copy()
+
+    def frame(t):
+        at, yaw, feet, toe, arms = go.at(t)
+        stop = float(keys(t, (2.4, 0), (2.9, 1)))
+        hold_ = A([-0.10, -0.24, 1.12])
+        h = play(him, t, at, yaw, 1.0, feet=feet, toe=toe, arms=arms * 0.6, R=tuple(hold_),
+                 head=((0, (0.0, -0.05, 0)), (2.3, (0.0, -0.02, 0)), (2.9, (0.55, -0.12, 0.04)), (4.4, (0.60, -0.15, 0.05))),
+                 gaze=((0, (0, 0)), (2.5, (0.2, 0)), (2.9, (0.7, -0.3))), face=dict(focus=((0, 0.5), (2.4, 0.3)), grief=((2.6, 0.0), (3.2, 0.35)), dread=((2.8, 0.0), (3.4, 0.2))))
+        rot_to(book, yaw, 1.25)
+        book.location = V(tuple(world_of(him, h["R"] + A([0.02, -0.03, -0.02]))))
+        cam.location = p0 + V((0, 0.10 * stop, 0))
+    return frame
+
+
 def shot_12():
     """Daylight ward. A and B hurry down the aisle, A carrying the transfusion kit on a tray. They turn to the bed;
     B looks at A, doubtful; A nods. A starts to set the tray down on the bedside table. Never connected."""
@@ -822,7 +850,7 @@ def world_of_at(at, yaw, size, q):
     return A([at[0], at[1], -0.012]) + rz(yaw) @ (A(q, float) * size)
 
 
-SHOTS = {"01a-plea": shot_01a, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07, "09-fever": shot_09, "10-notebook": shot_10, "11-caught": shot_11, "12-transfusion": shot_12, "13-empty-bed": shot_13}
+SHOTS = {"01a-plea": shot_01a, "02-ward": shot_02, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07, "09-fever": shot_09, "10-notebook": shot_10, "11-caught": shot_11, "12-transfusion": shot_12, "13-empty-bed": shot_13}
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 ap = argparse.ArgumentParser()
