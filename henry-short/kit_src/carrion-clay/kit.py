@@ -1,21 +1,19 @@
-"""Everything the shots of the safety-elevator short are built from, all clay, all made here.
-The hall, crowd, clothes, crates and knife are invented: no picture of the 1854 exhibit is known. The toothed uprights, the
-spring on top of the frame and the man on the platform follow the Practical Mechanic's Journal, July 1854 (see SOURCES)."""
+"""What the shots of the accelerator-head short are built from, all clay, all made here: the hall with its magnets, the beam, rooms and props.
+The hall, magnets, door, sign, rooms, clothes and the man's looks are invented; the figure is not a likeness of Anatoli Bugorski.
+The clay tools (setup to tube) come from the safety-elevator short."""
 import math
 import sys
 from pathlib import Path
-from random import Random
 
 import bpy
 import numpy as np
-from mathutils import Matrix
 from mathutils import Vector as V
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 bpy.ops.wm.read_factory_settings(use_empty=True)
-from head import clay  # noqa: E402
+from head import RF, SIZE, clay, surf  # noqa: E402
 from motion import Trek, blink, keys, planted, rz, spring, stance, wob  # noqa: E402
-from puppet import A, Puppet, capsule, egg, lump, merge, mesh, rot  # noqa: E402
+from puppet import A, REST, Puppet, capsule, egg, lump, merge, mesh, rot  # noqa: E402
 
 FPS = 30
 S = bpy.context.scene
@@ -84,11 +82,6 @@ def glow(col, k):
     return m
 
 
-def wood(name, col, axis=0, scale=1.0):
-    """Planks rolled from clay, with the grain dragged in by a tool."""
-    return clay(name, col, 0.72, 0.35, grain=axis)
-
-
 def box(c, size, m, bev=0.02, rot=(0, 0, 0), n=None):
     """A slab of clay: rounded edges that are not quite straight."""
     h = A(size, float) / 2
@@ -119,370 +112,135 @@ def tube(pts, r, m, n=12):
     return mesh("tube", *merge([capsule(a, b, r, r, n, 3) for a, b in zip(pts, pts[1:])]), m)
 
 
-def rope(a, b, r, m, turns_per_m=9):
-    """Three strands twisted round each other."""
-    a, b = A(a, float), A(b, float)
-    L = np.linalg.norm(b - a)
-    d = (b - a) / L
-    x = np.cross(d, (0, 1, 0))
-    x /= np.linalg.norm(x)
-    y = np.cross(d, x)
-    n, k = int(L * 90), 8
-    VV, F = [], []
-    for s in range(3):
-        o = len(VV)
-        for i in range(n + 1):
-            t = i / n
-            q = t * L * turns_per_m * math.tau + s * math.tau / 3
-            c = a + d * L * t + (x * math.cos(q) + y * math.sin(q)) * r * 0.52
-            VV += [c + (x * math.cos(w) + y * math.sin(w)) * r * 0.56 for w in np.arange(k) * math.tau / k]
-        F += [(o + i * k + j, o + i * k + (j + 1) % k, o + (i + 1) * k + (j + 1) % k, o + (i + 1) * k + j) for i in range(n) for j in range(k)]
-    return mesh("rope", A(VV), F, m)
-
-
-OAK, PINE, DARK = (0.36, 0.150, 0.045), (0.52, 0.27, 0.085), (0.15, 0.055, 0.022)
-X0 = 0.98  # half the distance between the inner faces of the uprights
-
-
-class Upright:
-    """A guide post; saw teeth stand out of its inner side by `set(heights)`, one height for each tooth (0 to 1)."""
-    P, H = 0.155, 0.075
-
-    def __init__(self, x, z0, z1, m, on=1.0):
-        self.x, self.z0, self.z1, self.s = x, z0, z1, -1 if x > 0 else 1
-        self.n = int((z1 - z0) / self.P)
-        VV = self._v(np.ones(self.n))
-        k = len(VV) // 2
-        F = [tuple(range(k)), tuple(range(2 * k - 1, k - 1, -1))] + [(i, (i + 1) % k, k + (i + 1) % k, k + i) for i in range(k)]
-        self.o = mesh("upright", VV, F, m)
-        self.o.data.polygons.foreach_set("use_smooth", [False] * len(self.o.data.polygons))
-        b = self.o.modifiers.new("b", "BEVEL")
-        b.width, b.segments, b.limit_method = 0.016, 4, "ANGLE"
-        if on < 1:
-            self.set(np.full(self.n, on))
-
-    def _v(self, q):
-        p, h, z0, w = self.P, self.H, self.z0, 0.17
-        prof = [(-w, z0)]
-        for i in range(self.n):  # flat on top of each tooth, sloping below: a catch coming down is held
-            a = max(0.02, q[i])
-            prof += [(0.0, z0 + i * p), (h * a, z0 + (i + 1) * p - 0.022), (h * a, z0 + (i + 1) * p - 0.004)]
-        prof += [(0.0, self.z1), (-w, self.z1)]
-        return [(self.x + self.s * a, y, z) for y in (-0.10, 0.10) for a, z in prof]
-
-    def set(self, q):
-        co(self.o, self._v(q))
-
-
-def upright(x, z0, z1, m):
-    return Upright(x, z0, z1, m).o
-
-
 def co(o, P):
     o.data.vertices.foreach_set("co", np.ascontiguousarray(P, np.float32).ravel())
     o.data.update()
 
 
-class Rope:
-    """A laid rope of three strands that can part: strand by strand, then altogether."""
-
-    def __init__(self, r, m, L=6.0, n=300, turns=6):
-        self.r, self.L, self.n, self.turns, self.k = r, L, n, turns, 8
-        self.o = [mesh("rope", *self._mesh(h), m) for h in (0, 1)]
-
-    def _half(self, path, L, pops, end, seed):
-        """path(s) for s metres from the end that holds; the last 0.3 m can fray."""
-        S_ = np.linspace(0, L, self.n + 1)
-        C = A([path(s) for s in S_])
-        d = np.gradient(C, axis=0)
-        d /= np.linalg.norm(d, axis=1)[:, None]
-        x = np.cross(d, (0, 1.0, 0.001))
-        x /= np.linalg.norm(x, axis=1)[:, None]
-        y = np.cross(d, x)
-        out = []
-        for j in range(3):
-            q = S_ * self.turns * math.tau * (1 if not end else -1) + j * math.tau / 3
-            u = np.clip((S_ - (L - 7 * self.r)) / (7 * self.r), 0, 1)
-            flare = self.r * (0.52 + pops[j] * (1.9 + 0.5 * math.sin(seed + j)) * u ** 2)
-            c = C + (x * np.cos(q)[:, None] + y * np.sin(q)[:, None]) * flare[:, None] - d * (pops[j] * self.r * 2.2 * u ** 2)[:, None]
-            w = self.r * 0.56 * (1 - 0.55 * pops[j] * u ** 3)
-            for a in np.arange(self.k) * math.tau / self.k:
-                out.append(c + (x * math.cos(a) + y * math.sin(a)) * w[:, None])
-        V_ = np.stack(out, 0).reshape(3, self.k, self.n + 1, 3).transpose(0, 2, 1, 3).reshape(-1, 3)
-        return V_
-
-    def _mesh(self, h):
-        V_ = self._half(lambda s: (0, 0, s), self.L / 2, (0, 0, 0), h, 0)
-        k, n, F = self.k, self.n, []
-        for s in range(3):
-            o = s * (n + 1) * k
-            F += [(o + i * k + j, o + i * k + (j + 1) % k, o + (i + 1) * k + (j + 1) % k, o + (i + 1) * k + j) for i in range(n) for j in range(k)]
-        return V_, F
-
-    def set(self, low, high, at, pops=(0, 0, 0), up=0.0, low_path=None, low_len=None):
-        """Held at `low` (moving) and `high`; parts at height `at`; `up` = how far the upper end has sprung back."""
-        low, high = A(low, float), A(high, float)
-        ll = at - low[2] if low_len is None else low_len
-        lp = low_path or (lambda s: low + (0, 0, s))
-        co(self.o[0], self._half(lp, max(0.02, ll), pops, 0, 1))
-        lu = max(0.05, high[2] - at - up)
-        co(self.o[1], self._half(lambda s: high - (0, 0, s), lu, pops, 1, 4))
+ZB = 1.36  # height of the beam in the hall
+BLUE, COPPER, STEEL, SUN = (0.030, 0.115, 0.30), (0.62, 0.20, 0.055), (0.34, 0.36, 0.39), (1.0, 0.62, 0.12)
 
 
-class Car:
-    """The platform with its frame, moved by `place`. Its spring and catches are bent by `q`: 0 held back, 1 let go."""
-    TIE = 1.78 + 0.36
-
-    def __init__(self, mech=True, plain=False):
-        before = set(bpy.data.objects)
-        oak, dark = wood("oak", OAK), wood("dark", DARK)
-        iron, self.steel = clay("iron", (0.045, 0.048, 0.055), 0.42, 0.25), clay("steel", (0.30, 0.31, 0.33), 0.32, 0.15)
-        for i in range(9):
-            box((0, -0.80 + 0.2 * i, -0.03), (1.72, 0.19, 0.06), wood(f"plank{i}", tuple(c * (0.85 + 0.12 * (i * 7 % 4)) for c in OAK)), 0.012)
-        for y in (-0.83, 0.83):
-            box((0, y, -0.115), (1.76, 0.10, 0.12), dark)
-        for x in (-0.80, 0.80):
-            box((x, 0, -0.115), (0.12, 1.6, 0.12), dark)
-            box((x, 0, 0.89), (0.12, 0.15, 1.76), oak, 0.025)
-            tube([(x * 0.93, 0, 1.42), (x * 0.60, 0, 1.76)], 0.035, dark)
-            for q in (0.12, 1.62):
-                mesh("bolt", *egg((x, -0.085, q), (0.030, 0.022, 0.030)), iron)
-        box((0, 0, 1.78), (1.84, 0.17, 0.15), oak, 0.025)
-        self.hemp = clay("hemp", (0.62, 0.42, 0.19), 0.9, 0.7)
-        self.knot = mesh("knot", *merge([egg((0, 0, 0), (0.062, 0.062, 0.05)), egg((0.02, -0.02, 0.06), (0.050, 0.050, 0.035))]), self.hemp)
-        self.knot.location = (0, 0, 2.13 if mech else 1.88)
-        self.leaf = self.link = self.post = None
-        if mech:
-            self.post = box((0, 0, 1.95), (0.13, 0.14, 0.24), iron)
-            self.leaf = [mesh("leaf", *self._leaf(k, 0), self.steel) for k in range(3)]
-            self.link = [mesh("link", *self._link(s, 0), clay("catch", (0.50, 0.020, 0.018), 0.42, 0.2)) for s in (-1, 1)]
-            for s in (-1, 1):
-                mesh("pivot", *egg((s * 0.76, -0.045, 1.92), (0.034, 0.026, 0.034)), self.steel)
-                box((s * 0.76, 0.055, 1.89), (0.075, 0.035, 0.12), iron)
-        self.root = bpy.data.objects.new("car", None)
-        S.collection.objects.link(self.root)
-        self.parts = [o for o in bpy.data.objects if o not in before and o is not self.root]
-        for o in self.parts:
-            o.parent = self.root
-
-    @staticmethod
-    def _leaf(k, q):
-        w = (0.62, 0.44, 0.27)[k] * (1 + 0.035 * q)
-        sag = 0.15 - 0.115 * q
-        pts = [(w * t, 0, 1.78 + 0.30 - sag * (w * t / 0.62) ** 2 - 0.026 * k) for t in np.linspace(-1, 1, 15)]
-        return merge([capsule(a, b, 0.028, 0.028, 12, 3, flat=0.55) for a, b in zip(pts, pts[1:])])
-
-    @staticmethod
-    def _link(s, q):
-        """A bent lever on a pivot: the spring's end lifts its inner arm, so its outer arm drops into the teeth."""
-        e = A([0.62 * (1 + 0.035 * q), 0, 1.78 + 0.30 - (0.15 - 0.115 * q)])
-        th = 1.02 - 0.89 * q
-        c = A([0.76, 0, 1.92])
-        p = [e * (s, 1, 1), c * (s, 1, 1), (c + 0.20 * A([math.cos(th), 0, math.sin(th)])) * (s, 1, 1)]
-        return merge([capsule(p[0], p[1], 0.028, 0.032, 12, 5), capsule(p[1], p[2], 0.040, 0.030, 12, 5)])
-
-    def spring(self, q, dz=0.0):
-        for k, o in enumerate(self.leaf):
-            co(o, self._leaf(k, q)[0])
-            o.location.z = dz
-        for s, o in zip((-1, 1), self.link):
-            co(o, self._link(s, q)[0])
-
-    def place(self, z, x=0.0, y=0.0, tilt=0.0):
-        self.root.location, self.root.rotation_euler = (x, y, z), (0, tilt, 0)
-
-
-def rails(top=9.5, teeth=1.0, base=True):
-    pine, dark = wood("pine", PINE, 2), wood("dark2", DARK)
-    out = []
-    for x in (-X0, X0):
-        out.append(Upright(x, 0.05, top, pine, teeth))
-        if base:
-            box((x * 1.09, 0, 0.09), (0.62, 0.75, 0.20), dark)
-    return out
-
-
-def crate(c, size, m, rot=0.0):
-    x, y, z = size
-    box((*c[:2], c[2] + z / 2), (x * 0.94, y * 0.94, z * 0.96), m, 0.01, (0, 0, rot))
-    R = lambda a, b: (c[0] + a * math.cos(rot) - b * math.sin(rot), c[1] + a * math.sin(rot) + b * math.cos(rot))  # noqa: E731
-    d = wood("slat", tuple(v * 1.0 for v in PINE))
-    for h in (0.05, z - 0.05):
-        for sy in (-1, 1):
-            box((*R(0, sy * y / 2), c[2] + h), (x, 0.03, 0.08), d, 0.01, (0, 0, rot))
-        for sx in (-1, 1):
-            box((*R(sx * x / 2, 0), c[2] + h), (0.03, y, 0.08), d, 0.01, (0, 0, rot))
-    for sx in (-1, 1):
-        for sy in (-1, 1):
-            box((*R(sx * x / 2, sy * y / 2), c[2] + z / 2), (0.07, 0.07, z), d, 0.012, (0, 0, rot))
-
-
-def hall():
-    """An iron and glass hall by gaslight: slender columns, a gallery, round ribs and night behind the panes."""
-    iron = clay("hall", (0.030, 0.085, 0.115), 0.5, 0.2, far=True)
-    gold = clay("gilt", (0.55, 0.30, 0.07), 0.45, 0.2, far=True)
-    red = clay("bunting", (0.42, 0.018, 0.030), 0.85, 0.4, far=True)
-    floor = wood("floor", (0.17, 0.085, 0.045), 1, 0.7)
-    box((0, 6, -0.05), (40, 40, 0.1), floor)
-    W, Hc = 4.3, 6.2
-    warm = glow((1.0, 0.55, 0.17), 16)
-    for y in np.arange(3.2, 24, 3.4):
-        for s in (-1, 1):
-            tube([(s * W, y, 0), (s * W, y, Hc)], 0.12, iron, 16)
-            mesh("cap", *merge([egg((s * W, y, Hc), (0.24, 0.24, 0.14)), egg((s * W, y, 3.05), (0.20, 0.20, 0.09)), egg((s * W, y, 0.1), (0.24, 0.24, 0.16))]), gold)
-            tube([(s * (W - 0.12), y, 4.35), (s * (W - 0.55), y, 4.45)], 0.028, gold)
-            mesh("globe", *egg((s * (W - 0.62), y, 4.62), (0.13, 0.13, 0.15)), warm)
-        arc = [(W * math.cos(a), y, Hc + W * math.sin(a)) for a in np.linspace(0, math.pi, 25)]
-        tube(arc, 0.10, iron)
-        tube([(x * 0.90, yy, Hc + (z - Hc) * 0.90) for x, yy, z in arc], 0.035, gold, 8)
-    for a in np.linspace(0, math.pi, 13):
-        tube([(W * math.cos(a), 1.0, Hc + W * math.sin(a)), (W * math.cos(a), 24, Hc + W * math.sin(a))], 0.045, iron, 8)
-    for s in (-1, 1):  # galleries with railings and swags
-        box((s * (W + 1.3), 12, 3.05), (2.6, 24, 0.22), iron, 0.04)
-        tube([(s * W, 0, 4.0), (s * W, 24, 4.0)], 0.045, gold, 8)
-        for y in np.arange(0.2, 20, 0.36):
-            tube([(s * W, y, 3.15), (s * W, y, 4.0)], 0.018, iron, 6)
-        for y in np.arange(3.2, 20, 3.4):
-            t = np.linspace(0, 1, 13)
-            VV, F = [], []
-            for i, u in enumerate(t):
-                g = 4 * u * (1 - u)
-                VV += [(s * (W - 0.07 - 0.05 * math.sin(k * 1.6) * g), y + 3.4 * u, 3.98 - g * (0.30 + 0.34 * k / 5) - 0.10 * k / 5) for k in range(6)]
-            F = [(i * 6 + k, i * 6 + k + 1, (i + 1) * 6 + k + 1, (i + 1) * 6 + k) for i in range(12) for k in range(5)]
-            mesh("swag", VV, F, red)
-    # the glazed end wall: night outside, panes between ribs
-    ye = 23.5
-    nt = glow((0.018, 0.075, 0.17), 1.5)
-    box((0, ye + 0.3, 6), (30, 0.05, 20), nt, 0.001)
-    for a in np.linspace(0, math.pi, 17):
-        tube([(0, ye, Hc), (W * math.cos(a), ye, Hc + W * math.sin(a))], 0.05, iron, 6)
-    for r in (0.35, 0.68):
-        tube([(W * r * math.cos(a), ye, Hc + W * r * math.sin(a)) for a in np.linspace(0, math.pi, 25)], 0.05, iron, 6)
-    for x in np.linspace(-W, W, 10):
-        tube([(x, ye, 0), (x, ye, Hc)], 0.05, iron, 6)
-    for z in (1.6, 3.1, 4.6, 6.2):
-        tube([(-W, ye, z), (W, ye, z)], 0.06, iron, 6)
-    # glass over the vault
-    VV = [(1.03 * W * math.cos(a), y, Hc + 1.03 * W * math.sin(a)) for y in (1.0, 24) for a in np.linspace(0, math.pi, 25)]
-    mesh("glass", VV, [(i, i + 1, 26 + i, 25 + i) for i in range(24)], glow((0.014, 0.055, 0.13), 1.0))
+def magnet(x, L=1.05, y=0.0):
+    """One block of the ring: a blue yoke, copper coils that stick out at both ends, bolts and a yellow stripe."""
+    blue, cop, iron = clay("yoke", BLUE, 0.5, 0.3), clay("coil", COPPER, 0.42, 0.2), clay("foot", (0.05, 0.055, 0.065), 0.5, 0.3)
+    for z in (-0.33, 0.33):
+        box((x, y, ZB + z), (L, 0.86, 0.36), blue, 0.05)
+    box((x, y + 0.30, ZB), (L, 0.26, 0.40), blue, 0.03)
     for s in (-1, 1):
-        box((s * 7.0, 12, 5), (0.05, 26, 11), glow((0.012, 0.045, 0.10), 0.8), 0.001)
+        for z in (-0.105, 0.105):
+            tube([(x + s * (L / 2 + 0.05), y - 0.32, ZB + z), (x + s * (L / 2 + 0.05), y + 0.24, ZB + z)], 0.062, cop, 14)
+        mesh("bolt", *merge([egg((x + s * L * 0.38, y - 0.44, ZB + z), (0.034, 0.022, 0.034)) for z in (-0.42, -0.24, 0.24, 0.42)]), clay("bolt", STEEL, 0.35, 0.1))
+    box((x, y - 0.435, ZB + 0.33), (L * 0.56, 0.02, 0.075), clay("stripe", (0.90, 0.50, 0.03), 0.5, 0.2), 0.01)
+    for s in (-1, 1):
+        box((x + s * L * 0.30, y, (ZB - 0.51) / 2), (0.20, 0.62, ZB - 0.51), iron, 0.03)
 
 
-COATS = [(0.030, 0.042, 0.095), (0.075, 0.045, 0.028), (0.035, 0.075, 0.062), (0.060, 0.060, 0.070), (0.115, 0.045, 0.040), (0.10, 0.085, 0.055)]
-VESTS = [(0.55, 0.36, 0.10), (0.34, 0.33, 0.30), (0.10, 0.20, 0.22), (0.42, 0.10, 0.05)]
-GOWNS = [(0.055, 0.17, 0.24), (0.30, 0.105, 0.045), (0.16, 0.20, 0.085), (0.24, 0.085, 0.16), (0.42, 0.30, 0.16), (0.10, 0.09, 0.20)]
-STRAW = [(0.55, 0.36, 0.14), (0.60, 0.52, 0.40), (0.22, 0.10, 0.05), (0.40, 0.14, 0.12)]
+def pipe(x0, x1, y=0.0):
+    steel = clay("pipe", STEEL, 0.30, 0.12)
+    tube([(x0, y, ZB), (x1, y, ZB)], 0.050, steel, 18)
+    for x in (x0, x1):
+        if abs(x) < 3:
+            mesh("flange", *capsule((x - 0.018, y, ZB), (x + 0.018, y, ZB), 0.092, 0.092, 24, 3), steel)
 
 
-def crowd(look, spots):
-    """spots: (x, y, 'm' or 'f'); everyone turns to `look` and reacts in their own way."""
-    R = Random(11)
-    out = []
-    for i, (x, y, k) in enumerate(spots):
-        skin = ("fair", "fair", "brown", "tan", "fair", "dark", "fair")[i % 7]
-        dark = skin in ("brown", "dark")
-        hc = (0.03, 0.02, 0.015) if dark else R.choice([(0.05, 0.028, 0.015), (0.20, 0.09, 0.03), (0.32, 0.17, 0.06), (0.20, 0.19, 0.18), (0.12, 0.045, 0.02)])
-        if k == "m":
-            hat = "top" if R.random() < 0.72 else None
-            p = Puppet(i + 20, "m", skin, "crop" if dark else R.choice(["part", "quiff", "curls"]), hc, COATS[i % 6], VESTS[i % 4], R.choice([(0.09, 0.085, 0.09), (0.16, 0.12, 0.08), (0.05, 0.05, 0.06)]), hat, R.choice([(0.018, 0.018, 0.022), (0.05, 0.030, 0.020), (0.10, 0.10, 0.11)]), beard=R.random() < 0.35, size=R.uniform(0.96, 1.06))
-        else:
-            hat = "bonnet" if R.random() < 0.75 else None
-            p = Puppet(i + 20, "f", skin, "bun", hc, GOWNS[i % 6], hat=hat, hatc=STRAW[i % 4], shawl=R.choice([(0.40, 0.03, 0.04), (0.45, 0.38, 0.26), (0.05, 0.10, 0.14)]) if R.random() < 0.65 else None, size=R.uniform(0.90, 0.99))
-        dx, dy = look[0] - x, look[1] - y
-        yaw = math.atan2(dx, -dy)
-        pitch = min(0.62, 0.75 * math.atan2(look[2] - 1.5, math.hypot(dx, dy)))
-        out.append(dict(p=p, at=A([x, y, 0.0]), yaw=yaw, pitch=pitch, act=R.choice(["point", "gasp", "clutch", "rest", "gasp", "clutch"]), s=R.choice([-1, 1]), when=R.uniform(0.5, 1.9), seed=i + R.random(),
-                        face=R.choice([dict(awe=0.9), dict(awe=0.5, smile=0.3), dict(fear=0.45, awe=0.3), dict(awe=0.7, plead=0.4), dict(smile=0.6, awe=0.2)])))
-    return out
+def hall(gap=0.78):
+    """The ring at the place where the pipe is open: magnets left and right, a detector in the gap."""
+    wall, floor = clay("wall", (0.090, 0.165, 0.175), 0.85, 0.3, far=True), clay("floor", (0.115, 0.115, 0.120), 0.7, 0.3, far=True)
+    box((0, 0, -0.06), (14, 9, 0.12), floor)
+    for i in range(9):
+        box((-5.2 + 1.3 * i, 1.75, 2.2), (1.27, 0.16, 4.8), wall, 0.05)
+    lampm = glow((1.0, 0.86, 0.62), 5)
+    for x in (-1.95, 0.0, 1.95):
+        mesh("light", *capsule((x - 0.42, 1.55, 3.05), (x + 0.42, 1.55, 3.05), 0.055, 0.055), lampm)
+    for z, c in ((2.55, (0.42, 0.10, 0.035)), (2.42, (0.16, 0.20, 0.10)), (2.31, (0.05, 0.05, 0.06))):
+        tube([(-6, 1.58, z), (6, 1.58, z)], 0.045, clay("cable", c, 0.6, 0.2, far=True))
+    for s in (-1, 1):
+        magnet(s * (gap + 0.60))
+        magnet(s * (gap + 1.95))
+        pipe(*sorted((s * gap * 0.80, s * 6)))
+    dark, gold = clay("det", (0.075, 0.080, 0.095), 0.45, 0.25), clay("detface", (0.55, 0.30, 0.06), 0.4, 0.2)
+    box((-0.40, 0, 0.50), (0.40, 0.46, 1.0), dark, 0.04)  # the detector on its stand, just below the beam
+    box((-0.40, 0, 1.07), (0.34, 0.40, 0.14), gold, 0.03)
+    led = mesh("led", *egg((-0.40, -0.235, 0.93), (0.030, 0.022, 0.030)), glow((1.0, 0.05, 0.02), 9))
+    world((0.45, 0.60, 0.75), 0.30)
+    lamp("AREA", (-2.6, -3.8, 4.2), 330, (1.0, 0.83, 0.62), 2.0, (0, 0, 1.3))
+    lamp("AREA", (2.8, -2.4, 2.8), 95, (0.50, 0.72, 1.0), 1.8, (0, 0, 1.3))
+    lamp("AREA", (0, 1.2, 3.6), 130, (0.75, 0.88, 1.0), 1.4, (0, 0, 1.0))
+    return led
 
 
-def react(c, t):
-    """One onlooker: shifts weight, breathes, raises a hand when the knife goes up."""
-    p, sd, s, w = c["p"], c["seed"], c["s"], c["when"]
-    a, b = ("L", "R") if s > 0 else ("R", "L")
-    k = p.size
-    shift = (0.030 * wob(t, sd, 0.8), 0.020 * wob(t, sd + 5, 0.7), -0.012 + 0.010 * wob(t, sd + 2, 0.9))
-    at, feet = planted(c["at"], c["yaw"], k, shift, stance(c["at"], c["yaw"], k))
-    low = {a: (0.25 * s, -0.08, 0.75), b: (-0.25 * s, -0.06, 0.74)}
-    up = dict(point={a: (0.20 * s, -0.42, 1.42)}, gasp={a: (0.06 * s, -0.29, 1.17)}, clutch={a: (0.05 * s, -0.24, 1.05), b: (-0.07 * s, -0.25, 1.01)}, rest={}, cheer={a: (0.30 * s, -0.16, 1.60 + 0.07 * math.sin(9 * t + sd)), b: (-0.28 * s, -0.18, 1.52 + 0.07 * math.sin(9 * t + sd + 2))})[c["act"]]
-    hands = {}
-    for h in (a, b):
-        g = spring(t, (w - 0.2, low[h]), (w + 0.55, up.get(h, low[h])), f=1.6)
-        hands[h] = g + 0.016 * A([wob(t, sd + 7), wob(t, sd + 8), wob(t, sd + 9)])
-    q = float(keys(t, (w - 0.35, 0), (w + 0.25, 1)))
-    calm = dict(smile=0.35, awe=0.15)
-    face = {n: calm.get(n, 0) * (1 - q) + c["face"].get(n, 0) * q for n in {*calm, *c["face"]}}
-    p.pose(at, c["yaw"], (-0.04 - 0.05 * q + 0.015 * wob(t, sd, 0.8), 0.030 * wob(t, sd + 1, 0.8)), hands, {}, feet, (0.10 * wob(t, sd + 3, 0.6), c["pitch"] * (0.80 + 0.20 * q), 0.07 * wob(t, sd + 4, 0.6)), face, blink(t, sd), (0, 0.6), swing=(0.02 * wob(t - 0.2, sd), 0.025 * wob(t - 0.2, sd + 1, 0.8)))
+class Beam:
+    """A thin glowing line between points; drawn so that it can be seen."""
+
+    def __init__(self, a, b, r=0.0085, k=3.2, col=(1.0, 0.24, 0.01)):
+        a, b = A(a, float), A(b, float)
+        self.o = [mesh("beam", *capsule(a, b, r, r, 12, 3), glow(col, k))]
+
+    def on(self, yes):
+        for o in self.o:
+            o.hide_render = not yes
 
 
-def platform():
-    Z = 2.75
-    world((0.05, 0.10, 0.18), 0.35)
-    hall()
-    rails()
-    car = Car()
-    car.place(Z)
-    line = Rope(0.046, car.hemp)
-    tie = (0, 0, Z + Car.TIE)
-    fixed = set(bpy.data.objects)
-    pine = wood("cratewood", (0.36, 0.20, 0.085))
-    crate((-0.40, -0.28, Z), (0.62, 0.50, 0.46), pine)
-    crate((0.42, 0.42, Z), (0.62, 0.55, 0.55), pine, 0.12)
-    crate((0.50, -0.42, Z), (0.44, 0.40, 0.34), pine, -0.2)
-    for o in set(bpy.data.objects) - fixed:
-        o.parent, o.location = car.root, o.location - V((0, 0, Z))
-    # the inventor on a crate: his hat lifted to the crowd, then a knife laid against the only rope
-    him = Puppet(3, "m", "fair", "crop", (0.055, 0.028, 0.014), (0.022, 0.034, 0.075), (0.30, 0.004, 0.010), (0.085, 0.070, 0.060), beard=True, size=1.08)
-    hat = [o for o, _ in him._top(clay("felt", (0.018, 0.018, 0.022), 0.6, 0.3), clay("band", (0.26, 0.004, 0.010), 0.6, 0.3))]
-    for o in hat:
-        o.scale = (1.36 * 1.08,) * 3
-    knife = blade()
-    base, k, yaw = A([-0.42, -0.27, Z + 0.46]), 1.08, 0.10
-    cut = A([0, 0, tie[2] + 0.12])
-    feet = stance(base, yaw, k, 0.112)
-
-    def act(t, dz=0.0, cut_=1.0):
-        """0 to 3 s: the hat goes up, the knife comes to the rope. After that: a look at the rope, a look at us, two slow strokes."""
-        up = A([0, 0, dz])
-        bs, ct, f0 = base + up, cut + up, {s: p + up for s, p in feet.items()}
-        saw = cut_ * 0.055 * math.sin(math.tau * 0.75 * (t - 4.1)) * float(keys(t, (3.9, 0), (4.4, 1)))
-        lean = keys(t, (0.2, (0, 0)), (1.0, (0.0, -0.05)), (1.5, (0, -0.04)), (2.4, (0, 0.05)))
-        shift = A([0.035 * lean[1] / 0.05 + 0.006 * wob(t, 1), 0.006 * wob(t, 2), -0.012 + 0.008 * wob(t, 3, 1.2)])
-        at, ft = planted(bs, yaw, k, shift, f0)
-        loc = lambda p: rz(-yaw) @ (A(p) - at) / k  # noqa: E731
-        g = spring(t, (1.15, bs + (0.36, -0.40, 0.98)), (1.65, bs + (0.42, -0.42, 1.45)), (2.25, ct + (-0.17, -0.12, -0.03)), f=1.9, z=0.75) + (saw, 0, 0)
-        d = keys(t, (1.15, (0.55, -0.55, 0.5)), (2.2, (0.985, 0.155, 0.12)))
-        wv = spring(t, (0.1, bs + (-0.36, -0.40, 1.12)), (0.85, bs + (-0.50, -0.20, 1.72)), (3.2, bs + (-0.50, -0.20, 1.72)), (3.9, bs + (-0.46, -0.28, 1.55)), f=1.5, z=0.5)
-        sway = 0.05 * math.sin(math.tau * 1.1 * (t - 0.9)) * float(keys(t, (0.8, 0), (1.1, 1), (2.0, 1), (2.6, 0)))
-        wv = wv + (sway, 0, 0.3 * abs(sway))
-        tilt = float(keys(t, (0.1, 0.0), (0.9, -0.45))) - 2.2 * sway
-        # the eyes go first, then the head
-        gz = keys(t, (1.0, (0, -0.35)), (1.25, (-0.9, 0.5)), (2.5, (-0.9, 0.6)), (2.75, (0, -0.3)), (3.3, (0, -0.2)), (3.5, (-0.9, 0.5)), (4.7, (-0.9, 0.5)), (4.9, (0, 0)))
-        hd = keys(t, (0.0, (-0.15, -0.05, 0.0)), (0.9, (0.10, -0.12, 0.05)), (1.2, (0.08, -0.12, 0.05)), (1.75, (0.42, 0.12, -0.04)), (2.55, (0.42, 0.12, -0.04)), (3.05, (0.02, -0.08, 0.08)), (3.4, (0.02, -0.08, 0.08)), (3.85, (0.40, 0.10, -0.05)), (4.75, (0.40, 0.10, -0.05)), (5.2, (0.0, 0.0, 0.09)))
-        w = {n: float(keys(t, *v)) for n, v in dict(smile=((0, 0.45), (0.8, 1.0), (1.3, 0.8), (1.8, 0.25), (2.6, 0.25), (3.0, 0.85), (3.5, 0.8), (3.9, 0.15), (4.7, 0.15), (5.1, 0.95)), awe=((2.6, 0.0), (3.0, 0.22), (3.5, 0.1), (3.9, 0.0), (4.8, 0), (5.1, 0.30)), focus=((1.3, 0), (1.9, 0.8), (2.5, 0.8), (2.8, 0), (3.5, 0), (3.9, 0.9), (4.7, 0.9), (4.95, 0)), laugh=((0.3, 0), (0.8, 0.45), (1.2, 0.35), (1.5, 0))).items()}
-        shut = max(blink(t, 1.2), math.sin(math.pi * min(1, max(0, (t - 2.62) / 0.2))) ** 2)
-        him.pose(at, yaw, (0.01 * wob(t, 4), float(lean[1])), {"L": loc(g) + (-0.045, -0.02, -0.06), "R": loc(wv) + (0.03, 0, -0.07)}, {"L": (0.8, -0.3, -0.7), "R": (-0.6, 0.3, -0.8)}, ft, hd + 0.012 * A([wob(t, 6), wob(t, 7), wob(t, 8)]), w, shut, gz,
-                 {"L": (loc(g), rz(-yaw) @ d), "R": (loc(wv), (0.2, 1, 0.1))}, swing=(0.0, 0.6 * float(lean[1])))
-        for o in hat:
-            o.rotation_euler, o.location = (0.10, tilt, 0), wv + rot("Y", tilt) @ A([-0.20, 0, -0.06])
-        x = d / np.linalg.norm(d)
-        n = np.cross(x, (0, 0, 1.0))
-        n /= np.linalg.norm(n)
-        z = np.cross(n, x)
-        for o in knife:
-            o.matrix_world = Matrix(np.vstack([np.column_stack([x, z, n, g]), [0, 0, 0, 1]]).tolist())
-    return dict(act=act, cut=cut, car=car, line=line, him=him, hat=hat, knife=knife, base=base, yaw=yaw, k=k, feet=feet)
+def room(wallc, floorc, y=1.5, light=1.0, warm=(1.0, 0.84, 0.64)):
+    wall, floor, skirt = clay("wall", wallc, 0.85, 0.3, far=True), clay("floor", floorc, 0.75, 0.3, far=True), clay("skirt", tuple(c * 0.45 for c in wallc), 0.7, 0.3, far=True)
+    box((0, y + 0.08, 2.2), (12, 0.16, 5.0), wall)
+    box((0, 0, -0.06), (12, 9, 0.12), floor)
+    box((0, y - 0.03, 0.55), (12, 0.08, 1.1), skirt, 0.03)
+    world((0.6, 0.68, 0.8), 0.32 * light)
+    lamp("AREA", (-2.4, -3.6, 3.8), 270 * light, warm, 1.8, (0, 0, 1.3))
+    lamp("AREA", (2.6, -2.2, 2.6), 85 * light, (0.55, 0.75, 1.0), 1.6, (0, 0, 1.3))
 
 
-def blade():
-    """A broad work knife along +X with the fist at the origin and its edge down."""
-    L = 0.42
-    prof = [(0.06, 0.030), (L * 0.80, 0.036), (L + 0.03, -0.018), (L * 0.85, -0.050), (0.06, -0.040)]
-    VV = [(a, b, t) for t in (-0.009, 0.009) for a, b in prof]
-    k = len(prof)
-    o = mesh("blade", VV, [tuple(range(k)), tuple(range(2 * k - 1, k - 1, -1))] + [(i, (i + 1) % k, k + (i + 1) % k, k + i) for i in range(k)], clay("bright", (0.62, 0.66, 0.70), 0.38, 0.2))
-    o.data.polygons.foreach_set("use_smooth", [False] * len(o.data.polygons))
-    b = o.modifiers.new("b", "BEVEL")
-    b.width, b.segments = 0.006, 3
-    return [o, mesh("handle", *merge([capsule((-0.09, 0, 0), (0.07, 0, 0), 0.026, 0.028)]), clay("handle", (0.10, 0.035, 0.018), 0.6, 0.3))]
+def desk(z=0.80):
+    """A control desk: dials, rows of lamps and a telephone. Returns the lamp that goes red."""
+    top, front, cream = clay("desk", (0.20, 0.085, 0.030), 0.6, 0.3), clay("panel", (0.16, 0.24, 0.22), 0.55, 0.25), clay("dial", (0.80, 0.74, 0.58), 0.6, 0.2)
+    box((0, -0.62, z), (2.6, 0.62, 0.07), top, 0.03)
+    box((0, -0.62, z / 2), (2.4, 0.50, z - 0.05), clay("deskf", (0.12, 0.050, 0.020), 0.7, 0.3), 0.03)
+    box((0, 1.28, 1.95), (3.4, 0.22, 1.7), front, 0.05)
+    black = clay("needle", (0.03, 0.03, 0.035), 0.5, 0.1)
+    for i, x in enumerate((-1.05, -0.35, 0.35, 1.05)):
+        mesh("dial", *egg((x, 1.17, 2.38), (0.235, 0.045, 0.235)), cream)
+        a = 0.5 + 0.6 * i
+        tube([(x, 1.10, 2.38), (x + 0.17 * math.cos(a), 1.10, 2.38 + 0.17 * math.sin(a))], 0.015, black, 8)
+    cols = [(0.9, 0.55, 0.10), (0.15, 0.75, 0.30), (0.9, 0.80, 0.50)]
+    for i in range(9):
+        for j in range(3):
+            if (i, j) != (6, 1):
+                mesh("key", *egg((-1.2 + 0.30 * i, 1.16, 1.98 - 0.17 * j), (0.040, 0.030, 0.040)), glow(cols[(i * 5 + j * 3) % 3], 0.9))
+    return mesh("alarm", *egg((0.60, 1.13, 1.81), (0.085, 0.06, 0.085)), glow((1.0, 0.03, 0.01), 8))
+
+
+def book(at, yaw=0.0):
+    page, cover = clay("page", (0.80, 0.76, 0.64), 0.8, 0.15), clay("cover", (0.30, 0.025, 0.020), 0.6, 0.2)
+    at = A(at, float)
+    box(at, (0.56, 0.38, 0.03), cover, 0.012, (0, 0, yaw))
+    for s in (-1, 1):
+        box(at + rz(yaw) @ A([0.132 * s, 0, 0.024]), (0.25, 0.34, 0.028), page, 0.012, (0, 0, yaw))
+    ink = clay("ink", (0.06, 0.08, 0.20), 0.7, 0.1)
+    for s in (-1, 1):
+        for i in range(5):
+            q = [at + rz(yaw) @ A([0.132 * s + a, 0.12 - 0.052 * i, 0.041]) for a in (-0.09, 0.09 - 0.03 * (i % 3))]
+            if s < 0 or i < 2:
+                tube(q, 0.0055, ink, 6)
+
+
+def clock(c, r=0.34, start=20):
+    """A wall clock with the next five minutes marked in yellow. Returns the minute hand (turned about y)."""
+    c = A(c, float)
+    mesh("rim", *egg(c, (r * 1.12, 0.07, r * 1.12)), clay("rim", (0.10, 0.045, 0.025), 0.5, 0.2))
+    mesh("face", *egg(c - (0, 0.035, 0), (r, 0.06, r)), clay("face", (0.82, 0.77, 0.64), 0.7, 0.15))
+    ang = lambda m: math.pi / 2 - math.tau * m / 60  # noqa: E731
+    a = np.linspace(ang(start), ang(start + 5), 9)
+    y0 = c[1] - 0.108
+    VV = [(c[0], y0, c[2])] + [(c[0] + r * 0.84 * math.cos(q), y0, c[2] + r * 0.84 * math.sin(q)) for q in a]
+    mesh("five", VV, [(0, i, i + 1) for i in range(1, 9)], clay("five", (0.93, 0.50, 0.02), 0.6, 0.1))
+    dark = clay("tick", (0.03, 0.03, 0.035), 0.5, 0.1)
+    for m in range(0, 60, 5):
+        q = ang(m)
+        mesh("tick", *egg((c[0] + r * 0.86 * math.cos(q), c[1] - 0.082, c[2] + r * 0.86 * math.sin(q)), (0.017, 0.016, 0.017)), dark)
+    q = ang(start + 5) - 2.2
+    tube([(c[0], y0 - 0.015, c[2]), (c[0] + r * 0.45 * math.cos(q), y0 - 0.015, c[2] + r * 0.45 * math.sin(q))], 0.018, dark)
+    h = mesh("minute", *merge([capsule((0, 0, 0), (0, 0, r * 0.78), 0.015, 0.010), egg((0, 0, 0), (0.030, 0.022, 0.030))]), dark)
+    h.location = (c[0], y0 - 0.035, c[2])
+    return lambda m: setattr(h, "rotation_euler", (0, math.tau * m / 60, 0))

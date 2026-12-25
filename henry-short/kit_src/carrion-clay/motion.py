@@ -57,6 +57,27 @@ def stance(at, yaw, k, w=0.105):
     return {s: A(at, float) + rz(yaw) @ A([x * w * k, 0, 0]) for s, x in (("L", 1), ("R", -1))}
 
 
+def walk(start, yaw, k, s, stride=0.40):
+    """Feet of a walker who has covered s metres: one is always still on the floor. Returns (body, feet, toe pitch, phase)."""
+    d = rz(yaw) @ A([0, -1.0, 0])
+    side = rz(yaw) @ A([1.0, 0, 0])
+    feet, toe = {}, {}
+    for f, x, o in (("L", 1, 0.0), ("R", -1, 0.5)):
+        c = s / (2 * stride) + o
+        n, u = math.floor(c), c % 1
+        base = (n - o) * 2 * stride + stride * 0.5
+        if u < 0.5:
+            p, h, r = base, 0.0, 0.0
+        else:
+            v = (u - 0.5) * 2
+            p, h, r = base + 2 * stride * (0.5 - 0.5 * math.cos(math.pi * v)), 0.075 * math.sin(math.pi * v), 0.42 * math.sin(math.pi * min(1, v * 1.6)) * (v < 0.625)
+        feet[f] = A(start, float) + d * p + side * x * 0.075 * k + A([0, 0, h])
+        toe[f] = r
+    ph = s / stride * math.pi
+    body = A(start, float) + d * s + A([0, 0, -0.075 - 0.016 * math.cos(2 * ph)]) + side * 0.018 * math.sin(ph)
+    return body, feet, toe, ph
+
+
 class Trek:
     """Walk D metres in W seconds, stop with both feet side by side, then turn on the spot by small steps.
     Every footfall is planned, so a shoe is either still or in one eased swing, and the body never jumps."""

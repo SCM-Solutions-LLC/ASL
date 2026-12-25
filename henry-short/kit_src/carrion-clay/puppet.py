@@ -208,14 +208,14 @@ SKIN = {"fair": (0.66, 0.36, 0.25), "tan": (0.50, 0.26, 0.16), "brown": (0.24, 0
 class Puppet:
     def __init__(self, seed=0, sex="m", skin="fair", hair="part", hairc=(0.05, 0.028, 0.015), coat=(0.03, 0.035, 0.07), vest=(0.45, 0.02, 0.03), legs=(0.09, 0.085, 0.09),
                  hat=None, hatc=(0.02, 0.02, 0.024), shawl=None, beard=False, old=False, size=1.0):
-        modern, sex = sex == "now", "m" if sex == "now" else sex  # "now": a woman of today, in trousers and an open cardigan
+        modern, woman, sex = sex in ("now", "lab"), sex == "now", "m" if sex in ("now", "lab") else sex  # "now": a woman, "lab": a man, both in trousers and an open coat, no cravat
         self.o, self.size, self.sex, self.hat, self.beard = [], size, sex, hat, beard
         c = SKIN[skin]
         k = 0.45 if c[0] > 0.35 else 0.12
         self.skin = clay("clayskin", c)
         cheek = tuple(a * (1 - k) + k * b for a, b in zip(c, (0.80, 0.10, 0.09)))
         hm = clay("clayhair", hairc, 0.7, 0.6)
-        self.H = Head(hair, hat, old, sex == "f" or modern, seed)
+        self.H = Head(hair, hat, old, sex == "f" or woman, seed)
         face = [self.skin, hm, clay("bead", (0.004, 0.004, 0.005), 0.08, 0.0), clay("mouth", (0.20, 0.016, 0.018), 0.5, 0.0), clay("cheek", cheek, 0.7, 0.2), clay("clayteeth", (0.80, 0.76, 0.66), 0.5, 0.0)]
         self.H.fix = lump(self.H.fix, 0.0035, 14, seed)
         P = self.H.at({}, 0)
@@ -341,6 +341,7 @@ class Puppet:
             M["ua" + s] = (turn_to(Rc @ du, el - sh) @ Rc, REST["sh" + s], sh)
             M["fa" + s] = (turn_to(M["ua" + s][0] @ df, wr - el) @ M["ua" + s][0], REST["el" + s], el)
             end[s] = (wr, unit(wr - el))
+            self.__dict__.setdefault("joint", {})[s] = [(q * self.size) @ rot("Z", yaw).T + A(at, float) for q in (el, wr)]  # elbow, wrist in the world: for bare forearms
             th, an = REST["th" + s], A(feet.get(s, (0.105 * x, 0, 0.0)), float) + (0, 0, 0.075)
             sole = an - (0, 0, 0.075)
             kn, an = bend(th, an, 0.322, 0.327, (0.10 * x, -1, 0))
