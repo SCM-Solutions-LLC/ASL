@@ -231,8 +231,8 @@ class Puppet:
         for o, _ in self.extra:
             o["V"] = 0
         self.parts = []
-        cm = clay("cloth", coat, 0.8, 0.30)
-        for kind, mats in ((("trousers", [clay("cloth2", legs, 0.8, 0.3)]), ("coat", [two_tone(cm, vest)])) if sex == "m" else (("gown", [cm]),)) + ((("shawl", [clay("wool", shawl, 0.9, 0.7)]),) if shawl else ()):
+        cm = clay("cloth", coat, 0.8, 0.12)  # shallow dents: deep ones read as wrinkles on a coat back
+        for kind, mats in ((("trousers", [clay("cloth2", legs, 0.8, 0.12)]), ("coat", [two_tone(cm, vest)])) if sex == "m" else (("gown", [cm]),)) + ((("shawl", [clay("wool", shawl, 0.9, 0.7)]),) if shawl else ()):
             V, F, idx = garment(kind)
             o = mesh(kind, V, F, mats, idx)
             if kind in SPLIT:
@@ -323,7 +323,7 @@ class Puppet:
         s.thickness = 0.014
         return [(o, None)]
 
-    def pose(self, at=(0, 0, 0), yaw=0.0, lean=(0, 0), hands=None, poles=None, feet=None, head=(0, 0, 0), face=None, shut=0.0, gaze=(0, 0), grip=None, twist=0.0, swing=(0, 0), toe=None):
+    def pose(self, at=(0, 0, 0), yaw=0.0, lean=(0, 0), hands=None, poles=None, feet=None, head=(0, 0, 0), face=None, shut=0.0, gaze=(0, 0), grip=None, twist=0.0, swing=(0, 0), toe=None, palm=None):
         """hands and feet in the puppet's own frame (metres, before `size`), head = yaw, pitch up, tilt."""
         hands, poles, feet, grip = hands or {}, poles or {}, feet or {}, grip or {}
         R0 = rot("X", lean[0]) @ rot("Y", lean[1])
@@ -370,7 +370,7 @@ class Puppet:
             self._co(o, c + (self.eb[o.name] * BIG) @ B.T, at, yaw)
         for s in "LR":
             wr, d = end[s]
-            V, F = fist(*grip[s], wr, d) if s in grip else mitt(wr, d, 1 if s == "L" else -1, tuple(M["fa" + s][0] @ A([0, -1.0, 0])))
+            V, F = fist(*grip[s], wr, d) if s in grip else flat(wr, d, palm[s], 1 if s == "L" else -1) if s in (palm or {}) else mitt(wr, d, 1 if s == "L" else -1, tuple(M["fa" + s][0] @ A([0, -1.0, 0])))
             me = self.hands[s].data
             if len(me.vertices) != len(V):
                 me.clear_geometry()
@@ -396,6 +396,20 @@ def mitt(wr, d, side, thumb=None):
     f = A(thumb or [-0.6 * side, -0.5, 0.8], float)  # never along a hand in any of our poses, so the thumb cannot flip over
     f = unit(f - d * (f @ d))
     P = [capsule(wr - d * 0.01, wr + d * 0.055, 0.040, 0.047, flat=0.95, ref=f), capsule(wr + d * 0.07, wr + d * 0.115 + f * 0.018, 0.042, 0.030, ref=f), capsule(wr + d * 0.03 + f * 0.035, wr + d * 0.085 + f * 0.062, 0.019, 0.016, ref=f)]
+    return merge(P)
+
+
+def flat(wr, d, n, side):
+    """An open hand, fingers spread a little: the palm faces n (puppet frame); n may be (normal, finger direction), else the fingers run on from the forearm."""
+    if len(n) == 2:
+        n, d = n[0], unit(A(n[1], float))
+    n = unit(A(n, float) - d * (A(n, float) @ d))
+    s = np.cross(d, n) * -side  # towards the thumb
+    P = [capsule(wr - d * 0.01, wr + d * 0.080, 0.047, 0.053, flat=0.40, ref=s)]
+    for o in (-1.5, -0.5, 0.5, 1.5):
+        b = wr + d * 0.078 - s * (0.023 * o + 0.004)
+        P.append(capsule(b, b + unit(d - s * 0.16 * o) * (0.066 - 0.008 * abs(o)), 0.0150, 0.0125, 12, 4))
+    P.append(capsule(wr + d * 0.025 + s * 0.040, wr + d * 0.060 + s * 0.088, 0.019, 0.015, 12, 4))
     return merge(P)
 
 

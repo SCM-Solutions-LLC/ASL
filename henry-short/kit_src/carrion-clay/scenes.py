@@ -30,7 +30,7 @@ def k_(v):
     return v if isinstance(v, (list, tuple)) and v and isinstance(v[0], tuple) else ((0, v),)
 
 
-def play(p, t, at, yaw=0.0, sd=1.0, L=None, R=None, head=(0, 0, 0), face=None, gaze=(0, 0), lean=(0, 0), crouch=0.0, twist=0.0, grip=None, poles=None, feet=None, f=1.5, z=0.6, toe=None, arms=0.0, still=1.0):
+def play(p, t, at, yaw=0.0, sd=1.0, L=None, R=None, head=(0, 0, 0), face=None, gaze=(0, 0), lean=(0, 0), crouch=0.0, twist=0.0, grip=None, poles=None, feet=None, f=1.5, z=0.6, toe=None, arms=0.0, still=1.0, palm=None):
     """One actor (the kit's play()): arms are springs, head and eyes eased, breath and sway never stop.
     lean[0] > 0 bends forward. Hands are in the actor's own frame (x to his left, -y forward, z up, standing height)."""
     k, at = p.size, A(at, float)
@@ -45,7 +45,7 @@ def play(p, t, at, yaw=0.0, sd=1.0, L=None, R=None, head=(0, 0, 0), face=None, g
         hands[s] = c - d / np.linalg.norm(d) * 0.075
     p.pose(b, yaw, keys(t, *k_(lean)) + 0.012 * still * A([wob(t, sd + 1, 0.8), wob(t, sd + 3, 0.8)]), hands, poles or {}, ft,
            keys(t, *k_(head)) + 0.018 * still * A([wob(t, sd + 3, 0.6), wob(t, sd + 4, 0.7), wob(t, sd + 6, 0.6)]), fc, blink(t, sd), keys(t, *k_(gaze)), g,
-           float(keys(t, *k_(twist))) - 0.08 * arms, swing=(0.02 * wob(t - 0.2, sd), 0.02 * wob(t - 0.2, sd + 1)), toe=toe)
+           float(keys(t, *k_(twist))) - 0.08 * arms, swing=(0.02 * wob(t - 0.2, sd), 0.02 * wob(t - 0.2, sd + 1)), toe=toe, palm=palm)
     p.now, p.yaw = b, yaw
     return hands
 
@@ -182,7 +182,7 @@ def bare_arm(p, side, m, bumps=None):
 
 # ---- sets --------------------------------------------------------------------------------------------------------------------
 
-def office(chairs=True):
+def office(chairs=True, key=1.0, fill=1.0):
     """A consulting room in the Lima medical school: plaster walls with a dark dado, framed diplomas, a bookshelf,
     a curtained window throwing warm light, a desk with papers and an inkwell."""
     world((0.25, 0.18, 0.12), 0.25)
@@ -198,10 +198,6 @@ def office(chairs=True):
     for z in (0.55, 1.45):
         box((-0.95, -1.235, z), (0.70, 0.02, 0.62), wood("panel", (0.16, 0.08, 0.04)), 0.02)
     mesh("knob", *egg((-0.58, -1.22, 1.0), (0.035, 0.03, 0.035)), clay("brassknob", (0.70, 0.45, 0.12), 0.35, 0.05))
-    box((0.55, -1.285, 1.75), (0.55, 0.03, 0.80), wood("frame2", (0.07, 0.035, 0.02)), 0.01)
-    box((0.55, -1.265, 1.75), (0.46, 0.01, 0.70), clay("chart2", (0.72, 0.62, 0.42), 0.85, 0.1), 0.003)
-    tube([(0.55, -1.255, 1.50), (0.55, -1.255, 1.95)], 0.012, clay("bone2", (0.30, 0.15, 0.08), 0.8, 0.1), 6)
-    mesh("skull2", *egg((0.55, -1.255, 2.0), (0.06, 0.01, 0.07)), clay("bone3", (0.30, 0.15, 0.08), 0.8, 0.1))
     for s in (-1, 1):  # side walls
         box((s * 2.5, 0.8, 1.6), (0.1, 4, 3.2), plaster)
         box((s * 2.44, 0.8, 0.45), (0.06, 4, 0.9), dado)
@@ -251,9 +247,9 @@ def office(chairs=True):
     for x in ((-0.48, 0.48) if chairs else ()):  # the doctors' high chair backs
         box((x, 1.92, 0.95), (0.52, 0.07, 1.1), wood("chair", (0.12, 0.05, 0.025)), 0.03)
     # light: a warm key from the window side, a soft fill from the room, a faint front light
-    lamp("AREA", (-1.4, 2.0, 2.4), 320, (1.0, 0.75, 0.48), 1.2, (0.0, 0.6, 1.2))
-    lamp("AREA", (1.6, -1.5, 2.0), 60, (1.0, 0.86, 0.72), 2.0, (0.2, 1.0, 1.3))
-    lamp("AREA", (0.0, -2.5, 1.6), 25, (0.9, 0.85, 0.8), 2.5, (0.0, 1.0, 1.4))
+    lamp("AREA", (-1.4, 2.0, 2.4), 320 * key, (1.0, 0.75, 0.48), 1.2, (0.0, 0.6, 1.2))
+    lamp("AREA", (1.6, -1.5, 2.0), 60 * fill, (1.0, 0.86, 0.72), 2.0, (0.2, 1.0, 1.3))
+    lamp("AREA", (0.0, -2.5, 1.6), 25 * fill, (0.9, 0.85, 0.8), 2.5, (0.0, 1.0, 1.4))
 
 
 DOC_A, DOC_B = A([0.48, 1.62, 0]), A([-0.48, 1.62, 0])  # A (beard) sits on the camera's right when we look across the desk from Carrión's side
@@ -272,21 +268,21 @@ def seated(p, t, at, yaw, sd, **kw):
 
 def shot_01a():
     """He leans over the desk, both hands open, and looks from one doctor to the other. We see his face between their shoulders."""
-    office(chairs=False)
+    office(chairs=False, key=0.50, fill=0.4)  # the window is behind the doctors and full on his face: half of it keeps his skin light brown
     him, a, b = carrion(), doc_a(), doc_b()
-    pa, pb, H = A([0.30, 1.62, 0]), A([-0.30, 1.62, 0]), A([0.0, 0.52, 0])
-    cam = camera((0.0, 2.36, 1.32), (0.0, 0.50, 1.47), 34, 2.2, (0.0, 0.50, 1.50))
-    p0, l0 = V((0.0, 2.36, 1.32)), V((0.0, 0.50, 1.47))
+    pa, pb, H = A([0.37, 1.62, 0]), A([-0.37, 1.62, 0]), A([0.0, 0.52, 0])
+    cam = camera((0.0, 2.45, 1.30), (0.0, 0.50, 1.18), 44, 2.2, (0.0, 0.50, 1.45))
+    p0 = V((0.0, 2.45, 1.30))
 
     def frame(t):
-        opn = lambda x: ((0.0, (x * 0.18, -0.42, 1.04)), (1.2, (x * 0.21, -0.46, 1.10)), (2.4, (x * 0.17, -0.42, 1.02)), (3.6, (x * 0.22, -0.47, 1.12)), (4.8, (x * 0.18, -0.43, 1.04)))  # noqa: E731
+        opn = lambda x: ((0.0, (x * 0.17, -0.44, 1.02)), (1.2, (x * 0.19, -0.48, 1.07)), (2.4, (x * 0.16, -0.44, 1.01)), (3.6, (x * 0.20, -0.49, 1.08)), (4.8, (x * 0.17, -0.45, 1.03)))  # noqa: E731
         look = ((0.0, (0.0, -0.10, 0)), (0.6, (0.22, -0.12, 0.04)), (2.2, (0.22, -0.12, 0.04)), (2.8, (-0.22, -0.12, -0.04)), (4.2, (-0.22, -0.12, -0.04)), (4.8, (0.0, -0.08, 0)))
         play(him, t, H, math.pi, 1.0, L=opn(1), R=opn(-1), lean=((0, (0.18, 0)), (3.0, (0.24, 0)), (6.0, (0.22, 0))), head=look,
              gaze=((0.3, (0.6, -0.1)), (2.0, (0.6, -0.1)), (2.4, (-0.6, -0.1)), (4.0, (-0.6, -0.1)), (4.5, (0, -0.1))),
-             face=dict(plead=((0, 0.75), (3.0, 0.9), (6.0, 0.8))))
+             face=dict(plead=((0, 0.75), (3.0, 0.9), (6.0, 0.8))), palm={"L": ((0.25, -1, 0.5), (0.35, -0.35, 1)), "R": ((-0.25, -1, 0.5), (-0.35, -0.35, 1))})  # palms open towards the doctors, who are where the camera is
         seated(a, t, pa, 0.18, 2.0, head=(0.10, -0.10, 0), face=dict(frown=0.3, focus=0.3))
         seated(b, t, pb, -0.18, 3.0, head=(-0.10, -0.10, 0), face=dict(frown=0.2, focus=0.3))
-        cam.location = p0 + V((0, -0.05 * t, 0.005 * t))
+        cam.location = p0 + V((0, -0.04 * t, -0.006 * t))
     return frame
 
 
@@ -294,13 +290,14 @@ def shot_01b():
     """Reverse, tight on both doctors: B's palm comes up big and clear, A shakes his head. It must read in one second."""
     office()
     a, b = doc_a(), doc_b()
-    cam = camera((0.0, -0.55, 1.32), (0.0, 1.62, 1.16), 34, 2.8, (0.0, 1.55, 1.2))
+    DOC_A, DOC_B = A([0.30, 1.62, 0]), A([-0.30, 1.62, 0])  # closer together than the wide office: both faces fill the tall frame
+    cam = camera((0.0, 0.25, 1.30), (0.0, 1.62, 1.14), 32, 2.8, (0.0, 1.45, 1.2))
     p0 = cam.location.copy()
 
     def frame(t):
         shake = 0.30 * math.sin(math.tau * 2.0 * (t - 0.05)) * float(keys(t, (0.0, 0.3), (0.2, 1), (1.3, 1), (1.6, 0.6)))
         seated(a, t, DOC_A, 0.05, 2.0, R=((0.0, REST_R), (0.4, (-0.20, -0.28, DESK_K + 0.06))), head=(-0.05 + shake, -0.08, 0), face=dict(frown=((0, 0.5), (0.3, 0.9))), lean=(0.05, 0))
-        seated(b, t, DOC_B, -0.05, 3.0, L=((0.0, REST_L), (0.35, (0.34, -0.50, 1.40)), (1.6, (0.34, -0.51, 1.41))), f=2.6, z=0.7,
+        seated(b, t, DOC_B, -0.05, 3.0, L=((0.0, REST_L), (0.35, (0.14, -0.58, 1.30)), (1.6, (0.14, -0.59, 1.31))), palm={"L": ((0.0, -1, 0.1), (0.05, 0.1, 1))}, f=2.6, z=0.7,
                head=((0, (0.04, -0.04, 0)), (0.3, (0.02, 0.04, -0.06))), face=dict(frown=((0, 0.4), (0.3, 0.8))), lean=((0, (0, 0)), (0.35, (-0.05, 0))))
         cam.location = p0 + V((0, 0.06 * t, 0))
     return frame
@@ -308,7 +305,7 @@ def shot_01b():
 
 def shot_01c():
     """Close on Carrión: his face falls, then hardens. He turns and walks out of the frame; the doctors soft at the edges."""
-    office(chairs=False)
+    office(chairs=False, key=0.50, fill=0.4)
     him, a, b = carrion(), doc_a(), doc_b()
     pa, pb, H = A([0.30, 1.62, 0]), A([-0.30, 1.62, 0]), A([0.0, 0.52, 0])
     cam = camera((0.08, 2.30, 1.40), (0.0, 0.52, 1.50), 52, 2.0, (0.0, 0.52, 1.52))
@@ -342,22 +339,23 @@ def lamproom():
     box((0, 0.5, -0.05), (6, 6, 0.1), floor)
     box((0, 1.84, 0.45), (6, 0.04, 0.9), wood("nightdado", (0.12, 0.07, 0.04)), 0.01)
     tw = wood("table", (0.26, 0.13, 0.06))
-    box((-0.78, 0.35, 0.74), (0.70, 0.60, 0.05), tw, 0.02)
-    for x in (-1.08, -0.48):
-        for y in (0.10, 0.60):
+    box((0.56, 0.25, 0.74), (0.70, 0.60, 0.05), tw, 0.02)
+    for x in (0.27, 0.86):
+        for y in (0.00, 0.50):
             box((x, y, 0.36), (0.05, 0.05, 0.72), tw, 0.01)
     box((0, 0.30, 0.43), (0.36, 0.34, 0.05), tw, 0.02)  # his stool
     for x in (-0.14, 0.14):
         for y in (0.16, 0.44):
             box((x, y, 0.21), (0.04, 0.04, 0.42), tw, 0.01)
     brass, glass = clay("brass", (0.62, 0.40, 0.10), 0.35, 0.05), glow((1.0, 0.62, 0.25), 2.5)
-    L = A([-0.62, 0.42, 0.77])
+    L = A([0.74, 0.44, 0.77])
     mesh("lampfoot", *egg(L + (0, 0, 0.03), (0.07, 0.07, 0.03)), brass)
     mesh("lampbody", *egg(L + (0, 0, 0.11), (0.06, 0.06, 0.07)), brass)
     mesh("chimney", *egg(L + (0, 0, 0.25), (0.035, 0.035, 0.09)), glass)
-    lamp("POINT", tuple(L + (0, 0, 0.27)), 130, (1.0, 0.62, 0.30), 0.12)
+    lamp("POINT", tuple(L + (0, 0, 0.27)), 130, (1.0, 0.62, 0.30), 0.30)
+    lamp("AREA", (-0.9, -1.3, 1.7), 45, (0.95, 0.72, 0.50), 1.6, (0.2, 0.6, 1.1))  # soft warm fill from our side: faces, no hard nose shadows
     lamp("AREA", (1.4, -1.8, 1.6), 40, (0.55, 0.62, 0.85), 2.0, (0, 0.3, 1.0))  # faint moonlit fill so the dark side keeps its shape
-    notebook((-0.92, 0.30, 0.77), 0.3)
+    notebook((0.66, 0.05, 0.77), -0.3)
     return L
 
 
@@ -376,56 +374,54 @@ SHIRT = (0.74, 0.71, 0.64)
 
 
 def shot_07():
-    """Seated, sleeves rolled: he tries the lancet himself and his hand shakes; Friend 1 takes it and touches one upper arm,
-    then the other; close on his face, four small winces, then steady."""
+    """Side-on to the lamp table, his left forearm on it palm up, sleeves rolled. He tries the lancet himself and his hand shakes;
+    Friend 1 takes it and touches the left upper arm at the sleeve edge; he offers the right arm, palm up, and it is touched too.
+    Then close on his face: four small winces, then steady."""
     lamproom()
     him, f1, f2, f3 = carrion(), friend(1), friend(2), friend(3)
     shirt = clay("shirt", SHIRT, 0.8, 0.1)
-    H, P1, P2, P3 = A([0, 0.30, 0]), A([0.24, 0.74, 0]), A([-0.72, 0.98, 0]), A([0.78, 1.02, 0])
+    H, P1, P2, P3 = A([0, 0.30, 0]), A([0.22, 0.80, 0]), A([-0.70, 0.95, 0]), A([0.95, 1.10, 0])
     Y1, Y2, Y3 = toward(P1, H), toward(P2, H), toward(P3, H)
     tool = lancet()
-    cam = camera((0.30, -1.80, 1.20), (0.0, 0.40, 0.68), 33, 2.4, (0, 0.32, 1.05))
+    cam = camera((-0.30, -1.80, 1.22), (0.12, 0.40, 0.76), 33, 2.4, (0, 0.32, 1.05))
     p0 = cam.location.copy()
-    near = ((-0.10, -0.38, 1.02), (0.0, 0.30, 1.04), 70)
-    lap = {"L": (0.07, -0.30, 1.02), "R": (-0.07, -0.30, 1.00)}  # held together at the chest: the 70% tag band stays clear
-    state = {}
+    UP = {"L": ((0, 0, 1), (0.30, -1, 0.05)), "R": ((0, 0, 1), (-0.15, -1, 0.05))}
 
     def frame(t):
         tremble = 0.014 * float(keys(t, (0.8, 0), (1.6, 1), (1.9, 1), (2.2, 0))) * A([math.sin(53 * t), math.sin(41 * t + 1), math.sin(47 * t + 2)])
-        own = keys(t, (0.2, (-0.06, -0.30, 1.00)), (0.9, (0.10, -0.16, 1.12)), (1.8, (0.11, -0.16, 1.11)), (2.3, (-0.07, -0.30, 1.00)))
+        own = keys(t, (0.2, (-0.12, -0.30, 0.90)), (0.9, (0.08, -0.15, 1.08)), (1.8, (0.09, -0.15, 1.07)), (2.3, (-0.08, -0.28, 0.95)))
         winces = sum(math.exp(-((t - c) / 0.07) ** 2) for c in (5.75, 6.10, 6.45, 6.80))
         face = dict(focus=((0, 0.6), (1.6, 0.2)), strain=((0.9, 0.0), (1.6, 0.8), (2.3, 0.2)), plead=((1.8, 0.0), (2.4, 0.5), (3.3, 0.2)), dread=((3.2, 0.0), (3.5, 0.4), (5.4, 0.3), (7.0, 0.1)))
         face["strain"] = float(keys(t, *face["strain"])) + 0.7 * winces
         held = t < 2.6
-        hands = play(him, t, H, 0.0, 1.0, L=lap["L"], R=lap["R"] if not held else None, crouch=SIT, lean=(0.06, 0),
-                     head=((0, (0.0, 0.10, 0)), (0.9, (0.30, 0.20, 0.08)), (2.2, (0.10, 0.12, 0)), (2.5, (-0.10, -0.02, 0)), (3.3, (0.32, 0.18, 0.08)), (4.1, (-0.30, 0.18, -0.06)), (5.0, (0.0, -0.02, 0)), (5.6, (0.0, -0.06, 0))),
-                     gaze=((0, (0.3, 0.5)), (2.2, (0.3, 0.3)), (2.5, (-0.3, -0.2)), (3.2, (0.5, 0.6)), (4.0, (-0.5, 0.6)), (5.2, (0, 0))),
-                     face=face, grip={"R": (A(own) + tremble, (0.6, -0.3, 0.3))} if held else None,
-                     poles={"L": (0.9, 0.2, -0.4), "R": (-0.9, 0.2, -0.4)})
+        offer = float(keys(t, (3.9, 0), (4.35, 1)))
+        R = keys(t, (2.6, (-0.12, -0.30, 0.90)), (3.0, (-0.14, -0.30, 0.86)), (3.9, (-0.14, -0.30, 0.86)), (4.4, (0.16, -0.40, 1.11)))  # across his lap onto the table, palm up
+        play(him, t, H, 0.0, 1.0, L=(0.42, -0.24, 1.10), R=None if held else R, crouch=SIT, lean=(0.06, 0), twist=0.12 * offer,
+             head=((0, (-0.25, 0.10, 0)), (0.9, (-0.35, 0.20, -0.08)), (2.2, (-0.15, 0.12, 0)), (2.5, (0.10, -0.02, 0)), (3.3, (-0.35, 0.18, -0.08)), (4.1, (0.30, 0.18, 0.06)), (5.0, (0.0, -0.02, 0)), (5.6, (0.0, -0.06, 0))),
+             gaze=((0, (-0.3, 0.5)), (2.2, (-0.3, 0.3)), (2.5, (0.3, -0.2)), (3.2, (-0.5, 0.6)), (4.0, (0.5, 0.6)), (5.2, (0, 0))),
+             face=face, grip={"R": (A(own) + tremble, (0.6, -0.3, 0.3))} if held else None,
+             palm={"L": UP["L"], **({"R": UP["R"]} if offer > 0.3 else {})}, poles={"L": (0.9, 0.2, -0.4), "R": (-0.9, 0.2, -0.4)})
         for s in "LR":
             bare_arm(him, s, shirt)
-        el = {s: him.joint[s][0] for s in "LR"}
-        T = {s: el[s] + rz(0.0) @ A([0.075 if s == "L" else -0.075, 0, 0.07]) for s in "LR"}  # just above the rolled sleeve, on the outside of each upper arm
+        T = {}
+        for s, x in (("L", 1), ("R", -1)):
+            el, sh = him.joint[s][0], world_of(him, (0.17 * x, 0, 1.16))
+            T[s] = el + 0.28 * (sh - el) + (A([0.075, 0, 0]) if s == "L" else A([0, 0.02, 0.075]))  # just above the rolled sleeve: outside of the left upper arm, top of the right
         fist = world_of(him, A(own) + tremble)
-        d_own = unit_(rz(0.0) @ A([0.6, -0.3, 0.3]))
-        # Friend 1 behind him: reaches for the lancet at 2.2-2.6, then touches the left arm (3.5-3.9), then the right (4.6-5.0).
-        hover = lambda s: T[s] + A([0.11 if s == "L" else -0.11, -0.02, 0.07])  # noqa: E731
-        W = keys(t, (2.6, fist), (3.2, hover("L")), (3.5, T["L"]), (3.9, T["L"]), (4.2, hover("L")), (4.5, hover("R")), (4.7, T["R"]), (5.0, T["R"]), (5.4, hover("R") + A([0, 0, 0.05])))
-        dW = unit_(keys(t, (2.6, d_own), (3.2, (-0.55, -0.15, -0.55)), (4.0, (-0.55, -0.15, -0.55)), (4.4, (0.55, -0.15, -0.55)), (5.4, (0.55, -0.15, -0.55))))
-        tip = 0.085
-        grip1 = W - dW * tip if t >= 2.6 else None
-        reach = frame_of(f1, P1, Y1, fist) if t < 2.6 else frame_of(f1, P1, Y1, grip1)
-        play(f1, t, P1, Y1, 2.0, R=((1.9, (-0.20, -0.10, 0.78)), (2.5, tuple(reach))), lean=((1.9, (0.05, 0)), (2.5, (0.22, 0)), (5.2, (0.24, 0)), (5.8, (0.10, 0))), crouch=((2.0, 0), (3.0, 0.10)),
+        d_own = unit_(A([0.6, -0.3, 0.3]))
+        hover = lambda s: T[s] + A([0.10 if s == "L" else -0.10, -0.02, 0.07])  # noqa: E731
+        W = keys(t, (2.6, fist), (3.2, hover("L")), (3.5, T["L"]), (3.9, T["L"]), (4.2, hover("L")), (4.55, T["R"] + A([0, 0, 0.08])), (4.75, T["R"]), (5.05, T["R"]), (5.4, T["R"] + A([0.05, 0, 0.12])))
+        dW = unit_(keys(t, (2.6, d_own), (3.2, (-0.55, -0.15, -0.55)), (4.0, (-0.55, -0.15, -0.55)), (4.5, (-0.30, -0.30, -0.90)), (5.4, (-0.30, -0.30, -0.90))))
+        grip1 = W - dW * 0.085
+        reach = frame_of(f1, P1, Y1, fist if t < 2.6 else grip1)
+        play(f1, t, P1, Y1, 2.0, R=((1.9, (-0.20, -0.10, 0.78)), (2.5, tuple(reach))), lean=((1.9, (0.05, 0)), (2.5, (0.22, 0)), (4.2, (0.24, 0)), (4.7, (0.36, 0)), (5.2, (0.36, 0)), (5.8, (0.10, 0))), crouch=((2.0, 0), (3.0, 0.10), (4.2, 0.10), (4.7, 0.18)),
              grip={"R": (reach, tuple(rz(Y1).T @ dW))} if t >= 2.6 else None, head=((0, (0.0, 0.25, 0)), (3.3, (0.15, 0.45, 0)), (4.3, (-0.15, 0.45, 0))), gaze=(0, 0.7), face=dict(focus=0.8, plead=0.2))
         play(f2, t, P2, Y2, 3.0, head=((2.2, (0.0, 0.2, 0)), (2.5, (-0.9, 0.05, 0)), (3.1, (-0.9, 0.05, 0)), (3.4, (0.0, 0.25, 0))), gaze=((2.2, (0, 0.5)), (2.4, (-0.8, 0)), (3.1, (-0.8, 0)), (3.3, (0, 0.5))), face=dict(dread=0.5), L=(0.12, -0.20, 0.95), R=(-0.10, -0.22, 0.97))
         play(f3, t, P3, Y3, 4.0, head=((2.3, (0.0, 0.2, 0)), (2.6, (0.9, 0.05, 0)), (3.1, (0.9, 0.05, 0)), (3.4, (0.0, 0.25, 0))), gaze=((2.3, (0, 0.5)), (2.5, (0.8, 0)), (3.1, (0.8, 0)), (3.3, (0, 0.5))), face=dict(fear=0.4), L=(0.16, -0.12, 0.90))
-        if held:
-            hold_all(tool, fist - d_own * 0.03, d_own)
-        else:
-            hold_all(tool, W - dW * 0.11, dW)
+        hold_all(tool, fist - d_own * 0.03, d_own) if held else hold_all(tool, W - dW * 0.11, dW)
         if t < 5.6:
             cam.location = p0 + V((0, 0.06 * t, 0))
-            cam.rotation_euler = (V((0.0, 0.40, 0.68)) - V(tuple(cam.location))).to_track_quat("-Z", "Y").to_euler()
+            cam.rotation_euler = (V((0.12, 0.40, 0.76)) - V(tuple(cam.location))).to_track_quat("-Z", "Y").to_euler()
         else:
             e = eyes(him)
             pos, look = V(tuple(e + A([0.10, -0.62, 0.02]))), V(tuple(e - A([0, 0, 0.03])))
