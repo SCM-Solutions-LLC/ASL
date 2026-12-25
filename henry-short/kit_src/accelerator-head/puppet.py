@@ -1,4 +1,5 @@
 """Whole clay puppets that need no scanned body: coats, trousers and gowns are rolled from primitives, fused into one skin and bent by joints."""
+import functools
 import math
 from random import Random
 
@@ -6,11 +7,11 @@ import bpy
 import numpy as np
 from mathutils import Vector, noise
 
-from head import BIG, RF, RU, RX, SIZE, Head, clay, orb
+import hands as clayhand
+from head import BIG, DENT, RF, RU, RX, SIZE, Head, clay, orb
 
 A = np.array
 K = SIZE * BIG  # head units to metres
-OFF = [Vector(q) for q in ((0, 0, 0), (31.4, 7.7, 19.1), (-12.3, 41.9, 5.2))]
 REST = dict(hip=A([0, 0, 0.74]), chest=A([0, 0, 1.02]), neck=A([0, 0, 1.27]))
 for s_, x_ in (("L", 1), ("R", -1)):  # she or he faces -Y, so the left hand is at +X
     sh = A([0.165 * x_, 0, 1.185])
@@ -52,8 +53,9 @@ def merge(parts):
 def lump(V, amp=0.006, scale=7.0, seed=0):
     """Push a surface about the way fingers do."""
     V = A(V, float)
-    at = [Vector(v) * scale + Vector((seed * 3.7, 0, 0)) for v in V]  # noise.noise_vector differs from run to run, which made resumed renders shake
-    return V + amp * A([[noise.noise(p + q) for q in OFF] for p in at])
+    # noise.noise at three fixed offsets, one per axis: noise_vector gave different numbers in every Blender run
+    off = [Vector((seed * 3.7 + 11.3 * k, 23.9 * k, 37.1 * k)) for k in range(3)]
+    return V + amp * A([[noise.noise(Vector(v) * scale + o) for o in off] for v in V])
 
 
 def rest(me, V):
@@ -148,6 +150,13 @@ def garment(kind):
         SEW[kind] = n
         idx = [0] * (len(F) + len(G))
         V, F = np.vstack([V, W]), F + [tuple(i + n for i in f) for f in G]
+    elif kind == "shirt":  # a working shirt tucked into the trousers: the coat's body and sleeves without tails or lapels
+        P = [egg((0, 0, 1.07), (0.190, 0.140, 0.180)), egg((0, -0.010, 0.90), (0.172, 0.138, 0.15)), capsule((-0.12, 0, 1.19), (0.12, 0, 1.19), 0.072, 0.072), capsule((0, 0, 1.18), (0, 0, 1.27), 0.090, 0.076)] + sleeves()
+        V, F = fuse(P)
+        idx = [0] * len(F)
+    elif kind == "poncho":  # a wool cape from the neck to the thigh, worn over the shirt
+        V, F = skirt(1.275, 0.90, 0.090, 0.36, gap=0.0, fold=0.014, thick=0.022)
+        idx = [0] * len(F)
     elif kind == "gown":
         P = [egg((0, 0, 1.08), (0.165, 0.130, 0.17)), egg((0, 0, 0.93), (0.130, 0.110, 0.13)), capsule((-0.10, 0, 1.18), (0.10, 0, 1.18), 0.066, 0.066), capsule((0, 0, 1.18), (0, 0, 1.26), 0.075, 0.06)] + sleeves(0.066, 0.052)
         V, F = fuse(P)
@@ -159,7 +168,7 @@ def garment(kind):
     elif kind == "shawl":
         V, F = skirt(1.265, 0.90, 0.085, 0.275, gap=0.25, fold=0.010, thick=0.018)
         idx = [0] * len(F)
-    V = lump(V, 0.009, 6) if kind != "shawl" else lump(V, 0.006, 6)
+    V = lump(V, 0.009, 6) if kind not in ("shawl", "poncho") else lump(V, 0.006, 6)
     _G[kind] = V, F, idx
     return _G[kind]
 
@@ -204,25 +213,44 @@ def two_tone(m, col):
     return m
 
 
-SKIN = {"fair": (0.66, 0.36, 0.25), "tan": (0.50, 0.26, 0.16), "brown": (0.24, 0.105, 0.055), "dark": (0.13, 0.055, 0.030)}
+def blush(m, col, strength=0.75):
+    """Let the skin flush towards col where the mesh's "blush" attribute says so; a mesh without it (a hand) stays plain."""
+    nt = m.node_tree
+    b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    was = b.inputs["Base Color"].links[0].from_socket
+    at, mx, k = nt.nodes.new("ShaderNodeAttribute"), nt.nodes.new("ShaderNodeMixRGB"), nt.nodes.new("ShaderNodeMath")
+    at.attribute_name, k.operation = "blush", "MULTIPLY"
+    k.inputs[1].default_value, mx.inputs[2].default_value = strength, (*col, 1)
+    nt.links.new(at.outputs["Fac"], k.inputs[0])
+    nt.links.new(k.outputs[0], mx.inputs[0])
+    nt.links.new(was, mx.inputs[1])
+    nt.links.new(mx.outputs[0], b.inputs["Base Color"])
+
+
+SKIN = {"fair": (0.66, 0.36, 0.25), "tan": (0.50, 0.26, 0.16), "light": (0.38, 0.20, 0.115), "brown": (0.24, 0.105, 0.055), "dark": (0.13, 0.055, 0.030)}
 
 
 class Puppet:
     def __init__(self, seed=0, sex="m", skin="fair", hair="part", hairc=(0.05, 0.028, 0.015), coat=(0.03, 0.035, 0.07), vest=(0.45, 0.02, 0.03), legs=(0.09, 0.085, 0.09),
-                 hat=None, hatc=(0.02, 0.02, 0.024), shawl=None, beard=False, old=False, size=1.0):
+                 hat=None, hatc=(0.02, 0.02, 0.024), shawl=None, beard=False, old=False, size=1.0, shirt=False, poncho=None):
+        # shirt: a man in a tucked working shirt (coat colour), no frock coat, no cravat. poncho: a wool poncho of that colour over it.
         modern, woman, sex = sex in ("now", "lab"), sex == "now", "m" if sex in ("now", "lab") else sex  # "now": a woman, "lab": a man, both in trousers and an open coat, no cravat
         self.o, self.size, self.sex, self.hat, self.beard = [], size, sex, hat, beard
         c = SKIN[skin]
         k = 0.45 if c[0] > 0.35 else 0.12
-        self.skin = clay("clayskin", c, dent=0.55)
+        self.skin = clay("clayskin", c, dent=DENT["skin"])
         cheek = tuple(a * (1 - k) + k * b for a, b in zip(c, (0.80, 0.10, 0.09)))
+        blush(self.skin, cheek)
         hm = clay("clayhair", hairc, 0.7, 0.6)
         self.H = Head(hair, hat, old, sex == "f" or woman, seed)
-        face = [self.skin, hm, clay("bead", (0.004, 0.004, 0.005), 0.08, 0.0), clay("mouth", (0.20, 0.016, 0.018), 0.5, 0.0), clay("cheek", cheek, 0.7, 0.2), clay("clayteeth", (0.80, 0.76, 0.66), 0.5, 0.0)]
+        face = [self.skin, hm, clay("bead", (0.004, 0.004, 0.005), 0.08, 0.0), clay("mouth", (0.20, 0.016, 0.018), 0.5, 0.0), self.skin, clay("clayteeth", (0.80, 0.76, 0.66), 0.5, 0.0)]
         self.H.fix = lump(self.H.fix, 0.0035, 14, seed)
         P = self.H.at({}, 0)
         keep = [(f, m) for f, m in zip(self.H.F, self.H.M) if len(set(f)) == len(f)]
         self.head = mesh("head", P, [f for f, _ in keep], face, [m for _, m in keep])
+        flush = np.zeros(len(P), np.float32)
+        flush[:len(self.H.blush)] = self.H.blush
+        self.head.data.attributes.new("blush", "FLOAT", "POINT").data.foreach_set("value", flush)
         self.extra = []  # fixed to the head, in head units
         if beard:
             self.extra.append((mesh("beard", *self._beard(), hm), None))
@@ -233,13 +261,15 @@ class Puppet:
         for o, _ in self.extra:
             o["V"] = 0
         self.parts = []
-        cm = clay("cloth", coat, 0.8, 0.40)
-        for kind, mats in ((("trousers", [clay("cloth2", legs, 0.8, 0.3)]), ("coat", [two_tone(cm, vest)])) if sex == "m" else (("gown", [cm]),)) + ((("shawl", [clay("wool", shawl, 0.9, 0.7)]),) if shawl else ()):
+        cm = clay("cloth", coat, 0.8, DENT["coat"])
+        top = ("shirt", [cm]) if shirt else ("coat", [two_tone(cm, vest)])
+        for kind, mats in ((("trousers", [clay("cloth2", legs, 0.8, DENT["trousers"])]), top) if sex == "m" else (("gown", [cm]),)) + ((("shawl", [clay("wool", shawl, 0.9, 0.7)]),) if shawl else ()) + ((("poncho", [clay("poncho", poncho, 0.95, 0.6)]),) if poncho else ()):
             V, F, idx = garment(kind)
             o = mesh(kind, V, F, mats, idx)
             if kind in SPLIT:
                 o.data.attributes.new("open", "FLOAT", "POINT").data.foreach_set("value", SPLIT[kind].astype(np.float32))
             self.parts.append((o, V, self._weights(kind, V)))
+        self.bare = {}  # side: how far down the forearm (0 to 1) a rolled sleeve still reaches
         self.hands = {}
         self.shoes = {}
         for s in "LR":
@@ -248,7 +278,7 @@ class Puppet:
                 v = merge([egg((0, -0.045, 0.040), (0.062, 0.112, 0.050)), egg((0, 0.035, 0.050), (0.052, 0.060, 0.062))])
                 v[0][:, 2] = np.maximum(v[0][:, 2], 0.0)
                 self.shoes[s] = mesh("shoe", *v, clay("shoe", (0.022, 0.015, 0.012), 0.35, 0.15))
-        if sex == "m" and not modern:  # white shirt front and a cravat
+        if sex == "m" and not modern and not shirt:  # white shirt front and a cravat
             self.collar = mesh("collar", *merge([egg((0, -0.040, 1.268), (0.088, 0.070, 0.036)), egg((0.038, -0.118, 1.238), (0.040, 0.020, 0.024)), egg((-0.038, -0.118, 1.238), (0.040, 0.020, 0.024)), egg((0, -0.126, 1.238), (0.017, 0.018, 0.019))]), clay("linen", (0.72, 0.69, 0.62), 0.8, 0.3))
             self.parts.append((self.collar, A([v.co[:] for v in self.collar.data.vertices]), None))
             B = [egg((0, -0.158 - 0.004 * i, 1.10 - 0.062 * i), (0.011, 0.008, 0.011)) for i in range(4)]
@@ -256,7 +286,7 @@ class Puppet:
             self.parts.append((b, A([v.co[:] for v in b.data.vertices]), None))
 
     def _weights(self, kind, V):
-        if kind == "shawl":
+        if kind in ("shawl", "poncho"):
             return None
         R = REST
         seg = {"hip": (R["hip"], A([0, 0, 0.90]), 0.15), "chest": (A([0, 0, 1.00]), A([0, 0, 1.25]), 0.13)}
@@ -269,7 +299,7 @@ class Puppet:
             u = np.clip(((V - a) @ (c - a)) / ((c - a) @ (c - a)), 0, 1)
             D.append(np.linalg.norm(V - a - u[:, None] * (c - a), axis=1) - r)
         W = np.exp(-A(D) / 0.022)
-        if kind != "trousers":  # the skirts hang from the waist
+        if kind in SEW:  # the skirts hang from the waist
             W[:, SEW[kind]:] = 0
             W[0, SEW[kind]:] = 1
         return use, W / W.sum(0)
@@ -325,7 +355,7 @@ class Puppet:
         s.thickness = 0.014
         return [(o, None)]
 
-    def pose(self, at=(0, 0, 0), yaw=0.0, lean=(0, 0), hands=None, poles=None, feet=None, head=(0, 0, 0), face=None, shut=0.0, gaze=(0, 0), grip=None, twist=0.0, swing=(0, 0), toe=None):
+    def pose(self, at=(0, 0, 0), yaw=0.0, lean=(0, 0), hands=None, poles=None, feet=None, head=(0, 0, 0), face=None, shut=0.0, gaze=(0, 0), grip=None, twist=0.0, swing=(0, 0), toe=None, palm=None, down=None, write=None):
         """hands and feet in the puppet's own frame (metres, before `size`), head = yaw, pitch up, tilt."""
         hands, poles, feet, grip = hands or {}, poles or {}, feet or {}, grip or {}
         R0 = rot("X", lean[0]) @ rot("Y", lean[1])
@@ -343,6 +373,7 @@ class Puppet:
             M["ua" + s] = (turn_to(Rc @ du, el - sh) @ Rc, REST["sh" + s], sh)
             M["fa" + s] = (turn_to(M["ua" + s][0] @ df, wr - el) @ M["ua" + s][0], REST["el" + s], el)
             end[s] = (wr, unit(wr - el))
+            self.__dict__.setdefault("joint", {})[s] = [(q * self.size) @ rot("Z", yaw).T + A(at, float) for q in (el, wr)]  # elbow, wrist in the world: for bare forearms
             th, an = REST["th" + s], A(feet.get(s, (0.105 * x, 0, 0.0)), float) + (0, 0, 0.075)
             sole = an - (0, 0, 0.075)
             kn, an = bend(th, an, 0.322, 0.327, (0.10 * x, -1, 0))
@@ -357,6 +388,13 @@ class Puppet:
                 P = (V - a) @ R.T + b
             else:
                 P = sum(w[1][i][:, None] * ((V - M[b][1]) @ M[b][0].T + M[b][2]) for i, b in enumerate(w[0]))
+                for s, uc in self.bare.items():  # a rolled-up sleeve: past the cuff the sleeve shrinks to a core inside the bare forearm
+                    if "fa" + s in w[0]:
+                        el, wr = M["fa" + s][2], end[s][0]
+                        u = (P - el) @ (wr - el) / ((wr - el) @ (wr - el))
+                        k = w[1][w[0].index("fa" + s)] ** 2 * np.clip((u - uc) / 0.10, 0, 1)
+                        core = el + np.minimum(u, 0.97)[:, None] * (wr - el)
+                        P = P + (core - P) * (0.55 * k)[:, None]
             self._co(o, P, at, yaw)
         # head: x to the puppet's right, f forward, u up
         Rh = R0 @ rot("Z", head[0]) @ rot("X", -head[1]) @ rot("Y", head[2])
@@ -371,14 +409,34 @@ class Puppet:
             self._co(o, c + (self.eb[o.name] * BIG) @ B.T, at, yaw)
         for s in "LR":
             wr, d = end[s]
-            V, F = fist(*grip[s], wr, d) if s in grip else mitt(wr, d, 1 if s == "L" else -1, tuple(M["fa" + s][0] @ A([0, -1.0, 0])))
+            sd = 1 if s == "L" else -1
+            # the back of a hand that nobody poses faces away from the body, its thumb forward (arm down) or up (arm out)
+            out = unit(np.cross(M["fa" + s][0] @ A([0, -1.0, 0]), d) * -sd)
+            across = float(np.clip((-d[0] * sd - 0.20) / 0.35, 0, 1))  # a forearm laid across the body: the palm rests on it, the back to the front
+            out = out * (1 - across) + A([0.25 * sd, -1.0, 0.25]) * across
+            if s in (write or {}):  # (nib, the page's axes as columns): the hand sits on the page, the arm only follows it
+                kind, (V, F) = "write", pen_hand()[:2]
+                V = V * WRITE_K @ write[s][1].T + write[s][0]
+            elif s in grip:
+                kind, (V, F) = "fist", clayhand.grip(*grip[s], wr, sd)
+            elif s in (palm or {}):  # open, the palm facing palm[s] (or palm[s] = palm direction, finger direction[, pose])
+                q = palm[s] if len(palm[s]) != 3 or not isinstance(palm[s][0], (int, float)) else (palm[s], d)
+                kind = q[2] if len(q) > 2 else "flat"
+                V, F = clayhand.place(kind, wr, d if q[1] is None else q[1], -A(q[0], float), sd)
+            elif s in (down or {}):  # at rest, its back facing down[s]; the fingers level out from the forearm
+                n = unit(A(down[s], float))
+                kind = "desk"
+                V, F = clayhand.place(kind, wr + n * 0.010, d - n * (d @ n) * 0.9, n, sd)
+            else:
+                kind = "relaxed"
+                V, F = clayhand.place(kind, wr, d, out, sd)
             me = self.hands[s].data
-            if len(me.vertices) != len(V):
+            if me.get("kind") != kind:
                 me.clear_geometry()
-                me.from_pydata([tuple(v) for v in V], [], [f for f in F if len(set(f)) == len(f)])
+                me.from_pydata([tuple(v) for v in V], [], F)
                 me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
-                down = A([0.0, 0.0, -1.0])  # marks laid out on a hand in one fixed pose, whichever frame a render starts on
-                rest(me, fist((0, 0, -0.085), (0, 1, 0), A([0.0, 0, 0]), down)[0] if s in grip else mitt(A([0.0, 0, 0]), down, 1 if s == "L" else -1)[0])
+                me["kind"] = kind
+                rest(me, pen_hand()[0] if kind == "write" else clayhand.shape(kind)[0])
             self._co(self.hands[s], V, at, yaw)
         return self
 
@@ -393,16 +451,10 @@ class Puppet:
         o.data.update()
 
 
-def mitt(wr, d, side, thumb=None):
-    """A relaxed hand of clay, a little curled, thumb forward."""
-    f = A(thumb or [-0.6 * side, -0.5, 0.8], float)  # never along a hand in any of our poses, so the thumb cannot flip over
-    f = unit(f - d * (f @ d))
-    P = [capsule(wr - d * 0.01, wr + d * 0.052, 0.038, 0.045, flat=0.80, ref=f), capsule(wr + d * 0.03 + f * 0.036, wr + d * 0.074 + f * 0.058, 0.019, 0.016, ref=f)]
-    for i, n in enumerate((0.100, 0.114, 0.118, 0.108)):  # four fingers side by side, the last next to the thumb
-        P.append(capsule(wr + d * 0.05 + f * (0.0200 * (i - 1.5)), wr + d * n + f * (0.0215 * (i - 1.5) + 0.006), 0.0165, 0.0145, 14, 5, ref=f))
-    return merge(P)
+WRITE_K = 0.85  # the writing hand's size on a figure
 
 
+@functools.lru_cache(1)
 def pen_hand():
     """A right hand writing, seen as the writer sees it: x to the right, y up the page, z off the paper, the nib at the origin.
     Thumb and forefinger pinch the pen, the other fingers curl under and rest on the page. Returns V, F, the pen's direction and the wrist."""
@@ -419,17 +471,3 @@ def pen_hand():
     P.append(capsule((0.116, -0.096, 0.044), wrist + (0.03, -0.05, 0), 0.036, 0.032))
     V, F = fuse(P, 0.004, 5)
     return lump(V, 0.0012, 22), F, d, wrist
-
-
-def fist(c, axis, wr, d):
-    """Four rolled fingers and a thumb closed round a bar through c along `axis`."""
-    c, ax = A(c, float), unit(A(axis, float))
-    back = unit((wr - c) - ax * ((wr - c) @ ax))
-    side = np.cross(ax, back)
-    P = [capsule(wr, c + back * 0.040, 0.038, 0.044, ref=ax), egg(c + back * 0.036, (0.046, 0.046, 0.050))]
-    for i in range(4):
-        o = c + ax * (0.030 * (i - 1.5))
-        pts = [o + 0.040 * (back * math.cos(a) + side * math.sin(a)) for a in np.linspace(0.4, 4.0, 6)]
-        P += [capsule(p, q, 0.0185, 0.0185, 12, 4, ref=ax) for p, q in zip(pts, pts[1:])]
-    P.append(capsule(c + back * 0.030 - side * 0.034 + ax * 0.03, c - back * 0.022 - side * 0.040 + ax * 0.050, 0.021, 0.018))
-    return merge(P)

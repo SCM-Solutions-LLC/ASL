@@ -25,7 +25,7 @@ def k_(v):
     return v if isinstance(v, (list, tuple)) and v and isinstance(v[0], tuple) else ((0, v),)
 
 
-def play(p, t, at, yaw=0.0, sd=1.0, L=None, R=None, head=(0, 0, 0), face=None, gaze=(0, 0), lean=(0, 0), crouch=0.0, twist=0.0, grip=None, poles=None, feet=None, f=1.5, z=1.0, toe=None, arms=0.0, wrist=0.0):
+def play(p, t, at, yaw=0.0, sd=1.0, L=None, R=None, head=(0, 0, 0), face=None, gaze=(0, 0), lean=(0, 0), crouch=0.0, twist=0.0, grip=None, poles=None, feet=None, f=1.5, z=1.0, toe=None, arms=0.0, wrist=0.0, palm=None, down=None):
     """One actor standing at `at`. Everything can be keyed; arms settle without overshoot, eyes and head are eased. Nobody moves unless they are doing something."""
     k, at = p.size, A(at, float)
     sh = (0, 0, -0.012 - float(keys(t, *k_(crouch))))
@@ -37,9 +37,12 @@ def play(p, t, at, yaw=0.0, sd=1.0, L=None, R=None, head=(0, 0, 0), face=None, g
     for s, c, w in [(s, c, 0.075) for s, (c, _) in g.items()] + ([(s, hands[s], wrist) for s in "LR"] if wrist else []):  # the wrist sits behind the fist, towards the shoulder
         d = c - A([0.17 if s == "L" else -0.17, 0, 1.18])
         hands[s] = c - d / np.linalg.norm(d) * w
-    p.pose(b, yaw, keys(t, *k_(lean)), hands, poles or {}, ft, keys(t, *k_(head)), fc, blink(t, sd), keys(t, *k_(gaze)), g, float(keys(t, *k_(twist))) - 0.08 * arms, toe=toe)
+    p.pose(b, yaw, keys(t, *k_(lean)), hands, poles or {}, ft, keys(t, *k_(head)), fc, blink(t, sd), keys(t, *k_(gaze)), g, float(keys(t, *k_(twist))) - 0.08 * arms, toe=toe, palm=palm, down=down)
     p.now = b
     return hands
+
+
+EASY = {"L": ((-0.60, 0.80, 0.0), None, "relaxed"), "R": ((0.60, 0.80, 0.0), None, "relaxed")}  # palms towards the body all through a move, so that a hand never flips over
 
 
 def under(p, yaw, lean, target):
@@ -243,7 +246,7 @@ def shot_call():
         glo.data.energy = 14 if on else 0
         ear = A([-0.225, -0.10, 1.40])
         h = keys(t, (0.55, (-0.38, -0.42, 1.0)), (1.25, tuple(ear)))
-        play(him, t, at, 0.10, 2.0, R=None, L=((1.6, (0.30, -0.25, 0.98)), (2.2, (0.36, -0.40, 1.30)), (3.6, (0.36, -0.40, 1.30)), (4.4, (0.30, -0.25, 0.98))), grip={"R": (h, (0.0, 0.18, 1))}, poles={"R": (-0.8, 0.1, -0.7)},
+        play(him, t, at, 0.10, 2.0, R=None, L=((1.6, (0.30, -0.25, 0.98)), (2.2, (0.36, -0.40, 1.30)), (3.6, (0.36, -0.40, 1.30)), (4.4, (0.30, -0.25, 0.98))), grip={"R": (h, (0.0, 0.18, 1))}, palm={"L": ((0, 0, -1), None, "point")}, poles={"R": (-0.8, 0.1, -0.7)},
              head=((0.0, (0.55, 0.10, 0)), (0.5, (0.55, 0.10, 0)), (1.2, (0.05, 0.0, -0.07)), (3.5, (0.1, 0.03, -0.09))), gaze=((0.3, (0.8, 0.3)), (0.7, (0, 0))), face=dict(say=((1.2, 0), (1.4, 0.8), (1.65, 0.15), (1.9, 0.9), (2.15, 0.2), (2.4, 0.7), (2.7, 0.1), (2.95, 0.8), (3.2, 0.2), (3.45, 0.7), (3.8, 0)), focus=((0.8, 0.5), (1.6, 0.2)), awe=((0.0, 0.5), (0.9, 0.0)), smile=((3.8, 0), (4.3, 0.4))))
         c = world_of(him, 0.10, h)
         hold(ph, c, rz(0.10) @ A([0.05, 0.20, 1]))
@@ -262,7 +265,7 @@ def shot_early():
     def frame(t):
         turn(20 + 0.75 * t)
         at, yaw, feet, toe, arms = go.at(t)
-        play(him, t, at, yaw, 1.5, feet=feet, toe=toe, arms=arms, head=(0.10, 0.0, 0), face=dict(smile=0.35), R=(-0.22, -0.10, 0.78), L=(0.22, -0.10, 0.78))
+        play(him, t, at, yaw, 1.5, feet=feet, toe=toe, arms=arms, head=(0.10, 0.0, 0), face=dict(smile=0.35), R=(-0.22, -0.10, 0.78), L=(0.22, -0.10, 0.78), palm=EASY)
     return frame
 
 
@@ -307,7 +310,7 @@ def shot_door():
         reach = keys(t, (0.6, (0.20, -0.20, 0.85)), (1.35, tuple(w)))
         if t > 1.35:
             reach = w * (1 - go_) + A([0.24, -0.12, 0.80]) * go_
-        play(him, t, at, yaw, 2.0, L=None, R=None, grip={"L": (A(reach), (0, 0, 1))}, head=((0.0, (0.45, 0.50, 0.05)), (0.7, (0.45, 0.50, 0.05)), (1.35, (0.25, -0.02, 0)), (2.8, (0.45, 0.0, 0))), gaze=((0.5, (0.2, 0.8)), (1.0, (0, 0))), face=dict(awe=((0.6, 0.2), (1.2, 0))), lean=((1.7, (0, 0)), (3.0, (0.12, 0))), f=2.2)
+        play(him, t, at, yaw, 2.0, L=None, R=None, grip={"L": (A(reach), (0, 0, 1))}, head=((0.0, (0.45, 0.50, 0.05)), (0.7, (0.45, 0.50, 0.05)), (1.35, (0.25, -0.02, 0)), (2.8, (0.45, 0.0, 0))), gaze=((0.5, (0.2, 0.8)), (1.0, (0, 0))), face=dict(awe=((0.6, 0.2), (1.2, 0))), lean=((1.7, (0, 0)), (3.0, (0.12, 0))), f=2.2, palm={"R": EASY["R"]})
     return frame
 
 
@@ -357,7 +360,7 @@ def shot_fix():
     def frame(t):
         w = 0.055 * float(keys(t, (0.2, -1), (1.6, 1), (3.0, 1), (4.3, -0.4)))  # one slow turn, then another
         g = rz(-yaw) @ (A([-0.30, -0.24 + 0.6 * w, 1.24]) - at)
-        play(him, t, at, yaw, 1.0, L=((0.0, (0.24, -0.20, 0.85)), (0.8, (0.24, -0.20, 0.85)), (1.5, (0.19, -0.13, 1.40)), (2.6, (0.19, -0.13, 1.40)), (3.2, (0.24, -0.20, 0.9))), grip={"R": (g, rz(-yaw) @ A([0.75, -0.35, 0.55]))}, poles={"L": (0.9, -0.1, -0.5)}, head=((0.0, (-0.1, -0.12, 0)), (1.0, (0.05, 0.0, 0.10)), (2.2, (0.22, 0.02, 0.12)), (3.2, (0.0, -0.1, 0.0))), gaze=((0.6, (0, -0.6)), (1.1, (0.2, 0.1)), (2.6, (0.3, 0.1)), (3.0, (0, -0.4))), face=dict(spent=0.25, awe=0.10), lean=(0.14, 0))
+        play(him, t, at, yaw, 1.0, L=((0.0, (0.24, -0.20, 0.85)), (0.8, (0.24, -0.20, 0.85)), (1.5, (0.19, -0.13, 1.40)), (2.6, (0.19, -0.13, 1.40)), (3.2, (0.24, -0.20, 0.9))), grip={"R": (g, rz(-yaw) @ A([0.75, -0.35, 0.55]))}, poles={"L": (0.9, -0.1, -0.5)}, head=((0.0, (-0.1, -0.12, 0)), (1.0, (0.05, 0.0, 0.10)), (2.2, (0.22, 0.02, 0.12)), (3.2, (0.0, -0.1, 0.0))), gaze=((0.6, (0, -0.6)), (1.1, (0.2, 0.1)), (2.6, (0.3, 0.1)), (3.0, (0, -0.4))), face=dict(spent=0.25, awe=0.10), lean=(0.14, 0), palm={"L": EASY["L"]})
         hold(tool, world_of(him, yaw, g), (-0.75, 0.35 + 4 * w, -0.55))
         nearer(cam, t, 2.65, (-1.35, -2.6, 1.62), (0.22, -0.30, 1.24), 52)
     return frame
@@ -396,15 +399,19 @@ def shot_log():
 
 
 def swelling(p, k=1.0):
-    """The left cheek, pushed out. Returns set(q)."""
-    m = clay("clayskin", (0.70, 0.27, 0.19))
-    o = stuck(p, "swell", *egg((0, 0, 0), (0.050, 0.038, 0.052)), m)
-    base = A([v.co[:] for v in o.data.vertices])
-    c = A([-0.060, surf(-0.060, -0.040) - 0.014, -0.040]) * SIZE
+    """The left cheek, pushed out of the face itself, so that there is no seam. Returns set(q)."""
+    H = p.H
+    n = H.P[0][1]  # the skull comes first in the head mesh
+    still, flush = H.fix.copy(), p.head.data.attributes["blush"].data
+    x, y, z = still[:n].T
+    near = np.exp(-(((x + 0.070) / 0.034) ** 2 + ((z + 0.044) / 0.036) ** 2)) * np.clip(y / 0.03, 0, 1)
+    red = np.zeros(len(flush), np.float32)
 
     def put(q):
-        p.__dict__.setdefault("eb", {})[o.name] = base * (0.35 + 0.65 * q * k) + c * (0.86 + 0.14 * q)
-        o["base"] = 1
+        H.fix = still.copy()
+        H.fix[:n] += (near * 0.040 * q * k)[:, None] * A([-0.62, 0.76, -0.18])
+        red[:n] = np.maximum(H.blush, near * 0.95 * min(1, q * k + 0.2))
+        flush.foreach_set("value", red)
     return put
 
 
@@ -426,7 +433,7 @@ def shot_night():
 
     def frame(t):
         sw(float(keys(t, (0.3, 0.05), (2.4, 1.0))))
-        play(him, t, (0, 0, 0), 0.05, 1.0, L=((0.7, IDLE["L"]), (1.7, (0.24, -0.23, 1.23))), poles={"L": (0.9, -0.2, -0.6)}, head=((0.0, (0.10, -0.08, 0.0)), (1.2, (-0.12, 0.0, -0.06)), (3, (-0.16, 0.02, -0.08))), gaze=((0.8, (0, -0.2)), (1.4, (-0.5, -0.2)), (2.4, (0.0, 0.0))), face=dict(plead=((0.6, 0.2), (1.6, 0.8)), awe=((0.8, 0), (1.5, 0.30))))
+        play(him, t, (0, 0, 0), 0.05, 1.0, L=((0.7, IDLE["L"]), (1.7, (0.24, -0.23, 1.23))), poles={"L": (0.9, -0.2, -0.6)}, head=((0.0, (0.10, -0.08, 0.0)), (1.2, (-0.12, 0.0, -0.06)), (3, (-0.16, 0.02, -0.08))), gaze=((0.8, (0, -0.2)), (1.4, (-0.5, -0.2)), (2.4, (0.0, 0.0))), face=dict(plead=((0.6, 0.2), (1.6, 0.8)), awe=((0.8, 0), (1.5, 0.30))), palm={"L": EASY["L"]})
     return frame
 
 
@@ -667,7 +674,7 @@ def shot_line():
     def frame(t):
         for x in b:
             x.on(t > 0.25)
-        play(p, t, (0, 0, 0), -1.35, 1.0, L=((1.0, (0.26, -0.10, 0.76)), (1.9, (0.30, -0.36, 1.02))), R=((1.0, (-0.26, -0.10, 0.76)), (1.9, (-0.26, -0.36, 1.02))), head=((0.9, (0.0, 0.0, 0)), (1.7, (0.0, -0.10, 0))), gaze=((0.9, (0, 0)), (1.4, (0, -0.8))), face=dict(awe=((0.3, 0.1), (1.0, 0.5)), smile=((1.6, 0), (2.4, 0.4))))
+        play(p, t, (0, 0, 0), -1.35, 1.0, L=((1.0, (0.26, -0.10, 0.76)), (1.9, (0.30, -0.36, 1.02))), R=((1.0, (-0.26, -0.10, 0.76)), (1.9, (-0.26, -0.36, 1.02))), head=((0.9, (0.0, 0.0, 0)), (1.7, (0.0, -0.10, 0))), gaze=((0.9, (0, 0)), (1.4, (0, -0.8))), face=dict(awe=((0.3, 0.1), (1.0, 0.5)), smile=((1.6, 0), (2.4, 0.4))), palm=EASY)
     return frame
 
 
@@ -678,7 +685,7 @@ def shot_cost():
     cam = camera((0.30, -2.75, 1.60), (0.04, 0, 1.30), 62, 2.4, (0, -0.2, 1.45))
 
     def frame(t):
-        play(him, t, (0, 0, 0), 0.0, 1.0, L=((0.4, IDLE["L"]), (1.2, (0.29, -0.09, 1.38)), (2.7, (0.29, -0.09, 1.38)), (3.4, (0.22, -0.26, 1.22)), (4.6, (0.22, -0.26, 1.22)), (5.3, IDLE["L"])), poles={"L": (0.9, 0.0, -0.5)}, head=((0.3, (0.0, 0, 0)), (1.2, (-0.28, 0.0, 0.12)), (2.5, (-0.28, 0.0, 0.12)), (3.3, (0.0, 0.0, 0.0))), gaze=((0.8, (0, 0)), (1.2, (-0.6, 0)), (2.6, (-0.6, 0)), (3.0, (0, 0))), face=dict(plead=((0.5, 0), (1.2, 0.5), (2.8, 0.2), (3.4, 0)), smile=((3.2, 0), (4.0, 0.9)), awe=((3.2, 0), (4.0, 0.5))))
+        play(him, t, (0, 0, 0), 0.0, 1.0, L=((0.2, IDLE["L"]), (1.35, (0.29, -0.09, 1.38)), (2.7, (0.29, -0.09, 1.38)), (3.4, (0.22, -0.26, 1.22)), (4.6, (0.22, -0.26, 1.22)), (5.3, IDLE["L"])), poles={"L": (0.9, 0.0, -0.5)}, head=((0.3, (0.0, 0, 0)), (1.2, (-0.28, 0.0, 0.12)), (2.5, (-0.28, 0.0, 0.12)), (3.3, (0.0, 0.0, 0.0))), gaze=((0.8, (0, 0)), (1.2, (-0.6, 0)), (2.6, (-0.6, 0)), (3.0, (0, 0))), face=dict(plead=((0.5, 0), (1.2, 0.5), (2.8, 0.2), (3.4, 0)), smile=((3.2, 0), (4.0, 0.9)), awe=((3.2, 0), (4.0, 0.5))), palm={"L": EASY["L"]})
         nearer(cam, t, 3.6, (-0.10, -1.95, 1.50), (0.0, 0.0, 1.33), 54)
     return frame
 
@@ -695,7 +702,7 @@ def shot_back():
 
     def frame(t):
         at, yaw, feet, toe, arms = go.at(t)
-        play(him, t, at, yaw, 1.5, feet=feet, toe=toe, arms=arms * 0.5, R=(-0.25, -0.05, 0.76), head=((0.8, (0.0, 0.0, 0)), (1.4, (0.30, 0.02, 0.0)), (2.0, (0.30, 0.02, 0.0)), (2.5, (0.0, 0.02, 0.05))), gaze=((0.6, (0, 0)), (1.0, (0.6, 0.1)), (2.0, (0.6, 0.1)), (2.3, (0, 0))), face=dict(smile=((1.2, 0.2), (2.4, 0.9)), awe=((1.8, 0), (2.4, 0.3))))
+        play(him, t, at, yaw, 1.5, feet=feet, toe=toe, arms=arms * 0.5, R=(-0.25, -0.05, 0.76), head=((0.8, (0.0, 0.0, 0)), (1.4, (0.30, 0.02, 0.0)), (2.0, (0.30, 0.02, 0.0)), (2.5, (0.0, 0.02, 0.05))), gaze=((0.6, (0, 0)), (1.0, (0.6, 0.1)), (2.0, (0.6, 0.1)), (2.3, (0, 0))), face=dict(smile=((1.2, 0.2), (2.4, 0.9)), awe=((1.8, 0), (2.4, 0.3))), palm=EASY)
         w = world_of(him, yaw, (-0.27, -0.05 - 0.08 * arms, 0.52))
         case.location, case.rotation_euler = V(tuple(w)), (0, 0, yaw)
     return frame
@@ -718,7 +725,7 @@ def shot_decades():
 
     def frame(t):
         play(him, t, (-0.42, -0.72, 0), 0.50, 1.0, L=(0.20, -0.38, 1.08), R=((0.5, (-0.10, -0.40, 1.06)), (1.5, (0.06, -0.42, 1.18)), (2.5, (0.06, -0.42, 1.18)), (3.4, (-0.12, -0.36, 1.02))), head=((0.0, (0.1, -0.20, 0)), (2.4, (0.1, -0.20, 0)), (3.1, (0.35, 0.02, 0.05))), gaze=((0, (0.1, -0.7)), (2.3, (0.1, -0.7)), (2.8, (0.5, 0.0))), face=dict(say=((0.3, 0.2), (0.6, 0.8), (0.9, 0.2), (1.3, 0.7), (1.7, 0.2), (2.1, 0.7), (2.6, 0)), smile=((2.6, 0.2), (3.3, 0.9))))
-        play(her, t, (0.50, -0.70, 0), -0.55, 4.0, R=(-0.16, -0.34, 1.12), L=((1.6, IDLE["L"]), (2.3, (0.10, -0.26, 1.18))), head=((0.0, (-0.1, -0.22, 0)), (1.9, (-0.1, -0.22, 0)), (2.5, (-0.30, 0.02, 0.08))), gaze=((0, (-0.2, -0.7)), (2.1, (-0.4, 0.0))), face=dict(awe=((0.8, 0.1), (1.6, 0.5)), smile=((1.8, 0.2), (2.6, 0.8))))
+        play(her, t, (0.50, -0.70, 0), -0.55, 4.0, R=(-0.16, -0.34, 1.12), L=((1.6, IDLE["L"]), (2.3, (0.10, -0.26, 1.18))), head=((0.0, (-0.1, -0.22, 0)), (1.9, (-0.1, -0.22, 0)), (2.5, (-0.30, 0.02, 0.08))), gaze=((0, (-0.2, -0.7)), (2.1, (-0.4, 0.0))), face=dict(awe=((0.8, 0.1), (1.6, 0.5)), smile=((1.8, 0.2), (2.6, 0.8))), palm={"L": EASY["L"]})
         e.location, e.rotation_euler = (0.05, -1.07, 1.12), (-0.45, 0, 0)
         nearer(cam, t, 2.75, (0.35, -3.6, 1.62), (-0.10, -0.75, 1.27), 54)
     return frame

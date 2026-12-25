@@ -8,8 +8,14 @@ import numpy as np
 RX, RF, RU = 0.108, 0.112, 0.132
 SIZE = 1.12
 BIG = 1.36
+# Clay texture strength: every number Saawan may want changed, in one place (the softer look Saawan approved on the accelerator short, commit ad4e6e0: half of 81a010b).
 PRINT, RIDGES = 9.0, 17  # thumbprints per metre of clay, ridges per cell
-TEXTURE = 0.5  # strength of all dents and prints; 1.0 was more than Saawan wanted
+PRINT_SHARE = 0.84  # cells with a print: colour pick above this (0.84 = about one in six)
+PRINT_DEPTH, PRINT_RIDGE = 0.0011, 0.00018  # metres: a print's dish, its ridges
+DENT_NEAR, DENT_FAR = 0.027, 0.009  # metres of thumb-dent relief at dent 0.35, near and far (far=True) clay
+KNEAD_NEAR, KNEAD_FAR = 0.0033, 0.0006  # metres of kneaded unevenness at dent 0.35
+TONE = {"grain": (0.62, 1.18), "skin": (0.90, 1.06), "other": (0.86, 1.09)}  # colour range: darkest, lightest times the base colour
+DENT = {"skin": 0.55, "coat": 0.40, "trousers": 0.3}  # dent of the puppets' skin and clothes
 
 
 def clay(name, col, rough=0.6, dent=0.35, grain=None, far=False, prints=True):
@@ -55,15 +61,15 @@ def clay(name, col, rough=0.6, dent=0.35, grain=None, far=False, prints=True):
     # colour: kneaded clay is never quite one colour
     rp = N("ValToRGB")
     e = rp.color_ramp.elements
-    lo, hi = (0.62, 1.18) if grain is not None else (0.90, 1.06) if name == "clayskin" else (0.86, 1.09)
+    lo, hi = TONE["grain"] if grain is not None else TONE["skin"] if name == "clayskin" else TONE["other"]
     e[0].position, e[1].position = 0.32, 0.70
     e[0].color, e[1].color = (*(c * lo for c in col), 1), (*(min(0.9, c * hi) for c in col), 1)
     L(noise(7, 3.0) if grain is None else noise(24, 2.0, mp.outputs[0]), rp.inputs[0])
     L(rp.outputs[0], b.inputs["Base Color"])
     # relief, in metres: thumb dents, then a kneaded unevenness
-    k = TEXTURE * dent / 0.35
-    h = mathn("MULTIPLY", mathn("SQRT", mathn("ADD", mathn("POWER", mathn("ABSOLUTE", mathn("SUBTRACT", noise(11, 0.0), 0.5)), 2.0), 0.0007)), (0.018 if far else 0.054) * k)
-    h = mathn("MULTIPLY_ADD", noise(38, 1.0), (0.0012 if far else 0.0066) * k, h)
+    k = dent / 0.35
+    h = mathn("MULTIPLY", mathn("SQRT", mathn("ADD", mathn("POWER", mathn("ABSOLUTE", mathn("SUBTRACT", noise(11, 0.0), 0.5)), 2.0), 0.0007)), (DENT_FAR if far else DENT_NEAR) * k)
+    h = mathn("MULTIPLY_ADD", noise(38, 1.0), (KNEAD_FAR if far else KNEAD_NEAR) * k, h)
     if prints and not far and dent >= 0.15:  # thumbprints: each cell of a Voronoi pattern holds one, a shallow dish with its own ridges
         vo = N("TexVoronoi")
         vo.inputs["Scale"].default_value, vo.inputs["Randomness"].default_value = PRINT, 0.9
@@ -80,10 +86,10 @@ def clay(name, col, rough=0.6, dent=0.35, grain=None, far=False, prints=True):
         inside.interpolation_type = "SMOOTHSTEP"
         inside.inputs["From Min"].default_value, inside.inputs["From Max"].default_value = 0.44, 0.26
         L(vo.outputs["Distance"], inside.inputs["Value"])
-        press = mathn("MULTIPLY", inside.outputs[0], mathn("GREATER_THAN", pick.outputs[0], 0.84))  # about one cell in six carries a print
+        press = mathn("MULTIPLY", inside.outputs[0], mathn("GREATER_THAN", pick.outputs[0], PRINT_SHARE))  # about one cell in six carries a print
         ridge = mathn("MULTIPLY", mathn("SINE", mathn("MULTIPLY", r, math.tau * RIDGES)), press)
-        h = mathn("MULTIPLY_ADD", ridge, 0.00036 * TEXTURE, h)
-        h = mathn("MULTIPLY_ADD", press, -0.0022 * TEXTURE, h)
+        h = mathn("MULTIPLY_ADD", ridge, PRINT_RIDGE, h)
+        h = mathn("MULTIPLY_ADD", press, -PRINT_DEPTH, h)
     if grain is not None:
         h = mathn("MULTIPLY_ADD", noise(48, 1.0, mp.outputs[0]), 0.012, h)
     bp = N("Bump")
@@ -123,21 +129,19 @@ class Head:
             self.M += [m] * len(F)
             n += len(V)
             return V
-        o, of = orb(40, 28)
+        o, of = orb(80, 56)
         k = o * (RX, RF, RU)
         k[:, 0] *= 1 + 0.10 * np.clip(-k[:, 2] / RU, -0.6, 1)
         if hat:  # the crown is inside the hat
             k *= (1 - 0.24 * np.clip(o[:, 2] * 2.2 - (1.0 if hat == "bonnet" else 0.35), 0, 1))[:, None]
         fix = [put(k, of, 0)]
+        # rosy cheeks: a soft flush in the skin itself (vertex attribute "blush"), strongest in the middle and gone before the jaw
+        d2 = ((np.abs(k[:, 0]) - 0.062) / 0.030) ** 2 + ((k[:, 2] + 0.036) / 0.026) ** 2
+        self.blush = np.where(k[:, 1] > 0, np.exp(-d2 * 0.9), 0.0)
         s, sf = orb(16, 10)
         fix.append(put(s * (0.0150, 0.018, 0.0155) + (0, surf(0, -0.020, 0.005), -0.020), sf, 0))  # nose
         for sx in (-1, 1):
             fix.append(put(s * (0.014, 0.020, 0.028) + (sx * (RX + 0.004), -0.008, -0.012), sf, 0))  # ears
-        for sx in (-1, 1):  # rosy cheeks
-            v = s * (0.021, 0.006, 0.017) + (sx * 0.062, 0, -0.036)
-            v[:, 1] += surf(v[:, 0], v[:, 2], 0.0)
-            put(v, sf, 4)
-            fix.append(v)
         # hair: a thick cap of rolled clay with grooves, longer at the back
         h, hf = orb(180, 76)  # fine enough for a clean hairline
         a, up = np.arctan2(h[:, 0], h[:, 1]), h[:, 2]
@@ -150,7 +154,7 @@ class Head:
             rim = (0.50 if style == "crop" else 0.1) * front ** 1.2 - 0.30 * (1 - front ** 0.6)
             t = np.clip((up - rim) / 0.12, 0, 1)
         if style == "ring":  # bald on top
-            t = np.clip((up + 0.45) / 0.14, 0, 1) * np.clip((0.42 - up) / 0.14, 0, 1) * np.clip((0.45 - front) / 0.2, 0, 1)
+            t = np.clip((up + 0.50) / 0.30, 0, 1) * np.clip((0.50 - up) / 0.32, 0, 1) * np.clip((0.55 - front) / 0.5, 0, 1)
         deep = {"afro": 0.040, "curls": 0.026, "crop": 0.009, "ring": 0.018, "bun": 0.012}.get(style, 0.016)
         thick = deep * np.sqrt(t) * (0.55 if hat else 1) - 0.010 * (1 - t)
         side = 1 if seed % 2 else -1
