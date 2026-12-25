@@ -10,6 +10,7 @@ from head import BIG, RF, RU, RX, SIZE, Head, clay, orb
 
 A = np.array
 K = SIZE * BIG  # head units to metres
+OFF = [Vector(q) for q in ((0, 0, 0), (31.4, 7.7, 19.1), (-12.3, 41.9, 5.2))]
 REST = dict(hip=A([0, 0, 0.74]), chest=A([0, 0, 1.02]), neck=A([0, 0, 1.27]))
 for s_, x_ in (("L", 1), ("R", -1)):  # she or he faces -Y, so the left hand is at +X
     sh = A([0.165 * x_, 0, 1.185])
@@ -51,7 +52,8 @@ def merge(parts):
 def lump(V, amp=0.006, scale=7.0, seed=0):
     """Push a surface about the way fingers do."""
     V = A(V, float)
-    return V + amp * A([noise.noise_vector(Vector(v) * scale + Vector((seed * 3.7, 0, 0))) for v in V])
+    at = [Vector(v) * scale + Vector((seed * 3.7, 0, 0)) for v in V]  # noise.noise_vector differs from run to run, which made resumed renders shake
+    return V + amp * A([[noise.noise(p + q) for q in OFF] for p in at])
 
 
 def rest(me, V):

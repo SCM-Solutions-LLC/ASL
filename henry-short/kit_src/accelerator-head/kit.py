@@ -221,7 +221,7 @@ def book(at, yaw=0.0):
     for s in (-1, 1):
         for i in range(5):
             q = [at + rz(yaw) @ A([0.132 * s + a, 0.12 - 0.052 * i, 0.041]) for a in (-0.09, 0.09 - 0.03 * (i % 3))]
-            if s < 0 or i < 2:
+            if s < 0 or i < 2:  # the left page is full, the right one has two lines
                 tube(q, 0.0055, ink, 6)
 
 

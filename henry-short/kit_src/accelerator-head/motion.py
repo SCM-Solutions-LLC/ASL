@@ -114,5 +114,5 @@ class Trek:
                 toe[f] = 5.0 * up * math.sin(math.pi * u) ** 2
         env = 1 - ease((t - self.W + self.T) / (1.6 * self.T))
         ph = math.pi * t / self.T
-        body = self.a + self.d * s + A([0, 0, env * (-0.045 - 0.014 * math.cos(2 * ph))])
+        body = self.a + self.d * s + A([0, 0, env * (-0.020 - 0.006 * math.cos(2 * ph))])
         return body, self.yaw + self.turn * ease((t - self.t1) / 0.70), feet, toe, env * math.cos(ph)
