@@ -39,6 +39,11 @@ if __name__ == "__main__":
     a = ap.parse_args()
     w, h = a.size.split("x")
 
+    for clip in a.frames.glob("*.mp4"):  # shots that arrive as clips from another machine are unpacked first
+        folder = a.frames / clip.stem
+        if not folder.exists():
+            folder.mkdir()
+            subprocess.run(["ffmpeg", "-v", "error", "-i", str(clip), "-start_number", "0", "-q:v", "1", str(folder / "%04d.jpg")], check=True)
     listing = a.frames / "film.txt"
     lines = []
     for name, _, n in shots():
@@ -60,7 +65,7 @@ if __name__ == "__main__":
         inputs += ["-i", REPO / f"public/sfx/{s}.wav"]
         fx.append(f"[{i + n0}:a]aresample=48000,asetrate={round(48000 * r)},aresample=48000,aformat=channel_layouts=stereo,volume={v},adelay={round(t * 1000)}:all=1[f{i}]")
         mix += f"[f{i}]"
-    picture = (f"[0:v]fps={FPS},scale={w}:{h}:flags=lanczos,unsharp=5:5:0.5[clay];"
+    picture = (f"[0:v]fps={FPS},scale={w}:{h}:flags=lanczos,unsharp=5:5:0.2[clay];"
                f"[1:v]scale={w}:{h},tpad=stop_mode=clone:stop_duration=5,setpts=PTS+{CARD}/TB[card];"
                f"[clay][card]overlay=enable='gte(t,{CARD})':eof_action=pass,null[t0]")
     k = float(w) / 1080
