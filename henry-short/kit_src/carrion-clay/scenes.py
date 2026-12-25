@@ -151,13 +151,13 @@ def casebook(c, yaw, picture):
         o.location = V(tuple(c + (A(o.location) - c) * A([1.5, 1.5, 1.0])))
     ink, red = clay("drawink", (0.20, 0.09, 0.04), 0.7, 0.1), clay("drawred", (0.62, 0.06, 0.05), 0.6, 0.1)
     q = lambda x, y: c + rz(yaw) @ A([x, y, 0.031])  # noqa: E731
-    if picture == "pick":
-        tube([q(0.07, -0.08), q(0.15, 0.08)], 0.005, ink, 6)
-        tube([q(0.10, 0.10), q(0.15, 0.08), q(0.21, 0.03)], 0.005, ink, 6)
+    if picture == "pick":  # bold strokes: they must read on a phone
+        parts.append(tube([q(0.07, -0.09), q(0.16, 0.09)], 0.008, ink, 6))
+        parts.append(tube([q(0.08, 0.10), q(0.16, 0.09), q(0.23, 0.03)], 0.009, ink, 6))
     else:
-        tube([q(0.06, -0.06), q(0.20, 0.06)], 0.010, ink, 6)
-        for a, b in ((0.10, -0.02), (0.13, 0.01), (0.16, 0.03), (0.12, -0.04)):
-            mesh("redbump", *egg(q(a, b) + A([0, 0, 0.004]), (0.012, 0.012, 0.006)), red)
+        parts.append(tube([q(0.05, -0.07), q(0.21, 0.07)], 0.016, ink, 6))
+        for a, b in ((0.09, -0.03), (0.13, 0.01), (0.17, 0.04), (0.12, -0.05), (0.16, -0.01)):
+            parts.append(mesh("redbump", *egg(q(a, b) + A([0, 0, 0.008]), (0.018, 0.018, 0.010)), red))
     return parts
 
 
@@ -865,6 +865,75 @@ def shot_17():
     return frame
 
 
+def desk_books():
+    """The two casebooks on the office desk, each grouped so it can slide: B's (the pickaxe) and A's (the red bumps)."""
+    return group(casebook((0, 0, 0), 0.0, "pick"), "case_pick"), group(casebook((0, 0, 0), 0.0, "warts"), "case_warts")
+
+
+def shot_05():
+    """A and B at the desk, two open casebooks: a pickaxe drawing, a red-bump drawing. A slides his book against the other and looks up hopeful; B shrugs, palms up."""
+    office(key=0.8, fill=0.9)
+    DA, DB = A([0.31, 1.62, 0]), A([-0.31, 1.62, 0])  # closer than the office default: both fit a phone frame
+    a, b = doc_a(), doc_b()
+    pick, warts = desk_books()
+    pick.location = V((-0.24, 1.12, 0.775))
+    cam = camera((0.0, 0.02, 1.98), (0.0, 1.30, 0.90), 30, 2.2, (0.0, 1.15, 0.85))  # high enough to see the drawings, the desk front out of shot
+    p0 = cam.location.copy()
+
+    def frame(t):
+        u = float(keys(t, (0.5, 0), (1.5, 1)))
+        wx = 0.44 - 0.205 * u  # A pushes the warts book until it meets the pickaxe book
+        warts.location = V((wx, 1.10, 0.775))
+        edge = A([wx + 0.20, 1.08, 0.80])
+        on = float(keys(t, (0.2, 0), (0.5, 1), (1.6, 1), (1.9, 0)))
+        ha = frame_of(a, DA, 0.0, edge) + A([0, 0, SIT])
+        seated(a, t, DA, 0.0, 2.0, R=tuple(A(REST_R) * (1 - on) + (ha + A([-0.02, 0, 0.02])) * on), L=tuple(A(REST_L) * (1 - on) + (ha + A([0.10, 0.06, 0.02])) * on),
+               lean=((0, (0.05, 0)), (0.6, (0.20, 0)), (1.6, (0.18, 0)), (2.0, (0.05, 0))),
+               head=((0, (0.0, -0.35, 0)), (1.6, (0.0, -0.35, 0)), (2.0, (-0.55, -0.05, 0)), (2.3, (-0.55, 0.02, 0.06))),
+               gaze=((0, (0, -0.8)), (1.8, (0, -0.6)), (2.0, (-0.7, 0))), face=dict(focus=((0, 0.7), (1.8, 0.0)), smile=((1.8, 0.0), (2.2, 0.45)), awe=((1.8, 0.0), (2.2, 0.35))))
+        up = float(keys(t, (2.6, 0), (3.1, 1), (4.3, 1), (4.8, 0.6)))
+        shrug = lambda r, x: tuple(A(r) * (1 - up) + A([x, -0.40, 1.30]) * up)  # palms up in front of his chest  # noqa: E731
+        seated(b, t, DB, 0.0, 3.0, L=shrug(REST_L, 0.15), R=shrug(REST_R, -0.15),
+               palm={"L": ((0, 0, 1), (0.30, -1, 0.05)), "R": ((0, 0, 1), (-0.30, -1, 0.05))} if up > 0.3 else None,
+               head=((0, (0.0, -0.30, 0)), (2.0, (0.0, -0.30, 0)), (2.4, (0.45, -0.05, 0)), (3.0, (0.35, 0.0, -0.12)), (4.0, (0.35, 0.0, -0.10))),
+               gaze=((0, (0, -0.7)), (2.3, (0.6, 0)), (3.2, (0.4, 0))), face=dict(frown=((2.4, 0.0), (3.0, 0.4)), plead=((2.6, 0.0), (3.1, 0.4)), smile=0.0))
+        cam.location = p0 + V((0, 0.05 * t, -0.02 * t))
+    return frame
+
+
+def shot_14():
+    """The desk of 05. Friend 1's hand puts the notebook down on both casebooks, bridging them. A reads it, looks up at B; B slowly nods."""
+    office(key=0.8, fill=0.9)
+    DA, DB = A([0.31, 1.62, 0]), A([-0.31, 1.62, 0])  # closer than the office default: both fit a phone frame
+    a, b, f1 = doc_a(), doc_b(), friend(1)
+    pick, warts = desk_books()
+    pick.location, warts.location = V((-0.24, 1.12, 0.775)), V((0.235, 1.10, 0.775))
+    book = group(notebook((0, 0, 0), open_=True), "bridge")
+    P1, Y1 = A([-0.30, 0.42, 0]), math.pi - 0.25
+    rest = A([0.0, 1.11, 0.805])
+    cam = camera((0.25, 0.05, 1.95), (0.0, 1.28, 0.90), 30, 2.2, (0.0, 1.12, 0.85))
+    p0 = cam.location.copy()
+
+    def frame(t):
+        down = float(keys(t, (0.3, 0), (1.25, 1)))
+        away = float(keys(t, (1.45, 0), (2.2, 1)))
+        carry = world_of_at(P1, Y1, f1.size, (-0.12, -0.30, 1.05))
+        at = carry * (1 - down) + rest * down + A([0, 0, 0.05 * math.sin(math.pi * down)])
+        book.location = V(tuple(at))
+        book.rotation_euler = (0, 0, (Y1 - math.pi) * (1 - down))
+        hand = frame_of(f1, P1, Y1, at + A([-0.06, -0.08, 0.03]))
+        play(f1, t, P1, Y1, 4.0, R=tuple(hand * (1 - away) + A([-0.14, -0.10, 0.92]) * away), lean=((0, (0.10, 0)), (1.2, (0.30, 0)), (2.0, (0.05, 0))),
+             head=(0.0, -0.35, 0), face=dict(focus=0.6))
+        seated(a, t, DA, 0.0, 2.0, lean=((1.2, (0.05, 0)), (1.8, (0.18, 0)), (3.2, (0.16, 0)), (3.6, (0.04, 0))),
+               head=((0, (0.0, -0.20, 0)), (1.3, (-0.15, -0.42, 0)), (3.2, (-0.10, -0.42, 0)), (3.6, (-0.55, 0.0, 0.05))),
+               gaze=((0, (-0.2, -0.5)), (1.3, (-0.3, -0.8)), (3.3, (-0.2, -0.7)), (3.6, (-0.7, 0))), face=dict(focus=((1.3, 0.3), (2.0, 0.8), (3.3, 0.4)), awe=((3.3, 0.0), (3.7, 0.5))))
+        nod = (-0.10 * float(keys(t, (3.9, 0), (4.3, 1), (4.7, 0.2), (5.1, 1), (5.6, 0.3))))
+        seated(b, t, DB, 0.0, 3.0, head=((0, (0.0, -0.25, 0)), (1.3, (0.12, -0.40, 0)), (3.5, (0.12, -0.38, 0)), (3.8, (0.45, -0.05, 0))) if t < 3.9 else (0.45, -0.05 + nod * 2.2, 0.0),
+               gaze=((0, (0.1, -0.5)), (1.3, (0.2, -0.8)), (3.7, (0.6, 0))), face=dict(frown=((0, 0.3), (3.8, 0.1)), smile=((4.2, 0.0), (5.0, 0.3))))
+        cam.location = p0 + V((0, 0.05 * t, -0.015 * t))
+    return frame
+
+
 def shot_12():
     """Daylight ward. A and B hurry down the aisle, A carrying the transfusion kit on a tray. They turn to the bed;
     B looks at A, doubtful; A nods. A starts to set the tray down on the bedside table. Never connected."""
@@ -951,7 +1020,7 @@ def world_of_at(at, yaw, size, q):
     return A([at[0], at[1], -0.012]) + rz(yaw) @ (A(q, float) * size)
 
 
-SHOTS = {"01a-plea": shot_01a, "02-ward": shot_02, "06-prep": shot_06, "08-writing": shot_08, "17-lancet": shot_17, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07, "09-fever": shot_09, "10-notebook": shot_10, "11-caught": shot_11, "12-transfusion": shot_12, "13-empty-bed": shot_13}
+SHOTS = {"01a-plea": shot_01a, "02-ward": shot_02, "06-prep": shot_06, "08-writing": shot_08, "17-lancet": shot_17, "05-suspicion": shot_05, "14-evidence": shot_14, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07, "09-fever": shot_09, "10-notebook": shot_10, "11-caught": shot_11, "12-transfusion": shot_12, "13-empty-bed": shot_13}
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 ap = argparse.ArgumentParser()
