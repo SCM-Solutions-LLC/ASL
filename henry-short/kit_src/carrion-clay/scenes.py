@@ -1111,6 +1111,93 @@ def shot_04():
     return frame
 
 
+def clerk():
+    """The official of 15a and 15b: bald with a grey ring and moustache, black frock coat."""
+    p = Puppet(50, "m", "fair", "ring", GREYH, (0.03, 0.03, 0.035), (0.12, 0.12, 0.14), (0.05, 0.05, 0.06), size=1.06)
+    moustache(p, GREYH)
+    return p
+
+
+def lima_street():
+    """A Lima street: painted two-storey fronts with dark carved wooden balconies, cobbles, a church front closing the far end."""
+    world((0.60, 0.74, 0.95), 1.0)
+    box((0, 5, -0.05), (5, 20, 0.1), clay("cobble", (0.36, 0.32, 0.28), 0.95, 0.6))
+    paint = [(0.78, 0.62, 0.30), (0.42, 0.55, 0.66), (0.70, 0.38, 0.26), (0.80, 0.74, 0.62), (0.52, 0.60, 0.42)]
+    bal, door = wood("balcony", (0.16, 0.08, 0.04)), wood("streetdoor", (0.22, 0.12, 0.06))
+    for side in (-1, 1):
+        for k in range(6):
+            y, x = -1.5 + 2.6 * k, side * 2.1
+            box((x, y, 2.4), (0.3, 2.6, 4.8), clay(f"front{side}{k}", paint[(k + (side > 0) * 2) % 5], 0.9, 0.3), 0.04)
+            box((x - side * 0.17, y - 0.5, 1.05), (0.06, 0.9, 2.1), door, 0.02)
+            box((x - side * 0.45, y + 0.45, 3.15), (0.60, 1.4, 1.30), bal, 0.04)  # the enclosed balcony
+            for j in range(5):
+                box((x - side * 0.76, y - 0.12 + 0.28 * j, 3.25), (0.02, 0.18, 0.80), clay("lattice", (0.30, 0.17, 0.08), 0.7, 0.2), 0.01)
+            box((x - side * 0.45, y + 0.45, 3.86), (0.70, 1.5, 0.10), bal, 0.02)
+    church = clay("church", (0.80, 0.64, 0.42), 0.9, 0.3)
+    box((0, 14.5, 3.5), (5.0, 0.6, 7.0), church, 0.05)
+    for x in (-1.6, 1.6):
+        box((x, 14.4, 6.5), (1.0, 0.8, 4.0), church, 0.05)
+    box((0, 14.15, 1.4), (1.2, 0.1, 2.8), door, 0.03)
+    lamp("SUN", (0, 0, 10), 2.6, (1.0, 0.94, 0.82), 0.5, look=(0.8, 1.6, 0))
+    lamp("AREA", (0.5, -3.0, 2.0), 80, (0.85, 0.88, 1.0), 3.0, (0.0, 2.0, 1.5))
+    S.view_settings.exposure = -0.6
+
+
+def newspaper():
+    """A folded newspaper standing in its own plane (local x across, z up): pale sheet, grey columns of print."""
+    sheet = box((0, 0, 0), (0.30, 0.010, 0.40), clay("newsprint", (0.80, 0.78, 0.70), 0.9, 0.2), 0.003)
+    marks = []
+    for i in range(6):
+        for c in (-1, 1):
+            marks.append(box((0.07 * c, -0.007, 0.13 - 0.05 * i), (0.11, 0.003, 0.012 if i else 0.04), clay("print", (0.20, 0.20, 0.20), 0.9, 0.1), 0.001))
+    return group([sheet] + marks, "news")
+
+
+def shot_15b():
+    """A Lima street. Townspeople of all sorts wave newspapers and shake their heads at the official; he backs off and tucks his paper away."""
+    lima_street()
+    folk = [Puppet(60, "m", "tan", "part", BLACK, (0.10, 0.08, 0.06), (0.45, 0.30, 0.12), LEGS, hat="top"),
+            Puppet(61, "f", "brown", "bun", BLACK, (0.30, 0.10, 0.12), (0.30, 0.10, 0.12), LEGS, shawl=(0.55, 0.42, 0.20)),
+            Puppet(62, "m", "fair", "ring", WHITEH, (0.20, 0.18, 0.16), (0.35, 0.30, 0.22), LEGS, old=True, beard=True),
+            Puppet(63, "m", "brown", "curls", BLACK, (0.55, 0.50, 0.42), (0.40, 0.20, 0.10), (0.25, 0.20, 0.15), size=0.80),
+            Puppet(64, "f", "tan", "bun", GREYH, (0.12, 0.16, 0.22), (0.12, 0.16, 0.22), LEGS, old=True, shawl=(0.20, 0.10, 0.08)),
+            Puppet(65, "m", "dark", "crop", BLACK, (0.30, 0.22, 0.14), (0.62, 0.56, 0.44), (0.20, 0.16, 0.12)),
+            Puppet(66, "f", "fair", "bun", (0.10, 0.05, 0.02), (0.20, 0.30, 0.22), (0.20, 0.30, 0.22), LEGS, hat="bonnet", hatc=(0.70, 0.60, 0.40))]
+    spots = [(-1.05, 2.0), (-0.45, 1.75), (0.15, 1.95), (0.62, 1.70), (1.15, 2.05), (-0.75, 2.75), (0.55, 2.70)]
+    papers = [newspaper() for _ in folk]
+    off = clerk()
+    sheet = box((0, 0, 0), (0.26, 0.36, 0.004), clay("form", (0.82, 0.76, 0.62), 0.85, 0.2), 0.002)
+    PO = A([0.88, 0.80, 0])  # off to the right, so the crowd stays clear
+    cam = camera((0.70, -1.25, 1.42), (-0.05, 2.1, 1.50), 27, 4.0, (0.0, 1.9, 1.5))
+    p0 = cam.location.copy()
+
+    def frame(t):
+        for k, (p, (x, y)) in enumerate(zip(folk, spots)):
+            ph = 1.3 * k
+            yaw = toward((x, y), PO)
+            wave = math.sin(2 * math.pi * 1.7 * t + ph)
+            R = (-0.38 + 0.05 * wave, -0.10, 1.50 + 0.07 * math.sin(2 * math.pi * 3.4 * t + ph))  # held out beside the shoulder, clear of the face
+            play(p, t, (x, y, 0), yaw, 60.0 + k, R=R, L=(0.20, -0.10, 0.98) if k % 2 else None,
+                 head=(0.28 * math.sin(2 * math.pi * 1.4 * t + ph), 0.05, 0.0), gaze=(0, 0.1),
+                 face=dict(frown=0.6, shout=0.3 + 0.3 * (0.5 + 0.5 * math.sin(2 * math.pi * 1.1 * t + ph)), say=0.2))
+            hand = world_of(p, R)
+            papers[k].location = V(tuple(hand + rz(yaw) @ A([0, -0.03, 0.12])))
+            papers[k].rotation_euler = (0.15 * wave, 0, yaw + 0.25 * wave)
+        back = float(keys(t, (0.6, 0), (2.2, 1)))
+        tuck = float(keys(t, (1.2, 0), (2.3, 1)))
+        at = PO + A([0.06, -0.30, 0]) * back
+        R = tuple(A([-0.16, -0.30, 1.18]) * (1 - tuck) + A([-0.06, -0.12, 1.28]) * tuck)
+        play(off, t, at, toward(PO, (0.0, 2.0)) + 0.2 * back, 50.0, crouch=0.02 * abs(math.sin(math.pi * 2 * back)), R=R,
+             L=((0.0, (0.25, -0.20, 1.05)), (1.0, (0.22, -0.30, 1.25)), (2.0, (0.18, -0.12, 0.95))), lean=((0, (0.05, 0)), (1.0, (-0.10, 0)), (2.4, (-0.04, 0))),
+             head=((0, (0.0, 0.0, 0)), (1.0, (0.15, 0.05, 0)), (2.0, (0.35, -0.15, 0))), face=dict(dread=((0.3, 0.2), (1.2, 0.6)), fear=((0.6, 0.0), (1.4, 0.4))))
+        hand = world_of(off, R)
+        sheet.location = V(tuple(hand + A([0, 0, 0.02])))
+        sheet.rotation_euler = (math.pi / 2 * tuck, 0, off.yaw)
+        sheet.hide_render = sheet.hide_viewport = tuck > 0.95  # gone inside his coat
+        cam.location = p0 + V((-0.04 * t, 0.10 * t, 0))
+    return frame
+
+
 def shot_15a():
     """An official behind a high desk slams a paper down and points. Whip pan to the three friends in a row: shocked, they step closer together."""
     office(key=0.7, fill=0.9, wall=(0.40, 0.44, 0.38), desk=False)  # a government office: the same room, a cold green-grey wall, no doctors' desk
@@ -1118,8 +1205,7 @@ def shot_15a():
     box((0.0, 0.42, 0.55), (1.3, 0.46, 1.10), oak, 0.03)  # the high desk
     box((0.0, 0.40, 1.115), (1.42, 0.56, 0.05), oak, 0.02)
     box((-0.42, 0.44, 1.16), (0.22, 0.30, 0.05), paper, 0.004, (0, 0, 0.2))  # a stack of forms
-    off = Puppet(50, "m", "fair", "ring", GREYH, (0.03, 0.03, 0.035), (0.12, 0.12, 0.14), (0.05, 0.05, 0.06), size=1.06)
-    moustache(off, GREYH)
+    off = clerk()
     sheet = box((0, 0, 0), (0.26, 0.36, 0.004), paper, 0.002)
     fs = [friend(i) for i in (1, 2, 3)]
     FC, FY = 0.62, -0.88  # the friends' row, across the camera's view
@@ -1245,7 +1331,7 @@ def world_of_at(at, yaw, size, q):
     return A([at[0], at[1], -0.012]) + rz(yaw) @ (A(q, float) * size)
 
 
-SHOTS = {"01a-plea": shot_01a, "02-ward": shot_02, "06-prep": shot_06, "08-writing": shot_08, "17-lancet": shot_17, "05-suspicion": shot_05, "14-evidence": shot_14, "03-railway": shot_03, "04-warts": shot_04, "15a-clerk": shot_15a, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07, "09-fever": shot_09, "10-notebook": shot_10, "11-caught": shot_11, "12-transfusion": shot_12, "13-empty-bed": shot_13}
+SHOTS = {"01a-plea": shot_01a, "02-ward": shot_02, "06-prep": shot_06, "08-writing": shot_08, "17-lancet": shot_17, "05-suspicion": shot_05, "14-evidence": shot_14, "03-railway": shot_03, "04-warts": shot_04, "15a-clerk": shot_15a, "15b-crowd": shot_15b, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07, "09-fever": shot_09, "10-notebook": shot_10, "11-caught": shot_11, "12-transfusion": shot_12, "13-empty-bed": shot_13}
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 ap = argparse.ArgumentParser()
