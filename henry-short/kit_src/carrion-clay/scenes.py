@@ -921,28 +921,28 @@ def shot_08():
 
 
 def shot_17():
-    """The 1885 room. Carrión across the table looks straight at us and holds out his open hand; the lancet lies on our side of the table.
-    Hold on his face, alive, to the end (the follow card covers the middle from 2.45 s)."""
+    """The 1885 room. Carrion behind the table, forearms resting on it, hands loosely closed; the lancet lies between him and us.
+    He looks at us, glances down at the lancet, slowly back up into the lens with a small lift of the brows, and holds there,
+    breathing and blinking (the follow card covers the middle from 2.45 s)."""
     H, Y = A([0.56, 0.88, 0]), 0.0  # behind the table, facing us
     lamproom(stool=(0.56, 0.98), lampat=(0.80, 0.50), book=False, lampw=18)  # the lamp at the frame's right edge, its flame in shot; turned down, it is this near his face
     him, tool = carrion(), lancet()
-    hold_all(tool, A([0.30, 0.10, 0.776]), unit_(A([0.95, 0.15, 0.0])))  # in front of his hand, nearest us
+    hold_all(tool, A([0.36, 0.14, 0.779]), unit_(A([0.80, 0.42, 0.0])))  # lying on the table between him and us, near the lens, the blade pointing in towards him
     for o in tool:
         o.scale = (1.8, 1.8, 1.8)
-    cam = camera((0.52, -0.42, 1.14), (0.55, 0.60, 0.94), 40, 2.8, (0.56, 0.80, 1.22))  # close and low: his face large in the top third, the lancet big below
+    cam = camera((0.52, -0.42, 1.14), (0.55, 0.60, 0.94), 40, 7.0, (0.50, 0.55, 1.05))  # close and low: his face large in the top third, the lancet big below; deep focus keeps both readable
     p0 = cam.location.copy()
     feet0 = stance(H, Y, him.size)
 
     def frame(t):
-        out = float(keys(t, (0.2, 0), (1.1, 1)))
-        R = A([-0.14, -0.20, 1.06]) * (1 - out) + A([-0.06, -0.50, 1.12]) * out  # palm up, held out low over the table towards us, below the lens
-        play(him, t, H, Y, 1.0, crouch=SIT, feet=feet0, R=tuple(R), L=(0.16, -0.24, 1.06), lean=((0, (0.06, 0)), (1.1, (0.18, 0))),
-             palm={"R": ((0.0, -0.75, 0.65), (-0.55, -0.45, 0.70)), "L": ((0, 0, -1), (0.2, -1, 0))},  # open palm up and tipped to us, fingers out to his side so the palm shows
-             head=((0, (0.0, -0.05, 0)), (1.0, (0.0, 0.02, 0)), (6.5, (0.0, 0.03, 0.02))), gaze=((0, (0.0, -0.1)), (0.9, (0.0, 0.0))),
-             face=dict(focus=((0, 0.3), (1.2, 0.6)), smile=((1.5, 0.0), (3.0, 0.15)), plead=((0, 0.2), (2.0, 0.25))))
+        breath = 0.012 * math.sin(math.tau * t / 3.2)
+        play(him, t, H, Y, 1.0, crouch=SIT, feet=feet0, R=(-0.22, -0.34, 1.085), L=(0.22, -0.34, 1.085), lean=(0.14 + breath, 0),  # forearms on the table, hands loose: no open palm
+             head=((0, (0.0, 0.02, 0)), (1.5, (0.0, 0.02, 0)), (1.9, (0.0, -0.22, 0)), (2.3, (0.0, -0.22, 0)), (3.0, (0.0, 0.04, 0)), (6.5, (0.0, 0.05, 0.02))),
+             gaze=((0, (0.0, 0.0)), (1.5, (0.0, 0.0)), (1.8, (0.0, -0.7)), (2.3, (0.0, -0.7)), (3.0, (0.0, 0.0))),  # at us, down at the lancet, back up into the lens
+             face=dict(focus=((0, 0.4), (1.5, 0.5), (2.2, 0.7), (3.0, 0.4)), plead=((0, 0.20), (2.4, 0.20), (3.0, 0.50), (6.5, 0.45)), smile=((3.2, 0.0), (4.5, 0.10)),
+                       shut=((0.9, 0.0), (0.97, 0.9), (1.06, 0.0), (4.1, 0.0), (4.17, 0.9), (4.26, 0.0), (5.6, 0.0), (5.67, 0.9), (5.76, 0.0))))
         cam.location = p0 + V((0, 0.05 * t / 6.5, 0))
     return frame
-
 
 def desk_books():
     """The two casebooks on the office desk, each grouped so it can slide: B's (the pickaxe) and A's (the red bumps)."""
