@@ -55,6 +55,11 @@ def world_of(p, q):
     return p.now + rz(p.yaw) @ (A(q, float) * p.size)
 
 
+def eyes(p):
+    """The point between the eyes in the world (Puppet.eyes is in the puppet's own frame)."""
+    return p.now + rz(p.yaw) @ (A(p.eyes, float) * p.size)
+
+
 def hold(o, c, d):
     """Turn a prop whose length is z along d, and put it at c."""
     o.location, o.rotation_euler = V(tuple(c)), V(tuple(d)).to_track_quat("Z", "Y").to_euler()
@@ -159,8 +164,8 @@ def bare_arm(p, side, m, bumps=None):
     Call after every pose. bumps: list of (u along the forearm, angle) for red wart bumps."""
     key = "arm" + side
     if key not in p.__dict__:
-        p.__dict__[key] = (mesh("forearm", *capsule((0, 0, 0), (0, 0, 0.24), 0.040, 0.034, 16, 6), p.skin),
-                           mesh("cuff", *merge([egg((0, 0, 0), (0.060, 0.060, 0.035))]), m),
+        p.__dict__[key] = (mesh("forearm", *capsule((0, 0, 0), (0, 0, 0.24), 0.074, 0.068, 16, 6), p.skin),
+                           mesh("cuff", *merge([egg((0, 0, 0), (0.088, 0.088, 0.045))]), m),
                            [mesh("bump", *egg((0, 0, 0), (0.016, 0.016, 0.012)), clay("wart", (0.70, 0.05, 0.04), 0.5, 0.05)) for _ in (bumps or [])])
     fa, cuff, bs = p.__dict__[key]
     el, wr = p.joint[side]
@@ -172,7 +177,7 @@ def bare_arm(p, side, m, bumps=None):
     x /= np.linalg.norm(x) + 1e-9
     y = np.cross(d / np.linalg.norm(d), x)
     for o, (u, a) in zip(bs, bumps or []):
-        o.location = V(tuple(el + d * u + (x * math.cos(a) + y * math.sin(a)) * 0.036))
+        o.location = V(tuple(el + d * u + (x * math.cos(a) + y * math.sin(a)) * 0.066))
 
 
 # ---- sets --------------------------------------------------------------------------------------------------------------------
@@ -328,7 +333,114 @@ def shot_01c():
     return frame
 
 
-SHOTS = {"01a-plea": shot_01a, "01b-refused": shot_01b, "01c-anyway": shot_01c}
+def lamproom():
+    """Carrión's room at night: dark warm plaster, plank floor, a table with an oil lamp (the only light), a stool."""
+    world((0.20, 0.14, 0.09), 0.10)
+    plaster, floor = clay("nightwall", (0.40, 0.30, 0.20), 0.85, 0.10, far=True), wood("planks", (0.16, 0.08, 0.035))
+    box((0, 1.9, 1.6), (6, 0.1, 3.2), plaster)
+    box((-2.4, 0, 1.6), (0.1, 6, 3.2), plaster)
+    box((0, 0.5, -0.05), (6, 6, 0.1), floor)
+    box((0, 1.84, 0.45), (6, 0.04, 0.9), wood("nightdado", (0.12, 0.07, 0.04)), 0.01)
+    tw = wood("table", (0.26, 0.13, 0.06))
+    box((-0.78, 0.35, 0.74), (0.70, 0.60, 0.05), tw, 0.02)
+    for x in (-1.08, -0.48):
+        for y in (0.10, 0.60):
+            box((x, y, 0.36), (0.05, 0.05, 0.72), tw, 0.01)
+    box((0, 0.30, 0.43), (0.36, 0.34, 0.05), tw, 0.02)  # his stool
+    for x in (-0.14, 0.14):
+        for y in (0.16, 0.44):
+            box((x, y, 0.21), (0.04, 0.04, 0.42), tw, 0.01)
+    brass, glass = clay("brass", (0.62, 0.40, 0.10), 0.35, 0.05), glow((1.0, 0.62, 0.25), 2.5)
+    L = A([-0.62, 0.42, 0.77])
+    mesh("lampfoot", *egg(L + (0, 0, 0.03), (0.07, 0.07, 0.03)), brass)
+    mesh("lampbody", *egg(L + (0, 0, 0.11), (0.06, 0.06, 0.07)), brass)
+    mesh("chimney", *egg(L + (0, 0, 0.25), (0.035, 0.035, 0.09)), glass)
+    lamp("POINT", tuple(L + (0, 0, 0.27)), 130, (1.0, 0.62, 0.30), 0.12)
+    lamp("AREA", (1.4, -1.8, 1.6), 40, (0.55, 0.62, 0.85), 2.0, (0, 0.3, 1.0))  # faint moonlit fill so the dark side keeps its shape
+    notebook((-0.92, 0.30, 0.77), 0.3)
+    return L
+
+
+def toward(frm, to):
+    """The yaw that turns an actor at frm to face the point to (front is -y at yaw 0)."""
+    d = A(to, float)[:2] - A(frm, float)[:2]
+    return math.atan2(d[0], -d[1])
+
+
+def frame_of(p, at, yaw, W):
+    """A world point in an actor's own frame (the inverse of world_of), from where he stands."""
+    return rz(-yaw) @ ((A(W, float) - A([at[0], at[1], -0.012])) / p.size)
+
+
+SHIRT = (0.74, 0.71, 0.64)
+
+
+def shot_07():
+    """Seated, sleeves rolled: he tries the lancet himself and his hand shakes; Friend 1 takes it and touches one upper arm,
+    then the other; close on his face, four small winces, then steady."""
+    lamproom()
+    him, f1, f2, f3 = carrion(), friend(1), friend(2), friend(3)
+    shirt = clay("shirt", SHIRT, 0.8, 0.1)
+    H, P1, P2, P3 = A([0, 0.30, 0]), A([0.24, 0.74, 0]), A([-0.72, 0.98, 0]), A([0.78, 1.02, 0])
+    Y1, Y2, Y3 = toward(P1, H), toward(P2, H), toward(P3, H)
+    tool = lancet()
+    cam = camera((0.30, -1.80, 1.20), (0.0, 0.40, 0.68), 33, 2.4, (0, 0.32, 1.05))
+    p0 = cam.location.copy()
+    near = ((-0.10, -0.38, 1.02), (0.0, 0.30, 1.04), 70)
+    lap = {"L": (0.07, -0.30, 1.02), "R": (-0.07, -0.30, 1.00)}  # held together at the chest: the 70% tag band stays clear
+    state = {}
+
+    def frame(t):
+        tremble = 0.014 * float(keys(t, (0.8, 0), (1.6, 1), (1.9, 1), (2.2, 0))) * A([math.sin(53 * t), math.sin(41 * t + 1), math.sin(47 * t + 2)])
+        own = keys(t, (0.2, (-0.06, -0.30, 1.00)), (0.9, (0.10, -0.16, 1.12)), (1.8, (0.11, -0.16, 1.11)), (2.3, (-0.07, -0.30, 1.00)))
+        winces = sum(math.exp(-((t - c) / 0.07) ** 2) for c in (5.75, 6.10, 6.45, 6.80))
+        face = dict(focus=((0, 0.6), (1.6, 0.2)), strain=((0.9, 0.0), (1.6, 0.8), (2.3, 0.2)), plead=((1.8, 0.0), (2.4, 0.5), (3.3, 0.2)), dread=((3.2, 0.0), (3.5, 0.4), (5.4, 0.3), (7.0, 0.1)))
+        face["strain"] = float(keys(t, *face["strain"])) + 0.7 * winces
+        held = t < 2.6
+        hands = play(him, t, H, 0.0, 1.0, L=lap["L"], R=lap["R"] if not held else None, crouch=SIT, lean=(0.06, 0),
+                     head=((0, (0.0, 0.10, 0)), (0.9, (0.30, 0.20, 0.08)), (2.2, (0.10, 0.12, 0)), (2.5, (-0.10, -0.02, 0)), (3.3, (0.32, 0.18, 0.08)), (4.1, (-0.30, 0.18, -0.06)), (5.0, (0.0, -0.02, 0)), (5.6, (0.0, -0.06, 0))),
+                     gaze=((0, (0.3, 0.5)), (2.2, (0.3, 0.3)), (2.5, (-0.3, -0.2)), (3.2, (0.5, 0.6)), (4.0, (-0.5, 0.6)), (5.2, (0, 0))),
+                     face=face, grip={"R": (A(own) + tremble, (0.6, -0.3, 0.3))} if held else None,
+                     poles={"L": (0.9, 0.2, -0.4), "R": (-0.9, 0.2, -0.4)})
+        for s in "LR":
+            bare_arm(him, s, shirt)
+        el = {s: him.joint[s][0] for s in "LR"}
+        T = {s: el[s] + rz(0.0) @ A([0.075 if s == "L" else -0.075, 0, 0.07]) for s in "LR"}  # just above the rolled sleeve, on the outside of each upper arm
+        fist = world_of(him, A(own) + tremble)
+        d_own = unit_(rz(0.0) @ A([0.6, -0.3, 0.3]))
+        # Friend 1 behind him: reaches for the lancet at 2.2-2.6, then touches the left arm (3.5-3.9), then the right (4.6-5.0).
+        hover = lambda s: T[s] + A([0.11 if s == "L" else -0.11, -0.02, 0.07])  # noqa: E731
+        W = keys(t, (2.6, fist), (3.2, hover("L")), (3.5, T["L"]), (3.9, T["L"]), (4.2, hover("L")), (4.5, hover("R")), (4.7, T["R"]), (5.0, T["R"]), (5.4, hover("R") + A([0, 0, 0.05])))
+        dW = unit_(keys(t, (2.6, d_own), (3.2, (-0.55, -0.15, -0.55)), (4.0, (-0.55, -0.15, -0.55)), (4.4, (0.55, -0.15, -0.55)), (5.4, (0.55, -0.15, -0.55))))
+        tip = 0.085
+        grip1 = W - dW * tip if t >= 2.6 else None
+        reach = frame_of(f1, P1, Y1, fist) if t < 2.6 else frame_of(f1, P1, Y1, grip1)
+        play(f1, t, P1, Y1, 2.0, R=((1.9, (-0.20, -0.10, 0.78)), (2.5, tuple(reach))), lean=((1.9, (0.05, 0)), (2.5, (0.22, 0)), (5.2, (0.24, 0)), (5.8, (0.10, 0))), crouch=((2.0, 0), (3.0, 0.10)),
+             grip={"R": (reach, tuple(rz(Y1).T @ dW))} if t >= 2.6 else None, head=((0, (0.0, 0.25, 0)), (3.3, (0.15, 0.45, 0)), (4.3, (-0.15, 0.45, 0))), gaze=(0, 0.7), face=dict(focus=0.8, plead=0.2))
+        play(f2, t, P2, Y2, 3.0, head=((2.2, (0.0, 0.2, 0)), (2.5, (-0.9, 0.05, 0)), (3.1, (-0.9, 0.05, 0)), (3.4, (0.0, 0.25, 0))), gaze=((2.2, (0, 0.5)), (2.4, (-0.8, 0)), (3.1, (-0.8, 0)), (3.3, (0, 0.5))), face=dict(dread=0.5), L=(0.12, -0.20, 0.95), R=(-0.10, -0.22, 0.97))
+        play(f3, t, P3, Y3, 4.0, head=((2.3, (0.0, 0.2, 0)), (2.6, (0.9, 0.05, 0)), (3.1, (0.9, 0.05, 0)), (3.4, (0.0, 0.25, 0))), gaze=((2.3, (0, 0.5)), (2.5, (0.8, 0)), (3.1, (0.8, 0)), (3.3, (0, 0.5))), face=dict(fear=0.4), L=(0.16, -0.12, 0.90))
+        if held:
+            hold_all(tool, fist - d_own * 0.03, d_own)
+        else:
+            hold_all(tool, W - dW * 0.11, dW)
+        if t < 5.6:
+            cam.location = p0 + V((0, 0.06 * t, 0))
+            cam.rotation_euler = (V((0.0, 0.40, 0.68)) - V(tuple(cam.location))).to_track_quat("-Z", "Y").to_euler()
+        else:
+            e = eyes(him)
+            pos, look = V(tuple(e + A([0.10, -0.62, 0.02]))), V(tuple(e - A([0, 0, 0.03])))
+            cam.location = pos + (look - pos).normalized() * 0.04 * (t - 5.6)
+            cam.rotation_euler = (look - pos).to_track_quat("-Z", "Y").to_euler()
+            cam.data.lens, cam.data.dof.focus_distance = 60, (look - pos).length
+    return frame
+
+
+def unit_(v):
+    v = A(v, float)
+    return v / np.linalg.norm(v)
+
+
+SHOTS = {"01a-plea": shot_01a, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07}
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 ap = argparse.ArgumentParser()
