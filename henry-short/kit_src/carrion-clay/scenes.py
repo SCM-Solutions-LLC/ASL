@@ -1464,7 +1464,42 @@ def world_of_at(at, yaw, size, q):
     return A([at[0], at[1], -0.012]) + rz(yaw) @ (A(q, float) * size)
 
 
-SHOTS = {"01a-plea": shot_01a, "02-ward": shot_02, "06-prep": shot_06, "08-writing": shot_08, "17-lancet": shot_17, "05-suspicion": shot_05, "14-evidence": shot_14, "03-railway": shot_03, "04-warts": shot_04, "15a-clerk": shot_15a, "15b-crowd": shot_15b, "16-today": shot_16, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07, "09-fever": shot_09, "10-notebook": shot_10, "11-caught": shot_11, "12-transfusion": shot_12, "13-empty-bed": shot_13}
+def cover(wide=False):
+    """The thumbnail: Carrión close behind the lamplit table, looking straight at us, brows up, pleading; right sleeve rolled, the bare
+    forearm held out to us palm up. Friend 1's bare hand comes in from the left with the lancet, stopped well short of the arm.
+    Tall: the top quarter is left clear for the headline. Wide (1280x720, its own framing): the top fifth."""
+    if wide:
+        S.render.resolution_x, S.render.resolution_y = 1280, 720
+    if args.out.endswith(".png"):
+        S.render.image_settings.file_format = "PNG"
+    H, Y = A([0.56, 0.88, 0]), 0.0
+    lamproom(stool=(0.56, 0.98), lampat=(0.90, 0.55), book=False, lampw=18)
+    him, f1, tool = carrion(), friend(1), lancet()
+    shirt = clay("shirt", SHIRT, 0.8, 0.1)
+    W, dW = A([0.30, 0.46, 0.90]), unit_(A([1.0, 0.25, -0.12]))  # the lancet's tip, a hand's width short of his inner forearm
+    P1 = A([-0.40, 0.25, 0])  # off frame to the left
+    Y1 = toward(P1, W)
+    feet0 = stance(H, Y, him.size)
+    if wide:
+        camera((0.50, -0.70, 1.50), (0.52, 0.55, 1.14), 20, 4.0, (0.50, 0.55, 0.95))  # from above: he looks up at us
+    else:
+        camera((0.40, -0.30, 1.56), (0.44, 0.55, 1.07), 28, 4.0, (0.50, 0.55, 0.95))  # close and from above: he looks up at us, the palm-up forearm shows its length
+
+    def frame(t):
+        play(him, 3.0, H, Y, 1.0, crouch=SIT, feet=feet0, R=(-0.10, -0.56, 1.18),  # held out over the table towards us, clear of the top: the forearm shows its length L=(0.16, -0.24, 1.06), lean=(0.18, 0),
+             palm={"R": ((0.0, -0.2, 1), (-0.25, -1, 0.05)), "L": ((0, 0, -1), (0.2, -1, 0))},  # palm up, fingers out to his side: the open palm shows, not a fist end-on
+             head=(0.0, 0.30, 0.0), gaze=(0.0, 0.35), face=dict(plead=0.9, dread=0.25, focus=0.2))  # looking up into the lens
+        bare_arm(him, "R", shirt)
+        grip = W - dW * 0.24
+        reach = frame_of(f1, P1, Y1, grip)
+        play(f1, 3.0, P1, Y1, 2.0, R=tuple(reach), grip={"R": (reach, tuple(rz(Y1).T @ dW))}, lean=(0.12, 0), head=(0, 0.2, 0))
+        hold_all(tool, W - dW * 0.176 * 1.8, dW)  # scaled: the tip stays where it stops
+        for o in tool:
+            o.scale = (1.8, 1.8, 1.8)
+    return frame
+
+
+SHOTS = {"01a-plea": shot_01a, "02-ward": shot_02, "06-prep": shot_06, "08-writing": shot_08, "17-lancet": shot_17, "05-suspicion": shot_05, "14-evidence": shot_14, "03-railway": shot_03, "04-warts": shot_04, "15a-clerk": shot_15a, "15b-crowd": shot_15b, "16-today": shot_16, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07, "09-fever": shot_09, "10-notebook": shot_10, "11-caught": shot_11, "12-transfusion": shot_12, "13-empty-bed": shot_13, "cover-tall": cover, "cover-wide": lambda: cover(wide=True)}
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 ap = argparse.ArgumentParser()
