@@ -21,6 +21,7 @@ def text(im,L,x,y,z,al='c'):
         else:
             sh=Image.new('RGBA',im.size,0);ImageDraw.Draw(sh).text((X,y-z*.06),t,font=f,fill=(0,0,0,230));im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(14)));d.text((X,y-z*.06),t,font=f,fill='white')
         y+=int(z*1.2)
-g=lambda i:ImageEnhance.Contrast(ImageEnhance.Brightness(i).enhance(1.18)).enhance(1.1).convert('RGBA')
+LIFT=[int(255*min(1,(x/255)**.6*1.06)) for x in range(256)]  # opens the dark hull and rocks without blowing out the sky
+g=lambda i:ImageEnhance.Color(ImageEnhance.Contrast(i.point(LIFT*3)).enhance(1.42)).enhance(1.6).convert('RGBA')
 v=g(e);v=v.resize((1296,2304),3).crop((160,80,1240,2000));put(v,285,540,560);text(v,[('WHY DO WE',0),('DROP A BALL?',1)],540,1340,126);v.convert('RGB').save(O+'cover-1080x1920.png')
 h=g(e.crop((0,640,1080,1248))).resize((1280,721),3).crop((0,0,1280,720));put(h,205,235,350);text(h,[('WHY DO WE',0),('DROP A BALL?',1)],500,60,96,'l');h.convert('RGB').save(O+'youtube-1280x720.jpg',quality=93)

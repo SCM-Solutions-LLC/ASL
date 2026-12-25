@@ -54,7 +54,7 @@ What do they drop where you live on New Year's Eve?
 
 ## Files
 - Video: `new-year-ball-v6.mp4` (project files; built by `kit_src/new-year-ball/edit/build.py`)
-- 9:16 cover: `new-year-ball-cover-1080x1920.png`
-- YouTube thumbnail: `new-year-ball-youtube-1280x720.jpg`
+- 9:16 cover: `new-year-ball-cover-1080x1920-v2.png`
+- YouTube thumbnail: `new-year-ball-youtube-1280x720-v2.jpg`
 - YouTube subtitles: `new-year-ball-v6.srt`
 - Upload settings: not made for kids; turn on TikTok's "AI-generated content" label (synthetic voice).
