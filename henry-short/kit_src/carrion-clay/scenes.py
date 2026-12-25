@@ -161,9 +161,10 @@ def casebook(c, yaw, picture):
     return parts
 
 
-def bare_arm(p, side, m, bumps=None):
+def bare_arm(p, side, m, bumps=None, roll=1.0, big=1.0):
     """A rolled-up sleeve: a skin forearm over the coat from the elbow to the wrist, and a cuff of shirt at the elbow.
-    Call after every pose. bumps: list of (u along the forearm, angle) for red wart bumps."""
+    Call after every pose. bumps: list of (u along the forearm, angle) for red wart bumps.
+    roll: 0 sleeve down at the wrist, 1 rolled to the elbow (the bare skin and bumps show below the cuff). big scales the bumps."""
     key = "arm" + side
     if key not in p.__dict__:
         p.__dict__[key] = (mesh("forearm", *capsule((0, 0, 0), (0, 0, 0.24), 0.074, 0.068, 16, 6), p.skin),
@@ -172,14 +173,18 @@ def bare_arm(p, side, m, bumps=None):
     fa, cuff, bs = p.__dict__[key]
     el, wr = p.joint[side]
     d = wr - el
-    hold(fa, el, d / np.linalg.norm(d))
-    fa.scale = (1, 1, float(np.linalg.norm(d)) / 0.24 * 1.02)
-    hold(cuff, el + d * 0.02, d)
+    uc = 0.02 + 0.98 * (1 - roll)  # where the cuff sits along the forearm
+    hold(fa, el + d * (uc - 0.02), d / np.linalg.norm(d))
+    fa.scale = (1, 1, float(np.linalg.norm(d)) * (1.02 - (uc - 0.02)) / 0.24)
+    fa.hide_render = fa.hide_viewport = roll < 0.03
+    hold(cuff, el + d * uc, d)
     x = np.cross(d, (0, 0, 1.0))
     x /= np.linalg.norm(x) + 1e-9
     y = np.cross(d / np.linalg.norm(d), x)
     for o, (u, a) in zip(bs, bumps or []):
-        o.location = V(tuple(el + d * u + (x * math.cos(a) + y * math.sin(a)) * 0.066))
+        o.location = V(tuple(el + d * u + (x * math.cos(a) + y * math.sin(a)) * (0.064 + 0.004 * big)))
+        o.scale = (big, big, big)
+        o.hide_render = o.hide_viewport = u < uc + 0.04
 
 
 # ---- sets --------------------------------------------------------------------------------------------------------------------
@@ -1050,6 +1055,60 @@ def shot_03():
     return frame
 
 
+def valley():
+    """A green Andean valley: a low adobe wall and a house with a tile roof, fields, the same steep peaks far behind."""
+    world((0.55, 0.70, 0.92), 0.9)
+    box((0, 6, -0.05), (40, 30, 0.1), clay("grass", (0.24, 0.38, 0.14), 0.95, 0.2))
+    for k, (x, c) in enumerate(((-3, (0.30, 0.42, 0.16)), (1.5, (0.42, 0.44, 0.18)), (6, (0.26, 0.36, 0.13)))):  # fields up the valley floor
+        box((x, 9 + 2 * k, 0.0), (4.2, 5.0, 0.04), clay(f"field{k}", c, 0.95, 0.3), 0.02, (0, 0, 0.12 * (k - 1)))
+    adobe, roof, oak = clay("adobe", (0.62, 0.46, 0.32), 0.95, 0.35), clay("tile", (0.52, 0.20, 0.10), 0.8, 0.2), wood("door", (0.33, 0.20, 0.10))
+    box((0.6, 1.05, 0.45), (3.4, 0.30, 0.90), adobe, 0.06)  # the garden wall behind him
+    box((-2.1, 1.9, 1.2), (2.6, 2.2, 2.4), adobe, 0.08)  # the house, to his right
+    box((-2.1, 1.9, 2.55), (2.9, 2.5, 0.18), roof, 0.05, (0.0, 0.10, 0))
+    box((-1.15, 0.79, 0.95), (0.70, 0.06, 1.85), oak, 0.03)
+    box((0.0, 0.32, 0.43), (1.30, 0.34, 0.07), oak, 0.02)  # the bench
+    for x in (-0.55, 0.55):
+        box((x, 0.32, 0.20), (0.08, 0.30, 0.40), oak, 0.02)
+    for x, y, h, r, c in ((-6, 22, 11, 5.0, 0.30), (2, 28, 14, 6.0, 0.36), (10, 24, 12, 5.0, 0.33), (17, 32, 16, 6.5, 0.40), (-14, 30, 13, 6.0, 0.34)):
+        mesh("peak", *egg((x, y, -1.0), (r, r * 0.8, h)), clay(f"peak{x}", (c * 0.95, c * 1.05, c * 1.25), 0.95, 0.3))
+        mesh("snow", *egg((x, y - 0.15 * r, h * 0.78 - 1.0), (r * 0.36, r * 0.30, h * 0.24)), clay("snow", (0.92, 0.93, 0.95), 0.8, 0.1))
+    lamp("SUN", (0, 0, 10), 2.4, (1.0, 0.94, 0.82), 0.5, look=(-1.0, 1.5, 0))
+    lamp("AREA", (0.8, -2.5, 1.6), 50, (0.80, 0.86, 1.0), 3.0, (0.0, 0.2, 1.0))
+    S.view_settings.exposure = -0.6
+
+
+def shot_04():
+    """The valley. A farmer on a bench rolls up his sleeve and finds smooth red bumps on his forearm; he looks up, worried."""
+    valley()
+    shirt = (0.70, 0.64, 0.52)
+    him = Puppet(40, "m", "brown", "crop", (0.03, 0.02, 0.015), (0.36, 0.22, 0.12), shirt, (0.20, 0.16, 0.12), size=1.0)  # brown wool jacket over a cotton shirt
+    straw_hat(him)
+    H, Y = A([0.0, 0.24, 0]), 0.0
+    bumps = [(0.28, 3.5), (0.38, 3.2), (0.46, 3.8), (0.56, 3.4), (0.66, 3.7), (0.74, 3.2), (0.84, 3.6)]  # angle ~pi+0.4: the inside of the forearm, towards us
+    cam = camera((0.45, -1.95, 1.05), (0.02, 0.24, 1.00), 36, 2.8, (0.0, 0.10, 1.05))
+    p0 = cam.location.copy()
+    arm = A([-0.02, -0.44, 1.14])  # his left forearm raised across his chest, inside turned up to him and to us
+
+    def frame(t):
+        roll = float(keys(t, (0.5, 0), (1.9, 1)))
+        up = float(keys(t, (3.5, 0), (4.1, 1)))
+        kw = dict(crouch=SIT, L=tuple(arm), palm={"L": ((0.0, -0.6, 0.8), (-1.0, -0.2, 0.3))}, poles={"L": (0.9, 0.2, -0.4)},
+                  lean=((0, (0.10, 0)), (2.2, (0.16, 0)), (3.5, (0.14, 0)), (4.1, (0.04, 0))),
+                  head=((0, (0.20, -0.40, 0)), (2.0, (0.25, -0.50, 0.05)), (3.4, (0.25, -0.48, 0.05)), (4.1, (0.05, 0.02, 0.0)), (5.6, (0.02, 0.04, 0.0))),
+                  gaze=((0, (0.3, -0.8)), (3.5, (0.3, -0.8)), (4.0, (0, 0))),
+                  face=dict(focus=((0, 0.4), (2.0, 0.6), (3.5, 0.2)), frown=((1.8, 0.0), (2.6, 0.6)), dread=((2.4, 0.0), (3.2, 0.5), (4.2, 0.7)), fear=((3.6, 0.0), (4.3, 0.45))))
+        play(him, t, H, Y, 1.0, R=(-0.10, -0.30, 0.98), **kw)
+        el, wr = him.joint["L"]
+        cuff = el + (wr - el) * (0.02 + 0.98 * (1 - roll))
+        pull = tuple(frame_of(him, H, Y, cuff) + A([-0.03, 0.0, 0.02 + SIT]))
+        rest = (-0.16, -0.26, 0.80)
+        R = pull if t < 2.0 else tuple(A(pull) * (1 - float(keys(t, (2.0, 0), (2.5, 1)))) + A(rest) * float(keys(t, (2.0, 0), (2.5, 1))))
+        play(him, t, H, Y, 1.0, R=R, **kw)
+        bare_arm(him, "L", clay("sleeve", shirt, 0.8, 0.1), bumps, roll, 1.9)
+        cam.location = p0 + V((-0.02 * t, 0.06 * t, 0.0)) + V((0, 0.10, 0)) * up
+    return frame
+
+
 def shot_12():
     """Daylight ward. A and B hurry down the aisle, A carrying the transfusion kit on a tray. They turn to the bed;
     B looks at A, doubtful; A nods. A starts to set the tray down on the bedside table. Never connected."""
@@ -1136,7 +1195,7 @@ def world_of_at(at, yaw, size, q):
     return A([at[0], at[1], -0.012]) + rz(yaw) @ (A(q, float) * size)
 
 
-SHOTS = {"01a-plea": shot_01a, "02-ward": shot_02, "06-prep": shot_06, "08-writing": shot_08, "17-lancet": shot_17, "05-suspicion": shot_05, "14-evidence": shot_14, "03-railway": shot_03, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07, "09-fever": shot_09, "10-notebook": shot_10, "11-caught": shot_11, "12-transfusion": shot_12, "13-empty-bed": shot_13}
+SHOTS = {"01a-plea": shot_01a, "02-ward": shot_02, "06-prep": shot_06, "08-writing": shot_08, "17-lancet": shot_17, "05-suspicion": shot_05, "14-evidence": shot_14, "03-railway": shot_03, "04-warts": shot_04, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07, "09-fever": shot_09, "10-notebook": shot_10, "11-caught": shot_11, "12-transfusion": shot_12, "13-empty-bed": shot_13}
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 ap = argparse.ArgumentParser()
