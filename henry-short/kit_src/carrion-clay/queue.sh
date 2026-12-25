@@ -12,13 +12,16 @@ while [ $idle -lt 360 ]; do
   id=$(grep -vxF -f "$D" "$Q" | head -1)
   if [ -z "$id" ]; then idle=$((idle + 1)); sleep 60; continue; fi
   idle=0
-  len=$(python3 -c "import re,sys;print(re.search(r'\"$id\": ([0-9.]+)', open('scenes.py').read()).group(1))")
+  # render from the last commit, not the working copy: scenes.py is edited while this runs
+  snap="$F/.snap"; rm -rf "$snap"; mkdir -p "$snap"
+  git archive HEAD . | tar -x -C "$snap" || { echo "SNAPSHOT FAILED $id"; echo "$id" >> "$D"; continue; }
+  len=$(python3 -c "import re,sys;print(re.search(r'\"$id\": ([0-9.]+)', open('$snap/scenes.py').read()).group(1))")
   echo "SHOT $id ${len}s $(date +%T)"
   t0=$(date +%s)
-  blender -b --factory-startup -P scenes.py -- --shot "$id" --out "$F/$id" --clip 0 "$len" --pct 100 --samples 24 </dev/null 2>&1 | grep -E "Error|Traceback" | head -5
+  (cd "$snap" && blender -b --factory-startup -P scenes.py -- --shot "$id" --out "$F/$id" --clip 0 "$len" --pct 100 --samples 24 </dev/null 2>&1 | grep -E "Error|Traceback" | head -5)
   want=$(python3 -c "print(round($len * 30))")
   have=$(ls "$F/$id" | wc -l | tr -d ' ')
-  if [ "$have" -ne "$want" ]; then echo "FRAMES $id $have/$want: stopping"; exit 1; fi
+  if [ "$have" -ne "$want" ]; then echo "FAILED $id: $have/$want frames, skipped (re-add the id to retry)"; echo "$id" >> "$D"; continue; fi
   ffmpeg -loglevel error -y -framerate 30 -i "$F/$id/%04d.jpg" -c:v libx264 -pix_fmt yuv420p -crf 20 -an -movflags +faststart "clips/$id.mp4" || exit 1
   git add "clips/$id.mp4" && git commit -q -m "Carrión clay: clip $id ($have frames, $(( $(date +%s) - t0 )) s)
 
