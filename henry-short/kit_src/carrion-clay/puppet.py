@@ -419,7 +419,7 @@ def flat(wr, d, n, side):
         b = wr + d * 0.072 - s * (0.0215 * o + 0.003)
         L = 0.044 - 0.006 * abs(o)
         m = b + d * L * 0.55
-        P += [capsule(b, m, 0.0175, 0.0170, 12, 4), capsule(m, m + unit(d + n * 0.55) * L * 0.5, 0.0170, 0.0155, 12, 4)]
+        P += [capsule(b, m, 0.0175, 0.0170, 12, 4), capsule(m, m + unit(d + n * 0.20) * L * 0.5, 0.0170, 0.0155, 12, 4)]  # a slight curl: more reads as a claw
     P.append(capsule(wr + d * 0.020 + s * 0.040, wr + d * 0.050 + s * 0.080 + n * 0.012, 0.020, 0.017, 12, 4))  # the thumb, held apart
     return merge(P)
 

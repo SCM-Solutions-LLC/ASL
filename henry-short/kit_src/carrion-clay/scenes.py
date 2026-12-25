@@ -117,10 +117,16 @@ def friend(i):
 # ---- props -------------------------------------------------------------------------------------------------------------------
 
 def lancet():
-    """A small lancet: a bone handle and a short steel blade along +z, the handle's end at the origin."""
-    return [mesh("lancet", *merge([capsule((0, 0, 0), (0, 0, 0.12), 0.011, 0.011, 10, 3)]), clay("bone", (0.92, 0.88, 0.76), 0.5, 0.1)),  # 1.6x the old size, pale, so it reads on a phone
-            mesh("blade", *merge([capsule((0, 0, 0.12), (0, 0, 0.176), 0.0072, 0.0016, 10, 3)]), clay("steel", (0.86, 0.89, 0.93), 0.18, 0.02))]
-
+    """An 1885 lancet: a flat, leaf-shaped, two-edged steel blade (a third of the length) on dark horn handle scales,
+    along +z, the handle's end at the origin. The flat faces look along x."""
+    steel = bpy.data.materials.new("steel")
+    steel.use_nodes = True
+    b = next(n for n in steel.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    b.inputs["Base Color"].default_value, b.inputs["Metallic"].default_value, b.inputs["Roughness"].default_value = (0.90, 0.91, 0.93, 1), 1.0, 0.18
+    leaf = [capsule((0, 0, 0.114), (0, 0, 0.146), 0.0070, 0.0165, 16, 4, flat=0.10, ref=(0, 1, 0)),  # widens out of the handle...
+            capsule((0, 0, 0.146), (0, 0, 0.176), 0.0165, 0.0010, 16, 4, flat=0.10, ref=(0, 1, 0))]  # ...to a point, both edges sharp
+    return [mesh("lancet", *merge([capsule((0, 0, 0), (0, 0, 0.118), 0.0105, 0.0125, 16, 4, flat=0.40, ref=(0, 1, 0))]), clay("horn", (0.17, 0.09, 0.05), 0.35, 0.1)),
+            mesh("blade", *merge(leaf), steel)]
 
 def hold_all(parts, c, d):
     for o in parts:
@@ -284,11 +290,22 @@ def shot_01a():
     p0 = V((0.0, 2.45, 1.30))
 
     def frame(t):
-        opn = lambda x: ((0.0, (x * 0.17, -0.44, 1.02)), (1.2, (x * 0.19, -0.48, 1.07)), (2.4, (x * 0.16, -0.44, 1.01)), (3.6, (x * 0.20, -0.49, 1.08)), (4.8, (x * 0.17, -0.45, 1.03)))  # noqa: E731
-        look = ((0.0, (0.0, -0.10, 0)), (0.6, (0.22, -0.12, 0.04)), (2.2, (0.22, -0.12, 0.04)), (2.8, (-0.22, -0.12, -0.04)), (4.2, (-0.22, -0.12, -0.04)), (4.8, (0.0, -0.08, 0)))
-        play(him, t, H, math.pi, 1.0, L=opn(1), R=opn(-1), lean=((0, (0.18, 0)), (3.0, (0.24, 0)), (6.0, (0.22, 0))), head=look,
-             gaze=((0.3, (0.6, -0.1)), (2.0, (0.6, -0.1)), (2.4, (-0.6, -0.1)), (4.0, (-0.6, -0.1)), (4.5, (0, -0.1))),
-             face=dict(plead=((0, 0.75), (3.0, 0.9), (6.0, 0.8))), palm={"L": ((0.1, -0.55, 1), (0.25, -1, 0.25)), "R": ((-0.1, -0.55, 1), (-0.25, -1, 0.25))})  # palms up, tilted towards the doctors (and the camera)
+        # Hook acting on the words: hands clasped at his chest, begging; a shake on "begged" (1.90-2.34 s); turns to one doctor,
+        # then the other; hands open, palms up, on "infect him" (3.56-4.34 s); clasped again. Mouth moving, a blink, brows shifting.
+        cl = lambda x: (x * 0.032, -0.44, 1.05)  # noqa: E731  clasped in front of his chest, below the chin
+        op = lambda x: (x * 0.18, -0.47, 1.06)  # noqa: E731  opened out over the desk
+        shake = [(1.90 + 0.11 * k, (0, 0, 0.035 * (-1) ** k)) for k in range(5)]
+        hand = lambda x: tuple([(0.0, cl(x)), (1.80, cl(x))] + [(tk, tuple(A(cl(x)) + A(dz))) for tk, dz in shake] + [(2.50, cl(x)), (3.45, cl(x)), (3.80, op(x)), (4.45, op(x)), (4.95, cl(x)), (6.1, cl(x))])  # noqa: E731
+        opened = 3.62 < t < 4.80
+        look = ((0.0, (0.0, -0.06, 0)), (0.7, (0.24, -0.08, 0.05)), (2.55, (0.24, -0.06, 0.05)), (3.0, (-0.24, -0.08, -0.05)), (3.55, (-0.24, -0.08, -0.05)),
+                (3.85, (0.0, -0.04, 0)), (4.6, (0.0, -0.04, 0)), (5.0, (0.14, -0.06, 0.03)), (6.1, (0.14, -0.06, 0.03)))
+        say = tuple((0.35 + 0.16 * k, 0.45 if k % 2 else 0.05) for k in range(32))  # mouthing his plea in time with the words
+        play(him, t, H, math.pi, 1.0, L=hand(1), R=hand(-1), lean=((0, (0.16, 0)), (1.9, (0.20, 0)), (2.3, (0.28, 0)), (3.6, (0.26, 0)), (6.0, (0.24, 0))), head=look,
+             gaze=((0.3, (0.6, -0.1)), (2.5, (0.6, -0.1)), (2.9, (-0.6, -0.1)), (3.6, (-0.6, -0.1)), (3.9, (0, -0.05)), (4.9, (0, -0.05)), (5.2, (0.35, -0.1))),
+             face=dict(plead=((0, 0.70), (2.0, 1.0), (3.2, 0.85), (4.0, 1.0), (6.0, 0.9)), dread=((0, 0.10), (2.2, 0.35), (3.4, 0.15), (5.0, 0.30)),
+                       say=say, shut=((1.20, 0.0), (1.28, 0.9), (1.38, 0.0), (5.05, 0.0), (5.13, 0.9), (5.23, 0.0))),
+             palm={"L": ((0.1, -0.55, 1), (0.25, -1, 0.25)), "R": ((-0.1, -0.55, 1), (-0.25, -1, 0.25))} if opened else  # palms up to the doctors
+                  {"L": ((-1, 0, 0), (0, -0.35, 1)), "R": ((1, 0, 0), (0, -0.35, 1))})  # palms pressed together, fingers up
         seated(a, t, pa, 0.18, 2.0, head=(0.10, -0.10, 0), face=dict(frown=0.3, focus=0.3))
         seated(b, t, pb, -0.18, 3.0, head=(-0.10, -0.10, 0), face=dict(frown=0.2, focus=0.3))
         cam.location = p0 + V((0, -0.04 * t, -0.006 * t))
@@ -900,7 +917,7 @@ def shot_17():
         out = float(keys(t, (0.2, 0), (1.1, 1)))
         R = A([-0.14, -0.20, 1.06]) * (1 - out) + A([-0.06, -0.50, 1.12]) * out  # palm up, held out low over the table towards us, below the lens
         play(him, t, H, Y, 1.0, crouch=SIT, feet=feet0, R=tuple(R), L=(0.16, -0.24, 1.06), lean=((0, (0.06, 0)), (1.1, (0.18, 0))),
-             palm={"R": ((0.0, -0.30, 1), (-0.20, -1, 0.10)), "L": ((0, 0, -1), (0.2, -1, 0))},  # open palm up, tipped a little to us
+             palm={"R": ((0.0, -0.75, 0.65), (-0.55, -0.45, 0.70)), "L": ((0, 0, -1), (0.2, -1, 0))},  # open palm up and tipped to us, fingers out to his side so the palm shows
              head=((0, (0.0, -0.05, 0)), (1.0, (0.0, 0.02, 0)), (6.5, (0.0, 0.03, 0.02))), gaze=((0, (0.0, -0.1)), (0.9, (0.0, 0.0))),
              face=dict(focus=((0, 0.3), (1.2, 0.6)), smile=((1.5, 0.0), (3.0, 0.15)), plead=((0, 0.2), (2.0, 0.25))))
         cam.location = p0 + V((0, 0.05 * t / 6.5, 0))
