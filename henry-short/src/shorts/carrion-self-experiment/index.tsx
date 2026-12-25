@@ -69,8 +69,8 @@ const SHOTS: ShotSpec[] = [
   S("12-transfusion", F.doctors1 - 4, F.died - 8, 6),
   S("13-empty-bed", F.died - 8, F.illness - 8, 4),
   S("14-evidence", F.illness - 8, F.came - 10, 7),
-  S("15a-clerk", F.came - 10, F.publicOp - 4, 5),
-  S("15b-crowd", F.publicOp - 4, F.today - 4, 4),
+  S("15a-clerk", F.came - 10, F.publicOp - 4, 4.5),
+  S("15b-crowd", F.publicOp - 4, F.today - 4, 4.5),
   S("16-today", F.today - 4, F.would - 6, 8.5),
   S("17-lancet", F.would - 6, edit.duration, 4),
 ];
