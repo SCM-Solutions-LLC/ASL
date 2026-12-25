@@ -1322,14 +1322,14 @@ def shot_15a():
 
 def lobby():
     """A bright present-day hospital lobby: pale tiled floor, white walls, tall glowing windows, plants, a Peruvian flag."""
-    world((0.85, 0.88, 0.92), 0.6)
-    box((0, 1, -0.05), (10, 10, 0.1), clay("tile", (0.80, 0.80, 0.78), 0.35, 0.05))
-    white = clay("wall", (0.88, 0.88, 0.86), 0.8, 0.05)
+    world((0.85, 0.88, 0.92), 0.35)
+    box((0, 1, -0.05), (10, 10, 0.1), clay("tile", (0.58, 0.54, 0.48), 0.35, 0.05))  # warm tiles
+    white = clay("wall", (0.56, 0.66, 0.54), 0.8, 0.05)  # pale green walls: the white coats and the candle stand out against them
     box((0, 3.0, 2.0), (10, 0.1, 4.0), white)
     for s in (-1, 1):
         box((s * 3.2, 1, 2.0), (0.1, 8, 4.0), white)
     for x in (-2.0, 0.0, 2.0):  # tall windows in the back wall
-        box((x, 2.94, 2.0), (1.3, 0.02, 2.8), glow((0.92, 0.96, 1.0), 1.6), 0.002)
+        box((x, 2.94, 2.0), (1.3, 0.02, 2.8), glow((0.92, 0.96, 1.0), 0.9), 0.002)
     box((0, 2.90, 3.55), (6.4, 0.08, 0.10), clay("trim", (0.60, 0.64, 0.68), 0.5, 0.05))
     pot, leaf = clay("pot", (0.30, 0.32, 0.34), 0.5, 0.05), clay("leaf", (0.12, 0.36, 0.14), 0.7, 0.2)
     for x in (-2.6, 2.6):
@@ -1341,20 +1341,25 @@ def lobby():
     red, wht = clay("flagred", (0.78, 0.06, 0.08), 0.8, 0.1), clay("flagwhite", (0.92, 0.92, 0.90), 0.8, 0.1)
     for i, m in enumerate((red, wht, red)):
         box((-0.84 + 0.25 * i, 2.2, 1.98), (0.25, 0.02, 0.70), m, 0.005)
-    lamp("AREA", (0, 1.5, 3.8), 450, (1.0, 0.98, 0.95), 4.0, (0, 1.0, 0))
+    lamp("AREA", (0, 1.5, 3.8), 300, (1.0, 0.98, 0.95), 4.0, (0, 1.0, 0))
     lamp("AREA", (0.6, -2.5, 1.8), 90, (1.0, 0.95, 0.90), 3.0, (0.0, 1.0, 1.2))
 
 
 def shot_16():
-    """Today. In a bright hospital lobby doctors and nurses, men and women, gather at a small table; one lights a candle beside his framed picture; the others bow their heads and smile softly."""
+    """Today. In a bright hospital lobby doctors and nurses, men and women, gather at a small table; one lights a candle beside a small vase of flowers; the others bow their heads and smile softly."""
     lobby()
     oak = wood("table", (0.35, 0.22, 0.12))
     box((0, 0.42, 0.74), (0.80, 0.50, 0.04), oak, 0.01)
     for x in (-0.34, 0.34):
         box((x, 0.42, 0.37), (0.05, 0.42, 0.72), oak, 0.01)
-    box((0.0, 0.58, 0.95), (0.30, 0.03, 0.38), wood("pframe", (0.10, 0.06, 0.03)), 0.01, (-0.15, 0, 0))  # his framed picture
-    box((0.0, 0.565, 0.95), (0.23, 0.01, 0.30), clay("sepia", (0.62, 0.50, 0.34), 0.8, 0.1), 0.003, (-0.15, 0, 0))
-    mesh("sitter", *egg((0.0, 0.555, 0.99), (0.055, 0.01, 0.07)), clay("sepiadark", (0.30, 0.22, 0.14), 0.8, 0.1))
+    S.view_settings.exposure = -0.4
+    # a small vase of flowers beside the candle
+    mesh("vase", *capsule((-0.10, 0.50, 0.77), (-0.10, 0.50, 0.90), 0.040, 0.026, 14, 4), clay("vase", (0.30, 0.42, 0.62), 0.3, 0.05))
+    stem, petals = clay("stem", (0.18, 0.40, 0.14), 0.7, 0.1), [clay(f"petal{k}", c, 0.7, 0.2) for k, c in enumerate(((0.92, 0.72, 0.10), (0.85, 0.20, 0.22), (0.95, 0.92, 0.88)))]
+    for k, (dx, dy, h) in enumerate(((0.0, 0.0, 1.06), (-0.05, 0.02, 1.02), (0.05, -0.01, 1.03), (0.02, 0.04, 1.08), (-0.03, -0.03, 1.00))):
+        tip = (-0.10 + dx, 0.50 + dy, h)
+        tube([(-0.10, 0.50, 0.88), tip], 0.004, stem)
+        mesh("bloom", *egg(tip, (0.026, 0.026, 0.020)), petals[k % 3])
     mesh("candle", *capsule((0.14, 0.38, 0.76), (0.14, 0.38, 0.90), 0.028, 0.028, 12, 3), clay("wax", (0.92, 0.90, 0.84), 0.5, 0.05))
     flame = mesh("flame", *egg((0, 0, 0), (0.012, 0.012, 0.030)), glow((1.0, 0.70, 0.30), 8.0))
     light = lamp("POINT", (0.14, 0.38, 0.96), 0.0, (1.0, 0.70, 0.40), 0.02)
