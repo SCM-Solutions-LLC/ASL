@@ -513,8 +513,8 @@ def ward(mood="day", patients=False):
                 box((s * 2.23, wy, 2.35 + dz), (0.05, 0.86, 0.06), sash, 0.01)
             for dy in (-0.43, 0.0, 0.43):
                 box((s * 2.23, wy + dy, 2.35), (0.05, 0.06, 1.96), sash, 0.01)
-            if mood != "night":
-                lamp("AREA", (s * 2.0, wy, 2.4), 70 if mood == "day" else 95, sky[0], 1.2, (0, wy, 1.0))
+            if mood != "night":  # weak and broad: strong small window lamps left hot spots on the floor under each window
+                lamp("AREA", (s * 2.0, wy, 2.4), 16 if mood == "day" else 22, sky[0], 2.2, (0, wy, 1.0))
     for x in (-WARD_X, WARD_X):
         for y in WARD_Y:
             if (x, y) != CARRION_BED:
@@ -524,6 +524,13 @@ def ward(mood="day", patients=False):
                     mesh("sleeper", *egg(Wb((0, 0.62, 0.80)), (0.11, 0.11, 0.12)), clay(f"sleeperskin{i}", ((0.55, 0.36, 0.24), (0.66, 0.46, 0.32), (0.42, 0.27, 0.17), (0.60, 0.42, 0.28))[i], 0.8, 0.05))
                     mesh("sleeperhair", *egg(Wb((0, 0.68, 0.84)), (0.115, 0.10, 0.10)), clay(f"sleeperhair{i}", ((0.05, 0.04, 0.03), (0.30, 0.28, 0.26), (0.10, 0.06, 0.03), (0.55, 0.55, 0.52))[i], 0.9, 0.05))
     lamp("AREA", (0, -3.5, 2.2), {"day": 40, "night": 8, "morning": 30}[mood], (0.9, 0.85, 0.8), 3.0, (0, 1, 1.2))
+    if mood != "night":  # warm sun raking in from the right-hand windows, more contrast, half a stop down
+        lamp("AREA", (2.1, 0.5, 3.4), 420 if mood == "day" else 380, (1.0, 0.84, 0.62), 2.5, (-0.6, 0.2, 0.4))
+        S.view_settings.exposure = -0.45
+        try:
+            S.view_settings.look = "AgX - High Contrast"
+        except TypeError:
+            pass
 
 
 def table_lamp(c, k=1.0):
@@ -757,9 +764,9 @@ def shot_02():
     bed(CARRION_BED, -math.pi / 2, made=True, used=False)
     him = carrion()
     book = group(notebook((0, 0, 0), open_=False), "book")
-    go = Trek((0.30, 3.10, 0), 0.0, 2.85, 2.55, turn=0.55, turn_at=0.20)
-    cam = camera((-0.35, -2.40, 1.60), (0.95, 0.80, 0.85), 34, 3.0, (0.30, 0.3, 1.4))  # across the aisle: the right-hand row, with the one empty bed, reads
-    p0 = cam.location.copy()
+    go = Trek((0.30, 1.95, 0), 0.0, 1.70, 2.55, turn=0.55, turn_at=0.20)  # from mid-ward
+    cam = camera((-0.30, -1.90, 1.55), (0.70, 0.80, 1.05), 32, 3.0, (0.30, 1.0, 1.4))
+    P0, P1 = A([-0.30, -1.90, 1.55]), A([0.78, -0.80, 1.48])  # dolly in: his face ends about a quarter of the frame high
 
     def frame(t):
         at, yaw, feet, toe, arms = go.at(t)
@@ -770,7 +777,13 @@ def shot_02():
                  gaze=((0, (0, 0)), (2.5, (0.2, 0)), (2.9, (0.7, -0.3))), face=dict(focus=((0, 0.5), (2.4, 0.3)), grief=((2.6, 0.0), (3.2, 0.35)), dread=((2.8, 0.0), (3.4, 0.2))))
         rot_to(book, yaw, 1.25)
         book.location = V(tuple(world_of(him, h["R"] + A([0.02, -0.03, -0.02]))))
-        cam.location = p0 + V((0, 0.10 * stop, 0))
+        u = float(keys(t, (0.0, 0), (2.9, 1)))
+        face = world_of(him, (0, 0, 1.45))
+        aim = A([0.70, 0.80, 1.05]) * (1 - u) + face * u
+        cam.location = V(tuple(P0 * (1 - u) + P1 * u))
+        cam.rotation_euler = (V(tuple(aim)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+        cam.data.lens = 32 + 4 * u
+        cam.data.dof.focus_distance = float(np.linalg.norm(face - A(tuple(cam.location))))
     return frame
 
 
@@ -1393,7 +1406,7 @@ def shot_13():
     chair(P1 + rz(Y1) @ A([0, 0.06, 0]), Y1)
     book = group(notebook((0, 0, 0), open_=False), "book")
     cam = camera((0.05, 0.45, 1.85), (1.35, -0.80, 0.72), 33, 3.0, (1.2, -0.9, 0.9))
-    S.view_settings.exposure = -0.6  # morning through the windows: keep the plaster from burning out
+    S.view_settings.exposure = -0.55  # morning through the windows: keep the plaster from burning out
     p0 = cam.location.copy()
 
     def frame(t):
