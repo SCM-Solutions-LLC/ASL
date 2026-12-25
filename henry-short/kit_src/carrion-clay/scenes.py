@@ -1402,8 +1402,8 @@ def shot_16():
 
 
 def shot_12():
-    """Daylight ward, from behind Carrión's head (soft in the foreground). A and B hurry up the aisle, A carrying the transfusion kit
-    on a tray, and turn to the bed, facing us with the glass between them. B looks at A, doubtful; A nods. A starts to set the tray
+    """Daylight ward, from the bed: his blanket and yellowed hands soft in the foreground, his head out of frame. A and B are already
+    walking in, faces to us, A carrying the transfusion kit on a tray, the glass between them. B looks at A, doubtful; A nods. A starts to set the tray
     down on the bedside table. Never connected."""
     ward("day")
     Y = -math.pi / 2
@@ -1414,15 +1414,15 @@ def shot_12():
     him, a, b = carrion(night=True), doc_a(), doc_b()
     yellowing(him)(1.0)
     kit = apparatus()
-    ga = Trek((0.86, -2.60, 0), math.pi, 2.18, 1.90, turn=-math.pi / 2, turn_at=0.05)  # up the aisle (+y), then turn to the bed (+x)
-    gb = Trek((0.50, -1.90, 0), math.pi, 2.02, 1.90, turn=-math.pi / 2, turn_at=0.15)
+    ga = Trek((0.02, -0.42, 0), math.pi / 2, 0.84, 1.90)  # across the aisle straight to the bed (+x): faces to us from frame 1
+    gb = Trek((-0.36, 0.12, 0), math.pi / 2, 0.86, 1.90)
     top = T + A([-0.02, 0, 0.71])  # where the tray goes down
     FOC = A([0.70, -0.16, 1.42])  # between the doctors' faces
-    cam = camera((2.30, -0.10, 1.62), tuple(FOC), 35, 1.4, tuple(FOC))  # above and behind his head, just in front of the wall: it stays soft along the bottom, the doctors are sharp
+    cam = camera((2.30, -0.62, 1.34), (0.95, -0.10, 1.06), 26, 1.6, tuple(FOC))  # low by the bed head, off to the side of his pillow: his head is out of frame, his hands on the blanket soft along the bottom
     p0 = cam.location.copy()
 
     def frame(t):
-        in_bed(him, t, W, Y, 1.0, head=(0.15, 0.10, 0.06), face=dict(spent=0.9, shut=0.85), L=(0.10, -0.26, 0.92), R=(-0.10, -0.26, 0.92))
+        in_bed(him, t, W, Y, 1.0, head=(0.15, 0.10, 0.06), face=dict(spent=0.9, shut=0.85), L=(0.13, -0.42, 0.90), R=(-0.13, -0.40, 0.90))  # hands down on the blanket, in the foreground
         at, yaw, feet, toe, _ = ga.at(t)
         down = float(keys(t, (3.55, 0), (4.45, 1)))  # starts to set it down; the clip ends before he lets go
         carry = A([0.12, -0.38, 0.98])  # held up and towards B: the glass sits between them
@@ -1439,7 +1439,7 @@ def shot_12():
              L=None if t < 2.2 else (0.12, -0.20, 0.98), R=None if t < 2.2 else (-0.12, -0.20, 0.98),
              head=((0, (0.0, 0.0, 0)), (2.2, (0.0, -0.05, 0)), (2.5, (-0.55, -0.05, -0.08)), (3.4, (-0.55, -0.02, -0.10)), (3.9, (-0.1, -0.20, 0))),
              gaze=((0, (0, 0)), (2.5, (-0.6, 0)), (3.9, (-0.2, -0.4))), face=dict(frown=((2.2, 0.1), (2.6, 0.6)), dread=((2.2, 0.0), (2.6, 0.5)), plead=((2.4, 0.0), (2.8, 0.3))))
-        cam.location = p0 + (V(tuple(FOC)) - p0) * 0.02 * t
+        cam.location = p0 + (V(tuple(FOC)) - p0) * 0.015 * t
     return frame
 
 
