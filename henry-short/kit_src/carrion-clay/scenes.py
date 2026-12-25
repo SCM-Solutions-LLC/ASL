@@ -590,12 +590,102 @@ def shot_09():
     return frame
 
 
+def group(parts, name="group"):
+    """Parent loose meshes to one empty so they move as a single prop."""
+    e = bpy.data.objects.new(name, None)
+    bpy.context.scene.collection.objects.link(e)
+    for o in parts:
+        o.parent = e
+    return e
+
+
+def pen():
+    """A dip pen: a dark holder with a steel nib, along +z from its end."""
+    return [mesh("pen", *capsule((0, 0, 0), (0, 0, 0.12), 0.006, 0.005, 10, 3), clay("penholder", (0.08, 0.05, 0.03), 0.5, 0.05)),
+            mesh("nib", *capsule((0, 0, 0.12), (0, 0, 0.145), 0.004, 0.001, 10, 3), clay("steel", (0.62, 0.66, 0.70), 0.3, 0.05))]
+
+
+def rot_to(o, yaw, pitch):
+    """Point an object's local -y along yaw (as actors) and tip it by pitch about its own x."""
+    o.rotation_mode = "ZXY"
+    o.rotation_euler = (pitch, 0, yaw)
+
+
+def shot_10():
+    """He tries to write in bed; the pen slips from his fingers. Friend 1 catches the notebook as it slides, nods, and writes."""
+    ward("night")
+    Y = -math.pi / 2
+    W = bed(CARRION_BED, Y, made=False)
+    drape(W)
+    table_lamp((WARD_X + 0.48, -1.06, 0))
+    lamp("AREA", (0.2, 0.9, 1.8), 30, (0.95, 0.75, 0.55), 1.5, (1.9, -0.1, 1.1))
+    him, f1 = carrion(night=True), friend(1)
+    yellowing(him)(1.0)
+    P1 = A([WARD_X + 0.17, -0.74, 0])
+    Y1 = toward(P1, W((0, 0.42, 0)))
+    cloth = box((0, 0, 0), (0.15, 0.08, 0.025), clay("wetcloth", (0.80, 0.80, 0.76), 0.9, 0.05), 0.01)
+    book = group(notebook((0, 0, 0)), "book")
+    his_pen, f1_pen = pen(), pen()
+    cam = camera((0.55, 0.50, 1.75), (1.88, -0.24, 1.02), 28, 2.4, (1.85, -0.25, 1.05))
+    p0 = cam.location.copy()
+    SLIP, CATCH = 1.5, 2.15
+
+    def frame(t):
+        # him: notebook on the blanket at his chest, pen in his right hand; the hand jerks, the pen drops
+        jerk = A([0, 0.02, -0.05]) * float(keys(t, (SLIP - 0.05, 0), (SLIP + 0.1, 1)))
+        tremble = 0.006 * A([math.sin(41 * t), math.sin(53 * t + 1), math.sin(47 * t)]) * float(keys(t, (0.5, 0.3), (SLIP, 1.0)))
+        nib = A([-0.02, -0.37, 1.15]) + A([0.03 * math.sin(6 * t), 0, 0]) * float(keys(t, (0.3, 0), (0.6, 1), (SLIP - 0.1, 1), (SLIP, 0)))
+        in_bed(him, t, W, Y, 1.0, head=((0, (0.0, 0.25, 0)), (SLIP, (0.0, 0.30, 0)), (CATCH, (0.35, 0.15, 0.05)), (3.0, (0.25, 0.05, 0.08))),
+               face=dict(spent=0.7, focus=((0, 0.6), (SLIP, 0.5), (SLIP + 0.3, 0.0)), dread=((SLIP, 0.1), (SLIP + 0.3, 0.5)), plead=((CATCH, 0.0), (3.0, 0.5))),
+               gaze=((0, (0.0, 0.8)), (SLIP + 0.2, (0.3, 0.8)), (CATCH + 0.2, (0.6, 0.2))),
+               L=keys(t, (0, (0.15, -0.35, 1.12)), (1.8, (0.15, -0.35, 1.10)), (2.2, (0.10, -0.28, 0.94))),
+               grip={"R": (nib + A([-0.02, 0.06, 0.08]) + tremble + jerk, (0.2, 0.6, 0.8))} if t < SLIP + 0.1 else None,
+               R=(-0.10, -0.28, 0.94))
+        on_head = eyes(him) + A([0, 0, 0.058]) + rz(Y) @ A([0, -0.03, 0])
+        cloth.location, cloth.rotation_euler = V(tuple(on_head)), (0.25, 0, Y)
+        page = world_of(him, (0.0, -0.37, 1.12))  # where the notebook rests on the blanket at his chest
+        slide = float(keys(t, (SLIP + 0.15, 0), (CATCH, 1)))
+        f1_read = world_of_at(P1, Y1, f1.size, (0.0, -0.30, 1.05))
+        caught = world_of_at(P1, Y1, f1.size, (0.0, -0.40, 0.90))
+        if t < CATCH:
+            c = page + (caught - page) * slide + A([0, 0, -0.06 * math.sin(math.pi * slide)])
+            book.location, yb, pb = V(tuple(c)), Y + 0.5 * slide, -0.6 + 0.4 * slide  # far edge raised: the page faces his eyes
+        else:
+            u = float(keys(t, (CATCH, 0), (2.8, 1)))
+            book.location, yb, pb = V(tuple(caught + (f1_read - caught) * u)), Y + 0.5 + (Y1 - Y - 0.5) * u, -0.2 - 0.35 * u
+        rot_to(book, yb, pb)
+        # his pen: in his fingers, then falling onto the blanket
+        if t < SLIP + 0.1:
+            tip = world_of(him, nib + tremble + jerk)
+            d = unit_(rz(Y) @ A([0.2, 0.6, 0.8]))
+        else:
+            u = float(keys(t, (SLIP + 0.1, 0), (SLIP + 0.5, 1)))
+            tip = world_of(him, A([-0.06, -0.40, 0.86 - 0.10 * u]))
+            d = unit_(rz(Y) @ A([0.2 + 0.8 * u, 0.6, 0.8 - 0.75 * u]))
+        hold_all(his_pen, tip - d * 0.145, d)
+        # Friend 1: steps in to catch with both hands, straightens, nods, writes
+        book_w = A(book.location[:])
+        reach = frame_of(f1, P1, Y1, book_w)
+        writing = t > 3.3
+        wnib = f1_read + rz(Y1) @ A([0.02 * math.sin(7 * t), 0.02, 0.02])
+        play(f1, t, P1, Y1, 2.0, lean=((0, (0.08, 0)), (SLIP + 0.2, (0.08, 0)), (CATCH, (0.28, 0)), (2.8, (0.10, 0))),
+             L=((SLIP + 0.2, (0.18, -0.10, 0.82)), (CATCH - 0.05, tuple(reach + A([0.10, 0, 0])))) if t < CATCH else tuple(frame_of(f1, P1, Y1, book_w) + A([0.11, 0, -0.01])),
+             R=tuple(frame_of(f1, P1, Y1, wnib) + A([-0.02, 0.05, 0.07])) if writing else ((SLIP + 0.2, (-0.18, -0.10, 0.82)), (CATCH - 0.05, tuple(reach + A([-0.10, 0, 0])))),
+             grip={"R": (frame_of(f1, P1, Y1, wnib) + A([-0.02, 0.05, 0.07]), (0.1, 0.5, 0.8))} if writing else None,
+             head=((0, (0.0, 0.30, 0)), (CATCH, (0.0, 0.40, 0)), (2.85, (0.0, 0.15, 0)), (3.0, (0.0, 0.32, 0)), (3.15, (0.0, 0.15, 0)), (3.3, (0.0, 0.40, 0))),
+             gaze=((0, (0, 0.5)), (2.6, (-0.4, 0.2)), (3.3, (0, 0.8))), face=dict(focus=((0, 0.5), (CATCH, 0.8)), plead=0.3, grief=((2.6, 0.0), (3.0, 0.3))))
+        d1 = unit_(rz(Y1) @ A([0.1, 0.5, 0.8]))
+        hold_all(f1_pen, (wnib - d1 * 0.145) if writing else world_of_at(P1, Y1, f1.size, (-0.24, 0.05, 1.02)), d1 if writing else A([0, 0, -1.0]))
+        cam.location = p0 + (V((1.80, -0.40, 0.98)) - p0) * 0.02 * t
+    return frame
+
+
 def world_of_at(at, yaw, size, q):
     """world_of before the actor has been posed (from where he stands)."""
     return A([at[0], at[1], -0.012]) + rz(yaw) @ (A(q, float) * size)
 
 
-SHOTS = {"01a-plea": shot_01a, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07, "09-fever": shot_09}
+SHOTS = {"01a-plea": shot_01a, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07, "09-fever": shot_09, "10-notebook": shot_10}
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 ap = argparse.ArgumentParser()
