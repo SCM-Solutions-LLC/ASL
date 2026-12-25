@@ -12,16 +12,16 @@ Closing question (same on every platform): **If that happened to you, could you 
 
 - **One source for the whole event** (25 Dec): a newspaper is fine as a source. The accident, the wounds, the dose and the return to work rest on one article (Argumenty i Fakty, No. 20, 2020) that quotes Bugorski directly and his medical note. No journal paper could be opened, nor Wired (1997).
 - **The name at 0:10** (25 Dec): sounded fine in version 1; the new narrator says it the same way in the speech check.
-- **Version 2** (25 Dec): calmer clay without fingerprint ripples, and a man's voice.
+- **Version 2** (25 Dec): calmer clay without fingerprint ripples, a man's voice, no chime, rendered at full 1080 x 1920 size.
 - **He may still be alive** (he was 77 and working in 2020), so by Saawan's choice (24 Dec): real name, invented clay figure, no likeness, only things the press reported.
 - Accounts disagree on the day (13 July or 3 June 1978) and the energy (70 or 76 GeV), so the video says only "in 1978" and "almost the speed of light".
 
 ## Files
 
 - Video: `accelerator-head-v2.mp4`
-- 9:16 cover: `accelerator-head-cover-1080x1920.jpg`, headline "THE BEAM WAS STILL ON"
-- YouTube thumbnail: `accelerator-head-youtube-1280x720.jpg`, same headline
-- Subtitles for YouTube: `accelerator-head.srt`
+- 9:16 cover: `accelerator-head-v2-cover-1080x1920.jpg`, headline "THE BEAM WAS STILL ON"
+- YouTube thumbnail: `accelerator-head-v2-youtube-1280x720.jpg`, same headline
+- Subtitles for YouTube: `accelerator-head-v2.srt`
 - Upload settings: not made for kids; turn on TikTok's "AI-generated content" label (synthetic voice).
 
 ## Captions, ready to paste
