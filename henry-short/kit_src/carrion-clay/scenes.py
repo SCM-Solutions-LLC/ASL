@@ -1514,7 +1514,7 @@ def world_of_at(at, yaw, size, q):
 
 def cover(wide=False):
     """The thumbnail: Carrión close behind the lamplit table, looking straight at us, brows up, pleading; right sleeve rolled, the bare
-    forearm held out to us palm up. Friend 1's bare hand comes in from the left with the lancet, stopped well short of the arm.
+    forearm held out to us, fist closed, inside of the forearm up. Friend 1's bare hand comes in from the left with the lancet, stopped well short of the arm.
     Tall: the top quarter is left clear for the headline. Wide (1280x720, its own framing): the top fifth."""
     if wide:
         S.render.resolution_x, S.render.resolution_y = 1280, 720
@@ -1532,11 +1532,12 @@ def cover(wide=False):
     if wide:
         camera((0.50, -0.78, 1.50), (0.52, 0.55, 1.17), 24, 4.0, (0.50, 0.55, 0.95))  # from above: he looks up at us
     else:
-        camera((0.40, -0.30, 1.56), (0.44, 0.55, 1.16), 36, 4.0, (0.50, 0.55, 0.95))  # close and from above: he looks up at us, the palm-up forearm shows its length
+        camera((0.27, -0.30, 1.56), (0.32, 0.55, 1.16), 36,  # panned left: the lancet's handle and the holding hand come into frame
+                4.0, (0.50, 0.55, 0.95))  # close and from above: he looks up at us, the palm-up forearm shows its length
 
     def frame(t):
-        play(him, 3.0, H, Y, 1.0, crouch=SIT, feet=feet0, R=(-0.10, -0.56, 1.18),  # held out over the table towards us, clear of the top: the forearm shows its length L=(0.16, -0.24, 1.06), lean=(0.18, 0),
-             palm={"R": ((0.0, -0.75, 0.65), (-0.55, -0.45, 0.70)), "L": ((0, 0, -1), (0.2, -1, 0))},  # palm up, fingers out to his side: the open palm shows, not a fist end-on
+        play(him, 3.0, H, Y, 1.0, crouch=SIT, feet=feet0, R=(-0.10, -0.56, 1.18),  # held out over the table towards us, clear of the top: the forearm shows its length
+             grip={"R": ((-0.10, -0.60, 1.20), (1.0, 0.0, 0.0))}, palm={"L": ((0, 0, -1), (0.2, -1, 0))},  # a closed fist, the soft inside of the forearm up, as for an injection
              head=(0.0, 0.30, 0.0), gaze=(0.0, 0.35), face=dict(plead=0.9, dread=0.25, focus=0.2))  # looking up into the lens
         bare_arm(him, "R", shirt)
         grip = W - dW * 0.24
