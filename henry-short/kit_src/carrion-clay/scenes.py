@@ -624,10 +624,11 @@ def group(parts, name="group"):
     return e
 
 
-def pen():
-    """A dip pen: a dark holder with a steel nib, along +z from its end."""
+def pen(quill=False):
+    """A dip pen: a dark holder with a steel nib, along +z from its end; quill adds a pale feather past the end."""
     return [mesh("pen", *capsule((0, 0, 0), (0, 0, 0.12), 0.006, 0.005, 10, 3), clay("penholder", (0.08, 0.05, 0.03), 0.5, 0.05)),
-            mesh("nib", *capsule((0, 0, 0.12), (0, 0, 0.145), 0.004, 0.001, 10, 3), clay("steel", (0.62, 0.66, 0.70), 0.3, 0.05))]
+            mesh("nib", *capsule((0, 0, 0.12), (0, 0, 0.145), 0.004, 0.001, 10, 3), clay("steel", (0.62, 0.66, 0.70), 0.3, 0.05))] + \
+        ([mesh("quill", *egg((0, 0, -0.05), (0.008, 0.022, 0.085)), clay("feather", (0.86, 0.82, 0.72), 0.8, 0.3))] if quill else [])  # a pale feather past his fist, so the pen reads
 
 
 def rot_to(o, yaw, pitch):
@@ -834,12 +835,12 @@ def shot_06():
 
 
 def shot_08():
-    """Writing by lamplight: from over his right shoulder, the camera comes round to his face. Focused."""
+    """Writing by lamplight, one three-quarter front view from across the table: his focused face and the writing hand both in frame."""
     H, Y = A([0.0, 0.24, 0]), math.pi / 2  # facing the table (+x)
     lamproom(stool=(-0.02, 0.24), lampat=(0.70, 0.46), book=False)
     page = A([0.47, 0.20, 0.775])
     notebook(tuple(page), math.pi / 2 + 0.15)
-    him, nib = carrion(), pen()
+    him, nib = carrion(), pen(quill=True)
     face = A([0.02, 0.24, 1.22])
     cam = camera((-0.55, -0.30, 1.55), tuple(page + (0, 0, 0.05)), 40, 1.6, tuple(page))
     feet0 = stance(H, Y, him.size)
@@ -849,16 +850,13 @@ def shot_08():
         g = frame_of(him, H, Y, tip) + A([0.02, -0.04, 0.10 + SIT])  # frame_of is for standing actors: a seated one's frame sits SIT higher
         play(him, t, H, Y, 1.0, crouch=SIT, feet=feet0, lean=(0.20, 0), grip={"R": (g, (-0.1, 0.4, 0.9))}, R=tuple(g),
              L=tuple(frame_of(him, H, Y, page + A([-0.02, 0.17, 0.02])) + A([0, 0, SIT])), palm={"L": ((0, 0, -1), (0.2, -1, 0))},
-             head=((0, (0.05, -0.38, 0)), (1.4, (0.02, -0.34, 0.03)), (2.6, (0.0, -0.30, 0))), gaze=((0, (0, -0.8)), (2.6, (0.1, -0.8))), face=dict(focus=0.9, frown=0.15))
-        d = unit_(rz(Y) @ A([-0.1, 0.4, 0.9]))
+             head=((0, (0.08, -0.16, 0)), (1.4, (0.05, -0.14, 0.03)), (2.6, (0.04, -0.12, 0))), gaze=((0, (0, -0.9)), (2.6, (0.1, -0.9))), face=dict(focus=0.9, frown=0.15))  # eyes down, head up: the face reads
+        d = unit_(rz(Y) @ A([-0.55, 0.35, -0.75]))  # end to nib: the holder rises back past his fist
         hold_all(nib, tip - d * 0.145, d)
-        u = float(keys(t, (0, 0), (2.6, 1)))  # orbit from behind his right shoulder round to his face
-        a = math.radians(-145 + 125 * u)
-        r = 1.05 - 0.05 * u
-        cam.location = V((face[0] + r * math.cos(a), face[1] + r * math.sin(a), 1.50 - 0.20 * u))
-        aim = (page + A([0, 0, 0.05])) * (1 - u) + face * u
+        aim = face * 0.55 + page * 0.45 + A([0, 0, 0.02])  # between his face and the pen: both in frame
+        cam.location = V((1.10 - 0.04 * t, -0.78 + 0.03 * t, 1.12))  # across the table on his right, below his eye line, a slow push in
         cam.rotation_euler = (V(tuple(aim)) - cam.location).to_track_quat("-Z", "Y").to_euler()
-        cam.data.dof.focus_distance = (V(tuple(aim)) - cam.location).length  # focus follows: the page, then his face
+        cam.data.lens, cam.data.dof.focus_distance = 34, (V(tuple(face)) - cam.location).length
     return frame
 
 
