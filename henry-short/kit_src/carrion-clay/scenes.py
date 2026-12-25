@@ -764,6 +764,52 @@ def shot_02():
     return frame
 
 
+def screen(c, yaw, n=3, w=0.40, h=1.55):
+    """A folding ward screen: wooden frames with pale cloth, panels zig-zagged; centred at c, facing along yaw."""
+    c, fr, cl = A(c, float), wood("screenframe", (0.26, 0.15, 0.07)), clay("screencloth", (0.78, 0.74, 0.62), 0.95, 0.10)
+    for i in range(n):
+        u = (i - (n - 1) / 2) * w * 0.96
+        a = yaw + (0.35 if i % 2 else -0.35)
+        q = c + rz(yaw) @ A([u, 0.04 * (i % 2), 0])
+        box(q + (0, 0, 0.10 + h / 2), (w, 0.012, h - 0.10), cl, 0.005, (0, 0, a))
+        for x in (-w / 2, w / 2):
+            box(q + rz(a) @ A([x, 0, 0]) + (0, 0, 0.05 + h / 2), (0.035, 0.035, h + 0.10), fr, 0.01, (0, 0, a))
+        box(q + (0, 0, 0.10 + h), (w, 0.035, 0.035), fr, 0.01, (0, 0, a))
+
+
+def shot_06():
+    """The ward by lamplight. Carrión comes out from behind a folding screen (the patient hidden) holding a small lancet carefully;
+    he stops at the lamp, looks at it, breathes out."""
+    ward("night", patients=True)
+    bed(CARRION_BED, -math.pi / 2, made=True, used=False)
+    screen((-0.52, 1.62, 0), math.pi / 2)
+    L0 = A([-0.20, 0.80, 0])
+    table_lamp(L0, 1.2)
+    lamp("AREA", (0.9, -0.6, 1.7), 18, (1.0, 0.75, 0.5), 1.5, (-0.4, 1.0, 1.2))  # a little warm fill on his face from the room
+    him, tool = carrion(), lancet()
+    for o in tool:
+        o.scale = (1.6, 1.6, 1.6)  # read at phone size; still small in his hand
+    go = Trek((-0.80, 2.12, 0), 0.0, 1.15, 1.45, turn=math.pi / 2, turn_at=0.05)
+    cam = camera((0.95, -0.95, 1.45), (-0.45, 1.05, 1.15), 34, 2.5, (-0.6, 1.0, 1.25))
+    p0 = cam.location.copy()
+
+    def frame(t):
+        at, yaw, feet, toe, arms = go.at(t)
+        lift = float(keys(t, (2.4, 0), (3.2, 1)))
+        out = float(keys(t, (3.9, 0), (4.6, 1), (5.4, 0.6)))  # the long breath out
+        hand = A([-0.05, -0.26, 1.02]) * (1 - lift) + A([-0.01, -0.40, 1.08]) * lift  # held out into the lamplight at chest height, well below his face
+        ax = (0.25, -0.35, 0.90)
+        play(him, t, at, yaw, 1.0, feet=feet, toe=toe, arms=arms * 0.3, grip={"R": (hand, ax)}, L=(0.10, -0.24, 1.0),
+             lean=((0, (0.05, 0)), (3.9, (0.02, 0)), (4.6, (0.10, 0))),
+             head=((0, (0.0, -0.30, 0)), (1.6, (0.0, -0.25, 0)), (2.5, (-0.08, -0.30, 0)), (3.3, (-0.05, -0.38, 0)), (4.4, (0.0, -0.20, 0)), (5.4, (0.0, -0.12, 0))),
+             gaze=((0, (0, -0.7)), (2.4, (0, -0.6)), (3.1, (0.0, -0.7)), (4.3, (0, -0.4))),
+             face=dict(focus=((0, 0.8), (3.9, 0.6), (4.4, 0.2)), dread=((2.9, 0.0), (3.6, 0.35), (4.6, 0.10)), shut=((4.0, 0.0), (4.5, 0.6), (5.2, 0.1))))
+        d = unit_(rz(yaw) @ A(ax))
+        hold_all(tool, world_of(him, hand) - d * 0.03, d)
+        cam.location = p0 + (V((-0.45, 1.05, 1.15)) - p0) * 0.05 * t + V((0, 0, -0.02 * out))
+    return frame
+
+
 def shot_12():
     """Daylight ward. A and B hurry down the aisle, A carrying the transfusion kit on a tray. They turn to the bed;
     B looks at A, doubtful; A nods. A starts to set the tray down on the bedside table. Never connected."""
@@ -850,7 +896,7 @@ def world_of_at(at, yaw, size, q):
     return A([at[0], at[1], -0.012]) + rz(yaw) @ (A(q, float) * size)
 
 
-SHOTS = {"01a-plea": shot_01a, "02-ward": shot_02, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07, "09-fever": shot_09, "10-notebook": shot_10, "11-caught": shot_11, "12-transfusion": shot_12, "13-empty-bed": shot_13}
+SHOTS = {"01a-plea": shot_01a, "02-ward": shot_02, "06-prep": shot_06, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07, "09-fever": shot_09, "10-notebook": shot_10, "11-caught": shot_11, "12-transfusion": shot_12, "13-empty-bed": shot_13}
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 ap = argparse.ArgumentParser()
