@@ -138,7 +138,7 @@ class Head:
             put(v, sf, 4)
             fix.append(v)
         # hair: a thick cap of rolled clay with grooves, longer at the back
-        h, hf = orb(72, 30)
+        h, hf = orb(180, 76)  # fine enough for a clean hairline
         a, up = np.arctan2(h[:, 0], h[:, 1]), h[:, 2]
         front = np.clip(np.cos(a), 0, 1)
         lump = np.sin(h[:, 0] * 16 + seed) * np.sin(h[:, 1] * 16) * np.sin(h[:, 2] * 16 + 1)
