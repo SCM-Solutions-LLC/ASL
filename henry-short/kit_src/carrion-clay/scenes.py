@@ -389,14 +389,7 @@ def lamproom(stool=(0.0, 0.42), lampat=(0.74, 0.44), book=True, lampw=130):
     L = A([lampat[0], lampat[1], 0.77])
     mesh("lampfoot", *egg(L + (0, 0, 0.03), (0.07, 0.07, 0.03)), brass)
     mesh("lampbody", *egg(L + (0, 0, 0.11), (0.06, 0.06, 0.07)), brass)
-    fv, ff = egg(L + (0, 0, 0.215), (0.013, 0.013, 0.030))  # the flame: a small teardrop, narrowing to a point at the top
-    fq = A(fv)
-    up = np.clip((fq[:, 2] - (L[2] + 0.215)) / 0.030, 0, 1)
-    fq[:, :2] = L[:2] + (fq[:, :2] - L[:2]) * (1 - 0.8 * up[:, None])
-    fm = glow((1.0, 0.33, 0.04), 14.0)
-    fb = next(x for x in fm.node_tree.nodes if x.type == "BSDF_PRINCIPLED")
-    fb.inputs["Specular IOR Level"].default_value, fb.inputs["Roughness"].default_value = 0.0, 1.0  # the lamp light sits just above it: no white sheen
-    mesh("flame", fq, ff, fm)
+    teardrop(L + (0, 0, 0.215))
     lamp("POINT", tuple(L + (0, 0, 0.27)), lampw, (1.0, 0.62, 0.30), 0.30)
     lamp("AREA", (-0.9, -1.3, 1.7), 45, (0.95, 0.72, 0.50), 1.6, (0.2, 0.6, 1.1))  # soft warm fill from our side: faces, no hard nose shadows
     lamp("AREA", (1.4, -1.8, 1.6), 40, (0.55, 0.62, 0.85), 2.0, (0, 0.3, 1.0))  # faint moonlit fill so the dark side keeps its shape
@@ -568,7 +561,20 @@ def ward(mood="day", patients=False):
             pass
 
 
-def table_lamp(c, k=1.0):
+def teardrop(B):
+    """The lamp flame: a small hot teardrop whose base is at B, narrowing to a point at the top."""
+    B = A(B, float)
+    fv, ff = egg(B, (0.013, 0.013, 0.030))
+    fq = A(fv)
+    up = np.clip((fq[:, 2] - B[2]) / 0.030, 0, 1)
+    fq[:, :2] = B[:2] + (fq[:, :2] - B[:2]) * (1 - 0.8 * up[:, None])
+    fm = glow((1.0, 0.33, 0.04), 14.0)
+    fb = next(x for x in fm.node_tree.nodes if x.type == "BSDF_PRINCIPLED")
+    fb.inputs["Specular IOR Level"].default_value, fb.inputs["Roughness"].default_value = 0.0, 1.0  # the lamp light sits just above it: no white sheen
+    return mesh("flame", fq, ff, fm)
+
+
+def table_lamp(c, k=1.0, drop=False):
     """A small bedside table with an oil lamp (lit when k > 0)."""
     c = A(c, float)
     tw = wood("bedtable", (0.24, 0.12, 0.05))
@@ -577,7 +583,10 @@ def table_lamp(c, k=1.0):
     brass = clay("brass", (0.62, 0.40, 0.10), 0.35, 0.05)
     mesh("lampfoot", *egg(c + (0.06, 0.05, 0.71), (0.06, 0.06, 0.03)), brass)
     mesh("lampbody", *egg(c + (0.06, 0.05, 0.78), (0.05, 0.05, 0.06)), brass)
-    mesh("chimney", *egg(c + (0.06, 0.05, 0.90), (0.030, 0.030, 0.08)), glow((1.0, 0.62, 0.25), 2.5 * k) if k else clay("glass", (0.6, 0.6, 0.55), 0.2, 0.0))
+    if k and drop:  # drop=True: the small teardrop flame of the lamplit room instead of a glowing chimney
+        teardrop(c + (0.06, 0.05, 0.86))
+    else:
+        mesh("chimney", *egg(c + (0.06, 0.05, 0.90), (0.030, 0.030, 0.08)), glow((1.0, 0.62, 0.25), 2.5 * k) if k else clay("glass", (0.6, 0.6, 0.55), 0.2, 0.0))
     if k:
         lamp("POINT", tuple(c + (0.06, 0.05, 0.94)), 70 * k, (1.0, 0.62, 0.30), 0.30)
 
@@ -859,7 +868,7 @@ def shot_06():
     bed(CARRION_BED, -math.pi / 2, made=True, used=False)
     screen((-0.52, 1.62, 0), math.pi / 2)
     L0 = A([-0.20, 0.80, 0])
-    table_lamp(L0, 1.2)
+    table_lamp(L0, 1.2, drop=True)
     lamp("AREA", (0.9, -0.6, 1.7), 18, (1.0, 0.75, 0.5), 1.5, (-0.4, 1.0, 1.2))  # a little warm fill on his face from the room
     him, tool = carrion(), lancet()
     for o in tool:
