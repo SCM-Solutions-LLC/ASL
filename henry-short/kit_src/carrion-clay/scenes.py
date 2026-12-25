@@ -339,7 +339,7 @@ def shot_01c():
     return frame
 
 
-def lamproom(stool=(0.0, 0.42), lampat=(0.74, 0.44), book=True):
+def lamproom(stool=(0.0, 0.42), lampat=(0.74, 0.44), book=True, lampw=130):
     """Carrión's room at night: dark warm plaster, plank floor, a table with an oil lamp (the only light), a stool."""
     world((0.20, 0.14, 0.09), 0.10)
     plaster, floor = clay("nightwall", (0.40, 0.30, 0.20), 0.85, 0.10, far=True), wood("planks", (0.16, 0.08, 0.035))
@@ -357,12 +357,19 @@ def lamproom(stool=(0.0, 0.42), lampat=(0.74, 0.44), book=True):
     for x in (-0.11, 0.11):
         for y in (-0.10, 0.10):
             box((sx + x, sy + y, 0.22), (0.04, 0.04, 0.44), tw, 0.01)
-    brass, glass = clay("brass", (0.62, 0.40, 0.10), 0.35, 0.05), glow((1.0, 0.62, 0.25), 2.5)
+    brass = clay("brass", (0.62, 0.40, 0.10), 0.35, 0.05)
     L = A([lampat[0], lampat[1], 0.77])
     mesh("lampfoot", *egg(L + (0, 0, 0.03), (0.07, 0.07, 0.03)), brass)
     mesh("lampbody", *egg(L + (0, 0, 0.11), (0.06, 0.06, 0.07)), brass)
-    mesh("chimney", *egg(L + (0, 0, 0.25), (0.035, 0.035, 0.09)), glass)
-    lamp("POINT", tuple(L + (0, 0, 0.27)), 130, (1.0, 0.62, 0.30), 0.30)
+    fv, ff = egg(L + (0, 0, 0.215), (0.013, 0.013, 0.030))  # the flame: a small teardrop, narrowing to a point at the top
+    fq = A(fv)
+    up = np.clip((fq[:, 2] - (L[2] + 0.215)) / 0.030, 0, 1)
+    fq[:, :2] = L[:2] + (fq[:, :2] - L[:2]) * (1 - 0.8 * up[:, None])
+    fm = glow((1.0, 0.33, 0.04), 14.0)
+    fb = next(x for x in fm.node_tree.nodes if x.type == "BSDF_PRINCIPLED")
+    fb.inputs["Specular IOR Level"].default_value, fb.inputs["Roughness"].default_value = 0.0, 1.0  # the lamp light sits just above it: no white sheen
+    mesh("flame", fq, ff, fm)
+    lamp("POINT", tuple(L + (0, 0, 0.27)), lampw, (1.0, 0.62, 0.30), 0.30)
     lamp("AREA", (-0.9, -1.3, 1.7), 45, (0.95, 0.72, 0.50), 1.6, (0.2, 0.6, 1.1))  # soft warm fill from our side: faces, no hard nose shadows
     lamp("AREA", (1.4, -1.8, 1.6), 40, (0.55, 0.62, 0.85), 2.0, (0, 0.3, 1.0))  # faint moonlit fill so the dark side keeps its shape
     if book:
@@ -880,23 +887,23 @@ def shot_17():
     """The 1885 room. Carrión across the table looks straight at us and holds out his open hand; the lancet lies on our side of the table.
     Hold on his face, alive, to the end (the follow card covers the middle from 2.45 s)."""
     H, Y = A([0.56, 0.88, 0]), 0.0  # behind the table, facing us
-    lamproom(stool=(0.56, 0.98), lampat=(0.88, 0.42), book=False)
+    lamproom(stool=(0.56, 0.98), lampat=(0.80, 0.50), book=False, lampw=18)  # the lamp at the frame's right edge, its flame in shot; turned down, it is this near his face
     him, tool = carrion(), lancet()
-    hold_all(tool, A([0.47, 0.06, 0.774]), unit_(A([0.9, 0.35, 0.0])))
+    hold_all(tool, A([0.30, 0.10, 0.776]), unit_(A([0.95, 0.15, 0.0])))  # in front of his hand, nearest us
     for o in tool:
-        o.scale = (1.5, 1.5, 1.5)
-    cam = camera((0.50, -1.05, 1.30), (0.56, 0.70, 0.62), 38, 1.4, (0.56, 0.75, 1.20))  # his face in the top third: the follow card takes the middle
+        o.scale = (1.8, 1.8, 1.8)
+    cam = camera((0.52, -0.42, 1.14), (0.55, 0.60, 0.94), 40, 2.8, (0.56, 0.80, 1.22))  # close and low: his face large in the top third, the lancet big below
     p0 = cam.location.copy()
     feet0 = stance(H, Y, him.size)
 
     def frame(t):
         out = float(keys(t, (0.2, 0), (1.1, 1)))
-        R = A([-0.14, -0.20, 1.10]) * (1 - out) + A([-0.08, -0.56, 1.16]) * out  # palm up, held out over the table towards us
+        R = A([-0.14, -0.20, 1.06]) * (1 - out) + A([-0.06, -0.50, 1.12]) * out  # palm up, held out low over the table towards us, below the lens
         play(him, t, H, Y, 1.0, crouch=SIT, feet=feet0, R=tuple(R), L=(0.16, -0.24, 1.06), lean=((0, (0.06, 0)), (1.1, (0.18, 0))),
-             palm={"R": ((-0.1, -0.55, 1), (-0.25, -1, 0.25)), "L": ((0, 0, -1), (0.2, -1, 0))},  # the 01a open hand, mirrored: palm tipped to us
+             palm={"R": ((0.0, -0.30, 1), (-0.20, -1, 0.10)), "L": ((0, 0, -1), (0.2, -1, 0))},  # open palm up, tipped a little to us
              head=((0, (0.0, -0.05, 0)), (1.0, (0.0, 0.02, 0)), (6.5, (0.0, 0.03, 0.02))), gaze=((0, (0.0, -0.1)), (0.9, (0.0, 0.0))),
              face=dict(focus=((0, 0.3), (1.2, 0.6)), smile=((1.5, 0.0), (3.0, 0.15)), plead=((0, 0.2), (2.0, 0.25))))
-        cam.location = p0 + V((0, 0.08 * t / 6.5, 0))
+        cam.location = p0 + V((0, 0.05 * t / 6.5, 0))
     return frame
 
 
