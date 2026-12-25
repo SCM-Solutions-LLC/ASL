@@ -966,7 +966,7 @@ def straw_hat(p, col=(0.62, 0.50, 0.28)):
 def worker(i):
     """Railway labourers: light cotton shirts, dark trousers, straw hats; varied skin and size."""
     skin, shirt = [("tan", (0.50, 0.44, 0.34)), ("brown", (0.42, 0.30, 0.22)), ("tan", (0.32, 0.36, 0.42)), ("dark", (0.48, 0.40, 0.28)), ("brown", (0.40, 0.30, 0.24))][i % 5]  # sun-faded cotton, not white
-    p = Puppet(30 + i, "m", skin, "crop", (0.03, 0.02, 0.015), shirt, shirt, (0.16, 0.13, 0.10), size=(1.0, 0.97, 1.03, 0.99, 1.01)[i % 5])
+    p = Puppet(30 + i, "m", skin, "crop", (0.03, 0.02, 0.015), shirt, shirt, (0.16, 0.13, 0.10), size=(1.0, 0.97, 1.03, 0.99, 1.01)[i % 5], shirt=True)  # tucked shirts, no neck cloths
     straw_hat(p, ((0.62, 0.50, 0.28), (0.55, 0.44, 0.24), (0.66, 0.56, 0.34))[i % 3])
     return p
 
@@ -992,7 +992,7 @@ def pick_pose(u):
 
 def andes():
     """A ledge cut into a steep Andes slope: rock wall on one side, the valley and far snow peaks on the other, rails half laid."""
-    world((0.50, 0.66, 0.92), 0.9)
+    world((0.26, 0.50, 0.95), 1.0)  # deep high-altitude blue
     rock, dirt = clay("rock", (0.36, 0.30, 0.25), 0.9, 0.25), clay("dirt", (0.42, 0.33, 0.24), 0.95, 0.20)
     box((1.5, 0.0, -0.10), (9.0, 1.7, 0.2), dirt)  # the ledge
     box((1.5, 1.05, 1.4), (9.0, 0.5, 3.2), rock, 0.10, (-0.22, 0, 0))  # the cut face, leaning back
@@ -1008,9 +1008,9 @@ def andes():
         box((x, -0.42, 0.03), (0.20, 0.75, 0.07), oak, 0.01)
     for y in (-0.62, -0.22):
         tube([(-2.4, y, 0.09), (2.6, y, 0.09)], 0.022, clay("rail", (0.30, 0.28, 0.27), 0.4, 0.05))
-    lamp("SUN", (0, 0, 10), 2.2, (1.0, 0.93, 0.80), 0.5, look=(1.5, 1.0, 0))
-    lamp("AREA", (-1.0, -2.5, 2.0), 60, (0.70, 0.80, 1.0), 3.0, (0.6, 0.3, 1.0))  # sky fill on the faces
-    S.view_settings.exposure = -0.7
+    lamp("SUN", (0, 0, 10), 4.2, (1.0, 0.90, 0.74), 0.5, look=(1.2, 0.8, 0))  # hard sunny key
+    lamp("AREA", (-1.0, -2.5, 2.0), 40, (0.70, 0.80, 1.0), 3.0, (0.6, 0.3, 1.0))  # sky fill on the faces
+    S.view_settings.exposure = -0.35
 
 
 def shot_03():
@@ -1073,7 +1073,7 @@ def shot_03():
 
 def valley():
     """A green Andean valley: a low adobe wall and a house with a tile roof, fields, the same steep peaks far behind."""
-    world((0.55, 0.70, 0.92), 0.9)
+    world((0.28, 0.52, 0.95), 1.0)
     box((0, 6, -0.05), (40, 30, 0.1), clay("grass", (0.24, 0.38, 0.14), 0.95, 0.2))
     for k, (x, c) in enumerate(((-3, (0.30, 0.42, 0.16)), (1.5, (0.42, 0.44, 0.18)), (6, (0.26, 0.36, 0.13)))):  # fields up the valley floor
         box((x, 9 + 2 * k, 0.0), (4.2, 5.0, 0.04), clay(f"field{k}", c, 0.95, 0.3), 0.02, (0, 0, 0.12 * (k - 1)))
@@ -1088,16 +1088,16 @@ def valley():
     for x, y, h, r, c in ((-6, 22, 11, 5.0, 0.30), (2, 28, 14, 6.0, 0.36), (10, 24, 12, 5.0, 0.33), (17, 32, 16, 6.5, 0.40), (-14, 30, 13, 6.0, 0.34)):
         mesh("peak", *egg((x, y, -1.0), (r, r * 0.8, h)), clay(f"peak{x}", (c * 0.95, c * 1.05, c * 1.25), 0.95, 0.3))
         mesh("snow", *egg((x, y - 0.15 * r, h * 0.78 - 1.0), (r * 0.36, r * 0.30, h * 0.24)), clay("snow", (0.92, 0.93, 0.95), 0.8, 0.1))
-    lamp("SUN", (0, 0, 10), 2.4, (1.0, 0.94, 0.82), 0.5, look=(-1.0, 1.5, 0))
-    lamp("AREA", (0.8, -2.5, 1.6), 50, (0.80, 0.86, 1.0), 3.0, (0.0, 0.2, 1.0))
-    S.view_settings.exposure = -0.6
+    lamp("SUN", (0, 0, 10), 4.2, (1.0, 0.90, 0.74), 0.5, look=(-0.8, 1.2, 0))
+    lamp("AREA", (0.8, -2.5, 1.6), 35, (0.80, 0.86, 1.0), 3.0, (0.0, 0.2, 1.0))
+    S.view_settings.exposure = -0.35
 
 
 def shot_04():
     """The valley. A farmer on a bench rolls up his sleeve and finds smooth red bumps on his forearm; he looks up, worried."""
     valley()
     shirt = (0.70, 0.64, 0.52)
-    him = Puppet(40, "m", "brown", "crop", (0.03, 0.02, 0.015), (0.36, 0.22, 0.12), shirt, (0.20, 0.16, 0.12), size=1.0)  # brown wool jacket over a cotton shirt
+    him = Puppet(40, "m", "brown", "crop", (0.03, 0.02, 0.015), shirt, shirt, (0.20, 0.16, 0.12), size=1.0, shirt=True, poncho=(0.40, 0.09, 0.05))  # a red-brown wool poncho over a cotton shirt
     straw_hat(him)
     H, Y = A([0.0, 0.24, 0]), 0.0
     bumps = [(0.28, 3.5), (0.38, 3.2), (0.46, 3.8), (0.56, 3.4), (0.66, 3.7), (0.74, 3.2), (0.84, 3.6)]  # angle ~pi+0.4: the inside of the forearm, towards us
@@ -1125,16 +1125,16 @@ def shot_04():
     return frame
 
 
-def clerk():
-    """The official of 15a and 15b: bald with a grey ring and moustache, black frock coat."""
-    p = Puppet(50, "m", "fair", "ring", GREYH, (0.03, 0.03, 0.035), (0.12, 0.12, 0.14), (0.05, 0.05, 0.06), size=1.06)
+def clerk(hat=None):
+    """The official of 15a and 15b: bald with a grey ring and moustache, black frock coat; a top hat in the street."""
+    p = Puppet(50, "m", "fair", "crop" if hat else "ring", (0.10, 0.09, 0.085) if hat else GREYH, (0.03, 0.03, 0.035), (0.12, 0.12, 0.14), (0.05, 0.05, 0.06), size=1.06, hat=hat)  # under a hat: short grey hair, no ring
     moustache(p, GREYH)
     return p
 
 
 def lima_street():
     """A Lima street: painted two-storey fronts with dark carved wooden balconies, cobbles, a church front closing the far end."""
-    world((0.60, 0.74, 0.95), 1.0)
+    world((0.28, 0.52, 0.95), 1.0)
     box((0, 5, -0.05), (5, 20, 0.1), clay("cobble", (0.36, 0.32, 0.28), 0.95, 0.6))
     paint = [(0.78, 0.62, 0.30), (0.42, 0.55, 0.66), (0.70, 0.38, 0.26), (0.80, 0.74, 0.62), (0.52, 0.60, 0.42)]
     bal, door = wood("balcony", (0.16, 0.08, 0.04)), wood("streetdoor", (0.22, 0.12, 0.06))
@@ -1152,9 +1152,9 @@ def lima_street():
     for x in (-1.6, 1.6):
         box((x, 14.4, 6.5), (1.0, 0.8, 4.0), church, 0.05)
     box((0, 14.15, 1.4), (1.2, 0.1, 2.8), door, 0.03)
-    lamp("SUN", (0, 0, 10), 2.6, (1.0, 0.94, 0.82), 0.5, look=(0.8, 1.6, 0))
-    lamp("AREA", (0.5, -3.0, 2.0), 80, (0.85, 0.88, 1.0), 3.0, (0.0, 2.0, 1.5))
-    S.view_settings.exposure = -0.6
+    lamp("SUN", (0, 0, 10), 4.2, (1.0, 0.90, 0.74), 0.5, look=(0.9, 1.4, 0))
+    lamp("AREA", (0.5, -3.0, 2.0), 55, (0.85, 0.88, 1.0), 3.0, (0.0, 2.0, 1.5))
+    S.view_settings.exposure = -0.35
 
 
 def newspaper():
@@ -1179,7 +1179,7 @@ def shot_15b():
             Puppet(66, "f", "fair", "bun", (0.10, 0.05, 0.02), (0.20, 0.30, 0.22), (0.20, 0.30, 0.22), LEGS, hat="bonnet", hatc=(0.70, 0.60, 0.40))]
     spots = [(-1.05, 2.0), (-0.45, 1.75), (0.15, 1.95), (0.62, 1.70), (1.15, 2.05), (-0.75, 2.75), (0.55, 2.70)]
     papers = [newspaper() for _ in folk]
-    off = clerk()
+    off = clerk(hat="top")  # outdoors: the hat also hides the grey ring, which from behind read as a headset
     sheet = box((0, 0, 0), (0.26, 0.36, 0.004), clay("form", (0.82, 0.76, 0.62), 0.85, 0.2), 0.002)
     PO = A([0.88, 0.80, 0])  # off to the right, so the crowd stays clear
     cam = camera((0.70, -1.25, 1.42), (-0.05, 2.1, 1.50), 27, 4.0, (0.0, 1.9, 1.5))
@@ -1199,11 +1199,12 @@ def shot_15b():
             papers[k].rotation_euler = (0.15 * wave, 0, yaw + 0.25 * wave)
         back = float(keys(t, (0.6, 0), (2.2, 1)))
         tuck = float(keys(t, (1.2, 0), (2.3, 1)))
-        at = PO + A([0.06, -0.30, 0]) * back
+        at = PO + A([-0.12, -0.30, 0]) * back
         R = tuple(A([-0.16, -0.30, 1.18]) * (1 - tuck) + A([-0.06, -0.12, 1.28]) * tuck)
-        play(off, t, at, toward(PO, (0.0, 2.0)) + 0.2 * back, 50.0, crouch=0.02 * abs(math.sin(math.pi * 2 * back)), R=R,
+        turn = float(keys(t, (0.8, 0), (1.9, 1)))  # he turns away from them, towards us: the worried face shows
+        play(off, t, at, toward(PO, (0.0, 2.0)) * (1 - turn) + toward(PO, (0.70, -1.25)) * 0.75 * turn, 50.0, crouch=0.02 * abs(math.sin(math.pi * 2 * back)), R=R,
              L=((0.0, (0.25, -0.20, 1.05)), (1.0, (0.22, -0.30, 1.25)), (2.0, (0.18, -0.12, 0.95))), lean=((0, (0.05, 0)), (1.0, (-0.10, 0)), (2.4, (-0.04, 0))),
-             head=((0, (0.0, 0.0, 0)), (1.0, (0.15, 0.05, 0)), (2.0, (0.35, -0.15, 0))), face=dict(dread=((0.3, 0.2), (1.2, 0.6)), fear=((0.6, 0.0), (1.4, 0.4))))
+             head=((0, (0.0, 0.0, 0)), (1.0, (0.15, 0.05, 0)), (2.0, (-0.25, -0.12, 0))), gaze=((0, (0, 0)), (1.6, (-0.4, -0.2))), face=dict(dread=((0.3, 0.2), (1.2, 0.6)), fear=((0.6, 0.0), (1.4, 0.4))))
         hand = world_of(off, R)
         sheet.location = V(tuple(hand + A([0, 0, 0.02])))
         sheet.rotation_euler = (math.pi / 2 * tuck, 0, off.yaw)

@@ -146,6 +146,13 @@ def garment(kind):
         SEW[kind] = n
         idx = [0] * (len(F) + len(G))
         V, F = np.vstack([V, W]), F + [tuple(i + n for i in f) for f in G]
+    elif kind == "shirt":  # a working shirt tucked into the trousers: the coat's body and sleeves without tails or lapels
+        P = [egg((0, 0, 1.07), (0.190, 0.140, 0.180)), egg((0, -0.010, 0.90), (0.172, 0.138, 0.15)), capsule((-0.12, 0, 1.19), (0.12, 0, 1.19), 0.072, 0.072), capsule((0, 0, 1.18), (0, 0, 1.27), 0.090, 0.076)] + sleeves()
+        V, F = fuse(P)
+        idx = [0] * len(F)
+    elif kind == "poncho":  # a wool cape from the neck to the thigh, worn over the shirt
+        V, F = skirt(1.275, 0.90, 0.090, 0.36, gap=0.0, fold=0.014, thick=0.022)
+        idx = [0] * len(F)
     elif kind == "gown":
         P = [egg((0, 0, 1.08), (0.165, 0.130, 0.17)), egg((0, 0, 0.93), (0.130, 0.110, 0.13)), capsule((-0.10, 0, 1.18), (0.10, 0, 1.18), 0.066, 0.066), capsule((0, 0, 1.18), (0, 0, 1.26), 0.075, 0.06)] + sleeves(0.066, 0.052)
         V, F = fuse(P)
@@ -157,7 +164,7 @@ def garment(kind):
     elif kind == "shawl":
         V, F = skirt(1.265, 0.90, 0.085, 0.275, gap=0.25, fold=0.010, thick=0.018)
         idx = [0] * len(F)
-    V = lump(V, 0.009, 6) if kind != "shawl" else lump(V, 0.006, 6)
+    V = lump(V, 0.009, 6) if kind not in ("shawl", "poncho") else lump(V, 0.006, 6)
     _G[kind] = V, F, idx
     return _G[kind]
 
@@ -207,7 +214,8 @@ SKIN = {"fair": (0.66, 0.36, 0.25), "tan": (0.50, 0.26, 0.16), "light": (0.38, 0
 
 class Puppet:
     def __init__(self, seed=0, sex="m", skin="fair", hair="part", hairc=(0.05, 0.028, 0.015), coat=(0.03, 0.035, 0.07), vest=(0.45, 0.02, 0.03), legs=(0.09, 0.085, 0.09),
-                 hat=None, hatc=(0.02, 0.02, 0.024), shawl=None, beard=False, old=False, size=1.0):
+                 hat=None, hatc=(0.02, 0.02, 0.024), shawl=None, beard=False, old=False, size=1.0, shirt=False, poncho=None):
+        # shirt: a man in a tucked working shirt (coat colour), no frock coat, no cravat. poncho: a wool poncho of that colour over it.
         modern, woman, sex = sex in ("now", "lab"), sex == "now", "m" if sex in ("now", "lab") else sex  # "now": a woman, "lab": a man, both in trousers and an open coat, no cravat
         self.o, self.size, self.sex, self.hat, self.beard = [], size, sex, hat, beard
         c = SKIN[skin]
@@ -232,7 +240,8 @@ class Puppet:
             o["V"] = 0
         self.parts = []
         cm = clay("cloth", coat, 0.8, 0.12)  # shallow dents: deep ones read as wrinkles on a coat back
-        for kind, mats in ((("trousers", [clay("cloth2", legs, 0.8, 0.12)]), ("coat", [two_tone(cm, vest)])) if sex == "m" else (("gown", [cm]),)) + ((("shawl", [clay("wool", shawl, 0.9, 0.7)]),) if shawl else ()):
+        top = ("shirt", [cm]) if shirt else ("coat", [two_tone(cm, vest)])
+        for kind, mats in ((("trousers", [clay("cloth2", legs, 0.8, 0.12)]), top) if sex == "m" else (("gown", [cm]),)) + ((("shawl", [clay("wool", shawl, 0.9, 0.7)]),) if shawl else ()) + ((("poncho", [clay("poncho", poncho, 0.95, 0.6)]),) if poncho else ()):
             V, F, idx = garment(kind)
             o = mesh(kind, V, F, mats, idx)
             if kind in SPLIT:
@@ -246,7 +255,7 @@ class Puppet:
                 v = merge([egg((0, -0.045, 0.040), (0.062, 0.112, 0.050)), egg((0, 0.035, 0.050), (0.052, 0.060, 0.062))])
                 v[0][:, 2] = np.maximum(v[0][:, 2], 0.0)
                 self.shoes[s] = mesh("shoe", *v, clay("shoe", (0.022, 0.015, 0.012), 0.35, 0.15))
-        if sex == "m" and not modern:  # white shirt front and a cravat
+        if sex == "m" and not modern and not shirt:  # white shirt front and a cravat
             self.collar = mesh("collar", *merge([egg((0, -0.040, 1.268), (0.088, 0.070, 0.036)), egg((0.038, -0.118, 1.238), (0.040, 0.020, 0.024)), egg((-0.038, -0.118, 1.238), (0.040, 0.020, 0.024)), egg((0, -0.126, 1.238), (0.017, 0.018, 0.019))]), clay("linen", (0.72, 0.69, 0.62), 0.8, 0.3))
             self.parts.append((self.collar, A([v.co[:] for v in self.collar.data.vertices]), None))
             B = [egg((0, -0.158 - 0.004 * i, 1.10 - 0.062 * i), (0.011, 0.008, 0.011)) for i in range(4)]
@@ -254,7 +263,7 @@ class Puppet:
             self.parts.append((b, A([v.co[:] for v in b.data.vertices]), None))
 
     def _weights(self, kind, V):
-        if kind == "shawl":
+        if kind in ("shawl", "poncho"):
             return None
         R = REST
         seg = {"hip": (R["hip"], A([0, 0, 0.90]), 0.15), "chest": (A([0, 0, 1.00]), A([0, 0, 1.25]), 0.13)}
@@ -267,7 +276,7 @@ class Puppet:
             u = np.clip(((V - a) @ (c - a)) / ((c - a) @ (c - a)), 0, 1)
             D.append(np.linalg.norm(V - a - u[:, None] * (c - a), axis=1) - r)
         W = np.exp(-A(D) / 0.022)
-        if kind != "trousers":  # the skirts hang from the waist
+        if kind in SEW:  # the skirts hang from the waist
             W[:, SEW[kind]:] = 0
             W[0, SEW[kind]:] = 1
         return use, W / W.sum(0)
