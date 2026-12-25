@@ -14,7 +14,7 @@ from mathutils import Vector as V
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kit import *  # noqa: E402,F403
-from kit import A, FPS, RF, S, SIZE, ZB, Beam, Puppet, Trek, blink, book, box, camera, capsule, clay, clock, co, desk, egg, glow, hall, keys, lamp, merge, mesh, pipe, planted, room, rot, rz, setup, spring, stance, surf, tube, wob, world  # noqa: E402
+from kit import A, FPS, RF, S, SIZE, ZB, Beam, Puppet, Trek, blink, book, box, camera, capsule, clay, clock, co, desk, egg, glow, hall, keys, lamp, merge, fuse, mesh, pen_hand, pipe, planted, room, rot, rz, setup, spring, stance, surf, tube, wob, world  # noqa: E402
 
 IDLE = {"L": (0.25, -0.07, 0.75), "R": (-0.25, -0.07, 0.75)}
 WHITE, SHIRT, GREY = (0.62, 0.60, 0.54), (0.045, 0.14, 0.30), (0.075, 0.075, 0.085)
@@ -367,26 +367,30 @@ def shot_log():
     """He writes a line in the duty log. We look down with his eyes: the lines run left to right and from the top down."""
     room((0.30, 0.36, 0.26), (0.16, 0.10, 0.06))
     desk(0.86)
-    him = anatoli()
     B = A([0.0, -0.66, 0.915])
     book(B, math.pi)  # turned to face the writer
     pen = mesh("pen", *capsule((0, 0, -0.03), (0, 0, 0.15), 0.006, 0.012), clay("pen", (0.70, 0.08, 0.03), 0.35, 0.1))
     ink = clay("ink", (0.06, 0.08, 0.20), 0.7, 0.1)
     row, x0, n, step = B[1] - 0.016, -0.042, 6, 0.027  # the third row of the right-hand page; his right is -x
-    line = [mesh("word", *capsule((x0 - step * i, row, 0.957), (x0 - step * i - 0.016, row, 0.957), 0.0055, 0.0055, 8, 3), ink) for i in range(n)]
+    end = x0 - step * n
+    line = mesh("stroke", *capsule((0, 0, 0), (-1, 0, 0), 0.0055, 0.0055, 16, 6), ink)  # one stroke, growing behind the nib
+    rows = A([v.co[:] for v in line.data.vertices])
+    line.data.attributes["rest"].data.foreach_set("vector", (rows * (abs(end - x0), 1, 1)).astype(np.float32).ravel())
+    HV, HF, d, wr = pen_hand()
+    turn = A([[-1, 0, 0], [0, -1, 0], [0, 0, 1]])  # from the writer's right and up to the room's axes
+    skin = mesh("hand", HV, HF, clay("clayskin", (0.66, 0.36, 0.25), dent=0.42))
+    out = A([0.386, -0.918, 0.092])
+    cuff = mesh("cuff", *fuse([capsule(wr + out * 0.030, wr + out * 0.050, 0.050, 0.052), capsule(wr + out * 0.045, wr + out * 0.60, 0.052, 0.078)], 0.006, 4), clay("sleeve", WHITE, 0.8, 0.4))
     camera((-0.07, -0.40, 1.72), (-0.07, -0.575, 0.93), 40, 5.6, (-0.05, -0.66, 0.95))
-    at = A([0.05, 0.10, 0])
 
     def frame(t):
-        x = x0 - step * n * min(1, max(0, (t - 0.15) / 2.1))
+        x = x0 + (end - x0) * min(1, max(0, (t - 0.15) / 2.1))
         tip = A([x, row + 0.002 * math.sin(9 * t), 0.955])
-        d = A([-0.35, 0.45, 1.0])
-        d /= np.linalg.norm(d)
-        play(him, t, at, 0.0, 1.0, L=(0.17, -0.62, 1.0), grip={"R": ((tip + d * 0.085 - at) / him.size, d)}, poles={"R": (-0.9, 0.1, -0.2), "L": (0.9, 0.1, -0.3)}, lean=(0.10, 0))
-        hold(pen, tip + d * 0.03, d)
-        him.head.hide_render = True
-        for i, o in enumerate(line):
-            o.hide_render = x > x0 - step * i - 0.016
+        for o in (skin, cuff):
+            o.location, o.rotation_euler = tip, (0, 0, math.pi)
+        hold(pen, tip + turn @ d * 0.03, turn @ d)
+        line.data.vertices.foreach_set("co", (rows + np.outer(rows[:, 0] < -0.5, (x - x0 + 1, 0, 0)) + (x0, row, 0.957)).ravel())
+        line.data.update()
     return frame
 
 

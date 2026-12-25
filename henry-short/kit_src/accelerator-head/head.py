@@ -8,11 +8,12 @@ import numpy as np
 RX, RF, RU = 0.108, 0.112, 0.132
 SIZE = 1.12
 BIG = 1.36
+PRINT, RIDGES = 9.0, 17  # thumbprints per metre of clay, ridges per cell
 
 
 def clay(name, col, rough=0.6, dent=0.35, grain=None, far=False):
-    """Smooth modelling clay: shallow, broad thumb dents and a slightly uneven colour. `grain` = axis of dragged tool marks.
-    No fine marks: ripples and fingerprints crawl and shimmer as soon as the camera or a figure moves (Saawan on v1).
+    """Modelling clay worked by hand: broad thumb dents, clear thumbprints here and there, shallow drags, uneven colour. `grain` = axis of dragged tool marks.
+    Marks are of medium size on purpose: finer ones are redrawn by the denoiser on every frame and shimmer.
     Everything is tied to the vertex attribute "rest", so the marks ride with a figure instead of swimming over it."""
     m = bpy.data.materials.new(name)
     if not m.node_tree:
@@ -53,13 +54,35 @@ def clay(name, col, rough=0.6, dent=0.35, grain=None, far=False):
     # colour: kneaded clay is never quite one colour
     rp = N("ValToRGB")
     e = rp.color_ramp.elements
-    lo, hi = ((0.86, 1.08) if grain is None else (0.62, 1.18))
+    lo, hi = ((0.80, 1.12) if grain is None else (0.62, 1.18))
     e[0].position, e[1].position = 0.32, 0.70
     e[0].color, e[1].color = (*(c * lo for c in col), 1), (*(min(0.9, c * hi) for c in col), 1)
     L(noise(7, 3.0) if grain is None else noise(24, 2.0, mp.outputs[0]), rp.inputs[0])
     L(rp.outputs[0], b.inputs["Base Color"])
-    # relief, in metres
-    h = mathn("MULTIPLY", mathn("ABSOLUTE", mathn("SUBTRACT", noise(11, 0.0), 0.5)), 0.022 * dent / 0.35)
+    # relief, in metres: thumb dents, then a kneaded unevenness
+    k = dent / 0.35
+    h = mathn("MULTIPLY", mathn("ABSOLUTE", mathn("SUBTRACT", noise(11, 0.0), 0.5)), (0.018 if far else 0.040) * k)
+    h = mathn("MULTIPLY_ADD", noise(38, 1.0), (0.0012 if far else 0.0052) * k, h)
+    if not far and dent >= 0.15:  # thumbprints: each cell of a Voronoi pattern holds one, a shallow dish with its own ridges
+        vo = N("TexVoronoi")
+        vo.inputs["Scale"].default_value, vo.inputs["Randomness"].default_value = PRINT, 0.9
+        L(P, vo.inputs["Vector"])
+        off, sep, pick = N("VectorMath"), N("SeparateXYZ"), N("SeparateColor")
+        off.operation = "SUBTRACT"
+        L(P, off.inputs[0])
+        L(vo.outputs["Position"], off.inputs[1])
+        L(off.outputs[0], sep.inputs[0])
+        L(vo.outputs["Color"], pick.inputs[0])
+        r = mathn("ADD", vo.outputs["Distance"], mathn("MULTIPLY", mathn("ADD", sep.outputs[2], mathn("MULTIPLY", sep.outputs[1], 0.6)), 0.55 * PRINT))  # loops, not rings
+        r = mathn("MULTIPLY_ADD", mathn("SUBTRACT", noise(13, 0.0), 0.5), 0.8, r)
+        inside = N("MapRange")
+        inside.interpolation_type = "SMOOTHSTEP"
+        inside.inputs["From Min"].default_value, inside.inputs["From Max"].default_value = 0.44, 0.26
+        L(vo.outputs["Distance"], inside.inputs["Value"])
+        press = mathn("MULTIPLY", inside.outputs[0], mathn("GREATER_THAN", pick.outputs[0], 0.55))  # under half of the cells carry a print
+        ridge = mathn("MULTIPLY", mathn("SINE", mathn("MULTIPLY", r, math.tau * RIDGES)), press)
+        h = mathn("MULTIPLY_ADD", ridge, 0.00036, h)
+        h = mathn("MULTIPLY_ADD", press, -0.0022, h)
     if grain is not None:
         h = mathn("MULTIPLY_ADD", noise(48, 1.0, mp.outputs[0]), 0.012, h)
     bp = N("Bump")

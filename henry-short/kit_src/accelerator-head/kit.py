@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 bpy.ops.wm.read_factory_settings(use_empty=True)
 from head import RF, SIZE, clay, surf  # noqa: E402
 from motion import Trek, blink, keys, planted, rz, spring, stance, wob  # noqa: E402
-from puppet import A, REST, Puppet, capsule, egg, lump, merge, mesh, rot  # noqa: E402
+from puppet import A, REST, Puppet, capsule, egg, fuse, lump, merge, mesh, pen_hand, rot  # noqa: E402
 
 FPS = 30
 S = bpy.context.scene
@@ -212,7 +212,7 @@ def desk(z=0.80):
 
 
 def book(at, yaw=0.0):
-    page, cover = clay("page", (0.80, 0.76, 0.64), 0.8, 0.15), clay("cover", (0.30, 0.025, 0.020), 0.6, 0.2)
+    page, cover = clay("page", (0.80, 0.76, 0.64), 0.8, 0.14), clay("cover", (0.30, 0.025, 0.020), 0.6, 0.2)
     at = A(at, float)
     box(at, (0.56, 0.38, 0.03), cover, 0.012, (0, 0, yaw))
     for s in (-1, 1):
