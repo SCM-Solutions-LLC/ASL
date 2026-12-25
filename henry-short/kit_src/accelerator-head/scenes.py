@@ -785,13 +785,13 @@ def shot_cover():
     """The still for the covers: his head in the gap, the beam a hand's breadth away, not yet through it."""
     hall()
     him, tool = anatoli(), spanner()
-    Beam((5, 0.0, ZB), (0.40, 0.0, ZB), 0.011)
-    lamp("POINT", (0.55, -0.35, ZB + 0.1), 9, (1.0, 0.60, 0.20), 0.05)
+    Beam((5, 0.0, ZB), (0.36, 0.0, ZB), 0.02)
+    lamp("POINT", (0.55, -0.35, ZB + 0.1), 16, (1.0, 0.60, 0.20), 0.05)
     wide = args.size[0] > args.size[1]
     if wide:
-        camera((-0.95, -3.3, 1.52), (-0.42, 0, 1.36), 40, 2.6, (0.0, -0.1, 1.4))
+        camera((-0.65, -3.3, 1.52), (0.02, 0, 1.40), 42, 2.6, (0.0, -0.1, 1.4))
     else:
-        camera((-1.15, -3.5, 1.62), (0.0, 0, 1.30), 48, 2.4, (0.0, -0.1, 1.4))
+        camera((-0.85, -3.5, 1.60), (0.10, 0, 1.36), 82, 2.4, (0.0, -0.1, 1.4))
 
     def frame(t):
         leaning(him, 11, 0, 1, dict(awe=0.75, fear=0.2), tool, still=0.3)
