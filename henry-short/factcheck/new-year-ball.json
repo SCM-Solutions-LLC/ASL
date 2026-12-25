@@ -229,19 +229,19 @@
     },
     {
       "n": 29,
-      "claim": "A lit crystal ball comes down a pole over Times Square at night while confetti falls and a crowd cheers.",
-      "where": "picture: 01 and 20",
+      "claim": "A lit crystal ball comes down a pole over Times Square at night while confetti falls and a crowd cheers. At 2.07-4.67 s this plays under the line that the first ball drops weren't for parties.",
+      "where": "picture: 01, 20 (opening part, 2.07-4.67 s) and 20 (end)",
       "verdict": "confirmed",
       "source_checked": "https://www.timessquarenyc.org/nye/nye-history-times-square-ball; https://www.timessquarenyc.org/nye/nye-faq; Interviews with the Times Square confetti organiser: https://www.nbcnewyork.com/news/local/new-years-eve-confetti-times-square-treb-heining/6437494/ and https://www.timeout.com/newyork/things-to-do/joy-experts-treb-heining",
-      "note": "The look matches the present ball with its round crystals and lights. The descent lasts 60 seconds, and the confetti is released about 20 seconds before midnight, so both can be in the air together."
+      "note": "The look matches the present ball with its round crystals and lights. The descent lasts 60 seconds, and the confetti is released about 20 seconds before midnight, so both can be in the air together. At 2.07 s it is the modern party the line is contrasted with: it carries on from the opening shot and shows today's ball and screens, so it does not pass for an early ball drop."
     },
     {
       "n": 30,
-      "claim": "Sailing ships of the period at sea, then an empty stormy sea.",
-      "where": "picture: 03 and 02",
+      "claim": "A period sailing ship at sea, then a ship on rocks in a storm with a mast falling, under the words about a problem that could sink a ship.",
+      "where": "picture: 03 and 02 (clip 09 from 2.0 s in, 6.50-8.83 s)",
       "verdict": "confirmed",
-      "source_checked": "Wauchope, Edinburgh New Philosophical Journal 8, 1830, pp. 160-162 and 289-291, https://archive.org/details/sim_the-edinburgh-new-philosophical-journal_january-april-1830_8; Hall, Fragments of Voyages and Travels (1840), pp. 87-88, https://archive.org/details/india.history.resource.36928",
-      "note": "Generic scenes for sailors and danger at sea; no particular event is shown."
+      "source_checked": "Wauchope, Edinburgh New Philosophical Journal 8, 1830, pp. 160-162 and 289-291, https://archive.org/details/sim_the-edinburgh-new-philosophical-journal_january-april-1830_8; Hall, Fragments of Voyages and Travels (1840), pp. 87-88, https://archive.org/details/india.history.resource.36928; Hall, Edinburgh Philosophical Journal 2(4), 1820, pp. 280-282, https://archive.org/details/edinburghphiloso21820brew",
+      "note": "The pairing says that not knowing the time at sea could wreck a ship. Wauchope ties poor use of chronometers to loss of life and property, and Hall says a chronometer would have saved the Arniston. The ship is unnamed here and is later seen as the Arniston, so it is a look ahead. Neither words nor picture say that this wreck led to the time ball, for which there is no source."
     },
     {
       "n": 31,
@@ -269,11 +269,11 @@
     },
     {
       "n": 34,
-      "claim": "A storm scatters several ships and leaves them out of sight of each other.",
+      "claim": "Several ships in a storm drift apart and fade into the murk.",
       "where": "picture: 07",
       "verdict": "confirmed",
       "source_checked": "Asiatic Journal vol. 2, July 1816, pp. 32-34, https://archive.org/details/in.ernet.dli.2015.530479; Hall, Edinburgh Philosophical Journal 2(4), 1820, pp. 280-282, https://archive.org/details/edinburghphiloso21820brew",
-      "note": "The ship lost her convoy to bad weather around 26 May. Four ships are in view and the convoy had more; no number is claimed."
+      "note": "The ship lost her convoy to bad weather around 26 May, before land was seen. Four ships are in view and the convoy had more; no number is claimed. The brighter grade reads as a grey day; the hour is not recorded and none is claimed."
     },
     {
       "n": 35,
@@ -281,15 +281,15 @@
       "where": "picture: 08",
       "verdict": "confirmed",
       "source_checked": "Asiatic Journal vol. 2, July 1816, pp. 32-34, https://archive.org/details/in.ernet.dli.2015.530479",
-      "note": "The narrative says most of the sails had been blown away by then."
+      "note": "The narrative says most of the sails had been blown away by then. She turned north-west at 2:30 am and held that course until 10 am, so the brighter grade, which reads as a grey day, suits the later part of that run. Only waves are on the horizon."
     },
     {
       "n": 36,
-      "claim": "The ship among breakers near land; masts fall; Scott, women, children and soldiers on the tilting deck.",
+      "claim": "The ship among breakers near land with her masts standing; then Scott, women, children and soldiers on the tilting deck as a mast and rigging come down behind.",
       "where": "picture: 09 and 10w",
       "verdict": "confirmed",
-      "source_checked": "Asiatic Journal vol. 2, July 1816, pp. 32-34, https://archive.org/details/in.ernet.dli.2015.530479",
-      "note": "Breakers, the reef, the fallen masts and the people aboard are recorded. The rain, the angle of the deck and the close view are staging."
+      "source_checked": "Asiatic Journal vol. 2, July 1816, pp. 32-34, https://archive.org/details/in.ernet.dli.2015.530479; Hall, Fragments of Voyages and Travels (1840), pp. 87-88, https://archive.org/details/india.history.resource.36928; Hall, Edinburgh Philosophical Journal 2(4), 1820, pp. 280-282, https://archive.org/details/edinburghphiloso21820brew",
+      "note": "Breakers, reef, lost masts and the people aboard are recorded. She struck soon after 4 pm, so grey daylight fits the brighter shot 09. The accounts differ on the masts: Scott puts their loss at about 8 pm, after dark, while Hall's 1840 book says they went as she struck and his 1820 article has them cut away before that. The daylight fall follows Hall. The rain, the angle of the deck and the close view are staging."
     },
     {
       "n": 37,
@@ -362,6 +362,14 @@
       "verdict": "confirmed",
       "source_checked": "script/new-year-ball.txt",
       "note": "A request to viewers, with no factual claim to source."
+    },
+    {
+      "n": 46,
+      "claim": "CHARLES SCOTT (name plate on the carpenter on deck and on one of the six survivors on the beach)",
+      "where": "on-screen: name plate, shots 04s and 10",
+      "verdict": "confirmed",
+      "source_checked": "Asiatic Journal vol. 2, July 1816, pp. 32-34, https://archive.org/details/in.ernet.dli.2015.530479",
+      "note": "His name, trade and survival are recorded. On the beach the plate now lies across the legs of the man in the pale shirt, the same figure as on deck, and touches no one else. Which man he is, and his looks, are invented, as the script file states."
     }
   ]
 }
