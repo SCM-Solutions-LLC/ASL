@@ -6,10 +6,14 @@ Closing question (same on every platform): **If that happened to you, could you 
 
 ## Needs Saawan
 
-1. **One source for the whole event.** The accident, the wounds, the dose and the return to work all rest on one newspaper article (Argumenty i Fakty, No. 20, 2020) that quotes Bugorski directly and his medical note. No journal paper could be opened. The guardrails (A2) do not list a newspaper as a source type, so please say if that is good enough. Wired (1997) also covered the case but could not be opened here.
-2. **He may still be alive** (he was 77 and working in 2020). As you chose: real name, invented clay figure, no likeness, only things the press reported.
-3. **Listen to the name** at 0:10. The speech check heard "Anatoly Bogorsky", which is close, but only an ear can judge it.
-4. Accounts disagree on the day (13 July or 3 June 1978) and the energy (70 or 76 GeV), so the video says only "in 1978" and "almost the speed of light".
+- **Final yes on the video.** Not approved yet.
+
+## Settled by Saawan
+
+- **One source for the whole event** (25 Dec): a newspaper is fine as a source. The accident, the wounds, the dose and the return to work rest on one article (Argumenty i Fakty, No. 20, 2020) that quotes Bugorski directly and his medical note. No journal paper could be opened, nor Wired (1997).
+- **The name at 0:10** (25 Dec): sounds fine.
+- **He may still be alive** (he was 77 and working in 2020), so by Saawan's choice (24 Dec): real name, invented clay figure, no likeness, only things the press reported.
+- Accounts disagree on the day (13 July or 3 June 1978) and the energy (70 or 76 GeV), so the video says only "in 1978" and "almost the speed of light".
 
 ## Files
 
