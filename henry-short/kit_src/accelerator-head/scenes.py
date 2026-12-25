@@ -379,7 +379,7 @@ def shot_log():
 
     def frame(t):
         x = x0 - step * n * min(1, max(0, (t - 0.15) / 2.1))
-        tip = A([x, row + 0.004 * math.sin(9 * t), 0.955])
+        tip = A([x, row + 0.002 * math.sin(9 * t), 0.955])
         d = A([-0.35, 0.45, 1.0])
         d /= np.linalg.norm(d)
         play(him, t, at, 0.0, 1.0, L=(0.17, -0.62, 1.0), grip={"R": ((tip + d * 0.085 - at) / him.size, d)}, poles={"R": (-0.9, 0.1, -0.2), "L": (0.9, 0.1, -0.3)}, lean=(0.10, 0))
