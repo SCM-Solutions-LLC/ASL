@@ -430,7 +430,7 @@ def shot_07():
 
     def frame(t):
         tremble = 0.005 * float(keys(t, (1.05, 0), (1.3, 1), (1.75, 1), (1.95, 0))) * A([math.sin(53 * t), math.sin(41 * t + 1), math.sin(47 * t + 2)])  # under 1 s, small
-        own = keys(t, (0.2, (-0.12, -0.30, 0.90)), (0.9, (0.08, -0.15, 1.08)), (1.8, (0.09, -0.15, 1.07)), (2.5, (-0.36, -0.30, 1.02)))  # tries, then holds it out to Friend 1
+        own = keys(t, (0.2, (-0.12, -0.30, 0.90)), (0.9, (0.10, -0.25, 1.06)), (1.8, (0.11, -0.25, 1.05)), (2.5, (-0.36, -0.30, 1.02)))  # tries, then holds it out to Friend 1
         winces = sum(math.exp(-((t - c) / 0.07) ** 2) for c in (5.75, 6.10, 6.45, 6.80))
         face = dict(focus=((0, 0.6), (1.6, 0.2)), strain=((0.9, 0.0), (1.6, 0.8), (2.3, 0.2)), plead=((1.8, 0.0), (2.4, 0.5), (3.3, 0.2)), dread=((3.2, 0.0), (3.5, 0.4), (5.4, 0.3), (7.0, 0.1)))
         face["strain"] = float(keys(t, *face["strain"])) + 0.7 * winces
