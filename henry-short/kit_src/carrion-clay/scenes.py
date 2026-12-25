@@ -84,8 +84,8 @@ def glow(col, k):
 def carrion(night=False):
     """Carrión: young, light-brown skin, black side-parted hair, dark coat, grey waistcoat, white neck cloth; night: a nightshirt, in bed."""
     if night:
-        return Puppet(5, "m", "tan", "part", BLACK, (0.66, 0.64, 0.58), (0.66, 0.64, 0.58), (0.66, 0.64, 0.58), size=1.0)
-    return Puppet(5, "m", "tan", "part", BLACK, COAT, (0.20, 0.20, 0.21), LEGS, size=1.0)
+        return Puppet(5, "m", "light", "part", BLACK, (0.66, 0.64, 0.58), (0.66, 0.64, 0.58), (0.66, 0.64, 0.58), size=1.0)
+    return Puppet(5, "m", "light", "part", BLACK, COAT, (0.20, 0.20, 0.21), LEGS, size=1.0)
 
 
 def moustache(p, col):
@@ -118,8 +118,8 @@ def friend(i):
 
 def lancet():
     """A small lancet: a bone handle and a short steel blade along +z, the handle's end at the origin."""
-    return [mesh("lancet", *merge([capsule((0, 0, 0), (0, 0, 0.075), 0.007, 0.007, 10, 3)]), clay("bone", (0.78, 0.72, 0.58), 0.6, 0.1)),
-            mesh("blade", *merge([capsule((0, 0, 0.075), (0, 0, 0.11), 0.0045, 0.001, 10, 3)]), clay("steel", (0.62, 0.66, 0.70), 0.3, 0.05))]
+    return [mesh("lancet", *merge([capsule((0, 0, 0), (0, 0, 0.12), 0.011, 0.011, 10, 3)]), clay("bone", (0.92, 0.88, 0.76), 0.5, 0.1)),  # 1.6x the old size, pale, so it reads on a phone
+            mesh("blade", *merge([capsule((0, 0, 0.12), (0, 0, 0.176), 0.0072, 0.0016, 10, 3)]), clay("steel", (0.86, 0.89, 0.93), 0.18, 0.02))]
 
 
 def hold_all(parts, c, d):
@@ -434,7 +434,7 @@ def shot_07():
         play(f2, t, P2, Y2, 3.0, head=((2.2, (0.0, 0.2, 0)), (2.5, (-0.9, 0.05, 0)), (3.1, (-0.9, 0.05, 0)), (3.4, (0.0, 0.25, 0))), gaze=((2.2, (0, 0.5)), (2.4, (-0.8, 0)), (3.1, (-0.8, 0)), (3.3, (0, 0.5))), face=dict(dread=0.5), L=(0.12, -0.20, 0.95), R=(-0.10, -0.22, 0.97))
         play(f3, t, P3, Y3, 4.0, head=((2.3, (0.0, 0.2, 0)), (2.6, (0.9, 0.05, 0)), (3.1, (0.9, 0.05, 0)), (3.4, (0.0, 0.25, 0))), gaze=((2.3, (0, 0.5)), (2.5, (0.8, 0)), (3.1, (0.8, 0)), (3.3, (0, 0.5))), face=dict(fear=0.4), L=(0.16, -0.12, 0.90))
         hold_all(tool, fist - d_own * 0.03, d_own) if held else hold_all(tool, W - dW * 0.11, dW)
-        S.view_settings.exposure = 0.0 if t < 5.6 else -0.5  # the close-up sits nearer the fill: half a stop down keeps his skin light brown
+        S.view_settings.exposure = 0.0  # his "light" skin is the close-up's old half-stop-down tone, so no per-shot exposure trick
         if t < 5.6:
             cam.location = p0 + V((0, 0.06 * t, 0))
             cam.rotation_euler = (V((-0.12, 0.40, 0.76)) - V(tuple(cam.location))).to_track_quat("-Z", "Y").to_euler()
@@ -701,6 +701,7 @@ def shot_10():
 def shot_11():
     """Friend 1 stops writing and looks up at Carrión: realisation. Push in on the friend's face, Carrión soft in the foreground."""
     ward("night")
+    lamp("AREA", (1.2, -4.6, 2.6), 45, (1.0, 0.72, 0.45), 3.0, (1.2, -5.4, 1.4))  # a dim warm wash on the far wall: no black void behind him
     Y = -math.pi / 2
     W = bed(CARRION_BED, Y, made=False)
     drape(W)
