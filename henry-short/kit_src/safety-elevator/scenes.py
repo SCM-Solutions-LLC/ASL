@@ -15,7 +15,7 @@ from mathutils import Vector as V
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kit import *  # noqa: E402,F403
-from kit import A, FPS, S, Car, Trek, Puppet, Rope, blink, box, camera, capsule, clay, co, crate, crowd, egg, glow, hall, keys, lamp, merge, mesh, planted, platform, rails, react, rot, rz, setup, spring, stance, tube, wob, wood, world  # noqa: E402
+from kit import A, FPS, S, Car, Trek, Walk, Puppet, Rope, blink, box, camera, capsule, clay, co, crate, crowd, egg, glow, hall, keys, lamp, merge, mesh, planted, platform, rails, react, rot, rz, setup, spring, stance, tube, wob, wood, world  # noqa: E402
 
 IDLE = {"L": (0.25, -0.07, 0.75), "R": (-0.25, -0.07, 0.75)}
 
@@ -310,7 +310,7 @@ def shot_problem():
     crate((2.05, 0.25, 0), (0.7, 0.6, 0.55), wood("cratewood", (0.36, 0.20, 0.085)), 0.2)
     cam = camera((0.35, -7.2, 1.8), (-0.05, 0.4, 1.12), 50, 1.6, (0, -0.2, 1.4))
     p0, W = cam.location.copy(), 2.5
-    go = Trek((-2.35, -0.55, 0), math.pi / 2, 1.72, W, him.size, -0.75)
+    go = Walk((-2.35, -0.55, 0), math.pi / 2, 1.72, W, him.size, -0.75)
 
     def frame(t):
         at, yaw, feet, toe, arms = go.at(t)

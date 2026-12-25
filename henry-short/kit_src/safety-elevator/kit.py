@@ -14,7 +14,7 @@ from mathutils import Vector as V
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 bpy.ops.wm.read_factory_settings(use_empty=True)
 from head import clay  # noqa: E402
-from motion import Trek, blink, keys, planted, rz, spring, stance, wob  # noqa: E402
+from motion import Trek, Walk, blink, keys, planted, rz, spring, stance, wob  # noqa: E402
 from puppet import A, Puppet, capsule, egg, lump, merge, mesh, rot  # noqa: E402
 
 FPS = 30
