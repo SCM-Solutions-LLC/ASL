@@ -11,7 +11,8 @@ BIG = 1.36
 
 
 def clay(name, col, rough=0.6, dent=0.35, grain=None, far=False):
-    """Modelling clay pressed by hand: thumb dents, patches of fingerprint, uneven colour. `grain` = axis of dragged tool marks.
+    """Smooth modelling clay: shallow, broad thumb dents and a slightly uneven colour. `grain` = axis of dragged tool marks.
+    No fine marks: ripples and fingerprints crawl and shimmer as soon as the camera or a figure moves (Saawan on v1).
     Everything is tied to the vertex attribute "rest", so the marks ride with a figure instead of swimming over it."""
     m = bpy.data.materials.new(name)
     if not m.node_tree:
@@ -52,24 +53,15 @@ def clay(name, col, rough=0.6, dent=0.35, grain=None, far=False):
     # colour: kneaded clay is never quite one colour
     rp = N("ValToRGB")
     e = rp.color_ramp.elements
-    lo, hi = ((0.74, 1.14) if grain is None else (0.62, 1.18))
+    lo, hi = ((0.86, 1.08) if grain is None else (0.62, 1.18))
     e[0].position, e[1].position = 0.32, 0.70
     e[0].color, e[1].color = (*(c * lo for c in col), 1), (*(min(0.9, c * hi) for c in col), 1)
     L(noise(7, 3.0) if grain is None else noise(24, 2.0, mp.outputs[0]), rp.inputs[0])
     L(rp.outputs[0], b.inputs["Base Color"])
-    # relief, in metres: broad thumb dents, tool drags, fingerprints in patches
-    h = mathn("MULTIPLY", mathn("ABSOLUTE", mathn("SUBTRACT", noise(11, 0.0), 0.5)), 0.045 * dent / 0.35)
-    h = mathn("MULTIPLY_ADD", noise(34, 1.0), 0.0075 * dent / 0.35, h)
+    # relief, in metres
+    h = mathn("MULTIPLY", mathn("ABSOLUTE", mathn("SUBTRACT", noise(11, 0.0), 0.5)), 0.022 * dent / 0.35)
     if grain is not None:
         h = mathn("MULTIPLY_ADD", noise(48, 1.0, mp.outputs[0]), 0.012, h)
-    if not far:  # fingerprints would not show in the distance
-        wv = N("TexWave")
-        wv.wave_type, wv.rings_direction = "RINGS", "SPHERICAL"
-        wv.inputs["Scale"].default_value, wv.inputs["Distortion"].default_value = 30, 16
-        wv.inputs["Detail"].default_value, wv.inputs["Detail Scale"].default_value = 1, 0.35
-        L(P, wv.inputs["Vector"])
-        patch = mathn("MULTIPLY", mathn("MAXIMUM", mathn("SUBTRACT", noise(9, 0.0), 0.50), 0.0), 6.0)
-        h = mathn("MULTIPLY_ADD", mathn("MULTIPLY", wv.outputs["Fac"], mathn("MINIMUM", patch, 1.0)), 0.0009, h)
     bp = N("Bump")
     bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = 0.85, 1.0
     L(h, bp.inputs["Height"])
@@ -156,6 +148,9 @@ class Head:
             thick = np.where(up > (0.62 if hat == "bonnet" else 0.20), -0.045, thick)
         q = h * (RX, RF, RU) + h * (thick + groove)[:, None]
         q[:, 0] *= 1 + 0.10 * np.clip(-q[:, 2] / RU, -0.6, 1)
+        if style == "part":  # a round crown instead of a peak
+            q[:, 0] *= 1 + 0.20 * np.clip(up, 0, 1) * np.clip(1.6 - 1.2 * up, 0, 1)
+            q[:, 2] -= 0.35 * np.clip(q[:, 2] - 0.105, 0, None)
         fix.append(put(q, hf, 1))
         if style == "bun" and not hat:
             fix.append(put(s * (0.050, 0.044, 0.046) + (0, -0.078, 0.135), sf, 1))
@@ -208,11 +203,11 @@ class Head:
         grin = np.clip(smile, 0, 1) * min(1, opened * 2)  # a laugh opens downwards from a nearly straight upper lip
         bow = np.sqrt(np.clip(1 - a * a, 0.0, 1))
         u = -0.060 + 0.020 * smile * (1 - 0.65 * grin) * (a * a - 0.35) + (v - 0.8 * grin) * H * bow - 0.012 * opened * (1 - grin)
-        out.append(np.stack([x, surf(x, u, 0.0016), u], 1))
+        out.append(np.stack([x, surf(x, u, 0.0052), u], 1))
         show = float(np.clip((grin - 0.3) * 5, 0, 1) * np.clip((opened - 0.25) * 6, 0, 1))
         top = -0.060 + 0.020 * smile * (1 - 0.65 * grin) * (a * a - 0.35) + (1 - 0.8 * grin) * H * bow - 0.012 * opened * (1 - grin)
         u = top - 0.0015 - (0.5 - 0.5 * v) * 0.30 * show * (1.8 * H * bow)
-        out.append(np.stack([x * 0.90, surf(x * 0.90, u, 0.0030), u], 1) if show else np.zeros((len(a), 3)))
+        out.append(np.stack([x * 0.90, surf(x * 0.90, u, 0.0066), u], 1) if show else np.zeros((len(a), 3)))
         return np.vstack(out) * SIZE
 
 

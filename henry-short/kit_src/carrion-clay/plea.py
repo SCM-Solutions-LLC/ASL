@@ -14,11 +14,16 @@ from mathutils import Vector as V
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from head import SIZE  # noqa: E402
-from kit import A, FPS, S, Puppet, box, camera, clay, egg, keys, lamp, merge, mesh, planted, setup, spring, stance, wob, wood, world  # noqa: E402
+from kit import A, FPS, S, Puppet, box, camera, clay, egg, keys, lamp, merge, mesh, planted, setup, spring, stance, wob, world  # noqa: E402
 from motion import blink  # noqa: E402
 
 IDLE = {"L": (0.25, -0.07, 0.75), "R": (-0.25, -0.07, 0.75)}
 SIT = 0.30  # how far a seated doctor's body sits below standing; his legs are behind the desk's front panel
+
+
+def wood(name, col):
+    """Calm wood: tool marks along x, shallow dents (the kit's wood is busier and shimmers when the camera swings)."""
+    return clay(name, col, 0.72, 0.12, grain=0)
 
 
 def k_(v):
@@ -58,23 +63,23 @@ def office():
     """A consulting room in the Lima medical school: plaster walls with a dark dado, framed diplomas, a bookshelf,
     a curtained window throwing warm light, a desk with papers and an inkwell."""
     world((0.25, 0.18, 0.12), 0.25)
-    plaster, dado = clay("plaster", (0.62, 0.50, 0.34), 0.9, 0.5), clay("dado", (0.10, 0.13, 0.09), 0.8, 0.4)
+    plaster, dado = clay("plaster", (0.62, 0.50, 0.34), 0.9, 0.12), clay("dado", (0.10, 0.13, 0.09), 0.8, 0.12)
     box((0, 1, -0.05), (8, 8, 0.1), wood("floor", (0.22, 0.10, 0.045)))
     box((0, 2.45, 1.6), (6, 0.1, 3.2), plaster)  # back wall
-    box((0, 0.8, 3.2), (6, 4, 0.1), clay("ceiling", (0.55, 0.45, 0.32), 0.9, 0.4))
+    box((0, 0.8, 3.2), (6, 4, 0.1), clay("ceiling", (0.55, 0.45, 0.32), 0.9, 0.10))
     box((0, 2.38, 0.45), (6, 0.06, 0.9), dado)
     for s in (-1, 1):  # side walls
         box((s * 2.5, 0.8, 1.6), (0.1, 4, 3.2), plaster)
         box((s * 2.44, 0.8, 0.45), (0.06, 4, 0.9), dado)
     # window in the back wall, left of the desk: warm sky behind the panes, curtains either side
     wx, wz = -1.45, 1.75
-    box((wx, 2.395, wz), (1.0, 0.02, 1.4), glow((1.0, 0.78, 0.5), 3.0), 0.002)
+    box((wx, 2.395, wz), (1.0, 0.02, 1.4), glow((1.0, 0.78, 0.5), 1.1), 0.002)
     sash = wood("sash", (0.30, 0.20, 0.12))
     for dx in (-0.52, 0, 0.52):
         box((wx + dx, 2.37, wz), (0.06, 0.05, 1.48), sash)
     for dz in (-0.72, 0, 0.72):
         box((wx, 2.37, wz + dz), (1.10, 0.05, 0.06), sash)
-    red = clay("curtain", (0.36, 0.06, 0.05), 0.95, 0.7)
+    red = clay("curtain", (0.36, 0.06, 0.05), 0.95, 0.15)
     for s in (-1, 1):
         box((wx + s * 0.68, 2.30, wz - 0.1), (0.32, 0.10, 2.3), red, 0.05)
     box((wx, 2.30, wz + 0.88), (1.6, 0.12, 0.26), red, 0.04)
@@ -138,7 +143,7 @@ def shot():
             out[s] = feet0[s] * (1 - u) + feet1[s] * u + A([0, 0, 0.06 * math.sin(math.pi * u)])
         return out
 
-    p0, l0 = V((1.6, -1.6, 1.40)), V((-0.22, 1.45, 1.15))  # from his right: neither doctor is behind him
+    p0, l0 = V((1.6, -1.6, 1.40)), V((-0.22, 1.45, 0.85))  # from his right: neither doctor is behind him
     cam = camera(tuple(p0), tuple(l0), 31, 2.8, (0.0, 1.5, 1.2))
     d_end = V((math.sin(Y1), -math.cos(Y1), 0))  # the way he faces at the end
 
@@ -158,8 +163,8 @@ def shot():
         hb = keys(t, (0, (-0.05, -0.05, 0)), (6.2, (-0.05, -0.08, 0))) + A([shake, 0, 0])
         play(d1, t, D1, 0.05, 2.0, L=rest_L, R=((6.0, rest_R), (6.6, (-0.20, -0.28, desk_k + 0.06))), crouch=SIT, head=tuple(hb),
              face=dict(frown=((5.5, 0.15), (6.4, 0.85)), focus=((0, 0.3), (6.0, 0.3))), lean=((0, (0, 0)), (6.3, (0.05, 0))))
-        # d2 (moustache, our left): hands on the desk, then a raised palm on the side towards his colleague (clear of Carrión), held, lowered as Carrión turns
-        play(d2, t, D2, -0.05, 3.0, L=((6.15, rest_L), (6.7, (0.34, -0.30, desk_k + 0.36)), (8.0, (0.34, -0.30, desk_k + 0.34)), (8.8, rest_L)), R=rest_R, crouch=SIT,
+        # d2 (moustache, our left): hands on the desk, then an open palm pushed out in front of his chest towards Carrión, clear of his face, held, lowered as Carrión turns
+        play(d2, t, D2, -0.05, 3.0, L=((6.15, rest_L), (6.7, (0.08, -0.50, desk_k + 0.14)), (8.0, (0.08, -0.50, desk_k + 0.12)), (8.8, rest_L)), R=rest_R, crouch=SIT,
              head=((0, (0.05, -0.06, 0)), (6.2, (0.05, -0.06, 0)), (6.6, (0.02, 0.02, -0.06)), (8.6, (0.0, -0.10, 0))),
              face=dict(frown=((5.8, 0.1), (6.5, 0.7)), focus=((0, 0.25),)), lean=((6.1, (0, 0)), (6.7, (-0.06, 0)), (8.6, (0, 0))), f=1.8)
         # camera: over his shoulder onto the desk, then round in front of him to his three-quarter face
