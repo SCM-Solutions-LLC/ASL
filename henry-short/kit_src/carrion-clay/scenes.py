@@ -1245,6 +1245,87 @@ def shot_15a():
     return frame
 
 
+def lobby():
+    """A bright present-day hospital lobby: pale tiled floor, white walls, tall glowing windows, plants, a Peruvian flag."""
+    world((0.85, 0.88, 0.92), 0.6)
+    box((0, 1, -0.05), (10, 10, 0.1), clay("tile", (0.80, 0.80, 0.78), 0.35, 0.05))
+    white = clay("wall", (0.88, 0.88, 0.86), 0.8, 0.05)
+    box((0, 3.0, 2.0), (10, 0.1, 4.0), white)
+    for s in (-1, 1):
+        box((s * 3.2, 1, 2.0), (0.1, 8, 4.0), white)
+    for x in (-2.0, 0.0, 2.0):  # tall windows in the back wall
+        box((x, 2.94, 2.0), (1.3, 0.02, 2.8), glow((0.92, 0.96, 1.0), 1.6), 0.002)
+    box((0, 2.90, 3.55), (6.4, 0.08, 0.10), clay("trim", (0.60, 0.64, 0.68), 0.5, 0.05))
+    pot, leaf = clay("pot", (0.30, 0.32, 0.34), 0.5, 0.05), clay("leaf", (0.12, 0.36, 0.14), 0.7, 0.2)
+    for x in (-2.6, 2.6):
+        box((x, 2.4, 0.30), (0.45, 0.45, 0.60), pot, 0.05)
+        for k in range(5):
+            mesh("leaves", *egg((x + 0.12 * math.cos(k * 1.3), 2.4 + 0.12 * math.sin(k * 1.3), 0.95 + 0.12 * k), (0.22, 0.22, 0.30)), leaf)
+    # the flag of Peru on a pole: red, white, red in vertical bands
+    tube([(-0.98, 2.2, 0.0), (-0.98, 2.2, 2.35)], 0.025, clay("pole", (0.72, 0.62, 0.30), 0.3, 0.05))
+    red, wht = clay("flagred", (0.78, 0.06, 0.08), 0.8, 0.1), clay("flagwhite", (0.92, 0.92, 0.90), 0.8, 0.1)
+    for i, m in enumerate((red, wht, red)):
+        box((-0.84 + 0.25 * i, 2.2, 1.98), (0.25, 0.02, 0.70), m, 0.005)
+    lamp("AREA", (0, 1.5, 3.8), 450, (1.0, 0.98, 0.95), 4.0, (0, 1.0, 0))
+    lamp("AREA", (0.6, -2.5, 1.8), 90, (1.0, 0.95, 0.90), 3.0, (0.0, 1.0, 1.2))
+
+
+def shot_16():
+    """Today. In a bright hospital lobby doctors and nurses, men and women, gather at a small table; one lights a candle beside his framed picture; the others bow their heads and smile softly."""
+    lobby()
+    oak = wood("table", (0.35, 0.22, 0.12))
+    box((0, 0.42, 0.74), (0.80, 0.50, 0.04), oak, 0.01)
+    for x in (-0.34, 0.34):
+        box((x, 0.42, 0.37), (0.05, 0.42, 0.72), oak, 0.01)
+    box((0.0, 0.58, 0.95), (0.30, 0.03, 0.38), wood("pframe", (0.10, 0.06, 0.03)), 0.01, (-0.15, 0, 0))  # his framed picture
+    box((0.0, 0.565, 0.95), (0.23, 0.01, 0.30), clay("sepia", (0.62, 0.50, 0.34), 0.8, 0.1), 0.003, (-0.15, 0, 0))
+    mesh("sitter", *egg((0.0, 0.555, 0.99), (0.055, 0.01, 0.07)), clay("sepiadark", (0.30, 0.22, 0.14), 0.8, 0.1))
+    mesh("candle", *capsule((0.14, 0.38, 0.76), (0.14, 0.38, 0.90), 0.028, 0.028, 12, 3), clay("wax", (0.92, 0.90, 0.84), 0.5, 0.05))
+    flame = mesh("flame", *egg((0, 0, 0), (0.012, 0.012, 0.030)), glow((1.0, 0.70, 0.30), 8.0))
+    light = lamp("POINT", (0.14, 0.38, 0.96), 0.0, (1.0, 0.70, 0.40), 0.02)
+    match = group([mesh("match", *capsule((0, 0, 0), (0, 0, 0.09), 0.004, 0.004, 6, 2), wood("matchwood", (0.70, 0.55, 0.30))),
+                   mesh("matchflame", *egg((0, 0, 0.10), (0.008, 0.008, 0.02)), glow((1.0, 0.65, 0.25), 6.0))], "match")
+    white, teal, navy = (0.90, 0.90, 0.90), (0.20, 0.52, 0.55), (0.14, 0.20, 0.36)
+    crew = [(Puppet(70, "lab", "tan", "part", BLACK, white, (0.40, 0.55, 0.70), (0.20, 0.22, 0.26)), (0.30, 0.86)),  # he lights it
+            (Puppet(71, "now", "brown", "bun", BLACK, white, (0.70, 0.30, 0.40), navy), (-0.30, 0.92)),
+            (Puppet(72, "now", "fair", "bun", (0.35, 0.22, 0.10), teal, teal, teal), (-0.82, 1.10)),
+            (Puppet(73, "lab", "brown", "crop", BLACK, teal, teal, teal), (0.85, 1.08)),
+            (Puppet(74, "now", "tan", "bun", BLACK, white, (0.30, 0.45, 0.35), (0.25, 0.25, 0.28)), (0.0, 1.32)),
+            (Puppet(75, "lab", "fair", "ring", GREYH, white, (0.50, 0.50, 0.55), (0.25, 0.25, 0.28), beard=True), (-0.55, 1.45)),
+            (Puppet(76, "now", "dark", "curls", BLACK, teal, teal, teal), (0.55, 1.45))]
+    WICK = A([0.14, 0.38, 0.92])
+    LIT = 2.0
+    cam = camera((0.10, -1.60, 1.48), (-0.05, 0.9, 1.22), 30, 2.8, (0.1, 0.6, 1.1))
+    p0 = cam.location.copy()
+
+    def frame(t):
+        lit = float(keys(t, (LIT, 0), (LIT + 0.35, 1)))
+        bow = float(keys(t, (LIT + 0.5, 0), (LIT + 1.4, 1)))
+        for k, (p, (x, y)) in enumerate(crew):
+            yaw = toward((x, y), (0.05, 0.40)) * 0.6
+            if k == 0:
+                reach = float(keys(t, (0.6, 0), (1.6, 1), (LIT + 0.3, 1), (LIT + 1.0, 0)))
+                tip = frame_of(p, (x, y, 0), yaw, WICK + A([0.0, 0.0, 0.02]))
+                R = tuple(A([-0.18, -0.20, 0.98]) * (1 - reach) + (tip + A([0.03, 0.03, -0.11])) * reach)
+                play(p, t, (x, y, 0), yaw, 70.0, R=R, lean=(0.05 + 0.30 * reach, 0), crouch=0.10 * reach,
+                     head=((0, (0.0, -0.10, 0)), (1.4, (0.0, -0.55, 0)), (LIT + 0.8, (0.0, -0.50, 0)), (LIT + 1.6, (0.0, -0.35, 0))),
+                     gaze=(0, -0.7), face=dict(focus=((0.6, 0.0), (1.4, 0.6), (LIT + 0.4, 0.0)), smile=((LIT + 0.4, 0.0), (LIT + 1.2, 0.45))))
+                hand = world_of(p, R)
+                match.location = V(tuple(hand + A([0, 0, 0.02])))
+                match.rotation_euler = (0.5, 0, yaw)
+                match.hide_render = match.hide_viewport = not (0.5 < t < LIT + 0.6)
+            else:
+                play(p, t, (x, y, 0), yaw, 70.0 + k, L=(0.12, -0.18, 0.90) if k % 2 else None, R=(-0.12, -0.18, 0.90) if k % 2 else None,
+                     head=(0.0, -0.10 - 0.60 * bow, 0.03 * (k % 3 - 1)), gaze=(0, -0.4 - 0.4 * bow), lean=(0.08 * bow, 0),
+                     face=dict(smile=0.15 + 0.35 * bow, shut=((LIT + 1.0, 0.0), (LIT + 1.8, 0.55 * (k % 2)))))
+        flame.location = V(tuple(WICK + A([0, 0, 0.03])))
+        flame.scale = (1.4 * lit, 1.4 * lit, 1.4 * lit * (1 + 0.12 * math.sin(t * 23.0)))
+        flame.hide_render = flame.hide_viewport = lit < 0.02
+        light.data.energy = 20.0 * lit
+        cam.location = p0 + V((0, 0.07 * t, -0.01 * t))
+    return frame
+
+
 def shot_12():
     """Daylight ward. A and B hurry down the aisle, A carrying the transfusion kit on a tray. They turn to the bed;
     B looks at A, doubtful; A nods. A starts to set the tray down on the bedside table. Never connected."""
@@ -1331,7 +1412,7 @@ def world_of_at(at, yaw, size, q):
     return A([at[0], at[1], -0.012]) + rz(yaw) @ (A(q, float) * size)
 
 
-SHOTS = {"01a-plea": shot_01a, "02-ward": shot_02, "06-prep": shot_06, "08-writing": shot_08, "17-lancet": shot_17, "05-suspicion": shot_05, "14-evidence": shot_14, "03-railway": shot_03, "04-warts": shot_04, "15a-clerk": shot_15a, "15b-crowd": shot_15b, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07, "09-fever": shot_09, "10-notebook": shot_10, "11-caught": shot_11, "12-transfusion": shot_12, "13-empty-bed": shot_13}
+SHOTS = {"01a-plea": shot_01a, "02-ward": shot_02, "06-prep": shot_06, "08-writing": shot_08, "17-lancet": shot_17, "05-suspicion": shot_05, "14-evidence": shot_14, "03-railway": shot_03, "04-warts": shot_04, "15a-clerk": shot_15a, "15b-crowd": shot_15b, "16-today": shot_16, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07, "09-fever": shot_09, "10-notebook": shot_10, "11-caught": shot_11, "12-transfusion": shot_12, "13-empty-bed": shot_13}
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 ap = argparse.ArgumentParser()
