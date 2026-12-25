@@ -934,6 +934,122 @@ def shot_14():
     return frame
 
 
+def straw_hat(p, col=(0.62, 0.50, 0.28)):
+    """A worker's wide straw hat, fixed to the head like the moustache (head units)."""
+    V_, F = merge([egg((0, 0.0, 0.118), (0.105, 0.105, 0.065)), egg((0, 0.01, 0.090), (0.16, 0.16, 0.012))])
+    o = mesh("hat", V_ * SIZE, F, clay("straw", col, 0.9, 0.2))
+    o["V"] = 0
+    p.extra.append((o, None))
+
+
+def worker(i):
+    """Railway labourers: light cotton shirts, dark trousers, straw hats; varied skin and size."""
+    skin, shirt = [("tan", (0.50, 0.44, 0.34)), ("brown", (0.42, 0.30, 0.22)), ("tan", (0.32, 0.36, 0.42)), ("dark", (0.48, 0.40, 0.28)), ("brown", (0.40, 0.30, 0.24))][i % 5]  # sun-faded cotton, not white
+    p = Puppet(30 + i, "m", skin, "crop", (0.03, 0.02, 0.015), shirt, shirt, (0.16, 0.13, 0.10), size=(1.0, 0.97, 1.03, 0.99, 1.01)[i % 5])
+    straw_hat(p, ((0.62, 0.50, 0.28), (0.55, 0.44, 0.24), (0.66, 0.56, 0.34))[i % 3])
+    return p
+
+
+def pickaxe():
+    """A pick: an ash handle along +z from its end, an iron head across the top."""
+    return [mesh("pickhandle", *merge([capsule((0, 0, 0), (0, 0, 0.80), 0.016, 0.018, 10, 3)]), wood("ash", (0.45, 0.32, 0.18))),
+            mesh("pickhead", *merge([capsule((-0.24, 0, 0.80), (0.24, 0, 0.80), 0.018, 0.006, 10, 3)]), clay("iron", (0.18, 0.18, 0.19), 0.4, 0.05))]
+
+
+def swing(t, t0, per=1.25):
+    """The pick's arc: 0 overhead, 1 at the strike. Fast down, slow back up."""
+    u = ((t - t0) % per) / per
+    return (u / 0.30) ** 2 if u < 0.30 else 1 - ((u - 0.30) / 0.70) ** 1.5
+
+
+def pick_pose(u):
+    """Hands (actor frame) and the handle's direction for the swing at u (0 overhead, 1 struck)."""
+    hands = A([0, 0.02, 1.62]) * (1 - u) + A([0, -0.42, 0.92]) * u
+    d = unit_(A([0, 0.45, 1.0]) * (1 - u) + A([0, -1.0, -0.55]) * u)
+    return hands, d
+
+
+def andes():
+    """A ledge cut into a steep Andes slope: rock wall on one side, the valley and far snow peaks on the other, rails half laid."""
+    world((0.50, 0.66, 0.92), 0.9)
+    rock, dirt = clay("rock", (0.36, 0.30, 0.25), 0.9, 0.25), clay("dirt", (0.42, 0.33, 0.24), 0.95, 0.20)
+    box((1.5, 0.0, -0.10), (9.0, 1.7, 0.2), dirt)  # the ledge
+    box((1.5, 1.05, 1.4), (9.0, 0.5, 3.2), rock, 0.10, (-0.22, 0, 0))  # the cut face, leaning back
+    box((1.5, 2.4, 3.6), (9.0, 2.5, 5.0), rock, 0.2, (-0.45, 0, 0))
+    box((1.5, -1.40, -1.75), (9.0, 1.4, 2.4), rock, 0.10, (0.35, 0, 0))  # the drop below the ledge
+    for x, y, h, r, c in ((16, -5.0, 9.0, 3.2, 0.30), (21, 1.0, 12.0, 4.0, 0.36), (27, -9, 13.0, 4.6, 0.33), (13, -11, 8.0, 3.0, 0.28), (32, -3, 15.0, 5.5, 0.40)):  # steep, far, hazy: beyond the ledge's end
+        mesh("peak", *egg((x, y, -1.0), (r, r * 0.8, h)), clay(f"peak{x}", (c * 0.95, c * 1.05, c * 1.25), 0.95, 0.3))
+        mesh("snow", *egg((x, y + 0.15 * r, h * 0.78 - 1.0), (r * 0.36, r * 0.30, h * 0.24)), clay("snow", (0.92, 0.93, 0.95), 0.8, 0.1))
+    mesh("valley", *egg((12, -6, -4.0), (16, 7, 3.2)), clay("valleygreen", (0.25, 0.36, 0.18), 0.95, 0.2))
+    oak = wood("sleeper", (0.30, 0.20, 0.10))
+    for k in range(-2, 10):
+        x = -1.2 + 0.55 * k
+        box((x, -0.42, 0.03), (0.20, 0.75, 0.07), oak, 0.01)
+    for y in (-0.62, -0.22):
+        tube([(-2.4, y, 0.09), (2.6, y, 0.09)], 0.022, clay("rail", (0.30, 0.28, 0.27), 0.4, 0.05))
+    lamp("SUN", (0, 0, 10), 2.2, (1.0, 0.93, 0.80), 0.5, look=(1.5, 1.0, 0))
+    lamp("AREA", (-1.0, -2.5, 2.0), 60, (0.70, 0.80, 1.0), 3.0, (0.6, 0.3, 1.0))  # sky fill on the faces
+    S.view_settings.exposure = -0.7
+
+
+def shot_03():
+    """Andes railway works. Workers swing picks at the cut face. The nearest slows, wipes his forehead, drops the pick and sinks to his knees; a mate runs to hold him."""
+    andes()
+    w1, mate, w3, w4 = worker(0), worker(1), worker(2), worker(3)
+    picks = [pickaxe() for _ in range(4)]
+    P1, P3, P4 = A([0.0, 0.25, 0]), A([2.0, 0.28, 0]), A([3.1, 0.22, 0])
+    Yw = math.pi  # facing the rock (+y)
+    run = Trek((1.05, 0.12, 0), toward((1.05, 0.12), (0.42, 0.0)), 0.60, 0.55)
+    RUN0 = 3.3
+    cam = camera((-1.70, -1.00, 1.12), (1.2, 0.25, 1.00), 28, 4.0, (0.0, 0.25, 1.0))  # low: faces under the hat brims  # along the ledge: the gang in profile, the peaks beyond
+    p0 = cam.location.copy()
+
+    def frame(t):
+        # the nearest worker: two swings, slower; stops, wipes his brow; the pick falls; he sinks to his knees
+        if t < 2.05:
+            u = swing(t, 0.0, 1.0 + 0.12 * t)
+            hands, d = pick_pose(u)
+            play(w1, t, P1, Yw, 1.0, L=tuple(hands + A([0.04, 0, -0.05])), R=tuple(hands + A([-0.04, 0, 0.06])), lean=(0.10 + 0.15 * u, 0),
+                 head=(0, -0.25, 0), face=dict(strain=0.6, spent=0.25 * t))
+            hold_all(picks[0], world_of(w1, hands - d * 0.12), unit_(rz(Yw) @ d))
+        else:
+            kneel = float(keys(t, (3.0, 0), (3.8, 1)))
+            wipe = float(keys(t, (2.25, 0), (2.55, 1), (2.85, 1), (3.05, 0)))
+            play(w1, t, P1, Yw + 1.1 * kneel, 1.0, crouch=0.46 * kneel,  # turning towards us as he sinks lean=((2.05, (0.18, 0)), (2.5, (0.06, 0)), (3.8, (0.30, 0.08))),
+                 L=((2.05, (0.10, -0.30, 1.0)), (2.6, (0.18, -0.18, 0.95)), (3.8, (0.20, -0.25, 0.75))),
+                 R=tuple(A([-0.20, -0.20, 1.0]) * (1 - wipe) + A([-0.02, -0.14, 1.66]) * wipe) if t < 3.1 else ((3.1, (-0.20, -0.22, 0.95)), (3.8, (-0.22, -0.25, 0.70))),
+                 head=((2.05, (0.0, -0.20, 0)), (2.5, (0.0, 0.15, 0.05)), (3.0, (0.2, -0.10, 0)), (3.8, (0.3, -0.35, 0.1))),
+                 gaze=((2.0, (0, -0.4)), (2.5, (0, 0.2)), (3.2, (0.2, -0.6))), face=dict(spent=((2.0, 0.6), (3.0, 0.9)), strain=((2.0, 0.4), (2.6, 0.0)), shut=((3.4, 0.0), (4.0, 0.5))))
+            fall = float(keys(t, (2.75, 0), (3.05, 1)))  # the pick slips and falls flat
+            h0, d0 = pick_pose(swing(2.05, 0.0, 1.0 + 0.12 * 2.05))
+            g = world_of_at(P1, Yw, w1.size, h0 - d0 * 0.12)  # where the pick was when he stopped (frames render in any order)
+            hold_all(picks[0], g * (1 - fall) + A([0.35, -0.05, 0.02]) * fall, unit_(A([0, -0.8, -0.6]) * (1 - fall) + A([1.0, -0.3, 0.0]) * fall))
+        # the mate: swinging beside him, then drops his pick and runs to hold him
+        if t < RUN0:
+            u = swing(t, 0.4, 1.15)
+            hands, d = pick_pose(u if t < 2.9 else u * float(keys(t, (2.9, 1), (3.2, 0))))
+            play(mate, t, A([1.05, 0.25, 0]), Yw - (0.9 * float(keys(t, (2.9, 0), (3.3, 1)))), 2.0, L=tuple(hands + A([0.04, 0, -0.05])), R=tuple(hands + A([-0.04, 0, 0.06])),
+                 head=((0, (0, -0.25, 0)), (2.9, (0, -0.25, 0)), (3.2, (-0.6, 0.0, 0))), face=dict(strain=0.5, dread=((2.9, 0.0), (3.2, 0.6))))
+            hold_all(picks[1], world_of(mate, hands - d * 0.12), unit_(rz(mate.yaw) @ d))
+        else:
+            at, yaw, feet, toe, arms = run.at(t - RUN0)
+            hold = float(keys(t, (3.8, 0), (4.3, 1)))
+            play(mate, t, at, yaw, 2.0, feet=feet, toe=toe, arms=arms * (1 - hold), crouch=0.30 * hold, lean=(0.25 * hold + 0.1, 0),
+                 L=((3.8, (0.18, -0.25, 1.1)), (4.3, (0.20, -0.42, 0.95))), R=((3.8, (-0.18, -0.25, 1.1)), (4.3, (-0.05, -0.48, 0.90))),
+                 head=(0, -0.30, 0), gaze=(0, -0.5), face=dict(dread=0.7, plead=0.4))
+            lie = float(keys(t, (RUN0, 0), (RUN0 + 0.3, 1)))
+            h0, d0 = pick_pose(0.0)
+            drop = world_of_at(A([1.05, 0.25, 0]), Yw - 0.9, mate.size, h0 - d0 * 0.12)
+            hold_all(picks[1], drop * (1 - lie) + A([1.20, -0.30, 0.02]) * lie, unit_(A([0, 0, 1]) * (1 - lie) + A([-0.3, -1, 0]) * lie))
+        for k, (p, P, t0) in enumerate(((w3, P3, 0.2), (w4, P4, 0.75))):
+            u = swing(t, t0, 1.1 + 0.1 * k)
+            hands, d = pick_pose(u)
+            play(p, t, P, Yw, 3.0 + k, L=tuple(hands + A([0.04, 0, -0.05])), R=tuple(hands + A([-0.04, 0, 0.06])), lean=(0.10 + 0.15 * u, 0), head=(0, -0.25, 0), face=dict(strain=0.5))
+            hold_all(picks[2 + k], world_of(p, hands - d * 0.12), unit_(rz(Yw) @ d))
+        cam.location = p0 + V((0.03 * t, 0.04 * t, 0))
+    return frame
+
+
 def shot_12():
     """Daylight ward. A and B hurry down the aisle, A carrying the transfusion kit on a tray. They turn to the bed;
     B looks at A, doubtful; A nods. A starts to set the tray down on the bedside table. Never connected."""
@@ -1020,7 +1136,7 @@ def world_of_at(at, yaw, size, q):
     return A([at[0], at[1], -0.012]) + rz(yaw) @ (A(q, float) * size)
 
 
-SHOTS = {"01a-plea": shot_01a, "02-ward": shot_02, "06-prep": shot_06, "08-writing": shot_08, "17-lancet": shot_17, "05-suspicion": shot_05, "14-evidence": shot_14, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07, "09-fever": shot_09, "10-notebook": shot_10, "11-caught": shot_11, "12-transfusion": shot_12, "13-empty-bed": shot_13}
+SHOTS = {"01a-plea": shot_01a, "02-ward": shot_02, "06-prep": shot_06, "08-writing": shot_08, "17-lancet": shot_17, "05-suspicion": shot_05, "14-evidence": shot_14, "03-railway": shot_03, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07, "09-fever": shot_09, "10-notebook": shot_10, "11-caught": shot_11, "12-transfusion": shot_12, "13-empty-bed": shot_13}
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 ap = argparse.ArgumentParser()
