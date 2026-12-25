@@ -974,7 +974,7 @@ def shot_17():
 
     def frame(t):
         breath = 0.003 * math.sin(math.tau * t / 3.2)  # a breath: about 2 px at full size
-        play(him, t, H, Y, 1.0, crouch=SIT, feet=feet0, R=(-0.22, -0.34, 1.085), L=(0.22, -0.34, 1.085), down={"L": (0, 0, 1), "R": (0, 0, 1)}, lean=(0.14 + breath, 0),  # forearms and palms on the table
+        play(him, t, H, Y, 1.0, crouch=SIT, feet=feet0, R=(-0.22, -0.34, 1.105), L=(0.22, -0.34, 1.105), down={"L": (0, 0, 1), "R": (0, 0, 1)}, lean=(0.14 + breath, 0),  # forearms and palms on the table
              head=((0, (0.0, 0.02, 0)), (1.5, (0.0, 0.02, 0)), (1.9, (0.0, -0.22, 0)), (2.3, (0.0, -0.22, 0)), (3.0, (0.0, 0.04, 0)), (6.5, (0.0, 0.05, 0.02))),
              gaze=((0, (0.0, 0.0)), (1.5, (0.0, 0.0)), (1.8, (0.0, -0.7)), (2.3, (0.0, -0.7)), (3.0, (0.0, 0.0))),  # at us, down at the lancet, back up into the lens
              face=dict(focus=((0, 0.4), (1.5, 0.5), (2.2, 0.7), (3.0, 0.4)), plead=((0, 0.20), (2.4, 0.20), (3.0, 0.50), (6.5, 0.45)), smile=((3.2, 0.0), (4.5, 0.10)),
