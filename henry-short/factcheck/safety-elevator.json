@@ -1,0 +1,295 @@
+{
+ "script": "script/safety-elevator.txt",
+ "sha256": "0b3de96fa668f954af4a69a923e98c797e8df149d662879e378db894f5dadb6d",
+ "checked": "2026-12-25",
+ "claims": [
+  {
+   "n": 1,
+   "claim": "New York, 1854. A man stands on a platform, high above a crowd.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner; ASME page, fetched 2026-12-25 (HTTP 200); Otis history page, fetched 2026-12-25 (HTTP 200, redirects to /en/company/about-us/history)",
+   "note": "EW1 places the exhibit at the New York Crystal Palace in May 1854; the son's account says he stood on the platform and ran it 'up to a considerable height', with a travel of 'probably of from thirty to forty feet'. The crowd is in ASME ('cheering crowd') and Otis ('high above the crowd'), not in the two 1854 reports as quoted."
+  },
+  {
+   "n": 2,
+   "claim": "One rope is holding him up.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner; ASME page, fetched 2026-12-25 (HTTP 200)",
+   "note": "Tribune, 30 May 1854, in EW1: 'the rope by which it is supported'. ASME: 'the rope that was holding the platform'."
+  },
+  {
+   "n": 3,
+   "claim": "And he's about to cut it himself.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner; ASME page, fetched 2026-12-25 (HTTP 200); Otis history page, fetched 2026-12-25 (HTTP 200, redirects to /en/company/about-us/history)",
+   "note": "Both 1854 reports quoted in EW1 (Tribune, Practical Mechanic's Journal) and the son's account have Otis cutting the rope himself. ASME and Otis say he ordered it cut; the block records the disagreement and prefers the contemporary reports (A3)."
+  },
+  {
+   "n": 4,
+   "claim": "Hook as a whole, for a viewer who leaves at second two: a man in 1854 New York really stood on a raised platform and cut its rope on purpose",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner",
+   "note": "True as stated (A4). Gray concludes that Otis did exhibit the elevator 'in the dramatic fashion typically described'."
+  },
+  {
+   "n": 5,
+   "claim": "You're fitting out a factory, and you need heavy machines upstairs.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "ASME page, fetched 2026-12-25 (HTTP 200)",
+   "note": "ASME: hired to convert a sawmill into a bedstead factory in Yonkers; 'a hoist was required to lift heavy equipment and machinery to the upper floor'. Rests on ASME alone."
+  },
+  {
+   "n": 6,
+   "claim": "But ropes break. And when one does, everything falls.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "ASME page, fetched 2026-12-25 (HTTP 200); EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner",
+   "note": "ASME: hoists 'occasionally crashed to the ground if the cable broke'. EW1 quotes the Journal on breakage of the rope."
+  },
+  {
+   "n": 7,
+   "claim": "But a thick rope can still snap.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "ASME page, fetched 2026-12-25 (HTTP 200); EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner",
+   "note": "The 'thicker rope' purchase is an imagined step, not claimed of Otis. The implied fact, that ropes strong enough for heavy hoisting still broke, follows from ASME; no source discusses rope thickness."
+  },
+  {
+   "n": 8,
+   "claim": "So you run two rails up the sides, and cut teeth into them, like a saw.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner; ASME page, fetched 2026-12-25 (HTTP 200)",
+   "note": "Journal, in EW1: wooden uprights, the inner side of each with a row of ratchet teeth. ASME: 'saw-toothed ratchet-bar beams' on either side."
+  },
+  {
+   "n": 9,
+   "claim": "Then you tie a strong spring to the rope. While the rope pulls, the spring is held back, and the platform slides freely.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner; ASME page, fetched 2026-12-25 (HTTP 200)",
+   "note": "ASME: wagon spring attached to the platform and the lifting cable, held by the load on the cable. Journal, in EW1: pads 'drawn back by the tension of the rope' to clear the teeth; 'a stiff spring'."
+  },
+  {
+   "n": 10,
+   "claim": "But the moment the rope goes slack, the spring lets go, and catches slam into the teeth.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner; ASME page, fetched 2026-12-25 (HTTP 200)",
+   "note": "Journal, in EW1: on breakage the pads 'would immediately be thrown forward by a stiff spring' and take hold of the teeth."
+  },
+  {
+   "n": 11,
+   "claim": "It works. But who would trust it with their life?",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "ASME page, fetched 2026-12-25 (HTTP 200)",
+   "note": "ASME: he designed and 'successfully' tested the device; workers were reluctant to use hoists and business was slow before the fair. Supports the implied order (working device first, public doubt, then the show)."
+  },
+  {
+   "n": 12,
+   "claim": "So you take it to a world's fair.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "ASME page, fetched 2026-12-25 (HTTP 200); EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner; Otis history page, fetched 2026-12-25 (HTTP 200, redirects to /en/company/about-us/history)",
+   "note": "ASME: '1854 New York World's Fair'. EW1: New York Crystal Palace exhibition, with exhibits on the model of London 1851."
+  },
+  {
+   "n": 13,
+   "claim": "You ride up, in front of everyone. And you cut the rope.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner",
+   "note": "Tribune: he 'rides up and down upon the platform' and 'occasionally cuts the rope'; son: ran it up, 'then cut the rope'. It was a repeated demonstration; the script does not say it happened once only."
+  },
+  {
+   "n": 14,
+   "claim": "The platform doesn't fall.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner; ASME page, fetched 2026-12-25 (HTTP 200); Otis history page, fetched 2026-12-25 (HTTP 200, redirects to /en/company/about-us/history)",
+   "note": "Son, in EW1: 'preventing the platform from falling'. Journal: teeth 'would sustain the platform without injury'. ASME and Otis give a drop of a few inches before it held; the block records this."
+  },
+  {
+   "n": 15,
+   "claim": "Three years later, a New York store puts one in for its shoppers.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "SAH Archipedia 'Haughwout Building', fetched 2026-12-25 (HTTP 200); Otis history page, fetched 2026-12-25 (HTTP 200, redirects to /en/company/about-us/history)",
+   "note": "SAH: Haughwout store, built 1856-1857, elevator designed by Otis 'explicitly for passenger use', for 'the store's wealthy clients'. Otis dates it to 1857. The script does not claim it was the first."
+  },
+  {
+   "n": 16,
+   "claim": "That man was Elisha Otis.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner; ASME page, fetched 2026-12-25 (HTTP 200); Otis history page, fetched 2026-12-25 (HTTP 200, redirects to /en/company/about-us/history)",
+   "note": "All three name him."
+  },
+  {
+   "n": 17,
+   "claim": "Next time you're in an elevator, look for his name.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "Otis history page, fetched 2026-12-25 (HTTP 200, redirects to /en/company/about-us/history)",
+   "note": "Otis Elevator Company carries its founder's name and still makes elevators. Worded as an invitation, not that every elevator is an Otis."
+  },
+  {
+   "n": 18,
+   "claim": "OTIS",
+   "where": "on-screen: plate in a present-day elevator",
+   "verdict": "confirmed",
+   "source_checked": "/tmp/sheet-final.jpg; Otis history page, fetched 2026-12-25 (HTTP 200, redirects to /en/company/about-us/history)",
+   "note": "The company and name exist today. The plate and car are invented, and the block says so."
+  },
+  {
+   "n": 19,
+   "claim": "Follow for more science and history; @huhnestly (YouTube, TikTok), @huhnestly_ (Instagram)",
+   "where": "on-screen: end card",
+   "verdict": "confirmed",
+   "source_checked": "/tmp/sheet-final.jpg; src/brand/ui.tsx lines 203-205",
+   "note": "No historical claim. Handles match the channel's own brand file; the accounts were not opened."
+  },
+  {
+   "n": 20,
+   "claim": "Mechanism as drawn: toothed rails both sides, leaf spring on top of the platform tied to the rope, catches clear of the teeth under tension and in the teeth when it is cut",
+   "where": "on-screen: factory and fair scenes",
+   "verdict": "confirmed",
+   "source_checked": "/tmp/sheet-final.jpg; EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner; ASME page, fetched 2026-12-25 (HTTP 200)",
+   "note": "Matches the Journal and ASME descriptions in outline. Colour, shape and lever are disclosed as invented. EW1's own figures were not in the pasted text, so the drawing was not compared with the 1854 illustration."
+  },
+  {
+   "n": 21,
+   "claim": "Otis on the raised platform with a knife over a crowd in a glass-and-iron hall; the platform stays up after the cut",
+   "where": "on-screen: opening and fair scenes",
+   "verdict": "confirmed",
+   "source_checked": "/tmp/sheet-final.jpg; EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner",
+   "note": "Event attested; hall, crowd, faces, clothes, knife, hat and the crates he stands on are all disclosed as invented in the block. EW1 describes a greenhouse-like building and finds no contemporary picture of the exhibit."
+  },
+  {
+   "n": 22,
+   "claim": "Shoppers ride a car inside a store with china on its shelves",
+   "where": "on-screen: store scene",
+   "verdict": "confirmed",
+   "source_checked": "/tmp/sheet-final.jpg; SAH Archipedia 'Haughwout Building', fetched 2026-12-25 (HTTP 200)",
+   "note": "SAH: the store sold china and glass and had a passenger elevator. Staging disclosed as invented."
+  },
+  {
+   "n": 23,
+   "claim": "HE CUT THE ROPE ON PURPOSE",
+   "where": "on-screen: cover and YouTube thumbnail",
+   "verdict": "confirmed",
+   "source_checked": "cover v2 and YouTube v2 images; EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner",
+   "note": "Literally true from the 1854 reports, and shown in the video."
+  },
+  {
+   "n": 24,
+   "claim": "Why This Man Cut His Own Elevator Rope",
+   "where": "upload text",
+   "verdict": "confirmed",
+   "source_checked": "safety-elevator-upload-kit.md; EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner",
+   "note": "He cut the rope of his own exhibited 'improved elevator'; the video gives the reason, to show the safety works (EW1: 'in order to show its operation')."
+  },
+  {
+   "n": 25,
+   "claim": "TikTok: He's standing high above a crowd. And he's about to cut the only rope holding him up.",
+   "where": "upload text",
+   "verdict": "confirmed",
+   "source_checked": "safety-elevator-upload-kit.md; EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner",
+   "note": "Same support as claims 1 to 3: Tribune, in EW1, 'the rope by which it is supported'."
+  },
+  {
+   "n": 26,
+   "claim": "YouTube: New York, 1854. A man rides a platform up over a crowd, and cuts the rope.",
+   "where": "upload text",
+   "verdict": "confirmed",
+   "source_checked": "safety-elevator-upload-kit.md; EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner",
+   "note": "Same support as claims 1 to 3 and 13."
+  },
+  {
+   "n": 27,
+   "claim": "YouTube source list, as described: Gray's article quoting the Tribune (30 May 1854) and The Practical Mechanic's Journal (July 1854); ASME; SAH Archipedia; Otis",
+   "where": "upload text",
+   "verdict": "confirmed",
+   "source_checked": "safety-elevator-upload-kit.md; EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner; ASME page, fetched 2026-12-25 (HTTP 200); SAH Archipedia 'Haughwout Building', fetched 2026-12-25 (HTTP 200); Otis history page, fetched 2026-12-25 (HTTP 200, redirects to /en/company/about-us/history)",
+   "note": "Titles, dates and publishers match what was opened."
+  },
+  {
+   "n": 28,
+   "claim": "YouTube: No picture of the 1854 demonstration is known, so the hall, the people, their looks and the staging are invented.",
+   "where": "upload text",
+   "verdict": "confirmed",
+   "source_checked": "safety-elevator-upload-kit.md; EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner",
+   "note": "EW1: no contemporary drawings or photographs of the exhibit have been found. Pictures of the hoist itself were published in 1854; the wording does not deny that."
+  },
+  {
+   "n": 29,
+   "claim": "YouTube: Scenes are clay-style 3D illustrations, not to scale. Synthetic narration.",
+   "where": "upload text",
+   "verdict": "confirmed",
+   "source_checked": "safety-elevator-upload-kit.md; /tmp/sheet-final.jpg; GUARDRAILS.md A6 and D3",
+   "note": "Production disclosure, not a historical claim. Agrees with the frames viewed and with the block's on-screen note."
+  },
+  {
+   "n": 30,
+   "claim": "Instagram: One rope was holding him up. He cut it himself.",
+   "where": "upload text",
+   "verdict": "confirmed",
+   "source_checked": "safety-elevator-upload-kit.md; EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner; ASME page, fetched 2026-12-25 (HTTP 200)",
+   "note": "Reworded since the last pass; the invented knife is gone. Both 1854 reports in EW1 have the inventor cutting the rope while on the platform. ASME and Otis say he ordered it cut; the block records this (A3)."
+  },
+  {
+   "n": 31,
+   "claim": "Facebook: In 1854, a man in New York stood on a platform high above a crowd and cut the only rope holding it up.",
+   "where": "upload text",
+   "verdict": "confirmed",
+   "source_checked": "safety-elevator-upload-kit.md; EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner",
+   "note": "Same support as claims 1 to 3."
+  },
+  {
+   "n": 32,
+   "claim": "Facebook: He had a good reason.",
+   "where": "upload text",
+   "verdict": "confirmed",
+   "source_checked": "safety-elevator-upload-kit.md; EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner",
+   "note": "Reworded since the last pass; the present-day safety claim is gone. The reason is attested: the Journal says he cut it 'in order to show its operation', and his son says it demonstrated 'the value of his invention'. The video gives that reason."
+  },
+  {
+   "n": 33,
+   "claim": "So you build a platform, and pull it up with a rope. ... Then you see it. Stop trying to save the rope. Catch the platform.",
+   "where": "spoken",
+   "verdict": "confirmed",
+   "source_checked": "ASME page, fetched 2026-12-25 (HTTP 200); EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner",
+   "note": "Not listed in the earlier report. ASME: a hoist was needed, and the device stops the platform after the cable breaks. The moment of insight is part of the second-person storytelling. EW1 notes a German journal said similar safeties already existed; the script does not claim his was the first."
+  },
+  {
+   "n": 34,
+   "claim": "TikTok, Instagram, Facebook: Clay animation. The event is real; the setting, the staging and everyone's looks are invented.",
+   "where": "upload text",
+   "verdict": "confirmed",
+   "source_checked": "safety-elevator-upload-kit.md; script SOURCES block, on-screen note; EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner",
+   "note": "Re-checked after the caption was changed; the same line is in all three captions. The event is recorded: Tribune, 30 May 1854, the inventor 'as he rides up and down upon the platform occasionally cuts the rope by which it is supported'; Practical Mechanic's Journal, July 1854, 'The rope is frequently cut by the exhibitor whilst he is himself on the platform' (both quoted in EW1). The invented items match the block: hall, factory and store (setting); crowd, knife, raised hat, crates and scenes (staging); faces and clothes (looks). 'Setting' means the places as drawn: the venue itself, the New York Crystal Palace, was real, and EW1 says no contemporary picture of the exhibit has been found."
+  },
+  {
+   "n": 35,
+   "claim": "Height note, entry 1: his son recalled that Otis ran the machine up \"to a considerable height\", with a vertical movement \"probably of from thirty to forty feet\" (EW1)",
+   "where": "SOURCES block (not public)",
+   "verdict": "confirmed",
+   "source_checked": "EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner",
+   "note": "Both quotations match Charles Otis's account as quoted in EW1. The thirty to forty feet is the machine's travel, not the height at which he cut the rope, and the note now keeps them apart."
+  },
+  {
+   "n": 36,
+   "claim": "'Not used' note: EW1 found no evidence for \"All safe, gentlemen, all safe\" or for Barnum paying him; Otis's page states the quote as fact and says he arranged the exhibit with Barnum, not that Barnum paid him",
+   "where": "SOURCES block (not public)",
+   "verdict": "confirmed",
+   "source_checked": "EW1: full text of Lee Gray's Elevator World article (Jan 2022), as pasted by the project owner; Otis history page, fetched 2026-12-25 (HTTP 200, redirects to /en/company/about-us/history)",
+   "note": "EW1: the exclamation 'remains unverified'; no evidence that Barnum or the Association funded exhibitors. Otis: he 'arranges with the showman P.T. Barnum to exhibit his invention' and the quote is given as said; payment is not mentioned."
+  }
+ ]
+}
