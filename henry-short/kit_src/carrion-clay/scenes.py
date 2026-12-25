@@ -167,7 +167,7 @@ def bare_arm(p, side, m, bumps=None, roll=1.0, big=1.0):
     roll: 0 sleeve down at the wrist, 1 rolled to the elbow (the bare skin and bumps show below the cuff). big scales the bumps."""
     key = "arm" + side
     if key not in p.__dict__:
-        p.__dict__[key] = (mesh("forearm", *capsule((0, 0, 0), (0, 0, 0.24), 0.074, 0.068, 16, 6), p.skin),
+        p.__dict__[key] = (mesh("forearm", *capsule((0, 0, 0), (0, 0, 0.24), 0.080, 0.074, 16, 6), p.skin),  # thick enough that the coat sleeve never pokes through as dark dots
                            mesh("cuff", *merge([egg((0, 0, 0), (0.088, 0.088, 0.045))]), m),
                            [mesh("bump", *egg((0, 0, 0), (0.016, 0.016, 0.012)), clay("wart", (0.70, 0.05, 0.04), 0.5, 0.05)) for _ in (bumps or [])])
     fa, cuff, bs = p.__dict__[key]
@@ -427,13 +427,13 @@ def shot_07():
         dR, dL = unit_(A([0.9, 0.1, -0.4])), unit_(A([0.85, 0.30, -0.30]))  # both come in from Friend 1's side, low: his fist never rises to Carrión's chest
         W = keys(t, (TAKE, fist + d_own * 0.02), (3.25, T["R"] - dR * 0.09), (3.5, T["R"]), (3.9, T["R"]), (4.25, T["R"] - dR * 0.12), (4.55, T["L"] - dL * 0.09), (4.75, T["L"]), (5.05, T["L"]), (5.5, home))
         dW = unit_(keys(t, (TAKE, d_own), (3.25, dR), (4.0, dR), (4.5, dL), (5.4, dL)))
-        grip1 = W - dW * 0.085 if not held else fist + d_own * 0.06  # his fingers close on the blade end while Carrión still holds the handle
+        grip1 = W - dW * 0.13 if not held else fist + d_own * 0.06  # his fist on the handle: the blade and a little handle show past it  # his fingers close on the blade end while Carrión still holds the handle
         reach = frame_of(f1, P1, Y1, grip1)
         play(f1, t, P1, Y1, 2.0, R=((1.9, (-0.12, -0.20, 0.80)), (2.55, tuple(reach))), lean=((1.9, (0.05, 0)), (2.5, (0.18, 0)), (3.4, (0.14, 0)), (4.4, (0.22, 0)), (5.2, (0.20, 0)), (5.8, (0.08, 0))),
              grip={"R": (reach, tuple(rz(Y1).T @ dW))} if t >= 2.5 else None, head=((0, (0.0, 0.15, 0)), (1.8, (0.0, 0.30, 0)), (3.3, (0.0, 0.35, 0)), (4.5, (0.05, 0.38, 0))), gaze=(0, 0.6), face=dict(focus=0.7, plead=0.3))
         play(f2, t, P2, Y2, 3.0, head=((2.2, (0.0, 0.2, 0)), (2.5, (-0.9, 0.05, 0)), (3.1, (-0.9, 0.05, 0)), (3.4, (0.0, 0.25, 0))), gaze=((2.2, (0, 0.5)), (2.4, (-0.8, 0)), (3.1, (-0.8, 0)), (3.3, (0, 0.5))), face=dict(dread=0.5), L=(0.12, -0.20, 0.95), R=(-0.10, -0.22, 0.97))
         play(f3, t, P3, Y3, 4.0, head=((2.3, (0.0, 0.2, 0)), (2.6, (0.9, 0.05, 0)), (3.1, (0.9, 0.05, 0)), (3.4, (0.0, 0.25, 0))), gaze=((2.3, (0, 0.5)), (2.5, (0.8, 0)), (3.1, (0.8, 0)), (3.3, (0, 0.5))), face=dict(fear=0.4), L=(0.16, -0.12, 0.90))
-        hold_all(tool, fist - d_own * 0.03, d_own) if held else hold_all(tool, W - dW * 0.11, dW)
+        hold_all(tool, fist - d_own * 0.03, d_own) if held else hold_all(tool, W - dW * 0.176, dW)  # the (1.6x) lancet's tip at W
         S.view_settings.exposure = 0.0  # his "light" skin is the close-up's old half-stop-down tone, so no per-shot exposure trick
         if t < 5.6:
             cam.location = p0 + V((0, 0.06 * t, 0))
