@@ -24,7 +24,7 @@ while [ $idle -lt 360 ]; do
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -- "clips/$id.mp4"
   ok=""
-  for i in 1 2 3 4; do git pull -q --rebase origin draft/carrion-self-experiment && git push -q origin HEAD:draft/carrion-self-experiment && { ok=1; break; }; sleep $((i * 20)); done
+  for i in 1 2 3 4; do git pull -q --rebase --autostash origin draft/carrion-self-experiment && git push -q origin HEAD:draft/carrion-self-experiment && { ok=1; break; }; sleep $((i * 20)); done
   echo "DONE $id $(( $(date +%s) - t0 ))s ${ok:+pushed $(git log -1 --format=%h)}${ok:-PUSH FAILED}"
   echo "$id" >> "$D"
 done
