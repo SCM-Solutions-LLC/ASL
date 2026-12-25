@@ -16,7 +16,6 @@ DENT_NEAR, DENT_FAR = 0.027, 0.009  # metres of thumb-dent relief at dent 0.35, 
 KNEAD_NEAR, KNEAD_FAR = 0.0033, 0.0006  # metres of kneaded unevenness at dent 0.35
 TONE = {"grain": (0.62, 1.18), "skin": (0.90, 1.06), "other": (0.86, 1.09)}  # colour range: darkest, lightest times the base colour
 DENT = {"skin": 0.55, "coat": 0.40, "trousers": 0.3}  # dent of the puppets' skin and clothes
-BLUSH, BLUSH_R = 0.45, 0.020  # cheek blush: strength at its centre on light skin (dark skin a quarter of it), fall-off radius in head units
 
 
 def clay(name, col, rough=0.6, dent=0.35, grain=None, far=False, prints=True):
@@ -66,15 +65,7 @@ def clay(name, col, rough=0.6, dent=0.35, grain=None, far=False, prints=True):
     e[0].position, e[1].position = 0.32, 0.70
     e[0].color, e[1].color = (*(c * lo for c in col), 1), (*(min(0.9, c * hi) for c in col), 1)
     L(noise(7, 3.0) if grain is None else noise(24, 2.0, mp.outputs[0]), rp.inputs[0])
-    if name == "clayskin":  # cheeks: the head's "blush" attribute tints the skin towards red, fading out; hands have none
-        bl, mx = N("Attribute"), N("Mix")
-        bl.attribute_name, mx.data_type, mx.blend_type = "blush", "RGBA", "MIX"
-        L(mathn("MULTIPLY", bl.outputs["Fac"], BLUSH * (1 if col[0] > 0.35 else 0.27)), mx.inputs["Factor"])
-        L(rp.outputs[0], mx.inputs["A"])
-        mx.inputs["B"].default_value = (0.80, 0.10, 0.09, 1)
-        L(mx.outputs["Result"], b.inputs["Base Color"])
-    else:
-        L(rp.outputs[0], b.inputs["Base Color"])
+    L(rp.outputs[0], b.inputs["Base Color"])
     # relief, in metres: thumb dents, then a kneaded unevenness
     k = dent / 0.35
     h = mathn("MULTIPLY", mathn("SQRT", mathn("ADD", mathn("POWER", mathn("ABSOLUTE", mathn("SUBTRACT", noise(11, 0.0), 0.5)), 2.0), 0.0007)), (DENT_FAR if far else DENT_NEAR) * k)
@@ -138,17 +129,19 @@ class Head:
             self.M += [m] * len(F)
             n += len(V)
             return V
-        o, of = orb(40, 28)
+        o, of = orb(80, 56)
         k = o * (RX, RF, RU)
         k[:, 0] *= 1 + 0.10 * np.clip(-k[:, 2] / RU, -0.6, 1)
         if hat:  # the crown is inside the hat
             k *= (1 - 0.24 * np.clip(o[:, 2] * 2.2 - (1.0 if hat == "bonnet" else 0.35), 0, 1))[:, None]
         fix = [put(k, of, 0)]
+        # rosy cheeks: a soft flush in the skin itself (vertex attribute "blush"), strongest in the middle and gone before the jaw
+        d2 = ((np.abs(k[:, 0]) - 0.062) / 0.030) ** 2 + ((k[:, 2] + 0.036) / 0.026) ** 2
+        self.blush = np.where(k[:, 1] > 0, np.exp(-d2 * 0.9), 0.0)
         s, sf = orb(16, 10)
         fix.append(put(s * (0.0150, 0.018, 0.0155) + (0, surf(0, -0.020, 0.005), -0.020), sf, 0))  # nose
         for sx in (-1, 1):
             fix.append(put(s * (0.014, 0.020, 0.028) + (sx * (RX + 0.004), -0.008, -0.012), sf, 0))  # ears
-        cheeks = [np.array((sx * 0.062, surf(sx * 0.062, -0.036, 0.0), -0.036)) for sx in (-1, 1)]  # rosy cheeks: a soft blush in the skin, no raised disc (Saawan)
         # hair: a thick cap of rolled clay with grooves, longer at the back
         h, hf = orb(180, 76)  # fine enough for a clean hairline
         a, up = np.arctan2(h[:, 0], h[:, 1]), h[:, 2]
@@ -161,7 +154,7 @@ class Head:
             rim = (0.50 if style == "crop" else 0.1) * front ** 1.2 - 0.30 * (1 - front ** 0.6)
             t = np.clip((up - rim) / 0.12, 0, 1)
         if style == "ring":  # bald on top
-            t = np.clip((up + 0.45) / 0.14, 0, 1) * np.clip((0.42 - up) / 0.14, 0, 1) * np.clip((0.45 - front) / 0.2, 0, 1)
+            t = np.clip((up + 0.50) / 0.30, 0, 1) * np.clip((0.50 - up) / 0.32, 0, 1) * np.clip((0.55 - front) / 0.5, 0, 1)
         deep = {"afro": 0.040, "curls": 0.026, "crop": 0.009, "ring": 0.018, "bun": 0.012}.get(style, 0.016)
         thick = deep * np.sqrt(t) * (0.55 if hat else 1) - 0.010 * (1 - t)
         side = 1 if seed % 2 else -1
@@ -196,7 +189,6 @@ class Head:
             for sx in (-1, -0.4, 0.4, 1):
                 fix.append(put(s * (0.040, 0.030, 0.105) + (sx * 0.070, -0.070, -0.125), sf, 1))
         self.fix = np.vstack(fix)
-        self.blush = np.clip(sum(np.exp(-np.sum((self.fix - c) ** 2, 1) / (2 * BLUSH_R ** 2)) for c in cheeks), 0, 1)  # per vertex of fix, 0..1
         self.eye, ef = orb(16, 12)
         self.brow = orb(14, 8)
         self.sheet = [(a_, v) for a_ in np.linspace(-1, 1, 17) for v in np.linspace(-1, 1, 7)]

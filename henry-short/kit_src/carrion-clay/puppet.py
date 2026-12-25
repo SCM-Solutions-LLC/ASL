@@ -7,6 +7,7 @@ import bpy
 import numpy as np
 from mathutils import Vector, noise
 
+import hands as clayhand
 from head import BIG, DENT, RF, RU, RX, SIZE, Head, clay, orb
 
 A = np.array
@@ -212,6 +213,20 @@ def two_tone(m, col):
     return m
 
 
+def blush(m, col, strength=0.75):
+    """Let the skin flush towards col where the mesh's "blush" attribute says so; a mesh without it (a hand) stays plain."""
+    nt = m.node_tree
+    b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    was = b.inputs["Base Color"].links[0].from_socket
+    at, mx, k = nt.nodes.new("ShaderNodeAttribute"), nt.nodes.new("ShaderNodeMixRGB"), nt.nodes.new("ShaderNodeMath")
+    at.attribute_name, k.operation = "blush", "MULTIPLY"
+    k.inputs[1].default_value, mx.inputs[2].default_value = strength, (*col, 1)
+    nt.links.new(at.outputs["Fac"], k.inputs[0])
+    nt.links.new(k.outputs[0], mx.inputs[0])
+    nt.links.new(was, mx.inputs[1])
+    nt.links.new(mx.outputs[0], b.inputs["Base Color"])
+
+
 SKIN = {"fair": (0.66, 0.36, 0.25), "tan": (0.50, 0.26, 0.16), "light": (0.38, 0.20, 0.115), "brown": (0.24, 0.105, 0.055), "dark": (0.13, 0.055, 0.030)}
 
 
@@ -225,16 +240,17 @@ class Puppet:
         k = 0.45 if c[0] > 0.35 else 0.12
         self.skin = clay("clayskin", c, dent=DENT["skin"])
         cheek = tuple(a * (1 - k) + k * b for a, b in zip(c, (0.80, 0.10, 0.09)))
+        blush(self.skin, cheek)
         hm = clay("clayhair", hairc, 0.7, 0.6)
         self.H = Head(hair, hat, old, sex == "f" or woman, seed)
-        face = [self.skin, hm, clay("bead", (0.004, 0.004, 0.005), 0.08, 0.0), clay("mouth", (0.20, 0.016, 0.018), 0.5, 0.0), clay("cheek", cheek, 0.7, 0.2), clay("clayteeth", (0.80, 0.76, 0.66), 0.5, 0.0)]
+        face = [self.skin, hm, clay("bead", (0.004, 0.004, 0.005), 0.08, 0.0), clay("mouth", (0.20, 0.016, 0.018), 0.5, 0.0), self.skin, clay("clayteeth", (0.80, 0.76, 0.66), 0.5, 0.0)]
         self.H.fix = lump(self.H.fix, 0.0035, 14, seed)
         P = self.H.at({}, 0)
         keep = [(f, m) for f, m in zip(self.H.F, self.H.M) if len(set(f)) == len(f)]
         self.head = mesh("head", P, [f for f, _ in keep], face, [m for _, m in keep])
-        b = np.zeros(len(P), np.float32)
-        b[:len(self.H.blush)] = self.H.blush  # fix comes first in the head's vertices
-        self.head.data.attributes.new("blush", "FLOAT", "POINT").data.foreach_set("value", b)
+        flush = np.zeros(len(P), np.float32)
+        flush[:len(self.H.blush)] = self.H.blush
+        self.head.data.attributes.new("blush", "FLOAT", "POINT").data.foreach_set("value", flush)
         self.extra = []  # fixed to the head, in head units
         if beard:
             self.extra.append((mesh("beard", *self._beard(), hm), None))
@@ -253,6 +269,7 @@ class Puppet:
             if kind in SPLIT:
                 o.data.attributes.new("open", "FLOAT", "POINT").data.foreach_set("value", SPLIT[kind].astype(np.float32))
             self.parts.append((o, V, self._weights(kind, V)))
+        self.bare = {}  # side: how far down the forearm (0 to 1) a rolled sleeve still reaches
         self.hands = {}
         self.shoes = {}
         for s in "LR":
@@ -371,6 +388,13 @@ class Puppet:
                 P = (V - a) @ R.T + b
             else:
                 P = sum(w[1][i][:, None] * ((V - M[b][1]) @ M[b][0].T + M[b][2]) for i, b in enumerate(w[0]))
+                for s, uc in self.bare.items():  # a rolled-up sleeve: past the cuff the sleeve shrinks to a core inside the bare forearm
+                    if "fa" + s in w[0]:
+                        el, wr = M["fa" + s][2], end[s][0]
+                        u = (P - el) @ (wr - el) / ((wr - el) @ (wr - el))
+                        k = w[1][w[0].index("fa" + s)] ** 2 * np.clip((u - uc) / 0.10, 0, 1)
+                        core = el + np.minimum(u, 0.97)[:, None] * (wr - el)
+                        P = P + (core - P) * (0.55 * k)[:, None]
             self._co(o, P, at, yaw)
         # head: x to the puppet's right, f forward, u up
         Rh = R0 @ rot("Z", head[0]) @ rot("X", -head[1]) @ rot("Y", head[2])
@@ -386,24 +410,33 @@ class Puppet:
         for s in "LR":
             wr, d = end[s]
             sd = 1 if s == "L" else -1
-            kind = "write" if s in (write or {}) else "fist" if s in grip else "flat" if s in (palm or {}) else "down" if s in (down or {}) else "mitt"
-            if kind == "write":  # write[s] = (nib, the page's axes as columns): the hand sits on the page, the arm only follows it
-                V, F = pen_hand()[:2]
-                mark, V = V, V * WRITE_K @ write[s][1].T + write[s][0]
+            # the back of a hand that nobody poses faces away from the body, its thumb forward (arm down) or up (arm out)
+            out = unit(np.cross(M["fa" + s][0] @ A([0, -1.0, 0]), d) * -sd)
+            across = float(np.clip((-d[0] * sd - 0.20) / 0.35, 0, 1))  # a forearm laid across the body: the palm rests on it, the back to the front
+            out = out * (1 - across) + A([0.25 * sd, -1.0, 0.25]) * across
+            if s in (write or {}):  # (nib, the page's axes as columns): the hand sits on the page, the arm only follows it
+                kind, (V, F) = "write", pen_hand()[:2]
+                V = V * WRITE_K @ write[s][1].T + write[s][0]
+            elif s in grip:
+                kind, (V, F) = "fist", clayhand.grip(*grip[s], wr, sd)
+            elif s in (palm or {}):  # open, the palm facing palm[s] (or palm[s] = palm direction, finger direction[, pose])
+                q = palm[s] if len(palm[s]) != 3 or not isinstance(palm[s][0], (int, float)) else (palm[s], d)
+                kind = q[2] if len(q) > 2 else "flat"
+                V, F = clayhand.place(kind, wr, q[1], -A(q[0], float), sd)
+            elif s in (down or {}):  # at rest, its back facing down[s]; the fingers level out from the forearm
+                n = unit(A(down[s], float))
+                kind = "desk"
+                V, F = clayhand.place(kind, wr + n * 0.010, d - n * (d @ n) * 0.9, n, sd)
             else:
-                if kind == "fist":
-                    V, F = fist(*grip[s], wr, d)
-                else:  # one smooth skin, fused once and turned into place: no sausage seams, and the marks stay put
-                    y = down[s] if kind == "down" else (palm[s][0] if len(palm[s]) == 2 else palm[s]) if kind == "flat" else M["fa" + s][0] @ A([0, -1.0, 0])
-                    V, F = soft(kind, wr, unit(A(palm[s][1], float)) if kind == "flat" and len(palm[s]) == 2 else d, y, sd)
+                kind = "relaxed"
+                V, F = clayhand.place(kind, wr, d, out, sd)
             me = self.hands[s].data
-            if len(me.vertices) != len(V) or me.get("kind") != kind:  # rebuilt whenever the hand type changes, not only its vertex count
+            if me.get("kind") != kind:
                 me.clear_geometry()
-                me.from_pydata([tuple(v) for v in V], [], [f for f in F if len(set(f)) == len(f)])
+                me.from_pydata([tuple(v) for v in V], [], F)
                 me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
                 me["kind"] = kind
-                dn, o = A([0.0, 0.0, -1.0]), A([0.0, 0, 0])  # marks laid out on a hand in one fixed pose, whichever frame a render starts on
-                rest(me, mark if kind == "write" else fist((0, 0, -0.085), (0, 1, 0), o, dn)[0] if kind == "fist" else _soft(kind, sd)[0])
+                rest(me, pen_hand()[0] if kind == "write" else clayhand.shape(kind)[0])
             self._co(self.hands[s], V, at, yaw)
         return self
 
@@ -416,63 +449,6 @@ class Puppet:
         P = (np.asarray(P) * self.size) @ rot("Z", yaw).T + A(at, float)
         o.data.vertices.foreach_set("co", np.ascontiguousarray(P, np.float32).ravel())
         o.data.update()
-
-
-def mitt(wr, d, side, thumb=None):
-    """A relaxed hand of clay, a little curled, thumb forward."""
-    f = A(thumb or [-0.6 * side, -0.5, 0.8], float)  # never along a hand in any of our poses, so the thumb cannot flip over
-    f = unit(f - d * (f @ d))
-    P = [capsule(wr - d * 0.01, wr + d * 0.052, 0.038, 0.045, flat=0.80, ref=f), capsule(wr + d * 0.03 + f * 0.036, wr + d * 0.074 + f * 0.058, 0.019, 0.016, ref=f)]
-    for i, n in enumerate((0.100, 0.114, 0.118, 0.108)):  # four fingers side by side, the last next to the thumb
-        P.append(capsule(wr + d * 0.05 + f * (0.0200 * (i - 1.5)), wr + d * n + f * (0.0215 * (i - 1.5) + 0.006), 0.0165, 0.0145, 14, 5, ref=f))
-    return merge(P)
-
-
-def flat(wr, d, n, side):
-    """An open hand, fingers spread a little: the palm faces n (puppet frame); n may be (normal, finger direction), else the fingers run on from the forearm."""
-    if len(n) == 2:
-        n, d = n[0], unit(A(n[1], float))
-    n = unit(A(n, float) - d * (A(n, float) @ d))
-    s = np.cross(d, n) * -side  # towards the thumb
-    P = [capsule(wr - d * 0.01, wr + d * 0.075, 0.046, 0.050, flat=0.42, ref=s)]
-    for o in (-1.5, -0.5, 0.5, 1.5):  # short thick fingers side by side, touching, curled a little towards the palm
-        b = wr + d * 0.072 - s * (0.0215 * o + 0.003)
-        L = 0.044 - 0.006 * abs(o)
-        m = b + d * L * 0.55
-        P += [capsule(b, m, 0.0175, 0.0170, 12, 4), capsule(m, m + unit(d + n * 0.20) * L * 0.5, 0.0170, 0.0155, 12, 4)]  # a slight curl: more reads as a claw
-    P.append(capsule(wr + d * 0.020 + s * 0.040, wr + d * 0.050 + s * 0.080 + n * 0.012, 0.020, 0.017, 12, 4))  # the thumb, held apart
-    return merge(P)
-
-
-def down_hand(wr, d, n, side):
-    """A hand at rest: the back of it faces n (up, on a desk), the fingers side by side and bent down over the edge of the palm, the thumb along them."""
-    n = unit(A(n, float))
-    d = unit(d - n * (d @ n) * 0.85)
-    n = unit(n - d * (n @ d))
-    s, wr = np.cross(d, n) * side, wr + n * 0.012  # s: towards the thumb
-    P = [capsule(wr - d * 0.012, wr + d * 0.062, 0.040, 0.047, flat=0.62, ref=s)]
-    for o, L in zip((-1.5, -0.5, 0.5, 1.5), (0.034, 0.042, 0.044, 0.038)):  # fingers lying forward on the desk, only the tips eased down: bent down they read as fists
-        b = wr + d * 0.058 + s * 0.0205 * o + n * 0.002
-        m = b + d * L - n * 0.006
-        P += [capsule(b, m, 0.0180, 0.0170, 12, 4), capsule(m, m + d * 0.018 - n * 0.008, 0.0170, 0.0150, 12, 4)]
-    P.append(capsule(wr + d * 0.018 + s * 0.036 - n * 0.008, wr + d * 0.070 + s * 0.058 - n * 0.016, 0.020, 0.0165, 12, 4))  # the thumb, along the side
-    return merge(P)
-
-
-@functools.lru_cache(None)
-def _soft(kind, side):
-    """A mitt, flat or down hand fused into one smooth skin, once, in its own frame: x along the fingers, y the facing (thumb, palm or back)."""
-    o, ex, ey = A([0.0, 0, 0]), A([1.0, 0, 0]), A([0, 1.0, 0])
-    V, F = fuse([mitt(o, ex, side, tuple(ey)) if kind == "mitt" else flat(o, ex, (ey, ex), side) if kind == "flat" else down_hand(o, ex, ey, side)], 0.004, 5)
-    return lump(V, 0.0012, 22), F
-
-
-def soft(kind, wr, d, y, side):
-    """_soft(kind) turned so its fingers run along d and its facing is y (made square to d), at the wrist wr."""
-    d = unit(A(d, float))
-    y = unit(A(y, float) - d * (A(y, float) @ d))
-    V, F = _soft(kind, side)
-    return A(wr, float) + V @ np.stack([d, y, np.cross(d, y)]), F
 
 
 WRITE_K = 0.85  # the writing hand's size on a figure
@@ -495,17 +471,3 @@ def pen_hand():
     P.append(capsule((0.116, -0.096, 0.044), wrist + (0.03, -0.05, 0), 0.036, 0.032))
     V, F = fuse(P, 0.004, 5)
     return lump(V, 0.0012, 22), F, d, wrist
-
-
-def fist(c, axis, wr, d):
-    """Four rolled fingers and a thumb closed round a bar through c along `axis`."""
-    c, ax = A(c, float), unit(A(axis, float))
-    back = unit((wr - c) - ax * ((wr - c) @ ax))
-    side = np.cross(ax, back)
-    P = [capsule(wr, c + back * 0.040, 0.038, 0.044, ref=ax), egg(c + back * 0.036, (0.046, 0.046, 0.050))]
-    for i in range(4):
-        o = c + ax * (0.030 * (i - 1.5))
-        pts = [o + 0.040 * (back * math.cos(a) + side * math.sin(a)) for a in np.linspace(0.4, 4.0, 6)]
-        P += [capsule(p, q, 0.0185, 0.0185, 12, 4, ref=ax) for p, q in zip(pts, pts[1:])]
-    P.append(capsule(c + back * 0.030 - side * 0.034 + ax * 0.03, c - back * 0.022 - side * 0.040 + ax * 0.050, 0.021, 0.018))
-    return merge(P)

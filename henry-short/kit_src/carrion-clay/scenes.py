@@ -177,8 +177,8 @@ def bare_arm(p, side, m, bumps=None, roll=1.0, big=1.0):
     roll: 0 sleeve down at the wrist, 1 rolled to the elbow (the bare skin and bumps show below the cuff). big scales the bumps."""
     key = "arm" + side
     if key not in p.__dict__:
-        p.__dict__[key] = (mesh("forearm", *capsule((0, 0, 0), (0, 0, 0.24), 0.080, 0.074, 16, 6), p.skin),  # thick enough that the coat sleeve never pokes through as dark dots
-                           mesh("cuff", *merge([egg((0, 0, 0), (0.088, 0.088, 0.045))]), m),
+        p.__dict__[key] = (mesh("forearm", *capsule((0, 0, 0), (0, 0, 0.24), 0.064, 0.043, 24, 6), p.skin),  # tapers to the wrist; the sleeve under it is shrunk in pose() (p.bare)
+                           mesh("cuff", *merge([egg((0, 0, 0), (0.080, 0.080, 0.042))]), m),
                            [mesh("bump", *egg((0, 0, 0), (0.016, 0.016, 0.012)), clay("wart", (0.70, 0.05, 0.04), 0.5, 0.05)) for _ in (bumps or [])])
     fa, cuff, bs = p.__dict__[key]
     el, wr = p.joint[side]
@@ -192,7 +192,7 @@ def bare_arm(p, side, m, bumps=None, roll=1.0, big=1.0):
     x /= np.linalg.norm(x) + 1e-9
     y = np.cross(d / np.linalg.norm(d), x)
     for o, (u, a) in zip(bs, bumps or []):
-        o.location = V(tuple(el + d * u + (x * math.cos(a) + y * math.sin(a)) * (0.064 + 0.004 * big)))
+        o.location = V(tuple(el + d * u + (x * math.cos(a) + y * math.sin(a)) * (0.062 - 0.021 * u)))
         o.scale = (big, big, big)
         o.hide_render = o.hide_viewport = u < uc + 0.04
 
@@ -297,9 +297,10 @@ def shot_01a():
     def frame(t):
         # Hook acting on the words: hands clasped at his chest, begging; one slow press forward on "begged" (1.90-2.45 s); turns to one doctor,
         # then the other; hands open, palms up, on "infect him" (3.56-4.34 s); clasped again. Mouth moving, a blink, brows shifting.
-        cl = lambda x: (x * 0.032, -0.44, 1.05)  # noqa: E731  clasped in front of his chest, below the chin
+        cl = lambda x: tuple(A([x * 0.024, -0.44, 1.05]) + x * HALF)  # noqa: E731  clasped in front of his chest, below the chin
         op = lambda x: (x * 0.18, -0.47, 1.06)  # noqa: E731  opened out over the desk
-        pr = lambda x: (x * 0.032, -0.53, 1.08)  # noqa: E731  the clasped hands pressed slowly forward to them on "begged"
+        pr = lambda x: tuple(A([x * 0.024, -0.53, 1.08]) + x * HALF)  # noqa: E731  the clasped hands pressed slowly forward to them on "begged"
+        HALF = A([0, -0.0075, -0.0055])  # half a finger's width along the thumbs: the clasped fingers interlock
         hand = lambda x: ((0.0, cl(x)), (1.80, cl(x)), (2.45, pr(x)), (2.85, pr(x)), (3.30, cl(x)), (3.50, cl(x)), (4.10, pr(x)), (6.1, pr(x)))  # noqa: E731  on "infect him" pressed forward once more, then held
         opened = False  # hands stay clasped the whole shot: open palms read as deformed
         look = ((0.0, (0.0, -0.06, 0)), (0.7, (0.24, -0.08, 0.05)), (2.55, (0.24, -0.06, 0.05)), (3.0, (-0.24, -0.08, -0.05)), (3.55, (-0.24, -0.08, -0.05)),
@@ -310,7 +311,7 @@ def shot_01a():
              face=dict(plead=((0, 0.70), (2.0, 1.0), (3.2, 0.85), (4.0, 1.0), (6.0, 0.9)), dread=((0, 0.10), (2.2, 0.35), (3.4, 0.15), (5.0, 0.30)),
                        say=say, shut=((1.20, 0.0), (1.28, 0.9), (1.38, 0.0), (5.05, 0.0), (5.13, 0.9), (5.23, 0.0))),
              palm={"L": ((0.1, -0.55, 1), (0.25, -1, 0.25)), "R": ((-0.1, -0.55, 1), (-0.25, -1, 0.25))} if opened else  # palms up to the doctors
-                  {"L": ((-1, 0, 0), (0, -0.35, 1)), "R": ((1, 0, 0), (0, -0.35, 1))})  # palms pressed together, fingers up
+                  {"L": ((-1, 0, 0), (0, -0.75, 1), "clasp"), "R": ((1, 0, 0), (0, -0.75, 1), "clasp")})  # clasped: the fingers of each hand folded between the other's
         seated(a, t, pa, 0.18, 2.0, head=(0.10, -0.10, 0), face=dict(frown=0.3, focus=0.3))
         seated(b, t, pb, -0.18, 3.0, head=(-0.10, -0.10, 0), face=dict(frown=0.2, focus=0.3))
     return frame  # camera locked: he carries the movement
@@ -422,6 +423,7 @@ def shot_07():
     cam = camera((0.55, -1.75, 1.22), (-0.22, 0.35, 0.80), 31, 2.4, (-0.2, 0.3, 1.05))
     p0 = cam.location.copy()
     UP = {"L": ((0, 0, 1), (0.30, -1, 0.05)), "Lx": ((0, -0.2, 1), (-0.25, -1, 0.0))}
+    him.bare = {"L": 0.02, "R": 0.02}
     TAKE = 2.75  # Friend 1 takes the lancet from his shaking hand
     feet0 = stance(H, 0.0, him.size)
     home = world_of_at(P1, Y1, f1.size, (-0.12, -0.28, 0.98))  # where Friend 1 brings the lancet back to, by his own chest
@@ -593,6 +595,7 @@ def in_bed(p, t, W, yaw, sd, **kw):
     """Sitting up against the pillow under the blanket (as the accelerator patient)."""
     kw.setdefault("lean", (-0.16, 0))
     kw.setdefault("poles", {"L": (0.9, 0.1, -0.4), "R": (-0.9, 0.1, -0.4)})
+    kw.setdefault("down", {"L": (0.25, 0, 1), "R": (-0.25, 0, 1)})  # hands lying on the blanket
     at = W((0, 0.42, 0))
     return play(p, t, (at[0], at[1], -0.10), yaw, sd, **kw)
 
@@ -808,7 +811,8 @@ def shot_11():
         page1 = page_axes(tip_)
         wnib = read + rz(Y1) @ page1 @ A([0.045, -0.01, 0.020])  # no writing: the pen rests still on the page from frame 0
         play(f1, t, P1, Y1, 2.0, lean=((0, (0.10, 0)), (LOOK, (0.10, 0)), (LOOK + 0.6, (-0.04, 0))),
-             L=tuple(frame_of(f1, P1, Y1, read) + A([0.11, 0, -0.01])), write={"R": (frame_of(f1, P1, Y1, wnib), page1)},
+             L=tuple(frame_of(f1, P1, Y1, read) + page1 @ A([-0.185, -0.02, -0.036])), palm={"L": (page1 @ A([0, 0, 1.0]), page1 @ A([1.0, 0.15, 0]), "hold")},  # his left under the book, the thumb over its edge
+             write={"R": (frame_of(f1, P1, Y1, wnib), page1)},
              head=((0, (0.0, -0.40, 0)), (LOOK, (0.0, -0.40, 0)), (LOOK + 0.45, (0.10, -0.06, 0.0)), (2.4, (0.12, -0.08, 0.04))),
              gaze=((0, (0, -0.8)), (LOOK - 0.1, (0, -0.8)), (LOOK + 0.15, (0.5, -0.1)), (2.0, (0.5, -0.1))),
              face=dict(focus=((0, 0.7), (LOOK, 0.6), (LOOK + 0.3, 0.0)), awe=((LOOK, 0.0), (LOOK + 0.4, 0.7), (2.2, 0.5)), dread=((LOOK + 0.3, 0.0), (1.6, 0.6)), grief=((1.6, 0.0), (2.8, 0.35))))
@@ -1194,6 +1198,7 @@ def shot_04():
                   head=((0, (0.20, -0.40, 0)), (2.0, (0.25, -0.50, 0.05)), (3.4, (0.25, -0.48, 0.05)), (4.1, (0.05, 0.02, 0.0)), (5.6, (0.02, 0.04, 0.0))),
                   gaze=((0, (0.3, -0.8)), (3.5, (0.3, -0.8)), (4.0, (0, 0))),
                   face=dict(focus=((0, 0.4), (2.0, 0.6), (3.5, 0.2)), frown=((1.8, 0.0), (2.6, 0.6)), dread=((2.4, 0.0), (3.2, 0.5), (4.2, 0.7)), fear=((3.6, 0.0), (4.3, 0.45))))
+        him.bare = {"L": 0.02 + 0.98 * (1 - roll)}
         play(him, t, H, Y, 1.0, R=(-0.10, -0.30, 0.98), **kw)
         el, wr = him.joint["L"]
         cuff = el + (wr - el) * (0.02 + 0.98 * (1 - roll))
@@ -1291,12 +1296,13 @@ def shot_15b():
         at = PO
         R = tuple(A([-0.14, -0.34, 1.38]) * (1 - lower) + A([-0.18, -0.22, 0.92]) * lower)  # raised before him, then lowered
         yo = toward(PO, (0.70, -1.25)) - 0.65  # three-quarters to camera, half turned to the crowd; his body never turns
-        play(off, t, at, yo, 50.0, R=R, L=(0.20, -0.16, 0.98),
+        play(off, t, at, yo, 50.0, R=R, L=(0.20, -0.16, 0.98), grip={"R": (R, (1, 0, 0))},  # the bottom edge of the paper in his fist
              head=((0, (0.30, 0.02, 0)), (1.2, (0.30, 0.02, 0)), (2.0, (0.10, -0.32, 0))), gaze=((0, (0.3, 0)), (1.3, (0.3, 0)), (1.9, (0, -0.6))),
              face=dict(dread=((0.3, 0.2), (1.2, 0.5)), plead=((1.2, 0.0), (2.0, 0.5))))  # lowers the paper and looks down
         hand = world_of(off, R)
-        sheet.location = V(tuple(hand + A([0, 0, 0.02])))
-        sheet.rotation_euler = (math.pi / 2 * (1 - lower), 0, off.yaw)  # held up facing them, then lowered flat
+        tilt = math.radians(100 + 65 * lower)  # held up facing them, then tipped down in front of him
+        sheet.location = V(tuple(hand + rz(off.yaw) @ A([0, math.cos(tilt), math.sin(tilt)]) * 0.15))
+        sheet.rotation_euler = (tilt, 0, off.yaw)
     return frame  # camera locked
 
 
@@ -1323,7 +1329,7 @@ def shot_15a():
         # the official: the paper up, slammed down at 0.9, then a hard point at them
         R = keys(t, (0.0, (-0.20, -0.30, 1.45)), (0.55, (-0.16, -0.34, 1.62)), (0.90, (-0.10, -0.44, 1.17)), (1.25, (-0.10, -0.44, 1.18)), (1.70, (-0.04, -0.72, 1.42)))
         play(off, t, PO, YO, 5.0, R=R, L=(0.22, -0.36, 1.17), lean=((0.5, (0.02, 0)), (0.9, (0.14, 0)), (1.7, (0.10, 0))),
-             palm={"R": ((-1, 0, 0), (0, -1, 0.1))} if t > 1.4 else None,
+             palm={"R": ((0, 0, -1), (0, -1, 0.1), "point")} if t > 1.4 else None, down={"L": (0, 0, 1), "R": (0, 0, 1)},
              head=((0, (0, -0.15, 0)), (0.9, (0, -0.30, 0)), (1.5, (0, 0.0, 0))), gaze=((0, (0, -0.4)), (1.4, (0, 0))),
              face=dict(frown=0.7, shout=((0.8, 0.0), (0.95, 0.8), (1.3, 0.3), (1.7, 0.8), (2.3, 0.6))))
         hand = world_of(off, R)
@@ -1341,7 +1347,7 @@ def shot_15a():
             x = xs1[k]  # already standing close
             side = (1 - k) * 0.10 * u  # the outer two lean in towards the middle one
             play(f, t, (x, FY, 0), toward((x, FY), PO), 11.0 + k,
-                 L=((2.4, (0.22, -0.12, 0.86)), (3.4, (0.16, -0.20, 0.98))), R=((2.4, (-0.22, -0.12, 0.86)), (3.4, (-0.16, -0.20, 0.98))),
+                 L=((2.4, (0.10, -0.24, 0.90)), (3.4, (0.055, -0.25, 0.96))), R=((2.4, (-0.10, -0.25, 0.92)), (3.4, (-0.055, -0.29, 0.99))),
                  lean=(0.02, side), head=(turn3q[k], 0.12, 0.04 * (k - 1)), gaze=(0.4 * math.copysign(1, turn3q[k]), 0.2),
                  face=dict(plead=((2.4, 0.5), (3.6, 0.8)), grief=0.25, awe=0.2))  # a small worried frown, brows up, mouth closed
         w = 1.0 if t >= W0 else 0.0  # a cut from the official to the friends
@@ -1549,6 +1555,8 @@ def cover(wide=False):
     else:
         camera((0.27, -0.30, 1.56), (0.32, 0.55, 1.16), 36,  # panned left: the lancet's handle and the holding hand come into frame
                 4.0, (0.50, 0.55, 0.95))  # close and from above: he looks up at us, the palm-up forearm shows its length
+
+    him.bare = {"R": 0.02}
 
     def frame(t):
         play(him, 3.0, H, Y, 1.0, crouch=SIT, feet=feet0, R=(-0.10, -0.56, 1.18),  # held out over the table towards us, clear of the top: the forearm shows its length
