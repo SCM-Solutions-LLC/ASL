@@ -1,6 +1,6 @@
 """Cuts the clay shots to the narration and mixes the sound.
   .venv-qwen/bin/python kit_src/safety-elevator/edit/build.py --frames /tmp/pv --every 2 --out /tmp/preview.mp4 [--size 540x960]
-Each shot is a folder of numbered frames (scenes.py --clip 0 END). Times are seconds in public/vo/safety-elevator.wav."""
+Each shot is a folder of numbered frames (scenes.py --clip 0 END) or a clip named after it. Times are seconds in public/vo/safety-elevator.wav."""
 import argparse
 import subprocess
 from pathlib import Path
@@ -27,11 +27,17 @@ if __name__ == "__main__":
     ap.add_argument("--frames", type=Path, required=True)
     ap.add_argument("--card", type=Path, required=True, help="folder of the follow card's PNG frames")
     ap.add_argument("--every", type=int, default=1, help="the --every the frames were rendered with")
+    ap.add_argument("--sharpen", action="store_true")
     ap.add_argument("--size", default="1080x1920")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     w, h = a.size.split("x")
 
+    for clip in a.frames.glob("*.mp4"):  # shots that arrive as clips from another machine are unpacked first
+        folder = a.frames / clip.stem
+        if not folder.exists():
+            folder.mkdir()
+            subprocess.run(["ffmpeg", "-v", "error", "-i", str(clip), "-start_number", "0", "-q:v", "1", str(folder / "%04d.jpg")], check=True)
     listing = a.frames / "film.txt"
     lines = []
     for name, _, n in shots():
@@ -50,7 +56,8 @@ if __name__ == "__main__":
         inputs += ["-i", REPO / f"public/sfx/{s}.wav"]
         fx.append(f"[{i + 4}:a]aresample=48000,asetrate={round(48000 * r)},aresample=48000,aformat=channel_layouts=stereo,volume={v},adelay={round(t * 1000)}:all=1[f{i}]")
         mix += f"[f{i}]"
-    picture = (f"[0:v]fps={FPS},scale={w}:{h}:flags=lanczos,unsharp=5:5:0.5[clay];"
+    sharpen = "unsharp=5:5:0.5" if a.sharpen else "null"  # only for frames rendered below full size
+    picture = (f"[0:v]fps={FPS},scale={w}:{h}:flags=lanczos,{sharpen}[clay];"
                f"[1:v]scale={w}:{h},tpad=stop_mode=clone:stop_duration=5,setpts=PTS+{CARD}/TB[card];"
                f"[clay][card]overlay=enable='gte(t,{CARD})':eof_action=pass,format=yuv420p[v]")
     sound = (f"[2:a]aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{END},asplit[vo][key];"
