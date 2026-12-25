@@ -306,7 +306,7 @@ def shot_01b():
     def frame(t):
         shake = 0.30 * math.sin(math.tau * 2.0 * (t - 0.05)) * float(keys(t, (0.0, 0.3), (0.2, 1), (1.3, 1), (1.6, 0.6)))
         seated(a, t, DOC_A, 0.05, 2.0, R=((0.0, REST_R), (0.4, (-0.20, -0.28, DESK_K + 0.06))), head=(-0.05 + shake, -0.08, 0), face=dict(frown=((0, 0.5), (0.3, 0.9))), lean=(0.05, 0))
-        seated(b, t, DOC_B, -0.05, 3.0, L=((0.0, REST_L), (0.35, (0.21, -0.40, 1.36)), (1.6, (0.21, -0.41, 1.37))), palm={"L": ((0.0, -1, 0.05), (0.05, 0.1, 1))},  # flat, upright, facing us, beside his chin f=2.6, z=0.7,
+        seated(b, t, DOC_B, -0.05, 3.0, L=((0.0, REST_L), (0.35, (0.12, -0.56, 1.25)), (1.6, (0.12, -0.57, 1.26))), palm={"L": ((-0.2, 1.0, 0.05), (0.05, -0.05, 1))},  # a "stop": flat, fingers up, palm to us, held out in front of his dark coat
                head=((0, (0.04, -0.04, 0)), (0.3, (0.02, 0.04, -0.06))), face=dict(frown=((0, 0.4), (0.3, 0.8))), lean=((0, (0, 0)), (0.35, (-0.05, 0))))
         cam.location = p0 + V((0, 0.06 * t, 0))
     return frame
