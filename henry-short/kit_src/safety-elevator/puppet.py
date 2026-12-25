@@ -208,13 +208,14 @@ SKIN = {"fair": (0.66, 0.36, 0.25), "tan": (0.50, 0.26, 0.16), "brown": (0.24, 0
 class Puppet:
     def __init__(self, seed=0, sex="m", skin="fair", hair="part", hairc=(0.05, 0.028, 0.015), coat=(0.03, 0.035, 0.07), vest=(0.45, 0.02, 0.03), legs=(0.09, 0.085, 0.09),
                  hat=None, hatc=(0.02, 0.02, 0.024), shawl=None, beard=False, old=False, size=1.0):
+        modern, sex = sex == "now", "m" if sex == "now" else sex  # "now": a woman of today, in trousers and an open cardigan
         self.o, self.size, self.sex, self.hat, self.beard = [], size, sex, hat, beard
         c = SKIN[skin]
         k = 0.45 if c[0] > 0.35 else 0.12
         self.skin = clay("clayskin", c)
         cheek = tuple(a * (1 - k) + k * b for a, b in zip(c, (0.80, 0.10, 0.09)))
         hm = clay("clayhair", hairc, 0.7, 0.6)
-        self.H = Head(hair, hat, old, sex == "f", seed)
+        self.H = Head(hair, hat, old, sex == "f" or modern, seed)
         face = [self.skin, hm, clay("bead", (0.004, 0.004, 0.005), 0.08, 0.0), clay("mouth", (0.20, 0.016, 0.018), 0.5, 0.0), clay("cheek", cheek, 0.7, 0.2), clay("clayteeth", (0.80, 0.76, 0.66), 0.5, 0.0)]
         self.H.fix = lump(self.H.fix, 0.0035, 14, seed)
         P = self.H.at({}, 0)
@@ -245,7 +246,7 @@ class Puppet:
                 v = merge([egg((0, -0.045, 0.040), (0.062, 0.112, 0.050)), egg((0, 0.035, 0.050), (0.052, 0.060, 0.062))])
                 v[0][:, 2] = np.maximum(v[0][:, 2], 0.0)
                 self.shoes[s] = mesh("shoe", *v, clay("shoe", (0.022, 0.015, 0.012), 0.35, 0.15))
-        if sex == "m":  # white shirt front and a cravat
+        if sex == "m" and not modern:  # white shirt front and a cravat
             self.collar = mesh("collar", *merge([egg((0, -0.040, 1.268), (0.088, 0.070, 0.036)), egg((0.038, -0.118, 1.238), (0.040, 0.020, 0.024)), egg((-0.038, -0.118, 1.238), (0.040, 0.020, 0.024)), egg((0, -0.126, 1.238), (0.017, 0.018, 0.019))]), clay("linen", (0.72, 0.69, 0.62), 0.8, 0.3))
             self.parts.append((self.collar, A([v.co[:] for v in self.collar.data.vertices]), None))
             B = [egg((0, -0.158 - 0.004 * i, 1.10 - 0.062 * i), (0.011, 0.008, 0.011)) for i in range(4)]
