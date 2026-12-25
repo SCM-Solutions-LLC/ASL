@@ -886,18 +886,33 @@ def shot_08():
     right hand, cuff and pen come in from the lower right. The ink line grows behind the nib, left to right, along one ruled line
     below the lines already written. Camera locked."""
     H, Y = A([0.0, 0.24, 0]), math.pi / 2  # facing the table (+x); his right is -y
-    lamproom(stool=(-0.02, 0.24), lampat=(0.70, 0.46), book=False)
+    lamproom(stool=(-0.02, 0.24), lampat=(0.70, 0.46), book=False, lampw=45)  # the lamp a hand's length away: turned down, his skin keeps its light brown
     page, yb = A([0.47, 0.20, 0.775]), -math.pi / 2  # page top away from him (+x, up on screen), lines running to his right (-y, right on screen)
     notebook(tuple(page), yb)
     him, nib = carrion(), pen(quill=True)
     x0, x1, row = 0.071 - 0.058, 0.071 + 0.058, -0.080  # the right-hand page: the next ruled line, below the written ones
     line = lambda u: page + rz(yb) @ A([x0 + (x1 - x0) * u, row, 0.0205])  # noqa: E731
-    n = 240  # the wet ink: a strip along the line with a 1.5 mm letter wiggle, revealed from the left as the nib passes
+    n = 240  # the wet ink: a strip along the line, revealed from the left as the nib passes
+    rng = np.random.default_rng(1885)  # fixed: the same handwriting every run
+    marks, q = [], 0.0  # letters of uneven width and height, in words with small gaps
+    while q < 1.0:
+        for _ in range(int(rng.integers(3, 7))):
+            w = float(rng.uniform(0.045, 0.085))
+            marks.append((q, q + w, float(rng.uniform(0.0008, 0.0022)), True))
+            q += w
+        marks.append((q, q + float(rng.uniform(0.035, 0.05)), 0.0, False))  # a word gap
+        q = marks[-1][1]
+    def hand_at(q):
+        for a, b_, h, ink_ in marks:
+            if a <= q < b_:
+                return h * math.sin(math.pi * (q - a) / (b_ - a)) * (1 if int(a * 97) % 2 else -1), ink_
+        return 0.0, False
     VV = []
     for k in range(n):
         q = k / (n - 1)
-        wig = 0.0015 * math.sin(2 * math.pi * 14 * q)  # about 14 letters along the line
-        VV += [(q, wig - 0.0012, 0.0), (q, wig + 0.0012, 0.0)]
+        wig, on = hand_at(q)
+        half = 0.0012 if on else 0.0  # no ink in a word gap
+        VV += [(q, wig - half, 0.0), (q, wig + half, 0.0)]
     ink = mesh("wetink", VV, [(2 * k, 2 * k + 2, 2 * k + 3, 2 * k + 1) for k in range(n - 1)], clay("ink", (0.18, 0.08, 0.04), 0.7, 0.1))
     ink.location, ink.rotation_euler = V(tuple(line(0.0) + A([0, 0, 0.0005]))), (0, 0, yb)
     cam = camera((0.438, 0.129, 1.24), (0.438, 0.129, 0.0), 50, 4.0, tuple(line(0.5)))
@@ -908,7 +923,7 @@ def shot_08():
 
     def frame(t):
         u = float(np.clip(t / 2.2, 0.0, 1.0))  # one steady line over the whole shot, no jump back
-        tip = line(u) + rz(yb) @ A([0.0, 0.0015 * math.sin(2 * math.pi * 14 * u), 0.0])  # on the ink's own wiggle
+        tip = line(u) + rz(yb) @ A([0.0, hand_at(u)[0], 0.0]) + A([0, 0, 0.0 if hand_at(u)[1] else 0.002])  # on the ink's own line, lifted a hair across a word gap
         g = frame_of(him, H, Y, tip + back * 0.11) + A([0, 0, SIT])  # frame_of is for standing actors: a seated one's frame sits SIT higher
         play(him, t, H, Y, 1.0, crouch=SIT, feet=feet0, lean=(0.08, 0), grip={"R": (g, tuple(rz(Y).T @ -back))}, R=tuple(g),
              L=(0.20, -0.20, 1.06), head=(0.10, -0.20, 0), gaze=(-0.2, -0.9), face=dict(focus=0.9))
