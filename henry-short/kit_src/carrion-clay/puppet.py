@@ -388,7 +388,11 @@ class Puppet:
                 V, F = pen_hand()[:2]
                 mark, V = V, V * WRITE_K @ write[s][1].T + write[s][0]
             else:
-                V, F = down_hand(wr, d, down[s], sd) if kind == "down" else fist(*grip[s], wr, d) if kind == "fist" else flat(wr, d, palm[s], sd) if kind == "flat" else mitt(wr, d, sd, tuple(M["fa" + s][0] @ A([0, -1.0, 0])))
+                if kind == "fist":
+                    V, F = fist(*grip[s], wr, d)
+                else:  # one smooth skin, fused once and turned into place: no sausage seams, and the marks stay put
+                    y = down[s] if kind == "down" else (palm[s][0] if len(palm[s]) == 2 else palm[s]) if kind == "flat" else M["fa" + s][0] @ A([0, -1.0, 0])
+                    V, F = soft(kind, wr, unit(A(palm[s][1], float)) if kind == "flat" and len(palm[s]) == 2 else d, y, sd)
             me = self.hands[s].data
             if len(me.vertices) != len(V) or me.get("kind") != kind:  # rebuilt whenever the hand type changes, not only its vertex count
                 me.clear_geometry()
@@ -396,7 +400,7 @@ class Puppet:
                 me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
                 me["kind"] = kind
                 dn, o = A([0.0, 0.0, -1.0]), A([0.0, 0, 0])  # marks laid out on a hand in one fixed pose, whichever frame a render starts on
-                rest(me, mark if kind == "write" else down_hand(o, A([0.0, -1.0, 0]), (0, 0, 1), sd)[0] if kind == "down" else fist((0, 0, -0.085), (0, 1, 0), o, dn)[0] if kind == "fist" else flat(o, dn, (A([0.0, -1.0, 0]), dn), sd)[0] if kind == "flat" else mitt(o, dn, sd)[0])
+                rest(me, mark if kind == "write" else fist((0, 0, -0.085), (0, 1, 0), o, dn)[0] if kind == "fist" else _soft(kind, sd)[0])
             self._co(self.hands[s], V, at, yaw)
         return self
 
@@ -444,12 +448,28 @@ def down_hand(wr, d, n, side):
     n = unit(n - d * (n @ d))
     s, wr = np.cross(d, n) * side, wr + n * 0.012  # s: towards the thumb
     P = [capsule(wr - d * 0.012, wr + d * 0.062, 0.040, 0.047, flat=0.62, ref=s)]
-    for o, L in zip((-1.5, -0.5, 0.5, 1.5), (0.026, 0.033, 0.035, 0.030)):
-        b = wr + d * 0.062 + s * 0.0215 * o + n * 0.004
-        m = b + d * L - n * 0.007
-        P += [capsule(b, m, 0.0185, 0.0180, 12, 4), capsule(m, m + d * 0.010 - n * 0.026, 0.0180, 0.0160, 12, 4)]
-    P.append(capsule(wr + d * 0.018 + s * 0.036 - n * 0.006, wr + d * 0.066 + s * 0.055 - n * 0.018, 0.020, 0.0165, 12, 4))
+    for o, L in zip((-1.5, -0.5, 0.5, 1.5), (0.034, 0.042, 0.044, 0.038)):  # fingers lying forward on the desk, only the tips eased down: bent down they read as fists
+        b = wr + d * 0.058 + s * 0.0205 * o + n * 0.002
+        m = b + d * L - n * 0.006
+        P += [capsule(b, m, 0.0180, 0.0170, 12, 4), capsule(m, m + d * 0.018 - n * 0.008, 0.0170, 0.0150, 12, 4)]
+    P.append(capsule(wr + d * 0.018 + s * 0.036 - n * 0.008, wr + d * 0.070 + s * 0.058 - n * 0.016, 0.020, 0.0165, 12, 4))  # the thumb, along the side
     return merge(P)
+
+
+@functools.lru_cache(None)
+def _soft(kind, side):
+    """A mitt, flat or down hand fused into one smooth skin, once, in its own frame: x along the fingers, y the facing (thumb, palm or back)."""
+    o, ex, ey = A([0.0, 0, 0]), A([1.0, 0, 0]), A([0, 1.0, 0])
+    V, F = fuse([mitt(o, ex, side, tuple(ey)) if kind == "mitt" else flat(o, ex, (ey, ex), side) if kind == "flat" else down_hand(o, ex, ey, side)], 0.004, 5)
+    return lump(V, 0.0012, 22), F
+
+
+def soft(kind, wr, d, y, side):
+    """_soft(kind) turned so its fingers run along d and its facing is y (made square to d), at the wrist wr."""
+    d = unit(A(d, float))
+    y = unit(A(y, float) - d * (A(y, float) @ d))
+    V, F = _soft(kind, side)
+    return A(wr, float) + V @ np.stack([d, y, np.cross(d, y)]), F
 
 
 WRITE_K = 0.85  # the writing hand's size on a figure
