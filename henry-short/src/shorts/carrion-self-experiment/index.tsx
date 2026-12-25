@@ -12,7 +12,8 @@ import type { Short } from "../types";
 // scene rendered on the owner's Mac (tools/blender/carrion_world.py, clips in public/3d/carrion/);
 // no likeness of the real Carrión is claimed, and the inoculation is shown without blood (C1).
 //
-// VO: Qwen3-TTS channel voice (`npm run tts:qwen -- carrion-self-experiment`), script in
+// VO: a man's voice at the owner's request (Dec 25), so Kokoro am_michael, the D3 fallback, not the female channel voice
+// (`npm run tts -- carrion-self-experiment --voice am_michael --speed 1.1 --trim 0.3`), script in
 // script/carrion-self-experiment.txt, fact-checked in factcheck/carrion-self-experiment.json.
 // No burned-in captions (E5), no headline box, no white text blocks (owner, Dec 11/14): only yellow
 // tags, kept above the bottom fifth where the platforms draw their captions.
