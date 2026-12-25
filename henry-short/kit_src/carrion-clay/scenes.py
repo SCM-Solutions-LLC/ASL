@@ -81,8 +81,10 @@ def glow(col, k):
 
 # ---- the cast ----------------------------------------------------------------------------------------------------------------
 
-def carrion():
-    """Carrión: young, light-brown skin, black side-parted hair, dark coat, grey waistcoat, white neck cloth."""
+def carrion(night=False):
+    """Carrión: young, light-brown skin, black side-parted hair, dark coat, grey waistcoat, white neck cloth; night: a nightshirt, in bed."""
+    if night:
+        return Puppet(5, "m", "tan", "part", BLACK, (0.66, 0.64, 0.58), (0.66, 0.64, 0.58), (0.66, 0.64, 0.58), size=1.0)
     return Puppet(5, "m", "tan", "part", BLACK, COAT, (0.20, 0.20, 0.21), LEGS, size=1.0)
 
 
@@ -532,9 +534,10 @@ def yellowing(p):
     """Returns set(k): his skin (face and hands) moves from its own brown to a natural straw tone, k from 0 to 1."""
     ramp = next(n for n in p.skin.node_tree.nodes if n.type == "VALTORGB")
     c0 = [A(e.color[:3]) for e in ramp.color_ramp.elements]
-    straw = A([0.60, 0.45, 0.16])
+    straw = A([0.50, 0.36, 0.13])
 
     def set_(k):
+        k *= 0.55  # a slow natural straw tone over his own brown, never lemon
         for e, c in zip(ramp.color_ramp.elements, c0):
             e.color = (*(c * (1 - k) + straw * (c.mean() / c0[1].mean()) * k), 1)
     return set_
@@ -555,14 +558,14 @@ def shot_09():
     Y = -math.pi / 2
     W = bed(CARRION_BED, Y, made=False)
     drape(W)
-    table_lamp((WARD_X + 0.10, -0.78, 0))
+    table_lamp((WARD_X + 0.48, -1.06, 0))
     lamp("AREA", (0.2, 0.9, 1.8), 30, (0.95, 0.75, 0.55), 1.5, (1.9, -0.1, 1.1))  # soft fill from the aisle: faces, no hard shadows
-    him, f1 = carrion(), friend(1)
+    him, f1 = carrion(night=True), friend(1)
     tint = yellowing(him)
-    P1 = A([WARD_X - 0.05, -0.80, 0])
+    P1 = A([WARD_X + 0.17, -0.74, 0])
     Y1 = toward(P1, W((0, 0.42, 0)))
     cloth = box((0, 0, 0), (0.15, 0.08, 0.025), clay("wetcloth", (0.80, 0.80, 0.76), 0.9, 0.05), 0.01)
-    cam = camera((0.45, 0.65, 1.50), (1.85, -0.20, 1.02), 40, 2.4, (1.9, 0, 1.1))
+    cam = camera((0.55, 0.55, 1.80), (1.86, -0.18, 1.00), 30, 2.4, (1.85, -0.3, 1.1))
     p0 = cam.location.copy()
     start = world_of_at(P1, Y1, f1.size, (-0.20, -0.20, 0.95))
 
@@ -572,8 +575,8 @@ def shot_09():
         sh = 0.010 * shiver * A([math.sin(37 * t), math.sin(43 * t + 1)])
         in_bed(him, t, W, Y, 1.0, lean=A([-0.16, 0]) + sh, head=A([0.15, 0.02, 0.0]) + 0.6 * A([0, sh[0], sh[1]]),
                face=dict(spent=0.6, dread=0.35), gaze=((0, (0.4, 0.0)), (1.0, (0.6, 0.3)), (2.0, (0.2, 0.0))),
-               grip={"L": ((0.07, -0.30, 1.20), (1, 0, 0)), "R": ((-0.07, -0.30, 1.20), (1, 0, 0))})
-        on_head = eyes(him) + A([0, 0, 0.085])
+               L=(0.10, -0.26, 0.92), R=(-0.10, -0.26, 0.92))  # hands under the blanket
+        on_head = eyes(him) + A([0, 0, 0.058]) + rz(Y) @ A([0, -0.03, 0])
         placed = t >= 1.25
         c = on_head if placed else keys(t, (0.3, start), (1.25, on_head))
         reach = frame_of(f1, P1, Y1, c + A([0, 0, 0.03]))
@@ -583,7 +586,7 @@ def shot_09():
              face=dict(focus=((0, 0.7), (3.5, 0.6), (4.1, 0.0)), plead=0.25, awe=((3.5, 0.0), (4.1, 0.6)), fear=((3.6, 0.0), (4.3, 0.45))))
         cloth.location = V(tuple(c))
         cloth.rotation_euler = (0.25 if placed else 0.0, 0, Y)
-        cam.location = p0 + V((0.06 * t, -0.03 * t, 0))
+        cam.location = p0 + (V((1.80, -0.30, 1.00)) - p0) * 0.025 * t  # a slow push in
     return frame
 
 
