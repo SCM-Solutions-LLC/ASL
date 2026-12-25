@@ -30,22 +30,23 @@ def k_(v):
     return v if isinstance(v, (list, tuple)) and v and isinstance(v[0], tuple) else ((0, v),)
 
 
-def play(p, t, at, yaw=0.0, sd=1.0, L=None, R=None, head=(0, 0, 0), face=None, gaze=(0, 0), lean=(0, 0), crouch=0.0, twist=0.0, grip=None, poles=None, feet=None, f=1.5, z=0.6, toe=None, arms=0.0, still=1.0, palm=None):
-    """One actor (the kit's play()): arms are springs, head and eyes eased, breath and sway never stop.
+def play(p, t, at, yaw=0.0, sd=1.0, L=None, R=None, head=(0, 0, 0), face=None, gaze=(0, 0), lean=(0, 0), crouch=0.0, twist=0.0, grip=None, poles=None, feet=None, f=1.5, z=1.0, toe=None, arms=0.0, still=1.0, palm=None):
+    """One actor: arms are critically damped springs (z=1.0, no overshoot), head and eyes eased. No idle sway or wobble:
+    a resting actor is still except for blinks and gaze; life comes from one clear, eased move at a time, then a hold.
     lean[0] > 0 bends forward. Hands are in the actor's own frame (x to his left, -y forward, z up, standing height)."""
     k, at = p.size, A(at, float)
-    sh = (0.014 * still * wob(t, sd, 0.8), 0.010 * still * wob(t, sd + 5, 0.7), -0.012 + 0.006 * still * wob(t, sd + 2, 0.9) - float(keys(t, *k_(crouch))))
+    sh = (0.0, 0.0, -0.012 - float(keys(t, *k_(crouch))))
     b, ft = planted(at, yaw, k, sh, feet or stance(at, yaw, k))
-    hands = {s: spring(t, *k_(v if v is not None else IDLE[s]), f=f, z=z) + 0.007 * A([wob(t, sd + 7), wob(t, sd + 8), wob(t, sd + 9)]) for s, v in (("L", L), ("R", R))}
+    hands = {s: spring(t, *k_(v if v is not None else IDLE[s]), f=f, z=z) for s, v in (("L", L), ("R", R))}
     fc = {n: float(keys(t, *k_(v))) for n, v in (face or dict(smile=0.2)).items()}
     hands["L"], hands["R"] = hands["L"] + A([0, 0.16 * arms, 0.03 * abs(arms)]), hands["R"] + A([0, -0.16 * arms, 0.03 * abs(arms)])
     g = {s: (hands[s] if c is None else c, ax) for s, (c, ax) in (grip or {}).items()}
     for s, c in [(s, c) for s, (c, _) in g.items()]:  # the wrist sits behind the fist, towards the shoulder
         d = c - A([0.17 if s == "L" else -0.17, 0, 1.18])
         hands[s] = c - d / np.linalg.norm(d) * 0.075
-    p.pose(b, yaw, keys(t, *k_(lean)) + 0.012 * still * A([wob(t, sd + 1, 0.8), wob(t, sd + 3, 0.8)]), hands, poles or {}, ft,
-           keys(t, *k_(head)) + 0.018 * still * A([wob(t, sd + 3, 0.6), wob(t, sd + 4, 0.7), wob(t, sd + 6, 0.6)]), fc, blink(t, sd), keys(t, *k_(gaze)), g,
-           float(keys(t, *k_(twist))) - 0.08 * arms, swing=(0.02 * wob(t - 0.2, sd), 0.02 * wob(t - 0.2, sd + 1)), toe=toe, palm=palm)
+    p.pose(b, yaw, keys(t, *k_(lean)), hands, poles or {}, ft,
+           keys(t, *k_(head)), fc, blink(t, sd), keys(t, *k_(gaze)), g,
+           float(keys(t, *k_(twist))) - 0.08 * arms, swing=(0.0, 0.0), toe=toe, palm=palm)
     p.now, p.yaw = b, yaw
     return hands
 
@@ -290,12 +291,12 @@ def shot_01a():
     p0 = V((0.0, 2.45, 1.30))
 
     def frame(t):
-        # Hook acting on the words: hands clasped at his chest, begging; a shake on "begged" (1.90-2.34 s); turns to one doctor,
+        # Hook acting on the words: hands clasped at his chest, begging; one slow press forward on "begged" (1.90-2.45 s); turns to one doctor,
         # then the other; hands open, palms up, on "infect him" (3.56-4.34 s); clasped again. Mouth moving, a blink, brows shifting.
         cl = lambda x: (x * 0.032, -0.44, 1.05)  # noqa: E731  clasped in front of his chest, below the chin
         op = lambda x: (x * 0.18, -0.47, 1.06)  # noqa: E731  opened out over the desk
-        shake = [(1.90 + 0.11 * k, (0, 0, 0.035 * (-1) ** k)) for k in range(5)]
-        hand = lambda x: tuple([(0.0, cl(x)), (1.80, cl(x))] + [(tk, tuple(A(cl(x)) + A(dz))) for tk, dz in shake] + [(2.50, cl(x)), (3.45, cl(x)), (3.80, op(x)), (4.45, op(x)), (4.95, cl(x)), (6.1, cl(x))])  # noqa: E731
+        pr = lambda x: (x * 0.032, -0.53, 1.08)  # noqa: E731  the clasped hands pressed slowly forward to them on "begged"
+        hand = lambda x: ((0.0, cl(x)), (1.80, cl(x)), (2.45, pr(x)), (2.85, pr(x)), (3.30, cl(x)), (3.45, cl(x)), (3.80, op(x)), (4.45, op(x)), (4.95, cl(x)), (6.1, cl(x)))  # noqa: E731
         opened = 3.62 < t < 4.80
         look = ((0.0, (0.0, -0.06, 0)), (0.7, (0.24, -0.08, 0.05)), (2.55, (0.24, -0.06, 0.05)), (3.0, (-0.24, -0.08, -0.05)), (3.55, (-0.24, -0.08, -0.05)),
                 (3.85, (0.0, -0.04, 0)), (4.6, (0.0, -0.04, 0)), (5.0, (0.14, -0.06, 0.03)), (6.1, (0.14, -0.06, 0.03)))
@@ -308,8 +309,7 @@ def shot_01a():
                   {"L": ((-1, 0, 0), (0, -0.35, 1)), "R": ((1, 0, 0), (0, -0.35, 1))})  # palms pressed together, fingers up
         seated(a, t, pa, 0.18, 2.0, head=(0.10, -0.10, 0), face=dict(frown=0.3, focus=0.3))
         seated(b, t, pb, -0.18, 3.0, head=(-0.10, -0.10, 0), face=dict(frown=0.2, focus=0.3))
-        cam.location = p0 + V((0, -0.04 * t, -0.006 * t))
-    return frame
+    return frame  # camera locked: he carries the movement
 
 
 def shot_01b():
@@ -324,7 +324,7 @@ def shot_01b():
     base, pages, cover = box((0, 0, 0), (W, D, 0.018), redc, 0.006), box((0, 0, 0), (W - 0.012, D - 0.014, 0.020), leaves, 0.004), box((0, 0, 0), (W, D, 0.008), redc, 0.003)
 
     def frame(t):
-        shake = 0.34 * math.sin(math.tau * 2.4 * (t - 0.10)) * float(keys(t, (0.0, 0.0), (0.15, 1), (1.4, 1), (1.6, 0.7)))  # a firm "no"
+        shake = float(keys(t, (0.10, 0.0), (0.42, 0.30), (0.78, -0.30), (1.10, 0.0)))  # one firm "no": left, right, centre in 1 s
         seated(a, t, DOC_A, 0.05, 2.0, R=((0.0, REST_R), (0.4, (-0.20, -0.28, DESK_K + 0.06))), head=(-0.05 + shake, -0.08, 0), face=dict(frown=((0, 0.5), (0.3, 0.9))), lean=(0.05, 0))
         push = float(keys(t, (0.32, 0.0), (0.80, 1.0)))
         c = A([-0.13, 1.22 - 0.22 * push, TOP])  # in front of B, towards the middle of the desk
@@ -337,31 +337,25 @@ def shot_01b():
                                            (0.80, (0.15, -0.62, DESK_K + 0.07)), (1.6, (0.15, -0.62, DESK_K + 0.07))),
                L=((0.0, REST_L), (0.30, REST_L), (0.40, (0.25, -0.34, DESK_K + 0.06)), (0.80, (0.25, -0.56, DESK_K + 0.06)), (1.6, (0.25, -0.56, DESK_K + 0.06))),
                head=((0, (0.0, -0.22, 0)), (0.30, (0.0, -0.18, 0)), (0.9, (0.04, 0.02, -0.04))), face=dict(frown=((0, 0.5), (0.3, 0.9))), lean=((0, (0.10, 0)), (0.8, (0.16, 0)), (1.6, (0.12, 0))))
-        cam.location = p0 + V((0, 0.06 * t, 0))
-    return frame
+    return frame  # camera locked
 
 def shot_01c():
-    """Close on Carrión: his face falls, then hardens. He turns and walks out of the frame; the doctors soft at the edges."""
+    """Close on Carrion, waist up: his face falls, then hardens. He turns away smoothly and glides out of frame, no walk, no bob;
+    the doctors soft at the edges. Camera locked."""
     office(chairs=False, key=0.50, fill=0.4)
     him, a, b = carrion(), doc_a(), doc_b()
     pa, pb, H = A([0.30, 1.62, 0]), A([-0.30, 1.62, 0]), A([0.0, 0.52, 0])
-    cam = camera((0.08, 2.30, 1.40), (0.0, 0.52, 1.50), 52, 2.0, (0.0, 0.52, 1.52))
+    camera((0.08, 2.30, 1.40), (0.0, 0.52, 1.50), 52, 2.0, (0.0, 0.52, 1.52))
     Y0, Y1, T0 = math.pi, math.pi + 2.6, 1.30  # he turns to his left, away from the desk
-    f0, f1 = stance(H, Y0, 1.0), stance(H, Y1, 1.0)
-    go = Trek(H, Y1, 1.6, 1.25)
+    away = rz(Y1) @ A([0.0, -1.0, 0.0])  # the way he faces after the turn
 
     def frame(t):
         face = dict(plead=((0, 0.8), (0.7, 0.2)), grief=((0.2, 0.0), (0.6, 0.45), (0.9, 0.1)), focus=((0.7, 0.0), (1.1, 0.8)), frown=((0.8, 0.0), (1.1, 0.35)))
-        if t < T0 + 0.55:
-            ft = {}
-            for s, (u0, u1) in (("L", (T0, T0 + 0.3)), ("R", (T0 + 0.25, T0 + 0.55))):
-                u = float(keys(t, (u0, 0.0), (u1, 1.0)))
-                ft[s] = f0[s] * (1 - u) + f1[s] * u + A([0, 0, 0.06 * math.sin(math.pi * u)])
-            play(him, t, H, float(keys(t, (T0, Y0), (T0 + 0.55, Y1))), 1.0, feet=ft, lean=((0, (0.10, 0)), (0.6, (0.02, 0))),
-                 head=((0, (0, -0.10, 0)), (0.5, (0, -0.30, 0.05)), (1.0, (0, -0.05, 0)), (1.4, (0.25, 0.0, 0))), gaze=((0, (0, 0)), (0.5, (0, -0.6)), (1.0, (0, 0)), (1.3, (0.6, 0))), face=face)
-        else:
-            at, yaw, feet, toe, arms = go.at(t - T0 - 0.55)
-            play(him, t, at, yaw, 1.0, feet=feet, toe=toe, arms=arms, head=(0.1, 0.0, 0), face=face)
+        yaw = float(keys(t, (T0, Y0), (T0 + 0.6, Y1)))
+        at = H + away * 1.4 * float(keys(t, (T0 + 0.35, 0.0), (T0 + 1.5, 1.0)))  # one eased glide out of the frame
+        play(him, t, at, yaw, 1.0, lean=((0, (0.10, 0)), (0.6, (0.02, 0))),
+             head=((0, (0, -0.10, 0)), (0.5, (0, -0.30, 0.05)), (1.0, (0, -0.05, 0)), (1.4, (0.25, 0.0, 0)), (1.9, (0.0, 0.0, 0))),
+             gaze=((0, (0, 0)), (0.5, (0, -0.6)), (1.0, (0, 0)), (1.3, (0.6, 0)), (1.8, (0, 0))), face=face)
         seated(a, t, pa, 0.18, 2.0, head=(0.10, -0.10, 0), face=dict(frown=0.6))
         seated(b, t, pb, -0.18, 3.0, head=(-0.10, -0.10, 0), face=dict(frown=0.4))
     return frame
@@ -430,7 +424,7 @@ def shot_07():
     home = world_of_at(P1, Y1, f1.size, (-0.12, -0.28, 0.98))  # where Friend 1 brings the lancet back to, by his own chest
 
     def frame(t):
-        tremble = 0.014 * float(keys(t, (0.8, 0), (1.6, 1), (2.6, 0.7), (2.8, 0))) * A([math.sin(53 * t), math.sin(41 * t + 1), math.sin(47 * t + 2)])
+        tremble = 0.005 * float(keys(t, (1.05, 0), (1.3, 1), (1.75, 1), (1.95, 0))) * A([math.sin(53 * t), math.sin(41 * t + 1), math.sin(47 * t + 2)])  # under 1 s, small
         own = keys(t, (0.2, (-0.12, -0.30, 0.90)), (0.9, (0.08, -0.15, 1.08)), (1.8, (0.09, -0.15, 1.07)), (2.5, (-0.36, -0.30, 1.02)))  # tries, then holds it out to Friend 1
         winces = sum(math.exp(-((t - c) / 0.07) ** 2) for c in (5.75, 6.10, 6.45, 6.80))
         face = dict(focus=((0, 0.6), (1.6, 0.2)), strain=((0.9, 0.0), (1.6, 0.8), (2.3, 0.2)), plead=((1.8, 0.0), (2.4, 0.5), (3.3, 0.2)), dread=((3.2, 0.0), (3.5, 0.4), (5.4, 0.3), (7.0, 0.1)))
@@ -463,13 +457,14 @@ def shot_07():
         play(f3, t, P3, Y3, 4.0, head=((2.3, (0.0, 0.2, 0)), (2.6, (0.9, 0.05, 0)), (3.1, (0.9, 0.05, 0)), (3.4, (0.0, 0.25, 0))), gaze=((2.3, (0, 0.5)), (2.5, (0.8, 0)), (3.1, (0.8, 0)), (3.3, (0, 0.5))), face=dict(fear=0.4), L=(0.16, -0.12, 0.90))
         hold_all(tool, fist - d_own * 0.03, d_own) if held else hold_all(tool, W - dW * 0.176, dW)  # the (1.6x) lancet's tip at W
         S.view_settings.exposure = 0.0  # his "light" skin is the close-up's old half-stop-down tone, so no per-shot exposure trick
-        if t < 5.6:
-            cam.location = p0 + V((0, 0.06 * t, 0))
+        if t < 5.7:  # locked wide
+            cam.location = p0
             cam.rotation_euler = (V((-0.12, 0.40, 0.76)) - V(tuple(cam.location))).to_track_quat("-Z", "Y").to_euler()
-        else:
+            cam.data.lens, cam.data.dof.focus_distance = 31, 2.4
+        else:  # locked close-up: from 5.7 s he holds still (head keys end at 5.6, the arm is down by 5.65), so his eyes are a fixed point
             e = eyes(him)
             pos, look = V(tuple(e + A([0.10, -0.62, 0.02]))), V(tuple(e - A([0, 0, 0.03])))
-            cam.location = pos + (look - pos).normalized() * 0.04 * (t - 5.6)
+            cam.location = pos
             cam.rotation_euler = (look - pos).to_track_quat("-Z", "Y").to_euler()
             cam.data.lens, cam.data.dof.focus_distance = 60, (look - pos).length
     return frame
@@ -642,7 +637,7 @@ def shot_09():
     ward("night")
     Y = -math.pi / 2
     W = bed(CARRION_BED, Y, made=False)
-    drape(W)
+    blanket = drape(W)
     table_lamp((WARD_X + 0.48, -1.06, 0))
     lamp("AREA", (0.2, 0.9, 1.8), 30, (0.95, 0.75, 0.55), 1.5, (1.9, -0.1, 1.1))  # soft fill from the aisle: faces, no hard shadows
     him, f1 = carrion(night=True), friend(1)
@@ -656,11 +651,13 @@ def shot_09():
 
     def frame(t):
         tint(float(keys(t, (3.0, 0.0), (4.7, 1.0))))
-        shiver = float(keys(t, (0, 1.0), (1.4, 1.0), (2.2, 0.6)))
-        sh = 0.010 * shiver * A([math.sin(37 * t), math.sin(43 * t + 1)])
-        in_bed(him, t, W, Y, 1.0, lean=A([-0.16, 0]) + sh, head=A([0.15, 0.02, 0.0]) + 0.6 * A([0, sh[0], sh[1]]),
-               face=dict(spent=0.6, dread=0.35), gaze=((0, (0.4, 0.0)), (1.0, (0.6, 0.3)), (2.0, (0.2, 0.0))),
-               L=(0.10, -0.26, 0.92), R=(-0.10, -0.26, 0.92))  # hands under the blanket
+        # chills as acting, not a buzz: shoulders hunch, the blanket is pulled up once, then one slow shudder
+        pull = float(keys(t, (0.15, 0.0), (0.75, 1.0)))
+        blanket.location = (0.0, 0.0, 0.025 * pull)
+        shudder = float(keys(t, (2.2, 0.0), (2.55, 1.0), (2.95, -0.5), (3.4, 0.0)))
+        in_bed(him, t, W, Y, 1.0, lean=((0.15, (-0.16, 0)), (0.75, (-0.10, 0))), head=A([0.15, 0.02, 0.0]) + A([0.0, -0.03 * pull, 0.05 * shudder]),
+               face=dict(spent=0.6, dread=0.35, strain=((0.15, 0.0), (0.6, 0.4), (1.6, 0.15))), gaze=((0, (0.4, 0.0)), (1.0, (0.6, 0.3)), (2.0, (0.2, 0.0))),
+               L=(0.10, -0.26, 0.92 + 0.06 * pull), R=(-0.10, -0.26, 0.92 + 0.06 * pull))  # hands under the blanket, drawing it up to the chin
         on_head = eyes(him) + A([0, 0, 0.050]) + rz(Y) @ A([0, -0.006, 0])  # on the brow, not in front of it
         placed = t >= 1.25
         c = on_head if placed else keys(t, (0.3, start), (1.25, on_head))
@@ -671,8 +668,7 @@ def shot_09():
              face=dict(focus=((0, 0.7), (3.5, 0.6), (4.1, 0.0)), plead=0.25, awe=((3.5, 0.0), (4.1, 0.6)), fear=((3.6, 0.0), (4.3, 0.45))))
         cloth.location = V(tuple(c))
         cloth.rotation_euler = (-0.30 if placed else 0.0, 0, Y)  # tilted back with his head
-        cam.location = p0 + (V((1.80, -0.30, 1.00)) - p0) * 0.025 * t  # a slow push in
-    return frame
+    return frame  # camera locked
 
 
 def group(parts, name="group"):
@@ -719,8 +715,8 @@ def shot_10():
     def frame(t):
         # him: notebook on the blanket at his chest, pen in his right hand; the hand jerks, the pen drops
         jerk = A([0, 0.02, -0.05]) * float(keys(t, (SLIP - 0.05, 0), (SLIP + 0.1, 1)))
-        tremble = 0.006 * A([math.sin(41 * t), math.sin(53 * t + 1), math.sin(47 * t)]) * float(keys(t, (0.5, 0.3), (SLIP, 1.0)))
-        nib = A([-0.02, -0.37, 1.15]) + A([0.03 * math.sin(6 * t), 0, 0]) * float(keys(t, (0.3, 0), (0.6, 1), (SLIP - 0.1, 1), (SLIP, 0)))
+        tremble = A([0.0, 0.0, 0.0])  # no buzz: his weakness reads in the face and the slip
+        nib = A([-0.02, -0.37, 1.15]) + A([-0.025, 0, 0]) * float(keys(t, (0.3, 0), (SLIP - 0.1, 1)))  # one slow stroke to his right (-x), then the slip
         in_bed(him, t, W, Y, 1.0, head=((0, (0.0, -0.30, 0)), (SLIP, (0.0, -0.35, 0)), (CATCH, (0.35, 0.0, 0.05)), (3.0, (0.25, -0.05, 0.08))),
                face=dict(spent=0.7, focus=((0, 0.6), (SLIP, 0.5), (SLIP + 0.3, 0.0)), dread=((SLIP, 0.1), (SLIP + 0.3, 0.5)), plead=((CATCH, 0.0), (3.0, 0.5))),
                gaze=((0, (0.0, -0.8)), (SLIP + 0.2, (0.3, -0.6)), (CATCH + 0.2, (0.6, 0.0))),
@@ -753,7 +749,7 @@ def shot_10():
         book_w = A(book.location[:])
         reach = frame_of(f1, P1, Y1, book_w)
         writing = t > 3.3
-        wnib = f1_read + rz(Y1) @ A([0.02 * math.sin(7 * t), 0.02, 0.02])
+        wnib = f1_read + rz(Y1) @ A([0.03 - 0.05 * float(keys(t, (3.3, 0.0), (4.95, 1.0))) + 0.0015 * math.sin(40 * t), 0.02, 0.02])  # one line to his right (-x), a 1-2 mm letter wiggle
         play(f1, t, P1, Y1, 2.0, lean=((0, (0.08, 0)), (SLIP + 0.2, (0.08, 0)), (CATCH, (0.28, 0)), (2.8, (0.10, 0))),
              L=((SLIP + 0.2, (0.18, -0.10, 0.82)), (CATCH - 0.05, tuple(reach + A([0.10, 0, 0])))) if t < CATCH else tuple(frame_of(f1, P1, Y1, book_w) + A([0.11, 0, -0.01])),
              R=tuple(frame_of(f1, P1, Y1, wnib) + A([-0.02, 0.05, 0.07])) if writing else ((SLIP + 0.2, (-0.18, -0.10, 0.82)), (CATCH - 0.05, tuple(reach + A([-0.10, 0, 0])))),
@@ -762,8 +758,7 @@ def shot_10():
              gaze=((0, (0, -0.5)), (2.6, (-0.4, -0.1)), (3.3, (0, -0.8))), face=dict(focus=((0, 0.5), (CATCH, 0.8)), plead=0.3, grief=((2.6, 0.0), (3.0, 0.3))))
         d1 = unit_(rz(Y1) @ A([0.1, 0.5, 0.8]))
         hold_all(f1_pen, (wnib - d1 * 0.145) if writing else world_of_at(P1, Y1, f1.size, (-0.24, 0.05, 1.02)), d1 if writing else A([0, 0, -1.0]))
-        cam.location = p0 + (V((1.80, -0.40, 0.98)) - p0) * 0.02 * t
-    return frame
+    return frame  # camera locked
 
 
 def shot_11():
@@ -795,7 +790,7 @@ def shot_11():
         book.location = V(tuple(read))
         rot_to(book, Y1, -0.55 + 0.2 * float(keys(t, (LOOK, 0), (LOOK + 0.5, 1))))
         moving = float(keys(t, (0, 1), (LOOK - 0.2, 1), (LOOK, 0)))  # the pen stops
-        wnib = read + rz(Y1) @ A([0.02 * math.sin(7 * t) * moving, 0.02, 0.02])
+        wnib = read + rz(Y1) @ A([0.02 - 0.03 * float(keys(t, (0.0, 0.0), (LOOK, 1.0))) + 0.0015 * math.sin(40 * t) * moving, 0.02, 0.02])  # to his right (-x), then the pen stops
         g = frame_of(f1, P1, Y1, wnib) + A([-0.02, 0.05, 0.07])
         play(f1, t, P1, Y1, 2.0, lean=((0, (0.10, 0)), (LOOK, (0.10, 0)), (LOOK + 0.6, (-0.04, 0))),
              L=tuple(frame_of(f1, P1, Y1, read) + A([0.11, 0, -0.01])), R=tuple(g), grip={"R": (g, (0.1, 0.5, 0.8))},
@@ -804,8 +799,7 @@ def shot_11():
              face=dict(focus=((0, 0.7), (LOOK, 0.6), (LOOK + 0.3, 0.0)), awe=((LOOK, 0.0), (LOOK + 0.4, 0.7), (2.2, 0.5)), dread=((LOOK + 0.3, 0.0), (1.6, 0.6)), grief=((1.6, 0.0), (2.8, 0.35))))
         d1 = unit_(rz(Y1) @ A([0.1, 0.5, 0.8]))
         hold_all(f1_pen, wnib - d1 * 0.145, d1)
-        cam.location = p0 + (V(tuple(face1)) - p0) * 0.08 * t  # push in on his face
-    return frame
+    return frame  # camera locked: his look up carries the shot
 
 
 def apparatus(name="apparatus"):
@@ -820,33 +814,33 @@ def apparatus(name="apparatus"):
 
 
 def shot_02():
-    """The ward by day. Carrión walks towards us between the beds, a notebook held to his chest; he stops and looks at the one empty, made bed."""
+    """The ward by day. Carrion stands beside the one empty, made bed, waist up, reading his notebook. He closes it, looks up to us
+    on his name (local 1.28 s), holds, then looks down at the empty bed. No walking; the camera is locked with one slow eased push."""
     ward("day", patients=True)
     bed(CARRION_BED, -math.pi / 2, made=True, used=False)
     him = carrion()
-    book = group(notebook((0, 0, 0), open_=False), "book")
-    go = Trek((0.30, 1.95, 0), 0.0, 1.70, 2.55, turn=0.55, turn_at=0.20)  # from mid-ward
-    cam = camera((-0.30, -1.90, 1.55), (0.70, 0.80, 1.05), 32, 3.0, (0.30, 1.0, 1.4))
-    P0, P1 = A([-0.30, -1.90, 1.55]), A([0.78, -0.80, 1.48])  # dolly in: his face ends about a quarter of the frame high
+    shut_, open_b = group(notebook((0, 0, 0), open_=False), "book"), group(notebook((0, 0, 0), open_=True), "openbook")
+    H = A([0.30, 0.30, 0])
+    feet0 = stance(H, 0.0, him.size)
+    cam = camera((0.18, -1.05, 1.42), (0.34, 0.30, 1.22), 38, 3.0, (0.30, 0.30, 1.40))
+    p0 = cam.location.copy()
 
     def frame(t):
-        at, yaw, feet, toe, arms = go.at(t)
-        stop = float(keys(t, (2.4, 0), (2.9, 1)))
-        hold_ = A([-0.10, -0.24, 1.12])
-        h = play(him, t, at, yaw, 1.0, feet=feet, toe=toe, arms=arms * 0.6, R=tuple(hold_),
-                 head=((0, (0.0, -0.05, 0)), (2.3, (0.0, -0.02, 0)), (2.9, (0.55, -0.12, 0.04)), (4.4, (0.60, -0.15, 0.05))),
-                 gaze=((0, (0, 0)), (2.5, (0.2, 0)), (2.9, (0.7, -0.3))), face=dict(focus=((0, 0.5), (2.4, 0.3)), grief=((2.6, 0.0), (3.2, 0.35)), dread=((2.8, 0.0), (3.4, 0.2))))
-        rot_to(book, yaw, 1.25)
-        book.location = V(tuple(world_of(him, h["R"] + A([0.02, -0.03, -0.02]))))
-        u = float(keys(t, (0.0, 0), (2.9, 1)))
-        face = world_of(him, (0, 0, 1.45))
-        aim = A([0.70, 0.80, 1.05]) * (1 - u) + face * u
-        cam.location = V(tuple(P0 * (1 - u) + P1 * u))
-        cam.rotation_euler = (V(tuple(aim)) - cam.location).to_track_quat("-Z", "Y").to_euler()
-        cam.data.lens = 32 + 4 * u
-        cam.data.dof.focus_distance = float(np.linalg.norm(face - A(tuple(cam.location))))
-    return frame
-
+        close = float(keys(t, (0.45, 0), (0.85, 1)))  # the left hand swings the cover over
+        hug = float(keys(t, (0.90, 0), (1.30, 1)))  # then the closed book goes to his chest
+        R = A([-0.11, -0.30, 1.06]) * (1 - hug) + A([-0.07, -0.22, 1.14]) * hug
+        L = (A([0.12, -0.30, 1.06]) * (1 - close) + A([-0.06, -0.31, 1.09]) * close) * (1 - hug) + A(IDLE["L"]) * hug
+        play(him, t, H, 0.0, 1.0, feet=feet0, R=tuple(R), L=tuple(L),
+             head=((0, (0.0, -0.38, 0)), (1.05, (0.0, -0.36, 0)), (1.45, (0.0, 0.02, 0)), (2.75, (0.0, 0.02, 0)), (3.30, (0.62, -0.28, 0.04))),
+             gaze=((0, (0.0, -0.6)), (1.05, (0.0, -0.6)), (1.40, (0.0, 0.0)), (2.75, (0.0, 0.0)), (3.25, (0.6, -0.5))),
+             face=dict(focus=((0, 0.6), (1.1, 0.3)), grief=((2.9, 0.0), (3.5, 0.35)), dread=((3.0, 0.0), (3.6, 0.2))))
+        book_at = world_of(him, (R + (A([0.12, -0.30, 1.06]) if hug < 1 else R)) / 2 * (1 - hug) + (R + A([0.02, -0.03, -0.02])) * hug)
+        shut_.hide_render = shut_.hide_viewport = close < 0.6
+        open_b.hide_render = open_b.hide_viewport = close >= 0.6
+        for b_ in (shut_, open_b):
+            rot_to(b_, 0.0, 0.55 * (1 - hug) + 1.25 * hug)
+            b_.location = V(tuple(book_at))
+    return frame  # camera locked
 
 def screen(c, yaw, n=3, w=0.40, h=1.55):
     """A folding ward screen: wooden frames with pale cloth, panels zig-zagged; centred at c, facing along yaw."""
@@ -862,8 +856,8 @@ def screen(c, yaw, n=3, w=0.40, h=1.55):
 
 
 def shot_06():
-    """The ward by lamplight. Carrión comes out from behind a folding screen (the patient hidden) holding a small lancet carefully;
-    he stops at the lamp, looks at it, breathes out."""
+    """The ward by lamplight. Carrion stands at the lamp beside the folding screen (the patient hidden behind it), a small lancet held
+    carefully; he lifts it into the light, looks at it, breathes out. No walking; camera locked."""
     ward("night", patients=True)
     bed(CARRION_BED, -math.pi / 2, made=True, used=False)
     screen((-0.52, 1.62, 0), math.pi / 2)
@@ -878,45 +872,42 @@ def shot_06():
     p0 = cam.location.copy()
 
     def frame(t):
-        at, yaw, feet, toe, arms = go.at(t)
+        at, yaw, feet, toe, arms = go.at(9.0)  # already stopped at the lamp: where the old walk ended
         lift = float(keys(t, (2.4, 0), (3.2, 1)))
         out = float(keys(t, (3.9, 0), (4.6, 1), (5.4, 0.6)))  # the long breath out
         hand = A([-0.05, -0.26, 1.02]) * (1 - lift) + A([-0.01, -0.40, 1.08]) * lift  # held out into the lamplight at chest height, well below his face
         ax = (0.25, -0.35, 0.90)
-        play(him, t, at, yaw, 1.0, feet=feet, toe=toe, arms=arms * 0.3, grip={"R": (hand, ax)}, L=(0.10, -0.24, 1.0),
+        play(him, t, at, yaw, 1.0, feet=feet, toe=toe, grip={"R": (hand, ax)}, L=(0.10, -0.24, 1.0),
              lean=((0, (0.05, 0)), (3.9, (0.02, 0)), (4.6, (0.10, 0))),
              head=((0, (0.0, -0.30, 0)), (1.6, (0.0, -0.25, 0)), (2.5, (-0.08, -0.30, 0)), (3.3, (-0.05, -0.38, 0)), (4.4, (0.0, -0.20, 0)), (5.4, (0.0, -0.12, 0))),
              gaze=((0, (0, -0.7)), (2.4, (0, -0.6)), (3.1, (0.0, -0.7)), (4.3, (0, -0.4))),
              face=dict(focus=((0, 0.8), (3.9, 0.6), (4.4, 0.2)), dread=((2.9, 0.0), (3.6, 0.35), (4.6, 0.10)), shut=((4.0, 0.0), (4.5, 0.6), (5.2, 0.1))))
         d = unit_(rz(yaw) @ A(ax))
         hold_all(tool, world_of(him, hand) - d * 0.03, d)
-        cam.location = p0 + (V((-0.45, 1.05, 1.15)) - p0) * 0.05 * t + V((0, 0, -0.02 * out))
     return frame
 
 
 def shot_08():
-    """Writing by lamplight, one three-quarter front view from across the table: his focused face and the writing hand both in frame."""
-    H, Y = A([0.0, 0.24, 0]), math.pi / 2  # facing the table (+x)
+    """Writing by lamplight, over his right shoulder: the page upright in frame, his hand and pen carry the shot, his cheek at the
+    frame's edge. One line, left to right on screen (to his right), over the whole shot; the nib on the page. Camera locked."""
+    H, Y = A([0.0, 0.24, 0]), math.pi / 2  # facing the table (+x); his right is -y
     lamproom(stool=(-0.02, 0.24), lampat=(0.70, 0.46), book=False)
-    page = A([0.47, 0.20, 0.775])
-    notebook(tuple(page), math.pi / 2 + 0.15)
+    page, yb = A([0.47, 0.20, 0.775]), -math.pi / 2 + 0.12  # the page's top is away from him (+x), its lines run to his right (-y)
+    notebook(tuple(page), yb)
     him, nib = carrion(), pen(quill=True)
-    face = A([0.02, 0.24, 1.22])
-    cam = camera((-0.55, -0.30, 1.55), tuple(page + (0, 0, 0.05)), 40, 1.6, tuple(page))
+    line = lambda u: page + rz(yb) @ A([0.071 - 0.055 + 0.11 * u, -0.08, 0.022])  # noqa: E731  the next ruled line, nearer him than the written ones
+    camera((0.02, -0.40, 1.50), tuple(line(0.5) + A([-0.02, 0.04, 0.0])), 40, 4.0, tuple(line(0.5)))  # high over his right shoulder
     feet0 = stance(H, Y, him.size)
 
     def frame(t):
-        tip = page + A([-0.03 + 0.05 * ((t * 0.9) % 1.0), 0.02 * math.sin(9 * t), 0.008 + 0.004 * abs(math.sin(14 * t))])
+        u = float(np.clip(t / 2.2, 0.0, 1.0))  # one steady line over the whole shot, no jump back
+        tip = line(u) + rz(yb) @ A([0.0, 0.0015 * math.sin(38 * t), 0.0])  # the letters: a 1-2 mm wiggle across the line
         g = frame_of(him, H, Y, tip) + A([0.02, -0.04, 0.10 + SIT])  # frame_of is for standing actors: a seated one's frame sits SIT higher
         play(him, t, H, Y, 1.0, crouch=SIT, feet=feet0, lean=(0.20, 0), grip={"R": (g, (-0.1, 0.4, 0.9))}, R=tuple(g),
-             L=tuple(frame_of(him, H, Y, page + A([-0.02, 0.17, 0.02])) + A([0, 0, SIT])), palm={"L": ((0, 0, -1), (0.2, -1, 0))},
-             head=((0, (0.08, -0.16, 0)), (1.4, (0.05, -0.14, 0.03)), (2.6, (0.04, -0.12, 0))), gaze=((0, (0, -0.9)), (2.6, (0.1, -0.9))), face=dict(focus=0.9, frown=0.15))  # eyes down, head up: the face reads
+             L=tuple(frame_of(him, H, Y, page + A([-0.02, 0.17, 0.02])) + A([0, 0, SIT])),
+             head=(0.10, -0.20, 0), gaze=(-0.2, -0.9), face=dict(focus=0.9, frown=0.15, shut=((1.30, 0.0), (1.37, 0.9), (1.46, 0.0))))
         d = unit_(rz(Y) @ A([-0.55, 0.35, -0.75]))  # end to nib: the holder rises back past his fist
         hold_all(nib, tip - d * 0.145, d)
-        aim = face * 0.55 + page * 0.45 + A([0, 0, 0.02])  # between his face and the pen: both in frame
-        cam.location = V((1.10 - 0.04 * t, -0.78 + 0.03 * t, 1.12))  # across the table on his right, below his eye line, a slow push in
-        cam.rotation_euler = (V(tuple(aim)) - cam.location).to_track_quat("-Z", "Y").to_euler()
-        cam.data.lens, cam.data.dof.focus_distance = 34, (V(tuple(face)) - cam.location).length
     return frame
 
 
@@ -935,14 +926,13 @@ def shot_17():
     feet0 = stance(H, Y, him.size)
 
     def frame(t):
-        breath = 0.012 * math.sin(math.tau * t / 3.2)
+        breath = 0.003 * math.sin(math.tau * t / 3.2)  # a breath: about 2 px at full size
         play(him, t, H, Y, 1.0, crouch=SIT, feet=feet0, R=(-0.22, -0.34, 1.085), L=(0.22, -0.34, 1.085), lean=(0.14 + breath, 0),  # forearms on the table, hands loose: no open palm
              head=((0, (0.0, 0.02, 0)), (1.5, (0.0, 0.02, 0)), (1.9, (0.0, -0.22, 0)), (2.3, (0.0, -0.22, 0)), (3.0, (0.0, 0.04, 0)), (6.5, (0.0, 0.05, 0.02))),
              gaze=((0, (0.0, 0.0)), (1.5, (0.0, 0.0)), (1.8, (0.0, -0.7)), (2.3, (0.0, -0.7)), (3.0, (0.0, 0.0))),  # at us, down at the lancet, back up into the lens
              face=dict(focus=((0, 0.4), (1.5, 0.5), (2.2, 0.7), (3.0, 0.4)), plead=((0, 0.20), (2.4, 0.20), (3.0, 0.50), (6.5, 0.45)), smile=((3.2, 0.0), (4.5, 0.10)),
                        shut=((0.9, 0.0), (0.97, 0.9), (1.06, 0.0), (4.1, 0.0), (4.17, 0.9), (4.26, 0.0), (5.6, 0.0), (5.67, 0.9), (5.76, 0.0))))
-        cam.location = p0 + V((0, 0.05 * t / 6.5, 0))
-    return frame
+    return frame  # camera locked
 
 def desk_books():
     """The two casebooks on the office desk, each grouped so it can slide: B's (the pickaxe) and A's (the red bumps)."""
@@ -976,8 +966,7 @@ def shot_05():
                palm=None,  # loosely closed hands: the open ones read as claws
                head=((0, (0.0, -0.30, 0)), (2.0, (0.0, -0.30, 0)), (2.4, (0.45, -0.05, 0)), (3.0, (0.35, 0.0, -0.12)), (4.0, (0.35, 0.0, -0.10))),
                gaze=((0, (0, -0.7)), (2.3, (0.6, 0)), (3.2, (0.4, 0))), face=dict(frown=((2.4, 0.0), (3.0, 0.4)), plead=((2.6, 0.0), (3.1, 0.4)), smile=0.0))
-        cam.location = p0 + V((0, 0.05 * t, -0.02 * t))
-    return frame
+    return frame  # camera locked
 
 
 def shot_14():
@@ -1009,8 +998,7 @@ def shot_14():
         nod = (-0.10 * float(keys(t, (3.9, 0), (4.3, 1), (4.7, 0.2), (5.1, 1), (5.6, 0.3))))
         seated(b, t, DB, 0.0, 3.0, head=((0, (0.0, -0.25, 0)), (1.3, (0.12, -0.40, 0)), (3.5, (0.12, -0.38, 0)), (3.8, (0.45, -0.05, 0))) if t < 3.9 else (0.45, -0.05 + nod * 2.2, 0.0),
                gaze=((0, (0.1, -0.5)), (1.3, (0.2, -0.8)), (3.7, (0.6, 0))), face=dict(frown=((0, 0.3), (3.8, 0.1)), smile=((4.2, 0.0), (5.0, 0.3))))
-        cam.location = p0 + V((0, 0.05 * t, -0.015 * t))
-    return frame
+    return frame  # camera locked
 
 
 def straw_hat(p, col=(0.62, 0.50, 0.28)):
@@ -1070,16 +1058,16 @@ def andes():
     S.view_settings.exposure = -0.35
 
 def shot_03():
-    """Andes railway works, seen from ahead of the gang. Picks rise and fall. The nearest man slows, wipes his forehead, drops the pick and sinks to his knees; a mate runs to hold him."""
+    """Andes railway works, seen from ahead of the gang. Picks rise and fall. The nearest man slows, wipes his forehead, drops the pick and
+    sinks to his knees; the mate already next to him drops his own pick and catches his shoulders. No walking; camera locked."""
     andes()
     w1, mate, w3, w4 = worker(0), worker(1), worker(2), worker(3)
     picks = [pickaxe() for _ in range(4)]
     Yw = math.pi / 2  # all face +x, digging the ledge ahead of them, towards the camera
     P1, M, P3, P4 = A([1.30, 0.05, 0]), A([0.35, 0.42, 0]), A([-0.80, 0.08, 0]), A([-1.85, 0.42, 0])
     YM = toward(M, P1)
-    T = A([1.02, -0.36, 0])  # he comes round to the camera side of the fallen man, so both faces show
-    YT = toward(M, T)
-    run = Trek((M[0], M[1], 0), YT, float(np.linalg.norm((T - M)[:2])), 0.55)
+    T = A([1.02, -0.36, 0])  # the mate works beside him on the camera side, so both faces show
+    M, YT = T, toward(T, P1)
     RUN0 = 3.3
     cam = camera((2.75, -0.32, 1.24), (0.9, 0.22, 1.0), 30, 3.5, (1.30, 0.05, 1.2))
     lamp("AREA", (2.45, -0.70, 1.75), 45, (1.0, 0.92, 0.80), 1.2, look=(1.30, 0.05, 1.45))  # a little more light on the nearest man's face
@@ -1114,16 +1102,14 @@ def shot_03():
         if t < RUN0:
             stop = float(keys(t, (2.9, 1), (3.2, 0)))
             u = swing(t, 0.4, 1.15) * (stop if t > 2.9 else 1.0)
-            Y = Yw + (YT - Yw) * float(keys(t, (2.9, 0), (3.3, 1)))
+            Y = Yw + (YT - Yw) * float(keys(t, (2.9, 0), (3.3, 1)))  # turns on the spot to him
             hands, d = pick_pose(u)
             play(mate, t, M, Y, 2.0, L=tuple(hands + A([0.04, 0, -0.05])), R=tuple(hands + A([-0.04, 0, 0.06])),
                  head=((0, (0, -0.20, 0)), (2.9, (0, -0.20, 0)), (3.2, (0.0, 0.0, 0))), face=dict(strain=0.5, dread=((2.9, 0.0), (3.2, 0.6))))
             grip_pick(mate, M, Y, u, picks[1])
         else:
-            at, yaw, feet, toe, arms = run.at(t - RUN0)
-            hold = float(keys(t, (3.8, 0), (4.3, 1)))
-            yaw = yaw + (toward(T, P1) - yaw) * hold  # turns to him as he crouches
-            play(mate, t, at, yaw, 2.0, feet=feet, toe=toe, arms=arms * (1 - hold), crouch=0.30 * hold, lean=(0.25 * hold + 0.1, 0),
+            hold = float(keys(t, (3.6, 0), (4.3, 1)))
+            play(mate, t, T, YT, 2.0, crouch=0.30 * hold, lean=(0.25 * hold + 0.1, 0),
                  L=((3.8, (0.18, -0.25, 1.1)), (4.3, (0.20, -0.42, 0.95))), R=((3.8, (-0.18, -0.25, 1.1)), (4.3, (-0.05, -0.48, 0.90))),
                  head=(0, -0.25, 0), gaze=(0, -0.5), face=dict(dread=0.7, plead=0.4))
             lie = float(keys(t, (RUN0, 0), (RUN0 + 0.3, 1)))
@@ -1135,8 +1121,8 @@ def shot_03():
             hands, d = pick_pose(u)
             play(p, t, P, Yw, 3.0 + k, L=tuple(hands + A([0.04, 0, -0.05])), R=tuple(hands + A([-0.04, 0, 0.06])), lean=(0.10 + 0.15 * u, 0), head=(0, -0.20, 0), face=dict(strain=0.5))
             grip_pick(p, P, Yw, u, picks[2 + k])
-        down = float(keys(t, (2.9, 0), (4.0, 1)))  # follow him down: under the hat brims to both faces
-        cam.location = p0 + V((-0.05 * t + 0.30 * down, -0.05 * down, -0.36 * down))
+        down = 0.55  # locked between the standing gang and the kneeling man
+        cam.location = p0 + V((0.30 * down, -0.05 * down, -0.36 * down))
         aim = A([0.9, 0.22, 1.0]) * (1 - down) + A([1.15, 0.15, 0.78]) * down
         cam.rotation_euler = (V(tuple(aim)) - cam.location).to_track_quat("-Z", "Y").to_euler()
     return frame
@@ -1191,8 +1177,7 @@ def shot_04():
         R = pull if t < 2.0 else tuple(A(pull) * (1 - float(keys(t, (2.0, 0), (2.5, 1)))) + A(rest) * float(keys(t, (2.0, 0), (2.5, 1))))
         play(him, t, H, Y, 1.0, R=R, **kw)
         bare_arm(him, "L", clay("sleeve", shirt, 0.8, 0.1), bumps, roll, 1.9)
-        cam.location = p0 + V((-0.02 * t, 0.06 * t, 0.0)) + V((0, 0.10, 0)) * up
-    return frame
+    return frame  # camera locked
 
 
 def clerk(hat=None):
@@ -1243,7 +1228,8 @@ def newspaper():
 
 
 def shot_15b():
-    """A Lima street. Townspeople of all sorts wave newspapers and shake their heads at the official; he backs off and tucks his paper away."""
+    """A Lima street. Townspeople of all sorts hold up newspapers at the official; two or three shake their heads once; he leans back and
+    lowers his paper. Nobody walks or waves; camera locked."""
     lima_street()
     folk = [Puppet(60, "m", "tan", "part", BLACK, (0.10, 0.08, 0.06), (0.45, 0.30, 0.12), LEGS, hat="top"),
             Puppet(61, "f", "brown", "bun", BLACK, (0.30, 0.10, 0.12), (0.30, 0.10, 0.12), LEGS, shawl=(0.55, 0.42, 0.20)),
@@ -1264,32 +1250,34 @@ def shot_15b():
         for k, (p, (x, y)) in enumerate(zip(folk, spots)):
             ph = 1.3 * k
             yaw = toward((x, y), PO)
-            wave = math.sin(2 * math.pi * 1.7 * t + ph)
-            R = (-0.38 + 0.05 * wave, -0.10, 1.50 + 0.07 * math.sin(2 * math.pi * 3.4 * t + ph))  # held out beside the shoulder, clear of the face
+            up = float(keys(t, (0.1 + 0.12 * k, 0.0), (0.6 + 0.12 * k, 1.0)))  # each raises the paper once, then holds it up
+            R = tuple(A([-0.20, -0.20, 1.05]) * (1 - up) + A([-0.38, -0.10, 1.50]) * up)  # held up beside the shoulder, clear of the face
+            no = 0.0
+            if k in (0, 2, 4):  # three of them shake their heads once: left, right, centre
+                t0 = 1.0 + 0.35 * (k // 2)
+                no = float(keys(t, (t0, 0.0), (t0 + 0.30, 0.25), (t0 + 0.65, -0.25), (t0 + 0.95, 0.0)))
             play(p, t, (x, y, 0), yaw, 60.0 + k, R=R, L=(0.20, -0.10, 0.98) if k % 2 else None,
-                 head=(0.28 * math.sin(2 * math.pi * 1.4 * t + ph), 0.05, 0.0), gaze=(0, 0.1),
-                 face=dict(frown=0.6, shout=0.3 + 0.3 * (0.5 + 0.5 * math.sin(2 * math.pi * 1.1 * t + ph)), say=0.2))
+                 head=(no, 0.05, 0.0), gaze=(0, 0.1), face=dict(frown=0.6, shout=((0.2 + 0.12 * k, 0.1), (0.7 + 0.12 * k, 0.5)), say=0.2))
             hand = world_of(p, R)
             papers[k].location = V(tuple(hand + rz(yaw) @ A([0, -0.03, 0.12])))
-            papers[k].rotation_euler = (0.15 * wave, 0, yaw + 0.25 * wave)
-        back = float(keys(t, (0.6, 0), (2.2, 1)))
-        tuck = float(keys(t, (1.2, 0), (2.3, 1)))
-        at = PO + A([-0.12, -0.30, 0]) * back
-        R = tuple(A([-0.16, -0.30, 1.18]) * (1 - tuck) + A([-0.06, -0.12, 1.28]) * tuck)
+            papers[k].rotation_euler = (0.0, 0, yaw)
+        tuck = 0.0  # he no longer tucks it away: he lowers it
+        lower = float(keys(t, (1.2, 0), (2.0, 1)))
+        at = PO
+        R = tuple(A([-0.16, -0.30, 1.18]) * (1 - lower) + A([-0.18, -0.20, 0.90]) * lower)
         turn = float(keys(t, (0.8, 0), (1.9, 1)))  # he turns away from them, towards us: the worried face shows
-        play(off, t, at, toward(PO, (0.0, 2.0)) * (1 - turn) + toward(PO, (0.70, -1.25)) * 0.75 * turn, 50.0, crouch=0.02 * abs(math.sin(math.pi * 2 * back)), R=R,
-             L=((0.0, (0.25, -0.20, 1.05)), (1.0, (0.22, -0.30, 1.25)), (2.0, (0.18, -0.12, 0.95))), lean=((0, (0.05, 0)), (1.0, (-0.10, 0)), (2.4, (-0.04, 0))),
+        play(off, t, at, toward(PO, (0.0, 2.0)) * (1 - turn) + toward(PO, (0.70, -1.25)) * 0.75 * turn, 50.0, R=R,
+             L=((0.0, (0.25, -0.20, 1.05)), (1.0, (0.22, -0.30, 1.25)), (2.0, (0.18, -0.12, 0.95))), lean=((0.6, (0.05, 0)), (1.4, (-0.12, 0))),  # leans back
              head=((0, (0.0, 0.0, 0)), (1.0, (0.15, 0.05, 0)), (2.0, (-0.25, -0.12, 0))), gaze=((0, (0, 0)), (1.6, (-0.4, -0.2))), face=dict(dread=((0.3, 0.2), (1.2, 0.6)), fear=((0.6, 0.0), (1.4, 0.4))))
         hand = world_of(off, R)
         sheet.location = V(tuple(hand + A([0, 0, 0.02])))
-        sheet.rotation_euler = (math.pi / 2 * tuck, 0, off.yaw)
-        sheet.hide_render = sheet.hide_viewport = tuck > 0.95  # gone inside his coat
-        cam.location = p0 + V((-0.04 * t, 0.10 * t, 0))
-    return frame
+        sheet.rotation_euler = (math.pi / 2 * (1 - lower), 0, off.yaw)  # held up facing them, then lowered flat
+    return frame  # camera locked
 
 
 def shot_15a():
-    """An official behind a high desk slams a paper down and points. Whip pan to the three friends in a row: shocked, they step closer together."""
+    """An official behind a high desk slams a paper down and points. Cut to the three friends in a row: shocked, they lean closer
+    together. Two locked set-ups, no whip pan, nobody steps."""
     office(key=0.7, fill=0.9, wall=(0.40, 0.44, 0.38), desk=False)  # a government office: the same room, a cold green-grey wall, no doctors' desk
     oak, paper = wood("highdesk", (0.20, 0.09, 0.04)), clay("paper", (0.82, 0.76, 0.62), 0.85, 0.2)
     box((0.0, 0.42, 0.55), (1.3, 0.46, 1.10), oak, 0.03)  # the high desk
@@ -1321,14 +1309,15 @@ def shot_15a():
         # the friends: still, shocked, then they shuffle together
         u = float(keys(t, (3.0, 0), (3.8, 1)))
         for k, f in enumerate(fs):
-            x = xs0[k] * (1 - u) + xs1[k] * u
-            play(f, t, (x, FY, 0), toward((x, FY), PO), 11.0 + k, crouch=0.02 * math.sin(math.pi * u),
+            x = xs1[k]  # already standing close
+            side = (1 - k) * 0.10 * u  # the outer two lean in towards the middle one
+            play(f, t, (x, FY, 0), toward((x, FY), PO), 11.0 + k,
                  L=((2.4, (0.22, -0.12, 0.86)), (3.4, (0.16, -0.20, 0.98))), R=((2.4, (-0.22, -0.12, 0.86)), (3.4, (-0.16, -0.20, 0.98))),
-                 lean=((2.4, (-0.04, 0)), (3.4, (0.02, 0))), head=(0.0, 0.18, 0.04 * (k - 1)), gaze=(0, 0.3),
+                 lean=(0.02, side), head=(0.0, 0.18, 0.04 * (k - 1)), gaze=(0, 0.3),
                  face=dict(fear=((2.4, 0.5), (3.6, 0.7)), awe=0.3, dread=((3.0, 0.2), (4.0, 0.5))))
-        w = float(keys(t, (W0, 0), (W1, 1)))  # whip pan: a fast swing from the official to the friends
-        aim = A([0.0, 0.82, 1.52]) * (1 - w) + A([FC - 0.14, FY, 1.38]) * w + A([-0.5, 0.0, 0.0]) * math.sin(math.pi * w)
-        cam.location = V(tuple(P + A([0.0, 0.0, 0.01 * t])))
+        w = 1.0 if t >= W0 else 0.0  # a cut from the official to the friends
+        aim = A([0.0, 0.82, 1.52]) * (1 - w) + A([FC - 0.14, FY, 1.38]) * w
+        cam.location = V(tuple(P))
         cam.rotation_euler = (V(tuple(aim)) - cam.location).to_track_quat("-Z", "Y").to_euler()
         cam.data.lens = 32 - 11 * w
         cam.data.dof.focus_distance = float(np.linalg.norm(A([0.0, 0.82, 1.55]) * (1 - w) + A([FC, FY, 1.45]) * w - P))
@@ -1414,16 +1403,15 @@ def shot_16():
                      head=(0.0, -0.10 - 0.60 * bow, 0.03 * (k % 3 - 1)), gaze=(0, -0.4 - 0.4 * bow), lean=(0.08 * bow, 0),
                      face=dict(smile=0.15 + 0.35 * bow, shut=((LIT + 1.0, 0.0), (LIT + 1.8, 0.55 * (k % 2)))))
         flame.location = V(tuple(WICK + A([0, 0, 0.03])))
-        flame.scale = (1.4 * lit, 1.4 * lit, 1.4 * lit * (1 + 0.12 * math.sin(t * 23.0)))
+        flame.scale = (1.4 * lit, 1.4 * lit, 1.4 * lit)  # steady: a flicker read as a glitch
         flame.hide_render = flame.hide_viewport = lit < 0.02
         light.data.energy = 20.0 * lit
-        cam.location = p0 + V((0, 0.07 * t, -0.01 * t))
-    return frame
+    return frame  # camera locked
 
 
 def shot_12():
     """Daylight ward, from the bed: his blanket and yellowed hands soft in the foreground, his head out of frame. A and B are already
-    walking in, faces to us, A carrying the transfusion kit on a tray, the glass between them. B looks at A, doubtful; A nods. A starts to set the tray
+    standing at the bedside, faces to us, A carrying the transfusion kit on a tray, the glass between them. B looks at A, doubtful; A nods. A starts to set the tray
     down on the bedside table. Never connected."""
     ward("day")
     Y = -math.pi / 2
@@ -1443,7 +1431,7 @@ def shot_12():
 
     def frame(t):
         in_bed(him, t, W, Y, 1.0, head=(0.15, 0.10, 0.06), face=dict(spent=0.9, shut=0.85), L=(0.13, -0.42, 0.90), R=(-0.13, -0.40, 0.90))  # hands down on the blanket, in the foreground
-        at, yaw, feet, toe, _ = ga.at(t)
+        at, yaw, feet, toe, _ = ga.at(9.0)  # already at the bedside: no walking
         down = float(keys(t, (3.55, 0), (4.45, 1)))  # starts to set it down; the clip ends before he lets go
         carry = A([0.12, -0.38, 0.98])  # held up and towards B: the glass sits between them
         aim = frame_of(a, at, yaw, top) * 0.72 + carry * 0.28 if t > 3.0 else carry
@@ -1454,13 +1442,11 @@ def shot_12():
                  gaze=((0, (0, 0)), (2.5, (0.5, 0)), (3.6, (0, -0.6))), face=dict(focus=0.7, frown=0.2, dread=((2.4, 0.0), (3.0, 0.2))))
         m = (h["L"] + h["R"]) / 2 + A([0, -0.04, -0.035])
         kit.location, kit.rotation_euler = V(tuple(world_of(a, m))), (0, 0, yaw)
-        at, yaw, feet, toe, arms = gb.at(t)
-        play(b, t, at, yaw, 3.0, feet=feet, toe=toe, arms=arms * (1 - float(keys(t, (1.8, 0), (2.2, 1)))),
-             L=None if t < 2.2 else (0.12, -0.20, 0.98), R=None if t < 2.2 else (-0.12, -0.20, 0.98),
+        at, yaw, feet, toe, arms = gb.at(9.0)
+        play(b, t, at, yaw, 3.0, feet=feet, toe=toe, L=(0.12, -0.20, 0.98), R=(-0.12, -0.20, 0.98),
              head=((0, (0.0, 0.0, 0)), (2.2, (0.0, -0.05, 0)), (2.5, (-0.55, -0.05, -0.08)), (3.4, (-0.55, -0.02, -0.10)), (3.9, (-0.1, -0.20, 0))),
              gaze=((0, (0, 0)), (2.5, (-0.6, 0)), (3.9, (-0.2, -0.4))), face=dict(frown=((2.2, 0.1), (2.6, 0.6)), dread=((2.2, 0.0), (2.6, 0.5)), plead=((2.4, 0.0), (2.8, 0.3))))
-        cam.location = p0 + (V(tuple(FOC)) - p0) * 0.015 * t
-    return frame
+    return frame  # camera locked
 
 
 def chair(c, yaw, back=True):
@@ -1496,7 +1482,7 @@ def shot_13():
     p0 = cam.location.copy()
 
     def frame(t):
-        breath = 0.01 * math.sin(2 * math.pi * t / 3.6)
+        breath = 0.003 * math.sin(2 * math.pi * t / 3.6)  # about 2 px at full size
         lap = (0.0, -0.33, 0.86 + breath)  # the closed book held upright in his lap, hands around it
         play(f1, t, P1, Y1, 2.0, crouch=SIT, lean=(0.22, 0), L=(0.09, -0.30, 0.80), R=(-0.09, -0.30, 0.80),
              head=((0, (0.0, -0.22, 0.0)), (1.8, (0.0, -0.28, 0.0)), (3.0, (0.05, -0.30, 0.03))),  # pitch > 0 looks up: bowed, but the face reads
@@ -1560,10 +1546,29 @@ ap.add_argument("--samples", type=int, default=24)
 ap.add_argument("--clip", nargs=2, type=float, help="seconds: render these frames into the folder --out")
 ap.add_argument("--at", type=float, nargs="+", default=[1.0])
 ap.add_argument("--every", type=int, default=1)
+ap.add_argument("--probe", type=int, help="frame-order test: pose this frame fresh, then after the frame before it; print the largest vertex move")
 args = ap.parse_args(argv)
 setup(args.pct, args.samples)
 frame = SHOTS[args.shot]()
-if args.clip:
+if args.probe is not None:
+    def verts():
+        dg = bpy.context.evaluated_depsgraph_get()
+        out = {}
+        for o in S.objects:
+            if o.type == "MESH":
+                e = o.evaluated_get(dg)
+                out[o.name] = np.array([e.matrix_world @ v.co for v in e.data.vertices]).reshape(-1, 3)
+        return out
+    frame(args.probe / FPS)
+    a = verts()
+    frame((args.probe - 1) / FPS)
+    frame(args.probe / FPS)
+    b = verts()
+    worst = max(((float(np.abs(a[k] - b[k]).max()) if a[k].shape == b[k].shape else 1e9), k) for k in a if k in b)
+    print("PROBE", args.shot, args.probe, "max move %.6f m in %s" % worst, flush=True)
+    if args.out.endswith(".npz"):  # for a run-to-run check: save the vertices of the fresh pose
+        np.savez(args.out, **a)
+elif args.clip:
     Path(args.out).mkdir(parents=True, exist_ok=True)
     for f in range(round(args.clip[0] * FPS), round(args.clip[1] * FPS), args.every):
         name = Path(args.out) / f"{f:04d}.jpg"

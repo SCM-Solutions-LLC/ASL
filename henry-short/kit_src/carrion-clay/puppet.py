@@ -51,7 +51,9 @@ def merge(parts):
 def lump(V, amp=0.006, scale=7.0, seed=0):
     """Push a surface about the way fingers do."""
     V = A(V, float)
-    return V + amp * A([noise.noise_vector(Vector(v) * scale + Vector((seed * 3.7, 0, 0))) for v in V])
+    # noise.noise at three fixed offsets, one per axis: noise_vector gave different numbers in every Blender run
+    off = [Vector((seed * 3.7 + 11.3 * k, 23.9 * k, 37.1 * k)) for k in range(3)]
+    return V + amp * A([[noise.noise(Vector(v) * scale + o) for o in off] for v in V])
 
 
 def rest(me, V):
