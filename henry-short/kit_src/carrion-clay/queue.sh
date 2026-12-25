@@ -11,6 +11,7 @@ mkdir -p "$OUT" "$F"
 touch "$D"
 idle=0
 while [ $idle -lt 360 ]; do
+  if [ -f "$F/.pause" ]; then sleep 20; continue; fi  # touch it to stop after the current shot, remove it to go on
   id=$(grep -vxF -f "$D" "$Q" | head -1)
   if [ -z "$id" ]; then idle=$((idle + 1)); sleep 60; continue; fi
   idle=0
@@ -28,7 +29,7 @@ while [ $idle -lt 360 ]; do
   ffmpeg -loglevel error -y -framerate 30 -i "$F/$id/%04d.jpg" -c:v libx264 -pix_fmt yuv420p -crf 20 -an -movflags +faststart "$OUT/$id.mp4" || exit 1
   git add "$OUT/$id.mp4" && git commit -q -m "Carrión clay: $OUT $id ($have frames, $(( $(date +%s) - t0 )) s)
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -- "$OUT/$id.mp4"
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>" -- "$OUT/$id.mp4"
   ok=""
   for i in 1 2 3 4; do git pull -q --rebase --autostash origin draft/carrion-self-experiment && git push -q origin HEAD:draft/carrion-self-experiment && { ok=1; break; }; sleep $((i * 20)); done
   echo "DONE $id $(( $(date +%s) - t0 ))s ${ok:+pushed $(git log -1 --format=%h)}${ok:-PUSH FAILED}"
