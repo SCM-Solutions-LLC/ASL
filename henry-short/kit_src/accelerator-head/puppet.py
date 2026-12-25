@@ -214,7 +214,7 @@ class Puppet:
         self.o, self.size, self.sex, self.hat, self.beard = [], size, sex, hat, beard
         c = SKIN[skin]
         k = 0.45 if c[0] > 0.35 else 0.12
-        self.skin = clay("clayskin", c, dent=0.42)
+        self.skin = clay("clayskin", c, dent=0.55)
         cheek = tuple(a * (1 - k) + k * b for a, b in zip(c, (0.80, 0.10, 0.09)))
         hm = clay("clayhair", hairc, 0.7, 0.6)
         self.H = Head(hair, hat, old, sex == "f" or woman, seed)
@@ -397,7 +397,9 @@ def mitt(wr, d, side, thumb=None):
     """A relaxed hand of clay, a little curled, thumb forward."""
     f = A(thumb or [-0.6 * side, -0.5, 0.8], float)  # never along a hand in any of our poses, so the thumb cannot flip over
     f = unit(f - d * (f @ d))
-    P = [capsule(wr - d * 0.01, wr + d * 0.055, 0.040, 0.047, flat=0.95, ref=f), capsule(wr + d * 0.07, wr + d * 0.115 + f * 0.018, 0.042, 0.030, ref=f), capsule(wr + d * 0.03 + f * 0.035, wr + d * 0.085 + f * 0.062, 0.019, 0.016, ref=f)]
+    P = [capsule(wr - d * 0.01, wr + d * 0.052, 0.038, 0.045, flat=0.80, ref=f), capsule(wr + d * 0.03 + f * 0.036, wr + d * 0.074 + f * 0.058, 0.019, 0.016, ref=f)]
+    for i, n in enumerate((0.100, 0.114, 0.118, 0.108)):  # four fingers side by side, the last next to the thumb
+        P.append(capsule(wr + d * 0.05 + f * (0.0200 * (i - 1.5)), wr + d * n + f * (0.0215 * (i - 1.5) + 0.006), 0.0165, 0.0145, 14, 5, ref=f))
     return merge(P)
 
 

@@ -194,9 +194,9 @@ def room(wallc, floorc, y=1.5, light=1.0, warm=(1.0, 0.84, 0.64)):
 
 def desk(z=0.80):
     """A control desk: dials, rows of lamps and a telephone. Returns the lamp that goes red."""
-    top, front, cream = clay("desk", (0.20, 0.085, 0.030), 0.6, 0.3), clay("panel", (0.16, 0.24, 0.22), 0.55, 0.25), clay("dial", (0.80, 0.74, 0.58), 0.6, 0.2)
+    top, front, cream = clay("desk", (0.20, 0.085, 0.030), 0.6, 0.3, prints=False), clay("panel", (0.16, 0.24, 0.22), 0.55, 0.25), clay("dial", (0.80, 0.74, 0.58), 0.6, 0.2)
     box((0, -0.62, z), (2.6, 0.62, 0.07), top, 0.03)
-    box((0, -0.62, z / 2), (2.4, 0.50, z - 0.05), clay("deskf", (0.12, 0.050, 0.020), 0.7, 0.3), 0.03)
+    box((0, -0.62, z / 2), (2.4, 0.50, z - 0.05), clay("deskf", (0.12, 0.050, 0.020), 0.7, 0.3, prints=False), 0.03)
     box((0, 1.28, 1.95), (3.4, 0.22, 1.7), front, 0.05)
     black = clay("needle", (0.03, 0.03, 0.035), 0.5, 0.1)
     for i, x in enumerate((-1.05, -0.35, 0.35, 1.05)):

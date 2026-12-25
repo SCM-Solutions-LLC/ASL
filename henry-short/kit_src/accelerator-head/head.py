@@ -11,7 +11,7 @@ BIG = 1.36
 PRINT, RIDGES = 9.0, 17  # thumbprints per metre of clay, ridges per cell
 
 
-def clay(name, col, rough=0.6, dent=0.35, grain=None, far=False):
+def clay(name, col, rough=0.6, dent=0.35, grain=None, far=False, prints=True):
     """Modelling clay worked by hand: broad thumb dents, clear thumbprints here and there, shallow drags, uneven colour. `grain` = axis of dragged tool marks.
     Marks are of medium size on purpose: finer ones are redrawn by the denoiser on every frame and shimmer.
     Everything is tied to the vertex attribute "rest", so the marks ride with a figure instead of swimming over it."""
@@ -54,16 +54,16 @@ def clay(name, col, rough=0.6, dent=0.35, grain=None, far=False):
     # colour: kneaded clay is never quite one colour
     rp = N("ValToRGB")
     e = rp.color_ramp.elements
-    lo, hi = ((0.80, 1.12) if grain is None else (0.62, 1.18))
+    lo, hi = (0.62, 1.18) if grain is not None else (0.90, 1.06) if name == "clayskin" else (0.80, 1.12)
     e[0].position, e[1].position = 0.32, 0.70
     e[0].color, e[1].color = (*(c * lo for c in col), 1), (*(min(0.9, c * hi) for c in col), 1)
     L(noise(7, 3.0) if grain is None else noise(24, 2.0, mp.outputs[0]), rp.inputs[0])
     L(rp.outputs[0], b.inputs["Base Color"])
     # relief, in metres: thumb dents, then a kneaded unevenness
     k = dent / 0.35
-    h = mathn("MULTIPLY", mathn("ABSOLUTE", mathn("SUBTRACT", noise(11, 0.0), 0.5)), (0.018 if far else 0.040) * k)
-    h = mathn("MULTIPLY_ADD", noise(38, 1.0), (0.0012 if far else 0.0052) * k, h)
-    if not far and dent >= 0.15:  # thumbprints: each cell of a Voronoi pattern holds one, a shallow dish with its own ridges
+    h = mathn("MULTIPLY", mathn("SQRT", mathn("ADD", mathn("POWER", mathn("ABSOLUTE", mathn("SUBTRACT", noise(11, 0.0), 0.5)), 2.0), 0.0007)), (0.018 if far else 0.054) * k)
+    h = mathn("MULTIPLY_ADD", noise(38, 1.0), (0.0012 if far else 0.0066) * k, h)
+    if prints and not far and dent >= 0.15:  # thumbprints: each cell of a Voronoi pattern holds one, a shallow dish with its own ridges
         vo = N("TexVoronoi")
         vo.inputs["Scale"].default_value, vo.inputs["Randomness"].default_value = PRINT, 0.9
         L(P, vo.inputs["Vector"])
@@ -79,7 +79,7 @@ def clay(name, col, rough=0.6, dent=0.35, grain=None, far=False):
         inside.interpolation_type = "SMOOTHSTEP"
         inside.inputs["From Min"].default_value, inside.inputs["From Max"].default_value = 0.44, 0.26
         L(vo.outputs["Distance"], inside.inputs["Value"])
-        press = mathn("MULTIPLY", inside.outputs[0], mathn("GREATER_THAN", pick.outputs[0], 0.55))  # under half of the cells carry a print
+        press = mathn("MULTIPLY", inside.outputs[0], mathn("GREATER_THAN", pick.outputs[0], 0.62))  # a third of the cells carry a print
         ridge = mathn("MULTIPLY", mathn("SINE", mathn("MULTIPLY", r, math.tau * RIDGES)), press)
         h = mathn("MULTIPLY_ADD", ridge, 0.00036, h)
         h = mathn("MULTIPLY_ADD", press, -0.0022, h)

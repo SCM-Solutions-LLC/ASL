@@ -378,10 +378,11 @@ def shot_log():
     line.data.attributes["rest"].data.foreach_set("vector", (rows * (abs(end - x0), 1, 1)).astype(np.float32).ravel())
     HV, HF, d, wr = pen_hand()
     turn = A([[-1, 0, 0], [0, -1, 0], [0, 0, 1]])  # from the writer's right and up to the room's axes
-    skin = mesh("hand", HV, HF, clay("clayskin", (0.66, 0.36, 0.25), dent=0.42))
+    skin = mesh("hand", HV, HF, clay("clayskin", (0.66, 0.36, 0.25), dent=0.45))
+    skin.data.attributes["rest"].data.foreach_set("vector", (HV * 1.25).astype(np.float32).ravel())  # seen close up, so smaller marks
     out = A([0.386, -0.918, 0.092])
     cuff = mesh("cuff", *fuse([capsule(wr + out * 0.030, wr + out * 0.050, 0.050, 0.052), capsule(wr + out * 0.045, wr + out * 0.60, 0.052, 0.078)], 0.006, 4), clay("sleeve", WHITE, 0.8, 0.4))
-    camera((-0.07, -0.40, 1.72), (-0.07, -0.575, 0.93), 40, 5.6, (-0.05, -0.66, 0.95))
+    camera((-0.105, -0.40, 1.78), (-0.105, -0.575, 0.93), 40, 5.6, (-0.05, -0.66, 0.95))
 
     def frame(t):
         x = x0 + (end - x0) * min(1, max(0, (t - 0.15) / 2.1))
