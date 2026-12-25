@@ -9,7 +9,7 @@ import type { Short } from "../types";
 // Daniel Carrión, Lima 1885: the medical student who had himself inoculated from a wart to prove
 // the warts and the deadly railway fever were one disease. A stakes story told in order (owner,
 // Dec 15/21): one person, the risk, what happened next, the twist. Every picture is a Blender
-// scene rendered on the owner's Mac (tools/blender/carrion_world.py, clips in public/3d/carrion/);
+// scene with clay figures, rendered on the owner's Mac (kit_src/carrion-clay/, clips in public/3d/carrion/);
 // no likeness of the real Carrión is claimed, and the inoculation is shown without blood (C1).
 //
 // VO: a male Qwen3 narrator, the owner's pick for this short and accelerator-head (Dec 25), not the usual channel voice
@@ -23,72 +23,67 @@ const at = edit.at;
 const X = 8; // crossfade between shots, frames
 
 const F = {
-  name: at("name"),
   daniel: at("daniel"),
   peru1: at("peru", 1),
-  and: at("and", 0),
-  doctors0: at("doctors", 0),
   on: at("on", 0),
   august: at("august"),
   when: at("when"),
   four: at("four"),
   then0: at("then", 0),
   three: at("three"),
-  soon: at("soon"),
-  fromWart: at("from", 2),
-  doctors1: at("doctors", 1),
   died: at("died"),
   october0: at("october", 0),
   illness: at("illness"),
   one: at("one"),
   came: at("came", 1),
-  publicOp: at("public"),
-  today: at("today"),
   carries: at("carries"),
   would: at("would"),
   end: edit.voEnd,
 };
 const FOLLOW = F.end + 20; // the card comes up once the question has been asked; nothing is spoken over it
 
-// Shot list: [clip file in public/3d/carrion/, first frame, last frame]. Each clip is slowed (never
-// sped up) to fill its slot, so no shot freezes on its last frame.
-type ShotSpec = { clip: string; a: number; b: number; len: number };
-const S = (clip: string, a: number, b: number, len: number): ShotSpec => ({ clip, a, b, len });
-// len = clip length in seconds as rendered (see kit_src/carrion-shots/)
-const SHOTS: ShotSpec[] = [
-  S("01-plea", 0, F.name - 6, 10),
-  S("02-ward", F.name - 6, F.peru1 - 4, 5),
-  S("03-railway", F.peru1 - 4, F.and - 4, 6),
-  S("04-warts", F.and - 4, F.doctors0 - 4, 5),
-  S("05-suspicion", F.doctors0 - 4, F.on - 4, 4.5),
-  S("06-prep", F.on - 4, F.when - 4, 7),
-  S("07-inoculation", F.when - 4, F.then0 - 4, 8),
-  S("08-writing", F.then0 - 4, F.three - 4, 3.5),
-  S("09-fever", F.three - 4, F.soon - 4, 6.5),
-  S("10-notebook", F.soon - 4, F.fromWart - 4, 6),
-  S("11-caught", F.fromWart - 4, F.doctors1 - 4, 4.5),
-  S("12-transfusion", F.doctors1 - 4, F.died - 8, 6),
-  S("13-empty-bed", F.died - 8, F.illness - 8, 4),
-  S("14-evidence", F.illness - 8, F.came - 10, 7),
-  S("15a-clerk", F.came - 10, F.publicOp - 4, 4.5),
-  S("15b-crowd", F.publicOp - 4, F.today - 4, 4.5),
-  S("16-today", F.today - 4, F.would - 6, 8.5),
-  S("17-lancet", F.would - 6, edit.duration, 4),
+// Shot list: clip file in public/3d/carrion/ and the second it starts. The clips are rendered to these
+// slots plus 0.5 s for the crossfade (kit_src/carrion-clay/SHOTS.md), so a new narration needs new clips.
+const CUTS: [string, number][] = [
+  ["01a-plea", 0],
+  ["01b-refused", 5.6],
+  ["01c-anyway", 6.7],
+  ["02-ward", 8.85],
+  ["03-railway", 12.45],
+  ["04-warts", 17.35],
+  ["05-suspicion", 22.45],
+  ["06-prep", 26.3],
+  ["07-inoculation", 31.5],
+  ["08-writing", 38.4],
+  ["09-fever", 40.1],
+  ["10-notebook", 44.9],
+  ["11-caught", 49.35],
+  ["12-transfusion", 51.95],
+  ["13-empty-bed", 56],
+  ["14-evidence", 59.35],
+  ["15a-clerk", 64.15],
+  ["15b-crowd", 69.1],
+  ["16-today", 71.6],
+  ["17-lancet", 77.05],
 ];
+type ShotSpec = { clip: string; a: number; b: number };
+const SHOTS: ShotSpec[] = CUTS.map(([clip, start], i) => ({
+  clip,
+  a: Math.round(start * edit.fps),
+  b: i + 1 < CUTS.length ? Math.round(CUTS[i + 1][1] * edit.fps) : edit.duration,
+}));
 
 // A shot fades in over the one before it and keeps a gentle push of its own (the clips already
 // carry their camera move, so this stays small).
-const Shot: React.FC<{ spec: ShotSpec; fps: number }> = ({ spec, fps }) => {
+const Shot: React.FC<{ spec: ShotSpec }> = ({ spec }) => {
   const f = useCurrentFrame();
-  const { a, b, clip, len } = spec;
+  const { a, b, clip } = spec;
   if (f < a || f > b + X) return null;
   const i = a <= 0 ? 1 : ease(ramp(f, a, a + X));
-  const slot = (b + X - a) / fps;
-  const rate = Math.min(1, len / slot);
   return (
     <AbsoluteFill style={{ opacity: i }}>
       <Sequence from={a}>
-        <OffthreadVideo src={staticFile(`3d/carrion/${clip}.mp4`)} muted playbackRate={rate} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        <OffthreadVideo src={staticFile(`3d/carrion/${clip}.mp4`)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
       </Sequence>
     </AbsoluteFill>
   );
@@ -101,7 +96,7 @@ const Ui: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       {SHOTS.map((s) => (
-        <Shot key={s.clip} spec={s} fps={edit.fps} />
+        <Shot key={s.clip} spec={s} />
       ))}
       <HighlightTag from={F.daniel - 2} to={F.peru1 - 10} x={W / 2} y={y} text="DANIEL CARRIÓN, LIMA 1885" />
       <HighlightTag from={F.august - 2} to={F.when - 10} x={W / 2} y={y} text="AUGUST 27, 1885" />
