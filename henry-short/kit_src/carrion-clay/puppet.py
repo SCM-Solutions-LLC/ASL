@@ -6,7 +6,7 @@ import bpy
 import numpy as np
 from mathutils import Vector, noise
 
-from head import BIG, RF, RU, RX, SIZE, Head, clay, orb
+from head import BIG, DENT, RF, RU, RX, SIZE, Head, clay, orb
 
 A = np.array
 K = SIZE * BIG  # head units to metres
@@ -222,7 +222,7 @@ class Puppet:
         self.o, self.size, self.sex, self.hat, self.beard = [], size, sex, hat, beard
         c = SKIN[skin]
         k = 0.45 if c[0] > 0.35 else 0.12
-        self.skin = clay("clayskin", c)
+        self.skin = clay("clayskin", c, dent=DENT["skin"])
         cheek = tuple(a * (1 - k) + k * b for a, b in zip(c, (0.80, 0.10, 0.09)))
         hm = clay("clayhair", hairc, 0.7, 0.6)
         self.H = Head(hair, hat, old, sex == "f" or woman, seed)
@@ -241,9 +241,9 @@ class Puppet:
         for o, _ in self.extra:
             o["V"] = 0
         self.parts = []
-        cm = clay("cloth", coat, 0.8, 0.12)  # shallow dents: deep ones read as wrinkles on a coat back
+        cm = clay("cloth", coat, 0.8, DENT["coat"])
         top = ("shirt", [cm]) if shirt else ("coat", [two_tone(cm, vest)])
-        for kind, mats in ((("trousers", [clay("cloth2", legs, 0.8, 0.12)]), top) if sex == "m" else (("gown", [cm]),)) + ((("shawl", [clay("wool", shawl, 0.9, 0.7)]),) if shawl else ()) + ((("poncho", [clay("poncho", poncho, 0.95, 0.6)]),) if poncho else ()):
+        for kind, mats in ((("trousers", [clay("cloth2", legs, 0.8, DENT["trousers"])]), top) if sex == "m" else (("gown", [cm]),)) + ((("shawl", [clay("wool", shawl, 0.9, 0.7)]),) if shawl else ()) + ((("poncho", [clay("poncho", poncho, 0.95, 0.6)]),) if poncho else ()):
             V, F, idx = garment(kind)
             o = mesh(kind, V, F, mats, idx)
             if kind in SPLIT:
@@ -381,13 +381,17 @@ class Puppet:
             self._co(o, c + (self.eb[o.name] * BIG) @ B.T, at, yaw)
         for s in "LR":
             wr, d = end[s]
-            V, F = fist(*grip[s], wr, d) if s in grip else flat(wr, d, palm[s], 1 if s == "L" else -1) if s in (palm or {}) else mitt(wr, d, 1 if s == "L" else -1, tuple(M["fa" + s][0] @ A([0, -1.0, 0])))
+            sd = 1 if s == "L" else -1
+            kind = "fist" if s in grip else "flat" if s in (palm or {}) else "mitt"
+            V, F = fist(*grip[s], wr, d) if kind == "fist" else flat(wr, d, palm[s], sd) if kind == "flat" else mitt(wr, d, sd, tuple(M["fa" + s][0] @ A([0, -1.0, 0])))
             me = self.hands[s].data
-            if len(me.vertices) != len(V):
+            if len(me.vertices) != len(V) or me.get("kind") != kind:  # rebuilt whenever the hand type changes, not only its vertex count
                 me.clear_geometry()
                 me.from_pydata([tuple(v) for v in V], [], [f for f in F if len(set(f)) == len(f)])
                 me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
-                rest(me, V - A(wr))
+                me["kind"] = kind
+                down, o = A([0.0, 0.0, -1.0]), A([0.0, 0, 0])  # marks laid out on a hand in one fixed pose, whichever frame a render starts on
+                rest(me, fist((0, 0, -0.085), (0, 1, 0), o, down)[0] if kind == "fist" else flat(o, down, (A([0.0, -1.0, 0]), down), sd)[0] if kind == "flat" else mitt(o, down, sd)[0])
             self._co(self.hands[s], V, at, yaw)
         return self
 
@@ -406,7 +410,9 @@ def mitt(wr, d, side, thumb=None):
     """A relaxed hand of clay, a little curled, thumb forward."""
     f = A(thumb or [-0.6 * side, -0.5, 0.8], float)  # never along a hand in any of our poses, so the thumb cannot flip over
     f = unit(f - d * (f @ d))
-    P = [capsule(wr - d * 0.01, wr + d * 0.055, 0.040, 0.047, flat=0.95, ref=f), capsule(wr + d * 0.07, wr + d * 0.115 + f * 0.018, 0.042, 0.030, ref=f), capsule(wr + d * 0.03 + f * 0.035, wr + d * 0.085 + f * 0.062, 0.019, 0.016, ref=f)]
+    P = [capsule(wr - d * 0.01, wr + d * 0.052, 0.038, 0.045, flat=0.80, ref=f), capsule(wr + d * 0.03 + f * 0.036, wr + d * 0.074 + f * 0.058, 0.019, 0.016, ref=f)]
+    for i, n in enumerate((0.100, 0.114, 0.118, 0.108)):  # four fingers side by side, the last next to the thumb
+        P.append(capsule(wr + d * 0.05 + f * (0.0200 * (i - 1.5)), wr + d * n + f * (0.0215 * (i - 1.5) + 0.006), 0.0165, 0.0145, 14, 5, ref=f))
     return merge(P)
 
 
@@ -425,6 +431,24 @@ def flat(wr, d, n, side):
     P.append(capsule(wr + d * 0.020 + s * 0.040, wr + d * 0.050 + s * 0.080 + n * 0.012, 0.020, 0.017, 12, 4))  # the thumb, held apart
     return merge(P)
 
+
+
+def pen_hand():
+    """A right hand writing, seen as the writer sees it: x to the right, y up the page, z off the paper, the nib at the origin.
+    Thumb and forefinger pinch the pen, the other fingers curl under and rest on the page. Returns V, F, the pen's direction and the wrist."""
+    d = unit(A([0.50, -0.42, 0.66]))
+
+    def run(pts, r):
+        return [capsule(p, q, a, b, 14, 5) for p, q, a, b in zip(pts, pts[1:], r, r[1:])]
+    P = [egg((0.112, -0.088, 0.044), (0.044, 0.050, 0.036)), egg((0.086, -0.100, 0.040), (0.030, 0.036, 0.028))]  # palm, ball of the thumb
+    P += run([(0.100, -0.060, 0.066), (0.062, -0.008, 0.074), (0.026, -0.004, 0.036)], (0.021, 0.018, 0.0145))  # forefinger, on top of the pen
+    P += run([(0.080, -0.102, 0.046), (0.046, -0.070, 0.050), (0.019, -0.031, 0.034)], (0.023, 0.019, 0.0155))  # thumb, on its near side
+    P += run([(0.120, -0.058, 0.052), (0.092, -0.004, 0.046), (0.050, -0.010, 0.020)], (0.022, 0.019, 0.016))  # the rest, curled under
+    P += run([(0.136, -0.070, 0.042), (0.118, -0.020, 0.030), (0.080, -0.022, 0.018)], (0.021, 0.018, 0.016))
+    wrist = A([0.150, -0.160, 0.046])
+    P.append(capsule((0.116, -0.096, 0.044), wrist + (0.03, -0.05, 0), 0.036, 0.032))
+    V, F = fuse(P, 0.004, 5)
+    return lump(V, 0.0012, 22), F, d, wrist
 
 def fist(c, axis, wr, d):
     """Four rolled fingers and a thumb closed round a bar through c along `axis`."""

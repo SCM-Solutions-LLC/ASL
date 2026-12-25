@@ -14,6 +14,7 @@ import numpy as np
 from mathutils import Vector as V
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from puppet import fuse, pen_hand  # noqa: E402
 from kit import A, FPS, S, SIZE, Puppet, Trek, blink, box, camera, capsule, clay, egg, keys, lamp, merge, mesh, planted, rot, rz, setup, spring, stance, tube, wob, world  # noqa: E402
 
 IDLE = {"L": (0.25, -0.07, 0.75), "R": (-0.25, -0.07, 0.75)}
@@ -200,10 +201,10 @@ def office(chairs=True, key=1.0, fill=1.0, wall=(0.62, 0.50, 0.34), desk=True):
     """A consulting room in the Lima medical school: plaster walls with a dark dado, framed diplomas, a bookshelf,
     a curtained window throwing warm light, a desk with papers and an inkwell."""
     world((0.25, 0.18, 0.12), 0.25)
-    plaster, dado = clay("plaster", wall, 0.9, 0.12), clay("dado", (0.10, 0.13, 0.09), 0.8, 0.12)
+    plaster, dado = clay("plaster", wall, 0.9, 0.12, far=True), clay("dado", (0.10, 0.13, 0.09), 0.8, 0.12, far=True)
     box((0, 1, -0.05), (8, 8, 0.1), wood("floor", (0.22, 0.10, 0.045)))
     box((0, 2.45, 1.6), (6, 0.1, 3.2), plaster)  # back wall
-    box((0, 0.8, 3.2), (6, 4, 0.1), clay("ceiling", (0.55, 0.45, 0.32), 0.9, 0.10))
+    box((0, 0.8, 3.2), (6, 4, 0.1), clay("ceiling", (0.55, 0.45, 0.32), 0.9, 0.10, far=True))
     box((0, 2.38, 0.45), (6, 0.06, 0.9), dado)
     box((0, -1.35, 1.6), (6, 0.1, 3.2), plaster)  # front wall, seen behind Carrión from the doctors' side: a door and a chart
     box((0, -1.28, 0.45), (6, 0.06, 0.9), dado)
@@ -223,12 +224,12 @@ def office(chairs=True, key=1.0, fill=1.0, wall=(0.62, 0.50, 0.34), desk=True):
         box((wx + dx, 2.37, wz), (0.06, 0.05, 1.48), sash)
     for dz in (-0.72, 0, 0.72):
         box((wx, 2.37, wz + dz), (1.10, 0.05, 0.06), sash)
-    red = clay("curtain", (0.36, 0.06, 0.05), 0.95, 0.15)
+    red = clay("curtain", (0.36, 0.06, 0.05), 0.95, 0.15, far=True)
     for s in (-1, 1):
         box((wx + s * 0.68, 2.30, wz - 0.1), (0.32, 0.10, 2.3), red, 0.05)
     box((wx, 2.30, wz + 0.88), (1.6, 0.12, 0.26), red, 0.04)
     # diplomas and a chart: parchment in dark frames, ruled marks and a seal only
-    dark, parch, ink, seal = wood("frame", (0.07, 0.035, 0.02)), clay("parchment", (0.72, 0.62, 0.42), 0.85, 0.3), clay("ink", (0.18, 0.08, 0.04), 0.8, 0.2), clay("seal", (0.45, 0.03, 0.03), 0.5, 0.2)
+    dark, parch, ink, seal = wood("frame", (0.07, 0.035, 0.02)), clay("parchment", (0.72, 0.62, 0.42), 0.85, 0.3, prints=False), clay("ink", (0.18, 0.08, 0.04), 0.8, 0.2), clay("seal", (0.45, 0.03, 0.03), 0.5, 0.2)
     for x, z, w, h in ((0.05, 1.85, 0.42, 0.32), (0.62, 1.95, 0.42, 0.32), (0.34, 1.45, 0.36, 0.28), (-0.55, 1.6, 0.30, 0.42)):
         box((x, 2.385, z), (w, 0.03, h), dark, 0.01)
         box((x, 2.365, z), (w - 0.07, 0.01, h - 0.07), parch, 0.003)
@@ -244,7 +245,7 @@ def office(chairs=True, key=1.0, fill=1.0, wall=(0.62, 0.50, 0.34), desk=True):
         x, i = bx - 0.42, 0
         while x < bx + 0.40:
             w = 0.05 + 0.025 * ((i * 7 + j) % 3)
-            box((x + w / 2, 2.13, z - 0.02), (w * 0.92, 0.20, 0.34 - 0.04 * (i % 3)), clay(f"book{j}{i}", cols[(i + j) % 5], 0.7, 0.3), 0.008)
+            box((x + w / 2, 2.13, z - 0.02), (w * 0.92, 0.20, 0.34 - 0.04 * (i % 3)), clay(f"book{j}{i}", cols[(i + j) % 5], 0.7, 0.3, far=True), 0.008)
             x, i = x + w, i + 1
     # the desk: oak top, a front panel that hides the doctors' legs, papers, a ledger, an inkwell and a quill
     oak = wood("desk", (0.30, 0.14, 0.055))
@@ -254,10 +255,10 @@ def office(chairs=True, key=1.0, fill=1.0, wall=(0.62, 0.50, 0.34), desk=True):
         box((0, 0.86, 0.38), (1.92, 0.05, 0.70), oak, 0.02)
         for s in (-1, 1):
             box((s * 0.95, 1.25, 0.38), (0.08, 0.80, 0.70), oak, 0.02)
-        paper = clay("paper", (0.80, 0.74, 0.60), 0.85, 0.2)
+        paper = clay("paper", (0.80, 0.74, 0.60), 0.85, 0.2, prints=False)
         for x, y, r in ((-0.45, 1.10, 0.1), (-0.32, 1.18, -0.15), (0.42, 1.08, 0.05), (0.55, 1.22, 0.3)):
             box((x, y, 0.775), (0.21, 0.29, 0.006), paper, 0.002, (0, 0, r))
-        box((0.05, 1.30, 0.80), (0.30, 0.22, 0.06), clay("ledger", (0.22, 0.05, 0.04), 0.6, 0.3), 0.01, (0, 0, 0.08))
+        box((0.05, 1.30, 0.80), (0.30, 0.22, 0.06), clay("ledger", (0.22, 0.05, 0.04), 0.6, 0.3, prints=False), 0.01, (0, 0, 0.08))
         mesh("inkwell", *egg((0.78, 1.38, 0.80), (0.045, 0.045, 0.04)), clay("inkpot", (0.02, 0.02, 0.03), 0.3, 0.1))
         mesh("quill", *egg((0.80, 1.42, 0.90), (0.012, 0.03, 0.11)), clay("feather", (0.75, 0.72, 0.65), 0.8, 0.3))
     for x in ((-0.48, 0.48) if chairs else ()):  # the doctors' high chair backs
@@ -319,7 +320,7 @@ def shot_01b():
     DOC_A, DOC_B = A([0.30, 1.62, 0]), A([-0.30, 1.62, 0])  # closer together than the wide office: both faces fill the tall frame
     cam = camera((0.0, 0.18, 1.34), (0.0, 1.45, 1.04), 27, 2.8, (0.0, 1.40, 1.1))
     p0 = cam.location.copy()
-    redc, leaves = clay("casebook", (0.50, 0.05, 0.04), 0.6, 0.2), clay("leaves", (0.80, 0.74, 0.60), 0.85, 0.2)
+    redc, leaves = clay("casebook", (0.50, 0.05, 0.04), 0.6, 0.2), clay("leaves", (0.80, 0.74, 0.60), 0.85, 0.2, prints=False)
     W, D, TOP = 0.21, 0.28, 0.77  # the book: width (x), depth (y); the desk top
     base, pages, cover = box((0, 0, 0), (W, D, 0.018), redc, 0.006), box((0, 0, 0), (W - 0.012, D - 0.014, 0.020), leaves, 0.004), box((0, 0, 0), (W, D, 0.008), redc, 0.003)
 
@@ -889,7 +890,7 @@ def shot_08():
     lamproom(stool=(-0.02, 0.24), lampat=(0.70, 0.46), book=False, lampw=45)  # the lamp a hand's length away: turned down, his skin keeps its light brown
     page, yb = A([0.47, 0.20, 0.775]), -math.pi / 2  # page top away from him (+x, up on screen), lines running to his right (-y, right on screen)
     notebook(tuple(page), yb)
-    him, nib = carrion(), pen(quill=True)
+    him, nib = carrion(), pen()  # no feather: it would stick out past the close-up hand
     x0, x1, row = 0.071 - 0.058, 0.071 + 0.058, -0.080  # the right-hand page: the next ruled line, below the written ones
     line = lambda u: page + rz(yb) @ A([x0 + (x1 - x0) * u, row, 0.0205])  # noqa: E731
     n = 240  # the wet ink: a strip along the line, revealed from the left as the nib passes
@@ -919,15 +920,22 @@ def shot_08():
     cam.rotation_euler = (0.0, 0.0, -math.pi / 2)  # straight down, +x (the page top) up on screen
     cam.data.dof.focus_distance = 1.24 - 0.80
     feet0 = stance(H, Y, him.size)
-    back = unit_(A([-0.07, -0.07, 0.05]))  # from the nib up the holder, back towards his right shoulder: the nib stays clear of his fist
+    HV, HF, d, wr = pen_hand()  # the writer's frame: x along the line (right on screen), y up the page, z off it, nib at 0
+    hand = mesh("penhand", HV, HF, him.skin)  # his own light-brown skin
+    hand.data.attributes["rest"].data.foreach_set("vector", (HV * 1.25).astype(np.float32).ravel())  # seen close up, so smaller marks
+    out = A([0.386, -0.918, 0.092])  # from the wrist out of frame, to the lower right
+    cuff = mesh("cuff", *fuse([capsule(wr + out * 0.030, wr + out * 0.050, 0.050, 0.052)], 0.006, 4), clay("cuffw", (0.80, 0.78, 0.72), 0.8, 0.4))
+    sleeve = mesh("sleeve", *fuse([capsule(wr + out * 0.045, wr + out * 0.60, 0.054, 0.080)], 0.006, 4), clay("sleevec", COAT, 0.8, 0.4))
+    w = rz(yb) @ d  # the pen, nib to end, in the room
 
     def frame(t):
         u = float(np.clip(t / 2.2, 0.0, 1.0))  # one steady line over the whole shot, no jump back
         tip = line(u) + rz(yb) @ A([0.0, hand_at(u)[0], 0.0]) + A([0, 0, 0.0 if hand_at(u)[1] else 0.002])  # on the ink's own line, lifted a hair across a word gap
-        g = frame_of(him, H, Y, tip + back * 0.11) + A([0, 0, SIT])  # frame_of is for standing actors: a seated one's frame sits SIT higher
-        play(him, t, H, Y, 1.0, crouch=SIT, feet=feet0, lean=(0.08, 0), grip={"R": (g, tuple(rz(Y).T @ -back))}, R=tuple(g),
+        play(him, t, H, Y, 1.0, crouch=SIT, feet=feet0, lean=(0.08, 0), R=(-0.20, -0.10, 0.95),  # his own right hand stays below the frame; the close-up hand writes
              L=(0.20, -0.20, 1.06), head=(0.10, -0.20, 0), gaze=(-0.2, -0.9), face=dict(focus=0.9))
-        hold_all(nib, tip + back * 0.145, -back)
+        for o in (hand, cuff, sleeve):
+            o.location, o.rotation_euler = V(tuple(tip)), (0, 0, yb)
+        hold_all(nib, tip + w * 0.145, -w)
         ink.scale = (max(u * (x1 - x0), 1e-4), 1.0, 1.0)  # grows behind the nib
     return frame
 
@@ -1060,15 +1068,15 @@ def pick_pose(u):
 def andes():
     """A ledge cut into a steep Andes slope, seen along its length: rock wall on one side, the drop on the other, rails laid up to where the men dig, snow peaks far ahead."""
     world((0.26, 0.50, 0.95), 1.0)  # deep high-altitude blue
-    rock, dirt = clay("rock", (0.36, 0.30, 0.25), 0.9, 0.25), clay("dirt", (0.42, 0.33, 0.24), 0.95, 0.20)
+    rock, dirt = clay("rock", (0.36, 0.30, 0.25), 0.9, 0.25, prints=False), clay("dirt", (0.42, 0.33, 0.24), 0.95, 0.20, prints=False)
     box((-4.0, 0.0, -0.10), (20.0, 1.7, 0.2), dirt)  # the ledge, running away from the camera along -x
     box((-4.0, 1.05, 1.4), (20.0, 0.5, 3.2), rock, 0.10, (-0.22, 0, 0))  # the cut face, leaning back
     box((-4.0, 2.4, 3.6), (20.0, 2.5, 5.0), rock, 0.2, (-0.45, 0, 0))
     box((-4.0, -1.40, -1.75), (20.0, 1.4, 2.4), rock, 0.10, (0.35, 0, 0))  # the drop below the ledge
     for x, y, h, r, c in ((-18, -5.0, 9.0, 3.2, 0.30), (-23, 1.0, 12.0, 4.0, 0.36), (-29, -9, 13.0, 4.6, 0.33), (-15, -11, 8.0, 3.0, 0.28), (-34, -3, 15.0, 5.5, 0.40)):  # steep, far, hazy: beyond the ledge's end
-        mesh("peak", *egg((x, y, -1.0), (r, r * 0.8, h)), clay(f"peak{x}", (c * 0.95, c * 1.05, c * 1.25), 0.95, 0.3))
-        mesh("snow", *egg((x, y + 0.15 * r, h * 0.78 - 1.0), (r * 0.36, r * 0.30, h * 0.24)), clay("snow", (0.92, 0.93, 0.95), 0.8, 0.1))
-    mesh("valley", *egg((-14, -6, -4.0), (16, 7, 3.2)), clay("valleygreen", (0.25, 0.36, 0.18), 0.95, 0.2))
+        mesh("peak", *egg((x, y, -1.0), (r, r * 0.8, h)), clay(f"peak{x}", (c * 0.95, c * 1.05, c * 1.25), 0.95, 0.3, far=True))
+        mesh("snow", *egg((x, y + 0.15 * r, h * 0.78 - 1.0), (r * 0.36, r * 0.30, h * 0.24)), clay("snow", (0.92, 0.93, 0.95), 0.8, 0.1, far=True))
+    mesh("valley", *egg((-14, -6, -4.0), (16, 7, 3.2)), clay("valleygreen", (0.25, 0.36, 0.18), 0.95, 0.2, far=True))
     oak = wood("sleeper", (0.30, 0.20, 0.10))
     for k in range(13):  # sleepers and rails from behind the men up to the camera: the line is built towards us
         box((-2.6 + 0.55 * k, -0.42, 0.03), (0.20, 0.75, 0.07), oak, 0.01)
@@ -1133,10 +1141,10 @@ def shot_03():
 def valley():
     """A green Andean valley: a low adobe wall and a house with a tile roof, fields, the same steep peaks far behind."""
     world((0.28, 0.52, 0.95), 1.0)
-    box((0, 6, -0.05), (40, 30, 0.1), clay("grass", (0.24, 0.38, 0.14), 0.95, 0.2))
+    box((0, 6, -0.05), (40, 30, 0.1), clay("grass", (0.24, 0.38, 0.14), 0.95, 0.2, far=True))
     for k, (x, c) in enumerate(((-3, (0.30, 0.42, 0.16)), (1.5, (0.42, 0.44, 0.18)), (6, (0.26, 0.36, 0.13)))):  # fields up the valley floor
-        box((x, 9 + 2 * k, 0.0), (4.2, 5.0, 0.04), clay(f"field{k}", c, 0.95, 0.3), 0.02, (0, 0, 0.12 * (k - 1)))
-    adobe, roof, oak = clay("adobe", (0.62, 0.46, 0.32), 0.95, 0.35), clay("tile", (0.52, 0.20, 0.10), 0.8, 0.2), wood("door", (0.33, 0.20, 0.10))
+        box((x, 9 + 2 * k, 0.0), (4.2, 5.0, 0.04), clay(f"field{k}", c, 0.95, 0.3, far=True), 0.02, (0, 0, 0.12 * (k - 1)))
+    adobe, roof, oak = clay("adobe", (0.62, 0.46, 0.32), 0.95, 0.35, far=True), clay("tile", (0.52, 0.20, 0.10), 0.8, 0.2, prints=False), wood("door", (0.33, 0.20, 0.10))
     box((0.6, 1.05, 0.45), (3.4, 0.30, 0.90), adobe, 0.06)  # the garden wall behind him
     box((-2.1, 1.9, 1.2), (2.6, 2.2, 2.4), adobe, 0.08)  # the house, to his right
     box((-2.1, 1.9, 2.55), (2.9, 2.5, 0.18), roof, 0.05, (0.0, 0.10, 0))
@@ -1145,8 +1153,8 @@ def valley():
     for x in (-0.55, 0.55):
         box((x, 0.32, 0.20), (0.08, 0.30, 0.40), oak, 0.02)
     for x, y, h, r, c in ((-6, 22, 11, 5.0, 0.30), (2, 28, 14, 6.0, 0.36), (10, 24, 12, 5.0, 0.33), (17, 32, 16, 6.5, 0.40), (-14, 30, 13, 6.0, 0.34)):
-        mesh("peak", *egg((x, y, -1.0), (r, r * 0.8, h)), clay(f"peak{x}", (c * 0.95, c * 1.05, c * 1.25), 0.95, 0.3))
-        mesh("snow", *egg((x, y - 0.15 * r, h * 0.78 - 1.0), (r * 0.36, r * 0.30, h * 0.24)), clay("snow", (0.92, 0.93, 0.95), 0.8, 0.1))
+        mesh("peak", *egg((x, y, -1.0), (r, r * 0.8, h)), clay(f"peak{x}", (c * 0.95, c * 1.05, c * 1.25), 0.95, 0.3, far=True))
+        mesh("snow", *egg((x, y - 0.15 * r, h * 0.78 - 1.0), (r * 0.36, r * 0.30, h * 0.24)), clay("snow", (0.92, 0.93, 0.95), 0.8, 0.1, far=True))
     lamp("SUN", (0, 0, 10), 4.2, (1.0, 0.90, 0.74), 0.5, look=(-0.8, 1.2, 0))
     lamp("AREA", (0.8, -2.5, 1.6), 35, (0.80, 0.86, 1.0), 3.0, (0.0, 0.2, 1.0))
     S.view_settings.exposure = -0.35
@@ -1198,19 +1206,19 @@ def clerk(hat=None):
 def lima_street():
     """A Lima street: painted two-storey fronts with dark carved wooden balconies, cobbles, a church front closing the far end."""
     world((0.28, 0.52, 0.95), 1.0)
-    box((0, 5, -0.05), (5, 20, 0.1), clay("cobble", (0.36, 0.32, 0.28), 0.95, 0.6))
+    box((0, 5, -0.05), (5, 20, 0.1), clay("cobble", (0.36, 0.32, 0.28), 0.95, 0.6, prints=False))
     paint = [(0.78, 0.62, 0.30), (0.42, 0.55, 0.66), (0.70, 0.38, 0.26), (0.80, 0.74, 0.62), (0.52, 0.60, 0.42)]
     bal, door = wood("balcony", (0.16, 0.08, 0.04)), wood("streetdoor", (0.22, 0.12, 0.06))
     for side in (-1, 1):
         for k in range(6):
             y, x = -1.5 + 2.6 * k, side * 2.1
-            box((x, y, 2.4), (0.3, 2.6, 4.8), clay(f"front{side}{k}", paint[(k + (side > 0) * 2) % 5], 0.9, 0.3), 0.04)
+            box((x, y, 2.4), (0.3, 2.6, 4.8), clay(f"front{side}{k}", paint[(k + (side > 0) * 2) % 5], 0.9, 0.3, far=True), 0.04)
             box((x - side * 0.17, y - 0.5, 1.05), (0.06, 0.9, 2.1), door, 0.02)
             box((x - side * 0.45, y + 0.45, 3.15), (0.60, 1.4, 1.30), bal, 0.04)  # the enclosed balcony
             for j in range(5):
-                box((x - side * 0.76, y - 0.12 + 0.28 * j, 3.25), (0.02, 0.18, 0.80), clay("lattice", (0.30, 0.17, 0.08), 0.7, 0.2), 0.01)
+                box((x - side * 0.76, y - 0.12 + 0.28 * j, 3.25), (0.02, 0.18, 0.80), clay("lattice", (0.30, 0.17, 0.08), 0.7, 0.2, far=True), 0.01)
             box((x - side * 0.45, y + 0.45, 3.86), (0.70, 1.5, 0.10), bal, 0.02)
-    church = clay("church", (0.80, 0.64, 0.42), 0.9, 0.3)
+    church = clay("church", (0.80, 0.64, 0.42), 0.9, 0.3, far=True)
     box((0, 14.5, 3.5), (5.0, 0.6, 7.0), church, 0.05)
     for x in (-1.6, 1.6):
         box((x, 14.4, 6.5), (1.0, 0.8, 4.0), church, 0.05)
@@ -1222,7 +1230,7 @@ def lima_street():
 
 def newspaper():
     """A folded newspaper standing in its own plane (local x across, z up): pale sheet, grey columns of print."""
-    sheet = box((0, 0, 0), (0.30, 0.010, 0.40), clay("newsprint", (0.80, 0.78, 0.70), 0.9, 0.2), 0.003)
+    sheet = box((0, 0, 0), (0.30, 0.010, 0.40), clay("newsprint", (0.80, 0.78, 0.70), 0.9, 0.2, prints=False), 0.003)
     marks = []
     for i in range(6):
         for c in (-1, 1):
@@ -1244,7 +1252,7 @@ def shot_15b():
     spots = [(-1.05, 2.0), (-0.45, 1.75), (0.15, 1.95), (0.62, 1.70), (1.15, 2.05), (-0.75, 2.75), (0.55, 2.70)]
     papers = [newspaper() for _ in folk]
     off = clerk(hat="top")  # outdoors: the hat also hides the grey ring, which from behind read as a headset
-    sheet = box((0, 0, 0), (0.26, 0.36, 0.004), clay("form", (0.82, 0.76, 0.62), 0.85, 0.2), 0.002)
+    sheet = box((0, 0, 0), (0.26, 0.36, 0.004), clay("form", (0.82, 0.76, 0.62), 0.85, 0.2, prints=False), 0.002)
     PO = A([0.78, 0.15, 0])  # near the camera on the right, waist up in the foreground; the crowd faces him from behind
     cam = camera((0.70, -1.25, 1.42), (-0.05, 2.1, 1.50), 27, 4.0, (0.0, 1.9, 1.5))
     p0 = cam.location.copy()
@@ -1282,7 +1290,7 @@ def shot_15a():
     """An official behind a high desk slams a paper down and points. Cut to the three friends in a row: shocked, they lean closer
     together. Two locked set-ups, no whip pan, nobody steps."""
     office(key=0.7, fill=0.9, wall=(0.40, 0.44, 0.38), desk=False)  # a government office: the same room, a cold green-grey wall, no doctors' desk
-    oak, paper = wood("highdesk", (0.20, 0.09, 0.04)), clay("paper", (0.82, 0.76, 0.62), 0.85, 0.2)
+    oak, paper = wood("highdesk", (0.20, 0.09, 0.04)), clay("paper", (0.82, 0.76, 0.62), 0.85, 0.2, prints=False)
     box((0.0, 0.42, 0.55), (1.3, 0.46, 1.10), oak, 0.03)  # the high desk
     box((0.0, 0.40, 1.115), (1.42, 0.56, 0.05), oak, 0.02)
     box((-0.42, 0.44, 1.16), (0.22, 0.30, 0.05), paper, 0.004, (0, 0, 0.2))  # a stack of forms
@@ -1334,22 +1342,22 @@ def shot_15a():
 def lobby():
     """A bright present-day hospital lobby: pale tiled floor, white walls, tall glowing windows, plants, a Peruvian flag."""
     world((0.85, 0.88, 0.92), 0.35)
-    box((0, 1, -0.05), (10, 10, 0.1), clay("tile", (0.58, 0.54, 0.48), 0.35, 0.05))  # warm tiles
-    white = clay("wall", (0.56, 0.66, 0.54), 0.8, 0.05)  # pale green walls: the white coats and the candle stand out against them
+    box((0, 1, -0.05), (10, 10, 0.1), clay("tile", (0.58, 0.54, 0.48), 0.35, 0.05, prints=False))  # warm tiles
+    white = clay("wall", (0.56, 0.66, 0.54), 0.8, 0.05, far=True)  # pale green walls: the white coats and the candle stand out against them
     box((0, 3.0, 2.0), (10, 0.1, 4.0), white)
     for s in (-1, 1):
         box((s * 3.2, 1, 2.0), (0.1, 8, 4.0), white)
     for x in (-2.0, 0.0, 2.0):  # tall windows in the back wall
         box((x, 2.94, 2.0), (1.3, 0.02, 2.8), glow((0.92, 0.96, 1.0), 0.9), 0.002)
-    box((0, 2.90, 3.55), (6.4, 0.08, 0.10), clay("trim", (0.60, 0.64, 0.68), 0.5, 0.05))
-    pot, leaf = clay("pot", (0.30, 0.32, 0.34), 0.5, 0.05), clay("leaf", (0.12, 0.36, 0.14), 0.7, 0.2)
+    box((0, 2.90, 3.55), (6.4, 0.08, 0.10), clay("trim", (0.60, 0.64, 0.68), 0.5, 0.05, far=True))
+    pot, leaf = clay("pot", (0.30, 0.32, 0.34), 0.5, 0.05), clay("leaf", (0.12, 0.36, 0.14), 0.7, 0.2, far=True)
     for x in (-2.6, 2.6):
         box((x, 2.4, 0.30), (0.45, 0.45, 0.60), pot, 0.05)
         for k in range(5):
             mesh("leaves", *egg((x + 0.12 * math.cos(k * 1.3), 2.4 + 0.12 * math.sin(k * 1.3), 0.95 + 0.12 * k), (0.22, 0.22, 0.30)), leaf)
     # the flag of Peru on a pole: red, white, red in vertical bands
-    tube([(-0.98, 2.2, 0.0), (-0.98, 2.2, 2.35)], 0.025, clay("pole", (0.72, 0.62, 0.30), 0.3, 0.05))
-    red, wht = clay("flagred", (0.78, 0.06, 0.08), 0.8, 0.1), clay("flagwhite", (0.92, 0.92, 0.90), 0.8, 0.1)
+    tube([(-0.98, 2.2, 0.0), (-0.98, 2.2, 2.35)], 0.025, clay("pole", (0.72, 0.62, 0.30), 0.3, 0.05, far=True))
+    red, wht = clay("flagred", (0.78, 0.06, 0.08), 0.8, 0.1, far=True), clay("flagwhite", (0.92, 0.92, 0.90), 0.8, 0.1, far=True)
     for i, m in enumerate((red, wht, red)):
         box((-0.84 + 0.25 * i, 2.2, 1.98), (0.25, 0.02, 0.70), m, 0.005)
     lamp("AREA", (0, 1.5, 3.8), 300, (1.0, 0.98, 0.95), 4.0, (0, 1.0, 0))

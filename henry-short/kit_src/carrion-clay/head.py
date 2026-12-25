@@ -8,11 +8,19 @@ import numpy as np
 RX, RF, RU = 0.108, 0.112, 0.132
 SIZE = 1.12
 BIG = 1.36
+# Clay texture strength: every number Saawan may want changed, in one place (values of commit 81a010b on the accelerator branch).
+PRINT, RIDGES = 9.0, 17  # thumbprints per metre of clay, ridges per cell
+PRINT_SHARE = 0.62  # cells with a print: colour pick above this (0.62 = about a third)
+PRINT_DEPTH, PRINT_RIDGE = 0.0022, 0.00036  # metres: a print's dish, its ridges
+DENT_NEAR, DENT_FAR = 0.054, 0.018  # metres of thumb-dent relief at dent 0.35, near and far (far=True) clay
+KNEAD_NEAR, KNEAD_FAR = 0.0066, 0.0012  # metres of kneaded unevenness at dent 0.35
+TONE = {"grain": (0.62, 1.18), "skin": (0.90, 1.06), "other": (0.80, 1.12)}  # colour range: darkest, lightest times the base colour
+DENT = {"skin": 0.55, "coat": 0.40, "trousers": 0.3}  # dent of the puppets' skin and clothes
 
 
-def clay(name, col, rough=0.6, dent=0.35, grain=None, far=False):
-    """Smooth modelling clay: shallow, broad thumb dents and a slightly uneven colour. `grain` = axis of dragged tool marks.
-    No fine marks: ripples and fingerprints crawl and shimmer as soon as the camera or a figure moves (Saawan on v1).
+def clay(name, col, rough=0.6, dent=0.35, grain=None, far=False, prints=True):
+    """Modelling clay worked by hand: broad thumb dents, clear thumbprints here and there, shallow drags, uneven colour. `grain` = axis of dragged tool marks.
+    Marks are of medium size on purpose: finer ones are redrawn by the denoiser on every frame and shimmer.
     Everything is tied to the vertex attribute "rest", so the marks ride with a figure instead of swimming over it."""
     m = bpy.data.materials.new(name)
     if not m.node_tree:
@@ -53,13 +61,35 @@ def clay(name, col, rough=0.6, dent=0.35, grain=None, far=False):
     # colour: kneaded clay is never quite one colour
     rp = N("ValToRGB")
     e = rp.color_ramp.elements
-    lo, hi = ((0.86, 1.08) if grain is None else (0.62, 1.18))
+    lo, hi = TONE["grain"] if grain is not None else TONE["skin"] if name == "clayskin" else TONE["other"]
     e[0].position, e[1].position = 0.32, 0.70
     e[0].color, e[1].color = (*(c * lo for c in col), 1), (*(min(0.9, c * hi) for c in col), 1)
     L(noise(7, 3.0) if grain is None else noise(24, 2.0, mp.outputs[0]), rp.inputs[0])
     L(rp.outputs[0], b.inputs["Base Color"])
-    # relief, in metres
-    h = mathn("MULTIPLY", mathn("ABSOLUTE", mathn("SUBTRACT", noise(11, 0.0), 0.5)), 0.022 * dent / 0.35)
+    # relief, in metres: thumb dents, then a kneaded unevenness
+    k = dent / 0.35
+    h = mathn("MULTIPLY", mathn("SQRT", mathn("ADD", mathn("POWER", mathn("ABSOLUTE", mathn("SUBTRACT", noise(11, 0.0), 0.5)), 2.0), 0.0007)), (DENT_FAR if far else DENT_NEAR) * k)
+    h = mathn("MULTIPLY_ADD", noise(38, 1.0), (KNEAD_FAR if far else KNEAD_NEAR) * k, h)
+    if prints and not far and dent >= 0.15:  # thumbprints: each cell of a Voronoi pattern holds one, a shallow dish with its own ridges
+        vo = N("TexVoronoi")
+        vo.inputs["Scale"].default_value, vo.inputs["Randomness"].default_value = PRINT, 0.9
+        L(P, vo.inputs["Vector"])
+        off, sep, pick = N("VectorMath"), N("SeparateXYZ"), N("SeparateColor")
+        off.operation = "SUBTRACT"
+        L(P, off.inputs[0])
+        L(vo.outputs["Position"], off.inputs[1])
+        L(off.outputs[0], sep.inputs[0])
+        L(vo.outputs["Color"], pick.inputs[0])
+        r = mathn("ADD", vo.outputs["Distance"], mathn("MULTIPLY", mathn("ADD", sep.outputs[2], mathn("MULTIPLY", sep.outputs[1], 0.6)), 0.55 * PRINT))  # loops, not rings
+        r = mathn("MULTIPLY_ADD", mathn("SUBTRACT", noise(13, 0.0), 0.5), 0.8, r)
+        inside = N("MapRange")
+        inside.interpolation_type = "SMOOTHSTEP"
+        inside.inputs["From Min"].default_value, inside.inputs["From Max"].default_value = 0.44, 0.26
+        L(vo.outputs["Distance"], inside.inputs["Value"])
+        press = mathn("MULTIPLY", inside.outputs[0], mathn("GREATER_THAN", pick.outputs[0], PRINT_SHARE))  # a third of the cells carry a print
+        ridge = mathn("MULTIPLY", mathn("SINE", mathn("MULTIPLY", r, math.tau * RIDGES)), press)
+        h = mathn("MULTIPLY_ADD", ridge, PRINT_RIDGE, h)
+        h = mathn("MULTIPLY_ADD", press, -PRINT_DEPTH, h)
     if grain is not None:
         h = mathn("MULTIPLY_ADD", noise(48, 1.0, mp.outputs[0]), 0.012, h)
     bp = N("Bump")
@@ -115,7 +145,7 @@ class Head:
             put(v, sf, 4)
             fix.append(v)
         # hair: a thick cap of rolled clay with grooves, longer at the back
-        h, hf = orb(72, 30)
+        h, hf = orb(180, 76)  # fine enough for a clean hairline
         a, up = np.arctan2(h[:, 0], h[:, 1]), h[:, 2]
         front = np.clip(np.cos(a), 0, 1)
         lump = np.sin(h[:, 0] * 16 + seed) * np.sin(h[:, 1] * 16) * np.sin(h[:, 2] * 16 + 1)
