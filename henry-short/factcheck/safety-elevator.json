@@ -1,119 +1,119 @@
 {
   "script": "script/safety-elevator.txt",
-  "sha256": "8110dc99ac8c81d359d35cc1cc236a98c1a62d85d6cbc0e4815a73b8214adf3f",
-  "checked": "2026-12-24",
+  "sha256": "5716290198e298f9f42cadeaaff4afd1f2fcb4609c045794e4bf644cbf8d9708",
+  "checked": "2026-12-25",
   "claims": [
     {
       "n": 1,
       "claim": "New York, 1854. A man stands on a platform, high above a crowd.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "EW1 (Gray, Elevator World, Jan 2022), full text as pasted by the project owner; elevatorworld.com itself not opened; ASME page, opened with curl; Otis 'History and Timeline', opened with curl",
-      "note": "EW1 places the exhibit at the New York Crystal Palace, May 1854. Charles Otis (1911 account, in EW1): stood on the platform and ran it 'to a considerable height', vertical movement 'probably' 30 to 40 ft. The crowd is in ASME and OTIS, not in the 1854 excerpts, which only say the exhibit attracted attention."
+      "source_checked": "EW1 (Lee E. Gray, Elevator World, Jan 2022), full text as pasted by the owner; the website itself was not opened; ASME page, opened with curl (HTTP 200); Otis history page, opened with curl (HTTP 200; redirects to /en/company/about-us/history)",
+      "note": "EW1: exhibited at the New York Crystal Palace in 1854; the son recalled a vertical movement 'probably of from thirty to forty feet'. EW1's period quotes do not mention a crowd below; ASME ('high in the air', 'cheering crowd') and Otis ('high above the crowd') do."
     },
     {
       "n": 2,
-      "claim": "One rope is holding him up. And he's about to cut it himself. (hook, A4)",
+      "claim": "One rope is holding him up. And he's about to cut it himself.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "EW1 (Gray, Elevator World, Jan 2022), full text as pasted by the project owner; elevatorworld.com itself not opened; ASME page, opened with curl; Otis 'History and Timeline', opened with curl",
-      "note": "Tribune, May 30 1854, in EW1: the inventor 'occasionally cuts the rope by which it is supported'; Practical Mechanic's Journal: cut 'by the exhibitor whilst he is himself on the platform'. ASME and OTIS say he ordered it cut; the 1854 reports are the better source. The hook is true on its own."
+      "source_checked": "EW1 (Lee E. Gray, Elevator World, Jan 2022), full text as pasted by the owner; the website itself was not opened; ASME page, opened with curl (HTTP 200); Otis history page, opened with curl (HTTP 200; redirects to /en/company/about-us/history)",
+      "note": "The hook holds as stated (A4). New York Tribune, 30 May 1854, in EW1: the inventor 'occasionally cuts the rope by which it is supported'; the Practical Mechanic's Journal, July 1854, agrees. ASME and Otis say he ordered it cut; the script follows the 1854 reports and SOURCES records the disagreement (A3)."
     },
     {
       "n": 3,
-      "claim": "You're fitting out a factory, and you need heavy machines upstairs. So you build a platform, and pull it up with a rope. (implies this was Otis's situation)",
+      "claim": "You're fitting out a factory, and you need heavy machines upstairs. (Implies: this was Otis's problem.)",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "ASME page, opened with curl",
-      "note": "ASME: hired to convert a sawmill into a bedstead factory in Yonkers; a hoist was required to lift heavy equipment and machinery to the upper floor. Single secondary source, from a professional society; Britannica and invent.org were blocked by network rules, so no second source was read."
+      "source_checked": "ASME page, opened with curl (HTTP 200)",
+      "note": "ASME: hired to convert a sawmill into a bedstead factory; a hoist was needed 'to lift heavy equipment and machinery to the upper floor'."
     },
     {
       "n": 4,
-      "claim": "But ropes break. And when one does, everything falls.",
+      "claim": "But ropes break. And when one does, everything falls. ... But a thick rope can still snap.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "ASME page, opened with curl; Otis 'History and Timeline', opened with curl; EW1 (Gray, Elevator World, Jan 2022), full text as pasted by the project owner; elevatorworld.com itself not opened",
-      "note": "ASME: hoists 'occasionally crashed to the ground if the cable broke'. OTIS describes the same hazard. Read as a plain hoist without a safety; EW1 notes a German journal saying similar safety devices already existed, and the script does not claim Otis was first."
+      "source_checked": "ASME page, opened with curl (HTTP 200); EW1 (Lee E. Gray, Elevator World, Jan 2022), full text as pasted by the owner; the website itself was not opened; Otis history page, opened with curl (HTTP 200; redirects to /en/company/about-us/history)",
+      "note": "ASME: hoists 'occasionally crashed to the ground if the cable broke'. Otis and EW1 also describe rope breakage as the danger. No source discusses rope thickness; that line is a general remark in the viewer's imagined step, with no claim about Otis or any figure."
     },
     {
       "n": 5,
-      "claim": "Two rails run up the sides, with teeth cut into them, like a saw.",
+      "claim": "So you run two rails up the sides, and cut teeth into them, like a saw.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "EW1 (Gray, Elevator World, Jan 2022), full text as pasted by the project owner; elevatorworld.com itself not opened; ASME page, opened with curl",
-      "note": "Practical Mechanic's Journal in EW1: wooden uprights, the inner side of each with a row of ratchet teeth. ASME: saw-toothed ratchet-bar beams on either side."
+      "source_checked": "EW1 (Lee E. Gray, Elevator World, Jan 2022), full text as pasted by the owner; the website itself was not opened; ASME page, opened with curl (HTTP 200)",
+      "note": "Practical Mechanic's Journal in EW1: wooden uprights, the inner side of each 'provided with a row of' ratchet teeth. ASME: 'saw-toothed ratchet-bar beams' on either side. The sources do not say how the teeth were made; 'cut' is read as plain wording for toothed rails."
     },
     {
       "n": 6,
-      "claim": "A strong spring is tied to the rope. While the rope pulls, the spring is held back, and the platform slides freely.",
+      "claim": "Then you tie a strong spring to the rope. While the rope pulls, the spring is held back, and the platform slides freely.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "EW1 (Gray, Elevator World, Jan 2022), full text as pasted by the project owner; elevatorworld.com itself not opened; ASME page, opened with curl",
-      "note": "ASME: wagon spring attached to the platform top and the lifting cable, held by the pull on the cable. EW1: pads drawn back by the rope's tension enough to clear the teeth."
+      "source_checked": "ASME page, opened with curl (HTTP 200); EW1 (Lee E. Gray, Elevator World, Jan 2022), full text as pasted by the owner; the website itself was not opened",
+      "note": "ASME: a wagon spring attached to the platform and the lifting cable, kept in place by the pull on the cable. EW1: pads 'drawn back by the tension of the rope' enough to clear the teeth."
     },
     {
       "n": 7,
-      "claim": "The moment the rope goes slack, the spring lets go, and catches slam into the teeth.",
+      "claim": "But the moment the rope goes slack, the spring lets go, and catches slam into the teeth.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "EW1 (Gray, Elevator World, Jan 2022), full text as pasted by the project owner; elevatorworld.com itself not opened; ASME page, opened with curl",
-      "note": "EW1: on breakage the pads are 'immediately' thrown forward by a stiff spring and take hold of the ratchet teeth. ASME describes the spring ends engaging the bars."
+      "source_checked": "EW1 (Lee E. Gray, Elevator World, Jan 2022), full text as pasted by the owner; the website itself was not opened; ASME page, opened with curl (HTTP 200)",
+      "note": "EW1: on breakage the pads are 'immediately' 'thrown forward by a stiff spring', taking hold of the teeth. ASME: the spring snaps open and engages the ratchet bars."
     },
     {
       "n": 8,
-      "claim": "It works. So you take it to a world's fair. You ride up, in front of everyone. And you cut the rope.",
+      "claim": "It works.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "EW1 (Gray, Elevator World, Jan 2022), full text as pasted by the project owner; elevatorworld.com itself not opened; ASME page, opened with curl; Otis 'History and Timeline', opened with curl",
-      "note": "Exhibition of the Industry of All Nations, New York; ASME calls it the 1854 New York World's Fair. ASME says the device was tested before the fair. Riding up and cutting the rope is in the Tribune report."
+      "source_checked": "ASME page, opened with curl (HTTP 200)",
+      "note": "ASME: Otis designed and 'successfully' tested the safety device before the 1854 display."
     },
     {
       "n": 9,
-      "claim": "The platform doesn't fall.",
+      "claim": "So you take it to a world's fair. You ride up, in front of everyone. And you cut the rope.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "EW1 (Gray, Elevator World, Jan 2022), full text as pasted by the project owner; elevatorworld.com itself not opened; ASME page, opened with curl; Otis 'History and Timeline', opened with curl",
-      "note": "Charles Otis in EW1: the safety prevented 'the platform from falling'; Practical Mechanic's Journal: it would 'sustain the platform'. SOURCES entry 10 is wrong that only ASME gives the few-inches drop: the OTIS page says it too. That is a source-note error, not an error in the spoken line."
+      "source_checked": "ASME page, opened with curl (HTTP 200); Otis history page, opened with curl (HTTP 200; redirects to /en/company/about-us/history); EW1 (Lee E. Gray, Elevator World, Jan 2022), full text as pasted by the owner; the website itself was not opened",
+      "note": "ASME: '1854 New York World's Fair'. Otis: 'Exhibition of the Industry of All Nations'. EW1: New York Crystal Palace, he rode the platform and cut the rope."
     },
     {
       "n": 10,
-      "claim": "Three years later, a New York store puts one in for its shoppers.",
+      "claim": "The platform doesn't fall.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "SAH Archipedia 'Haughwout Building', opened with curl; Otis 'History and Timeline', opened with curl",
-      "note": "SAH: built 1857 for Haughwout's store, with an Otis elevator 'explicitly for passenger use' for the store's clients. OTIS: 1857, its first passenger elevator, same building. 1854 + 3 = 1857."
+      "source_checked": "EW1 (Lee E. Gray, Elevator World, Jan 2022), full text as pasted by the owner; the website itself was not opened; ASME page, opened with curl (HTTP 200); Otis history page, opened with curl (HTTP 200; redirects to /en/company/about-us/history)",
+      "note": "Charles Otis in EW1: 'his safety appliances preventing the platform from falling'. ASME and Otis say it dropped a few inches before stopping; that does not contradict the plain sense, and SOURCES records it."
     },
     {
       "n": 11,
-      "claim": "That man was Elisha Otis.",
+      "claim": "Three years later, a New York store puts one in for its shoppers.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "EW1 (Gray, Elevator World, Jan 2022), full text as pasted by the project owner; elevatorworld.com itself not opened; ASME page, opened with curl; Otis 'History and Timeline', opened with curl",
-      "note": "All three name him."
+      "source_checked": "SAH Archipedia page, opened with curl (HTTP 200); Otis history page, opened with curl (HTTP 200; redirects to /en/company/about-us/history)",
+      "note": "1854 + 3 = 1857. SAH: Haughwout store, built 1857, an Otis elevator 'explicitly for passenger use', making upper levels accessible to 'the store's wealthy clients'. Otis dates the installation to 1857."
     },
     {
       "n": 12,
-      "claim": "Next time you're in an elevator, look for his name. / 'OTIS' plate in a present-day elevator",
-      "where": "spoken | on-screen: OTIS",
+      "claim": "That man was Elisha Otis.",
+      "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "Otis 'History and Timeline', opened with curl",
-      "note": "OTIS is a current elevator company founded by and named for him. The line invites a look; it does not say every elevator is an Otis."
+      "source_checked": "EW1 (Lee E. Gray, Elevator World, Jan 2022), full text as pasted by the owner; the website itself was not opened; ASME page, opened with curl (HTTP 200); Otis history page, opened with curl (HTTP 200; redirects to /en/company/about-us/history)",
+      "note": "All three name him."
     },
     {
       "n": 13,
-      "claim": "Back in 1854, he stood up there on the platform. (implied by the closing question)",
+      "claim": "Next time you're in an elevator, look for his name. (Implies: elevators still carry the Otis name.)",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "EW1 (Gray, Elevator World, Jan 2022), full text as pasted by the project owner; elevatorworld.com itself not opened",
-      "note": "Tribune and Practical Mechanic's Journal both put him on the platform."
+      "source_checked": "Otis history page, opened with curl (HTTP 200; redirects to /en/company/about-us/history)",
+      "note": "Otis Elevator Company, founded by Elisha Otis, still makes and services elevators and says it is 'nearly everywhere people are on the move'. The line does not say every elevator is an Otis."
     },
     {
       "n": 14,
-      "claim": "Follow for more science and history, with channel handles",
-      "where": "on-screen: end card",
+      "claim": "OTIS",
+      "where": "on-screen: plate in a present-day elevator",
       "verdict": "confirmed",
-      "source_checked": "none needed",
-      "note": "Invitation and channel handles, no claim about the record. Handles were not checked against the live accounts."
+      "source_checked": "Otis history page, opened with curl (HTTP 200; redirects to /en/company/about-us/history)",
+      "note": "The company name in use today. The plate is invented staging, as SOURCES says; its design was not checked against a real one."
     }
   ]
 }

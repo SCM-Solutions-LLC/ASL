@@ -205,6 +205,21 @@ def shot_rope():
     return frame
 
 
+def shot_cover():
+    """The still behind the 9:16 cover."""
+    P = fair(False)
+    camera((0.30, -4.3, 4.75), (-0.10, 0, 4.40), 58, 2.0, (-0.28, -0.4, 4.95))
+    return lambda t: P["act"](1.75 + t * 0.85, 0, 0)
+
+
+def shot_wide():
+    """The still behind the 16:9 YouTube thumbnail: he stands to the left, the headline goes to the right."""
+    P = fair(False)
+    S.render.resolution_x, S.render.resolution_y = 1280, 720
+    camera((0.75, -4.3, 5.10), (0.42, 0, 4.78), 46, 2.0, (-0.28, -0.4, 4.95))
+    return lambda t: P["act"](1.75 + t * 0.85, 0, 0)
+
+
 def shot_ride():
     """The platform goes up with him on it, over the heads of the crowd."""
     P = fair(True)
