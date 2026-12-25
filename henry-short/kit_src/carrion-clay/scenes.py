@@ -721,12 +721,64 @@ def shot_11():
     return frame
 
 
+def apparatus(name="apparatus"):
+    """The 1885 transfusion kit on a steel tray: a glass bottle, a rubber tube and a glass bowl. Built at the origin, moved as one."""
+    glass, steel = clay("apglass", (0.66, 0.78, 0.76), 0.12, 0.0), clay("tray", (0.55, 0.56, 0.56), 0.35, 0.04)
+    parts = [box((0, 0, 0.012), (0.40, 0.26, 0.024), steel, 0.01),
+             mesh("bottle", *egg((-0.09, 0.02, 0.14), (0.055, 0.055, 0.12)), glass),
+             mesh("neck", *egg((-0.09, 0.02, 0.275), (0.022, 0.022, 0.035)), glass),
+             tube([(-0.09, 0.02, 0.30), (-0.02, 0.05, 0.34), (0.08, 0.08, 0.18), (0.13, 0.02, 0.05)], 0.008, clay("rubber", (0.32, 0.16, 0.08), 0.6, 0.05)),
+             mesh("bowl", *egg((0.09, -0.06, 0.045), (0.07, 0.07, 0.03)), glass)]
+    return group(parts, name)
+
+
+def chair(c, yaw):
+    """A plain wooden ward chair; seat height fits a puppet sitting with crouch=SIT."""
+    W, w = (lambda q: A(c, float) + rz(yaw) @ A(q, float)), wood("wardchair", (0.20, 0.10, 0.045))  # noqa: E731
+    box(W((0, 0, 0.47)), (0.40, 0.38, 0.05), w, 0.02, (0, 0, yaw))
+    box(W((0, 0.17, 0.80)), (0.38, 0.04, 0.48), w, 0.02, (0, 0, yaw))
+    for x in (-0.17, 0.17):
+        for y in (-0.15, 0.16):
+            box(W((x, y, 0.23)), (0.04, 0.04, 0.46), w, 0.01, (0, 0, yaw))
+
+
+def shot_13():
+    """Morning. The same bed, made and empty; the apparatus unused on the side table. Friend 1 sits beside it, the closed notebook in his hands, head down."""
+    ward("morning")
+    Y = -math.pi / 2
+    bed(CARRION_BED, Y, made=True, used=False)
+    T = A([WARD_X + 0.48, -1.06, 0])
+    table_lamp(T, 0)
+    kit = apparatus()
+    kit.location = V(tuple(T + A([-0.05, -0.02, 0.68])))
+    kit.rotation_euler, kit.scale = (0, 0, 0.3), (1.35, 1.35, 1.35)
+    f1 = friend(1)
+    P1 = A([1.05, -1.02, 0])
+    Y1 = toward(P1, A([1.55, 0.0, 0]))
+    chair(P1 + rz(Y1) @ A([0, 0.06, 0]), Y1)
+    book = group(notebook((0, 0, 0), open_=False), "book")
+    cam = camera((0.05, 0.45, 1.85), (1.35, -0.80, 0.72), 33, 3.0, (1.2, -0.9, 0.9))
+    S.view_settings.exposure = -0.6  # morning through the windows: keep the plaster from burning out
+    p0 = cam.location.copy()
+
+    def frame(t):
+        breath = 0.01 * math.sin(2 * math.pi * t / 3.6)
+        lap = (0.0, -0.33, 0.86 + breath)  # the closed book held upright in his lap, hands around it
+        play(f1, t, P1, Y1, 2.0, crouch=SIT, lean=(0.22, 0), L=(0.09, -0.30, 0.80), R=(-0.09, -0.30, 0.80),
+             head=((0, (0.0, -0.45, 0.0)), (1.8, (0.0, -0.52, 0.0)), (3.0, (0.05, -0.55, 0.03))),  # pitch > 0 looks up: head bowed
+             gaze=((0, (0, -0.9)),), face=dict(grief=0.75, spent=0.4, shut=((0, 0.2), (2.0, 0.55))))
+        rot_to(book, Y1, 1.05)
+        book.location = V(tuple(world_of(f1, lap)))
+        cam.location = p0 + (V((1.35, -0.80, 0.72)) - p0) * 0.03 * t  # a slow push in
+    return frame
+
+
 def world_of_at(at, yaw, size, q):
     """world_of before the actor has been posed (from where he stands)."""
     return A([at[0], at[1], -0.012]) + rz(yaw) @ (A(q, float) * size)
 
 
-SHOTS = {"01a-plea": shot_01a, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07, "09-fever": shot_09, "10-notebook": shot_10, "11-caught": shot_11}
+SHOTS = {"01a-plea": shot_01a, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07, "09-fever": shot_09, "10-notebook": shot_10, "11-caught": shot_11, "13-empty-bed": shot_13}
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 ap = argparse.ArgumentParser()
