@@ -973,7 +973,7 @@ def shot_05():
         up = float(keys(t, (2.6, 0), (3.1, 1), (4.3, 1), (4.8, 0.6)))
         shrug = lambda r, x: tuple(A(r) * (1 - up) + A([x, -0.40, 1.30]) * up)  # palms up in front of his chest  # noqa: E731
         seated(b, t, DB, 0.0, 3.0, L=shrug(REST_L, 0.15), R=shrug(REST_R, -0.15),
-               palm={"L": ((0, 0, 1), (0.30, -1, 0.05)), "R": ((0, 0, 1), (-0.30, -1, 0.05))} if up > 0.3 else None,
+               palm=None,  # loosely closed hands: the open ones read as claws
                head=((0, (0.0, -0.30, 0)), (2.0, (0.0, -0.30, 0)), (2.4, (0.45, -0.05, 0)), (3.0, (0.35, 0.0, -0.12)), (4.0, (0.35, 0.0, -0.10))),
                gaze=((0, (0, -0.7)), (2.3, (0.6, 0)), (3.2, (0.4, 0))), face=dict(frown=((2.4, 0.0), (3.0, 0.4)), plead=((2.6, 0.0), (3.1, 0.4)), smile=0.0))
         cam.location = p0 + V((0, 0.05 * t, -0.02 * t))
