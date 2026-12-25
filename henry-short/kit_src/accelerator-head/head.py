@@ -9,6 +9,7 @@ RX, RF, RU = 0.108, 0.112, 0.132
 SIZE = 1.12
 BIG = 1.36
 PRINT, RIDGES = 9.0, 17  # thumbprints per metre of clay, ridges per cell
+TEXTURE = 0.5  # strength of all dents and prints; 1.0 was more than Saawan wanted
 
 
 def clay(name, col, rough=0.6, dent=0.35, grain=None, far=False, prints=True):
@@ -54,13 +55,13 @@ def clay(name, col, rough=0.6, dent=0.35, grain=None, far=False, prints=True):
     # colour: kneaded clay is never quite one colour
     rp = N("ValToRGB")
     e = rp.color_ramp.elements
-    lo, hi = (0.62, 1.18) if grain is not None else (0.90, 1.06) if name == "clayskin" else (0.80, 1.12)
+    lo, hi = (0.62, 1.18) if grain is not None else (0.90, 1.06) if name == "clayskin" else (0.86, 1.09)
     e[0].position, e[1].position = 0.32, 0.70
     e[0].color, e[1].color = (*(c * lo for c in col), 1), (*(min(0.9, c * hi) for c in col), 1)
     L(noise(7, 3.0) if grain is None else noise(24, 2.0, mp.outputs[0]), rp.inputs[0])
     L(rp.outputs[0], b.inputs["Base Color"])
     # relief, in metres: thumb dents, then a kneaded unevenness
-    k = dent / 0.35
+    k = TEXTURE * dent / 0.35
     h = mathn("MULTIPLY", mathn("SQRT", mathn("ADD", mathn("POWER", mathn("ABSOLUTE", mathn("SUBTRACT", noise(11, 0.0), 0.5)), 2.0), 0.0007)), (0.018 if far else 0.054) * k)
     h = mathn("MULTIPLY_ADD", noise(38, 1.0), (0.0012 if far else 0.0066) * k, h)
     if prints and not far and dent >= 0.15:  # thumbprints: each cell of a Voronoi pattern holds one, a shallow dish with its own ridges
@@ -79,10 +80,10 @@ def clay(name, col, rough=0.6, dent=0.35, grain=None, far=False, prints=True):
         inside.interpolation_type = "SMOOTHSTEP"
         inside.inputs["From Min"].default_value, inside.inputs["From Max"].default_value = 0.44, 0.26
         L(vo.outputs["Distance"], inside.inputs["Value"])
-        press = mathn("MULTIPLY", inside.outputs[0], mathn("GREATER_THAN", pick.outputs[0], 0.62))  # a third of the cells carry a print
+        press = mathn("MULTIPLY", inside.outputs[0], mathn("GREATER_THAN", pick.outputs[0], 0.84))  # about one cell in six carries a print
         ridge = mathn("MULTIPLY", mathn("SINE", mathn("MULTIPLY", r, math.tau * RIDGES)), press)
-        h = mathn("MULTIPLY_ADD", ridge, 0.00036, h)
-        h = mathn("MULTIPLY_ADD", press, -0.0022, h)
+        h = mathn("MULTIPLY_ADD", ridge, 0.00036 * TEXTURE, h)
+        h = mathn("MULTIPLY_ADD", press, -0.0022 * TEXTURE, h)
     if grain is not None:
         h = mathn("MULTIPLY_ADD", noise(48, 1.0, mp.outputs[0]), 0.012, h)
     bp = N("Bump")
