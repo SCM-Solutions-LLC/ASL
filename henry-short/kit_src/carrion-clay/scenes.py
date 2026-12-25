@@ -916,7 +916,7 @@ def shot_08():
         VV += [(q, wig - half, 0.0), (q, wig + half, 0.0)]
     ink = mesh("wetink", VV, [(2 * k, 2 * k + 2, 2 * k + 3, 2 * k + 1) for k in range(n - 1)], clay("ink", (0.18, 0.08, 0.04), 0.7, 0.1))
     ink.location, ink.rotation_euler = V(tuple(line(0.0) + A([0, 0, 0.0005]))), (0, 0, yb)
-    cam = camera((0.438, 0.129, 1.24), (0.438, 0.129, 0.0), 50, 4.0, tuple(line(0.5)))
+    cam = camera((0.438, 0.129, 1.24), (0.438, 0.129, 0.0), 50, 16.0, tuple(line(0.5)))  # f/16: the whole hand in focus
     cam.rotation_euler = (0.0, 0.0, -math.pi / 2)  # straight down, +x (the page top) up on screen
     cam.data.dof.focus_distance = 1.24 - 0.80
     feet0 = stance(H, Y, him.size)
@@ -934,7 +934,7 @@ def shot_08():
         play(him, t, H, Y, 1.0, crouch=SIT, feet=feet0, lean=(0.08, 0), R=(-0.20, -0.10, 0.95),  # his own right hand stays below the frame; the close-up hand writes
              L=(0.20, -0.20, 1.06), head=(0.10, -0.20, 0), gaze=(-0.2, -0.9), face=dict(focus=0.9))
         for o in (hand, cuff, sleeve):
-            o.location, o.rotation_euler = V(tuple(tip)), (0, 0, yb)
+            o.location, o.rotation_euler, o.scale = V(tuple(tip)), (0, 0, yb), (0.85, 0.85, 0.85)  # scaled about the nib: the pinch stays on the pen
         hold_all(nib, tip + w * 0.145, -w)
         ink.scale = (max(u * (x1 - x0), 1e-4), 1.0, 1.0)  # grows behind the nib
     return frame
