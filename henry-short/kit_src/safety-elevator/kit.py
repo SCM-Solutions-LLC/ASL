@@ -27,6 +27,13 @@ def setup(pct=100, samples=48):
     r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, pct
     r.image_settings.file_format, r.image_settings.quality = "JPEG", 94
     c.device, c.samples, c.use_adaptive_sampling = "CPU", samples, True
+    if sys.platform == "darwin":  # a Mac renders on its own graphics chip
+        p = bpy.context.preferences.addons["cycles"].preferences
+        p.compute_device_type = "METAL"
+        p.refresh_devices()
+        for d in p.devices:
+            d.use = d.type == "METAL"
+        c.device = "GPU"
     c.use_denoising, c.denoiser = True, "OPENIMAGEDENOISE"
     c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces = 3, 2, 1, 1
     c.adaptive_threshold, r.use_persistent_data = 0.05, True
