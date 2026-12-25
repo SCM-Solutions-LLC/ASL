@@ -1189,6 +1189,11 @@ def clerk(hat=None):
     """The official of 15a and 15b: bald with a grey ring and moustache, black frock coat; a top hat in the street."""
     p = Puppet(50, "m", "fair", "crop" if hat else "ring", (0.10, 0.09, 0.085) if hat else GREYH, (0.03, 0.03, 0.035), (0.12, 0.12, 0.14), (0.05, 0.05, 0.06), size=1.06, hat=hat)  # under a hat: short grey hair, no ring
     moustache(p, GREYH)
+    if hat:  # one solid patch of short hair from under the brim to the nape: no band of skin or shadow across the back of his head
+        V_, F = egg((0, -0.062, -0.005), (0.104, 0.058, 0.095))
+        o = mesh("nape", V_ * SIZE, F, clay("napehair", (0.10, 0.09, 0.085), 0.8, 0.2))
+        o["V"] = 0
+        p.extra.append((o, None))
     return p
 
 
