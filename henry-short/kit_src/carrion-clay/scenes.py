@@ -1519,14 +1519,15 @@ def cover(wide=False):
     P1 = A([-0.40, 0.25, 0])  # off frame to the left
     Y1 = toward(P1, W)
     feet0 = stance(H, Y, him.size)
+    lamp("AREA", (0.40, -0.30, 1.75), 12, (1.0, 0.86, 0.68), 0.6, look=(0.56, 0.80, 1.22))  # warm light on his face, from the lamp's side of the camera
     if wide:
-        camera((0.50, -0.70, 1.50), (0.52, 0.55, 1.14), 20, 4.0, (0.50, 0.55, 0.95))  # from above: he looks up at us
+        camera((0.50, -0.78, 1.50), (0.52, 0.55, 1.17), 24, 4.0, (0.50, 0.55, 0.95))  # from above: he looks up at us
     else:
-        camera((0.40, -0.30, 1.56), (0.44, 0.55, 1.07), 28, 4.0, (0.50, 0.55, 0.95))  # close and from above: he looks up at us, the palm-up forearm shows its length
+        camera((0.40, -0.30, 1.56), (0.44, 0.55, 1.16), 36, 4.0, (0.50, 0.55, 0.95))  # close and from above: he looks up at us, the palm-up forearm shows its length
 
     def frame(t):
         play(him, 3.0, H, Y, 1.0, crouch=SIT, feet=feet0, R=(-0.10, -0.56, 1.18),  # held out over the table towards us, clear of the top: the forearm shows its length L=(0.16, -0.24, 1.06), lean=(0.18, 0),
-             palm={"R": ((0.0, -0.2, 1), (-0.25, -1, 0.05)), "L": ((0, 0, -1), (0.2, -1, 0))},  # palm up, fingers out to his side: the open palm shows, not a fist end-on
+             palm={"R": ((0.0, -0.75, 0.65), (-0.55, -0.45, 0.70)), "L": ((0, 0, -1), (0.2, -1, 0))},  # palm up, fingers out to his side: the open palm shows, not a fist end-on
              head=(0.0, 0.30, 0.0), gaze=(0.0, 0.35), face=dict(plead=0.9, dread=0.25, focus=0.2))  # looking up into the lens
         bare_arm(him, "R", shirt)
         grip = W - dW * 0.24
