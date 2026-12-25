@@ -38,19 +38,20 @@ if __name__ == "__main__":
         if not folder.exists():
             folder.mkdir()
             subprocess.run(["ffmpeg", "-v", "error", "-i", str(clip), "-start_number", "0", "-q:v", "1", str(folder / "%04d.jpg")], check=True)
-    listing = a.frames / "film.txt"
-    lines = []
-    for name, _, n in shots():
+    film = a.frames / "film"  # one numbered run of links: a list of stills is read at 25 frames a second, which skips and repeats frames
+    film.mkdir(exist_ok=True)
+    for old in film.glob("*.jpg"):
+        old.unlink()
+    for name, first, n in shots():
         for f in range(n):
-            p = a.frames / name / f"{f // a.every * a.every:04d}.jpg"
+            p = (a.frames / name / f"{f // a.every * a.every:04d}.jpg").resolve()
             if not p.exists():
                 raise SystemExit(f"missing frame: {p}")
-            lines.append(f"file '{p}'\nduration {1 / FPS:.6f}\n")
-    listing.write_text("".join(lines))
+            (film / f"{first + f:05d}.jpg").symlink_to(p)
 
     cards = sorted(a.card.glob("*.png"))
     digits = len(cards[0].stem.split("-")[-1])
-    inputs = ["-f", "concat", "-safe", "0", "-i", listing, "-framerate", FPS, "-i", a.card / f"element-%0{digits}d.png", "-i", REPO / "public/vo/safety-elevator.wav", "-i", REPO / "public/music/discovery.mp3"]
+    inputs = ["-framerate", FPS, "-i", film / "%05d.jpg", "-framerate", FPS, "-i", a.card / f"element-%0{digits}d.png", "-i", REPO / "public/vo/safety-elevator.wav", "-i", REPO / "public/music/discovery.mp3"]
     fx, mix = [], ""
     for i, (s, t, v, r) in enumerate(FX):
         inputs += ["-i", REPO / f"public/sfx/{s}.wav"]
