@@ -189,11 +189,11 @@ def bare_arm(p, side, m, bumps=None, roll=1.0, big=1.0):
 
 # ---- sets --------------------------------------------------------------------------------------------------------------------
 
-def office(chairs=True, key=1.0, fill=1.0):
+def office(chairs=True, key=1.0, fill=1.0, wall=(0.62, 0.50, 0.34), desk=True):
     """A consulting room in the Lima medical school: plaster walls with a dark dado, framed diplomas, a bookshelf,
     a curtained window throwing warm light, a desk with papers and an inkwell."""
     world((0.25, 0.18, 0.12), 0.25)
-    plaster, dado = clay("plaster", (0.62, 0.50, 0.34), 0.9, 0.12), clay("dado", (0.10, 0.13, 0.09), 0.8, 0.12)
+    plaster, dado = clay("plaster", wall, 0.9, 0.12), clay("dado", (0.10, 0.13, 0.09), 0.8, 0.12)
     box((0, 1, -0.05), (8, 8, 0.1), wood("floor", (0.22, 0.10, 0.045)))
     box((0, 2.45, 1.6), (6, 0.1, 3.2), plaster)  # back wall
     box((0, 0.8, 3.2), (6, 4, 0.1), clay("ceiling", (0.55, 0.45, 0.32), 0.9, 0.10))
@@ -241,16 +241,18 @@ def office(chairs=True, key=1.0, fill=1.0):
             x, i = x + w, i + 1
     # the desk: oak top, a front panel that hides the doctors' legs, papers, a ledger, an inkwell and a quill
     oak = wood("desk", (0.30, 0.14, 0.055))
-    box((0, 1.25, 0.74), (2.0, 0.85, 0.06), oak, 0.02)
-    box((0, 0.86, 0.38), (1.92, 0.05, 0.70), oak, 0.02)
-    for s in (-1, 1):
-        box((s * 0.95, 1.25, 0.38), (0.08, 0.80, 0.70), oak, 0.02)
-    paper = clay("paper", (0.80, 0.74, 0.60), 0.85, 0.2)
-    for x, y, r in ((-0.45, 1.10, 0.1), (-0.32, 1.18, -0.15), (0.42, 1.08, 0.05), (0.55, 1.22, 0.3)):
-        box((x, y, 0.775), (0.21, 0.29, 0.006), paper, 0.002, (0, 0, r))
-    box((0.05, 1.30, 0.80), (0.30, 0.22, 0.06), clay("ledger", (0.22, 0.05, 0.04), 0.6, 0.3), 0.01, (0, 0, 0.08))
-    mesh("inkwell", *egg((0.78, 1.38, 0.80), (0.045, 0.045, 0.04)), clay("inkpot", (0.02, 0.02, 0.03), 0.3, 0.1))
-    mesh("quill", *egg((0.80, 1.42, 0.90), (0.012, 0.03, 0.11)), clay("feather", (0.75, 0.72, 0.65), 0.8, 0.3))
+    chairs = chairs and desk
+    if desk:
+        box((0, 1.25, 0.74), (2.0, 0.85, 0.06), oak, 0.02)
+        box((0, 0.86, 0.38), (1.92, 0.05, 0.70), oak, 0.02)
+        for s in (-1, 1):
+            box((s * 0.95, 1.25, 0.38), (0.08, 0.80, 0.70), oak, 0.02)
+        paper = clay("paper", (0.80, 0.74, 0.60), 0.85, 0.2)
+        for x, y, r in ((-0.45, 1.10, 0.1), (-0.32, 1.18, -0.15), (0.42, 1.08, 0.05), (0.55, 1.22, 0.3)):
+            box((x, y, 0.775), (0.21, 0.29, 0.006), paper, 0.002, (0, 0, r))
+        box((0.05, 1.30, 0.80), (0.30, 0.22, 0.06), clay("ledger", (0.22, 0.05, 0.04), 0.6, 0.3), 0.01, (0, 0, 0.08))
+        mesh("inkwell", *egg((0.78, 1.38, 0.80), (0.045, 0.045, 0.04)), clay("inkpot", (0.02, 0.02, 0.03), 0.3, 0.1))
+        mesh("quill", *egg((0.80, 1.42, 0.90), (0.012, 0.03, 0.11)), clay("feather", (0.75, 0.72, 0.65), 0.8, 0.3))
     for x in ((-0.48, 0.48) if chairs else ()):  # the doctors' high chair backs
         box((x, 1.92, 0.95), (0.52, 0.07, 1.1), wood("chair", (0.12, 0.05, 0.025)), 0.03)
     # light: a warm key from the window side, a soft fill from the room, a faint front light
@@ -1109,6 +1111,54 @@ def shot_04():
     return frame
 
 
+def shot_15a():
+    """An official behind a high desk slams a paper down and points. Whip pan to the three friends in a row: shocked, they step closer together."""
+    office(key=0.7, fill=0.9, wall=(0.40, 0.44, 0.38), desk=False)  # a government office: the same room, a cold green-grey wall, no doctors' desk
+    oak, paper = wood("highdesk", (0.20, 0.09, 0.04)), clay("paper", (0.82, 0.76, 0.62), 0.85, 0.2)
+    box((0.0, 0.42, 0.55), (1.3, 0.46, 1.10), oak, 0.03)  # the high desk
+    box((0.0, 0.40, 1.115), (1.42, 0.56, 0.05), oak, 0.02)
+    box((-0.42, 0.44, 1.16), (0.22, 0.30, 0.05), paper, 0.004, (0, 0, 0.2))  # a stack of forms
+    off = Puppet(50, "m", "fair", "ring", GREYH, (0.03, 0.03, 0.035), (0.12, 0.12, 0.14), (0.05, 0.05, 0.06), size=1.06)
+    moustache(off, GREYH)
+    sheet = box((0, 0, 0), (0.26, 0.36, 0.004), paper, 0.002)
+    fs = [friend(i) for i in (1, 2, 3)]
+    FC, FY = 0.62, -0.88  # the friends' row, across the camera's view
+    PO = A([0.0, 0.82, 0])
+    YO = toward(PO, (FC, FY))  # he faces them
+    xs0, xs1 = (FC - 0.50, FC, FC + 0.50), (FC - 0.32, FC, FC + 0.32)
+    P = A([1.22, 0.22, 1.45])
+    cam = camera(tuple(P), (0.0, 0.82, 1.52), 32, 2.4, (0.0, 0.82, 1.55))
+    W0, W1 = 2.30, 2.58  # the whip
+
+    def frame(t):
+        # the official: the paper up, slammed down at 0.9, then a hard point at them
+        R = keys(t, (0.0, (-0.20, -0.30, 1.45)), (0.55, (-0.16, -0.34, 1.62)), (0.90, (-0.10, -0.44, 1.17)), (1.25, (-0.10, -0.44, 1.18)), (1.70, (-0.04, -0.72, 1.42)))
+        play(off, t, PO, YO, 5.0, R=R, L=(0.22, -0.36, 1.17), lean=((0.5, (0.02, 0)), (0.9, (0.14, 0)), (1.7, (0.10, 0))),
+             palm={"R": ((-1, 0, 0), (0, -1, 0.1))} if t > 1.4 else None,
+             head=((0, (0, -0.15, 0)), (0.9, (0, -0.30, 0)), (1.5, (0, 0.0, 0))), gaze=((0, (0, -0.4)), (1.4, (0, 0))),
+             face=dict(frown=0.7, shout=((0.8, 0.0), (0.95, 0.8), (1.3, 0.3), (1.7, 0.8), (2.3, 0.6))))
+        hand = world_of(off, R)
+        if t < 0.92:
+            sheet.location, sheet.rotation_euler = V(tuple(hand + A([0, -0.04, -0.03]))), (0.9 * (1 - float(keys(t, (0.55, 0), (0.9, 1)))), 0, 0)
+        else:
+            sheet.location, sheet.rotation_euler = V((-0.10, 0.38, 1.145)), (0, 0, -0.1)
+        # the friends: still, shocked, then they shuffle together
+        u = float(keys(t, (3.0, 0), (3.8, 1)))
+        for k, f in enumerate(fs):
+            x = xs0[k] * (1 - u) + xs1[k] * u
+            play(f, t, (x, FY, 0), toward((x, FY), PO), 11.0 + k, crouch=0.02 * math.sin(math.pi * u),
+                 L=((2.4, (0.22, -0.12, 0.86)), (3.4, (0.16, -0.20, 0.98))), R=((2.4, (-0.22, -0.12, 0.86)), (3.4, (-0.16, -0.20, 0.98))),
+                 lean=((2.4, (-0.04, 0)), (3.4, (0.02, 0))), head=(0.0, 0.18, 0.04 * (k - 1)), gaze=(0, 0.3),
+                 face=dict(fear=((2.4, 0.5), (3.6, 0.7)), awe=0.3, dread=((3.0, 0.2), (4.0, 0.5))))
+        w = float(keys(t, (W0, 0), (W1, 1)))  # whip pan: a fast swing from the official to the friends
+        aim = A([0.0, 0.82, 1.52]) * (1 - w) + A([FC - 0.14, FY, 1.38]) * w + A([-0.5, 0.0, 0.0]) * math.sin(math.pi * w)
+        cam.location = V(tuple(P + A([0.0, 0.0, 0.01 * t])))
+        cam.rotation_euler = (V(tuple(aim)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+        cam.data.lens = 32 - 11 * w
+        cam.data.dof.focus_distance = float(np.linalg.norm(A([0.0, 0.82, 1.55]) * (1 - w) + A([FC, FY, 1.45]) * w - P))
+    return frame
+
+
 def shot_12():
     """Daylight ward. A and B hurry down the aisle, A carrying the transfusion kit on a tray. They turn to the bed;
     B looks at A, doubtful; A nods. A starts to set the tray down on the bedside table. Never connected."""
@@ -1195,7 +1245,7 @@ def world_of_at(at, yaw, size, q):
     return A([at[0], at[1], -0.012]) + rz(yaw) @ (A(q, float) * size)
 
 
-SHOTS = {"01a-plea": shot_01a, "02-ward": shot_02, "06-prep": shot_06, "08-writing": shot_08, "17-lancet": shot_17, "05-suspicion": shot_05, "14-evidence": shot_14, "03-railway": shot_03, "04-warts": shot_04, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07, "09-fever": shot_09, "10-notebook": shot_10, "11-caught": shot_11, "12-transfusion": shot_12, "13-empty-bed": shot_13}
+SHOTS = {"01a-plea": shot_01a, "02-ward": shot_02, "06-prep": shot_06, "08-writing": shot_08, "17-lancet": shot_17, "05-suspicion": shot_05, "14-evidence": shot_14, "03-railway": shot_03, "04-warts": shot_04, "15a-clerk": shot_15a, "01b-refused": shot_01b, "01c-anyway": shot_01c, "07-inoculation": shot_07, "09-fever": shot_09, "10-notebook": shot_10, "11-caught": shot_11, "12-transfusion": shot_12, "13-empty-bed": shot_13}
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 ap = argparse.ArgumentParser()
