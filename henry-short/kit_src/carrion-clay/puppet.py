@@ -232,6 +232,9 @@ class Puppet:
         P = self.H.at({}, 0)
         keep = [(f, m) for f, m in zip(self.H.F, self.H.M) if len(set(f)) == len(f)]
         self.head = mesh("head", P, [f for f, _ in keep], face, [m for _, m in keep])
+        b = np.zeros(len(P), np.float32)
+        b[:len(self.H.blush)] = self.H.blush  # fix comes first in the head's vertices
+        self.head.data.attributes.new("blush", "FLOAT", "POINT").data.foreach_set("value", b)
         self.extra = []  # fixed to the head, in head units
         if beard:
             self.extra.append((mesh("beard", *self._beard(), hm), None))
