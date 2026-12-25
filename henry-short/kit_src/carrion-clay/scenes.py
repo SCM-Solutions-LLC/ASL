@@ -991,85 +991,96 @@ def pick_pose(u):
 
 
 def andes():
-    """A ledge cut into a steep Andes slope: rock wall on one side, the valley and far snow peaks on the other, rails half laid."""
+    """A ledge cut into a steep Andes slope, seen along its length: rock wall on one side, the drop on the other, rails laid up to where the men dig, snow peaks far ahead."""
     world((0.26, 0.50, 0.95), 1.0)  # deep high-altitude blue
     rock, dirt = clay("rock", (0.36, 0.30, 0.25), 0.9, 0.25), clay("dirt", (0.42, 0.33, 0.24), 0.95, 0.20)
-    box((1.5, 0.0, -0.10), (9.0, 1.7, 0.2), dirt)  # the ledge
-    box((1.5, 1.05, 1.4), (9.0, 0.5, 3.2), rock, 0.10, (-0.22, 0, 0))  # the cut face, leaning back
-    box((1.5, 2.4, 3.6), (9.0, 2.5, 5.0), rock, 0.2, (-0.45, 0, 0))
-    box((1.5, -1.40, -1.75), (9.0, 1.4, 2.4), rock, 0.10, (0.35, 0, 0))  # the drop below the ledge
-    for x, y, h, r, c in ((16, -5.0, 9.0, 3.2, 0.30), (21, 1.0, 12.0, 4.0, 0.36), (27, -9, 13.0, 4.6, 0.33), (13, -11, 8.0, 3.0, 0.28), (32, -3, 15.0, 5.5, 0.40)):  # steep, far, hazy: beyond the ledge's end
+    box((-4.0, 0.0, -0.10), (20.0, 1.7, 0.2), dirt)  # the ledge, running away from the camera along -x
+    box((-4.0, 1.05, 1.4), (20.0, 0.5, 3.2), rock, 0.10, (-0.22, 0, 0))  # the cut face, leaning back
+    box((-4.0, 2.4, 3.6), (20.0, 2.5, 5.0), rock, 0.2, (-0.45, 0, 0))
+    box((-4.0, -1.40, -1.75), (20.0, 1.4, 2.4), rock, 0.10, (0.35, 0, 0))  # the drop below the ledge
+    for x, y, h, r, c in ((-18, -5.0, 9.0, 3.2, 0.30), (-23, 1.0, 12.0, 4.0, 0.36), (-29, -9, 13.0, 4.6, 0.33), (-15, -11, 8.0, 3.0, 0.28), (-34, -3, 15.0, 5.5, 0.40)):  # steep, far, hazy: beyond the ledge's end
         mesh("peak", *egg((x, y, -1.0), (r, r * 0.8, h)), clay(f"peak{x}", (c * 0.95, c * 1.05, c * 1.25), 0.95, 0.3))
         mesh("snow", *egg((x, y + 0.15 * r, h * 0.78 - 1.0), (r * 0.36, r * 0.30, h * 0.24)), clay("snow", (0.92, 0.93, 0.95), 0.8, 0.1))
-    mesh("valley", *egg((12, -6, -4.0), (16, 7, 3.2)), clay("valleygreen", (0.25, 0.36, 0.18), 0.95, 0.2))
+    mesh("valley", *egg((-14, -6, -4.0), (16, 7, 3.2)), clay("valleygreen", (0.25, 0.36, 0.18), 0.95, 0.2))
     oak = wood("sleeper", (0.30, 0.20, 0.10))
-    for k in range(-2, 10):
-        x = -1.2 + 0.55 * k
-        box((x, -0.42, 0.03), (0.20, 0.75, 0.07), oak, 0.01)
+    for k in range(13):  # sleepers and rails from behind the men up to the camera: the line is built towards us
+        box((-2.6 + 0.55 * k, -0.42, 0.03), (0.20, 0.75, 0.07), oak, 0.01)
     for y in (-0.62, -0.22):
-        tube([(-2.4, y, 0.09), (2.6, y, 0.09)], 0.022, clay("rail", (0.30, 0.28, 0.27), 0.4, 0.05))
-    lamp("SUN", (0, 0, 10), 4.2, (1.0, 0.90, 0.74), 0.5, look=(1.2, 0.8, 0))  # hard sunny key
-    lamp("AREA", (-1.0, -2.5, 2.0), 40, (0.70, 0.80, 1.0), 3.0, (0.6, 0.3, 1.0))  # sky fill on the faces
+        tube([(-2.7, y, 0.09), (3.9, y, 0.09)], 0.022, clay("rail", (0.30, 0.28, 0.27), 0.4, 0.05))
+    lamp("SUN", (0, 0, 10), 4.2, (1.0, 0.90, 0.74), 0.5, look=(-1.0, 0.35, 0))  # hard sunny key from behind the camera, on their faces
+    lamp("AREA", (3.5, -1.5, 2.0), 30, (0.70, 0.80, 1.0), 3.0, (0.0, 0.2, 1.0))  # sky fill
     S.view_settings.exposure = -0.35
 
-
 def shot_03():
-    """Andes railway works. Workers swing picks at the cut face. The nearest slows, wipes his forehead, drops the pick and sinks to his knees; a mate runs to hold him."""
+    """Andes railway works, seen from ahead of the gang. Picks rise and fall. The nearest man slows, wipes his forehead, drops the pick and sinks to his knees; a mate runs to hold him."""
     andes()
     w1, mate, w3, w4 = worker(0), worker(1), worker(2), worker(3)
     picks = [pickaxe() for _ in range(4)]
-    P1, P3, P4 = A([0.0, 0.25, 0]), A([2.0, 0.28, 0]), A([3.1, 0.22, 0])
-    Yw = math.pi  # facing the rock (+y)
-    run = Trek((1.05, 0.12, 0), toward((1.05, 0.12), (0.42, 0.0)), 0.60, 0.55)
+    Yw = math.pi / 2  # all face +x, digging the ledge ahead of them, towards the camera
+    P1, M, P3, P4 = A([1.30, 0.05, 0]), A([0.35, 0.42, 0]), A([-0.80, 0.08, 0]), A([-1.85, 0.42, 0])
+    YM = toward(M, P1)
+    T = A([1.02, -0.36, 0])  # he comes round to the camera side of the fallen man, so both faces show
+    YT = toward(M, T)
+    run = Trek((M[0], M[1], 0), YT, float(np.linalg.norm((T - M)[:2])), 0.55)
     RUN0 = 3.3
-    cam = camera((-1.70, -1.00, 1.12), (1.2, 0.25, 1.00), 28, 4.0, (0.0, 0.25, 1.0))  # low: faces under the hat brims  # along the ledge: the gang in profile, the peaks beyond
+    cam = camera((2.75, -0.32, 1.24), (0.9, 0.22, 1.0), 30, 3.5, (1.30, 0.05, 1.2))
     p0 = cam.location.copy()
 
+    def grip_pick(p, P, Y, u, parts):
+        hands, d = pick_pose(u)
+        hold_all(parts, world_of_at(P, Y, p.size, hands - d * 0.12), unit_(rz(Y) @ d))
+        return hands
+
     def frame(t):
-        # the nearest worker: two swings, slower; stops, wipes his brow; the pick falls; he sinks to his knees
+        # the nearest man: two swings, slower; stops, wipes his brow; the pick falls; he sinks to his knees
         if t < 2.05:
             u = swing(t, 0.0, 1.0 + 0.12 * t)
             hands, d = pick_pose(u)
             play(w1, t, P1, Yw, 1.0, L=tuple(hands + A([0.04, 0, -0.05])), R=tuple(hands + A([-0.04, 0, 0.06])), lean=(0.10 + 0.15 * u, 0),
-                 head=(0, -0.25, 0), face=dict(strain=0.6, spent=0.25 * t))
-            hold_all(picks[0], world_of(w1, hands - d * 0.12), unit_(rz(Yw) @ d))
+                 head=(0, -0.20, 0), face=dict(strain=0.6, spent=0.25 * t))
+            grip_pick(w1, P1, Yw, u, picks[0])
         else:
             kneel = float(keys(t, (3.0, 0), (3.8, 1)))
             wipe = float(keys(t, (2.25, 0), (2.55, 1), (2.85, 1), (3.05, 0)))
-            play(w1, t, P1, Yw + 1.1 * kneel, 1.0, crouch=0.46 * kneel,  # turning towards us as he sinks lean=((2.05, (0.18, 0)), (2.5, (0.06, 0)), (3.8, (0.30, 0.08))),
+            play(w1, t, P1, Yw - 0.25 * kneel, 1.0, crouch=0.46 * kneel, lean=((2.05, (0.18, 0)), (2.5, (0.06, 0)), (3.8, (0.30, 0.08))),
                  L=((2.05, (0.10, -0.30, 1.0)), (2.6, (0.18, -0.18, 0.95)), (3.8, (0.20, -0.25, 0.75))),
                  R=tuple(A([-0.20, -0.20, 1.0]) * (1 - wipe) + A([-0.02, -0.14, 1.66]) * wipe) if t < 3.1 else ((3.1, (-0.20, -0.22, 0.95)), (3.8, (-0.22, -0.25, 0.70))),
-                 head=((2.05, (0.0, -0.20, 0)), (2.5, (0.0, 0.15, 0.05)), (3.0, (0.2, -0.10, 0)), (3.8, (0.3, -0.35, 0.1))),
-                 gaze=((2.0, (0, -0.4)), (2.5, (0, 0.2)), (3.2, (0.2, -0.6))), face=dict(spent=((2.0, 0.6), (3.0, 0.9)), strain=((2.0, 0.4), (2.6, 0.0)), shut=((3.4, 0.0), (4.0, 0.5))))
-            fall = float(keys(t, (2.75, 0), (3.05, 1)))  # the pick slips and falls flat
+                 head=((2.05, (0.0, -0.10, 0)), (2.5, (0.0, 0.18, 0.05)), (3.0, (0.1, -0.05, 0)), (3.8, (0.2, -0.30, 0.1))),
+                 gaze=((2.0, (0, -0.3)), (2.5, (0, 0.2)), (3.2, (0.2, -0.5))), face=dict(spent=((2.0, 0.6), (3.0, 0.9)), strain=((2.0, 0.4), (2.6, 0.0)), shut=((3.4, 0.0), (4.0, 0.5))))
+            fall = float(keys(t, (2.75, 0), (3.05, 1)))  # the pick slips and falls flat beside him
             h0, d0 = pick_pose(swing(2.05, 0.0, 1.0 + 0.12 * 2.05))
-            g = world_of_at(P1, Yw, w1.size, h0 - d0 * 0.12)  # where the pick was when he stopped (frames render in any order)
-            hold_all(picks[0], g * (1 - fall) + A([0.35, -0.05, 0.02]) * fall, unit_(A([0, -0.8, -0.6]) * (1 - fall) + A([1.0, -0.3, 0.0]) * fall))
-        # the mate: swinging beside him, then drops his pick and runs to hold him
+            g = world_of_at(P1, Yw, w1.size, h0 - d0 * 0.12)
+            hold_all(picks[0], g * (1 - fall) + (P1 + rz(Yw) @ A([0.30, -0.40, 0.02])) * fall, unit_(rz(Yw) @ (A([0, -0.8, -0.6]) * (1 - fall) + A([1.0, -0.3, 0.0]) * fall)))
+        # the mate: swinging behind him, then drops his pick and runs to hold him
         if t < RUN0:
-            u = swing(t, 0.4, 1.15)
-            hands, d = pick_pose(u if t < 2.9 else u * float(keys(t, (2.9, 1), (3.2, 0))))
-            play(mate, t, A([1.05, 0.25, 0]), Yw - (0.9 * float(keys(t, (2.9, 0), (3.3, 1)))), 2.0, L=tuple(hands + A([0.04, 0, -0.05])), R=tuple(hands + A([-0.04, 0, 0.06])),
-                 head=((0, (0, -0.25, 0)), (2.9, (0, -0.25, 0)), (3.2, (-0.6, 0.0, 0))), face=dict(strain=0.5, dread=((2.9, 0.0), (3.2, 0.6))))
-            hold_all(picks[1], world_of(mate, hands - d * 0.12), unit_(rz(mate.yaw) @ d))
+            stop = float(keys(t, (2.9, 1), (3.2, 0)))
+            u = swing(t, 0.4, 1.15) * (stop if t > 2.9 else 1.0)
+            Y = Yw + (YT - Yw) * float(keys(t, (2.9, 0), (3.3, 1)))
+            hands, d = pick_pose(u)
+            play(mate, t, M, Y, 2.0, L=tuple(hands + A([0.04, 0, -0.05])), R=tuple(hands + A([-0.04, 0, 0.06])),
+                 head=((0, (0, -0.20, 0)), (2.9, (0, -0.20, 0)), (3.2, (0.0, 0.0, 0))), face=dict(strain=0.5, dread=((2.9, 0.0), (3.2, 0.6))))
+            grip_pick(mate, M, Y, u, picks[1])
         else:
             at, yaw, feet, toe, arms = run.at(t - RUN0)
             hold = float(keys(t, (3.8, 0), (4.3, 1)))
+            yaw = yaw + (toward(T, P1) - yaw) * hold  # turns to him as he crouches
             play(mate, t, at, yaw, 2.0, feet=feet, toe=toe, arms=arms * (1 - hold), crouch=0.30 * hold, lean=(0.25 * hold + 0.1, 0),
                  L=((3.8, (0.18, -0.25, 1.1)), (4.3, (0.20, -0.42, 0.95))), R=((3.8, (-0.18, -0.25, 1.1)), (4.3, (-0.05, -0.48, 0.90))),
-                 head=(0, -0.30, 0), gaze=(0, -0.5), face=dict(dread=0.7, plead=0.4))
+                 head=(0, -0.25, 0), gaze=(0, -0.5), face=dict(dread=0.7, plead=0.4))
             lie = float(keys(t, (RUN0, 0), (RUN0 + 0.3, 1)))
             h0, d0 = pick_pose(0.0)
-            drop = world_of_at(A([1.05, 0.25, 0]), Yw - 0.9, mate.size, h0 - d0 * 0.12)
-            hold_all(picks[1], drop * (1 - lie) + A([1.20, -0.30, 0.02]) * lie, unit_(A([0, 0, 1]) * (1 - lie) + A([-0.3, -1, 0]) * lie))
+            drop = world_of_at(M, YT, mate.size, h0 - d0 * 0.12)
+            hold_all(picks[1], drop * (1 - lie) + (M + rz(YT) @ A([0.35, -0.10, 0.02])) * lie, unit_(A([0, 0, 1]) * (1 - lie) + rz(YT) @ A([-1, -0.3, 0]) * lie))
         for k, (p, P, t0) in enumerate(((w3, P3, 0.2), (w4, P4, 0.75))):
             u = swing(t, t0, 1.1 + 0.1 * k)
             hands, d = pick_pose(u)
-            play(p, t, P, Yw, 3.0 + k, L=tuple(hands + A([0.04, 0, -0.05])), R=tuple(hands + A([-0.04, 0, 0.06])), lean=(0.10 + 0.15 * u, 0), head=(0, -0.25, 0), face=dict(strain=0.5))
-            hold_all(picks[2 + k], world_of(p, hands - d * 0.12), unit_(rz(Yw) @ d))
-        cam.location = p0 + V((0.03 * t, 0.04 * t, 0))
+            play(p, t, P, Yw, 3.0 + k, L=tuple(hands + A([0.04, 0, -0.05])), R=tuple(hands + A([-0.04, 0, 0.06])), lean=(0.10 + 0.15 * u, 0), head=(0, -0.20, 0), face=dict(strain=0.5))
+            grip_pick(p, P, Yw, u, picks[2 + k])
+        down = float(keys(t, (2.9, 0), (4.0, 1)))  # follow him down: under the hat brims to both faces
+        cam.location = p0 + V((-0.05 * t + 0.30 * down, -0.05 * down, -0.36 * down))
+        aim = A([0.9, 0.22, 1.0]) * (1 - down) + A([1.15, 0.15, 0.78]) * down
+        cam.rotation_euler = (V(tuple(aim)) - cam.location).to_track_quat("-Z", "Y").to_euler()
     return frame
-
 
 def valley():
     """A green Andean valley: a low adobe wall and a house with a tile roof, fields, the same steep peaks far behind."""
