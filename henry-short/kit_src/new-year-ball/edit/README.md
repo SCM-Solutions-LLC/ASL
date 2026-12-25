@@ -12,3 +12,4 @@ Maps: Natural Earth (public domain) through world-atlas (ISC). Sea, storm and ti
 
 Versions 3 and 4 (narration v7 and v8; v4 is 92.2 s and uses clip 20_v3 from 3.0 s in): globe 25.1-28.8 s, two capes map 31.3-35.9 s, one minute map 50.7-56.2 s, name plate CHARLES SCOTT at 10.0-13.4 s and 46.5-48.2 s, end card from 91.0 s. Clip 20_v3 is used from 2.7 s in, so the ball lands as the question ends.
 Version 5 is the same cut with the clay clips. Version 6 keeps key content out of the bottom quarter (captions): the beach name plate sits above Scott (46.5-48.2 s), NOON HERE sits above the ship, six clips were re-framed, and build.py adds crowd swells and thuds from public/sfx (set FX=0 to leave them out).
+Version 7: today's crowd (clip 20, first 2.6 s) from 2.07 s, clip 09 from 2.0 s in at 6.50-8.83 s, a brightness grade (GR) on shots 02, 07, 08, 09, the beach plate across Scott's legs, plane and rope sounds, louder cheers. Stills for the picture check are in v7-stills/.

@@ -9,12 +9,13 @@ from concurrent.futures import ThreadPoolExecutor
 K=str(Path(__file__).resolve().parent.parent)+'/';V=sys.argv[1];OUT=sys.argv[2];FPS=30
 T=json.load(open(K+f'timings_{V}.json'));L={x['id']:x for x in T['lines']};s=lambda i,o=-.2:L[i]['start']+o;e=lambda i:L[i]['end']
 END=e('11b')+1.9
-C=lambda n:next((p for x in('_v5','_v4','_v3','_v2','') if os.path.exists(p:=K+f'clips/{n}{x}.mp4')),None)  # newest version
+C=lambda n:C_({'20o':'20','02':'09'}.get(n,n))  # 20o: unused start of today's crowd; 02: the ship on the reef, from 2.0 s in, under "could sink a ship"
+C_=lambda n:next((p for x in('_v5','_v4','_v3','_v2','') if os.path.exists(p:=K+f'clips/{n}{x}.mp4')),None)  # newest version
 mid=lambda i,f:L[i]['start']+(L[i]['end']-L[i]['start'])*f
 z16='crop=864:1536:20:190,scale=1080:1920:flags=lanczos'
-S=[('01',0),('03',s('01c')+.02),('02',mid('01c',.43)),('04s',s('02b')),('04',s('02b')+4.55),('05a',s('02b')+8.3),('05b',s('02b')+12.45),('G1',s('03a')),('07',s('04b')),('G2',mid('04b',.27)),('08',mid('04b',.82)),('09',s('04d')),('10w',mid('04d',.42)),('10',s('05b')),('11',s('06a')),('G3',s('06c')),('12',s('07a')),('13',s('07b')),('14',s('08a')),('15',mid('08a',.6)),('18',s('09b')),('18b',mid('09b',.58)),('19',s('10a')),('19b',s('10b')),('19c',s('10c')),('20',s('11b'))]
-SS={'20':3.0}  # clip 20_v3 comes in late, so its ball lands as the question ends
-PL=[('04s',1.2,4.5,.56,.38),('10',2.5,9,.775,.44)]  # yellow name plate CHARLES SCOTT: shot, from, to (s into the shot), centre x and top y as fractions
+S=[('01',0),('20o',s('01b')-.1),('03',s('01c')+.02),('02',mid('01c',.43)),('04s',s('02b')),('04',s('02b')+4.55),('05a',s('02b')+8.3),('05b',s('02b')+12.45),('G1',s('03a')),('07',s('04b')),('G2',mid('04b',.27)),('08',mid('04b',.82)),('09',s('04d')),('10w',mid('04d',.42)),('10',s('05b')),('11',s('06a')),('G3',s('06c')),('12',s('07a')),('13',s('07b')),('14',s('08a')),('15',mid('08a',.6)),('18',s('09b')),('18b',mid('09b',.58)),('19',s('10a')),('19b',s('10b')),('19c',s('10c')),('20',s('11b'))]
+SS={'20':3.0,'02':2.0}  # clip 20_v3 comes in late, so its ball lands as the question ends
+PL=[('04s',1.2,4.5,.56,.38),('10',2.5,9,.76,.7)]  # yellow name plate CHARLES SCOTT: shot, from, to (s into the shot), centre x and top y as fractions
 dur=lambda p:float(sp.check_output(['ffprobe','-v','error','-show_entries','stream=nb_frames','-select_streams','v','-of','csv=p=0',p]).decode().strip().strip(','))/FPS
 seg=[];miss=[]
 for i,(n,t) in enumerate(S):
@@ -28,8 +29,9 @@ if miss: print('missing',miss)
 if OUT=='plan': sys.exit()
 CL='scale=out_chroma_loc=left,' if b'out_chroma_loc' in sp.run(['ffmpeg','-v','error','-h','filter=scale'],capture_output=True).stdout else ''  # older ffmpeg has no such option and does not need it; the check at the end catches dropped sound either way
 os.makedirs('/tmp/nyb-edit/seg',exist_ok=True)
+GR='curves=all=0/0 0.25/0.36 0.6/0.74 1/1,eq=saturation=1.3:contrast=1.06'  # the storm-at-sea shots were too dark for a phone in daylight
 def one(x):
-    n,p,a,c,ss=x;f=f'/tmp/nyb-edit/seg/{n}.mp4';vf=(z16+',' if n=='16' else '')+'setsar=1,'+CL+'format=yuv420p'  # the maps have centred chroma: a change between segments makes ffmpeg restart the final filters and drop about 3 s of sound
+    n,p,a,c,ss=x;f=f'/tmp/nyb-edit/seg/{n}.mp4';vf=(z16+',' if n=='16' else '')+(GR+',' if n in('02','07','08','09') else '')+'setsar=1,'+CL+'format=yuv420p'  # the maps have centred chroma: a change between segments makes ffmpeg restart the final filters and drop about 3 s of sound
     src=['-ss',f'{ss/FPS:.4f}','-i',p] if p else ['-f','lavfi','-i','color=0x444444:s=1080x1920:r=30']
     sp.run(['ffmpeg','-v','error','-y','-threads','2',*src,'-vf',vf,'-frames:v',str(c),'-r','30','-c:v','libx264','-preset','veryfast','-crf','12',f],check=True);return f
 fs=[f'/tmp/nyb-edit/seg/{x[0]}.mp4' for x in seg] if len(sys.argv)>3 else list(ThreadPoolExecutor(2).map(one,seg))
@@ -46,7 +48,7 @@ tk=np.zeros(N);k=np.arange(int(.035*R))/R
 for q,x in enumerate(np.arange(0,END-.1,.4)):
     c=np.exp(-k*260)*(np.sin(2*np.pi*(3100 if q%2 else 2500)*k)+.5*rng.standard_normal(len(k)));i=int(x*R);tk[i:i+len(k)]+=c
 db=lambda x:10**(x/20)
-add(*at['01'],air,db(-44));add(*at['03'],sea,db(-39))
+add(at['01'][0],at['20o'][1],air,db(-44));add(*at['03'],sea,db(-39))
 add(at['02'][0],at['02'][1],storm,db(-27))
 add(at['04s'][0],at['04'][1],sea,db(-37))
 add(at['05a'][0],at['05b'][1],tk*0+sea,db(-47))
@@ -66,7 +68,16 @@ if os.environ.get('FX','1')=='1':  # accents: a crowd swell on each drop, a thud
         for q in range(14): y+=noise(n,300+q*170,700+q*260)*(.55+.45*np.sin(2*np.pi*tt*rng.uniform(.6,2.4)+rng.uniform(0,6.3)))
         y/=np.sqrt((y**2).mean());add(a,b,y*np.minimum(1,.35+tt/(.6*(b-a))),g,fade=.5)
     hit(at['10w'][0]+1.2,wav('thud'),db(-9));hit(at['10w'][0]+1.2,wav('rumble'),db(-14))
-    for nm,g in (('19',-31),('19b',-31),('19c',-31),('20',-29)): cheer(at[nm][0],at[nm][1],db(g))
+    def band(n,lo,hi): y=noise(n,lo,hi);return y/np.abs(y).max()
+    for q in (0,1.05,3.05,4.10):  # plane on wood, timed to Scott's strokes
+        n=int(.61*R);u=np.arange(n)/n;d=min(n,int((at['04s'][1]-at['04s'][0]-q)*R))
+        if d>R*.1: hit(at['04s'][0]+q,(band(n,1400,5200)*(.75+.25*np.sin(2*np.pi*46*u*.61+3*u))*np.sin(np.pi*u)**.6*np.minimum(1,(d/n-u).clip(0)/.05))[:d],db(-12.5))
+    for q in np.arange(.25,at['13'][1]-at['13'][0]-.9,1/.85):  # rope creak, one per heave on the time ball
+        n=int(.7*R);u=np.arange(n)/R;y=np.zeros(n);c=0.
+        while c<.62:
+            i=int(c*R);k2=np.arange(min(n-i,int(.03*R)))/R;y[i:i+len(k2)]+=rng.uniform(.6,1)*np.exp(-k2*170)*(np.sin(2*np.pi*rng.uniform(560,640)*k2)+.6*np.sin(2*np.pi*rng.uniform(1250,1400)*k2));c+=1/(26+34*np.sin(np.pi*c/.62)+rng.uniform(-4,4))
+        hit(at['13'][0]+q,y/np.abs(y).max()*np.sin(np.pi*np.minimum(1,u/.66))**.5,db(-13))
+    for nm,g in (('20o',-27),('19',-25),('19b',-25),('19c',-25),('20',-24)): cheer(at[nm][0],at[nm][1],db(g))
     hit(at['20'][0]+5.4-SS['20'],wav('thud'),db(-14))
 sp.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(R),'-ac','2','-i','-','/tmp/nyb-edit/amb.wav'],input=amb.astype('<f4').tobytes(),check=True)
 F=K+'../../public/fonts/Inter-Black.otf';pl=''.join(f",drawtext=fontfile={F}:text='CHARLES SCOTT':fontsize=46:fontcolor=0x3a2616:box=1:boxcolor=0xf9d23c:boxborderw=16:x={x}*w-tw/2:y={y}*h:enable='between(t,{at[n][0]+a:.3f},{min(at[n][1],at[n][0]+b)-.034:.3f})'" for n,a,b,x,y in PL)
