@@ -1408,32 +1408,35 @@ def shot_12():
     return frame
 
 
-def chair(c, yaw):
-    """A plain wooden ward chair; seat height fits a puppet sitting with crouch=SIT."""
+def chair(c, yaw, back=True):
+    """A plain wooden ward chair (back=False: a stool); seat height fits a puppet sitting with crouch=SIT."""
     W, w = (lambda q: A(c, float) + rz(yaw) @ A(q, float)), wood("wardchair", (0.20, 0.10, 0.045))  # noqa: E731
     box(W((0, 0, 0.47)), (0.40, 0.38, 0.05), w, 0.02, (0, 0, yaw))
-    box(W((0, 0.17, 0.80)), (0.38, 0.04, 0.48), w, 0.02, (0, 0, yaw))
+    if back:
+        box(W((0, 0.17, 0.80)), (0.38, 0.04, 0.48), w, 0.02, (0, 0, yaw))
     for x in (-0.17, 0.17):
         for y in (-0.15, 0.16):
             box(W((x, y, 0.23)), (0.04, 0.04, 0.46), w, 0.01, (0, 0, yaw))
 
 
 def shot_13():
-    """Morning. The same bed, made and empty; the apparatus unused on the side table. Friend 1 sits beside it, the closed notebook in his hands, head down."""
+    """Morning. The same bed, made and empty; the apparatus unused on the side table. Friend 1 sits beside it near the pillow, the closed
+    notebook in his hands, eyes down; seen low from across the bed, his sad face beside the empty pillow."""
     ward("morning")
     Y = -math.pi / 2
     bed(CARRION_BED, Y, made=True, used=False)
-    T = A([WARD_X + 0.48, -1.06, 0])
+    T = A([1.22, -1.02, 0])  # on his far side from the pillow, so he sits right by it
     table_lamp(T, 0)
     kit = apparatus()
     kit.location = V(tuple(T + A([-0.05, -0.02, 0.68])))
     kit.rotation_euler, kit.scale = (0, 0, 0.3), (1.35, 1.35, 1.35)
     f1 = friend(1)
-    P1 = A([1.05, -1.02, 0])
-    Y1 = toward(P1, A([1.55, 0.0, 0]))
-    chair(P1 + rz(Y1) @ A([0, 0.06, 0]), Y1)
+    P1 = A([1.88, -0.86, 0])
+    Y1 = toward(P1, A([2.20, 0.0, 0]))  # turned to the pillow
+    chair(P1 + rz(Y1) @ A([0, 0.06, 0]), Y1, back=False)  # a stool: a chair back read as a loose bar behind him
     book = group(notebook((0, 0, 0), open_=False), "book")
-    cam = camera((0.05, 0.45, 1.85), (1.35, -0.80, 0.72), 33, 3.0, (1.2, -0.9, 0.9))
+    AIM = A([1.80, -0.45, 0.88])  # between his face and the pillow
+    cam = camera((1.98, 1.45, 1.14), tuple(AIM), 34, 2.3, (1.5, -0.85, 1.1))  # low, across the bed: his face, not the top of his head
     S.view_settings.exposure = -0.55  # morning through the windows: keep the plaster from burning out
     p0 = cam.location.copy()
 
@@ -1441,11 +1444,11 @@ def shot_13():
         breath = 0.01 * math.sin(2 * math.pi * t / 3.6)
         lap = (0.0, -0.33, 0.86 + breath)  # the closed book held upright in his lap, hands around it
         play(f1, t, P1, Y1, 2.0, crouch=SIT, lean=(0.22, 0), L=(0.09, -0.30, 0.80), R=(-0.09, -0.30, 0.80),
-             head=((0, (0.0, -0.45, 0.0)), (1.8, (0.0, -0.52, 0.0)), (3.0, (0.05, -0.55, 0.03))),  # pitch > 0 looks up: head bowed
+             head=((0, (0.0, -0.22, 0.0)), (1.8, (0.0, -0.28, 0.0)), (3.0, (0.05, -0.30, 0.03))),  # pitch > 0 looks up: bowed, but the face reads
              gaze=((0, (0, -0.9)),), face=dict(grief=0.75, spent=0.4, shut=((0, 0.2), (2.0, 0.55))))
         rot_to(book, Y1, 1.05)
         book.location = V(tuple(world_of(f1, lap)))
-        cam.location = p0 + (V((1.35, -0.80, 0.72)) - p0) * 0.03 * t  # a slow push in
+        cam.location = p0 + (V(tuple(AIM)) - p0) * 0.03 * t  # a slow push in
     return frame
 
 
