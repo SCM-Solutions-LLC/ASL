@@ -405,11 +405,13 @@ def flat(wr, d, n, side):
         n, d = n[0], unit(A(n[1], float))
     n = unit(A(n, float) - d * (A(n, float) @ d))
     s = np.cross(d, n) * -side  # towards the thumb
-    P = [capsule(wr - d * 0.01, wr + d * 0.080, 0.047, 0.053, flat=0.40, ref=s)]
-    for o in (-1.5, -0.5, 0.5, 1.5):
-        b = wr + d * 0.078 - s * (0.023 * o + 0.004)
-        P.append(capsule(b, b + unit(d - s * 0.16 * o) * (0.066 - 0.008 * abs(o)), 0.0150, 0.0125, 12, 4))
-    P.append(capsule(wr + d * 0.025 + s * 0.040, wr + d * 0.060 + s * 0.088, 0.019, 0.015, 12, 4))
+    P = [capsule(wr - d * 0.01, wr + d * 0.075, 0.046, 0.050, flat=0.42, ref=s)]
+    for o in (-1.5, -0.5, 0.5, 1.5):  # short thick fingers side by side, touching, curled a little towards the palm
+        b = wr + d * 0.072 - s * (0.0215 * o + 0.003)
+        L = 0.044 - 0.006 * abs(o)
+        m = b + d * L * 0.55
+        P += [capsule(b, m, 0.0175, 0.0170, 12, 4), capsule(m, m + unit(d + n * 0.55) * L * 0.5, 0.0170, 0.0155, 12, 4)]
+    P.append(capsule(wr + d * 0.020 + s * 0.040, wr + d * 0.050 + s * 0.080 + n * 0.012, 0.020, 0.017, 12, 4))  # the thumb, held apart
     return merge(P)
 
 
