@@ -8,13 +8,13 @@ import numpy as np
 RX, RF, RU = 0.108, 0.112, 0.132
 SIZE = 1.12
 BIG = 1.36
-# Clay texture strength: every number Saawan may want changed, in one place (values of commit 81a010b on the accelerator branch).
+# Clay texture strength: every number Saawan may want changed, in one place (the softer look Saawan approved on the accelerator short, commit ad4e6e0: half of 81a010b).
 PRINT, RIDGES = 9.0, 17  # thumbprints per metre of clay, ridges per cell
-PRINT_SHARE = 0.62  # cells with a print: colour pick above this (0.62 = about a third)
-PRINT_DEPTH, PRINT_RIDGE = 0.0022, 0.00036  # metres: a print's dish, its ridges
-DENT_NEAR, DENT_FAR = 0.054, 0.018  # metres of thumb-dent relief at dent 0.35, near and far (far=True) clay
-KNEAD_NEAR, KNEAD_FAR = 0.0066, 0.0012  # metres of kneaded unevenness at dent 0.35
-TONE = {"grain": (0.62, 1.18), "skin": (0.90, 1.06), "other": (0.80, 1.12)}  # colour range: darkest, lightest times the base colour
+PRINT_SHARE = 0.84  # cells with a print: colour pick above this (0.84 = about one in six)
+PRINT_DEPTH, PRINT_RIDGE = 0.0011, 0.00018  # metres: a print's dish, its ridges
+DENT_NEAR, DENT_FAR = 0.027, 0.009  # metres of thumb-dent relief at dent 0.35, near and far (far=True) clay
+KNEAD_NEAR, KNEAD_FAR = 0.0033, 0.0006  # metres of kneaded unevenness at dent 0.35
+TONE = {"grain": (0.62, 1.18), "skin": (0.90, 1.06), "other": (0.86, 1.09)}  # colour range: darkest, lightest times the base colour
 DENT = {"skin": 0.55, "coat": 0.40, "trousers": 0.3}  # dent of the puppets' skin and clothes
 
 
@@ -86,7 +86,7 @@ def clay(name, col, rough=0.6, dent=0.35, grain=None, far=False, prints=True):
         inside.interpolation_type = "SMOOTHSTEP"
         inside.inputs["From Min"].default_value, inside.inputs["From Max"].default_value = 0.44, 0.26
         L(vo.outputs["Distance"], inside.inputs["Value"])
-        press = mathn("MULTIPLY", inside.outputs[0], mathn("GREATER_THAN", pick.outputs[0], PRINT_SHARE))  # a third of the cells carry a print
+        press = mathn("MULTIPLY", inside.outputs[0], mathn("GREATER_THAN", pick.outputs[0], PRINT_SHARE))  # about one cell in six carries a print
         ridge = mathn("MULTIPLY", mathn("SINE", mathn("MULTIPLY", r, math.tau * RIDGES)), press)
         h = mathn("MULTIPLY_ADD", ridge, PRINT_RIDGE, h)
         h = mathn("MULTIPLY_ADD", press, -PRINT_DEPTH, h)
