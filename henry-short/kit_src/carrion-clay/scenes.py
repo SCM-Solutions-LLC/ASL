@@ -831,7 +831,7 @@ def shot_02():
              palm={"R": ((0.0, -1.0, 0.0), (0.6, 0.0, 0.8))},  # flat over the cover, fingers up and across
              head=((0, (0.0, -0.36, 0)), (1.0, (0.0, -0.36, 0)), (1.40, (0.0, 0.02, 0)), (2.75, (0.0, 0.02, 0)), (3.30, (0.62, -0.28, 0.04))),
              gaze=((0, (0.0, -0.7)), (1.0, (0.0, -0.7)), (1.35, (0.0, 0.0)), (2.75, (0.0, 0.0)), (3.25, (0.6, -0.5))),
-             face=dict(focus=((0, 0.5), (1.1, 0.3)), grief=((2.9, 0.0), (3.5, 0.35)), dread=((3.0, 0.0), (3.6, 0.2)), shut=((2.10, 0.0), (2.17, 0.9), (2.26, 0.0))))
+             face=dict(plead=((0, 0.30), (1.1, 0.15)), grief=((2.9, 0.0), (3.5, 0.35)), dread=((3.0, 0.0), (3.6, 0.2)), shut=((2.10, 0.0), (2.17, 0.9), (2.26, 0.0))))  # calm, thoughtful brows
         rot_to(book, 0.0, math.pi / 2)  # upright against his chest, cover facing out
         book.location = V(tuple(world_of(him, chest)))
     return frame
@@ -1385,7 +1385,7 @@ def shot_16():
                 R = tuple(A([-0.18, -0.20, 0.98]) * (1 - reach) + (tip + A([0.03, 0.03, -0.11])) * reach)
                 play(p, t, (x, y, 0), yaw, 70.0, R=R, lean=(0.05 + 0.30 * reach, 0), crouch=0.10 * reach,
                      head=((0, (0.0, -0.10, 0)), (1.4, (0.0, -0.55, 0)), (LIT + 0.8, (0.0, -0.50, 0)), (LIT + 1.6, (0.0, -0.35, 0))),
-                     gaze=(0, -0.7), face=dict(smile=((0.0, 0.15), (LIT + 0.4, 0.15), (LIT + 1.2, 0.45))))  # soft and calm: no knitted brows
+                     gaze=(0, -0.7), face=dict(smile=((0.0, 0.15), (LIT + 0.4, 0.15), (LIT + 1.2, 0.45)), plead=0.30))  # soft and calm: inner brows a little up, never knitted
                 hand = world_of(p, R)
                 match.location = V(tuple(hand + A([0, 0, 0.02])))
                 match.rotation_euler = (0.5, 0, yaw)
