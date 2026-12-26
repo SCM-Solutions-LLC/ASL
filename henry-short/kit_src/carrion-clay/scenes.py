@@ -946,7 +946,7 @@ def shot_08():
     hand.data.attributes["rest"].data.foreach_set("vector", (HV * 1.25).astype(np.float32).ravel())  # seen close up, so smaller marks
     out = A([0.386, -0.918, 0.092])  # from the wrist out of frame, to the lower right
     cuff = mesh("cuff", *fuse([capsule(wr + out * 0.030, wr + out * 0.050, 0.050, 0.052)], 0.006, 4), clay("cuffw", (0.80, 0.78, 0.72), 0.8, 0.4))
-    sleeve = mesh("sleeve", *fuse([capsule(wr + out * 0.045, wr + out * 0.60, 0.054, 0.080)], 0.006, 4), clay("sleevec", COAT, 0.8, 0.4))
+    sleeve = mesh("sleeve", *fuse([capsule(wr + out * 0.045, wr + out * 0.60, 0.054, 0.080)], 0.006, 4), clay("sleevec", COAT, 0.8, 0.15))
     w = rz(yb) @ d  # the pen, nib to end, in the room
 
     def frame(t):
@@ -1089,7 +1089,7 @@ def pick_pose(u):
 def andes():
     """A ledge cut into a steep Andes slope, seen along its length: rock wall on one side, the drop on the other, rails laid up to where the men dig, snow peaks far ahead."""
     world((0.26, 0.50, 0.95), 1.0)  # deep high-altitude blue
-    rock, dirt = clay("rock", (0.36, 0.30, 0.25), 0.9, 0.25, prints=False), clay("dirt", (0.42, 0.33, 0.24), 0.95, 0.20, prints=False)
+    rock, dirt = clay("rock", (0.36, 0.30, 0.25), 0.9, 0.10, prints=False), clay("dirt", (0.42, 0.33, 0.24), 0.95, 0.20, prints=False)
     box((-4.0, 0.0, -0.10), (20.0, 1.7, 0.2), dirt)  # the ledge, running away from the camera along -x
     box((-4.0, 1.05, 1.4), (20.0, 0.5, 3.2), rock, 0.10, (-0.22, 0, 0))  # the cut face, leaning back
     box((-4.0, 2.4, 3.6), (20.0, 2.5, 5.0), rock, 0.2, (-0.45, 0, 0))

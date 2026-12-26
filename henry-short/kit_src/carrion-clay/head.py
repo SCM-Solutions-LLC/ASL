@@ -8,14 +8,15 @@ import numpy as np
 RX, RF, RU = 0.108, 0.112, 0.132
 SIZE = 1.12
 BIG = 1.36
-# Clay texture strength: every number Saawan may want changed, in one place (the softer look Saawan approved on the accelerator short, commit ad4e6e0: half of 81a010b).
+# Clay texture strength, in one place. Saawan (25 Dec) found dents, thumbprints and blotchy colour on people and walls worse than none:
+# people and cloth are clean, only the machines and furniture keep soft hand-made dents.
 PRINT, RIDGES = 9.0, 17  # thumbprints per metre of clay, ridges per cell
-PRINT_SHARE = 0.84  # cells with a print: colour pick above this (0.84 = about one in six)
-PRINT_DEPTH, PRINT_RIDGE = 0.0011, 0.00018  # metres: a print's dish, its ridges
-DENT_NEAR, DENT_FAR = 0.027, 0.009  # metres of thumb-dent relief at dent 0.35, near and far (far=True) clay
-KNEAD_NEAR, KNEAD_FAR = 0.0033, 0.0006  # metres of kneaded unevenness at dent 0.35
-TONE = {"grain": (0.62, 1.18), "skin": (0.90, 1.06), "other": (0.86, 1.09)}  # colour range: darkest, lightest times the base colour
-DENT = {"skin": 0.55, "coat": 0.40, "trousers": 0.3}  # dent of the puppets' skin and clothes
+PRINT_SHARE = 2.0  # cells with a print: colour pick above this (above 1 = none)
+PRINT_DEPTH, PRINT_RIDGE = 0.0, 0.0  # metres: a print's dish, its ridges
+DENT_NEAR, DENT_FAR = 0.018, 0.004  # metres of thumb-dent relief at dent 0.35, near and far (far=True) clay
+KNEAD_NEAR, KNEAD_FAR = 0.0, 0.0  # metres of kneaded unevenness at dent 0.35
+TONE = {"grain": (0.75, 1.12), "skin": (0.985, 1.01), "other": (0.96, 1.03)}  # colour range: darkest, lightest times the base colour
+DENT = {"skin": 0.12, "coat": 0.15, "trousers": 0.15}  # dent of the puppets' skin and clothes
 
 
 def clay(name, col, rough=0.6, dent=0.35, grain=None, far=False, prints=True):
@@ -70,7 +71,7 @@ def clay(name, col, rough=0.6, dent=0.35, grain=None, far=False, prints=True):
     k = dent / 0.35
     h = mathn("MULTIPLY", mathn("SQRT", mathn("ADD", mathn("POWER", mathn("ABSOLUTE", mathn("SUBTRACT", noise(11, 0.0), 0.5)), 2.0), 0.0007)), (DENT_FAR if far else DENT_NEAR) * k)
     h = mathn("MULTIPLY_ADD", noise(38, 1.0), (KNEAD_FAR if far else KNEAD_NEAR) * k, h)
-    if prints and not far and dent >= 0.15:  # thumbprints: each cell of a Voronoi pattern holds one, a shallow dish with its own ridges
+    if prints and PRINT_SHARE < 1 and not far and dent >= 0.15:  # thumbprints: each cell of a Voronoi pattern holds one, a shallow dish with its own ridges
         vo = N("TexVoronoi")
         vo.inputs["Scale"].default_value, vo.inputs["Randomness"].default_value = PRINT, 0.9
         L(P, vo.inputs["Vector"])
