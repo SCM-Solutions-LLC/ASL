@@ -304,13 +304,18 @@ def shot_door():
     def frame(t):
         op = -1.25 * float(keys(t, (1.55, 0), (3.0, 1)))
         hinge.rotation_euler = (0, 0, op)
-        knob = A([-0.52, 0.80, 0]) + rz(op) @ A([0.90, -0.14, 1.08])
-        w = rz(-yaw) @ (knob - at)
-        go_ = float(keys(t, (2.05, 0), (2.7, 1)))
-        reach = keys(t, (0.6, (0.20, -0.20, 0.85)), (1.35, tuple(w)))
+        spot = A([-0.52, 0.80, 0]) + rz(op) @ A([0.79, -0.075, 1.02])  # his open palm pushes the door beside the handle, fingers up, so that the hand is seen
+        w = rz(-yaw) @ (spot - at)
+        go_ = float(keys(t, (1.95, 0), (2.6, 1)))
+        side = (0.24, -0.10, 0.76)
+        reach = keys(t, (0.6, side), (1.35, tuple(w)))
         if t > 1.35:
-            reach = w * (1 - go_) + A([0.24, -0.12, 0.80]) * go_
-        play(him, t, at, yaw, 2.0, L=None, R=None, grip={"L": (A(reach), (0, 0, 1))}, head=((0.0, (0.45, 0.50, 0.05)), (0.7, (0.45, 0.50, 0.05)), (1.35, (0.25, -0.02, 0)), (2.8, (0.45, 0.0, 0))), gaze=((0.5, (0.2, 0.8)), (1.0, (0, 0))), face=dict(awe=((0.6, 0.2), (1.2, 0))), lean=((1.7, (0, 0)), (3.0, (0.12, 0))), f=2.2, palm={"R": EASY["R"]})
+            reach = w * (1 - go_) + A(side) * go_
+        up = float(keys(t, (0.6, 0), (1.35, 1))) * (1 - go_)
+        turn = math.pi * (1 - up)  # the fingers: 0 = up, pi = down, always by way of the open side, where they are seen
+        fingers = A([0.85 * math.sin(turn), -0.53 * math.sin(turn), math.cos(turn)])
+        face_ = rz(-yaw) @ rz(op) @ A([0, 1.0, 0]) * up + A([-1.0, 0.2, 0]) * (1 - up)
+        play(him, t, at, yaw, 2.0, L=tuple(reach), R=None, head=((0.0, (0.45, 0.50, 0.05)), (0.7, (0.45, 0.50, 0.05)), (1.35, (0.25, -0.02, 0)), (2.8, (0.45, 0.0, 0))), gaze=((0.5, (0.2, 0.8)), (1.0, (0, 0))), face=dict(awe=((0.6, 0.2), (1.2, 0))), lean=((1.7, (0, 0)), (3.0, (0.12, 0))), f=2.2, palm={"R": EASY["R"], "L": (face_, fingers, "flat")})
     return frame
 
 
