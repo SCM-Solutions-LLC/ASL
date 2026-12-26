@@ -55,12 +55,12 @@ def place(pose, wr, d, n, side):
     return V @ R.T + wr, F if side > 0 else [f[::-1] for f in F]
 
 
-def grip(c, axis, wr, side):
-    """A fist round a bar through c along axis (towards the thumb), its wrist on the side of wr."""
+def grip(c, axis, el, side):
+    """A fist round a bar through c along axis (towards the thumb), in line with a forearm from el. Returns vertices, faces and its wrist."""
     V, F = shape("fist")
+    c, fore = A(c, float), unit(A(c, float) - el)
     ax = unit(A(axis, float))
-    u = -unit((A(wr, float) - c) - ax * ((A(wr, float) - c) @ ax))
-    w = np.cross(ax, u) * side
-    a = math.atan2(-BAR[2], BAR[1])
-    R = np.column_stack([ax, math.cos(a) * u + math.sin(a) * w, -math.sin(a) * u + math.cos(a) * w])
-    return (V - BAR) @ R.T + c, F if side > 0 else [f[::-1] for f in F]
+    ax = unit(ax - fore * (ax @ fore) * 0.5)  # a bar that runs along the forearm lies aslant in the palm, as in a real grip
+    u = unit(fore - ax * (fore @ ax))
+    R = np.column_stack([ax, u, np.cross(ax, u) * side])
+    return (V - BAR) @ R.T + c, F if side > 0 else [f[::-1] for f in F], c - R @ BAR

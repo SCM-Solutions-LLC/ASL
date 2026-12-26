@@ -369,6 +369,9 @@ class Puppet:
             sh = up(REST["sh" + s], Rc)
             tgt = A(hands.get(s, (0.25 * x, -0.06, 0.74)), float)
             el, wr = bend(sh, tgt, 0.25, 0.24, poles.get(s, (0.9 * x, 0.30, -0.45)), True)
+            for _ in range(8 if s in grip else 0):  # the arm goes to where the fist's own wrist is, so that the hand always leaves the cuff
+                tgt = tgt + 0.7 * (clayhand.grip(*grip[s], el, x)[2] - tgt)
+                el, wr = bend(sh, tgt, 0.25, 0.24, poles.get(s, (0.9 * x, 0.30, -0.45)), True)
             du, df = unit(REST["el" + s] - REST["sh" + s]), unit(REST["wr" + s] - REST["el" + s])
             M["ua" + s] = (turn_to(Rc @ du, el - sh) @ Rc, REST["sh" + s], sh)
             M["fa" + s] = (turn_to(M["ua" + s][0] @ df, wr - el) @ M["ua" + s][0], REST["el" + s], el)
@@ -418,7 +421,7 @@ class Puppet:
                 kind, (V, F) = "write", pen_hand()[:2]
                 V = V * WRITE_K @ write[s][1].T + write[s][0]
             elif s in grip:
-                kind, (V, F) = "fist", clayhand.grip(*grip[s], wr, sd)
+                kind, (V, F) = "fist", clayhand.grip(*grip[s], M["fa" + s][2], sd)[:2]
             elif s in (palm or {}):  # open, the palm facing palm[s] (or palm[s] = palm direction, finger direction[, pose])
                 q = palm[s] if len(palm[s]) != 3 or not isinstance(palm[s][0], (int, float)) else (palm[s], d)
                 kind = q[2] if len(q) > 2 else "flat"
