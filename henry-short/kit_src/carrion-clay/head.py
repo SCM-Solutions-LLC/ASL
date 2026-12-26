@@ -68,7 +68,7 @@ def clay(name, col, rough=0.6, dent=0.35, grain=None, far=False, prints=True):
     L(noise(7, 3.0) if grain is None else noise(24, 2.0, mp.outputs[0]), rp.inputs[0])
     L(rp.outputs[0], b.inputs["Base Color"])
     # relief, in metres: thumb dents, then a kneaded unevenness
-    k = dent / 0.35
+    k = min(dent, dent if name in ("clayskin", "clayhair") else 0.12) / 0.35  # stronger dents turn into worm-like wrinkles on big surfaces near the camera
     h = mathn("MULTIPLY", mathn("SQRT", mathn("ADD", mathn("POWER", mathn("ABSOLUTE", mathn("SUBTRACT", noise(11, 0.0), 0.5)), 2.0), 0.0007)), (DENT_FAR if far else DENT_NEAR) * k)
     h = mathn("MULTIPLY_ADD", noise(38, 1.0), (KNEAD_FAR if far else KNEAD_NEAR) * k, h)
     if prints and PRINT_SHARE < 1 and not far and dent >= 0.15:  # thumbprints: each cell of a Voronoi pattern holds one, a shallow dish with its own ridges
