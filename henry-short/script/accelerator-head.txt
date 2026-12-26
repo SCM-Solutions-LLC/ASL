@@ -1,0 +1,80 @@
+In 1978, a physicist leaned into a particle accelerator to fix a fault.
+The beam was still on, and it went straight through his head.
+So what does that do to a person?
+Anatoli Bugorski works on a machine that fires protons, tiny pieces of atoms, at almost the speed of light.
+When a detector fails, he asks for the beam to be switched off in five minutes.
+But he gets there early.
+The warning light is out. The door is unlocked.
+He leans in, and sees what he'll call a flash brighter than a thousand suns.
+He feels no pain at all. On autopilot, he finishes the repair, and leaves a note in the logbook.
+But that night, half his face swells up.
+Doctors find one wound at the back of his head, and another by his nose.
+The dose along that line was hundreds of times what it takes to kill a person.
+His doctors expect him to die, and so does he.
+But he doesn't. Why?
+Radiation sickness usually takes a big dose to most of your body.
+That destroys your bone marrow, and without it, you can't fight infection.
+But this beam was tiny: two millimetres by three.
+It hit one narrow line, and missed the rest of him.
+That line still cost him the hearing in his left ear, and left half his face paralysed.
+But a year and a half later, he went back to work.
+And decades on, he was still planning experiments on the very same machine.
+If that happened to you, could you walk back in?
+---
+SOURCES (for approval: every claim in the script, with the number behind it)
+
+Sources, read 2026-12-24 (ET):
+- AIF: Argumenty i Fakty (Moscow newspaper), «Ярче тысячи солнц». Невероятная история выжившего в
+  синхротроне физика, AiF No. 20, 2020: it quotes Bugorski directly (aged 77 then) and the doctor's case note. aif.ru/society/science/yarche_tysyachi_solnc_neveroyatnaya_istoriya_vyzhivshego_v_sinhrotrone_fizika
+  Read in full in the owner's browser. In Russian; the English here is our translation.
+  Kind of source: a newspaper carrying the participant's own words and a quoted medical record. No journal
+  paper on the case was found that could be opened, so the event rests on this one article.
+- CDC: "Acute Radiation Syndrome: Information for Clinicians", April 23, 2024,
+  www.cdc.gov/radiation-emergencies/hcp/clinical-guidance/ars.html (read in full).
+- CODATA: proton mass energy equivalent 938.272 MeV, physics.nist.gov/cgi-bin/cuu/Value?mpc2mev (the same CODATA table ships
+  with SciPy: scipy.constants.physical_constants["proton mass energy equivalent in MeV"]).
+
+1. "In 1978, a physicist leaned into a particle accelerator to fix a fault." AIF: 13 July 1978, U-70 proton
+   synchrotron, Protvino; detectors were failing, he went in to check and fix the fault and bent over the
+   failed detector. Other accounts give 3 June 1978, so only the year is said.
+2. "The beam was still on, and it went straight through his head." AIF: in at the back of the head, out through
+   the tissue of the left wing of the nose.
+4. "Anatoli Bugorski works on a machine that fires protons, tiny pieces of atoms, at almost the speed of light."
+   AIF: research physicist at the Institute for High Energy Physics; protons of 70 billion electronvolts
+   (others say 76). At 70 GeV the speed is 0.9999 of light, from the CODATA mass:
+   gamma = 70/0.938 + 1 = 75.6, v/c = sqrt(1 - 1/gamma^2) = 0.99991.
+5. "he asks for the beam to be switched off in five minutes." AIF: he rang the control room,
+   «Снимите пучок через 5 минут».
+6. "But he gets there early." AIF: «пришёл к ускорителю чуть раньше».
+7. "The warning light is out. The door is unlocked." AIF: the bulb in the lit sign had burnt out, and the door
+   was left unlocked after an earlier low-intensity run. Another account says the sign was switched off; both
+   leave it dark, which is all the line says.
+8. "what he'll call a flash brighter than a thousand suns." AIF, his words: «Я увидел вспышку ярче тысячи солнц».
+9. "no pain ... On autopilot, he finishes the repair, and leaves a note in the logbook." AIF: the beam caused no pain; he
+   finished the job «на автомате», fixed the fault, went back to his desk and left an entry in the duty log about visiting the site.
+10. "that night, half his face swells up." AIF: at night the left side of the face swelled.
+11. "one wound at the back of his head, and another by his nose." AIF: an entry hole at the back of the head and
+   an exit one in the left nostril.
+12. "hundreds of times what it takes to kill a person." AIF, case note: 200,000 roentgen going in, 300,000
+   coming out; a dose 300 to 600 times smaller is enough to kill. CDC cross-check: half of people die at about
+   250 to 500 rads to the whole body. The comparison is of dose at a spot with dose to a body, and lines 15 to
+   18 say so.
+13. "His doctors expect him to die, and so does he." AIF: the doctors, and Bugorski himself, prepared for a slow death.
+15. "Radiation sickness usually takes a big dose to most of your body." CDC: caused by irradiation "of the entire
+   body (or most of the body) by a high dose"; local injuries "seldom cause classical signs of ARS".
+16. "That destroys your bone marrow, and without it, you can't fight infection." CDC, bone marrow syndrome:
+   the primary cause of death is destruction of the marrow, "resulting in infection and hemorrhage".
+17. "this beam was tiny: two millimetres by three." AIF, case note: beam cross-section 2 x 3 mm.
+18. "It hit one narrow line, and missed the rest of him." AIF: the doctors' explanation is that the dose fell on
+   a tiny region and not the whole body. Bugorski himself also credits his fitness (he was a keen sportsman); that is
+   his own view and is not said in the video.
+19. "cost him the hearing in his left ear, and left half his face paralysed." AIF: the left half of the face stayed
+   paralysed and the hearing in the left ear was lost. (Headaches and epileptic seizures came later; not said.)
+20. "a year and a half later, he went back to work." AIF: «Через 1,5 года он вернулся в институт».
+21. "decades on, he was still planning experiments on the very same machine." AIF: at 77 he plans and organises
+   experiments, including on the U-70.
+
+Visuals (A6): everything is a clay 3D illustration. The figure is invented and is not a likeness; no photo of
+him is used. The hall, the magnets, the door, the sign, the hospital room and the clothes are invented. The
+beam is drawn as a glowing line so it can be seen; in air a proton beam is not seen like this. The path follows
+AIF (back of the head to the left side of the nose). The whole-body and thin-beam comparison is a diagram.

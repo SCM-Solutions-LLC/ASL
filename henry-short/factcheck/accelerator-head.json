@@ -1,0 +1,239 @@
+{
+  "script": "script/accelerator-head.txt",
+  "sha256": "419d92161c7479ae9e0f854d6f9fef8145ebdbb1dbf7f32c896fcc568625d4ed",
+  "checked": "2026-12-24",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "In 1978, a physicist leaned into a particle accelerator to fix a fault",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian)",
+      "note": "13 July 1978, U-70 synchrotron; he went to check and fix a detector fault and bent over the failed detector. Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    },
+    {
+      "n": 2,
+      "claim": "The beam was still on, and it went straight through his head (hook, including what a viewer who leaves at second two believes)",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian)",
+      "note": "A proton beam was running in the channel as he bent over; it entered at the back of the head and left through the left wing of the nose. True as stated; nothing later has to correct it (A4). Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    },
+    {
+      "n": 3,
+      "claim": "Anatoli Bugorski is a physicist who works on this machine",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian)",
+      "note": "Named as a research scientist (научный сотрудник) in the team behind the U-70 at the Institute for High Energy Physics. Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    },
+    {
+      "n": 4,
+      "claim": "Protons are tiny pieces of atoms",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "CDC Radiation Emergencies glossary (www.cdc.gov/radiation-emergencies/glossary/, downloaded and read)",
+      "note": "The glossary puts protons in the nucleus of an atom. Entry 4 of the SOURCES block cites nothing for this phrase; adding this glossary would close that."
+    },
+    {
+      "n": 5,
+      "claim": "The machine fires protons at almost the speed of light",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian); CODATA proton mass from SciPy's bundled table (938.272 MeV)",
+      "note": "AiF gives 70 billion electronvolts. Recomputed: gamma = 75.6, v/c = 0.99991."
+    },
+    {
+      "n": 6,
+      "claim": "When a detector fails, he asks for the beam to be switched off in five minutes",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian)",
+      "note": "Detector system failures; he phoned the control room: «Снимите пучок через 5 минут». Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    },
+    {
+      "n": 7,
+      "claim": "But he gets there early",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian)",
+      "note": "«пришёл к ускорителю чуть раньше» (a little early). Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    },
+    {
+      "n": 8,
+      "claim": "The warning light is out. The door is unlocked",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian)",
+      "note": "The bulb in the lit no-entry sign had burnt out; the door was left unlocked after an earlier low-intensity run. Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    },
+    {
+      "n": 9,
+      "claim": "He sees what he'll call a flash brighter than a thousand suns",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian)",
+      "note": "His quoted words: «вспышку ярче тысячи солнц». The English is a literal translation. Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    },
+    {
+      "n": 10,
+      "claim": "He feels no pain at all",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian)",
+      "note": "The beam passed «даже не причинив боли». Spoken about the moment of exposure, which is what the source says. Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    },
+    {
+      "n": 11,
+      "claim": "On autopilot, he finishes the repair, and leaves a note in the logbook",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian)",
+      "note": "«На автомате» he finished the job, fixed the fault and left an entry in the duty log. Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    },
+    {
+      "n": 12,
+      "claim": "That night, half his face swells up",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian)",
+      "note": "«Ночью левая сторона лица опухла». Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    },
+    {
+      "n": 13,
+      "claim": "Doctors find one wound at the back of his head, and another by his nose",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian)",
+      "note": "Entry hole at the back of the head, exit hole in the left nostril; the case note says the tissue of the left wing of the nose. Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    },
+    {
+      "n": 14,
+      "claim": "The dose along that line was hundreds of times what it takes to kill a person",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian); CDC, Acute Radiation Syndrome: Information for Clinicians, April 23, 2024 (page downloaded and read)",
+      "note": "Doctor's note: 200,000 roentgen in, 300,000 out. AiF says a dose 300 to 600 times smaller is enough to kill. CDC LD50/60 of 250 to 500 rads also gives a ratio in the hundreds or more, taking a roentgen as roughly a rad. It compares a local dose with a whole-body lethal dose; the script says 'along that line' and explains the difference later. The 300 to 600 figure is the journalist's text, not the case note as SOURCES entry 12 can be read. Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    },
+    {
+      "n": 15,
+      "claim": "His doctors expect him to die, and so does he",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian)",
+      "note": "Doctors and Bugorski himself were preparing for him to die slowly. Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    },
+    {
+      "n": 16,
+      "claim": "He survived (But he doesn't)",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian)",
+      "note": "He recovered and was still working at 77. Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    },
+    {
+      "n": 17,
+      "claim": "Radiation sickness usually takes a big dose to most of your body",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "CDC, Acute Radiation Syndrome: Information for Clinicians, April 23, 2024 (page downloaded and read)",
+      "note": "ARS is caused by irradiation of the entire body, or most of it, by a high dose; local injuries seldom cause classical signs."
+    },
+    {
+      "n": 18,
+      "claim": "That destroys your bone marrow, and without it, you can't fight infection",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "CDC, Acute Radiation Syndrome: Information for Clinicians, April 23, 2024 (page downloaded and read)",
+      "note": "Bone marrow syndrome: primary cause of death is destruction of the marrow, resulting in infection and hemorrhage. Hemorrhage is omitted, which does not change the claim."
+    },
+    {
+      "n": 19,
+      "claim": "This beam was tiny: two millimetres by three",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian)",
+      "note": "Doctor's note: transverse size 2 × 3 mm. Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    },
+    {
+      "n": 20,
+      "claim": "It hit one narrow line and missed the rest of him, and that is why he lived",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian)",
+      "note": "AiF gives this as the doctors' explanation: the dose fell on a tiny region, not the whole body, because the beam was so thin. The spoken line is about the beam, not scattered radiation. Bugorski's own view (fitness) is recorded in SOURCES. Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    },
+    {
+      "n": 21,
+      "claim": "That line cost him the hearing in his left ear, and left half his face paralysed",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian)",
+      "note": "Left half of the face stayed paralysed (nerves destroyed), hearing in the left ear lost. Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    },
+    {
+      "n": 22,
+      "claim": "A year and a half later, he went back to work",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian)",
+      "note": "«Через 1,5 года он вернулся в институт». Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    },
+    {
+      "n": 23,
+      "claim": "Decades on, he was still planning experiments on the very same machine",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian)",
+      "note": "In 2020, aged 77, he plans and organises experiments, including on the U-70. Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    },
+    {
+      "n": 24,
+      "claim": "ANATOLI BUGORSKI",
+      "where": "on-screen: name plate",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian)",
+      "note": "Анатолий Петрович Бугорский; standard transliteration, matches the spoken name. C4 cleared by the owner. Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    },
+    {
+      "n": 25,
+      "claim": "2 × 3 mm",
+      "where": "on-screen: tag beside the beam",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian)",
+      "note": "Matches the doctor's note, which gives it as the beam's transverse size, so the tag must read as its width, not its length. Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    },
+    {
+      "n": 26,
+      "claim": "Whole body lit up versus one thin line through the head",
+      "where": "on-screen: comparison diagram",
+      "verdict": "confirmed",
+      "source_checked": "CDC, Acute Radiation Syndrome: Information for Clinicians, April 23, 2024 (page downloaded and read); AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian)",
+      "note": "Whole-body versus local exposure matches CDC's condition for ARS and the doctors' explanation in AiF. Checked from the description, not a render. Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    },
+    {
+      "n": 27,
+      "claim": "The beam goes in at the back of the head and out by the left side of the nose",
+      "where": "on-screen: beam path in diagram",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian)",
+      "note": "Matches the case note and the photo caption. Left means the figure's own left. Checked from the description, not a render. Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    },
+    {
+      "n": 28,
+      "claim": "THE BEAM WAS STILL ON",
+      "where": "on-screen: cover text",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian)",
+      "note": "The beam was running when he bent over the detector. Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    },
+    {
+      "n": 29,
+      "claim": "He leaned into a particle accelerator. The beam was on.",
+      "where": "title",
+      "verdict": "confirmed",
+      "source_checked": "AiF No. 20, 2020 (aif.ru article, downloaded and read in Russian)",
+      "note": "Same facts as the hook; true as stated. Single source: the event rests on this one newspaper article (accepted by the owner for this draft)."
+    }
+  ]
+}
