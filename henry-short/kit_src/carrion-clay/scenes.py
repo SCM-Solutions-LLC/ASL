@@ -177,7 +177,7 @@ def bare_arm(p, side, m, bumps=None, roll=1.0, big=1.0):
     roll: 0 sleeve down at the wrist, 1 rolled to the elbow (the bare skin and bumps show below the cuff). big scales the bumps."""
     key = "arm" + side
     if key not in p.__dict__:
-        p.__dict__[key] = (mesh("forearm", *capsule((0, 0, 0), (0, 0, 0.24), 0.064, 0.043, 24, 6), p.skin),  # tapers to the wrist; the sleeve under it is shrunk in pose() (p.bare)
+        p.__dict__[key] = (mesh("forearm", *capsule((0, 0, 0), (0, 0, 0.24), 0.064, 0.037, 24, 6), p.skin),  # tapers to the wrist; the sleeve under it is shrunk in pose() (p.bare)
                            mesh("cuff", *merge([egg((0, 0, 0), (0.080, 0.080, 0.042))]), m),
                            [mesh("bump", *egg((0, 0, 0), (0.016, 0.016, 0.012)), clay("wart", (0.70, 0.05, 0.04), 0.5, 0.05)) for _ in (bumps or [])])
     fa, cuff, bs = p.__dict__[key]
@@ -425,6 +425,7 @@ def shot_07():
     UP = {"L": ((0, 0, 1), (0.30, -1, 0.05)), "Lx": ((0, -0.2, 1), (-0.25, -1, 0.0))}
     him.bare = {"L": 0.02, "R": 0.02}
     TAKE = 2.75  # Friend 1 takes the lancet from his shaking hand
+    PEN = 3.0  # and, on the way, turns it into a pen hold
     feet0 = stance(H, 0.0, him.size)
     home = world_of_at(P1, Y1, f1.size, (-0.12, -0.28, 0.98))  # where Friend 1 brings the lancet back to, by his own chest
 
@@ -453,11 +454,13 @@ def shot_07():
         d_own = unit_(A([0.2, -0.3, 0.9]))
         dR, dL = unit_(A([0.9, 0.1, -0.4])), unit_(A([0.85, 0.30, -0.30]))  # both come in from Friend 1's side, low: his fist never rises to Carrión's chest
         W = keys(t, (TAKE, fist + d_own * 0.02), (3.25, T["R"] - dR * 0.09), (3.5, T["R"]), (3.9, T["R"]), (4.25, T["R"] - dR * 0.12), (4.55, T["L"] - dL * 0.09), (4.75, T["L"]), (5.05, T["L"]), (5.5, home))
+        W = W + A([0.10, -0.16, 0]) * float(keys(t, (TAKE, 0), (3.0, 1), (3.15, 1), (3.45, 0), (3.9, 0), (4.1, 1), (4.3, 1), (4.55, 0)))  # round the front of his own coat, not through it
         dW = unit_(keys(t, (TAKE, d_own), (3.25, dR), (4.0, dR), (4.5, dL), (5.4, dL)))
         grip1 = W - dW * 0.13 if not held else fist + d_own * 0.06  # his fist on the handle: the blade and a little handle show past it  # his fingers close on the blade end while Carrión still holds the handle
         reach = frame_of(f1, P1, Y1, grip1)
         play(f1, t, P1, Y1, 2.0, R=((1.9, (-0.12, -0.20, 0.80)), (2.55, tuple(reach))), lean=((1.9, (0.05, 0)), (2.5, (0.18, 0)), (3.4, (0.14, 0)), (4.4, (0.22, 0)), (5.2, (0.20, 0)), (5.8, (0.08, 0))),
-             grip={"R": (reach, tuple(rz(Y1).T @ dW))} if t >= 2.5 else None, head=((0, (0.0, 0.15, 0)), (1.8, (0.0, 0.30, 0)), (3.3, (0.0, 0.35, 0)), (4.5, (0.05, 0.38, 0))), gaze=(0, 0.6), face=dict(focus=0.7, plead=0.3))
+             grip={"R": (reach, tuple(rz(Y1).T @ dW))} if 2.5 <= t < PEN else None,
+             write={"R": (frame_of(f1, P1, Y1, W - dW * 0.075), rz(Y1).T @ pen_axes(dW, PEN_WRIST))} if t >= PEN else None, head=((0, (0.0, 0.15, 0)), (1.8, (0.0, 0.30, 0)), (3.3, (0.0, 0.35, 0)), (4.5, (0.05, 0.38, 0))), gaze=(0, 0.6), face=dict(focus=0.7, plead=0.3))
         play(f2, t, P2, Y2, 3.0, head=((2.2, (0.0, 0.2, 0)), (2.5, (-0.9, 0.05, 0)), (3.1, (-0.9, 0.05, 0)), (3.4, (0.0, 0.25, 0))), gaze=((2.2, (0, 0.5)), (2.4, (-0.8, 0)), (3.1, (-0.8, 0)), (3.3, (0, 0.5))), face=dict(dread=0.5), L=(0.12, -0.20, 0.95), R=(-0.10, -0.22, 0.97))
         play(f3, t, P3, Y3, 4.0, head=((2.3, (0.0, 0.2, 0)), (2.6, (0.9, 0.05, 0)), (3.1, (0.9, 0.05, 0)), (3.4, (0.0, 0.25, 0))), gaze=((2.3, (0, 0.5)), (2.5, (0.8, 0)), (3.1, (0.8, 0)), (3.3, (0, 0.5))), face=dict(fear=0.4), L=(0.16, -0.12, 0.90))
         hold_all(tool, fist - d_own * 0.03, d_own) if held else hold_all(tool, W - dW * 0.176, dW)  # the (1.6x) lancet's tip at W
@@ -1533,6 +1536,18 @@ def world_of_at(at, yaw, size, q):
     return A([at[0], at[1], -0.012]) + rz(yaw) @ (A(q, float) * size)
 
 
+def pen_axes(tip, wrist):
+    """Axes for write= that point the pen's nib along tip, with the wrist turned to the side of wrist."""
+    _, _, d, w = pen_hand()
+    a = [d, unit_(w - d * (w @ d))]
+    b = [-unit_(tip), None]
+    b[1] = unit_(A(wrist, float) - b[0] * (A(wrist, float) @ b[0]))
+    return np.column_stack(b + [np.cross(*b)]) @ np.column_stack(a + [np.cross(*a)]).T
+
+
+PEN_WRIST = (0, 0.4, -1)  # his thumb and forefinger pinch the handle, the hand behind and below it
+
+
 def cover(wide=False):
     """The thumbnail: Carrión close behind the lamplit table, looking straight at us, brows up, pleading; right sleeve rolled, the bare
     forearm held out to us, fist closed, inside of the forearm up. Friend 1's bare hand comes in from the left with the lancet, stopped well short of the arm.
@@ -1551,7 +1566,7 @@ def cover(wide=False):
     feet0 = stance(H, Y, him.size)
     lamp("AREA", (0.40, -0.30, 1.75), 12, (1.0, 0.86, 0.68), 0.6, look=(0.56, 0.80, 1.22))  # warm light on his face, from the lamp's side of the camera
     if wide:
-        camera((0.50, -0.78, 1.50), (0.52, 0.55, 1.17), 24, 4.0, (0.50, 0.55, 0.95))  # from above: he looks up at us
+        camera((0.50, -0.78, 1.50), (0.52, 0.55, 1.09), 22, 4.0, (0.50, 0.55, 0.95))  # from above: he looks up at us
     else:
         camera((0.27, -0.30, 1.56), (0.32, 0.55, 1.16), 36,  # panned left: the lancet's handle and the holding hand come into frame
                 4.0, (0.50, 0.55, 0.95))  # close and from above: he looks up at us, the palm-up forearm shows its length
@@ -1560,12 +1575,11 @@ def cover(wide=False):
 
     def frame(t):
         play(him, 3.0, H, Y, 1.0, crouch=SIT, feet=feet0, R=(-0.10, -0.56, 1.18),  # held out over the table towards us, clear of the top: the forearm shows its length
-             grip={"R": ((-0.10, -0.60, 1.20), (1.0, 0.0, 0.0))}, palm={"L": ((0, 0, -1), (0.2, -1, 0))},  # a closed fist, the soft inside of the forearm up, as for an injection
+             palm={"L": ((0, 0, -1), (0.2, -1, 0)), "R": ((0, -0.25, 1), (0.05, -1, -0.15), "relaxed")},  # an open hand, palm up, as for an injection
              head=(0.0, 0.30, 0.0), gaze=(0.0, 0.35), face=dict(plead=0.9, dread=0.25, focus=0.2))  # looking up into the lens
         bare_arm(him, "R", shirt)
-        grip = W - dW * 0.24
-        reach = frame_of(f1, P1, Y1, grip)
-        play(f1, 3.0, P1, Y1, 2.0, R=tuple(reach), grip={"R": (reach, tuple(rz(Y1).T @ dW))}, lean=(0.12, 0), head=(0, 0.2, 0))
+        nib = W - dW * 0.16  # held like a pen, far enough back that the whole blade shows
+        play(f1, 3.0, P1, Y1, 2.0, R=tuple(frame_of(f1, P1, Y1, W - dW * 0.3)), write={"R": (frame_of(f1, P1, Y1, nib), rz(Y1).T @ pen_axes(dW, PEN_WRIST))}, lean=(0.12, 0), head=(0, 0.2, 0))
         hold_all(tool, W - dW * 0.176 * 1.8, dW)  # scaled: the tip stays where it stops
         for o in tool:
             o.scale = (1.8, 1.8, 1.8)
