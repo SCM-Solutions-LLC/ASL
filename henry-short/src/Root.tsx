@@ -6,6 +6,10 @@ import { STYLES } from "./chars/kit/styles";
 import { SHORTS } from "./shorts";
 import type { Short } from "./shorts/types";
 import { THUMBS } from "./thumbnails";
+import { BRAND_STILLS } from "./brand/preview";
+import { ROMAN_CONCRETE_SLIDES } from "./carousel/roman-concrete";
+import { DANCING_PLAGUE_SLIDES } from "./carousel/dancing-plague";
+import { ZEALANDIA_SLIDES } from "./carousel/zealandia";
 
 // 9:16 is what gets posted; 16:9 is the same staged scene framed wider, for the monthly long-form.
 const FORMATS = [
@@ -49,7 +53,22 @@ export const RemotionRoot: React.FC = () => (
       />
     ))}
     {THUMBS.map((t) => (
-      <Still key={t.id} id={t.id} component={t.component} width={1080} height={1920} />
+      <Still key={t.id} id={t.id} component={t.component} width={t.width ?? 1080} height={t.height ?? 1920} />
+    ))}
+    {/* The Huhnestly brand furniture on one frame per format: src/brand, docs/brand.md. */}
+    {BRAND_STILLS.map((b) => (
+      <Still key={b.id} id={b.id} component={b.component} width={b.width} height={b.height} />
+    ))}
+    {/* Carousels: 1080x1350 stills, one per slide (src/carousel). */}
+    {ROMAN_CONCRETE_SLIDES.map((s) => (
+      <Still key={s.id} id={s.id} component={s.component} width={s.width} height={s.height} />
+    ))}
+
+    {DANCING_PLAGUE_SLIDES.map((s) => (
+      <Still key={s.id} id={s.id} component={s.component} width={s.width} height={s.height} />
+    ))}
+    {ZEALANDIA_SLIDES.map((s) => (
+      <Still key={s.id} id={s.id} component={s.component} width={s.width} height={s.height} />
     ))}
     {ENTRIES.map((e) => (
       <Composition
