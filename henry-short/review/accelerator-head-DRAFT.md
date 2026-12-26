@@ -14,15 +14,16 @@ Closing question (same on every platform): **If that happened to you, could you 
 - **The name at 0:10** (25 Dec): sounded fine in version 1; the new narrator says it the same way in the speech check.
 - **Version 2** (25 Dec): calmer clay without fingerprint ripples, a man's voice, no chime, rendered at full 1080 x 1920 size.
 - **Version 4** (25 Dec): steady movement with still cameras, a calmer walk, writing from left to right, a soft clay texture, hands with real fingers, and cheeks blended into the face.
+- **Version 5** (25 Dec): the clay texture of version 4 made it worse, so faces, clothes and walls are clean and only the machines keep soft dents (look B, picked by Saawan).
 - **He may still be alive** (he was 77 and working in 2020), so by Saawan's choice (24 Dec): real name, invented clay figure, no likeness, only things the press reported.
 - Accounts disagree on the day (13 July or 3 June 1978) and the energy (70 or 76 GeV), so the video says only "in 1978" and "almost the speed of light".
 
 ## Files
 
-- Video: `accelerator-head-v4.mp4`
-- 9:16 cover: `accelerator-head-v4-cover-1080x1920.jpg`, headline "THE BEAM WAS STILL ON"
-- YouTube thumbnail: `accelerator-head-v4-youtube-1280x720.jpg`, same headline
-- Subtitles for YouTube: `accelerator-head-v4.srt`
+- Video: `accelerator-head-v5.mp4`
+- 9:16 cover: `accelerator-head-v5-cover-1080x1920.jpg`, headline "THE BEAM WAS STILL ON"
+- YouTube thumbnail: `accelerator-head-v5-youtube-1280x720.jpg`, same headline
+- Subtitles for YouTube: `accelerator-head-v5.srt`
 - Upload settings: not made for kids; turn on TikTok's "AI-generated content" label (synthetic voice).
 
 ## Captions, ready to paste
