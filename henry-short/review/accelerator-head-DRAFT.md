@@ -21,8 +21,8 @@ Closing question (same on every platform): **If that happened to you, could you 
 ## Files
 
 - Video: `accelerator-head-v5.mp4`
-- 9:16 cover: `accelerator-head-v5-cover-new-title-1080x1920.jpg`, headline "HE PUT HIS HEAD IN A PARTICLE ACCELERATOR"
-- YouTube thumbnail: `accelerator-head-v5-youtube-new-title-1280x720.jpg`, same headline
+- 9:16 cover: `accelerator-head-v5-cover-1080x1920.jpg`, headline "THE BEAM WAS STILL ON"
+- YouTube thumbnail: `accelerator-head-v5-youtube-1280x720.jpg`, same headline
 - Subtitles for YouTube: `accelerator-head-v5.srt`
 - Upload settings: not made for kids; turn on TikTok's "AI-generated content" label (synthetic voice).
 
