@@ -41,8 +41,10 @@ if __name__ == "__main__":
 
     for clip in a.frames.glob("*.mp4"):  # shots that arrive as clips from another machine are unpacked first
         folder = a.frames / clip.stem
-        if not folder.exists():
-            folder.mkdir()
+        if not folder.exists() or folder.stat().st_mtime < clip.stat().st_mtime:  # a newer clip replaces the frames unpacked before it
+            folder.mkdir(exist_ok=True)
+            for old in folder.glob("*.jpg"):
+                old.unlink()
             subprocess.run(["ffmpeg", "-v", "error", "-i", str(clip), "-start_number", "0", "-q:v", "1", str(folder / "%04d.jpg")], check=True)
     film = a.frames / "film"  # one numbered run of links: a list of stills is read at 25 frames a second, which skips and repeats frames
     film.mkdir(exist_ok=True)
