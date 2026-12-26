@@ -623,7 +623,7 @@ def drape(W):
         for j in range(b):
             u, w = -1 + 2 * i / (a - 1), j / (b - 1)
             side = max(0.0, abs(u) - 0.6) / 0.4
-            VV.append(W((0.32 * u, 0.22 + 0.08 * w + 0.10 * side, 0.64 + 0.36 * w - 0.06 * side + 0.008 * math.sin(7 * u + 4 * w))))
+            VV.append(W((0.25 * u, 0.22 + 0.08 * w + 0.10 * side, 0.64 + 0.28 * w - 0.06 * side + 0.008 * math.sin(7 * u + 4 * w))))
     F = [(i * b + j, i * b + j + 1, (i + 1) * b + j + 1, (i + 1) * b + j) for i in range(a - 1) for j in range(b - 1)]
     m = mesh("drape", VV, F, clay("blanket2", (0.30, 0.34, 0.40), 0.9, 0.10))
     m.modifiers.new("s", "SOLIDIFY").thickness = 0.03
@@ -670,12 +670,14 @@ def shot_09():
         on_head = eyes(him) + A([0, 0, 0.050]) + rz(Y) @ A([0, -0.006, 0])  # on the brow, not in front of it
         placed = t >= 1.5  # he lets go only after his hand has settled on the brow (held there 1.2-1.5 s)
         c = on_head if placed else keys(t, (0.3, start), (1.25, on_head))
-        reach = frame_of(f1, P1, Y1, c + A([0, 0, 0.03]))
-        h1 = play(f1, t, P1, Y1, 2.0, R=((0.3, (-0.20, -0.20, 0.95)), (1.2, tuple(reach)), (1.5, tuple(reach)), (2.1, (-0.20, -0.18, 0.92))),
+        reach = frame_of(f1, P1, Y1, c) + A([-0.02, 0.05, -0.05])  # the wrist below and in front of the brow, so the palm lies on the cloth
+        fingers = keys(t, (0.3, (0.1, -1.0, 0.2)), (1.1, (0.25, -0.35, 0.9)), (1.55, (0.25, -0.35, 0.9)), (2.2, (0.0, -0.15, -1.0)))
+        palm = keys(t, (0.3, (0.3, 0.0, -1.0)), (1.1, (0.0, -1.0, -0.2)), (1.55, (0.0, -1.0, -0.2)), (2.2, (1.0, 0.0, 0.0)))
+        h1 = play(f1, t, P1, Y1, 2.0, palm={"R": (tuple(palm), tuple(fingers), "relaxed")}, R=((0.3, (-0.20, -0.20, 0.95)), (1.2, tuple(reach)), (1.5, tuple(reach)), (2.2, (-0.25, -0.07, 0.80))),
              L=(0.18, -0.10, 0.80), lean=((0.3, (0.10, 0)), (1.1, (0.28, 0)), (1.6, (0.26, 0)), (2.1, (0.10, 0)), (3.6, (0.10, 0)), (4.3, (-0.06, 0))),
              head=((0, (0.0, -0.30, 0)), (3.4, (0.0, -0.32, 0)), (4.2, (0.08, -0.12, 0.10))), gaze=(0, -0.6),
              face=dict(focus=((0, 0.7), (3.5, 0.6), (4.1, 0.0)), plead=0.25, awe=((3.5, 0.0), (4.1, 0.6)), fear=((3.6, 0.0), (4.3, 0.45))))
-        cloth.location = V(tuple(c if placed else world_of(f1, h1["R"]) - A([0, 0, 0.03])))  # in his hand until it is on the forehead
+        cloth.location = V(tuple(c if placed else world_of(f1, h1["R"] - keys(t, (0.3, (0.0, 0.0, 0.03)), (1.2, (-0.02, 0.05, -0.05))))))  # in his hand until it is on the forehead
         cloth.rotation_euler = (-0.30 * float(keys(t, (1.0, 0.0), (1.4, 1.0))), 0, Y)  # tilts back with his head as it is laid on
     return frame  # camera locked
 
@@ -734,12 +736,13 @@ def shot_10():
         page_ = page_axes(-0.6)
         nib = A([0.0, -0.37, 1.12]) + page_ @ A([0.045, -0.01, 0.020])  # resting on the right-hand page, not writing
         wrist = nib + jerk + page_ @ (pen_hand()[3] * WRITE_K)
+        drop = float(keys(t, (SLIP + 0.1, 0), (SLIP + 0.55, 1)))
         in_bed(him, t, W, Y, 1.0, head=((0, (0.0, -0.30, 0)), (SLIP, (0.0, -0.35, 0)), (CATCH, (0.35, 0.0, 0.05)), (3.0, (0.25, -0.05, 0.08))),
                face=dict(spent=0.7, focus=((0, 0.6), (SLIP, 0.5), (SLIP + 0.3, 0.0)), dread=((SLIP, 0.1), (SLIP + 0.3, 0.5)), plead=((CATCH, 0.0), (3.0, 0.5))),
                gaze=((0, (0.0, -0.8)), (SLIP + 0.2, (0.3, -0.6)), (CATCH + 0.2, (0.6, 0.0))),
                L=keys(t, (0, (0.15, -0.35, 1.12)), (1.8, (0.15, -0.35, 1.10)), (2.2, (0.10, -0.28, 0.94))),
                write={"R": (nib + tremble + jerk, page_)} if t < SLIP + 0.1 else None,
-               R=tuple(wrist + (A([-0.10, -0.28, 0.94]) - wrist) * float(keys(t, (SLIP + 0.1, 0), (SLIP + 0.55, 1)))))  # then the empty hand sinks to the blanket
+               R=tuple(wrist + (A([-0.10, -0.28, 0.94]) - wrist) * drop + A([-0.13, 0.0, 0.05]) * math.sin(math.pi * drop)))  # then the empty hand sinks to the blanket, round the side of the notebook
         on_head = eyes(him) + A([0, 0, 0.050]) + rz(Y) @ A([0, -0.006, 0])  # on the brow, not in front of it
         cloth.location, cloth.rotation_euler = V(tuple(on_head)), (-0.30, 0, Y)
         page = world_of(him, (0.0, -0.37, 1.12))  # where the notebook rests on the blanket at his chest
@@ -760,7 +763,7 @@ def shot_10():
         else:
             u = float(keys(t, (SLIP + 0.1, 0), (SLIP + 0.5, 1)))
             j1 = A([0, 0.02, -0.05])  # where the jerk left it
-            tip = world_of(him, (nib + j1) * (1 - u) + A([-0.06, -0.40, 0.86]) * u + A([0, 0, 0.04 * math.sin(math.pi * u)]))  # drops from his fingers to the blanket
+            tip = world_of(him, (nib + j1) * (1 - u) + A([-0.06, -0.40, 0.925]) * u + A([0, 0, 0.04 * math.sin(math.pi * u)]))  # drops from his fingers to the blanket
             d = unit_(rz(Y) @ (-page_ @ pen_hand()[2] * (1 - u) + A([1.0, 0.6, 0.05]) * u))  # and tips over to lie flat
         hold_all(his_pen, tip - d * 0.145, d)
         # Friend 1: steps in to catch with both hands, straightens, nods, writes
