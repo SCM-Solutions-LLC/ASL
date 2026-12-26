@@ -37,5 +37,5 @@ def cover(src, beam, half, lines, size, top, name):
     im.save(out / name, quality=92)
 
 
-cover(tall, (0.675, 0.88, 0.497), 13, ("THE BEAM WAS", "STILL ON"), 118, 250, "accelerator-head-cover-1080x1920.jpg")
-cover(wide, (0.645, 0.752, 0.533), 13, ("THE BEAM WAS STILL ON",), 88, 40, "accelerator-head-youtube-1280x720.jpg")
+cover(tall, (0.675, 0.88, 0.497), 13, ("HE PUT HIS HEAD", "IN A PARTICLE", "ACCELERATOR"), 104, 220, "accelerator-head-cover-1080x1920.jpg")
+cover(wide, (0.645, 0.752, 0.533), 13, ("HE PUT HIS HEAD IN A", "PARTICLE ACCELERATOR"), 70, 24, "accelerator-head-youtube-1280x720.jpg")

@@ -1,12 +1,9 @@
 # DRAFT: the man who put his head in a particle accelerator (Mon 28 Dec 2026)
 
-Status: **draft, not approved, nothing uploaded.** Length: about 1:31 (voice 1:29, then a silent follow card).
+Status: **posted on YouTube by Saawan on 26 Dec 2026** (https://www.youtube.com/shorts/c_s1vryDWNo). Other platforms not posted yet as far as known. Length: about 1:31 (voice 1:29, then a silent follow card).
 
 Closing question (same on every platform): **If that happened to you, could you walk back in?**
 
-## Needs Saawan
-
-- **Final yes on the video.** Not approved yet.
 
 ## Settled by Saawan
 
@@ -21,8 +18,8 @@ Closing question (same on every platform): **If that happened to you, could you 
 ## Files
 
 - Video: `accelerator-head-v5.mp4`
-- 9:16 cover: `accelerator-head-v5-cover-1080x1920.jpg`, headline "THE BEAM WAS STILL ON"
-- YouTube thumbnail: `accelerator-head-v5-youtube-1280x720.jpg`, same headline
+- 9:16 cover: `accelerator-head-v5-cover-new-title-1080x1920.jpg`, headline "HE PUT HIS HEAD IN A PARTICLE ACCELERATOR"
+- YouTube thumbnail: `accelerator-head-v5-youtube-new-title-1280x720.jpg`, same headline
 - Subtitles for YouTube: `accelerator-head-v5.srt`
 - Upload settings: not made for kids; turn on TikTok's "AI-generated content" label (synthetic voice).
 
