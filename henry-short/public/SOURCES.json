@@ -48,6 +48,18 @@
     "ship": true,
     "note": "Qwen3-TTS needs the reference transcript to clone the voice."
   },
+  "public/vo/voice/huhnestly-narrator-male.wav": {
+    "source": "Generated with Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign (Apache-2.0) in the cloud from a text description of a voice, seed 1 (voice 1, \"warm storyteller\", chosen by the owner 2026-12-25)",
+    "licence": "apache-2.0",
+    "ship": true,
+    "note": "Reference take, not itself published: later voice-overs clone this invented man's voice. It is no real person's voice (GUARDRAILS D3)."
+  },
+  "public/vo/voice/huhnestly-narrator-male.txt": {
+    "source": "The exact words spoken in huhnestly-narrator-male.wav",
+    "licence": "own-work",
+    "ship": true,
+    "note": "Qwen3-TTS needs the reference transcript to clone the voice."
+  },
   "public/fonts/*": {
     "source": "Copied unmodified from the Debian fonts-liberation (Liberation 2.1) and fonts-inter (Inter 4.0) packages, with each package's copyright file as LICENSE-*.txt beside them",
     "licence": "ofl-1.1",
@@ -653,5 +665,11 @@
     "licence": "public-domain",
     "ship": true,
     "note": "Solar storm + Vikings short: a modern flare stands in for the Sun (no film of 1859 exists); stated in SOURCES and captions."
+  },
+  "public/vo/accelerator-head.wav": {
+    "source": "Generated with Qwen/Qwen3-TTS-12Hz-1.7B-Base on CPU in the cloud, one line per take, cloning the synthetic reference take public/vo/voice/huhnestly-narrator-male.wav",
+    "licence": "apache-2.0",
+    "ship": true,
+    "note": "The narrator is a voice the model invented, not a real person's. Checked word by word with faster-whisper base.en on 2026-12-24."
   }
 }
