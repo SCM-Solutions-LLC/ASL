@@ -1313,7 +1313,7 @@ def shot_15b():
 
 
 def shot_15a():
-    """An official behind a high desk slams a paper down and points. Cut to the three friends in a row: shocked, they lean closer
+    """An official behind a high desk brings his fist down on a form and points. Cut to the three friends in a row: shocked, they lean closer
     together. Two locked set-ups, no whip pan, nobody steps."""
     office(key=0.7, fill=0.9, wall=(0.40, 0.44, 0.38), desk=False)  # a government office: the same room, a cold green-grey wall, no doctors' desk
     oak, paper = wood("highdesk", (0.20, 0.09, 0.04)), clay("paper", (0.82, 0.76, 0.62), 0.85, 0.2, prints=False)
@@ -1335,14 +1335,10 @@ def shot_15a():
         # the official: the paper up, slammed down at 0.9, then a hard point at them
         R = keys(t, (0.0, (-0.20, -0.30, 1.45)), (0.55, (-0.16, -0.34, 1.62)), (0.90, (-0.10, -0.44, 1.17)), (1.25, (-0.10, -0.44, 1.18)), (1.70, (-0.04, -0.72, 1.42)))
         play(off, t, PO, YO, 5.0, R=R, L=(0.22, -0.36, 1.17), lean=((0.5, (0.02, 0)), (0.9, (0.14, 0)), (1.7, (0.10, 0))),
-             palm={"R": ((0, 0, -1), (0, -1, 0.1), "point")} if t > 1.4 else None, down={"L": (0, 0, 1), "R": (0, 0, 1)},
+             palm={"R": ((0, 0, -1), (0, -1, 0.1), "point") if t > 1.4 else ((1, 0, 0), (0, -0.55, 0.85) if t < 0.55 else tuple(keys(t, (0.55, (0, -0.55, 0.85)), (0.9, (0, -1.0, -0.05)))), "fist")}, down={"L": (0, 0, 1), "R": (0, 0, 1)},
              head=((0, (0, -0.15, 0)), (0.9, (0, -0.30, 0)), (1.5, (0, 0.0, 0))), gaze=((0, (0, -0.4)), (1.4, (0, 0))),
              face=dict(frown=0.7, shout=((0.8, 0.0), (0.95, 0.8), (1.3, 0.3), (1.7, 0.8), (2.3, 0.6))))
-        hand = world_of(off, R)
-        if t < 0.92:
-            sheet.location, sheet.rotation_euler = V(tuple(hand + A([0, -0.04, -0.03]))), (0.9 * (1 - float(keys(t, (0.55, 0), (0.9, 1)))), 0, 0)
-        else:
-            sheet.location, sheet.rotation_euler = V((-0.10, 0.38, 1.145)), (0, 0, -0.1)
+        sheet.location, sheet.rotation_euler = V((-0.10, 0.38, 1.145)), (0, 0, -0.1)  # the refused form, under his fist
         # the friends: still, shocked, then they shuffle together
         u = float(keys(t, (3.0, 0), (3.8, 1)))
         turn3q = []  # heads turned three-quarters to the camera
@@ -1357,7 +1353,7 @@ def shot_15a():
                  lean=(0.02, side), head=(turn3q[k], 0.12, 0.04 * (k - 1)), gaze=(0.4 * math.copysign(1, turn3q[k]), 0.2),
                  face=dict(plead=((2.4, 0.5), (3.6, 0.8)), grief=0.25, awe=0.2))  # a small worried frown, brows up, mouth closed
         w = 1.0 if t >= W0 else 0.0  # a cut from the official to the friends
-        aim = A([0.0, 0.82, 1.52]) * (1 - w) + A([FC - 0.14, FY, 1.38]) * w
+        aim = A([-0.10, 0.62, 1.52]) * (1 - w) + A([FC - 0.14, FY, 1.38]) * w
         cam.location = V(tuple(P))
         cam.rotation_euler = (V(tuple(aim)) - cam.location).to_track_quat("-Z", "Y").to_euler()
         cam.data.lens = 32 - 11 * w
@@ -1468,6 +1464,7 @@ def shot_12():
     top = T + A([-0.02, 0, 0.71])  # where the tray goes down
     FOC = A([0.70, -0.16, 1.42])  # between the doctors' faces
     cam = camera((2.30, -0.62, 1.34), (0.95, -0.10, 1.06), 26, 1.6, tuple(FOC))  # low by the bed head, off to the side of his pillow: his head is out of frame, his hands on the blanket soft along the bottom
+    cam.data.clip_start = 0.2  # the wall behind the bed head starts 7 cm from the lens and blurred into two corners
     p0 = cam.location.copy()
 
     def frame(t):
