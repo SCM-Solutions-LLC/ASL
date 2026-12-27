@@ -303,9 +303,9 @@ def shot_01a():
     def frame(t):
         # Hook acting on the words: hands clasped at his chest, begging; one slow press forward on "begged" (1.90-2.45 s); turns to one doctor,
         # then the other; hands open, palms up, on "infect him" (3.56-4.34 s); clasped again. Mouth moving, a blink, brows shifting.
-        cl = lambda x: tuple(A([x * 0.024, -0.44, 1.05]) + x * HALF)  # noqa: E731  clasped in front of his chest, below the chin
+        cl = lambda x: tuple(A([x * 0.065, -0.44, 1.05]) + x * HALF)  # noqa: E731  clasped in front of his chest, below the chin
         op = lambda x: (x * 0.18, -0.47, 1.06)  # noqa: E731  opened out over the desk
-        pr = lambda x: tuple(A([x * 0.024, -0.53, 1.08]) + x * HALF)  # noqa: E731  the clasped hands pressed slowly forward to them on "begged"
+        pr = lambda x: tuple(A([x * 0.065, -0.53, 1.08]) + x * HALF)  # noqa: E731  the clasped hands pressed slowly forward to them on "begged"
         HALF = A([0, -0.0075, -0.0055])  # half a finger's width along the thumbs: the clasped fingers interlock
         hand = lambda x: ((0.0, cl(x)), (1.80, cl(x)), (2.45, pr(x)), (2.85, pr(x)), (3.30, cl(x)), (3.50, cl(x)), (4.10, pr(x)), (6.1, pr(x)))  # noqa: E731  on "infect him" pressed forward once more, then held
         opened = False  # hands stay clasped the whole shot: open palms read as deformed
@@ -318,7 +318,7 @@ def shot_01a():
                        say=say, shut=((1.20, 0.0), (1.28, 0.9), (1.38, 0.0), (5.05, 0.0), (5.13, 0.9), (5.23, 0.0))),
              poles={"L": (0.55, 0.15, -1), "R": (-0.55, 0.15, -1)},  # elbows down: the sleeves meet only at the clasped hands
              palm={"L": ((0.1, -0.55, 1), (0.25, -1, 0.25)), "R": ((-0.1, -0.55, 1), (-0.25, -1, 0.25))} if opened else  # palms up to the doctors
-                  {"L": ((-1, 0, 0), (0, -0.75, 1), "clasp"), "R": ((1, 0, 0), (0, -0.75, 1), "clasp")})  # clasped: the fingers of each hand folded between the other's
+                  {"L": ((-1, 0, 0), (-0.5, -0.75, 1), "clasp"), "R": ((1, 0, 0), (0.5, -0.75, 1), "clasp")})  # pressed together, each wrist out to its own side: the sleeves never meet
         seated(a, t, pa, 0.18, 2.0, head=(0.10, -0.10, 0), face=dict(frown=0.3, focus=0.3))
         seated(b, t, pb, -0.18, 3.0, head=(-0.10, -0.10, 0), face=dict(frown=0.2, focus=0.3))
     return frame  # camera locked: he carries the movement
