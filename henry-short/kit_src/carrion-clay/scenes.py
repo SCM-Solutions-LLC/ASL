@@ -1593,7 +1593,7 @@ def cover(wide=False):
     if args.out.endswith(".png"):
         S.render.image_settings.file_format = "PNG"
     H, Y = A([0.56, 0.88, 0]), 0.0
-    lamproom(stool=(0.56, 0.98), lampat=(0.90, 0.55), book=False, lampw=18)
+    lamproom(stool=(0.56, 0.98), lampat=(0.80, 0.42), book=False, lampw=18)
     him, f1, tool = carrion(), friend(1), lancet()
     shirt = clay("shirt", SHIRT, 0.8, 0.1)
     W, dW = A([0.30, 0.46, 0.90]), unit_(A([1.0, 0.25, -0.12]))  # the lancet's tip, a hand's width short of his inner forearm
