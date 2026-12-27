@@ -1323,7 +1323,7 @@ def shot_15b():
             ph = 1.3 * k
             yaw = toward((x, y), PO)
             up = float(keys(t, (0.1 + 0.12 * k, 0.0), (0.6 + 0.12 * k, 1.0)))  # each raises the paper once, then holds it up
-            R = tuple(A([-0.20, -0.20, 1.05]) * (1 - up) + A([-0.36, -0.14, 1.42 + 0.10 * (k > 2)]) * up) if k < 3 else IDLE["R"]  # a fist beside the shoulder, clear of the face
+            R = tuple(A([-0.20, -0.20, 1.05]) * (1 - up) + A([-0.36 + 0.06 * (k == 2), -0.14, 1.42 + 0.22 * (k == 2)]) * up) if k < 3 else IDLE["R"]  # a fist beside the shoulder, clear of the face
             no = 0.0
             if k in (0, 2, 4):  # three of them shake their heads once: left, right, centre
                 t0 = 1.0 + 0.35 * (k // 2)
@@ -1509,11 +1509,10 @@ def shot_12():
 
     def frame(t):
         in_bed(him, t, W, Y, 1.0, head=(0.15, 0.10, 0.06), face=dict(spent=0.9, shut=0.85), L=(0.13, -0.42, 0.90), R=(-0.13, -0.40, 0.90))  # hands down on the blanket, in the foreground
-        down = float(keys(t, (3.55, 0), (4.45, 1)))  # after his nod he lowers the tray a little
-        mid = A([0.0, -0.40, 0.90 - 0.05 * down])
+        mid = A([0.0, -0.40, 0.90])  # held still: lowering it pushed his fingertips up through the tray
         ends = {"L": ((0, 0, 1), (-1, -0.15, 0), "hold"), "R": ((0, 0, 1), (1, -0.15, 0), "hold")}  # a hand under each short end, thumbs over the rim
         play(a, t, PA, YA, 2.0, L=tuple(mid + A([0.258, 0.02, -0.054])), R=tuple(mid + A([-0.258, 0.02, -0.054])), palm=ends,
-                 lean=((0, (0.08, 0)), (2.0, (0.05, 0)), (3.55, (0.05, 0)), (4.45, (0.10, 0))),
+                 lean=((0, (0.08, 0)), (2.0, (0.05, 0)), (3.55, (0.05, 0))),
                  head=((0, (0.0, -0.05, 0)), (2.1, (0.0, -0.10, 0)), (2.5, (0.45, 0.0, 0)), (3.0, (0.40, -0.25, 0)), (3.2, (0.40, 0.02, 0)), (3.4, (0.40, -0.22, 0)), (3.7, (0.0, -0.30, 0))),
                  gaze=((0, (0, 0)), (2.5, (0.5, 0)), (3.6, (0, -0.6))), face=dict(focus=0.7, frown=0.2, dread=((2.4, 0.0), (3.0, 0.2))))
         kit.location, kit.rotation_euler = V(tuple(world_of(a, mid))), (0, 0, YA)
