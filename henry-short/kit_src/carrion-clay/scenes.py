@@ -352,10 +352,9 @@ def shot_01b():
 
 def shot_01c():
     """Close on Carrion, waist up: his face falls, he looks down, then up with a set, determined face, one small firm nod, and holds.
-    No exit; the doctors soft at the edges. Camera locked."""
+    No exit; alone in the frame (a doctor's blurred head at the edge read as a lump over his arm). Camera locked."""
     office(chairs=False, key=0.50, fill=0.4)
-    him, a, b = carrion(), doc_a(), doc_b()
-    pa, pb, H = A([0.30, 1.62, 0]), A([-0.30, 1.62, 0]), A([0.0, 0.52, 0])
+    him, H = carrion(), A([0.0, 0.52, 0])
     camera((0.08, 2.30, 1.40), (0.0, 0.52, 1.50), 52, 2.0, (0.0, 0.52, 1.52))
     feet0 = stance(H, math.pi, him.size)
 
@@ -366,8 +365,6 @@ def shot_01c():
              gaze=((0, (0, 0)), (0.3, (0, -0.7)), (0.9, (0, -0.7)), (1.2, (0, 0))),
              face=dict(plead=((0, 0.8), (0.5, 0.2)), grief=((0.1, 0.0), (0.5, 0.5), (1.0, 0.1)), focus=((0.9, 0.0), (1.3, 0.8)), frown=((1.0, 0.0), (1.3, 0.35)),
                        shut=((2.30, 0.0), (2.37, 0.9), (2.46, 0.0))))
-        seated(a, t, pa, 0.18, 2.0, head=(0.10, -0.10, 0), face=dict(frown=0.6))
-        seated(b, t, pb, -0.18, 3.0, head=(-0.10, -0.10, 0), face=dict(frown=0.4))
     return frame
 
 
