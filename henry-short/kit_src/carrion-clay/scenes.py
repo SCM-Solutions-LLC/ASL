@@ -976,6 +976,7 @@ def shot_08():
         half = 0.0012 if on else 0.0  # no ink in a word gap
         VV += [(q, wig - half, 0.0), (q, wig + half, 0.0)]
     ink = mesh("wetink", VV, [(2 * k, 2 * k + 2, 2 * k + 3, 2 * k + 1) for k in range(n - 1)], clay("ink", (0.18, 0.08, 0.04), 0.7, 0.1))
+    INK = np.array(VV, dtype=float)
     ink.location, ink.rotation_euler = V(tuple(line(0.0) + A([0, 0, 0.0005]))), (0, 0, yb)
     cam = camera((0.438, 0.129, 1.24), (0.438, 0.129, 0.0), 50, 16.0, tuple(line(0.5)))  # f/16: the whole hand in focus
     cam.rotation_euler = (0.0, 0.0, -math.pi / 2)  # straight down, +x (the page top) up on screen
@@ -997,7 +998,10 @@ def shot_08():
         for o in (hand, cuff, sleeve):
             o.location, o.rotation_euler, o.scale = V(tuple(tip)), (0, 0, yb), (0.85, 0.85, 0.85)  # scaled about the nib: the pinch stays on the pen
         hold_all(nib, tip + w * 0.145, -w)
-        ink.scale = (max(u * (x1 - x0), 1e-4), 1.0, 1.0)  # grows behind the nib
+        wet = INK.copy()  # the ink stays where it was written: only the part the nib has not reached yet is folded away under it
+        wet[INK[:, 0] > u] = (u, hand_at(u)[0], 0.0)
+        ink.data.vertices.foreach_set("co", (wet * (x1 - x0, 1.0, 1.0)).astype(np.float32).ravel())
+        ink.data.update()
     return frame
 
 
@@ -1344,7 +1348,7 @@ def shot_15b():
              head=((0, (0.30, 0.02, 0)), (1.2, (0.30, 0.02, 0)), (2.0, (0.10, -0.32, 0))), gaze=((0, (0.3, 0)), (1.3, (0.3, 0)), (1.9, (0, -0.6))),
              face=dict(dread=((0.3, 0.2), (1.2, 0.5)), plead=((1.2, 0.0), (2.0, 0.5))))  # lowers the paper and looks down
         hand = world_of(off, R)
-        tilt = math.radians(100 + 65 * lower)  # held up facing them, then tipped down in front of him
+        tilt = math.radians(100 + 145 * lower)  # held up facing them, then it hangs from his fist, its face to us (edge-on it read as a white blade)
         sheet.location = V(tuple(hand + rz(off.yaw) @ A([0, math.cos(tilt), math.sin(tilt)]) * 0.20))
         sheet.rotation_euler = (tilt, 0, off.yaw)
     return frame  # camera locked
