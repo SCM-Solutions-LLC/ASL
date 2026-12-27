@@ -16,8 +16,14 @@ import { cellCountLong } from "./cell-count-long";
 import { altarStone } from "./altar-stone";
 import { greatRedSpot } from "./great-red-spot";
 import { cleopatraPyramid } from "./cleopatra-pyramid";
+import { betelgeuse } from "./betelgeuse";
+import { voyagerLightDay } from "./voyager-light-day";
+import { tunguska } from "./tunguska";
+import { geminids } from "./geminids";
+import { carrionSelfExperiment } from "./carrion-self-experiment";
+import { solarStormVikings } from "./solar-storm-vikings";
 import type { Short } from "./types";
 
 // Every short in the channel. Listing one here registers its compositions — one per look, per
 // format. `npm run new-short <slug>` scaffolds the files.
-export const SHORTS: Short[] = [anneOfCleves, catherineOfAragon, scaleOfTheSun, ageOfSunlight, deepestHole, cellCount, cleopatraTimeline, cleopatraCutout, ageOfSunlightCutout, deepestHoleCutout, deepestHoleCalm, deepestHoleLong, ageOfSunlightLong, cellCountCutout, cellCountLong, altarStone, greatRedSpot, cleopatraPyramid];
+export const SHORTS: Short[] = [anneOfCleves, catherineOfAragon, scaleOfTheSun, ageOfSunlight, deepestHole, cellCount, cleopatraTimeline, cleopatraCutout, ageOfSunlightCutout, deepestHoleCutout, deepestHoleCalm, deepestHoleLong, ageOfSunlightLong, cellCountCutout, cellCountLong, altarStone, greatRedSpot, cleopatraPyramid, betelgeuse, voyagerLightDay, tunguska, geminids, solarStormVikings, carrionSelfExperiment];

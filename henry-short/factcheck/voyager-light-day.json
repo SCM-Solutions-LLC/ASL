@@ -1,0 +1,384 @@
+{
+  "script": "script/voyager-light-day.txt",
+  "sha256": "d44c50fb609b6093f9ad3ce7f2389036f91fe1da74d88935cfef06092e1ae2bf",
+  "checked": "2026-12-03",
+  "note": "Pass 10. Run as the independent A7 pass in a sub-agent with no Agent tool, so the check was done directly rather than by a further spawned checker. All sources re-fetched by curl (science.nasa.gov: WHERE, LD, FAQ, FAST, PBD; images-api.nasa.gov: PIA23645, PIA00452, PIA21747, PIA21839, NHQ201709050011). Author's SOURCES notes treated as claims, not evidence. On-screen strings read from src/shorts/voyager-light-day/index.tsx. Side notes for the author (not claim verdicts): SOURCES item 1 says the answer comes 'about 15 s in'; the current alignment puts 'tomorrow' at 21.5 s. The script file changed once during this pass (18:44:07 UTC, SOURCES text only); this report is stamped with the hash of the file as re-read after that change.",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "If you sent Voyager 1 a message right now, how long would it take to get there? Minutes? Hours?",
+      "where": "spoken (hook, A4)",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026)",
+      "note": "A question; asserts nothing a viewer who swipes at second two could carry away as false. 'Minutes? Hours?' are offered guesses, not claims; the true one-way time (24 h and a couple of minutes, see claim 6) is not contradicted by either guess being posed. Answer held back to line 5 (alignment: 'tomorrow' at 21.5 s)."
+    },
+    {
+      "n": 2,
+      "claim": "A signal reaches the Moon in just over a second.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026)",
+      "note": "LD: Moon 384,400 km on average, 'light can traverse that distance in 1.3 seconds'; 'true for any type of electromagnetic radiation, including ... radio waves'. 1.3 s = just over a second."
+    },
+    {
+      "n": 3,
+      "claim": "The Sun, in about eight minutes.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026)",
+      "note": "LD: 'Sunlight takes about eight minutes and 20 seconds' to travel Sun to Earth. 'About eight minutes' is acceptable rounding."
+    },
+    {
+      "n": 4,
+      "claim": "Neptune, the farthest planet, in about four hours.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026); https://science.nasa.gov/mission/voyager/frequently-asked-questions/ (curl 2026-12-03)",
+      "note": "LD: 'Neptune, the most distant planet in our solar system ... is four light-hours and 10 light-minutes away' (average distance 4.5 billion km). FAQ still says 'Pluto (and sometimes Neptune) is the most distant planet' (pre-2006 wording); disagreement recorded in SOURCES item 6 and the script follows the newer LD page and the IAU definition (A3)."
+    },
+    {
+      "n": 5,
+      "claim": "But Voyager 1 is almost six times farther away than Neptune.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026); https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/ (curl 2026-12-03; Last Updated Nov 24, 2026; instrument table 'Updated April 17, 2026')",
+      "note": "25.902 billion km / 4.5 billion km = 5.76; 24 h / 4 h 10 min = 5.76. 'Almost six' is correct and narrower than 'six'."
+    },
+    {
+      "n": 6,
+      "claim": "Your message wouldn't arrive until this time tomorrow.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026); https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/ (curl 2026-12-03; Last Updated Nov 24, 2026; instrument table 'Updated April 17, 2026'); https://science.nasa.gov/mission/voyager/fast-facts/ (curl 2026-12-03)",
+      "note": "WHERE/LD: one light-day reached 18 Nov 2026 10:16:07 UTC; LD: 'a radio signal takes an entire day to reach the spacecraft now'. Distance keeps growing (FAST 3.6 AU/yr). My own check of the annual parallax term (Voyager ~35 deg N of ecliptic, FAQ; Earth's projected swing ~0.82 AU): the Earth-Voyager distance rises to a maximum around Feb 2027, then dips to a minimum around Jun 2027 that is still ~0.3 AU above the 18 Nov distance (the author estimates ~0.15 AU, Jan-May; both agree it never drops back below one light-day). On 3 Dec 2026 the one-way time is ~24 h + ~2 min, so 'wouldn't arrive until this time tomorrow' (not before) is true. Author's/checker's arithmetic, not a NASA figure."
+    },
+    {
+      "n": 7,
+      "claim": "As of December 2026, it's more than one light-day away.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/ (curl 2026-12-03; Last Updated Nov 24, 2026; instrument table 'Updated April 17, 2026'); https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026)",
+      "note": "Crossed one light-day on 18 Nov 2026 (both pages, updated 24 Nov 2026); LD: signal 'takes an entire day ... now'. Dated correctly; still true through December and beyond (claim 6)."
+    },
+    {
+      "n": 8,
+      "claim": "On November eighteenth, it became the first thing humans have ever built to get that far.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/ (curl 2026-12-03; Last Updated Nov 24, 2026; instrument table 'Updated April 17, 2026'); https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026); https://science.nasa.gov/mission/voyager/fast-facts/ (curl 2026-12-03)",
+      "note": "WHERE: 'On Wednesday, Nov. 18, 2026, at 2:16:07 a.m. PST ... Voyager 1 will be the first human-made object to reach this distance from Earth'. LD: reached 'Nov. 18, 2026, at 5:16:07 a.m. EST'; 'a mile marker reached by no other human-made object'. 10:16 UTC: 18 Nov in every inhabited time zone up to UTC+13."
+    },
+    {
+      "n": 9,
+      "claim": "That is the distance light travels in twenty-four hours: nearly twenty-six billion kilometres.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026)",
+      "note": "LD: light-day = 'the distance that light will travel in 24 hours, or ... (25,902,068,356 kilometers)'; SI: 299,792.458 km/s x 86,400 s = 25,902,068,371 km. 'Nearly twenty-six billion' for 25.9 billion is fine."
+    },
+    {
+      "n": 10,
+      "claim": "It launched in 1977.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026); https://science.nasa.gov/mission/voyager/fast-facts/ (curl 2026-12-03)",
+      "note": "LD: 'its launch on Sept. 5, 1977'; FAST: 'Voyager 1 launched on Sept. 5 from Cape Canaveral'."
+    },
+    {
+      "n": 11,
+      "claim": "Even at about sixty-one thousand kilometres an hour",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026); https://science.nasa.gov/mission/voyager/fast-facts/ (curl 2026-12-03); https://science.nasa.gov/mission/voyager/frequently-asked-questions/ (curl 2026-12-03)",
+      "note": "LD: 'cruising at nearly 38,000 mph (61,000 kph)'. FAST 3.6 AU/yr = ~61,500 km/h; FAQ 3.5 AU/yr = ~59,800 km/h. 'About 61,000' within NASA's spread; 'even at' presents it as current speed, not an average."
+    },
+    {
+      "n": 12,
+      "claim": "it took forty-nine years to get here.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026)",
+      "note": "LD: 'had taken 49 years, two months, and 11 days to travel one light-day beyond Earth'."
+    },
+    {
+      "n": 13,
+      "claim": "So talking to it is slow. As Voyager's project manager, Suzanne Dodd, puts it:",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/ (curl 2026-12-03; Last Updated Nov 24, 2026; instrument table 'Updated April 17, 2026'); https://images-api.nasa.gov/search?nasa_id=NHQ201709050011 (curl 2026-12-03)",
+      "note": "WHERE attributes the quote to 'Suzanne Dodd, Voyager project manager at JPL'. NASA image caption (2017): 'Suzy Dodd, Voyager project manager, NASA's Jet Propulsion Laboratory'."
+    },
+    {
+      "n": 14,
+      "claim": "\"If you want to say hello to Voyager, you send your message and then you go home and you wait two days before you finally get a response.\"",
+      "where": "spoken (quote, A5)",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/ (curl 2026-12-03; Last Updated Nov 24, 2026; instrument table 'Updated April 17, 2026')",
+      "note": "WHERE prints: 'If you want to say ‘hello’ to Voyager, you send your message and then you go home and you wait two days before you finally get a response.' Every word matches in order; only the inaudible inner quote marks around 'hello' are dropped. Two days = 2 x one light-day, consistent with claims 6-8."
+    },
+    {
+      "n": 15,
+      "claim": "In 1990, it turned around and took this photo of Earth",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/ (curl 2026-12-03); https://images-api.nasa.gov/search?nasa_id=PIA23645 (curl 2026-12-03)",
+      "note": "PBD: 'a photograph of Earth taken on Feb. 14, 1990, by NASA's Voyager 1'; 'mission managers commanded it to look back toward home for a final time'. Image shown is PIA23645, NASA's 2020 reprocessing of that 1990 frame, credited as such on screen."
+    },
+    {
+      "n": 16,
+      "claim": "from less than a quarter as far away as it is now.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/ (curl 2026-12-03); https://images-api.nasa.gov/search?nasa_id=PIA23645 (curl 2026-12-03); https://images-api.nasa.gov/search?nasa_id=PIA00452 (curl 2026-12-03); https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/ (curl 2026-12-03; Last Updated Nov 24, 2026; instrument table 'Updated April 17, 2026')",
+      "note": "PBD: '3.7 billion miles (6 billion kilometers) from the Sun'; PIA23645: 'approximately 3.8 billion miles (6 billion kilometers)'. Now 25.9 billion km from Earth (WHERE). 6.15/25.75 = 0.239 at the worst combination of Earth-Sun offsets. Note: the older NASA caption PIA00452 (1996) says 'more than 4 billion miles from Earth' (~6.44 billion km); even that gives 6.44/25.9 = 0.249, still under a quarter, and it is not the script's cited source. Holds on every NASA figure."
+    },
+    {
+      "n": 17,
+      "claim": "It was Carl Sagan's idea",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/ (curl 2026-12-03); https://images-api.nasa.gov/search?nasa_id=PIA23645 (curl 2026-12-03)",
+      "note": "PBD ('Sagan's Dream Shot'): Sagan, a member of the Voyager Imaging Team, 'had the original idea in 1981 to use the cameras on one of the two Voyager spacecraft to image Earth.' PIA23645: Sagan 'originated the idea of using Voyager's cameras to image the distant Earth and played a critical role in enabling the family portrait images to be taken.' Two NASA sources agree."
+    },
+    {
+      "n": 18,
+      "claim": "and it inspired his famous words",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/ (curl 2026-12-03); https://images-api.nasa.gov/search?nasa_id=PIA23645 (curl 2026-12-03)",
+      "note": "PBD: 'The image inspired the title of scientist Carl Sagan's book, \"Pale Blue Dot: A Vision of the Human Future in Space,\" in which he wrote: ...' and 'Sagan wrote of the image: ...'. The words were written by Sagan about this image; 'inspired his famous words' is a fair reading."
+    },
+    {
+      "n": 19,
+      "claim": "\"Look again at that dot. That's here. That's home. That's us.\"",
+      "where": "spoken (quote, A5)",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/ (curl 2026-12-03); https://images-api.nasa.gov/search?nasa_id=PIA23645 (curl 2026-12-03)",
+      "note": "PBD quotes the book verbatim: 'Look again at that dot. That's here. That's home. That's us.' — identical to the script, 12 words, attributed to Sagan in his book. A second excerpt on the same page ('That's here. That's home. That's us. On it everyone you love...') is consistent. Caveat for the owner: the book itself could not be opened from this sandbox (archive.org, Google Books, Open Library, LOC blocked by the proxy); the wording is verified against NASA's quotation of it, which A2 accepts as an agency source."
+    },
+    {
+      "n": 20,
+      "claim": "Its power drops by about four watts every year",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/ (curl 2026-12-03)",
+      "note": "FAQ: 'The radioisotope thermoelectric generator (RTG) on each spacecraft puts out 4 watts less each year.'"
+    },
+    {
+      "n": 21,
+      "claim": "so most of its instruments have been switched off.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/ (curl 2026-12-03); https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/ (curl 2026-12-03; Last Updated Nov 24, 2026; instrument table 'Updated April 17, 2026')",
+      "note": "FAQ: 'Because of this diminishing electrical power, the Voyager team has had to prioritize which instruments to keep on and which to turn off.' WHERE table, Voyager 1: 8 of 10 off — 6 'Off to save power' (CRS, LECP, ISS, IRIS, PRA, UVS), 2 'Off because of degraded performance' (PLS, PPS). Power is the cause for most (6 of 10), so 'so most ... switched off' holds."
+    },
+    {
+      "n": 22,
+      "claim": "Only two are still on.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/ (curl 2026-12-03; Last Updated Nov 24, 2026; instrument table 'Updated April 17, 2026')",
+      "note": "WHERE table (Updated April 17, 2026; page updated Nov 24, 2026), Voyager 1: MAG 'On', PWS 'On', all others off. Re-check at upload."
+    },
+    {
+      "n": 23,
+      "claim": "One light-day took forty-nine years.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026)",
+      "note": "Claim 12."
+    },
+    {
+      "n": 24,
+      "claim": "The nearest star beyond the Sun is more than four light-years away.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026)",
+      "note": "LD: Proxima Centauri 'is about 4.24 light-years away'. LD calls the Sun 'our nearest star'; 'beyond the Sun' handles it."
+    },
+    {
+      "n": 25,
+      "claim": "In about forty thousand years",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026); https://science.nasa.gov/mission/voyager/frequently-asked-questions/ (curl 2026-12-03)",
+      "note": "LD: 'in 40,000 years'; FAQ: '40,272 AD (more than 38,200 years from now)'. 'About forty thousand' covers both."
+    },
+    {
+      "n": 26,
+      "claim": "Voyager 1 will drift within about one point seven light-years of a star called Gliese 445.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026); https://science.nasa.gov/mission/voyager/frequently-asked-questions/ (curl 2026-12-03)",
+      "note": "LD: 'AC +79 3888, also known as Gliese 445 ... expected to pass within about 1.7 light-years of it'. FAQ: 'within 1.7 light years' of AC+79 3888."
+    },
+    {
+      "n": 27,
+      "claim": "Long after it goes quiet, it will still be on its way.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/frequently-asked-questions/ (curl 2026-12-03)",
+      "note": "FAQ: within DSN range 'through about 2036, depending on how much power'; the 40,000-year trajectory (claim 25) is far beyond that. No date stated for going quiet."
+    },
+    {
+      "n": 28,
+      "claim": "If you could send Voyager 1 one last message, what would you say?",
+      "where": "spoken (ending question; E2)",
+      "verdict": "confirmed",
+      "source_checked": "GUARDRAILS.md E2; src/shorts/voyager-light-day/index.tsx",
+      "note": "No factual claim. E2 forbids bait the short does not pay off and 'comment X' engagement bait: this is an open question that follows from the short's own premise (sending Voyager a message), asks for no keyword, and promises nothing. Judged compatible with E2; on-screen companions 'Your last message to Voyager 1?' and 'Your turn: / what would you say?' likewise carry no claim."
+    },
+    {
+      "n": 29,
+      "claim": "Opener: bubble 'Hello, Voyager 1', 'Sent: today 9:00 AM', running clock, 'Sending…'/'In transit…', 'Illustration, not to scale'; headline 'Message sent. / Arrives when?'",
+      "where": "on-screen: hook",
+      "verdict": "confirmed",
+      "source_checked": "src/shorts/voyager-light-day/index.tsx",
+      "note": "Illustration labelled so; 9:00 AM is an example time. The Hook shot ends at 'signal' (line 2), before 'tomorrow', so the card's 'Arrives: tomorrow 9:00 AM' branch and its '24 HOURS' tag never render; the answer is held back as SOURCES says. Even if shown, 24 h + ~2 min makes it right to the minute-rounding of an example."
+    },
+    {
+      "n": 30,
+      "claim": "Headline 'Message sent. / Arrives tomorrow.'; ladder top '24 h'",
+      "where": "on-screen: ladder",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026); https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/ (curl 2026-12-03; Last Updated Nov 24, 2026; instrument table 'Updated April 17, 2026')",
+      "note": "Claims 6-7."
+    },
+    {
+      "n": 31,
+      "claim": "Ladder: Moon 1.3 s, Sun 8 min 20 s, Neptune 4 h 10 min, Voyager 1 24 h; 'to scale in light-travel time'; clock 0 to 24:00:00",
+      "where": "on-screen: ladder",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026)",
+      "note": "All four figures as LD prints them; linear axis in light-time (t values 1.3/60, 8.33, 250, 1440 min in the code) so the to-scale label is true."
+    },
+    {
+      "n": 32,
+      "claim": "'ALMOST 6×' with 2×-5× marks at multiples of Neptune's 250 min",
+      "where": "on-screen: ladder",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026)",
+      "note": "1440/250 = 5.76 (claim 5)."
+    },
+    {
+      "n": 33,
+      "claim": "Headline 'One light-day+ / as of Dec 2026'",
+      "where": "on-screen: light-day shot",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/ (curl 2026-12-03; Last Updated Nov 24, 2026; instrument table 'Updated April 17, 2026'); https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026)",
+      "note": "Claim 7."
+    },
+    {
+      "n": 34,
+      "claim": "Tag '18 NOV 2026'",
+      "where": "on-screen: light-day shot",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/ (curl 2026-12-03; Last Updated Nov 24, 2026; instrument table 'Updated April 17, 2026'); https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026)",
+      "note": "Claim 8."
+    },
+    {
+      "n": 35,
+      "claim": "Counter '25,902,068,371 km', tag '25.9 BILLION KM', 'not to scale'",
+      "where": "on-screen: light-day shot",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026)",
+      "note": "299,792.458 km/s x 86,400 s = 25,902,068,371.2 km (exact SI). LD's 25,902,068,356 km is 15 km lower (converted from its miles figure); the exact value is correct. 25.9 billion matches both."
+    },
+    {
+      "n": 36,
+      "claim": "Launch photo labels 'Voyager 1 launch' / 'Cape Canaveral, 5 Sep 1977'; credit 'Photo: NASA/JPL-Caltech/KSC (PIA21747)'; tag 'LAUNCHED 1977'",
+      "where": "on-screen: launch",
+      "verdict": "confirmed",
+      "source_checked": "https://images-api.nasa.gov/search?nasa_id=PIA21747 (curl 2026-12-03); https://science.nasa.gov/mission/voyager/fast-facts/ (curl 2026-12-03)",
+      "note": "PIA21747: 'Voyager 1 Launch', 'NASA's Voyager 1 spacecraft launched atop its Titan/Centaur-6 ... from the Kennedy Space Center Launch Complex in Florida on September 5, 1977', credit NASA/JPL-Caltech/KSC. FAST: 'launched on Sept. 5 from Cape Canaveral'. Label follows NASA's FAST wording."
+    },
+    {
+      "n": 37,
+      "claim": "Headline '49 years / to get here'; timeline 1977-2026; tags '61,000 KM/H', '49 YEARS'",
+      "where": "on-screen: years",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026)",
+      "note": "Claims 10-12; LD says 'nearly' 61,000 kph, the tag gives the NASA figure."
+    },
+    {
+      "n": 38,
+      "claim": "Dodd photo labelled 'Suzanne Dodd' / 'Voyager project manager, NASA JPL (2017)'; credit 'Photo: NASA/Aubrey Gemignani'",
+      "where": "on-screen: quote",
+      "verdict": "confirmed",
+      "source_checked": "https://images-api.nasa.gov/search?nasa_id=NHQ201709050011 (curl 2026-12-03); https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/ (curl 2026-12-03; Last Updated Nov 24, 2026; instrument table 'Updated April 17, 2026')",
+      "note": "NHQ201709050011 (2017-09-05): 'Suzy Dodd, Voyager project manager, NASA's Jet Propulsion Laboratory, speaks at an event to celebrate the 40th Anniversary'; credit NASA/Aubrey Gemignani."
+    },
+    {
+      "n": 39,
+      "claim": "Quote text lit word by word (spoken words); headline 'Hello? / Wait 2 days.'; tag '2 DAYS'",
+      "where": "on-screen: quote",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/ (curl 2026-12-03; Last Updated Nov 24, 2026; instrument table 'Updated April 17, 2026')",
+      "note": "Same words as WHERE (claim 14), inner quote marks around hello dropped. 2 days = round trip."
+    },
+    {
+      "n": 40,
+      "claim": "'Earth' / 'from Voyager 1, 14 Feb 1990'; headline 'Earth, / from Voyager 1'; credit 'Pale Blue Dot Revisited (2020). NASA/JPL-Caltech'",
+      "where": "on-screen: Pale Blue Dot",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/ (curl 2026-12-03); https://images-api.nasa.gov/search?nasa_id=PIA23645 (curl 2026-12-03)",
+      "note": "PIA23645 'Pale Blue Dot Revisited', dated 2020-02-12, credit NASA/JPL-Caltech; images taken 'at 4:48 GMT on Feb. 14, 1990'."
+    },
+    {
+      "n": 41,
+      "claim": "Tag '6 BILLION KM FROM THE SUN'",
+      "where": "on-screen: Pale Blue Dot",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/ (curl 2026-12-03); https://images-api.nasa.gov/search?nasa_id=PIA23645 (curl 2026-12-03)",
+      "note": "PBD: '3.7 billion miles (6 billion kilometers) from the Sun'."
+    },
+    {
+      "n": 42,
+      "claim": "Sagan card: \"Look again at that dot. That's here. That's home. That's us.\" credited 'Carl Sagan, Pale Blue Dot (1994)'",
+      "where": "on-screen: Pale Blue Dot",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/ (curl 2026-12-03); https://images-api.nasa.gov/search?nasa_id=PIA23645 (curl 2026-12-03)",
+      "note": "Wording as PBD quotes it (claim 19). Year: PIA23645 'traced to the title of the 1994 book by Voyager imaging scientist Carl Sagan'. Book title per PBD: 'Pale Blue Dot: A Vision of the Human Future in Space'; the short form on screen is fine. (Publisher 'Random House' in SOURCES 12a is not on screen and was not verified.)"
+    },
+    {
+      "n": 43,
+      "claim": "Instrument panel (Magnetometer, Plasma wave on; Cosmic ray, Low-energy particles, Plasma science, Cameras, Infrared, Photopolarimeter, Radio astronomy, Ultraviolet off); headline '2 of 10 / still on'; tag '−4 W A YEAR'",
+      "where": "on-screen: instruments",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/ (curl 2026-12-03; Last Updated Nov 24, 2026; instrument table 'Updated April 17, 2026'); https://science.nasa.gov/mission/voyager/frequently-asked-questions/ (curl 2026-12-03)",
+      "note": "Matches the WHERE Voyager 1 column for all ten instruments; FAQ 4 W/yr."
+    },
+    {
+      "n": 44,
+      "claim": "Nearest-star bar: '1 light-day', 'Voyager 1, 49 years', 'Proxima Centauri', '4.24 light-years', ticks 10/100 light-days and 1-4 light-years, '≈ 1,550 LIGHT-DAYS', 'to scale'; headline 'Nearest other star: / 4.24 light-years'",
+      "where": "on-screen: nearest star",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026)",
+      "note": "LD: Proxima 'about 4.24 light-years' (40.15 trillion km). 4.24 x 365.25 = 1,548.7; 40.15e12/25.902e9 = 1,550. '≈ 1,550' fine; 'to scale' shown only fully zoomed out."
+    },
+    {
+      "n": 45,
+      "claim": "Gliese shot: 'Gliese 445', '~1.7 LIGHT-YEARS AT CLOSEST', 'IN ~40,000 YEARS', 'Diagram, not to scale'; headline 'Still / going.'",
+      "where": "on-screen: Gliese",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026); https://science.nasa.gov/mission/voyager/frequently-asked-questions/ (curl 2026-12-03)",
+      "note": "Claims 25-26."
+    },
+    {
+      "n": 46,
+      "claim": "Closing image credited 'Artist's concept. NASA/JPL-Caltech (PIA21839)'; card 'Your last message to Voyager 1?'; headline 'Your turn: / what would you say?'",
+      "where": "on-screen: closing",
+      "verdict": "confirmed",
+      "source_checked": "https://images-api.nasa.gov/search?nasa_id=PIA21839 (curl 2026-12-03); GUARDRAILS.md E2",
+      "note": "PIA21839 'Voyager in Deep Space (Artist Concept)', 2017, credit NASA/JPL-Caltech. Question cards: no claim, E2-compatible (claim 28)."
+    },
+    {
+      "n": 47,
+      "claim": "Title: 'Voyager 1 is now one light-day from Earth'",
+      "where": "metadata: Short title in index.tsx (E2)",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/mission/voyager/where-are-voyager-1-and-voyager-2-now/ (curl 2026-12-03; Last Updated Nov 24, 2026; instrument table 'Updated April 17, 2026'); https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/ (curl 2026-12-03; Last Updated Nov 24, 2026)",
+      "note": "True since 18 Nov 2026 (it is one light-day plus a few light-minutes, and stays above one light-day; claim 6). Describes what the short shows."
+    }
+  ]
+}

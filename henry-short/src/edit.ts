@@ -41,6 +41,8 @@ export type EditSpec = {
   keyPhrases?: string[][];
   /** Caption pages break after these words, in addition to sentence ends. */
   breakAfter?: string[];
+  /** Also break a page once it holds this many words (short, punchy pages). Off by default. */
+  maxWords?: number;
 };
 
 // Key words and caption pages, shared by a cut of a real VO and a draft with no audio yet.
@@ -48,6 +50,7 @@ const paginate = (
   kept: { text: string; start: number; end: number }[],
   keyPhrases: string[][],
   breakAfter: string[],
+  maxWords = Infinity,
 ): CutWord[] => {
   const breaks = new Set(breakAfter.map(clean));
   const keys = new Set<number>();
@@ -56,9 +59,13 @@ const paginate = (
       if (phrase.every((p, j) => clean(kept[i + j].text) === clean(p))) phrase.forEach((_, j) => keys.add(i + j));
 
   let page = 0;
+  let n = 0;
   return kept.map((w, i) => {
     const out = { ...w, key: keys.has(i), page };
-    if (/[.:]$/.test(w.text) || breaks.has(clean(w.text))) page++;
+    if (/[.:]$/.test(w.text) || breaks.has(clean(w.text)) || ++n >= maxWords) {
+      page++;
+      n = 0;
+    }
     return out;
   });
 };
@@ -78,6 +85,7 @@ export const makeEdit = ({
   outro = 24,
   keyPhrases = [],
   breakAfter = [],
+  maxWords,
 }: EditSpec): Edit => {
   const spoken = alignment.words.map((w) => clean(w.text));
 
@@ -111,7 +119,7 @@ export const makeEdit = ({
     return [{ text: w.text, start: map(w.start), end: map(w.end) }];
   });
 
-  const words = paginate(kept, keyPhrases, breakAfter);
+  const words = paginate(kept, keyPhrases, breakAfter, maxWords);
   const at = wordClock(words);
 
   // The alignment records the VO's real path so its hash can be checked; staticFile wants it

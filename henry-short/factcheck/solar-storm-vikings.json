@@ -1,0 +1,319 @@
+{
+  "script": "script/solar-storm-vikings.txt",
+  "sha256": "3c95ce3354af62e22298499026c0dc36efeb394a17fd5d23cd7b79f479130efa",
+  "checked": "2026-12-15",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "In 1859, a solar storm set telegraph paper on fire.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/sun/facts/ (fetched 2026-12-15)",
+      "note": "NSUN: Carrington Event, 'the strongest geomagnetic storm on record', triggered by the Sept. 1, 1859 flare; 'Spark discharges shocked telegraph operators and set their telegraph paper on fire.' Wording matches."
+    },
+    {
+      "n": 2,
+      "claim": "Year chip '1859' over the opening flare footage and the drawn telegraph",
+      "where": "on-screen: year chip '1859' (item 1)",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/sun/facts/ (fetched 2026-12-15); public/SOURCES.json entry for sdo-flare-2014 footage",
+      "note": "Year is right (NSUN). The Sun footage under it is NASA SDO footage of a 7 May 2014 flare and the telegraph is a drawing; both are disclosed as stand-in/illustration in the SOURCES block and must stay in the post description (A6), since a '1859' chip over real-looking flare footage could otherwise read as footage of the 1859 flare."
+    },
+    {
+      "n": 3,
+      "claim": "In 993, an even bigger blast hit Earth",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:2205.09265 (PDF, full text, fetched 2026-12-15), Sects. 7.2-7.4, 7.6, 7.8; doi:10.1038/ncomms2783, https://www.nature.com/articles/ncomms2783 (full text, fetched 2026-12-15); doi:10.1038/s41467-018-06036-0, https://www.nature.com/articles/s41467-018-06036-0 (full text, fetched 2026-12-15)",
+      "note": "Supported as a particle comparison. C22 Sect. 7.6: the five confirmed cosmogenic SEP events incl. 993 AD have 'F30 > 5 x 10^10 (cm2 year)^-1'; C22 Sect. 7.2: worst-case Carrington F30 '~10^10 cm^-2' (1-sigma ~10^9-10^11); C22: 36Cl in ice cores shows no significant proton event for the Carrington flare; M13: no 1-yr 14C rise around SPE1859, while 993-994 is a 5.1-sigma rise. B18: 993 signal implies 'global exposure to strong solar proton radiation' (so 'hit Earth' holds). No source compares 993 to 1859 as a geomagnetic storm; 'blast' (not 'storm') keeps the claim to particles, which is what the sources support. NSUN's 'strongest geomagnetic storm on record' is not contradicted."
+    },
+    {
+      "n": 4,
+      "claim": "AN EVEN BIGGER BLAST",
+      "where": "on-screen: tag over 3D log (item 2)",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:2205.09265 (PDF, full text, fetched 2026-12-15), Sects. 7.2-7.4, 7.6, 7.8; doi:10.1038/ncomms2783, https://www.nature.com/articles/ncomms2783 (full text, fetched 2026-12-15)",
+      "note": "Same basis as claim 3. The log with a glowing ring is illustrative (noted in SOURCES)."
+    },
+    {
+      "n": 5,
+      "claim": "...and trees recorded it.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/ncomms2783, https://www.nature.com/articles/ncomms2783 (full text, fetched 2026-12-15); doi:10.1038/s41467-018-06036-0, https://www.nature.com/articles/s41467-018-06036-0 (full text, fetched 2026-12-15)",
+      "note": "M13: 'rapid increase of 14C content from AD 993 to 994' in tree rings; B18: 993 excursion in 44 tree-ring records from five continents."
+    },
+    {
+      "n": 6,
+      "claim": "Year chip '993' over item 2",
+      "where": "on-screen: year chip '993' (item 2)",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/s41467-018-06036-0, https://www.nature.com/articles/s41467-018-06036-0 (full text, fetched 2026-12-15)",
+      "note": "B18: excursion starting 'in the boreal spring of 993'; best fit 'between February and June 993'. (M13 labels it the AD 994 event because its cedar shows the rise from 993 to 994; B18 and K21 date the event to 993.)"
+    },
+    {
+      "n": 7,
+      "claim": "That tree-ring mark reveals an exact year Vikings were in America.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/s41586-021-03972-8, https://www.nature.com/articles/s41586-021-03972-8 (full text incl. Extended Data legends, fetched 2026-12-15)",
+      "note": "K21 abstract: 'the Vikings were present in Newfoundland in AD 1021. We overcome the imprecision of previous age estimates by making use of the cosmic-ray-induced upsurge in atmospheric radiocarbon concentrations in AD 993.' 'An exact year' matches K21's single-year result."
+    },
+    {
+      "n": 8,
+      "claim": "VIKINGS WERE HERE IN: ???? (over the ASTER image of L'Anse aux Meadows, NASA's arrow)",
+      "where": "on-screen: tag over site image (item 3)",
+      "verdict": "confirmed",
+      "source_checked": "NASA Image and Video Library record PIA24941 via https://images-api.nasa.gov/search?nasa_id=PIA24941 (photojournal.jpl.nasa.gov blocked here) + the shipped image file public/img/solar-storm-vikings/lanse-aux-meadows-aster-2021.jpg; doi:10.1038/s41586-021-03972-8, https://www.nature.com/articles/s41586-021-03972-8 (full text incl. Extended Data legends, fetched 2026-12-15)",
+      "note": "NASA record PIA24941: 'L'Anse aux Meadows, Newfoundland', ASTER, acquired August 3, 2021, 51.6 N 55.5 W; NASA text calls it the earliest evidence of European settlement in the New World. Image viewed: white arrow tip sits at about (0.33, 0.32) of the frame, where the leader points. K21: L'Anse aux Meadows is 'the only confirmed Norse site in the Americas'."
+    },
+    {
+      "n": 9,
+      "claim": "Hook as a viewer leaving at second two takes it (A4): a solar storm in 1859 set telegraph paper on fire; (if they stay to ~5 s) an even bigger blast hit Earth in 993 and trees recorded it",
+      "where": "spoken (hook, items 1-3)",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/sun/facts/ (fetched 2026-12-15); arXiv:2205.09265 (PDF, full text, fetched 2026-12-15), Sects. 7.2-7.4, 7.6, 7.8; doi:10.1038/ncomms2783, https://www.nature.com/articles/ncomms2783 (full text, fetched 2026-12-15); doi:10.1038/s41467-018-06036-0, https://www.nature.com/articles/s41467-018-06036-0 (full text, fetched 2026-12-15)",
+      "note": "Line 1 is true as stated (NSUN wording). Line 2 leaves the impression that the 993 event was bigger than 1859; in particle terms the sources support this (claim 3). No false belief is left by the hook. Nothing in the hook says the 993 event was a bigger geomagnetic storm."
+    },
+    {
+      "n": 10,
+      "claim": "Cards '1859 STORM', '993 TREE RING', 'THE VIKINGS' with '?' between",
+      "where": "on-screen: three cards (item 4)",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/sun/facts/ (fetched 2026-12-15); doi:10.1038/s41467-018-06036-0, https://www.nature.com/articles/s41467-018-06036-0 (full text, fetched 2026-12-15); doi:10.1038/s41586-021-03972-8, https://www.nature.com/articles/s41586-021-03972-8 (full text incl. Extended Data legends, fetched 2026-12-15)",
+      "note": "Labels name the three topics; no new claim. The '1859 STORM' card uses the 2014 SDO flare footage as stand-in (disclosed in SOURCES; keep in description)."
+    },
+    {
+      "n": 11,
+      "claim": "Here's the catch: the 1859 storm left no clear trace in tree rings.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/ncomms2783, https://www.nature.com/articles/ncomms2783 (full text, fetched 2026-12-15); arXiv:2205.09265 (PDF, full text, fetched 2026-12-15), Sects. 7.2-7.4, 7.6, 7.8",
+      "note": "M13 Discussion: 'We also measured the 14C content around SN1054 and SPE1859 using another Japanese cedar tree ... However, none of the 14C contents show rapid increases within 1 year. There is no 14C increase within 1 year during other periods, from AD 1374 to 1954.' C22 lists no 1859 event among confirmed cosmogenic events."
+    },
+    {
+      "n": 12,
+      "claim": "1859: NO CLEAR TRACE",
+      "where": "on-screen: tag over 3D log (item 5)",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/ncomms2783, https://www.nature.com/articles/ncomms2783 (full text, fetched 2026-12-15)",
+      "note": "Same basis as claim 11. Log illustrative."
+    },
+    {
+      "n": 13,
+      "claim": "Year chip '1859' over items 5 (globe with particle streaks, log)",
+      "where": "on-screen: year chip '1859' (item 5)",
+      "verdict": "confirmed",
+      "source_checked": "https://science.nasa.gov/sun/facts/ (fetched 2026-12-15); doi:10.1038/ncomms2783, https://www.nature.com/articles/ncomms2783 (full text, fetched 2026-12-15)",
+      "note": "Year correct. Globe and particle streaks illustrative (noted in SOURCES)."
+    },
+    {
+      "n": 14,
+      "claim": "It takes a far bigger burst of particles to make a clear jump in carbon-14",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "arXiv:2205.09265 (PDF, full text, fetched 2026-12-15), Sects. 7.2-7.4, 7.6, 7.8; doi:10.1038/ncomms2783, https://www.nature.com/articles/ncomms2783 (full text, fetched 2026-12-15)",
+      "note": "M13: 14C made by cosmic-ray/SPE particles; 994 event 'about 30 times larger than SPE 1956' (the strongest high-energy event of the instrument era per C22). C22: confirmed cosmogenic events all have F30 > 5x10^10 vs Carrington worst case ~10^10; strongest modern events (e.g. 1972, 8.4x10^9) leave no clear ring signal. 'Far bigger' (at least ~5x in F30 vs Carrington's worst case, and ~30x the 1956 event) is fair."
+    },
+    {
+      "n": 15,
+      "claim": "...which trees lock into that year's ring.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/ncomms2783, https://www.nature.com/articles/ncomms2783 (full text, fetched 2026-12-15); doi:10.1038/s41467-018-06036-0, https://www.nature.com/articles/s41467-018-06036-0 (full text, fetched 2026-12-15); doi:10.1038/s41586-021-03972-8, https://www.nature.com/articles/s41586-021-03972-8 (full text incl. Extended Data legends, fetched 2026-12-15)",
+      "note": "M13 Intro: 14C 'oxidizes ... to form 14CO2 and is taken up by trees'; M13 Methods: cellulose 'does not move between rings after the rings are formed'. B18/K21: the 993 jump appears in the 993 ring (K21: drop in 14C years after ring -29 = 992)."
+    },
+    {
+      "n": 16,
+      "claim": "+ EXTRA CARBON-14",
+      "where": "on-screen: tag over globe with falling dots (item 6)",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/ncomms2783, https://www.nature.com/articles/ncomms2783 (full text, fetched 2026-12-15); arXiv:2205.09265 (PDF, full text, fetched 2026-12-15), Sects. 7.2-7.4, 7.6, 7.8",
+      "note": "Particles produce extra 14C in the atmosphere (M13 Intro; C22 Sect. 7.3.2). Dots illustrative."
+    },
+    {
+      "n": 17,
+      "claim": "THAT YEAR'S RING",
+      "where": "on-screen: tag over log with one lit ring (item 6)",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/ncomms2783, https://www.nature.com/articles/ncomms2783 (full text, fetched 2026-12-15); doi:10.1038/s41586-021-03972-8, https://www.nature.com/articles/s41586-021-03972-8 (full text incl. Extended Data legends, fetched 2026-12-15)",
+      "note": "Same basis as claim 15. Illustrative log."
+    },
+    {
+      "n": 18,
+      "claim": "That happened in 993, in trees all over the world at once.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/s41467-018-06036-0, https://www.nature.com/articles/s41467-018-06036-0 (full text, fetched 2026-12-15); doi:10.1038/s41586-021-03972-8, https://www.nature.com/articles/s41586-021-03972-8 (full text incl. Extended Data legends, fetched 2026-12-15)",
+      "note": "B18 abstract: excursion starting in the boreal spring of 993 dates '44 tree-ring records from five continents'; 'found in both hemispheres'. K21: increases 'appear synchronously in dendrochronological records all around the world'."
+    },
+    {
+      "n": 19,
+      "claim": "Chart 'CARBON-14 IN TREE RINGS', years 983-1003, flat then a step at 993, tag '993'",
+      "where": "on-screen: schematic chart (item 7)",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/s41586-021-03972-8, https://www.nature.com/articles/s41586-021-03972-8 (full text incl. Extended Data legends, fetched 2026-12-15); doi:10.1038/s41467-018-06036-0, https://www.nature.com/articles/s41467-018-06036-0 (full text, fetched 2026-12-15); doi:10.1038/ncomms2783, https://www.nature.com/articles/ncomms2783 (full text, fetched 2026-12-15)",
+      "note": "No numeric y-axis. Shape matches: K21 'usually fluctuates by less than 2 per mil per year' and 993 rise 'about 9 per mil'; B18 sharp rise in 993 then a moderate increase to 994; M13 decay afterwards. Step placed at 993 on the x-axis. Schematic, disclosed in SOURCES."
+    },
+    {
+      "n": 20,
+      "claim": "NORTH / SOUTH (two logs, a ring lighting in each)",
+      "where": "on-screen: hemisphere labels (item 7)",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/s41467-018-06036-0, https://www.nature.com/articles/s41467-018-06036-0 (full text, fetched 2026-12-15)",
+      "note": "B18: 993 enrichment 'found in both hemispheres'; 'coherent signature across both hemispheres'. Schematic (same event, not the same ring count), noted in SOURCES."
+    },
+    {
+      "n": 21,
+      "claim": "Year chip '993' over items 7-8",
+      "where": "on-screen: year chip '993' (items 7-8)",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/s41467-018-06036-0, https://www.nature.com/articles/s41467-018-06036-0 (full text, fetched 2026-12-15); doi:10.1038/s41586-021-03972-8, https://www.nature.com/articles/s41586-021-03972-8 (full text incl. Extended Data legends, fetched 2026-12-15)",
+      "note": "Year correct."
+    },
+    {
+      "n": 22,
+      "claim": "So the 993 ring works like a date stamp hidden in old wood.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/s41586-021-03972-8, https://www.nature.com/articles/s41586-021-03972-8 (full text incl. Extended Data legends, fetched 2026-12-15)",
+      "note": "Metaphor for K21's 'Cosmic radiation events as absolute time markers ... By uncovering these features in tree-ring samples of unknown age, it is possible to effect precise pattern matching'."
+    },
+    {
+      "n": 23,
+      "claim": "THE 993 DATE STAMP",
+      "where": "on-screen: tag over 3D log (item 8)",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/s41586-021-03972-8, https://www.nature.com/articles/s41586-021-03972-8 (full text incl. Extended Data legends, fetched 2026-12-15)",
+      "note": "Same basis as claim 22. Log illustrative."
+    },
+    {
+      "n": 24,
+      "claim": "Norse sailors built a camp in Newfoundland",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/s41586-021-03972-8, https://www.nature.com/articles/s41586-021-03972-8 (full text incl. Extended Data legends, fetched 2026-12-15)",
+      "note": "K21: 'The Vikings (or Norse) were the first Europeans to cross the Atlantic'; L'Anse aux Meadows, Newfoundland, a Norse settlement and 'base camp'; 'Norse buildings', 'Norse structures (A-J)' (Ext. Data Fig. 2)."
+    },
+    {
+      "n": 25,
+      "claim": "...but nobody could say exactly when.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/s41586-021-03972-8, https://www.nature.com/articles/s41586-021-03972-8 (full text incl. Extended Data legends, fetched 2026-12-15)",
+      "note": "K21 abstract: 'it has thus far not been possible to determine when this activity took place'; main text: 'the precise age of the site has never been scientifically established'."
+    },
+    {
+      "n": 26,
+      "claim": "Leaders 'Greenland / Norse settlements' and 'Newfoundland', dotted route between them",
+      "where": "on-screen: globe leaders (item 9)",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/s41586-021-03972-8, https://www.nature.com/articles/s41586-021-03972-8 (full text incl. Extended Data legends, fetched 2026-12-15)",
+      "note": "K21 Ext. Data Fig. 1: 'The map shows the main settlements on Greenland from where the Norse embarked'; 'LAM lies on the Northern Peninsula of Newfoundland'. Marker coordinates in code (61.2 N 45.5 W Eastern Settlement area; 51.6 N 55.53 W) match the site (NASA: 51.6 N, 55.5 W). Route line illustrative."
+    },
+    {
+      "n": 27,
+      "claim": "L'Anse aux Meadows / from orbit, 2021",
+      "where": "on-screen: leader on ASTER image (item 9)",
+      "verdict": "confirmed",
+      "source_checked": "NASA Image and Video Library record PIA24941 via https://images-api.nasa.gov/search?nasa_id=PIA24941 (photojournal.jpl.nasa.gov blocked here) + the shipped image file public/img/solar-storm-vikings/lanse-aux-meadows-aster-2021.jpg",
+      "note": "NASA PIA24941: ASTER on Terra, 'acquired August 3, 2021', L'Anse aux Meadows. Leader endpoint sits on NASA's arrow."
+    },
+    {
+      "n": 28,
+      "claim": "So scientists found the 993 date stamp in three pieces of Viking wood.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/s41586-021-03972-8, https://www.nature.com/articles/s41586-021-03972-8 (full text incl. Extended Data legends, fetched 2026-12-15)",
+      "note": "K21: four wooden items sampled; one (4A 70 B5-14) excluded because it 'does not include the AD 993 anomaly'; the other three (4A 59 E3-1, 4A 68 E2-2, 4A 68 J4-6) matched, 'come from different trees'; association with the Norse from location in the Norse deposit and metal-tool cuts."
+    },
+    {
+      "n": 29,
+      "claim": "Photos of the three wood items, tag 'CUT WITH METAL TOOLS'",
+      "where": "on-screen: wood photos + tag (item 10)",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/s41586-021-03972-8, https://www.nature.com/articles/s41586-021-03972-8 (full text incl. Extended Data legends, fetched 2026-12-15)",
+      "note": "K21: 'they had all been modified by metal tools, evident from their characteristically clean, low angle-in cuts. Such implements were not manufactured by the Indigenous inhabitants'. Ext. Data Fig. 5 legend: pictures of the wood items, white X = sample location, black bars 5 cm, photos M. Kuitems (CC BY 4.0). Crops show the three dated items only."
+    },
+    {
+      "n": 30,
+      "claim": "Then they counted the rings out to the bark.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/s41586-021-03972-8, https://www.nature.com/articles/s41586-021-03972-8 (full text incl. Extended Data legends, fetched 2026-12-15)",
+      "note": "K21: 'once the ring that contains the AD 993 anomaly has been detected, it simply becomes a matter of counting the number of rings to the waney edge'; 'if the bark edge (or more specifically, the waney edge) is also present ... exact felling year'; 'the waney edge could be identified in all cases'."
+    },
+    {
+      "n": 31,
+      "claim": "Year counter 993 -> 1021 counted ring by ring to the bark; tag 'BARK EDGE = YEAR CUT'",
+      "where": "on-screen: count shot (item 11)",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/s41586-021-03972-8, https://www.nature.com/articles/s41586-021-03972-8 (full text incl. Extended Data legends, fetched 2026-12-15)",
+      "note": "K21: ring -29 = AD 992, so the 993 ring is -28 and the waney edge (ring 0) is 1021: 28 rings, as the code counts (RING_993 = 28). Bark/waney edge gives the felling year (K21). Log illustrative."
+    },
+    {
+      "n": 32,
+      "claim": "All three gave the same year: 1021.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/s41586-021-03972-8, https://www.nature.com/articles/s41586-021-03972-8 (full text incl. Extended Data legends, fetched 2026-12-15)",
+      "note": "K21: 'The optimal chi-squared value for goodness-of-fit for the waney edge in all three cases is AD 1021'; 'our results, on three different trees, converge on the same year'. (Other years also pass at 95% for individual items; the script reports the best fit, as K21's title/abstract do.)"
+    },
+    {
+      "n": 33,
+      "claim": "'1021' / 'all three trees'; year chip '1021'",
+      "where": "on-screen: big number + chip (item 12 on)",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/s41586-021-03972-8, https://www.nature.com/articles/s41586-021-03972-8 (full text incl. Extended Data legends, fetched 2026-12-15)",
+      "note": "Same basis as claim 32."
+    },
+    {
+      "n": 34,
+      "claim": "That's the earliest exact year we know Europeans were in the Americas",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/s41586-021-03972-8, https://www.nature.com/articles/s41586-021-03972-8 (full text incl. Extended Data legends, fetched 2026-12-15)",
+      "note": "K21: 'Our result of AD 1021 for the cutting year constitutes the only secure calendar date for the presence of Europeans across the Atlantic before the voyages of Columbus'; Conclusions: 'a new point-of-reference for European cognisance of the Americas'. The only secure date before Columbus is the earliest. Note: Norse Greenland (settled earlier, c. 985/986 by saga reckoning) is geographically North American; K21 treats L'Anse aux Meadows as 'the only confirmed Norse site in the Americas', and the Greenland year is not a secure exact date, so the claim holds as K21 frames it."
+    },
+    {
+      "n": 35,
+      "claim": "'the earliest exact year we know'; '1021 VIKINGS IN NEWFOUNDLAND'",
+      "where": "on-screen: timeline (item 13)",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/s41586-021-03972-8, https://www.nature.com/articles/s41586-021-03972-8 (full text incl. Extended Data legends, fetched 2026-12-15)",
+      "note": "Same basis as claims 32 and 34."
+    },
+    {
+      "n": 36,
+      "claim": "...four hundred and seventy-one years before Columbus.",
+      "where": "spoken",
+      "verdict": "unverified",
+      "source_checked": "https://www.britannica.com/biography/Christopher-Columbus: BLOCKED from this machine (proxy 403). Also searched K21, M13, B18, C22, NSUN: none gives the year 1492 (K21 says only 'before the voyages of Columbus'). K21 Supplementary PDF (static-content.springer.com) also blocked.",
+      "note": "Arithmetic 1492 - 1021 = 471 is right, but the cited source for 1492 (Britannica, COL) cannot be reached from this machine, and no other cited source gives 1492. To pass: add a source reachable here that meets A2 for Columbus's 1492 landfall (e.g. a scholarly edition of the Diario or an academic history, with DOI/edition), or have the owner's own read of COL accepted by a check that can open it."
+    },
+    {
+      "n": 37,
+      "claim": "1492 COLUMBUS",
+      "where": "on-screen: timeline end label (item 13)",
+      "verdict": "unverified",
+      "source_checked": "https://www.britannica.com/biography/Christopher-Columbus: BLOCKED from this machine (proxy 403). Also searched K21, M13, B18, C22, NSUN: none gives the year 1492 (K21 says only 'before the voyages of Columbus'). K21 Supplementary PDF (static-content.springer.com) also blocked.",
+      "note": "Same as claim 36: 1492 not checkable against a reachable A2 source."
+    },
+    {
+      "n": 38,
+      "claim": "471 YEARS",
+      "where": "on-screen: timeline tag (item 13)",
+      "verdict": "unverified",
+      "source_checked": "https://www.britannica.com/biography/Christopher-Columbus: BLOCKED from this machine (proxy 403). Also searched K21, M13, B18, C22, NSUN: none gives the year 1492 (K21 says only 'before the voyages of Columbus'). K21 Supplementary PDF (static-content.springer.com) also blocked.",
+      "note": "Depends on 1492 (claim 36). 1492 - 1021 = 471 arithmetic is correct."
+    },
+    {
+      "n": 39,
+      "claim": "If one tree ring can pin down history this exactly, what else do you think we'll learn about our past? / card 'What else will we learn about our past?'",
+      "where": "spoken + on-screen: closing card (item 14)",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1038/s41586-021-03972-8, https://www.nature.com/articles/s41586-021-03972-8 (full text incl. Extended Data legends, fetched 2026-12-15)",
+      "note": "Question, no new fact. 'Pin down history this exactly' refers to the single-year date (K21 'exact felling year', 'only secure calendar date'). 'One tree ring' = the 993 ring used as the marker; fine."
+    }
+  ]
+}

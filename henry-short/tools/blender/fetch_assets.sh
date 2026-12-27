@@ -4,7 +4,7 @@
 # Each set is credited in public/SOURCES.json under public/3d/cleopatra-world.mp4 (D1).
 set -euo pipefail
 cd "$(dirname "$0")"
-for id in aerial_beach_01 dense_sand sandy_gravel_02 sandstone_blocks_05 rock_face_03 rough_linen; do
+for id in aerial_beach_01 dense_sand sandy_gravel_02 sandstone_blocks_05 rock_face_03 rough_linen white_stucco dry_ground_01; do
   mkdir -p "assets/$id"
   for map in diff nor_gl rough disp; do
     f="assets/$id/${id}_${map}_2k.jpg"
