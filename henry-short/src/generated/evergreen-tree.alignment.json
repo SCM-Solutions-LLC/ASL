@@ -1,0 +1,2103 @@
+{
+ "generated_by": "tools/tts.py --engine qwen3 --seed 1 --tempo 1.0",
+ "script": "script/evergreen-tree.txt",
+ "audio": "public/vo/evergreen-tree.wav",
+ "sha256": "f0356a8754a1987299c3c2d6985100ca6214fad74822fef721b0025afdbe2d64",
+ "words": [
+  {
+   "text": "Why",
+   "start": 0.0,
+   "end": 0.255
+  },
+  {
+   "text": "do",
+   "start": 0.255,
+   "end": 0.485
+  },
+  {
+   "text": "we",
+   "start": 0.485,
+   "end": 0.716
+  },
+  {
+   "text": "hang",
+   "start": 0.716,
+   "end": 0.995
+  },
+  {
+   "text": "shiny",
+   "start": 0.995,
+   "end": 1.299
+  },
+  {
+   "text": "glass",
+   "start": 1.299,
+   "end": 1.604
+  },
+  {
+   "text": "balls",
+   "start": 1.604,
+   "end": 1.908
+  },
+  {
+   "text": "on",
+   "start": 1.908,
+   "end": 2.138
+  },
+  {
+   "text": "a",
+   "start": 2.138,
+   "end": 2.344
+  },
+  {
+   "text": "Christmas",
+   "start": 2.344,
+   "end": 2.747
+  },
+  {
+   "text": "tree,",
+   "start": 2.747,
+   "end": 3.026
+  },
+  {
+   "text": "wrap",
+   "start": 3.026,
+   "end": 3.306
+  },
+  {
+   "text": "it",
+   "start": 3.306,
+   "end": 3.536
+  },
+  {
+   "text": "in",
+   "start": 3.536,
+   "end": 3.767
+  },
+  {
+   "text": "lights,",
+   "start": 3.767,
+   "end": 4.096
+  },
+  {
+   "text": "and",
+   "start": 4.096,
+   "end": 4.351
+  },
+  {
+   "text": "put",
+   "start": 4.351,
+   "end": 4.606
+  },
+  {
+   "text": "a",
+   "start": 4.606,
+   "end": 4.811
+  },
+  {
+   "text": "star",
+   "start": 4.811,
+   "end": 5.091
+  },
+  {
+   "text": "on",
+   "start": 5.091,
+   "end": 5.321
+  },
+  {
+   "text": "top?",
+   "start": 5.321,
+   "end": 5.576
+  },
+  {
+   "text": "Let's",
+   "start": 5.84,
+   "end": 6.123
+  },
+  {
+   "text": "start",
+   "start": 6.123,
+   "end": 6.406
+  },
+  {
+   "text": "with",
+   "start": 6.406,
+   "end": 6.667
+  },
+  {
+   "text": "a",
+   "start": 6.667,
+   "end": 6.858
+  },
+  {
+   "text": "tree",
+   "start": 6.858,
+   "end": 7.118
+  },
+  {
+   "text": "you",
+   "start": 7.118,
+   "end": 7.356
+  },
+  {
+   "text": "could",
+   "start": 7.356,
+   "end": 7.639
+  },
+  {
+   "text": "eat",
+   "start": 7.639,
+   "end": 7.876
+  },
+  {
+   "text": "your",
+   "start": 7.876,
+   "end": 8.136
+  },
+  {
+   "text": "way",
+   "start": 8.136,
+   "end": 8.374
+  },
+  {
+   "text": "through.",
+   "start": 8.374,
+   "end": 8.703
+  },
+  {
+   "text": "In",
+   "start": 9.36,
+   "end": 9.665
+  },
+  {
+   "text": "eighteen",
+   "start": 9.665,
+   "end": 10.165
+  },
+  {
+   "text": "forty-eight,",
+   "start": 10.165,
+   "end": 10.728
+  },
+  {
+   "text": "the",
+   "start": 10.728,
+   "end": 11.065
+  },
+  {
+   "text": "Illustrated",
+   "start": 11.065,
+   "end": 11.628
+  },
+  {
+   "text": "London",
+   "start": 11.628,
+   "end": 12.063
+  },
+  {
+   "text": "News",
+   "start": 12.063,
+   "end": 12.433
+  },
+  {
+   "text": "printed",
+   "start": 12.433,
+   "end": 12.901
+  },
+  {
+   "text": "this",
+   "start": 12.901,
+   "end": 13.271
+  },
+  {
+   "text": "picture",
+   "start": 13.271,
+   "end": 13.739
+  },
+  {
+   "text": "of",
+   "start": 13.739,
+   "end": 14.044
+  },
+  {
+   "text": "Queen",
+   "start": 14.044,
+   "end": 14.446
+  },
+  {
+   "text": "Victoria,",
+   "start": 14.446,
+   "end": 14.947
+  },
+  {
+   "text": "her",
+   "start": 14.947,
+   "end": 15.284
+  },
+  {
+   "text": "husband,",
+   "start": 15.284,
+   "end": 15.752
+  },
+  {
+   "text": "Prince",
+   "start": 15.752,
+   "end": 16.187
+  },
+  {
+   "text": "Albert,",
+   "start": 16.187,
+   "end": 16.623
+  },
+  {
+   "text": "and",
+   "start": 16.623,
+   "end": 16.96
+  },
+  {
+   "text": "their",
+   "start": 16.96,
+   "end": 17.363
+  },
+  {
+   "text": "children",
+   "start": 17.363,
+   "end": 17.863
+  },
+  {
+   "text": "at",
+   "start": 17.863,
+   "end": 18.168
+  },
+  {
+   "text": "Windsor",
+   "start": 18.168,
+   "end": 18.636
+  },
+  {
+   "text": "Castle.",
+   "start": 18.636,
+   "end": 19.071
+  },
+  {
+   "text": "Hanging",
+   "start": 19.28,
+   "end": 19.719
+  },
+  {
+   "text": "from",
+   "start": 19.719,
+   "end": 20.066
+  },
+  {
+   "text": "the",
+   "start": 20.066,
+   "end": 20.382
+  },
+  {
+   "text": "branches",
+   "start": 20.382,
+   "end": 20.851
+  },
+  {
+   "text": "were",
+   "start": 20.851,
+   "end": 21.198
+  },
+  {
+   "text": "cakes,",
+   "start": 21.198,
+   "end": 21.576
+  },
+  {
+   "text": "gingerbread,",
+   "start": 21.576,
+   "end": 22.103
+  },
+  {
+   "text": "even",
+   "start": 22.103,
+   "end": 22.45
+  },
+  {
+   "text": "eggs",
+   "start": 22.45,
+   "end": 22.797
+  },
+  {
+   "text": "filled",
+   "start": 22.797,
+   "end": 23.205
+  },
+  {
+   "text": "with",
+   "start": 23.205,
+   "end": 23.552
+  },
+  {
+   "text": "candy.",
+   "start": 23.552,
+   "end": 23.93
+  },
+  {
+   "text": "The",
+   "start": 24.4,
+   "end": 24.727
+  },
+  {
+   "text": "sweets",
+   "start": 24.727,
+   "end": 25.148
+  },
+  {
+   "text": "had",
+   "start": 25.148,
+   "end": 25.474
+  },
+  {
+   "text": "the",
+   "start": 25.474,
+   "end": 25.801
+  },
+  {
+   "text": "children's",
+   "start": 25.801,
+   "end": 26.345
+  },
+  {
+   "text": "names",
+   "start": 26.345,
+   "end": 26.735
+  },
+  {
+   "text": "on",
+   "start": 26.735,
+   "end": 27.03
+  },
+  {
+   "text": "them,",
+   "start": 27.03,
+   "end": 27.388
+  },
+  {
+   "text": "to",
+   "start": 27.388,
+   "end": 27.683
+  },
+  {
+   "text": "settle",
+   "start": 27.683,
+   "end": 28.104
+  },
+  {
+   "text": "who",
+   "start": 28.104,
+   "end": 28.431
+  },
+  {
+   "text": "got",
+   "start": 28.431,
+   "end": 28.757
+  },
+  {
+   "text": "what.",
+   "start": 28.757,
+   "end": 29.116
+  },
+  {
+   "text": "And",
+   "start": 29.36,
+   "end": 29.674
+  },
+  {
+   "text": "guess",
+   "start": 29.674,
+   "end": 30.048
+  },
+  {
+   "text": "who",
+   "start": 30.048,
+   "end": 30.362
+  },
+  {
+   "text": "arranged",
+   "start": 30.362,
+   "end": 30.828
+  },
+  {
+   "text": "the",
+   "start": 30.828,
+   "end": 31.142
+  },
+  {
+   "text": "trees?",
+   "start": 31.142,
+   "end": 31.516
+  },
+  {
+   "text": "The",
+   "start": 32.08,
+   "end": 32.544
+  },
+  {
+   "text": "queen's",
+   "start": 32.544,
+   "end": 33.187
+  },
+  {
+   "text": "candy",
+   "start": 33.187,
+   "end": 33.741
+  },
+  {
+   "text": "maker.",
+   "start": 33.741,
+   "end": 34.295
+  },
+  {
+   "text": "And",
+   "start": 34.56,
+   "end": 34.825
+  },
+  {
+   "text": "evergreens",
+   "start": 34.825,
+   "end": 35.267
+  },
+  {
+   "text": "had",
+   "start": 35.267,
+   "end": 35.532
+  },
+  {
+   "text": "a",
+   "start": 35.532,
+   "end": 35.746
+  },
+  {
+   "text": "meaning",
+   "start": 35.746,
+   "end": 36.114
+  },
+  {
+   "text": "of",
+   "start": 36.114,
+   "end": 36.354
+  },
+  {
+   "text": "their",
+   "start": 36.354,
+   "end": 36.67
+  },
+  {
+   "text": "own.",
+   "start": 36.67,
+   "end": 36.935
+  },
+  {
+   "text": "Long",
+   "start": 37.36,
+   "end": 37.685
+  },
+  {
+   "text": "before",
+   "start": 37.685,
+   "end": 38.068
+  },
+  {
+   "text": "Christmas,",
+   "start": 38.068,
+   "end": 38.537
+  },
+  {
+   "text": "ancient",
+   "start": 38.537,
+   "end": 38.948
+  },
+  {
+   "text": "Egyptians,",
+   "start": 38.948,
+   "end": 39.417
+  },
+  {
+   "text": "Chinese",
+   "start": 39.417,
+   "end": 39.829
+  },
+  {
+   "text": "and",
+   "start": 39.829,
+   "end": 40.125
+  },
+  {
+   "text": "Hebrews",
+   "start": 40.125,
+   "end": 40.537
+  },
+  {
+   "text": "used",
+   "start": 40.537,
+   "end": 40.862
+  },
+  {
+   "text": "evergreens",
+   "start": 40.862,
+   "end": 41.357
+  },
+  {
+   "text": "as",
+   "start": 41.357,
+   "end": 41.625
+  },
+  {
+   "text": "a",
+   "start": 41.625,
+   "end": 41.864
+  },
+  {
+   "text": "symbol",
+   "start": 41.864,
+   "end": 42.247
+  },
+  {
+   "text": "of",
+   "start": 42.247,
+   "end": 42.515
+  },
+  {
+   "text": "eternal",
+   "start": 42.515,
+   "end": 42.927
+  },
+  {
+   "text": "life.",
+   "start": 42.927,
+   "end": 43.252
+  },
+  {
+   "text": "In",
+   "start": 43.44,
+   "end": 43.73
+  },
+  {
+   "text": "ancient",
+   "start": 43.73,
+   "end": 44.174
+  },
+  {
+   "text": "Rome,",
+   "start": 44.174,
+   "end": 44.526
+  },
+  {
+   "text": "at",
+   "start": 44.526,
+   "end": 44.815
+  },
+  {
+   "text": "the",
+   "start": 44.815,
+   "end": 45.136
+  },
+  {
+   "text": "New",
+   "start": 45.136,
+   "end": 45.457
+  },
+  {
+   "text": "Year,",
+   "start": 45.457,
+   "end": 45.808
+  },
+  {
+   "text": "houses",
+   "start": 45.808,
+   "end": 46.222
+  },
+  {
+   "text": "were",
+   "start": 46.222,
+   "end": 46.573
+  },
+  {
+   "text": "decorated",
+   "start": 46.573,
+   "end": 47.08
+  },
+  {
+   "text": "with",
+   "start": 47.08,
+   "end": 47.432
+  },
+  {
+   "text": "greenery",
+   "start": 47.432,
+   "end": 47.907
+  },
+  {
+   "text": "and",
+   "start": 47.907,
+   "end": 48.228
+  },
+  {
+   "text": "lights,",
+   "start": 48.228,
+   "end": 48.641
+  },
+  {
+   "text": "and",
+   "start": 48.641,
+   "end": 48.962
+  },
+  {
+   "text": "presents",
+   "start": 48.962,
+   "end": 49.437
+  },
+  {
+   "text": "were",
+   "start": 49.437,
+   "end": 49.789
+  },
+  {
+   "text": "given",
+   "start": 49.789,
+   "end": 50.172
+  },
+  {
+   "text": "to",
+   "start": 50.172,
+   "end": 50.461
+  },
+  {
+   "text": "children",
+   "start": 50.461,
+   "end": 50.937
+  },
+  {
+   "text": "and",
+   "start": 50.937,
+   "end": 51.257
+  },
+  {
+   "text": "the",
+   "start": 51.257,
+   "end": 51.578
+  },
+  {
+   "text": "poor.",
+   "start": 51.578,
+   "end": 51.93
+  },
+  {
+   "text": "In",
+   "start": 52.32,
+   "end": 52.638
+  },
+  {
+   "text": "the",
+   "start": 52.638,
+   "end": 52.989
+  },
+  {
+   "text": "north,",
+   "start": 52.989,
+   "end": 53.409
+  },
+  {
+   "text": "Germanic",
+   "start": 53.409,
+   "end": 53.931
+  },
+  {
+   "text": "peoples",
+   "start": 53.931,
+   "end": 54.419
+  },
+  {
+   "text": "held",
+   "start": 54.419,
+   "end": 54.805
+  },
+  {
+   "text": "a",
+   "start": 54.805,
+   "end": 55.088
+  },
+  {
+   "text": "midwinter",
+   "start": 55.088,
+   "end": 55.644
+  },
+  {
+   "text": "festival",
+   "start": 55.644,
+   "end": 56.166
+  },
+  {
+   "text": "called",
+   "start": 56.166,
+   "end": 56.62
+  },
+  {
+   "text": "Yule,",
+   "start": 56.62,
+   "end": 57.006
+  },
+  {
+   "text": "with",
+   "start": 57.006,
+   "end": 57.391
+  },
+  {
+   "text": "themes",
+   "start": 57.391,
+   "end": 57.845
+  },
+  {
+   "text": "of",
+   "start": 57.845,
+   "end": 58.163
+  },
+  {
+   "text": "light,",
+   "start": 58.163,
+   "end": 58.583
+  },
+  {
+   "text": "fire",
+   "start": 58.583,
+   "end": 58.968
+  },
+  {
+   "text": "and",
+   "start": 58.968,
+   "end": 59.32
+  },
+  {
+   "text": "feasting.",
+   "start": 59.32,
+   "end": 59.842
+  },
+  {
+   "text": "Pagan",
+   "start": 60.08,
+   "end": 60.475
+  },
+  {
+   "text": "Europeans",
+   "start": 60.475,
+   "end": 60.997
+  },
+  {
+   "text": "worshipped",
+   "start": 60.997,
+   "end": 61.549
+  },
+  {
+   "text": "trees,",
+   "start": 61.549,
+   "end": 61.943
+  },
+  {
+   "text": "and",
+   "start": 61.943,
+   "end": 62.274
+  },
+  {
+   "text": "in",
+   "start": 62.274,
+   "end": 62.573
+  },
+  {
+   "text": "Scandinavia",
+   "start": 62.573,
+   "end": 63.124
+  },
+  {
+   "text": "that",
+   "start": 63.124,
+   "end": 63.487
+  },
+  {
+   "text": "lived",
+   "start": 63.487,
+   "end": 63.882
+  },
+  {
+   "text": "on",
+   "start": 63.882,
+   "end": 64.18
+  },
+  {
+   "text": "as",
+   "start": 64.18,
+   "end": 64.479
+  },
+  {
+   "text": "a",
+   "start": 64.479,
+   "end": 64.746
+  },
+  {
+   "text": "custom:",
+   "start": 64.746,
+   "end": 65.173
+  },
+  {
+   "text": "decorating",
+   "start": 65.173,
+   "end": 65.724
+  },
+  {
+   "text": "the",
+   "start": 65.724,
+   "end": 66.055
+  },
+  {
+   "text": "house",
+   "start": 66.055,
+   "end": 66.449
+  },
+  {
+   "text": "and",
+   "start": 66.449,
+   "end": 66.78
+  },
+  {
+   "text": "barn",
+   "start": 66.78,
+   "end": 67.143
+  },
+  {
+   "text": "with",
+   "start": 67.143,
+   "end": 67.506
+  },
+  {
+   "text": "evergreens",
+   "start": 67.506,
+   "end": 68.057
+  },
+  {
+   "text": "at",
+   "start": 68.057,
+   "end": 68.356
+  },
+  {
+   "text": "New",
+   "start": 68.356,
+   "end": 68.686
+  },
+  {
+   "text": "Year,",
+   "start": 68.686,
+   "end": 69.049
+  },
+  {
+   "text": "to",
+   "start": 69.049,
+   "end": 69.348
+  },
+  {
+   "text": "scare",
+   "start": 69.348,
+   "end": 69.743
+  },
+  {
+   "text": "away",
+   "start": 69.743,
+   "end": 70.105
+  },
+  {
+   "text": "the",
+   "start": 70.105,
+   "end": 70.436
+  },
+  {
+   "text": "devil.",
+   "start": 70.436,
+   "end": 70.831
+  },
+  {
+   "text": "In",
+   "start": 71.04,
+   "end": 71.291
+  },
+  {
+   "text": "Germany,",
+   "start": 71.291,
+   "end": 71.675
+  },
+  {
+   "text": "people",
+   "start": 71.675,
+   "end": 72.033
+  },
+  {
+   "text": "also",
+   "start": 72.033,
+   "end": 72.338
+  },
+  {
+   "text": "placed",
+   "start": 72.338,
+   "end": 72.696
+  },
+  {
+   "text": "a",
+   "start": 72.696,
+   "end": 72.92
+  },
+  {
+   "text": "Yule",
+   "start": 72.92,
+   "end": 73.224
+  },
+  {
+   "text": "tree",
+   "start": 73.224,
+   "end": 73.528
+  },
+  {
+   "text": "at",
+   "start": 73.528,
+   "end": 73.779
+  },
+  {
+   "text": "the",
+   "start": 73.779,
+   "end": 74.056
+  },
+  {
+   "text": "entrance",
+   "start": 74.056,
+   "end": 74.468
+  },
+  {
+   "text": "or",
+   "start": 74.468,
+   "end": 74.719
+  },
+  {
+   "text": "inside",
+   "start": 74.719,
+   "end": 75.077
+  },
+  {
+   "text": "the",
+   "start": 75.077,
+   "end": 75.354
+  },
+  {
+   "text": "house",
+   "start": 75.354,
+   "end": 75.685
+  },
+  {
+   "text": "during",
+   "start": 75.685,
+   "end": 76.043
+  },
+  {
+   "text": "the",
+   "start": 76.043,
+   "end": 76.321
+  },
+  {
+   "text": "midwinter",
+   "start": 76.321,
+   "end": 76.759
+  },
+  {
+   "text": "holidays.",
+   "start": 76.759,
+   "end": 77.171
+  },
+  {
+   "text": "And",
+   "start": 77.36,
+   "end": 77.689
+  },
+  {
+   "text": "in",
+   "start": 77.689,
+   "end": 77.985
+  },
+  {
+   "text": "Scandinavian",
+   "start": 77.985,
+   "end": 78.533
+  },
+  {
+   "text": "languages,",
+   "start": 78.533,
+   "end": 79.052
+  },
+  {
+   "text": "the",
+   "start": 79.052,
+   "end": 79.381
+  },
+  {
+   "text": "word",
+   "start": 79.381,
+   "end": 79.741
+  },
+  {
+   "text": "for",
+   "start": 79.741,
+   "end": 80.07
+  },
+  {
+   "text": "Christmas",
+   "start": 80.07,
+   "end": 80.589
+  },
+  {
+   "text": "is",
+   "start": 80.589,
+   "end": 80.886
+  },
+  {
+   "text": "still",
+   "start": 80.886,
+   "end": 81.278
+  },
+  {
+   "text": "a",
+   "start": 81.278,
+   "end": 81.543
+  },
+  {
+   "text": "form",
+   "start": 81.543,
+   "end": 81.903
+  },
+  {
+   "text": "of",
+   "start": 81.903,
+   "end": 82.2
+  },
+  {
+   "text": "Yule.",
+   "start": 82.2,
+   "end": 82.561
+  },
+  {
+   "text": "The",
+   "start": 82.88,
+   "end": 83.236
+  },
+  {
+   "text": "Christmas",
+   "start": 83.236,
+   "end": 83.797
+  },
+  {
+   "text": "tree",
+   "start": 83.797,
+   "end": 84.187
+  },
+  {
+   "text": "itself,",
+   "start": 84.187,
+   "end": 84.646
+  },
+  {
+   "text": "though,",
+   "start": 84.646,
+   "end": 85.105
+  },
+  {
+   "text": "took",
+   "start": 85.105,
+   "end": 85.495
+  },
+  {
+   "text": "shape",
+   "start": 85.495,
+   "end": 85.919
+  },
+  {
+   "text": "in",
+   "start": 85.919,
+   "end": 86.24
+  },
+  {
+   "text": "Germany.",
+   "start": 86.24,
+   "end": 86.733
+  },
+  {
+   "text": "One",
+   "start": 87.2,
+   "end": 87.449
+  },
+  {
+   "text": "theory",
+   "start": 87.449,
+   "end": 87.771
+  },
+  {
+   "text": "takes",
+   "start": 87.771,
+   "end": 88.069
+  },
+  {
+   "text": "us",
+   "start": 88.069,
+   "end": 88.294
+  },
+  {
+   "text": "back",
+   "start": 88.294,
+   "end": 88.567
+  },
+  {
+   "text": "to",
+   "start": 88.567,
+   "end": 88.792
+  },
+  {
+   "text": "medieval",
+   "start": 88.792,
+   "end": 89.162
+  },
+  {
+   "text": "plays",
+   "start": 89.162,
+   "end": 89.46
+  },
+  {
+   "text": "about",
+   "start": 89.46,
+   "end": 89.757
+  },
+  {
+   "text": "Adam",
+   "start": 89.757,
+   "end": 90.031
+  },
+  {
+   "text": "and",
+   "start": 90.031,
+   "end": 90.28
+  },
+  {
+   "text": "Eve.",
+   "start": 90.28,
+   "end": 90.529
+  },
+  {
+   "text": "How",
+   "start": 90.8,
+   "end": 91.079
+  },
+  {
+   "text": "do",
+   "start": 91.079,
+   "end": 91.331
+  },
+  {
+   "text": "you",
+   "start": 91.331,
+   "end": 91.61
+  },
+  {
+   "text": "put",
+   "start": 91.61,
+   "end": 91.89
+  },
+  {
+   "text": "the",
+   "start": 91.89,
+   "end": 92.169
+  },
+  {
+   "text": "Garden",
+   "start": 92.169,
+   "end": 92.529
+  },
+  {
+   "text": "of",
+   "start": 92.529,
+   "end": 92.781
+  },
+  {
+   "text": "Eden",
+   "start": 92.781,
+   "end": 93.087
+  },
+  {
+   "text": "on",
+   "start": 93.087,
+   "end": 93.339
+  },
+  {
+   "text": "stage?",
+   "start": 93.339,
+   "end": 93.672
+  },
+  {
+   "text": "Hang",
+   "start": 93.92,
+   "end": 94.237
+  },
+  {
+   "text": "apples",
+   "start": 94.237,
+   "end": 94.61
+  },
+  {
+   "text": "on",
+   "start": 94.61,
+   "end": 94.871
+  },
+  {
+   "text": "a",
+   "start": 94.871,
+   "end": 95.105
+  },
+  {
+   "text": "fir",
+   "start": 95.105,
+   "end": 95.394
+  },
+  {
+   "text": "tree.",
+   "start": 95.394,
+   "end": 95.711
+  },
+  {
+   "text": "Around",
+   "start": 96.0,
+   "end": 96.472
+  },
+  {
+   "text": "sixteen-oh-five,",
+   "start": 96.472,
+   "end": 97.083
+  },
+  {
+   "text": "a",
+   "start": 97.083,
+   "end": 97.378
+  },
+  {
+   "text": "writer",
+   "start": 97.378,
+   "end": 97.85
+  },
+  {
+   "text": "in",
+   "start": 97.85,
+   "end": 98.181
+  },
+  {
+   "text": "Strasbourg",
+   "start": 98.181,
+   "end": 98.791
+  },
+  {
+   "text": "described",
+   "start": 98.791,
+   "end": 99.37
+  },
+  {
+   "text": "real",
+   "start": 99.37,
+   "end": 99.771
+  },
+  {
+   "text": "apples,",
+   "start": 99.771,
+   "end": 100.244
+  },
+  {
+   "text": "paper",
+   "start": 100.244,
+   "end": 100.68
+  },
+  {
+   "text": "roses",
+   "start": 100.68,
+   "end": 101.117
+  },
+  {
+   "text": "and",
+   "start": 101.117,
+   "end": 101.483
+  },
+  {
+   "text": "thin",
+   "start": 101.483,
+   "end": 101.885
+  },
+  {
+   "text": "wafers",
+   "start": 101.885,
+   "end": 102.357
+  },
+  {
+   "text": "hanging",
+   "start": 102.357,
+   "end": 102.865
+  },
+  {
+   "text": "on",
+   "start": 102.865,
+   "end": 103.196
+  },
+  {
+   "text": "Christmas",
+   "start": 103.196,
+   "end": 103.774
+  },
+  {
+   "text": "trees.",
+   "start": 103.774,
+   "end": 104.211
+  },
+  {
+   "text": "Now",
+   "start": 104.64,
+   "end": 104.971
+  },
+  {
+   "text": "take",
+   "start": 104.971,
+   "end": 105.333
+  },
+  {
+   "text": "a",
+   "start": 105.333,
+   "end": 105.6
+  },
+  {
+   "text": "closer",
+   "start": 105.6,
+   "end": 106.026
+  },
+  {
+   "text": "look",
+   "start": 106.026,
+   "end": 106.389
+  },
+  {
+   "text": "at",
+   "start": 106.389,
+   "end": 106.688
+  },
+  {
+   "text": "this",
+   "start": 106.688,
+   "end": 107.05
+  },
+  {
+   "text": "apple,",
+   "start": 107.05,
+   "end": 107.445
+  },
+  {
+   "text": "because",
+   "start": 107.445,
+   "end": 107.903
+  },
+  {
+   "text": "it's",
+   "start": 107.903,
+   "end": 108.266
+  },
+  {
+   "text": "made",
+   "start": 108.266,
+   "end": 108.628
+  },
+  {
+   "text": "of",
+   "start": 108.628,
+   "end": 108.927
+  },
+  {
+   "text": "glass.",
+   "start": 108.927,
+   "end": 109.321
+  },
+  {
+   "text": "In",
+   "start": 109.52,
+   "end": 109.793
+  },
+  {
+   "text": "the",
+   "start": 109.793,
+   "end": 110.096
+  },
+  {
+   "text": "eighteen",
+   "start": 110.096,
+   "end": 110.544
+  },
+  {
+   "text": "hundreds,",
+   "start": 110.544,
+   "end": 110.993
+  },
+  {
+   "text": "glassblowers",
+   "start": 110.993,
+   "end": 111.497
+  },
+  {
+   "text": "in",
+   "start": 111.497,
+   "end": 111.77
+  },
+  {
+   "text": "Lauscha,",
+   "start": 111.77,
+   "end": 112.189
+  },
+  {
+   "text": "Germany,",
+   "start": 112.189,
+   "end": 112.609
+  },
+  {
+   "text": "made",
+   "start": 112.609,
+   "end": 112.94
+  },
+  {
+   "text": "simple",
+   "start": 112.94,
+   "end": 113.33
+  },
+  {
+   "text": "glass",
+   "start": 113.33,
+   "end": 113.691
+  },
+  {
+   "text": "balls,",
+   "start": 113.691,
+   "end": 114.052
+  },
+  {
+   "text": "and",
+   "start": 114.052,
+   "end": 114.355
+  },
+  {
+   "text": "painted",
+   "start": 114.355,
+   "end": 114.774
+  },
+  {
+   "text": "glass",
+   "start": 114.774,
+   "end": 115.135
+  },
+  {
+   "text": "copies",
+   "start": 115.135,
+   "end": 115.525
+  },
+  {
+   "text": "of",
+   "start": 115.525,
+   "end": 115.798
+  },
+  {
+   "text": "the",
+   "start": 115.798,
+   "end": 116.101
+  },
+  {
+   "text": "fruit",
+   "start": 116.101,
+   "end": 116.461
+  },
+  {
+   "text": "and",
+   "start": 116.461,
+   "end": 116.764
+  },
+  {
+   "text": "nuts",
+   "start": 116.764,
+   "end": 117.095
+  },
+  {
+   "text": "people",
+   "start": 117.095,
+   "end": 117.486
+  },
+  {
+   "text": "hung",
+   "start": 117.486,
+   "end": 117.817
+  },
+  {
+   "text": "on",
+   "start": 117.817,
+   "end": 118.09
+  },
+  {
+   "text": "their",
+   "start": 118.09,
+   "end": 118.451
+  },
+  {
+   "text": "trees.",
+   "start": 118.451,
+   "end": 118.812
+  },
+  {
+   "text": "Later,",
+   "start": 119.28,
+   "end": 119.677
+  },
+  {
+   "text": "they",
+   "start": 119.677,
+   "end": 120.042
+  },
+  {
+   "text": "coated",
+   "start": 120.042,
+   "end": 120.472
+  },
+  {
+   "text": "the",
+   "start": 120.472,
+   "end": 120.804
+  },
+  {
+   "text": "insides",
+   "start": 120.804,
+   "end": 121.266
+  },
+  {
+   "text": "with",
+   "start": 121.266,
+   "end": 121.631
+  },
+  {
+   "text": "silver,",
+   "start": 121.631,
+   "end": 122.06
+  },
+  {
+   "text": "turning",
+   "start": 122.06,
+   "end": 122.522
+  },
+  {
+   "text": "each",
+   "start": 122.522,
+   "end": 122.887
+  },
+  {
+   "text": "ornament",
+   "start": 122.887,
+   "end": 123.381
+  },
+  {
+   "text": "into",
+   "start": 123.381,
+   "end": 123.746
+  },
+  {
+   "text": "a",
+   "start": 123.746,
+   "end": 124.014
+  },
+  {
+   "text": "tiny",
+   "start": 124.014,
+   "end": 124.379
+  },
+  {
+   "text": "curved",
+   "start": 124.379,
+   "end": 124.809
+  },
+  {
+   "text": "mirror.",
+   "start": 124.809,
+   "end": 125.238
+  },
+  {
+   "text": "And",
+   "start": 126.0,
+   "end": 126.309
+  },
+  {
+   "text": "what",
+   "start": 126.309,
+   "end": 126.648
+  },
+  {
+   "text": "did",
+   "start": 126.648,
+   "end": 126.957
+  },
+  {
+   "text": "those",
+   "start": 126.957,
+   "end": 127.326
+  },
+  {
+   "text": "mirrors",
+   "start": 127.326,
+   "end": 127.754
+  },
+  {
+   "text": "reflect?",
+   "start": 127.754,
+   "end": 128.183
+  },
+  {
+   "text": "Real",
+   "start": 128.48,
+   "end": 128.901
+  },
+  {
+   "text": "candles,",
+   "start": 128.901,
+   "end": 129.433
+  },
+  {
+   "text": "right",
+   "start": 129.433,
+   "end": 129.891
+  },
+  {
+   "text": "there",
+   "start": 129.891,
+   "end": 130.348
+  },
+  {
+   "text": "on",
+   "start": 130.348,
+   "end": 130.695
+  },
+  {
+   "text": "the",
+   "start": 130.695,
+   "end": 131.078
+  },
+  {
+   "text": "branches.",
+   "start": 131.078,
+   "end": 131.648
+  },
+  {
+   "text": "Of",
+   "start": 132.4,
+   "end": 132.673
+  },
+  {
+   "text": "course,",
+   "start": 132.673,
+   "end": 133.062
+  },
+  {
+   "text": "one",
+   "start": 133.062,
+   "end": 133.363
+  },
+  {
+   "text": "flame",
+   "start": 133.363,
+   "end": 133.723
+  },
+  {
+   "text": "could",
+   "start": 133.723,
+   "end": 134.084
+  },
+  {
+   "text": "also",
+   "start": 134.084,
+   "end": 134.414
+  },
+  {
+   "text": "set",
+   "start": 134.414,
+   "end": 134.716
+  },
+  {
+   "text": "the",
+   "start": 134.716,
+   "end": 135.018
+  },
+  {
+   "text": "whole",
+   "start": 135.018,
+   "end": 135.378
+  },
+  {
+   "text": "tree",
+   "start": 135.378,
+   "end": 135.709
+  },
+  {
+   "text": "on",
+   "start": 135.709,
+   "end": 135.981
+  },
+  {
+   "text": "fire.",
+   "start": 135.981,
+   "end": 136.312
+  },
+  {
+   "text": "In",
+   "start": 136.72,
+   "end": 137.033
+  },
+  {
+   "text": "eighteen",
+   "start": 137.033,
+   "end": 137.548
+  },
+  {
+   "text": "eighty-two,",
+   "start": 137.548,
+   "end": 138.097
+  },
+  {
+   "text": "Edison's",
+   "start": 138.097,
+   "end": 138.611
+  },
+  {
+   "text": "partner",
+   "start": 138.611,
+   "end": 139.093
+  },
+  {
+   "text": "Edward",
+   "start": 139.093,
+   "end": 139.54
+  },
+  {
+   "text": "Johnson",
+   "start": 139.54,
+   "end": 140.022
+  },
+  {
+   "text": "wrapped",
+   "start": 140.022,
+   "end": 140.503
+  },
+  {
+   "text": "his",
+   "start": 140.503,
+   "end": 140.85
+  },
+  {
+   "text": "tree",
+   "start": 140.85,
+   "end": 141.23
+  },
+  {
+   "text": "in",
+   "start": 141.23,
+   "end": 141.544
+  },
+  {
+   "text": "eighty",
+   "start": 141.544,
+   "end": 141.992
+  },
+  {
+   "text": "electric",
+   "start": 141.992,
+   "end": 142.506
+  },
+  {
+   "text": "bulbs,",
+   "start": 142.506,
+   "end": 142.921
+  },
+  {
+   "text": "red,",
+   "start": 142.921,
+   "end": 143.268
+  },
+  {
+   "text": "white",
+   "start": 143.268,
+   "end": 143.682
+  },
+  {
+   "text": "and",
+   "start": 143.682,
+   "end": 144.029
+  },
+  {
+   "text": "blue.",
+   "start": 144.029,
+   "end": 144.409
+  },
+  {
+   "text": "He",
+   "start": 144.96,
+   "end": 145.26
+  },
+  {
+   "text": "even",
+   "start": 145.26,
+   "end": 145.624
+  },
+  {
+   "text": "made",
+   "start": 145.624,
+   "end": 145.988
+  },
+  {
+   "text": "the",
+   "start": 145.988,
+   "end": 146.32
+  },
+  {
+   "text": "whole",
+   "start": 146.32,
+   "end": 146.717
+  },
+  {
+   "text": "tree",
+   "start": 146.717,
+   "end": 147.081
+  },
+  {
+   "text": "spin.",
+   "start": 147.081,
+   "end": 147.445
+  },
+  {
+   "text": "Now",
+   "start": 147.76,
+   "end": 148.084
+  },
+  {
+   "text": "look",
+   "start": 148.084,
+   "end": 148.439
+  },
+  {
+   "text": "back",
+   "start": 148.439,
+   "end": 148.794
+  },
+  {
+   "text": "at",
+   "start": 148.794,
+   "end": 149.087
+  },
+  {
+   "text": "that",
+   "start": 149.087,
+   "end": 149.442
+  },
+  {
+   "text": "newspaper",
+   "start": 149.442,
+   "end": 149.953
+  },
+  {
+   "text": "picture.",
+   "start": 149.953,
+   "end": 150.402
+  },
+  {
+   "text": "What's",
+   "start": 150.96,
+   "end": 151.399
+  },
+  {
+   "text": "at",
+   "start": 151.399,
+   "end": 151.706
+  },
+  {
+   "text": "the",
+   "start": 151.706,
+   "end": 152.046
+  },
+  {
+   "text": "very",
+   "start": 152.046,
+   "end": 152.419
+  },
+  {
+   "text": "top?",
+   "start": 152.419,
+   "end": 152.759
+  },
+  {
+   "text": "An",
+   "start": 153.04,
+   "end": 153.361
+  },
+  {
+   "text": "angel,",
+   "start": 153.361,
+   "end": 153.786
+  },
+  {
+   "text": "holding",
+   "start": 153.786,
+   "end": 154.279
+  },
+  {
+   "text": "a",
+   "start": 154.279,
+   "end": 154.566
+  },
+  {
+   "text": "wreath",
+   "start": 154.566,
+   "end": 155.025
+  },
+  {
+   "text": "in",
+   "start": 155.025,
+   "end": 155.346
+  },
+  {
+   "text": "each",
+   "start": 155.346,
+   "end": 155.737
+  },
+  {
+   "text": "hand.",
+   "start": 155.737,
+   "end": 156.127
+  },
+  {
+   "text": "Other",
+   "start": 156.32,
+   "end": 156.675
+  },
+  {
+   "text": "trees",
+   "start": 156.675,
+   "end": 157.03
+  },
+  {
+   "text": "get",
+   "start": 157.03,
+   "end": 157.328
+  },
+  {
+   "text": "a",
+   "start": 157.328,
+   "end": 157.568
+  },
+  {
+   "text": "star",
+   "start": 157.568,
+   "end": 157.894
+  },
+  {
+   "text": "instead,",
+   "start": 157.894,
+   "end": 158.307
+  },
+  {
+   "text": "and",
+   "start": 158.307,
+   "end": 158.605
+  },
+  {
+   "text": "both",
+   "start": 158.605,
+   "end": 158.931
+  },
+  {
+   "text": "go",
+   "start": 158.931,
+   "end": 159.2
+  },
+  {
+   "text": "back",
+   "start": 159.2,
+   "end": 159.526
+  },
+  {
+   "text": "to",
+   "start": 159.526,
+   "end": 159.795
+  },
+  {
+   "text": "the",
+   "start": 159.795,
+   "end": 160.093
+  },
+  {
+   "text": "Bible's",
+   "start": 160.093,
+   "end": 160.505
+  },
+  {
+   "text": "story",
+   "start": 160.505,
+   "end": 160.861
+  },
+  {
+   "text": "of",
+   "start": 160.861,
+   "end": 161.129
+  },
+  {
+   "text": "Jesus's",
+   "start": 161.129,
+   "end": 161.542
+  },
+  {
+   "text": "birth.",
+   "start": 161.542,
+   "end": 161.897
+  },
+  {
+   "text": "What's",
+   "start": 162.24,
+   "end": 162.565
+  },
+  {
+   "text": "the",
+   "start": 162.565,
+   "end": 162.818
+  },
+  {
+   "text": "story",
+   "start": 162.818,
+   "end": 163.119
+  },
+  {
+   "text": "behind",
+   "start": 163.119,
+   "end": 163.444
+  },
+  {
+   "text": "your",
+   "start": 163.444,
+   "end": 163.721
+  },
+  {
+   "text": "favorite",
+   "start": 163.721,
+   "end": 164.095
+  },
+  {
+   "text": "ornament?",
+   "start": 164.095,
+   "end": 164.47
+  }
+ ]
+}
