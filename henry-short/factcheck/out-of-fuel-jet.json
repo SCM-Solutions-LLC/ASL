@@ -192,8 +192,8 @@
       "claim": "And a pound is less than half a kilogram.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (Lockwood Board of Inquiry, Final Report, April 1985; full text via PDF reader)",
-      "note": "The inquiry's own conversion, 'divided by 2.2', makes a pound about 0.45 kg. The cited NIST page (0.45359237 kg) could not be opened in this pass; the claim does not depend on it."
+      "source_checked": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9; https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (Lockwood Board of Inquiry, Final Report, April 1985; full text via PDF reader)",
+      "note": "NIST Appendix B.9 gives pound (avoirdupois) (lb) to kilogram as 4.535 924 E-01, i.e. 0.4536 kg, under 0.5 kg. The inquiry agrees: 'divided by 2.2'."
     },
     {
       "n": 25,
@@ -239,9 +239,9 @@
       "n": 30,
       "claim": "But sixteen years later, NASA lost a spacecraft at Mars, because software used pounds instead of metric units.",
       "where": "spoken",
-      "verdict": "unverified",
-      "source_checked": "none opened: https://llis.nasa.gov/lesson/641 and https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf could not be reached (host blocked in this environment; Firecrawl credits used up)",
-      "note": "NASA report not read, so not confirmed. The interval 1983 to 1999 is sixteen years. To pass: open the cited report and check the 1999 loss date, the root-cause sentence, and that the unit was pound-force seconds, so that 'pounds' is a fair simplification."
+      "verdict": "confirmed",
+      "source_checked": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (NASA Mars Climate Orbiter Mishap Investigation Board, Phase I Report, November 10, 1999; text via PDF reader)",
+      "note": "'the root cause for the loss of the MCO spacecraft was the failure to use metric units in the coding of a ground software file'; the data were in 'English units of pound-seconds (lbf-s)' instead of newton-seconds. Lost September 23, 1999, sixteen years after 1983. 'Pounds' here means pounds of force (in pound-seconds), not weight of fuel: a fair simplification, as the script says only 'pounds instead of metric units'. The board also lists contributing causes; the units error is its single root cause."
     },
     {
       "n": 31,
@@ -311,9 +311,9 @@
       "n": 39,
       "claim": "A spacecraft was lost at Mars in 1999.",
       "where": "on-screen: MARS, 1999 (orbiter passing low)",
-      "verdict": "unverified",
-      "source_checked": "none opened: https://llis.nasa.gov/lesson/641 and https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf could not be reached (host blocked in this environment; Firecrawl credits used up)",
-      "note": "NASA report not read, so the year and the low pass over Mars are not confirmed. To pass: check both in the cited report."
+      "verdict": "confirmed",
+      "source_checked": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (NASA Mars Climate Orbiter Mishap Investigation Board, Phase I Report, November 10, 1999; text via PDF reader)",
+      "note": "'On September 23, 1999 the MCO mission was lost when it entered the Martian atmosphere on a lower than expected trajectory.' It 'either was destroyed in the atmosphere or re-entered heliocentric space', so showing a low pass and not the end is right."
     },
     {
       "n": 40,
@@ -330,6 +330,22 @@
       "verdict": "confirmed",
       "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (Lockwood Board of Inquiry, Final Report, April 1985; full text via PDF reader)",
       "note": "Staging with no historical claim. A fuel truck is consistent with the report (a fueller refers to the litres 'in his truck')."
+    },
+    {
+      "n": 42,
+      "claim": "THEY CHECKED THE FUEL TWICE",
+      "where": "cover and thumbnail headline",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (Lockwood Board of Inquiry, Final Report, April 1985; full text via PDF reader)",
+      "note": "True standing alone: 'a drip check to be made both in Montreal and in Ottawa', each 'a joint effort on the part of the flight crew and the maintenance personnel'. 'They' is flight and ground crew together; 'twice' counts the two airports (Montreal alone had three stick readings)."
+    },
+    {
+      "n": 43,
+      "claim": "How Did This Jet Run Out of Fuel Mid-Flight?",
+      "where": "YouTube title",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (Lockwood Board of Inquiry, Final Report, April 1985; full text via PDF reader)",
+      "note": "Premise true: 'As a result, the aircraft ran out of fuel in flight'; 'ran out of fuel over Red Lake, Ontario, about halfway to its destination.'"
     }
   ]
 }
