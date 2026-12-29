@@ -172,11 +172,11 @@ def shot_cover():
     wide = args.size[0] > args.size[1]
     sky((1.0, 0.46, 0.16), (0.40, 0.44, 0.72), (0.03, 0.10, 0.34), 0.9, 4.2, (0.70, -0.55, 0.30))
     j, m = Jet().dead(), cloudm()
-    deck(m, -3.2, 44)
+    deck(m, -3.2, 44) if wide else deck(m, -3.1, 60, 8)
     if wide:
         camera((6.2, -1.3, -0.75), (0.6, 0.0, 0.30), 33, 8.0, (1.6, 0, 0))
     else:
-        camera((6.2, -1.3, -0.65), (0.6, 0.0, -0.10), 45, 8.0, (1.6, 0, 0))
+        camera((6.3, -1.3, 0.35), (0.6, 0.0, 0.02), 45, 8.0, (1.6, 0, 0))
 
     def frame(t):
         j.at((0, 0, -0.05), 0.0, -0.045, 0.13)
@@ -1197,7 +1197,7 @@ def shot_compare():
     camera((0.0, -4.9, 1.60), (0.0, 0, 1.36), 48, 4.0, (0, -0.1, 1.5))
 
     def frame(t):
-        T = 1.9
+        T = 4.1  # they turn to each other on the word "compare"
         for p, pad, x, s, sd in ((m, pads[0], -0.50, -1, 1.3), (cap, pads[1], 0.50, 1, 2.6)):
             yaw = s * (0.42 - 1.02 * float(keys(t, (T, 0), (T + 0.7, 1))))
             wr = 0.02 * math.sin(9 * t) * (1 if 0.5 < t < T - 0.2 else 0)
