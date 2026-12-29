@@ -1,0 +1,303 @@
+{
+  "script": "script/out-of-fuel-jet.txt",
+  "sha256": "ecf837b45c24c49245ba0b672c639480e2dde3742c80e12e5239e2277713bad2",
+  "checked": "2026-12-29",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "In 1983, a passenger jet lost both engines at 35,000 feet.",
+      "where": "spoken (hook)",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "23 July 1983. The left engine failed, then the right, and the report puts the aircraft at 35,000 feet at that point. True on its own at second two (A4)."
+    },
+    {
+      "n": 2,
+      "claim": "Its fuel gauges were blank before takeoff.",
+      "where": "spoken (hook)",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "Pearson left Montreal and later Ottawa with blank gauges. They had worked on the previous flight and went blank on the ground in Montreal."
+    },
+    {
+      "n": 3,
+      "claim": "But the crew had checked the fuel by hand. Twice.",
+      "where": "spoken (hook)",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "Measuring-stick checks at both Montreal and Ottawa, a joint effort of flight crew and maintenance staff. 'Twice' means the two stops: the sticks were pulled three times in Montreal alone. Technicians pulled the sticks; the pilots worked on the sums."
+    },
+    {
+      "n": 4,
+      "claim": "It's July. Air Canada Flight 143 is crossing Canada with 61 passengers on board.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "AC 143, Montreal to Edmonton via Ottawa, 23 July 1983; 61 passengers, 6 cabin crew, 2 pilots."
+    },
+    {
+      "n": 5,
+      "claim": "At 41,000 feet, a warning appears: low fuel pressure.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "Instruments warned of low fuel pressure in the left fuel pump; the captain then began the descent from 41,000 feet."
+    },
+    {
+      "n": 6,
+      "claim": "Captain Robert Pearson turns for Winnipeg, 120 miles away.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "He decided at once to divert to Winnipeg, then 120 miles away."
+    },
+    {
+      "n": 7,
+      "claim": "But within minutes, the left engine dies. Then the right.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "Same order and same timing in the report."
+    },
+    {
+      "n": 8,
+      "claim": "With no power, the main screens go blank.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "No electricity, so the electronic cockpit gauges went blank and only stand-by instruments remained. 'Main' correctly leaves room for those."
+    },
+    {
+      "n": 9,
+      "claim": "The jet is now a glider, and Winnipeg is too far.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "Both engines out; it soon became evident that they could not make Winnipeg."
+    },
+    {
+      "n": 10,
+      "claim": "Twelve miles away, there's an old air base called Gimli.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "Redirected to Gimli, some 12 miles away; a disused military base. The 12 miles applies at the redirection, as the script orders it, not at the engine failure (45 miles)."
+    },
+    {
+      "n": 11,
+      "claim": "But part of that runway is now a drag racing strip.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "The far end of the runway had been adapted as a drag racing strip."
+    },
+    {
+      "n": 12,
+      "claim": "And just past it, families are camping in tents.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "Racing drivers and their families were staying the weekend just beyond the strip, in tents and caravans."
+    },
+    {
+      "n": 13,
+      "claim": "With no engines, there's only one chance to land.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "The report says there was only one chance at a landing."
+    },
+    {
+      "n": 14,
+      "claim": "Luckily, Captain Pearson also flies gliders.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "The report names gliding as one of his skills and refers to his skill as a glider pilot."
+    },
+    {
+      "n": 15,
+      "claim": "So he turns the jet partly sideways. The extra drag slows it down, and it sinks faster.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages); FAA-H-8083-3C ch. 9, Intentional Slips, https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/10_afh_ch9.pdf",
+      "note": "The report: a side-slip to lose height and speed, done on final approach. The FAA: a slipping airplane flies sideways through the air, drag rises markedly, it descends rapidly, and a slip can rapidly reduce airspeed where flaps are inoperative, as they were here."
+    },
+    {
+      "n": 16,
+      "claim": "The wheels hit the runway. The nose wheel folds, and the nose scrapes along the concrete.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "The main wheels were locked; the nose wheel was not and collapsed on contact. The bottom of the nose rubbed on the concrete runway."
+    },
+    {
+      "n": 17,
+      "claim": "That helps stop the jet before it reaches the families.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "The report says the friction helped slow the aircraft and averted disaster to people at the far end; it stopped before reaching them. 'Helps' is the right strength."
+    },
+    {
+      "n": 18,
+      "claim": "Everyone on board survives.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "No loss of life and no significant physical injuries."
+    },
+    {
+      "n": 19,
+      "claim": "So where was all the fuel? It was never there.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "About 20,000 litres should have been added in Montreal and about 5,000 were. The missing fuel was never loaded; the script soon states that the tanks held half of what was believed, so it does not suggest empty tanks at takeoff."
+    },
+    {
+      "n": 20,
+      "claim": "The crew had measured litres.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "Simplified but not changed: the sticks read centimetres, which a table turned into litres. The report itself describes the mix-up as one from volume to weight measurements."
+    },
+    {
+      "n": 21,
+      "claim": "But this new jet counted its fuel by weight, in kilograms.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "The 767s were ordered with gauges in kilograms, 4 of 12 delivered. The older fleet also used weight, but in pounds; the line does not deny that."
+    },
+    {
+      "n": 22,
+      "claim": "So they multiplied. But the number they were given turned litres into pounds.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "The factor supplied was 1.77 (1.78 in Ottawa), which converts litres to pounds; everyone took the result for kilograms."
+    },
+    {
+      "n": 23,
+      "claim": "And a pound is less than half a kilogram.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "NIST SP 811 Appendix B.8, https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+      "note": "1 lb = 0.4535924 kg."
+    },
+    {
+      "n": 24,
+      "claim": "So they took off with only half the fuel they thought they had.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "The report says this of both departures. Exact ratio 1/2.2, about 45 percent; 'half' is the report's own rounding."
+    },
+    {
+      "n": 25,
+      "claim": "Nobody had trained them to do that sum.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "Neither maintenance personnel nor flight crew had training in converting the readings to litres and then kilograms; stated for Montreal, and lack of training is repeated for Ottawa."
+    },
+    {
+      "n": 26,
+      "claim": "If your gauges were blank, but the math said you had enough, would you have taken off?",
+      "where": "spoken (closing question)",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "The premise holds: blank gauges, and calculated figures that matched what the crew expected. The script does not mention that the equipment list prohibited departure with blank gauges; the line asks a question and does not claim it was allowed."
+    },
+    {
+      "n": 27,
+      "claim": "CAPTAIN ROBERT PEARSON",
+      "where": "on-screen: name plate",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "Name and rank as in the report."
+    },
+    {
+      "n": 28,
+      "claim": "WINNIPEG",
+      "where": "on-screen: map tag",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "The first diversion target. Name checked only; the tag's position on the map was not supplied."
+    },
+    {
+      "n": 29,
+      "claim": "GIMLI",
+      "where": "on-screen: map tag",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "The landing site, on the western shore of Lake Winnipeg. Name checked only; the tag's position on the map was not supplied."
+    },
+    {
+      "n": 30,
+      "claim": "1 LITRE OF JET FUEL = 1.77 POUNDS",
+      "where": "on-screen: 1 LITRE OF JET FUEL / 1.77 POUNDS",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "The report gives 1.77 lb per litre, varying slightly with temperature."
+    },
+    {
+      "n": 31,
+      "claim": "1 LITRE OF JET FUEL = 0.8 KILOGRAMS",
+      "where": "on-screen: 1 LITRE OF JET FUEL / 0.8 KILOGRAMS",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages); NIST SP 811 Appendix B.8, https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+      "note": "The report gives about 0.8. Cross-check: 1.77 x 0.4535924 = 0.803 kg."
+    },
+    {
+      "n": 32,
+      "claim": "LOW FUEL PRESSURE",
+      "where": "on-screen: warning panel",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "Matches the warning the report describes. The panel's appearance is an illustration, not a checked replica."
+    },
+    {
+      "n": 33,
+      "claim": "LITRES",
+      "where": "on-screen: jug label",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "Fuel in Canada was delivered and measured by volume in litres."
+    },
+    {
+      "n": 34,
+      "claim": "lb and kg",
+      "where": "on-screen: dial labels",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "The two weight units that were confused."
+    },
+    {
+      "n": 35,
+      "claim": "1 lb and 1 kg on a balance, the 1 kg side lower",
+      "where": "on-screen: balance weights",
+      "verdict": "confirmed",
+      "source_checked": "NIST SP 811 Appendix B.8, https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8",
+      "note": "1 kg is about 2.2 lb, so the kilogram side hangs lower."
+    },
+    {
+      "n": 36,
+      "claim": "THEY CHECKED THE FUEL TWICE",
+      "where": "on-screen: cover text",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "As claim 3: fuel checks at Montreal and again at Ottawa."
+    },
+    {
+      "n": 37,
+      "claim": "How Did This Jet Run Out of Fuel Mid-Flight?",
+      "where": "on-screen: title",
+      "verdict": "confirmed",
+      "source_checked": "Lockwood Board of Inquiry Final Report (April 1985), https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (own full scrape, 208 pages)",
+      "note": "The report says the aircraft ran out of fuel in flight; both tanks were found dry."
+    }
+  ]
+}

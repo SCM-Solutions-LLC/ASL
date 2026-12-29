@@ -1,0 +1,94 @@
+In 1983, a passenger jet lost both engines at 35,000 feet.
+Its fuel gauges were blank before takeoff.
+But the crew had checked the fuel by hand. Twice.
+So what went wrong?
+It's July. Air Canada Flight 143 is crossing Canada with 61 passengers on board.
+At 41,000 feet, a warning appears: low fuel pressure.
+Captain Robert Pearson turns for Winnipeg, 120 miles away.
+But within minutes, the left engine dies. Then the right.
+With no power, the main screens go blank.
+The jet is now a glider, and Winnipeg is too far.
+Twelve miles away, there's an old air base called Gimli.
+But part of that runway is now a drag racing strip. And just past it, families are camping in tents.
+With no engines, there's only one chance to land.
+Luckily, Captain Pearson also flies gliders.
+So he turns the jet partly sideways. The extra drag slows it down, and it sinks faster.
+The wheels hit the runway. The nose wheel folds, and the nose scrapes along the concrete.
+That helps stop the jet before it reaches the families.
+Everyone on board survives.
+So where was all the fuel?
+It was never there.
+The crew had measured litres. But this new jet counted its fuel by weight, in kilograms.
+So they multiplied. But the number they were given turned litres into pounds.
+And a pound is less than half a kilogram.
+So they took off with only half the fuel they thought they had.
+Nobody had trained them to do that sum.
+If your gauges were blank, but the math said you had enough, would you have taken off?
+---
+SOURCES (for approval: every claim in the script, with the number behind it)
+
+Sources, read 2026-12-28 and 2026-12-29 (ET):
+- INQUIRY: Final Report of the Board of Inquiry into Air Canada Boeing 767 C-GAUN accident, Gimli, Manitoba,
+  July 23, 1983. Commissioner: the Honourable Mr. Justice George H. Lockwood, April 1985. The copy hosted by the
+  US Federal Aviation Administration: https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf
+  (208 pages, primary document, read in full text; the text is not copied into this repository).
+- FAA: Airplane Flying Handbook (FAA-H-8083-3C), chapter 9, "Intentional Slips",
+  https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/10_afh_ch9.pdf
+- NIST: 1 pound = 0.453 592 37 kilogram exactly, NIST Special Publication 811, Appendix B,
+  https://www.nist.gov/pml/special-publication-811
+
+1. "In 1983, a passenger jet lost both engines at 35,000 feet." INQUIRY: July 23, 1983; left engine failed, then the
+   right; "The aircraft was then at 35,000 feet, 65 miles from Winnipeg and 45 miles from Gimli."
+2. "Its fuel gauges were blank before takeoff." INQUIRY: Pearson "left Montreal and later left Ottawa with blank fuel gauges".
+3. "the crew had checked the fuel by hand. Twice." INQUIRY: measuring sticks in the tanks, in Montreal and again in
+   Ottawa, "a joint effort on the part of the flight crew and the maintenance personnel". "The crew" here is
+   flight crew and ground crew together.
+5. "It's July. Air Canada Flight 143 is crossing Canada with 61 passengers on board." INQUIRY: AC 143, Montreal to
+   Edmonton with a stop at Ottawa; 61 passengers, 8 crew.
+6. "At 41,000 feet, a warning appears: low fuel pressure." INQUIRY: instruments "warned of low fuel pressure in the left
+   fuel pump"; the descent began from 41,000 feet.
+7. "Captain Robert Pearson turns for Winnipeg, 120 miles away." INQUIRY: "at once decided to divert the flight to
+   Winnipeg, then 120 miles away".
+8. "within minutes, the left engine dies. Then the right." INQUIRY: "Within minutes, the left engine failed, followed by
+   failure of the right engine."
+9. "With no power, the main screens go blank." INQUIRY: "Without power to generate electricity all the
+   electronic gauges in the cockpit became blank, leaving only stand-by instruments": compass, artificial horizon,
+   airspeed indicator, altimeter.
+10. "now a glider, and Winnipeg is too far." INQUIRY: "It soon became evident that they would not be able to make it to Winnipeg."
+11. "Twelve miles away, there's an old air base called Gimli." INQUIRY: "redirected the aircraft towards Gimli, some
+   12 miles away"; "a disused military base".
+12. "part of that runway is now a drag racing strip. And just past it, families are camping in tents."
+   INQUIRY: the far end of the runway "has been adapted for use as a drag racing strip. Just beyond the strip used for
+   racing, drag racing drivers and their families were staying for the weekend in tents and caravans."
+   CBC's archive page says go-cart races were running on the runway that day; the report does not, so the script does not.
+13. "only one chance to land." INQUIRY: "There was only one chance at a landing."
+14. "also flies gliders." INQUIRY: "one of Captain Pearson's skills is gliding ... his skill as a glider pilot".
+15. "he turns the jet partly sideways. The extra drag slows it down, and it sinks faster."
+   INQUIRY: "using gliding techniques"; a "side-slip to lose height and speed ... This the Captain did on the final approach".
+   FAA: an airplane in a slip "is in fact flying sideways through the air", with "a marked increase in drag", and a slip can
+   rapidly reduce airspeed where wing flaps do not work.
+16-17. "The nose wheel folds, and the nose scrapes along the concrete. That helps stop the jet before it reaches
+   the families." INQUIRY: the nose wheel was not locked and "immediately collapsed"; the failure "helped to slow down the aircraft ... because of the
+   friction caused by contact of the bottom of the nose with the concrete runway. This averted disaster to people at the
+   far end of the runway"; "the aircraft came to a stop before it reached them".
+18. "Everyone on board survives." INQUIRY: "there was no loss of life, nor were there any significant physical injuries."
+20. "It was never there." INQUIRY: about 20,000 litres were needed in Montreal and about 5,000 were added.
+21. "The crew had measured litres. But this new jet counted its fuel by weight, in kilograms." INQUIRY: stick readings in
+   centimetres were turned into litres with a table; the 767, new to the airline (4 of 12 delivered), was ordered with
+   gauges in kilograms, and its take-off weight was worked out in kilograms; older types used pounds.
+22. "the number they were given turned litres into pounds." INQUIRY: the factor supplied was 1.77, "the figure used to
+   convert litres to pounds"; for kilograms it is about 0.8.
+23. "a pound is less than half a kilogram." NIST: 0.4536 kg. INQUIRY: "divided by 2.2".
+24. "only half the fuel they thought they had." INQUIRY: "the aircraft left each airport in turn with only half the
+   amount of fuel the flight crew thought they had".
+25. "Nobody had trained them to do that sum." INQUIRY: "Neither the maintenance personnel nor the flight crew had had any
+   training" in converting litres to kilograms.
+
+Left out on purpose: the report calls the "metric mix-up" label simplistic. It also blames the blank gauges (a faulty
+processor, and a misunderstanding about whether the jet could legally fly), training and communication. The script keeps
+the blank gauges, the number supplied and the missing training, and does not say who was to blame.
+
+PEOPLE (C4): Robert Pearson is a real person, named in the public inquiry. The clay figure is invented, not a likeness.
+ON SCREEN: name plate "CAPTAIN ROBERT PEARSON"; map tags "WINNIPEG" and "GIMLI"; tags "1 LITRE OF JET FUEL", "1.77 POUNDS" and
+"0.8 KILOGRAMS" over one jug on two scales (INQUIRY: 1.77 lbs. per litre; about 0.8 for kilograms).
+VISUALS: clay-style 3D scenes; the cockpit, cabin, camp and staging are invented and not to scale.
