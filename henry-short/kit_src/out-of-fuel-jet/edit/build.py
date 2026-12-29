@@ -4,6 +4,7 @@ Each shot is a folder of numbered frames (scenes.py --clip 0 END). Times are sec
 import argparse
 import subprocess
 import sys
+from multiprocessing import Pool
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
@@ -14,12 +15,24 @@ CUTS = [("jet", 0), ("crew", 3.2), ("gauges", 5.25), ("sticks", 7.75), ("what", 
 CARD, END = 99.5, 102.2
 # tag, from, to, centre x and y on a 1080 x 1920 picture (drawn by tags.py)
 TAGS = [("name", 23.65, 25.45, 540, 330), ("winnipeg", 25.85, 27.85, 290, 1105), ("winnipeg", 38.95, 42.4, 290, 1105), ("gimli", 40.95, 42.4, 270, 500),
-        ("litre", 81.75, 85.35, 540, 400), ("pounds", 83.1, 85.35, 285, 1335), ("kilograms", 83.7, 85.35, 795, 1335)]
+        ("litre", 81.75, 85.35, 540, 400), ("pounds", 83.1, 85.35, 285, 1360), ("kilograms", 83.7, 85.35, 795, 1360)]
 # sound, time, volume, playback rate
 FX = [("rumble", 0.0, 0.3, 0.8), ("whoosh", 1.45, 0.4, 0.55), ("whoosh", 2.25, 0.45, 0.5), ("tap", 6.2, 0.5, 1.0), ("tap", 6.6, 0.5, 1.0), ("tap", 7.45, 0.45, 0.95), ("flick", 9.0, 0.25, 0.8), ("whoosh", 13.35, 0.25, 0.7), ("flick", 20.7, 0.45, 0.9), ("flick", 21.17, 0.35, 0.9), ("flick", 21.6, 0.35, 0.9),
       ("pop", 25.75, 0.3, 0.9), ("whoosh", 29.45, 0.5, 0.5), ("whoosh", 31.3, 0.5, 0.45), ("pop", 33.55, 0.35, 0.6), ("whoosh", 35.0, 0.25, 0.6), ("pop", 39.2, 0.3, 1.0), ("whoosh", 48.6, 0.25, 0.6), ("whoosh", 54.9, 0.35, 0.6), ("whoosh", 57.1, 0.3, 0.55),
       ("thud", 60.75, 0.5, 0.6), ("rumble", 60.8, 0.4, 0.8), ("rumble", 61.8, 0.3, 0.9), ("thud", 62.75, 0.55, 0.5), ("dirt", 62.95, 0.5, 0.7), ("dirt", 64.2, 0.4, 0.7), ("rumble", 65.7, 0.3, 0.7), ("dirt", 66.4, 0.3, 0.6),
       ("pop", 72.67, 0.35, 1.3), ("thud", 78.4, 0.3, 1.1), ("whoosh", 81.6, 0.2, 1.3), ("tap", 82.25, 0.45, 0.8), ("tap", 82.65, 0.45, 0.75), ("thud", 86.6, 0.3, 0.8), ("rumble", 88.7, 0.2, 1.2), ("pop", 99.5, 0.3, 1.0)]
+
+# shots whose camera and people hold still for long: a slow one-way push in, so the picture never freezes
+PUSH, AMOUNT = {"cabin", "camp", "stop", "crew", "gauges", "sticks", "what", "warn", "look", "screens", "safe", "empty", "litres", "scales", "balance", "half", "nobody", "ask"}, 0.010  # per second
+
+
+def picture_(job):
+    """One film frame at full size; the crop has fractions of a pixel, so the push is smooth."""
+    from PIL import Image
+    src, dst, size, zoom = job
+    im = Image.open(src).convert("RGB")
+    cx, cy = im.width * 0.5, im.height * 0.42
+    im.resize(size, Image.LANCZOS, box=(cx - cx / zoom, cy - cy / zoom, cx + (im.width - cx) / zoom, cy + (im.height - cy) / zoom)).save(dst, quality=95, subsampling=0)
 
 
 def shots():
@@ -49,16 +62,19 @@ if __name__ == "__main__":
             for old in folder.glob("*.jpg"):
                 old.unlink()
             subprocess.run(["ffmpeg", "-v", "error", "-i", str(clip), "-start_number", "0", "-q:v", "1", str(folder / "%04d.jpg")], check=True)
-    film = a.frames / "film"  # one numbered run of links: a list of stills is read at 25 frames a second, which skips and repeats frames
+    film = a.frames / "film"  # one numbered run of pictures: a list of stills is read at 25 frames a second, which skips and repeats frames
     film.mkdir(exist_ok=True)
     for old in film.glob("*.jpg"):
         old.unlink()
+    jobs = []
     for name, first, n in shots():
         for f in range(n):
             p = (a.frames / name / f"{f // a.every * a.every:04d}.jpg").resolve()
             if not p.exists():
                 raise SystemExit(f"missing frame: {p}")
-            (film / f"{first + f:05d}.jpg").symlink_to(p)
+            jobs.append((p, film / f"{first + f:05d}.jpg", (int(w), int(h)), 1 + AMOUNT * f / FPS if name in PUSH else 1.0))
+    with Pool() as pool:
+        pool.map(picture_, jobs, 16)
 
     cards = sorted(a.card.glob("*.png"))
     digits = len(cards[0].stem.split("-")[-1])

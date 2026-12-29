@@ -68,3 +68,5 @@ If your gauges were blank, but the math said you had enough, would you have take
 - Voice: "warm storyteller", the male narrator Saawan picked on 28 Dec. Synthetic, cloned with Qwen3-TTS, 165 words a minute with the pauses. Every line matches the script in a speech check.
 - What it teaches: a number means nothing without its unit. The figure 1.77 turns litres of jet fuel into pounds; for kilograms it is about 0.8.
 - Two source sites are blocked from the cloud (faa.gov and cbc.ca). Both were read through a web reader instead.
+- Video file: 1080 x 1920, 30 frames a second, 3,066 frames, no frozen stretches of half a second or more, loudness -14.8 LUFS. SHA-256 `c8a209ba54c60b10415b50c48601626a80aae555741a621cec93ae25d18c2209`.
+- The "Render short" workflow covers Remotion shorts only. This one is made in Blender and cut with ffmpeg: `kit_src/out-of-fuel-jet/edit/render.sh`, then `edit/build.py`.

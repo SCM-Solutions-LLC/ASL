@@ -313,8 +313,6 @@ def shot_cabin():
     for s in (-1, 1):
         box((s * 1.27, 1.6, 1.4), (0.14, 7, 3.2), wall, 0.04)
         box((s * 0.95, 1.6, 2.22), (0.80, 7, 0.44), bin_, 0.10)
-        for i in range(5):
-            mesh("window", *egg((s * 1.195, -0.75 + 0.95 * i, 1.50), (0.02, 0.15, 0.20)), glow((1.0, 0.66, 0.38), 2.2))
     box((0, 5.0, 1.4), (3, 0.1, 3.2), wall)
     box((0, 1.6, 2.62), (3, 7, 0.10), wall)
     box((0, 1.6, -0.05), (3, 9, 0.1), clay("carpet", (0.10, 0.13, 0.20), 0.95, 0.08))
@@ -634,7 +632,7 @@ def shot_camp():
 def ground_(k=1.0):
     """The airfield from the air, for the model jet: fields, the lake shore and the runway along +x. The strip starts at x = 0 and is 13 long."""
     box((6, 0, -0.10), (90, 90, 0.2), clay("grass", GRASS, 0.95, 0.15, far=True), 0.02)
-    field_ = [clay("fieldc", c, 0.95, 0.1) for c in ((0.42, 0.36, 0.08), (0.13, 0.22, 0.045), (0.30, 0.34, 0.09))]
+    field_ = [clay("fieldc", c, 0.95, 0.1) for c in ((0.42, 0.36, 0.08), (0.27, 0.17, 0.07), (0.30, 0.34, 0.09))]
     R = np.random.default_rng(11)
     for i in range(26):
         x, y = R.uniform(-14, 30), R.choice([-1, 1]) * R.uniform(4.5, 20)
@@ -675,8 +673,8 @@ def shot_glider():
     sky((0.70, 0.84, 0.98), (0.26, 0.52, 0.90), (0.05, 0.20, 0.56), 0.85, 3.2, (-0.45, -0.7, 0.55), (1.0, 0.93, 0.80))
     box((0, 60, -9.0), (300, 300, 0.3), clay("grass", (0.24, 0.34, 0.08), 0.95, 0.1, far=True), 0.02)
     R = np.random.default_rng(4)
-    cols = [clay("fieldc", c, 0.95, 0.05, far=True) for c in ((0.46, 0.40, 0.10), (0.12, 0.22, 0.05), (0.34, 0.38, 0.12))]
-    land = [(box((0, 0, -8.8 + 0.006 * i), (R.uniform(8, 16), R.uniform(8, 18), 0.04), cols[i % 3], 0.016), R.uniform(-45, 45), R.uniform(6, 90)) for i in range(40)]
+    cols = [clay("fieldc", c, 0.95, 0.05, far=True) for c in ((0.46, 0.40, 0.10), (0.28, 0.18, 0.08), (0.34, 0.38, 0.12))]
+    land = [(box((0, 0, -8.862 + 0.001 * i), (R.uniform(8, 16), R.uniform(8, 18), 0.04), cols[i % 3], 0.016), R.uniform(-45, 45), R.uniform(6, 90)) for i in range(40)]
     m = cloudm()
     far = [(cloud((0, 0, z), k, 20 + i, m), x, y) for i, (x, y, z, k) in enumerate(((-7.5, 17, 3.6, 1.7), (3.0, 22, 5.2, 1.9), (8.5, 16, 1.6, 1.3)))]
     e = empty("glider")
