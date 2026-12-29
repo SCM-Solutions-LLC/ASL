@@ -6,6 +6,7 @@ import bpy
 import numpy as np
 from mathutils import Vector as V
 
+from detail import blades, concrete, crop, flowers, grassy, haze_clouds, jet_detail, treeline
 from kit import A, S, box, capsule, clay, egg, glow, lamp, lump, merge, mesh, tube, world
 
 WHITE_, RED, GREY_, DARK = (0.74, 0.73, 0.69), (0.62, 0.035, 0.022), (0.36, 0.38, 0.41), (0.020, 0.024, 0.032)
@@ -157,6 +158,7 @@ class Jet:
             for o in S.objects:
                 if o.name.split(".")[0] in ("leg", "tyre"):
                     o.hide_render = True
+        jet_detail(self, own)
 
     @staticmethod
     def section(x):
@@ -208,16 +210,35 @@ def sky(low=(1.0, 0.62, 0.36), mid=(0.50, 0.66, 0.86), top=(0.10, 0.27, 0.58), k
     S.collection.objects.link(o)
     o.data.energy, o.data.color, o.data.angle = sun, warm, 0.12
     o.rotation_euler = V(tuple(A(sun_from, float))).to_track_quat("Z", "Y").to_euler()
+    haze_clouds(0.8, 2.2, 1.7)
     return o
 
 
+_CLOUDS = {}
+
+
 def cloud(loc, k=1.0, seed=0, m=None):
-    R = np.random.default_rng(seed)
-    P = [egg((R.uniform(-1.1, 1.1), R.uniform(-0.35, 0.35), R.uniform(-0.06, 0.14)), (R.uniform(0.35, 0.60), R.uniform(0.32, 0.5), R.uniform(0.26, 0.42))) for _ in range(9)]
-    vv, ff = merge(P)
-    vv[:, 2] = np.maximum(vv[:, 2], -0.16 + 0.02 * np.sin(5 * vv[:, 0]))
-    o = mesh("cloud", vv, ff, m or cloudm())
-    o.location, o.scale = loc, (k,) * 3
+    """A heap of billows, large and small. Six shapes are made once and shared."""
+    key = seed % 6
+    if key not in _CLOUDS:
+        R = np.random.default_rng(key)
+        P, big = [], [(A([R.uniform(-1.1, 1.1), R.uniform(-0.35, 0.35), R.uniform(-0.06, 0.14)]), A([R.uniform(0.35, 0.60), R.uniform(0.32, 0.5), R.uniform(0.26, 0.42)])) for _ in range(9)]
+        for c, r in big:
+            P.append(egg(c, r * 0.94))
+            for _ in range(13):
+                d = R.normal(0, 1, 3)
+                d[2] = abs(d[2]) * 0.9 - 0.15
+                d /= np.linalg.norm(d)
+                q = R.uniform(0.11, 0.30)
+                P.append(egg(c + d * r * 0.80, (q, q, q * 0.92)))
+        vv, ff = merge(P)
+        vv[:, 2] = np.maximum(vv[:, 2], -0.16 + 0.02 * np.sin(5 * vv[:, 0]))
+        o = mesh("cloud", vv, ff, m or cloudm())
+        _CLOUDS[key] = o.data
+    else:
+        o = bpy.data.objects.new("cloud", _CLOUDS[key])
+        S.collection.objects.link(o)
+    o.location, o.scale = loc, (k * (1 if seed % 4 < 2 else -1), k * (1 if seed % 2 else -1), k)
     return o
 
 
@@ -278,6 +299,8 @@ class Panel:
         self.warnm = glow((1.0, 0.33, 0.01), 0.0)
         own(e, box((0.0, 0.02, 1.03), (0.78, 0.06, 0.15), rim, 0.02), box((0.0, -0.012, 1.03), (0.70, 0.03, 0.095), self.warnm, 0.014))
         next(n for n in self.warnm.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Base Color"].default_value = (0.06, 0.025, 0.01, 1)
+        import props
+        props.panel_detail(self)
         self.txt = own(e, label("LOW FUEL PRESSURE", (0, -0.030, 1.028), 0.062, clay("ink", (0.012, 0.010, 0.010), 0.6, 0.0)))
 
     def _g(self, col, k):
@@ -342,6 +365,8 @@ def cockpit(night=False):
     mesh("glare", vv, ff, dark)
     box((0, -0.80, 0.35), (2.2, 0.24, 0.9), dark, 0.04)
     world((0.55, 0.66, 0.85), 0.22 if night else 0.36)
+    import props
+    props.cockpit_detail()
     return yoke(0.43), yoke(-0.43)
 
 
@@ -375,6 +400,8 @@ def tent(loc, yaw, col, k=1.0):
     q.modifiers.new("s", "SOLIDIFY").thickness = 0.04
     for x in (o, q):
         x.data.polygons.foreach_set("use_smooth", [False] * len(x.data.polygons))
+    import props
+    props.tent_detail(e, col, k)
     own(e, o, q, mesh("in", [(-w * 0.93, d * 0.9, 0.01), (0, d * 0.9, h * 0.93), (w * 0.93, d * 0.9, 0.01)], [(0, 1, 2)], inside), tube([(0, -d, 0), (0, -d, h + 0.05)], 0.022, clay("pole", (0.55, 0.50, 0.40), 0.5, 0.0)))
     return e
 

@@ -1,11 +1,11 @@
-"""Draws the yellow tags of the out-of-fuel-jet short next to build.py: the name plate, two places and the weights of a litre of fuel."""
+"""Draws the yellow tags of the out-of-fuel-jet short next to build.py: the name plate, the date, three places and the weights of a litre of fuel."""
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
 FONTS = HERE.parents[2] / "public/fonts"
-TAGS = (("name", "CAPTAIN ROBERT PEARSON", 62), ("winnipeg", "WINNIPEG", 60), ("gimli", "GIMLI", 60), ("litre", "1 LITRE OF JET FUEL", 68), ("pounds", "1.77 POUNDS", 54), ("kilograms", "0.8 KILOGRAMS", 54))
+TAGS = (("date", "JULY 23, 1983", 66), ("mars", "MARS, 1999", 66), ("name", "CAPTAIN ROBERT PEARSON", 62), ("winnipeg", "WINNIPEG", 60), ("gimli", "GIMLI", 60), ("litre", "1 LITRE OF JET FUEL", 68), ("pounds", "1.77 POUNDS", 54), ("kilograms", "0.8 KILOGRAMS", 54))
 for name, text, size in TAGS:
     f = ImageFont.truetype(str(next(FONTS.rglob("Inter*lack*.[to]tf"), None) or next(FONTS.rglob("Inter*.[to]tf"))), size)
     a, b, c, d = f.getbbox(text)

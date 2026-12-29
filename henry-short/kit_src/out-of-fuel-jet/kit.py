@@ -1,5 +1,6 @@
 """The clay tools: renderer, camera, lamps, slabs, tubes and rooms. They come from the safety-elevator and accelerator-head shorts."""
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -21,6 +22,8 @@ def setup(pct=100, samples=48):
     r, c = S.render, S.cycles
     r.engine = "CYCLES"
     r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, pct
+    if os.environ.get("THREADS"):  # several shots at once on one processor: one thread each wastes the least
+        r.threads_mode, r.threads = "FIXED", int(os.environ["THREADS"])
     r.image_settings.file_format, r.image_settings.quality = "JPEG", 94
     c.device, c.samples, c.use_adaptive_sampling = "CPU", samples, True
     if sys.platform == "darwin":  # a Mac renders on its own graphics chip
@@ -32,6 +35,7 @@ def setup(pct=100, samples=48):
         c.device = "GPU"
     c.use_denoising, c.denoiser = True, "OPENIMAGEDENOISE"
     if samples <= 4 and sys.platform != "darwin":  # quick drafts on a processor
+        c.denoising_prefilter = "FAST"
         c.use_adaptive_sampling, c.denoising_quality = False, "BALANCED"
     c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces = 3, 2, 1, 1
     c.adaptive_threshold, r.use_persistent_data = 0.05, True

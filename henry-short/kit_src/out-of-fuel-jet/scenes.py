@@ -16,6 +16,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from kit import *  # noqa: E402,F403
 from kit import A, FPS, RF, S, SIZE, Puppet, Trek, blink, box, camera, capsule, clay, co, egg, glow, keys, lamp, merge, fuse, lump, mesh, planted, room, rot, rz, setup, spring, stance, surf, tube, wob, world  # noqa: E402
 from plane import *  # noqa: E402,F403
+import props  # noqa: E402
+from detail import dress, ribbon  # noqa: E402
 
 IDLE = {"L": (0.25, -0.07, 0.75), "R": (-0.25, -0.07, 0.75)}
 WHITE, SHIRT, GREY = (0.62, 0.60, 0.54), (0.045, 0.14, 0.30), (0.075, 0.075, 0.085)
@@ -88,18 +90,19 @@ def headset(p):
 def pearson(hs=False):
     """An invented captain in his forties. Not a likeness of Robert Pearson."""
     p = uniform(Puppet(61, "lab", "fair", "part", (0.16, 0.13, 0.11), SHIRT_, SHIRT_, NAVY, shirt=True), 4)
-    return headset(p) if hs else p
+    return headset(props.harness(p)) if hs else (props.badge(p), p)[1]
 
 
 def quintal(hs=False):
     """An invented first officer."""
     p = uniform(Puppet(23, "lab", "fair", "crop", (0.045, 0.026, 0.014), SHIRT_, SHIRT_, NAVY, shirt=True, size=0.98), 3)
-    return headset(p) if hs else p
+    return headset(props.harness(p)) if hs else (props.badge(p), p)[1]
 
 
 def mechanic(i=0):
     """Ground crew: orange working clothes and yellow ear defenders."""
     p = Puppet(33 + i, "lab", ("tan", "fair")[i % 2], ("crop", "part")[i % 2], ((0.03, 0.02, 0.012), (0.20, 0.09, 0.03))[i % 2], (0.72, 0.20, 0.015), (0.72, 0.20, 0.015), (0.045, 0.065, 0.12), shirt=True, size=(1.02, 0.97)[i % 2])
+    dress(p, "bands", (0.85, 0.83, 0.62))
     m = clay("ears", (0.90, 0.58, 0.03), 0.45, 0.0)
     a = np.linspace(0, math.pi, 17)
     stuck(p, "ears", *merge([capsule((0.119 * math.cos(q), -0.012, 0.145 * math.sin(q)), (0.119 * math.cos(w), -0.012, 0.145 * math.sin(w)), 0.008, 0.008, 10, 2) for q, w in zip(a, a[1:])] + [egg((s * 0.114, -0.012, -0.008), (0.023, 0.034, 0.040)) for s in (-1, 1)]), m)
@@ -128,9 +131,9 @@ def cocklight(k=1.0):
 # ---- in the air ----------------------------------------------------------------------------------------------------------
 def deck(m, z=-2.4, n=26, seed=3, far=26):
     """A layer of cloud under the jet."""
-    box((6, 20, z - 1.35), (160, 160, 0.3), clay("haze", (0.78, 0.76, 0.78), 1.0, 0.1, far=True), 0.02)
+    from detail import cloudfloor
     R = np.random.default_rng(seed)
-    o = []
+    o = [(box((6, 20, z - 1.35), (200, 160, 0.3), cloudfloor(), 0.02), None, 0)]
     for i in range(n):
         o.append((cloud((0, 0, z - R.uniform(0, 0.5)), R.uniform(1.4, 2.6), seed + i, m), R.uniform(-14, 14), R.uniform(-1.5, far)))
     return o
@@ -138,6 +141,9 @@ def deck(m, z=-2.4, n=26, seed=3, far=26):
 
 def drift(o, t, v):
     for c, x, y in o:
+        if x is None:
+            c.location[0] = 6 - v * t
+            continue
         c.location[0], c.location[1] = (x - v * t + 14) % 28 - 14, y
 
 
@@ -151,7 +157,7 @@ def shot_jet():
 
     def frame(t):
         j.at((0, 0, 0.35 - 0.05 * t), 0.0, 0.05 - 0.025 * t, 0.02 * math.sin(0.8 * t))
-        for s, t0 in (("L", 2.25), ("R", 1.45)):
+        for s, t0 in (("L", 1.75), ("R", 0.95)):
             u = max(0.0, t - t0)
             j.fan(s, 5 * min(t, t0) + 5 * 0.55 * (1 - math.exp(-u / 0.55)))
             q = 1 - float(keys(t, (t0, 0), (t0 + 0.35, 1)))
@@ -234,7 +240,8 @@ def shot_gauges():
 def apron(low=(1.0, 0.80, 0.60)):
     """Under the right wing of the parked jet, a fuel truck behind."""
     sky(low, (0.60, 0.74, 0.90), (0.18, 0.38, 0.70), 0.75, 2.6, (-0.5, -0.7, 0.55))
-    box((0, 4, -0.06), (24, 22, 0.12), clay("concrete", (0.34, 0.33, 0.31), 0.9, 0.15, far=True))
+    box((0, 4, -0.06), (24, 22, 0.12), concrete((0.34, 0.33, 0.31), 0.9, 2.6))
+    props.apron_detail()
     wing, red, dark = clay("jetg", (0.42, 0.44, 0.47), 0.45, 0.06), clay("jetr", RED, 0.45, 0.06), clay("jetd", DARK, 0.4, 0.0)
     box((0, 0.55, 2.42), (7.0, 2.5, 0.26), wing, 0.10, (0.0, 0.05, 0))
     mesh("nacelle", *capsule((1.55, -0.55, 1.72), (1.55, 1.2, 1.72), 0.56, 0.50, 48, 5), clay("jetw", WHITE_, 0.45, 0.06))
@@ -247,7 +254,7 @@ def apron(low=(1.0, 0.80, 0.60)):
     box((1.75, 6.2, 1.45), (1.2, 1.7, 1.7), yel, 0.16)
     box((1.75, 5.33, 1.75), (0.75, 0.04, 0.60), clay("glass", (0.10, 0.17, 0.22), 0.2, 0.0), 0.02)
     for x in (-2.2, -1.1, 1.7):
-        mesh("tyre", *cyl((x, 5.35, 0.48), (x, 5.65, 0.48), 0.48, 0.48), dark)
+        mesh("tyre", *cyl((x, 5.24, 0.48), (x, 5.60, 0.48), 0.48, 0.48), dark)
 
 
 def stick():
@@ -306,8 +313,8 @@ def book_(col):
     return e
 
 
-def shot_cabin():
-    """The passengers: a full, calm cabin on a summer evening."""
+def shot_cabin(full=False):
+    """The passengers: a calm cabin on a summer evening. full: every seat taken, and nobody smiling."""
     wall, seat, bin_ = clay("wall", (0.62, 0.60, 0.54), 0.7, 0.08), clay("seat", (0.42, 0.045, 0.030), 0.8, 0.08), clay("bin", (0.70, 0.68, 0.62), 0.6, 0.08)
     world((0.75, 0.80, 0.9), 0.45)
     for s in (-1, 1):
@@ -326,16 +333,36 @@ def shot_cabin():
             box((x, 0.25 + 1.05 * r, 1.60), (0.29, 0.10, 0.20), clay("rest", (0.72, 0.70, 0.62), 0.8, 0.0), 0.05)
     for x in X:  # the row in front, seen from behind
         box((x, -0.80, 0.62), (0.46, 0.14, 0.92), seat, 0.07)
+    props.cabin_detail(X, (0.42, 0.045, 0.030))
     C = [((0.10, 0.28, 0.30), "bun", "now", "tan", (0.05, 0.028, 0.015)), ((0.62, 0.36, 0.05), "crop", "lab", "brown", (0.02, 0.014, 0.01)), ((0.10, 0.16, 0.36), "ring", "lab", "fair", (0.36, 0.35, 0.33)), ((0.40, 0.10, 0.22), "bun", "now", "fair", (0.30, 0.13, 0.04)),
          ((0.20, 0.30, 0.10), "part", "lab", "light", (0.04, 0.025, 0.015)), ((0.62, 0.60, 0.52), "bun", "now", "dark", (0.015, 0.012, 0.01)), ((0.35, 0.10, 0.04), "part", "lab", "fair", (0.12, 0.06, 0.03)), ((0.06, 0.20, 0.34), "crop", "lab", "tan", (0.03, 0.02, 0.012))]
     P = []
     for i, (c, h, sx, sk, hc) in enumerate(C):
         kid = i == 1
         P.append((Puppet(70 + i, sx, sk, h, hc, c, c if sx == "lab" else (0.62, 0.60, 0.54), (0.10, 0.10, 0.13), shirt=sx == "lab", size=0.78 if kid else 0.88), X[i % 4], 1.05 * (i // 4), kid))
+    if full:  # the two rows behind, with the colours dealt out differently
+        for i in range(8):
+            c, h, sx, sk, hc = C[(i * 3 + 5) % 8]
+            c = C[(i * 5 + 2) % 8][0]
+            P.append((Puppet(90 + i, sx, sk, h, hc, c, c if sx == "lab" else (0.62, 0.60, 0.54), (0.10, 0.10, 0.13), shirt=sx == "lab", size=0.92), X[i % 4], 1.05 * (2 + i // 4), False))
+    for i, (kind, c2) in {1: ("stripes", (0.80, 0.74, 0.55)), 2: ("check", (0.03, 0.05, 0.13)), 3: ("dots", (0.80, 0.72, 0.66)), 4: ("check", (0.55, 0.52, 0.30)), 6: ("stripes", (0.70, 0.60, 0.42)), 7: ("check", (0.62, 0.62, 0.58))}.items():
+        dress(P[i][0], kind, c2)
     bk = book_((0.05, 0.22, 0.36))
     lamp("AREA", (0, -2.6, 2.5), 60, (1.0, 0.88, 0.72), 1.2, (0, 0.4, 1.4))
     lamp("AREA", (0, 1.7, 2.5), 20, (1.0, 0.88, 0.72), 0.8, (0, 1.7, 1.0))
-    camera((0.0, -3.5, 1.98), (0.0, 0.5, 1.20), 50, 4.0, (0, 0.1, 1.4))
+    camera(*(((0.0, -3.3, 2.16), (0.0, 0.5, 1.30), 40, 8.0, (0, 0.6, 1.4)) if full else ((0.0, -3.5, 1.98), (0.0, 0.5, 1.20), 50, 4.0, (0, 0.1, 1.4))))
+    if full:
+        bk.hide_render = True
+        for o in bk.children:
+            o.hide_render = True
+
+    def tense(t):
+        """Everybody looks up and around, one after another."""
+        for i, (p, x, y, kid) in enumerate(P):
+            a, d = 0.15 + 0.11 * ((i * 7) % 11), (0.42, -0.42, 0.15, -0.20)[(i * 3) % 4]
+            play(p, t, (x + (0.045 if abs(x) > 0.5 else -0.005) * (1 if x > 0 else -1), y, 0.16 if kid else 0.0), 0.0, 1 + i, L=(0.13, -0.30, 0.93), R=(-0.13, -0.30, 0.93), head=((a, (0.0, -0.06, 0)), (a + 0.7, (d, 0.06, 0.04 * (i % 3 - 1)))), gaze=((a, (0, 0)), (a + 0.4, (d, 0.2))), face=dict(plead=((a, 0.2), (a + 0.8, 0.8)), awe=((a, 0.0), (a + 0.8, 0.35))))
+    if full:
+        return tense
 
     def frame(t):
         for i, (p, x, y, kid) in enumerate(P):
@@ -354,6 +381,10 @@ def shot_cabin():
         b, yaw = P[0][0], 0.0
         bk.location, bk.rotation_euler = V(tuple(world_of(b, yaw, (0, -0.42, 1.06)))), (-0.65, 0, 0)
     return frame
+
+
+def shot_full():
+    return shot_cabin(True)
 
 
 def shot_warn():
@@ -406,7 +437,7 @@ def shot_turn():
 def mapset():
     """The route on a clay map, seen from the south: lakes, a road, two pins. Places are roughly where they are; distances are not to scale."""
     world((0.75, 0.82, 0.95), 0.45)
-    land, water, road = clay("land", (0.36, 0.40, 0.13), 0.9, 0.12), clay("water", (0.045, 0.22, 0.42), 0.35, 0.05), clay("road", (0.66, 0.55, 0.34), 0.8, 0.0)
+    land, water, road = grassy((0.36, 0.40, 0.13), 0.35), clay("water", (0.045, 0.22, 0.42), 0.35, 0.05), clay("road", (0.66, 0.55, 0.34), 0.8, 0.0)
     box((0, 4, -0.10), (30, 30, 0.2), land, 0.05)
     mesh("lake", *merge([egg((x, y, 0.0), (a, b, 0.022)) for x, y, a, b in ((-0.10, 0.74, 0.36, 0.40), (-0.05, 1.05, 0.39, 0.42), (0.0, 1.40, 0.40, 0.45), (0.03, 1.75, 0.38, 0.45), (0.0, 2.15, 0.42, 0.5), (-0.05, 2.6, 0.52, 0.5), (1.35, 0.35, 0.16, 0.09), (1.55, 1.25, 0.20, 0.12), (0.95, -0.95, 0.22, 0.10), (-1.05, 1.35, 0.13, 0.30))]), water)
     tube([(-3, -1.32, 0.004), (-0.80, -1.18, 0.004), (3, -1.30, 0.004)], 0.018, road, 8)
@@ -494,7 +525,7 @@ def shot_engines():
     low = deck(m, n=30)
     cam = camera((2.55, 1.75, -0.18), (0.40, 0.80, -0.36), 44, 4.0, (0.9, 0.86, -0.4))
     li = {s: lamp("POINT", (0.98, y, -0.42), 0, (1.0, 0.42, 0.10), 0.05) for s, y in (("L", 0.86), ("R", -0.86))}
-    T2 = 3.1
+    T2 = 2.35
 
     def frame(t):
         j.at((0, 0, 0), 0, 0.0, 0)
@@ -546,8 +577,8 @@ def evening(k=0.75):
 
 def field(x0, x1, y0=-60, y1=120, seed=2):
     """Grass with a strip of concrete between x0 and x1, running away along y."""
-    box((0, 30, -0.10), (160, 200, 0.16), clay("grass", GRASS, 0.95, 0.2, far=True), 0.02)
-    box(((x0 + x1) / 2, (y0 + y1) / 2, -0.055), (x1 - x0, y1 - y0, 0.10), clay("concrete", (0.36, 0.35, 0.33), 0.9, 0.12, far=True), 0.02)
+    box((0, 30, -0.10), (160, 200, 0.16), grassy(GRASS, 0.8), 0.02)
+    box(((x0 + x1) / 2, (y0 + y1) / 2, -0.055), (x1 - x0, y1 - y0, 0.10), concrete((0.36, 0.35, 0.33), 1.0, 2.8), 0.02)
 
 
 def shot_strip():
@@ -564,8 +595,11 @@ def shot_strip():
         for i in range(14):
             box((s * 4.0, -5 + 3.2 * i, 0.30), (0.12, 0.12, 0.60), steel, 0.02)
     for x, y in ((0.12, 0.6), (0.12, 2.0)):
-        mesh("cone", *merge([capsule((x, y, 0.03), (x, y, 0.46), 0.145, 0.035, 24, 3)]), orange)
-        mesh("cband", *cyl((x, y, 0.20), (x, y, 0.28), 0.113, 0.090), white)
+        props.cone(x, y)
+    props.strip_props()
+    props.far_country()
+    blades(2600, (-9, -4.25, -3, 22), 3)
+    blades(900, (4.25, 9, -3, 22), 4)
     a, b = dragster((-1.25, 2.6, 0), -math.pi / 2), dragster((2.0, 7.2, 0), -math.pi / 2, (0.03, 0.18, 0.50))  # noqa: F841
     cam = camera((1.35, -4.6, 2.15), (-0.55, 1.6, 0.45), 40, 4.0, (-1.2, 1.6, 0.5))
     p0 = cam.location.copy()
@@ -579,6 +613,9 @@ def family():
     dad = Puppet(81, "lab", "tan", "part", (0.045, 0.028, 0.016), (0.10, 0.28, 0.33), (0.10, 0.28, 0.33), (0.10, 0.13, 0.20), shirt=True)
     mum = Puppet(47, "now", "fair", "bun", (0.33, 0.14, 0.04), (0.72, 0.42, 0.05), (0.66, 0.63, 0.55), (0.07, 0.10, 0.18), size=0.95)
     kid = Puppet(90, "lab", "tan", "crop", (0.05, 0.03, 0.018), (0.70, 0.08, 0.04), (0.70, 0.08, 0.04), (0.12, 0.16, 0.26), shirt=True, size=0.66)
+    dress(dad, "check", (0.55, 0.52, 0.42))
+    dress(kid, "stripes", (0.82, 0.78, 0.68))
+    dress(mum, "dots", (0.86, 0.78, 0.60))
     return dad, mum, kid
 
 
@@ -599,7 +636,13 @@ def fire(at):
 
 def campset(back=True):
     grass = clay("tuft", (0.17, 0.27, 0.05), 0.95, 0.0)
+    out = lambda x, y: (x - 0.05) ** 2 + (y + 0.55) ** 2 < 0.25  # noqa: E731
+    blades(5200, (-3.6, 3.6, -2.2, 8), 4, out)
+    flowers(46, (-3.2, 3.2, -1.6, 7), 5, out)
+    camp_ = props.camp_props  # noqa: F841
     if back:
+        props.camp_props()
+        props.far_country(48)
         tent((-1.55, 2.6, 0), 0.35, (0.85, 0.30, 0.03), 1.15)
         tent((1.75, 4.9, 0), -0.25, (0.05, 0.30, 0.50), 1.15)
         caravan((-0.6, 8.2, 0), 0.10)
@@ -609,7 +652,7 @@ def campset(back=True):
 def shot_camp():
     """Just past the strip: tents, a caravan, and a family round the fire."""
     evening(0.65)
-    box((0, 30, -0.10), (160, 200, 0.16), clay("grass", GRASS, 0.95, 0.2, far=True), 0.02)
+    box((0, 30, -0.10), (160, 200, 0.16), grassy(GRASS, 0.8), 0.02)
     campset()
     dad, mum, kid = family()
     go = fire((0.05, -0.55, 0))
@@ -631,18 +674,34 @@ def shot_camp():
 
 def ground_(k=1.0):
     """The airfield from the air, for the model jet: fields, the lake shore and the runway along +x. The strip starts at x = 0 and is 13 long."""
-    box((6, 0, -0.10), (90, 90, 0.2), clay("grass", GRASS, 0.95, 0.15, far=True), 0.02)
-    field_ = [clay("fieldc", c, 0.95, 0.1) for c in ((0.42, 0.36, 0.08), (0.27, 0.17, 0.07), (0.30, 0.34, 0.09))]
+    box((6, 0, -0.10), (90, 90, 0.2), grassy(GRASS, 0.7), 0.02)
+    field_ = [crop(c, 0.45, i) for i, c in enumerate( ((0.42, 0.36, 0.08), (0.27, 0.17, 0.07), (0.30, 0.34, 0.09)))]
     R = np.random.default_rng(11)
     for i in range(26):
         x, y = R.uniform(-14, 30), R.choice([-1, 1]) * R.uniform(4.5, 20)
         box((x, y, 0.002 + 0.0008 * i), (R.uniform(3, 7), R.uniform(2.5, 5), 0.02), field_[i % 3], 0.006)
-    road, white = clay("run", ROAD, 0.85, 0.08, far=True), clay("paint", (0.80, 0.79, 0.74), 0.8, 0.0)
+    road, white = concrete((0.21, 0.21, 0.21), 0.30, 2.2), clay("paint", (0.80, 0.79, 0.74), 0.8, 0.0)
     box((6.5, 0, 0.012), (13.4, 1.05, 0.05), road, 0.01)
     for i in range(18):
         box((1.4 + 0.66 * i, 0, 0.040), (0.36, 0.040, 0.008), white, 0.003)
     for i in range(8):
         box((0.35, -0.42 + 0.12 * i, 0.040), (0.50, 0.060, 0.008), white, 0.003)
+    # taxiways, lanes, hedges and woods, so the land has a scale
+    lane = clay("lane", (0.42, 0.37, 0.27), 0.95, 0.0)
+    box((5.2, 1.9, 0.020), (9.5, 0.34, 0.03), road, 0.006)
+    for x in (0.7, 5.2, 9.8):
+        box((x, 1.15, 0.018), (0.34, 1.5, 0.03), road, 0.006)
+    for x, y, L, a in ((4, -3.4, 60, 0.03), (8, 3.9, 60, -0.02), (-3.2, 0, 60, math.pi / 2 + 0.06), (17.5, 0, 60, math.pi / 2 - 0.04)):
+        box((x, y, 0.030), (L, 0.09, 0.012), lane, 0.003, (0, 0, a))
+    T = [[], [], []]
+    for x, y, n_, sx, sy in ((-1.0, -2.3, 16, 1.0, 0.3), (3.2, -2.6, 22, 1.6, 0.35), (8.5, -2.2, 18, 1.2, 0.5), (1.5, 3.0, 20, 1.4, 0.35), (7.5, 3.1, 22, 1.8, 0.35), (13.0, 2.6, 20, 0.9, 0.7), (20, -3, 40, 2.5, 2.5), (24, 6, 40, 3, 2)):
+        for _ in range(n_):
+            h = R.uniform(0.07, 0.17)
+            T[R.integers(3)].append(egg((R.normal(x, sx * 0.6), R.normal(y, sy * 0.6), h * 0.7), (h * 0.75, h * 0.75, h)))
+    for g, c in zip(T, ((0.045, 0.12, 0.035), (0.075, 0.17, 0.045), (0.11, 0.18, 0.04))):
+        mesh("woods", *merge(g), clay("tree", c, 0.95, 0.0))
+    for x, y, a, b, c in ((-6.2, -1.6, 4.5, 2.2, 0), (-7.5, 1.9, 5, 2.4, 2), (1.8, -4.8, 5, 2.4, 1), (7.4, -4.9, 5, 2.4, 0), (12.6, -2.0, 3.6, 2.6, 2), (-1.2, 5.1, 4, 2.2, 0), (4.0, 5.2, 5, 2.4, 2)):
+        box((x, y, 0.024), (a, b, 0.02), field_[c], 0.006)
     # the racing end, and the camp behind it
     orange = clay("cone", (0.92, 0.26, 0.02), 0.6, 0.0)
     for s in (-1, 1):
@@ -671,10 +730,16 @@ def shot_glider():
     """His hobby: a small glider on a clear day, long thin wings, no engine at all."""
     from plane import _wing, loft
     sky((0.70, 0.84, 0.98), (0.26, 0.52, 0.90), (0.05, 0.20, 0.56), 0.85, 3.2, (-0.45, -0.7, 0.55), (1.0, 0.93, 0.80))
-    box((0, 60, -9.0), (300, 300, 0.3), clay("grass", (0.24, 0.34, 0.08), 0.95, 0.1, far=True), 0.02)
+    box((0, 60, -9.0), (300, 300, 0.3), crop((0.20, 0.29, 0.07), 9.0, 0), 0.02)
     R = np.random.default_rng(4)
-    cols = [clay("fieldc", c, 0.95, 0.05, far=True) for c in ((0.46, 0.40, 0.10), (0.28, 0.18, 0.08), (0.34, 0.38, 0.12))]
+    cols = [crop(c, 2.6, i) for i, c in enumerate(((0.46, 0.40, 0.10), (0.28, 0.18, 0.08), (0.34, 0.38, 0.12)))]
     land = [(box((0, 0, -8.862 + 0.001 * i), (R.uniform(8, 16), R.uniform(8, 18), 0.04), cols[i % 3], 0.016), R.uniform(-45, 45), R.uniform(6, 90)) for i in range(40)]
+    R2 = np.random.default_rng(9)
+    tree = [clay("tree", c, 0.9, 0.0) for c in ((0.05, 0.11, 0.03), (0.08, 0.15, 0.04))]
+    for i in range(26):  # hedges and little woods between the fields
+        x0, y0, n_ = R2.uniform(-45, 45), R2.uniform(9, 95), int(R2.integers(5, 13))
+        ex, ey = (1.5, 0.15) if i % 2 else (0.5, 0.5)
+        land.append((mesh("wood", *merge([egg((R2.normal(0, ex) * 1.6, R2.normal(0, ey) * 1.6, -8.4), (0.55, 0.5, R2.uniform(0.45, 0.8))) for _ in range(n_)]), tree[i % 2]), x0, y0))
     m = cloudm()
     far = [(cloud((0, 0, z), k, 20 + i, m), x, y) for i, (x, y, z, k) in enumerate(((-7.5, 17, 3.6, 1.7), (3.0, 22, 5.2, 1.9), (8.5, 16, 1.6, 1.3)))]
     e = empty("glider")
@@ -694,8 +759,32 @@ def shot_glider():
     for s in (-1, 1):
         own(e, mesh("wing", *_wing(0.60, 0.24, -0.20, -0.34, 0.05, 5.4, 0.26, 0.55, 0.045, 0.014, s), white), mesh("tip", *_wing(0.262, 0.236, -0.330, -0.341, 4.75, 5.42, 0.515, 0.552, 0.0215, 0.018, s), red), mesh("tail", *_wing(0.34, 0.20, -2.98, -3.10, 0.02, 0.85, 0.90, 0.92, 0.022, 0.012, s), white))
     own(e, mesh("fin", *_wing(0.60, 0.34, -2.68, -2.98, 0.10, 0.95, 0, 0, 0.035, 0.018, 1, vertical=True), red), box((0.31, 0, 0.06), (0.98, 0.46, 0.03), dark, 0.012))
+    def skin(x, q, lift=0.004):
+        """A point on the pod and its outward direction; q is the angle, 0 at the right side, going up."""
+        i = float(np.interp(x, X, np.arange(len(X))))
+        a_, b_ = rows[int(i)], rows[min(len(X) - 1, int(i) + 1)]
+        c_ = a_ + (b_ - a_) * (i % 1)
+        w_ = q / math.tau * n % n
+        P_ = c_[int(w_) % n] + (c_[(int(w_) + 1) % n] - c_[int(w_) % n]) * (w_ % 1)
+        N_ = P_ - c_.mean(0)
+        N_ = N_ / np.linalg.norm(N_)
+        return P_ + N_ * lift, N_
+
+    def paint(pts, w_, m_, lift=0.004):
+        q_ = [skin(x, q, lift) for x, q in pts]
+        own(e, mesh("line", *ribbon([a for a, _ in q_], [b for _, b in q_], w_), m_))
+    seam = clay("seam", (0.30, 0.31, 0.33), 0.6, 0.0)
+    for x in (-2.35, -1.55, -0.62, 1.10):  # joints round the body
+        paint([(x, q) for q in np.linspace(-math.pi * 0.98, -0.02 if x < 0.9 else 0.3, 40)], 0.008, seam)
+    for s in (-0.42, math.pi + 0.42):  # a red stripe down each side
+        paint([(x, s) for x in np.linspace(-2.3, 1.18, 60)], 0.055, red, 0.005)
+        paint([(x, s - 0.28 * (1 if s < 1 else -1)) for x in np.linspace(-1.5, 1.14, 50)], 0.014, dark, 0.005)
+    rim = [(x, yy) for x, yy in [(0.36 + 0.63 * math.cos(q), 0.272 * math.sin(q)) for q in np.linspace(0, math.tau, 61)]]
+    own(e, mesh("rim", *merge([capsule((a[0], a[1], 0.125), (b[0], b[1], 0.125), 0.013, 0.013, 8, 2) for a, b in zip(rim, rim[1:])]), clay("rimm", (0.30, 0.31, 0.33), 0.4, 0.0)))
+    hoop = [(0.36, 0.285 * math.cos(q), 0.09 + 0.62 * math.sin(q)) for q in np.linspace(0.06, math.pi - 0.06, 40)]
+    own(e, mesh("hoop", *merge([capsule(A(a) * (1, 0.84, 0.84) + (-0.36, 0, 0.015), A(b) * (1, 0.84, 0.84) + (-0.36, 0, 0.015), 0.008, 0.008, 6, 2) for a, b in zip(hoop, hoop[1:])]), seam))
     cx, cf = egg((0, 0, 0), (0.66, 0.285, 0.62))
-    own(e, mesh("canopy", cx + (0.36, 0, 0.09), [f for f in cf if np.mean(cx[list(f)][:, 2]) > 0.0], seethrough((0.85, 0.93, 1.0), 0.10)))
+    own(e, mesh("canopy", cx + (0.36, 0, 0.09), [f for f in cf if np.mean(cx[list(f)][:, 2]) > 0.0], seethrough((0.85, 0.93, 1.0), 0.045)))
     him = headset(pearson())
     for o in list(him.shoes.values()) + [him.parts[0][0]]:
         o.hide_render = True  # his legs are inside the nose
@@ -749,8 +838,7 @@ def scroll(speed, dur):
 def runwayside(jet_kw=True):
     """The jet stands still in the frame; the airfield runs past it."""
     evening()
-    box((0, 0, -0.10), (90, 90, 0.2), clay("grass", GRASS, 0.95, 0.15, far=True), 0.02)
-    box((0, 0, 0.0), (90, 2.3, 0.06), clay("run", (0.27, 0.265, 0.26), 0.85, 0.05, far=True), 0.01)
+    roll = [box((0, 0, -0.10), (150, 90, 0.2), grassy(GRASS, 0.35), 0.02), box((0, 0, 0.0), (150, 2.3, 0.06), concrete((0.30, 0.295, 0.285), 0.40, 2.2), 0.01)]
     white, post, tree = clay("paint", (0.80, 0.79, 0.74), 0.8, 0.0), clay("post", (0.85, 0.30, 0.03), 0.6, 0.0), clay("tree", (0.055, 0.15, 0.045), 0.9, 0.05)
     R = np.random.default_rng(3)
     mv = []
@@ -761,11 +849,17 @@ def runwayside(jet_kw=True):
     for i in range(46):
         h = R.uniform(0.35, 0.75)
         mv.append((mesh("tree", *merge([egg((0, 0, h * 0.75), (h * 0.42, h * 0.42, h * 0.62)), capsule((0, 0, 0), (0, 0, h * 0.4), 0.04, 0.03, 8, 2)]), tree), R.uniform(0, 39), 39.0, R.uniform(9, 16), 0.0))
-    for i in range(60):
-        x, y = R.uniform(0, 39), R.choice([R.uniform(-2.6, -1.45), R.uniform(1.4, 5)])
-        mv.append((tuft(1, (0, 0.01, 0, 0.01), 100 + i, clay("tuft", (0.17, 0.27, 0.05), 0.95, 0.0)), x, 39.0, y, 0.0))
+    for a, y0, y1, n_ in ((0, -4.6, -1.20, 3600), (1, 1.20, 6, 2400)):  # grass on both sides: three equal lengths that take turns
+        for o in blades(n_, (0, 39, y0, y1), 40 + a, None, (0.030, 0.085), wide=0.0075):
+            for i in range(3):
+                q = o if i == 0 else bpy.data.objects.new("blades", o.data)
+                if i:
+                    S.collection.objects.link(q)
+                mv.append((q, 39.0 * i, 117.0, 0.0, 0.0))
 
     def go(s):
+        for o in roll:
+            o.location[0] = -s
         for o, x, L, y, z in mv:
             o.location = ((x - s + L / 2) % L - L / 2, y, z)
     return go
@@ -816,14 +910,16 @@ def shot_touch():
 def shot_stop():
     """Seen from the camp: the jet slides towards the families, nose on the ground, and stops."""
     evening()
-    box((0, 30, -0.10), (160, 200, 0.16), clay("grass", GRASS, 0.95, 0.2, far=True), 0.02)
-    box((0, 52, -0.02), (15, 86, 0.06), clay("run", (0.27, 0.265, 0.26), 0.85, 0.05, far=True), 0.01)
+    box((0, 30, -0.10), (160, 200, 0.16), grassy(GRASS, 0.8), 0.02)
+    box((0, 52, -0.02), (15, 86, 0.06), concrete((0.30, 0.295, 0.285), 2.0, 2.4), 0.01)
     white = clay("paint", (0.80, 0.79, 0.74), 0.8, 0.0)
     for i in range(12):
         box((0, 13 + 6 * i, 0.016), (0.35, 3.0, 0.012), white, 0.004)
     tent((-2.05, 3.6, 0), 2.9, (0.85, 0.30, 0.03), 1.1)
     tent((2.35, 4.8, 0), 3.4, (0.05, 0.30, 0.50), 1.1)
-    tuft(90, (-5, 5, -1, 8.6), 6, clay("tuft", (0.17, 0.27, 0.05), 0.95, 0.0))
+    blades(5200, (-4, 4, -2.2, 9), 6)
+    flowers(50, (-3.5, 3.5, -1.5, 8.5), 6)
+    props.far_country(110)
     dad, mum, kid = family()
     j = Jet(True).dead()
     for o in j.nose.children:  # folded away under the nose
@@ -853,13 +949,15 @@ def shot_stop():
 def shot_safe():
     """Everyone is out: the captain and passengers on the grass, the jet behind them with its nose on the ground."""
     evening()
-    box((0, 30, -0.10), (160, 200, 0.16), clay("grass", GRASS, 0.95, 0.2, far=True), 0.02)
+    box((0, 30, -0.10), (160, 200, 0.16), grassy(GRASS, 0.8), 0.02)
     j = Jet(True).dead()
     for o in j.nose.children:  # folded away under the nose
         o.hide_render = True
     c = rot("Y", 0.205) @ A([-0.28, 0, -0.80])
-    j.at((-1.6, 17, 0.0 - c[2] * 4.6), 0.12, -0.205, 0, 4.6)
-    tuft(80, (-5, 5, -1.2, 8), 6, clay("tuft", (0.17, 0.27, 0.05), 0.95, 0.0), lambda x, y: abs(x) < 1.3 and abs(y) < 0.7)
+    j.at((-2.8, 17, 0.0 - c[2] * 4.6), 0.12, -0.205, 0, 4.6)
+    blades(5200, (-4, 4, -2.2, 10), 6)
+    flowers(50, (-3.5, 3.5, -1.5, 9), 6, lambda x, y: abs(x) < 1.0 and abs(y) < 0.5)
+    props.far_country(70)
     cap = pearson()
     a = Puppet(70, "now", "tan", "bun", (0.05, 0.028, 0.015), (0.10, 0.28, 0.30), (0.62, 0.60, 0.54), (0.10, 0.10, 0.13), size=0.96)
     b = Puppet(71, "lab", "brown", "crop", (0.02, 0.014, 0.01), (0.62, 0.36, 0.05), (0.62, 0.36, 0.05), (0.10, 0.10, 0.13), shirt=True, size=0.68)
@@ -873,11 +971,12 @@ def shot_safe():
 
 
 # ---- what went wrong -----------------------------------------------------------------------------------------------------
-def studio(col=(0.030, 0.050, 0.080)):
+def studio(col=(0.030, 0.050, 0.080), board=True):
     world((0.50, 0.62, 0.85), 0.26)
     b = clay("back", col, 0.9, 0.12, far=True)
     box((0, 2.2, 2.0), (12, 0.1, 9), b)
     box((0, 0, -0.05), (12, 9, 0.1), b)
+    props.workshop(col, board)
     lamp("AREA", (-1.8, -2.8, 3.5), 175, (1.0, 0.86, 0.66), 1.4, (0, 0, 1.2))
     lamp("AREA", (2.2, -1.8, 2.3), 70, (0.50, 0.70, 1.0), 1.2, (0, 0, 1.2))
     lamp("AREA", (0.4, 1.6, 3.2), 80, (0.70, 0.84, 1.0), 1.0, (0, -0.5, 1.0))
@@ -950,6 +1049,7 @@ def shot_litres():
     """A jug of fuel, marked in litres, is lifted on to scales marked in kilograms."""
     studio()
     box((0, 0, 0.28), (2.6, 1.0, 0.56), clay("bench", (0.16, 0.075, 0.03), 0.7, 0.10), 0.05)
+    props.bench_detail(2.6, 0.56)
     nd, zp = scale_(0.42, "kg", (0.10, 0.33, 0.36), 0.05, 0.56)
     j = jug()
     tb = label("LITRES", (0, -0.190, 0.445), 0.066, clay("ink", (0.86, 0.82, 0.70), 0.5, 0.0))
@@ -973,6 +1073,7 @@ def shot_scales():
     """The same jug on two scales: one shows pounds, the other kilograms. The tags are added in the edit."""
     studio()
     box((0, 0, 0.28), (3.0, 1.0, 0.56), clay("bench", (0.16, 0.075, 0.03), 0.7, 0.10), 0.05)
+    props.bench_detail(3.0, 0.56)
     a, zp = scale_(-0.40, "lb", (0.55, 0.075, 0.03), 0.05, 0.56)
     b, _ = scale_(0.40, "kg", (0.10, 0.33, 0.36), 0.05, 0.56)
     J = [jug(), jug()]
@@ -993,6 +1094,7 @@ def shot_balance():
     gold, dark = clay("brass", (0.72, 0.42, 0.08), 0.35, 0.05), clay("ink", (0.03, 0.03, 0.035), 0.6, 0.0)
     mesh("post", *merge([capsule((0, 0, 0.60), (0, 0, 1.70), 0.045, 0.035, 20, 4), egg((0, 0, 0.60), (0.36, 0.26, 0.09)), egg((0, 0, 1.76), (0.07, 0.06, 0.07))]), gold)
     box((0, 0, 0.26), (2.6, 1.0, 0.52), clay("bench", (0.16, 0.075, 0.03), 0.7, 0.10), 0.05)
+    props.bench_detail(2.6, 0.52)
     beam = mesh("beam", *merge([capsule((-0.62, 0, 0), (0.62, 0, 0), 0.028, 0.028, 16, 4)]), gold)
     pans = []
     for s, u, r, h, c in ((-1, "1 lb", 0.108, 0.20, (0.62, 0.075, 0.03)), (1, "1 kg", 0.140, 0.265, (0.10, 0.33, 0.36))):
@@ -1062,6 +1164,128 @@ def shot_nobody():
                 sh = dict(L=(0.12, -0.34, 1.02), R=(-0.12, -0.34, 1.02))
             play(p, t, (x, y, 0), yaw, 1 + i * 1.3, **sh, head=((0.2 + 0.1 * i, (0.2 * s, -0.16, 0)), (0.9 + 0.1 * i, (0.45 * s if i in (0, 3) else -0.45 * s, 0.03, 0.12 * s))), gaze=((0.2, (0, -0.6)), (0.8, (0.2 * s, 0))), face=dict(plead=((0.4, 0.2), (1.1, 0.8))), palm=EASY if i == 1 else {"L": ((-0.2, -0.3, 1.0), None, "relaxed"), "R": ((0.2, -0.3, 1.0), None, "relaxed")} if t > up else EASY)
         pad.location, pad.rotation_euler = V(tuple(world_of(P[1], at[1][2], (0, -0.43, 1.05)))), (-0.75, 0, at[1][2])
+    return frame
+
+
+def shot_leave():
+    """The take-off: the jet lifts off the runway and climbs away."""
+    go = runwayside()
+    j = Jet(True)
+    cam = camera((1.6, -7.4, 1.25), (0.35, 0, 1.05), 33, 5.6, (0, -0.5, 0.9))  # noqa: F841
+    T = 1.0
+
+    def frame(t):
+        go(7.0 * t)
+        pitch = 0.16 * float(keys(t, (T - 0.7, 0), (T + 0.5, 1)))
+        up = 0.0 if t < T else 0.34 * (t - T) ** 2
+        w = A([-0.28, 0, -0.80])
+        c = A([-0.28, 0, 0.03 + up]) - rot("Y", -pitch) @ w
+        j.at((c[0] + 0.25 * max(0, t - T), 0, c[2]), 0, pitch, 0)
+        for s in "LR":
+            j.fan(s, 9 * t)
+            j.burn(s, 0.7)
+    return frame
+
+
+def shot_compare():
+    """The new rule: a mechanic and a pilot each measure and write for themselves, then turn and compare."""
+    apron()
+    m, cap = mechanic(0), pearson()
+    pads, sticks_ = [clipboard(), clipboard()], [stick(), stick()]
+    for st, x in zip(sticks_, (-1.02, 1.02)):
+        st.location = (x, -0.10, 1.50)
+    camera((0.0, -4.9, 1.60), (0.0, 0, 1.36), 48, 4.0, (0, -0.1, 1.5))
+
+    def frame(t):
+        T = 1.9
+        for p, pad, x, s, sd in ((m, pads[0], -0.50, -1, 1.3), (cap, pads[1], 0.50, 1, 2.6)):
+            yaw = s * (0.42 - 1.02 * float(keys(t, (T, 0), (T + 0.7, 1))))
+            wr = 0.02 * math.sin(9 * t) * (1 if 0.5 < t < T - 0.2 else 0)
+            play(p, t, (x, 0, 0), yaw, sd, L=(0.10, -0.425, 1.03), R=((0.3, (-0.10, -0.40, 1.12)), (0.6, (0.02 + wr, -0.47, 1.16)), (T, (0.02, -0.47, 1.16)), (T + 0.6, (-0.13, -0.38, 1.02))),
+                 head=((0.15, (0.35 * s, 0.22, 0)), (0.7, (0.0, -0.26, 0)), (T, (0.0, -0.26, 0)), (T + 0.7, (-0.30 * s, -0.02, 0)), (T + 1.3, (-0.30 * s, -0.02, 0)), (T + 1.55, (-0.30 * s, -0.16, 0)), (T + 1.85, (-0.30 * s, 0.0, 0))),
+                 gaze=((0.1, (0.3 * s, 0.4)), (0.6, (0, -0.7)), (T, (0, -0.7)), (T + 0.4, (-0.2 * s, 0))), face=dict(focus=((T, 0.2), (T + 0.6, 0.0)), smile=((T + 0.8, 0.15), (T + 1.6, 0.85))))
+            pad.location, pad.rotation_euler = V(tuple(world_of(p, yaw, (0.05, -0.525, 1.10)))), (-0.75, 0, yaw)
+    return frame
+
+
+def shot_mars():
+    """The space probe comes in too low over Mars and passes behind the planet. NASA does not know whether it burned up or flew on, so neither is shown."""
+    from detail import _of, dark
+    world((0.10, 0.12, 0.18), 0.10)
+    red = clay("mars", (0.50, 0.17, 0.055), 0.95, 0.0, far=True)
+    n, p, _, b, c = _of(red)
+    c = n.mix(n.step(n.noise(p, 0.55, 5.0), 0.42, 0.62), c, dark((0.50, 0.17, 0.055), 0.42))
+    c = n.mix(n.math("MULTIPLY", n.step(n.noise(p, 1.5, 4.0), 0.52, 0.68), 0.7), c, (0.68, 0.33, 0.14))
+    n.set(b.inputs["Base Color"], c)
+    n.set(b.inputs["Normal"], n.n("Bump", Strength=1.0, Distance=1.0, Height=n.math("MULTIPLY", n.noise(p, 3.5, 5.0), 0.10)).outputs[0])
+    from head import orb
+    h, f = orb(160, 90)
+    C0, R0_ = A([0.6, 4.5, -3.1]), 4.0
+    mars = mesh("mars", h * R0_, f, red)
+    mars.location = C0
+    air = seethrough((1.0, 0.50, 0.25), 0.07)
+    ab = next(x for x in air.node_tree.nodes if x.type == "BSDF_PRINCIPLED")
+    ab.inputs["Roughness"].default_value, ab.inputs["Specular IOR Level"].default_value = 1.0, 0.0
+    mesh("air", h * (R0_ * 1.022) + C0, f, air)
+    R = np.random.default_rng(5)
+    D = R.normal(0, 1, (900, 3))
+    D = D[D[:, 1] > 0.2]
+    from detail import tiny
+    mesh("stars", *merge([tiny(d / np.linalg.norm(d) * 60, r_) for d, r_ in zip(D, R.uniform(0.03, 0.10, len(D)))]), glow((0.9, 0.93, 1.0), 2.5))
+    o = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
+    S.collection.objects.link(o)
+    o.data.energy, o.data.color, o.data.angle = 4.2, (1.0, 0.93, 0.84), 0.03
+    o.rotation_euler = V((-0.75, -0.55, 0.45)).to_track_quat("Z", "Y").to_euler()
+    lamp("AREA", (2.5, -3.5, 2.5), 60, (0.45, 0.6, 1.0), 2.0, (0, 0, 1.0)).data.specular_factor = 0.0
+    # the probe: a box in gold foil, one wing of solar panels to one side, a dish, a thruster
+    e = empty("probe")
+    foil, blue, st, w = clay("foil", (0.80, 0.46, 0.07), 0.28, 0.35), clay("cells", (0.018, 0.045, 0.16), 0.2, 0.0), props.steel(), clay("dish", (0.78, 0.77, 0.73), 0.5, 0.0)
+    own(e, box((0, 0, 0), (0.34, 0.32, 0.44), foil, 0.02), box((0, 0, 0.24), (0.38, 0.36, 0.04), st, 0.01), box((0, 0, -0.24), (0.38, 0.36, 0.04), st, 0.01))
+    for i in range(3):
+        x = 0.42 + 0.37 * i
+        own(e, box((x, 0, 0), (0.35, 0.02, 0.50), blue, 0.006), mesh("grid", *merge([capsule((x - 0.17, -0.012, z), (x + 0.17, -0.012, z), 0.003, 0.003, 6, 2) for z in np.linspace(-0.22, 0.22, 7)] + [capsule((x + d, -0.012, -0.245), (x + d, -0.012, 0.245), 0.003, 0.003, 6, 2) for d in (-0.17, -0.085, 0, 0.085, 0.17)]), st))
+    own(e, tube([(-0.17, 0, 0.05), (-0.34, 0, 0.18)], 0.016, st), mesh("dish", *merge([capsule((-0.34, 0, 0.18), (-0.40, -0.05, 0.22), 0.05, 0.19, 40, 8)]), w), tube([(-0.40, -0.05, 0.22), (-0.50, -0.13, 0.29)], 0.008, st), mesh("nozzle", *capsule((0, 0, -0.26), (0, 0, -0.36), 0.035, 0.075, 20, 2), clay("noz", (0.10, 0.10, 0.11), 0.4, 0.0)))
+    camera((0.0, -5.2, 1.7), (0.0, 1.0, 1.05), 40, 11.0, (0, 0.2, 1.2))
+
+    def frame(t):
+        u = ease_(t / 6.0) * 0.4 + 0.6 * t / 6.0
+        e.location = (-1.15 + 1.9 * u, -0.6 + 2.6 * u, 2.05 - 0.95 * u)
+        e.rotation_euler = (0.18, 0.22 + 0.10 * u, -0.35 + 0.22 * u)
+        mars.rotation_euler = (0.2, 0.25, 0.035 * t)
+    return frame
+
+
+def shot_unit():
+    """The number they were given, 1.77, beside an empty place for its unit. A pound block slides in; a kilogram block waits."""
+    studio(board=False)
+    box((0, 0, 0.28), (3.4, 1.0, 0.56), clay("bench", (0.16, 0.075, 0.03), 0.7, 0.10), 0.05)
+    props.bench_detail(3.4, 0.56)
+    cream, dk = clay("num", (0.84, 0.76, 0.58), 0.55, 0.0), clay("ink", (0.03, 0.03, 0.035), 0.6, 0.0)
+    n = label("1.77", (0.0, -0.05, 1.34), 0.62, cream, deep=0.075)
+    n.data.bevel_depth, n.data.bevel_resolution = 0.018, 3
+    box((0, 0.0, 1.10), (1.30, 0.26, 0.05), clay("shelfs", (0.10, 0.12, 0.14), 0.6, 0.0), 0.012)
+    for x in (-0.5, 0.5):
+        box((x, 0.0, 0.83), (0.06, 0.20, 0.52), clay("shelfs", (0.10, 0.12, 0.14), 0.6, 0.0), 0.012)
+    r_ = clay("slotl", (0.90, 0.58, 0.05), 0.5, 0.0)
+    Z, W_, H_ = 0.745, 0.20, 0.155
+    P = [(-W_, Z - H_), (W_, Z - H_), (W_, Z + H_), (-W_, Z + H_), (-W_, Z - H_)]
+    dash = []
+    for (x0, z0), (x1, z1) in zip(P, P[1:]):
+        for i in range(5):
+            a, b_ = i / 5 + 0.03, i / 5 + 0.14
+            dash.append(capsule((x0 + (x1 - x0) * a, -0.12, z0 + (z1 - z0) * a), (x0 + (x1 - x0) * b_, -0.12, z0 + (z1 - z0) * b_), 0.009, 0.009, 8, 2))
+    mesh("slot", *merge(dash), r_)
+    B = []
+    for u, col, x in (("lb", (0.55, 0.075, 0.03), -0.80), ("kg", (0.10, 0.33, 0.36), 0.80)):
+        e = empty("block", (x, -0.30, 0.71))
+        t_ = label(u, (0, -0.136, 0.01), 0.20, cream, deep=0.008)
+        own(e, box((0, 0, 0), (0.30, 0.26, 0.27), clay("blk", col, 0.45, 0.06), 0.03), t_)
+        B.append(e)
+    camera((0.0, -4.5, 1.62), (0.0, 0, 1.12), 50, 4.0, (0, -0.1, 1.2))
+
+    def frame(t):
+        q = float(keys(t, (0.9, 0), (1.7, 1)))
+        B[0].location = (-0.80 + 0.80 * q, -0.30, 0.71)
     return frame
 
 
