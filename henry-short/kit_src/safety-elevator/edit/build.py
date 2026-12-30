@@ -10,14 +10,14 @@ from PIL import Image
 REPO = Path(__file__).resolve().parents[3]
 FPS = 30
 # shot, start in the film, first frame used of that shot; each runs until the next one starts
-CUTS = [("hook", 0.0, 0), ("rope", 2.8, 0), ("hoist", 4.3, 0), ("snap", 7.4, 0), ("fall", 9.05, 0), ("wary", 11.9, 0), ("street", 14.45, 0), ("stairs", 18.2, 0),
-        ("spring", 22.65, 0), ("slide", 25.1, 0), ("bite", 28.9, 0), ("ride", 34.38, 0), ("rope", 38.23, 45), ("cut", 40.78, 0), ("holds", 42.63, 0), ("store", 44.03, 0),
-        ("skyline", 48.03, 0), ("view", 54.9, 0), ("name", 59.88, 0), ("photo1", 62.28, 0), ("photo2", 64.48, 0), ("today", 66.58, 0), ("invite", 68.18, 0)]
-CARD, END = 70.18, 71.98
+CUTS = [("hook", 0.0, 0), ("rope", 2.65, 0), ("hoist", 4.0, 0), ("snap", 5.35, 0), ("fall", 7.2, 0), ("wary", 9.55, 0), ("street", 11.65, 0), ("stairs", 14.55, 0),
+        ("spring", 18.9, 0), ("slide", 21.05, 0), ("bite", 23.1, 0), ("ride", 28.7, 0), ("rope", 31.4, 45), ("cut", 32.95, 0), ("holds", 34.8, 0), ("store", 36.2, 0),
+        ("skyline", 40.2, 0), ("view", 44.9, 0), ("name", 48.85, 0), ("photo1", 50.85, 0), ("photo2", 52.7, 0), ("today", 54.5, 0), ("invite", 56.4, 0)]
+CARD, END = 57.9, 59.7
 PUSH = {"skyline": (90, 0.0009)}  # shot: frame where a slow push in starts, growth per frame; the towers finish growing before the cut
 # sound, time, volume, playback rate
-FX = [("whoosh", 9.1, 0.35, 0.8), ("thud", 9.85, 0.9, 0.75), ("thud", 33.0, 0.6, 1.3), ("thud", 42.28, 0.6, 1.2),
-      ("whoosh", 48.88, 0.3, 0.7), ("tap", 62.28, 0.4, 1.0), ("tap", 64.48, 0.4, 1.0), ("tap", 67.48, 0.5, 1.0), ("pop", 70.33, 0.3, 1.0)]
+FX = [("whoosh", 7.25, 0.35, 0.8), ("thud", 8.0, 0.9, 0.75), ("thud", 27.2, 0.6, 1.3), ("thud", 34.45, 0.6, 1.2),
+      ("whoosh", 41.05, 0.3, 0.7), ("tap", 50.85, 0.4, 1.0), ("tap", 52.7, 0.4, 1.0), ("tap", 55.4, 0.5, 1.0), ("pop", 58.05, 0.3, 1.0)]
 
 
 def shots():

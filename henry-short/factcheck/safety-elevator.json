@@ -1,159 +1,175 @@
 {
   "script": "script/safety-elevator.txt",
-  "sha256": "390a7b35339b32c8e77e33edd096319a99cbc3c1ebfd70fad42d1b146d346638",
+  "sha256": "51aabb5352a2ac769b41d351332086e6e66b41aa5d9f01bd1273584ba5b90f01",
   "checked": "2026-12-30",
   "claims": [
     {
       "n": 1,
-      "claim": "This man is about to cut the only rope holding him up. On purpose.",
+      "claim": "This man is about to cut the only rope holding him up, on purpose. (hook)",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "EW1 (full text as pasted by the owner), quoting the New York Tribune, May 30, 1854, and the Practical Mechanic's Journal, July 1854; ASME; OTIS",
-      "note": "Hook true as stated (A4). Tribune: the inventor on the platform \"cuts the rope by which it is supported\"; the Journal also has the exhibitor cutting it while on the platform, \"in order to show its operation\". ASME and OTIS say he ordered it cut; the 1854 reports are the better evidence and the SOURCES block records the conflict. The 1854 papers were read only as quoted in EW1."
+      "source_checked": "EW1 (full article text as supplied by the project owner; site not opened); ASME; OTIS",
+      "note": "Tribune, 30 May 1854, in EW1: the inventor 'occasionally cuts the rope by which it is supported'; the July 1854 report says the exhibitor cut it while on the platform. 'Only' follows from 'the rope by which it is supported'. ASME and OTIS say he ordered it cut; the script prefers the 1854 reports and SOURCES records this (A3). A4: a viewer who leaves here believes something true."
     },
     {
       "n": 2,
       "claim": "It's 1854.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "EW1; LARSON p. 5; ASME; OTIS",
-      "note": "All four give 1854. EW1: hoist shipped May 5, reported in the Tribune May 30. LARSON says summer 1854; the year is not affected."
+      "source_checked": "EW1 (full article text as supplied by the project owner; site not opened); ASME; LARSON p. 5",
+      "note": "EW1: exhibited at the New York Crystal Palace, reported 30 May 1854. Larson says summer 1854; the year is the same."
     },
     {
       "n": 3,
       "claim": "When the rope snaps on a hoist like this, everything on it comes crashing down.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "ASME, Elisha Graves Otis; LARSON pp. 4-5",
-      "note": "ASME: hoists \"occasionally crashed to the ground if the cable broke\". LARSON: rope breakage had \"always been\" the weak point. Read as a statement about ordinary hoists of the time, not his. EW1 cites a German journal of December 1854 saying similar safety devices already existed; the script does not claim he was first."
+      "source_checked": "ASME; LARSON p. 4; OTIS",
+      "note": "ASME: hoists 'occasionally crashed to the ground if the cable broke'. Larson: the weak point 'had always been the breaking of the rope'. It holds for a hoist without a safety. EW1 cites a German journal of 1854 saying similar safeties already existed, so the script must not say that no hoist had one; it does not."
     },
     {
       "n": 4,
       "claim": "So workers don't want to step on.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "ASME, Elisha Graves Otis",
-      "note": "ASME: workers \"were reluctant to use hoists because they were regarded as unsafe\", with the same cause as the script."
+      "source_checked": "ASME; LARSON p. 5",
+      "note": "ASME: workers were 'reluctant to use hoists' because they were regarded as unsafe. This is the least strongly sourced line: only ASME states the reluctance, in a short biography, in the context of a Yonkers factory in 1852. Larson adds that hoists were for freight, 'not people (on purpose)'."
     },
     {
       "n": 5,
-      "claim": "And without a safe elevator, cities stay low. Buildings stop at about five or six floors, because people have to climb the stairs.",
+      "claim": "Without a safe elevator, cities stay low. Buildings stop at about five or six floors, because people have to climb the stairs.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "LARSON pp. 1, 11, 14 (PDF text)",
-      "note": "Abstract: \"five-six story limit imposed by stairways\"; p. 11: usual limit five floors, or six if pushed; the conclusion repeats it. It is a typical limit for occupied buildings, which \"about\" and the SOURCES note on towers and spires cover."
+      "source_checked": "LARSON pp. 1, 11, 14",
+      "note": "Larson: 'five-six story limit imposed by stairways' (p. 1), repeated on p. 14; usually five floors in a commercial building, six if pushed (p. 11). 'About' covers exceptions; towers are excluded in SOURCES."
     },
     {
       "n": 6,
-      "claim": "But he's built something into his platform. A spring, held back by the rope.",
+      "claim": "He's built something into his platform. It's a spring, held back by the rope.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "EW1 (Practical Mechanic's Journal, July 1854); ASME; LARSON p. 4",
-      "note": "The Journal puts the device in the upper part of the platform frame, with pads \"drawn back by the tension of the rope\" and a stiff spring; ASME and LARSON also have the spring held by the tension of the rope."
+      "source_checked": "EW1 (full article text as supplied by the project owner; site not opened); ASME; LARSON p. 4",
+      "note": "EW1 (July 1854 report): pads 'drawn back by the tension of the rope' and thrown forward by 'a stiff spring'. Larson: a leaf spring connected to the tension of the lifting rope."
     },
     {
       "n": 7,
       "claim": "If the rope snaps, the spring lets go, and slams two catches into teeth on both sides.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "EW1 (Practical Mechanic's Journal, July 1854); ASME; LARSON pp. 4-5",
-      "note": "The Journal: pads \"thrown forward by a stiff spring\" into ratchet teeth on the inner side of each upright. \"Two\" is not a number the Journal gives (it says \"a set of pads\"); it rests on ASME, where both ends of the spring engage bars on either side. LARSON calls the parts lugs pushed by a catch mechanism. The disagreement is in the SOURCES block."
+      "source_checked": "EW1 (full article text as supplied by the project owner; site not opened); ASME; LARSON p. 4; Scientific American, 25 Nov 1854, 'Otis' Improved Elevator' (OCR of a scan; not in the SOURCES block)",
+      "note": "EW1: teeth on the inner side of each upright; pads 'immediately be thrown forward' into them. EW1 says 'a set of pads', without a number. Scientific American describes pawls 'G G' on levers 'H H' and two vertical racks, which supports two; ASME has the two ends of the spring engage. Suggestion: add Scientific American to SOURCES entry 5 for the number."
     },
     {
       "n": 8,
       "claim": "If it works, he stays up. If not, he falls in front of everyone.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "EW1; ASME; OTIS",
-      "note": "He stood on the raised platform (EW1; his son recalled 30 to 40 feet of travel) before a crowd (ASME: \"cheering crowd\"; OTIS: \"high above the crowd\"). The fall is conditional."
+      "source_checked": "EW1 (full article text as supplied by the project owner; site not opened); ASME; OTIS",
+      "note": "Public exhibition; platform raised 'to a considerable height', travel about thirty to forty feet (his son, in EW1). Crowd: ASME, OTIS. Conditional wording, no claim that the outcome was unknown; the cut was repeated and the device had been tested before (ASME)."
     },
     {
       "n": 9,
-      "claim": "He cuts the rope. And he doesn't fall!",
+      "claim": "He cuts the rope, and he doesn't fall.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "EW1 (Charles Otis's 1911 account; Tribune and Practical Mechanic's Journal, 1854); ASME; OTIS",
-      "note": "Charles Otis: he \"cut the rope, his safety appliances preventing the platform from falling\". ASME and OTIS give a drop of a few inches before the stop; that is consistent with not falling to the ground, and the SOURCES block discloses it."
+      "source_checked": "EW1 (full article text as supplied by the project owner; site not opened); ASME; OTIS",
+      "note": "His son, in EW1: he 'cut the rope, his safety appliances preventing the platform from falling'. The drop of a few inches in ASME and OTIS is not in the 1854 reports quoted in EW1, and SOURCES records it."
     },
     {
       "n": 10,
       "claim": "Three years later, a New York store has an elevator for its shoppers.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "SAH, Haughwout Building; LARSON pp. 4-5; OTIS",
-      "note": "SAH: 1857 store, elevator \"explicitly for passenger use\", opening the upper levels to \"the store's wealthy clients\". LARSON: three years after the exhibit. OTIS: installed 1857. LARSON calls Tufts's later elevator the first primarily for people; the script makes no claim to a first."
+      "source_checked": "SAH; LARSON p. 5; OTIS",
+      "note": "Haughwout store, 1857. SAH: 'explicitly for passenger use', for 'the store's wealthy clients'. Larson: 'three years later'. Larson calls Tufts' later elevator the first primarily designed to carry people; the script makes no 'first' claim and SOURCES records that they differ."
     },
     {
       "n": 11,
-      "claim": "Add metal frames, and cities shoot up.",
+      "claim": "Add metal frames, and buildings shoot up.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "LARSON pp. 1, 7, 14; OTIS, 1880s entry; SAH",
-      "note": "LARSON p. 7: with the iron frame and Otis's elevator the parts needed for the skyscraper were in place. OTIS: the steel I-beam \"enables architects to build taller structures\". SAH says the two together paved the way for skyscrapers. It took decades; the script gives no speed and the SOURCES block says so."
+      "source_checked": "LARSON pp. 1, 7, 14; OTIS (1880s)",
+      "note": "Larson p. 7: iron frame plus safety elevator put the parts 'necessary for the birth of the skyscraper' in place. OTIS: the steel I-beam 'enables architects to build taller structures'. Larson notes demand and land prices also mattered; the script does not say these two were the only causes."
     },
     {
       "n": 12,
-      "claim": "Ten floors.",
+      "claim": "(Buildings shoot up) past a hundred floors.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "LARSON pp. 1, 12-14",
-      "note": "Western Union Building: ten floors, elevators, interior cage of iron columns and beams (its outer walls were masonry). LARSON: two ten-storied skyscrapers designed by 1873."
+      "source_checked": "OTIS",
+      "note": "OTIS: the Empire State Building is 'the first to exceed 100 floors', 102 stories. This is 1931, 74 years after the store; the line gives no date and SOURCES says the growth took decades. Larson part 1 stops at ten stories, so OTIS alone carries this figure."
     },
     {
       "n": 13,
-      "claim": "Fifty.",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "OTIS, 1908 to 1912 entry; ASME for a cross-check",
-      "note": "OTIS: \"50-story Metropolitan Life Tower\". The exact 50 rests on the company's own timeline; ASME independently gives a 60-story Woolworth Building in 1913, so heights past fifty floors are supported either way."
-    },
-    {
-      "n": 14,
-      "claim": "A hundred!",
-      "where": "spoken",
-      "verdict": "confirmed",
-      "source_checked": "OTIS, 1931 entry; ASME2",
-      "note": "OTIS: the Empire State Building was the first to exceed 100 floors, at 102 stories. ASME2 mentions its 102nd-floor observatory."
-    },
-    {
-      "n": 15,
-      "claim": "The top floor goes from the worst climb in the building, to the best view.",
+      "claim": "The top floor goes from the worst climb in the building to the best view.",
       "where": "spoken",
       "verdict": "confirmed",
       "source_checked": "ASME2",
-      "note": "ASME2: instead of counting steps, tenants \"started considering views\", and top floors \"became status symbols\". The script is a fair paraphrase."
+      "note": "ASME2: instead of counting steps, tenants 'started considering views', and top floors 'became status symbols'."
     },
     {
-      "n": 16,
+      "n": 14,
       "claim": "His name was Elisha Otis.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "EW1; ASME; LARSON p. 4; OTIS",
-      "note": "All name Elisha (Graves) Otis as the man of the 1854 demonstration."
+      "source_checked": "EW1; ASME; LARSON; OTIS",
+      "note": "All agree."
+    },
+    {
+      "n": 15,
+      "claim": "Next time you step into an elevator, look for his name.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "OTIS",
+      "note": "The company he founded still trades as Otis. An invitation; it does not say every elevator is an Otis."
+    },
+    {
+      "n": 16,
+      "claim": "Would you live on the hundredth floor, or is that way too high?",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "none needed",
+      "note": "Question, no factual claim. Buildings with a hundredth floor exist (OTIS: Empire State, 102 stories)."
     },
     {
       "n": 17,
-      "claim": "Next time you step into an elevator, look for it. (Implied: his name is on elevators today.)",
-      "where": "spoken",
+      "claim": "OTIS, on two photographs of real elevators",
+      "where": "on-screen: OTIS (plate.jpg, display.jpg)",
       "verdict": "confirmed",
-      "source_checked": "OTIS (company history); public/kit/otis/plate.jpg and display.jpg",
-      "note": "OTIS names him as company founder, and both photos show the name in present-day elevators. An invitation to look, not a claim that every elevator carries it."
+      "source_checked": "both image files; public/SOURCES.json; OTIS",
+      "note": "The word is legible on both: a load plate and a cab display. Provenance and licence are as declared in public/SOURCES.json; the Wikimedia Commons pages returned HTTP 429 and were not opened."
     },
     {
       "n": 18,
-      "claim": "OTIS",
-      "where": "on-screen: name in two photographs of present-day elevators",
+      "claim": "OTIS, on a plate in an invented present-day elevator",
+      "where": "on-screen: OTIS (invented plate)",
       "verdict": "confirmed",
-      "source_checked": "public/kit/otis/plate.jpg and display.jpg; their entries in public/SOURCES.json; OTIS",
-      "note": "The name is legible in both images; SOURCES.json describes both as Otis elevators photographed in Shenzhen in 2026. The Wikimedia pages were not opened. OTIS confirms the company descends from Elisha Otis."
+      "source_checked": "OTIS; script SOURCES block",
+      "note": "The brand exists today; SOURCES declares the elevator invented. Render not viewed."
     },
     {
       "n": 19,
-      "claim": "OTIS",
-      "where": "on-screen: button panel in an animated present-day elevator",
+      "claim": "1854 device as drawn: leaf spring, two catches, toothed bars, lever",
+      "where": "on-screen: mechanism",
       "verdict": "confirmed",
-      "source_checked": "OTIS; SOURCES block",
-      "note": "The company makes elevators under this name. The elevator is invented and the SOURCES block says so. The rendered frame was not viewed in this pass."
+      "source_checked": "EW1 (full article text as supplied by the project owner; site not opened); ASME; LARSON p. 4; Scientific American, 25 Nov 1854, 'Otis' Improved Elevator' (OCR of a scan; not in the SOURCES block)",
+      "note": "Checked against the 'On screen' paragraph only; render not viewed. That paragraph calls the lever invented, but Scientific American (1854) describes pawls attached to 'bent levers'. Suggestion: say that the lever's form is invented."
+    },
+    {
+      "n": 20,
+      "claim": "Hall, crowd, knife, workshop, street, store, skyline and couple are invented staging",
+      "where": "on-screen: staging",
+      "verdict": "confirmed",
+      "source_checked": "EW1 (full article text as supplied by the project owner; site not opened); script SOURCES block",
+      "note": "Declared as invented and not to scale (A6). EW1: no contemporary drawings or photographs of the exhibit found. Drawings of the device itself were published in 1854 (EW1, figures 3 and 4), so 'no picture of the exhibit' must not be read as no picture of the device."
+    },
+    {
+      "n": 21,
+      "claim": "Follow for more science and history",
+      "where": "on-screen: end card",
+      "verdict": "confirmed",
+      "source_checked": "none needed",
+      "note": "No factual claim."
     }
   ]
 }
