@@ -152,8 +152,8 @@ class Head:
             groove = 0.0035 * np.sin(a * 17 + 2.0 * np.sin(up * 5 + seed)) * t
         if style == "bob":
             thick += 0.016 * np.clip(-up, 0, 1) * t * (1 - front)
-        if hat:  # nothing may come through the crown
-            thick = np.where(up > (0.62 if hat == "bonnet" else 0.20), -0.045, thick)
+        if hat and hat != "bonnet":  # nothing may come through the crown; a bonnet is wide enough for the hair, and shows it
+            thick = np.where(up > 0.20, -0.045, thick)
         q = h * (RX, RF, RU) + h * (thick + groove)[:, None]
         q[:, 0] *= 1 + 0.10 * np.clip(-q[:, 2] / RU, -0.6, 1)
         fix.append(put(q, hf, 1))
