@@ -653,5 +653,17 @@
     "licence": "public-domain",
     "ship": true,
     "note": "Solar storm + Vikings short: a modern flare stands in for the Sun (no film of 1859 exists); stated in SOURCES and captions."
+  },
+  "public/kit/otis/plate.jpg": {
+    "source": "Ben 388 dSing HongZ, \"SZ 深圳 Shenzhen 南山區 Nanshan 石鼓站 ShiGu Station OTIS elevator September 2026 N13P 01.jpg\" — via Wikimedia Commons, https://commons.wikimedia.org/wiki/File:SZ_深圳_Shenzhen_南山區_Nanshan_石鼓站_ShiGu_Station_OTIS_elevator_September_2026_N13P_01.jpg",
+    "licence": "cc0-1.0",
+    "ship": true,
+    "note": "Cropped to the OTIS plate; the sticker with private names and phone numbers above it is cut off. A real elevator, shown so that viewers know the name. No endorsement by Otis is implied."
+  },
+  "public/kit/otis/display.jpg": {
+    "source": "Meiw HSOGTUIWO LampYau, \"SZ 深圳 Shenzhen 寶安區 BaoAn 創業一路 ChuangYe 1st Road 濱海廊橋 BayWalk footbridge OTIS elevator interior November 2026 R12S.jpg\" — via Wikimedia Commons, https://commons.wikimedia.org/wiki/File:SZ_深圳_Shenzhen_寶安區_BaoAn_創業一路_ChuangYe_1st_Road_濱海廊橋_BayWalk_footbridge_OTIS_elevator_interior_November_2026_R12S.jpg",
+    "licence": "cc0-1.0",
+    "ship": true,
+    "note": "Cropped to the cab display; the certificates with private names and phone numbers beside it are cut off."
   }
 }

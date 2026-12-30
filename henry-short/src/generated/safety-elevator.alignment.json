@@ -2,7 +2,7 @@
  "generated_by": "tools/tts.py --engine qwen3 --seed 0 --tempo 1.0",
  "script": "script/safety-elevator.txt",
  "audio": "public/vo/safety-elevator.wav",
- "sha256": "45f90403f50b3e166e9b19da470dd4183e09a62c81d4cb208716cb615f43ccd0",
+ "sha256": "3a50d1bbe39c858999b16ae47eb7f47033cf8289beb8b3a762a6d9a96909af0f",
  "words": [
   {
    "text": "This",
@@ -382,507 +382,517 @@
   {
    "text": "If",
    "start": 28.16,
-   "end": 28.43
+   "end": 28.46
   },
   {
    "text": "the",
-   "start": 28.43,
-   "end": 28.729
+   "start": 28.46,
+   "end": 28.792
   },
   {
    "text": "rope",
-   "start": 28.729,
-   "end": 29.056
+   "start": 28.792,
+   "end": 29.156
   },
   {
    "text": "snaps,",
-   "start": 29.056,
-   "end": 29.413
+   "start": 29.156,
+   "end": 29.553
   },
   {
    "text": "the",
-   "start": 29.413,
-   "end": 29.712
+   "start": 29.553,
+   "end": 29.885
   },
   {
    "text": "spring",
-   "start": 29.712,
-   "end": 30.097
+   "start": 29.885,
+   "end": 30.313
   },
   {
    "text": "lets",
-   "start": 30.097,
-   "end": 30.425
+   "start": 30.313,
+   "end": 30.678
   },
   {
    "text": "go,",
-   "start": 30.425,
-   "end": 30.695
+   "start": 30.678,
+   "end": 30.978
   },
   {
    "text": "and",
-   "start": 30.695,
-   "end": 30.994
+   "start": 30.978,
+   "end": 31.31
   },
   {
-   "text": "jams",
-   "start": 30.994,
-   "end": 31.322
+   "text": "slams",
+   "start": 31.31,
+   "end": 31.706
+  },
+  {
+   "text": "two",
+   "start": 31.706,
+   "end": 32.038
+  },
+  {
+   "text": "catches",
+   "start": 32.038,
+   "end": 32.499
   },
   {
    "text": "into",
-   "start": 31.322,
-   "end": 31.649
+   "start": 32.499,
+   "end": 32.863
   },
   {
    "text": "teeth",
-   "start": 31.649,
-   "end": 32.006
+   "start": 32.863,
+   "end": 33.259
   },
   {
    "text": "on",
-   "start": 32.006,
-   "end": 32.276
+   "start": 33.259,
+   "end": 33.559
   },
   {
    "text": "both",
-   "start": 32.276,
-   "end": 32.604
+   "start": 33.559,
+   "end": 33.924
   },
   {
    "text": "sides.",
-   "start": 32.604,
-   "end": 32.96
+   "start": 33.924,
+   "end": 34.32
   },
   {
    "text": "If",
-   "start": 33.2,
-   "end": 33.58
+   "start": 34.48,
+   "end": 34.86
   },
   {
    "text": "it",
-   "start": 33.58,
-   "end": 33.96
+   "start": 34.86,
+   "end": 35.24
   },
   {
    "text": "works,",
-   "start": 33.96,
-   "end": 34.461
+   "start": 35.24,
+   "end": 35.741
   },
   {
    "text": "he",
-   "start": 34.461,
-   "end": 34.841
+   "start": 35.741,
+   "end": 36.121
   },
   {
    "text": "stays",
-   "start": 34.841,
-   "end": 35.343
+   "start": 36.121,
+   "end": 36.623
   },
   {
    "text": "up.",
-   "start": 35.343,
-   "end": 35.723
+   "start": 36.623,
+   "end": 37.003
   },
   {
    "text": "If",
-   "start": 36.0,
-   "end": 36.356
+   "start": 37.28,
+   "end": 37.636
   },
   {
    "text": "not,",
-   "start": 36.356,
-   "end": 36.751
+   "start": 37.636,
+   "end": 38.031
   },
   {
    "text": "he",
-   "start": 36.751,
-   "end": 37.107
+   "start": 38.031,
+   "end": 38.387
   },
   {
    "text": "falls",
-   "start": 37.107,
-   "end": 37.577
+   "start": 38.387,
+   "end": 38.857
   },
   {
    "text": "in",
-   "start": 37.577,
-   "end": 37.934
+   "start": 38.857,
+   "end": 39.214
   },
   {
    "text": "front",
-   "start": 37.934,
-   "end": 38.404
+   "start": 39.214,
+   "end": 39.684
   },
   {
    "text": "of",
-   "start": 38.404,
-   "end": 38.761
+   "start": 39.684,
+   "end": 40.041
   },
   {
    "text": "everyone.",
-   "start": 38.761,
-   "end": 39.346
+   "start": 40.041,
+   "end": 40.626
   },
   {
    "text": "He",
-   "start": 39.6,
-   "end": 39.88
+   "start": 40.88,
+   "end": 41.16
   },
   {
    "text": "cuts",
-   "start": 39.88,
-   "end": 40.22
+   "start": 41.16,
+   "end": 41.5
   },
   {
    "text": "the",
-   "start": 40.22,
-   "end": 40.53
+   "start": 41.5,
+   "end": 41.81
   },
   {
    "text": "rope.",
-   "start": 40.53,
-   "end": 40.87
+   "start": 41.81,
+   "end": 42.15
   },
   {
    "text": "And",
-   "start": 41.12,
-   "end": 41.444
+   "start": 42.4,
+   "end": 42.724
   },
   {
    "text": "he",
-   "start": 41.444,
-   "end": 41.738
+   "start": 42.724,
+   "end": 43.018
   },
   {
    "text": "doesn't",
-   "start": 41.738,
-   "end": 42.187
+   "start": 43.018,
+   "end": 43.467
   },
   {
    "text": "fall!",
-   "start": 42.187,
-   "end": 42.543
+   "start": 43.467,
+   "end": 43.823
   },
   {
    "text": "Three",
-   "start": 42.88,
-   "end": 43.187
+   "start": 44.16,
+   "end": 44.467
   },
   {
    "text": "years",
-   "start": 43.187,
-   "end": 43.495
+   "start": 44.467,
+   "end": 44.775
   },
   {
    "text": "later,",
-   "start": 43.495,
-   "end": 43.802
+   "start": 44.775,
+   "end": 45.082
   },
   {
    "text": "a",
-   "start": 43.802,
-   "end": 44.01
+   "start": 45.082,
+   "end": 45.29
   },
   {
    "text": "New",
-   "start": 44.01,
-   "end": 44.267
+   "start": 45.29,
+   "end": 45.547
   },
   {
    "text": "York",
-   "start": 44.267,
-   "end": 44.55
+   "start": 45.547,
+   "end": 45.83
   },
   {
    "text": "store",
-   "start": 44.55,
-   "end": 44.857
+   "start": 45.83,
+   "end": 46.137
   },
   {
    "text": "has",
-   "start": 44.857,
-   "end": 45.115
+   "start": 46.137,
+   "end": 46.395
   },
   {
    "text": "an",
-   "start": 45.115,
-   "end": 45.347
-  },
-  {
-   "text": "elevator",
-   "start": 45.347,
-   "end": 45.729
-  },
-  {
-   "text": "for",
-   "start": 45.729,
-   "end": 45.987
-  },
-  {
-   "text": "its",
-   "start": 45.987,
-   "end": 46.245
-  },
-  {
-   "text": "shoppers.",
-   "start": 46.245,
+   "start": 46.395,
    "end": 46.627
   },
   {
-   "text": "Add",
-   "start": 46.96,
-   "end": 47.255
-  },
-  {
-   "text": "metal",
-   "start": 47.255,
-   "end": 47.608
-  },
-  {
-   "text": "frames,",
-   "start": 47.608,
-   "end": 47.989
-  },
-  {
-   "text": "and",
-   "start": 47.989,
-   "end": 48.284
-  },
-  {
-   "text": "cities",
-   "start": 48.284,
-   "end": 48.666
-  },
-  {
-   "text": "shoot",
-   "start": 48.666,
-   "end": 49.018
-  },
-  {
-   "text": "up.",
-   "start": 49.018,
-   "end": 49.285
-  },
-  {
-   "text": "Ten",
-   "start": 49.6,
-   "end": 50.029
-  },
-  {
-   "text": "floors.",
-   "start": 50.029,
-   "end": 50.582
-  },
-  {
-   "text": "Fifty.",
-   "start": 50.8,
-   "end": 51.978
-  },
-  {
-   "text": "A",
-   "start": 52.4,
-   "end": 52.749
-  },
-  {
-   "text": "hundred!",
-   "start": 52.749,
-   "end": 53.349
-  },
-  {
-   "text": "The",
-   "start": 54.16,
-   "end": 54.418
-  },
-  {
-   "text": "top",
-   "start": 54.418,
-   "end": 54.676
-  },
-  {
-   "text": "floor",
-   "start": 54.676,
-   "end": 54.984
-  },
-  {
-   "text": "goes",
-   "start": 54.984,
-   "end": 55.267
-  },
-  {
-   "text": "from",
-   "start": 55.267,
-   "end": 55.549
-  },
-  {
-   "text": "the",
-   "start": 55.549,
-   "end": 55.807
-  },
-  {
-   "text": "worst",
-   "start": 55.807,
-   "end": 56.115
-  },
-  {
-   "text": "climb",
-   "start": 56.115,
-   "end": 56.423
-  },
-  {
-   "text": "in",
-   "start": 56.423,
-   "end": 56.656
-  },
-  {
-   "text": "the",
-   "start": 56.656,
-   "end": 56.914
-  },
-  {
-   "text": "building,",
-   "start": 56.914,
-   "end": 57.296
-  },
-  {
-   "text": "to",
-   "start": 57.296,
-   "end": 57.529
-  },
-  {
-   "text": "the",
-   "start": 57.529,
-   "end": 57.787
-  },
-  {
-   "text": "best",
-   "start": 57.787,
-   "end": 58.07
-  },
-  {
-   "text": "view.",
-   "start": 58.07,
-   "end": 58.353
-  },
-  {
-   "text": "His",
-   "start": 58.8,
-   "end": 59.211
-  },
-  {
-   "text": "name",
-   "start": 59.211,
-   "end": 59.662
-  },
-  {
-   "text": "was",
-   "start": 59.662,
-   "end": 60.073
-  },
-  {
-   "text": "Elisha",
-   "start": 60.073,
-   "end": 60.603
-  },
-  {
-   "text": "Otis.",
-   "start": 60.603,
-   "end": 61.054
-  },
-  {
-   "text": "Next",
-   "start": 61.36,
-   "end": 61.747
-  },
-  {
-   "text": "time",
-   "start": 61.747,
-   "end": 62.134
-  },
-  {
-   "text": "you",
-   "start": 62.134,
-   "end": 62.488
-  },
-  {
-   "text": "step",
-   "start": 62.488,
-   "end": 62.875
-  },
-  {
-   "text": "into",
-   "start": 62.875,
-   "end": 63.262
-  },
-  {
-   "text": "an",
-   "start": 63.262,
-   "end": 63.581
-  },
-  {
-   "text": "elevator,",
-   "start": 63.581,
-   "end": 64.105
-  },
-  {
-   "text": "look",
-   "start": 64.105,
-   "end": 64.492
+   "text": "elevator",
+   "start": 46.627,
+   "end": 47.009
   },
   {
    "text": "for",
-   "start": 64.492,
-   "end": 64.845
+   "start": 47.009,
+   "end": 47.267
   },
   {
-   "text": "it.",
-   "start": 64.845,
-   "end": 65.164
+   "text": "its",
+   "start": 47.267,
+   "end": 47.525
   },
   {
-   "text": "So",
-   "start": 65.44,
-   "end": 65.703
+   "text": "shoppers.",
+   "start": 47.525,
+   "end": 47.907
   },
   {
-   "text": "what's",
-   "start": 65.703,
-   "end": 66.078
+   "text": "Add",
+   "start": 48.24,
+   "end": 48.535
   },
   {
-   "text": "the",
-   "start": 66.078,
-   "end": 66.369
+   "text": "metal",
+   "start": 48.535,
+   "end": 48.888
   },
   {
-   "text": "highest",
-   "start": 66.369,
-   "end": 66.773
+   "text": "frames,",
+   "start": 48.888,
+   "end": 49.269
+  },
+  {
+   "text": "and",
+   "start": 49.269,
+   "end": 49.564
+  },
+  {
+   "text": "cities",
+   "start": 49.564,
+   "end": 49.946
+  },
+  {
+   "text": "shoot",
+   "start": 49.946,
+   "end": 50.298
+  },
+  {
+   "text": "up.",
+   "start": 50.298,
+   "end": 50.565
+  },
+  {
+   "text": "Ten",
+   "start": 50.88,
+   "end": 51.309
+  },
+  {
+   "text": "floors.",
+   "start": 51.309,
+   "end": 51.862
+  },
+  {
+   "text": "Fifty.",
+   "start": 52.08,
+   "end": 53.258
+  },
+  {
+   "text": "A",
+   "start": 53.68,
+   "end": 54.029
+  },
+  {
+   "text": "hundred!",
+   "start": 54.029,
+   "end": 54.629
+  },
+  {
+   "text": "The",
+   "start": 55.44,
+   "end": 55.698
+  },
+  {
+   "text": "top",
+   "start": 55.698,
+   "end": 55.956
   },
   {
    "text": "floor",
-   "start": 66.773,
-   "end": 67.12
+   "start": 55.956,
+   "end": 56.264
+  },
+  {
+   "text": "goes",
+   "start": 56.264,
+   "end": 56.547
+  },
+  {
+   "text": "from",
+   "start": 56.547,
+   "end": 56.829
+  },
+  {
+   "text": "the",
+   "start": 56.829,
+   "end": 57.087
+  },
+  {
+   "text": "worst",
+   "start": 57.087,
+   "end": 57.395
+  },
+  {
+   "text": "climb",
+   "start": 57.395,
+   "end": 57.703
+  },
+  {
+   "text": "in",
+   "start": 57.703,
+   "end": 57.936
+  },
+  {
+   "text": "the",
+   "start": 57.936,
+   "end": 58.194
+  },
+  {
+   "text": "building,",
+   "start": 58.194,
+   "end": 58.576
+  },
+  {
+   "text": "to",
+   "start": 58.576,
+   "end": 58.809
+  },
+  {
+   "text": "the",
+   "start": 58.809,
+   "end": 59.067
+  },
+  {
+   "text": "best",
+   "start": 59.067,
+   "end": 59.35
+  },
+  {
+   "text": "view.",
+   "start": 59.35,
+   "end": 59.633
+  },
+  {
+   "text": "His",
+   "start": 60.08,
+   "end": 60.491
+  },
+  {
+   "text": "name",
+   "start": 60.491,
+   "end": 60.942
+  },
+  {
+   "text": "was",
+   "start": 60.942,
+   "end": 61.353
+  },
+  {
+   "text": "Elisha",
+   "start": 61.353,
+   "end": 61.883
+  },
+  {
+   "text": "Otis.",
+   "start": 61.883,
+   "end": 62.334
+  },
+  {
+   "text": "Next",
+   "start": 62.64,
+   "end": 63.027
+  },
+  {
+   "text": "time",
+   "start": 63.027,
+   "end": 63.414
+  },
+  {
+   "text": "you",
+   "start": 63.414,
+   "end": 63.768
+  },
+  {
+   "text": "step",
+   "start": 63.768,
+   "end": 64.155
+  },
+  {
+   "text": "into",
+   "start": 64.155,
+   "end": 64.542
+  },
+  {
+   "text": "an",
+   "start": 64.542,
+   "end": 64.861
+  },
+  {
+   "text": "elevator,",
+   "start": 64.861,
+   "end": 65.385
+  },
+  {
+   "text": "look",
+   "start": 65.385,
+   "end": 65.772
+  },
+  {
+   "text": "for",
+   "start": 65.772,
+   "end": 66.125
+  },
+  {
+   "text": "it.",
+   "start": 66.125,
+   "end": 66.444
+  },
+  {
+   "text": "So",
+   "start": 66.72,
+   "end": 66.983
+  },
+  {
+   "text": "what's",
+   "start": 66.983,
+   "end": 67.358
+  },
+  {
+   "text": "the",
+   "start": 67.358,
+   "end": 67.649
+  },
+  {
+   "text": "highest",
+   "start": 67.649,
+   "end": 68.053
+  },
+  {
+   "text": "floor",
+   "start": 68.053,
+   "end": 68.4
   },
   {
    "text": "you've",
-   "start": 67.12,
-   "end": 67.495
+   "start": 68.4,
+   "end": 68.775
   },
   {
    "text": "ever",
-   "start": 67.495,
-   "end": 67.815
+   "start": 68.775,
+   "end": 69.095
   },
   {
    "text": "been",
-   "start": 67.815,
-   "end": 68.134
+   "start": 69.095,
+   "end": 69.414
   },
   {
    "text": "to?",
-   "start": 68.134,
-   "end": 68.397
+   "start": 69.414,
+   "end": 69.677
   }
  ]
 }
