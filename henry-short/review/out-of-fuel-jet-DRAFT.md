@@ -72,5 +72,5 @@ What's a small mistake you made that turned into a huge problem?
 - Voice: "warm storyteller", the male narrator Saawan picked on 28 Dec. Synthetic, cloned with Qwen3-TTS, 184 words a minute with the pauses. The speech check matched 359 of the 365 words directly.
 - What it teaches: a number means nothing without its unit. The figure 1.77 turns litres of jet fuel into pounds; for kilograms it is about 0.8.
 - Two source sites are blocked from the cloud (faa.gov and cbc.ca). Both were read through a web reader instead.
-- Video file: 1080 x 1920, 30 frames a second, @FRAMES@ frames, no frozen stretches of half a second or more, loudness @LUFS@ LUFS. SHA-256 `@SHA@`.
+- Video file: 1080 x 1920, 30 frames a second, 3,650 frames, no frozen stretches of half a second or more, loudness -14.5 LUFS. SHA-256 `06e0181b89d55a83ce49cb890b6e8146091a8818866a0af2532224b08fc3eb0f`.
 - The "Render short" workflow covers Remotion shorts only. This one is made in Blender and cut with ffmpeg: `kit_src/out-of-fuel-jet/edit/render.sh`, then `edit/build.py`.

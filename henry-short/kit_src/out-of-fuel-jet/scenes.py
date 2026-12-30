@@ -1157,7 +1157,7 @@ def shot_nose():
         for i, (o, w, y, k) in enumerate(PF):
             if i < 11:
                 q, live = v - 0.05 * w, 0 <= v - 0.05 * w < 1.5
-                pos = A([2.0 - 1.9 * max(q, 0) * (0.4 + w), (0.35 + 1.1 * (1 - math.exp(-2.5 * max(q, 0)))) * (-1 if i % 2 else 1) * (0.5 + abs(y) * 2), 0.05 + 0.30 * max(q, 0)])
+                pos = A([1.9 - 3.4 * max(q, 0) * (0.75 + 0.5 * w), (0.35 + 1.1 * (1 - math.exp(-2.5 * max(q, 0)))) * (-1 if i % 2 else 1) * (0.5 + abs(y) * 2), 0.05 + 0.30 * max(q, 0)])
                 size = 0.50 * k * (1 - math.exp(-5 * max(q, 0))) * max(0.0, 1 - max(q, 0) / 1.5) ** 0.5
             else:
                 q = (t * 0.9 + w) % 1.0
@@ -2015,7 +2015,7 @@ def shot_silence(pos=(0.0, -4.3, 1.62), look=(0.0, 0, 1.38), lens=48, late=0.9):
     def frame(t):
         t = t + late
         P = base.copy()
-        head_ = 0.20 - 0.40 * max(0.0, t - (0.0 if late else SIGNAL)) / (1.3 if late else 0.55)  # the living part of the trace runs off to the left
+        head_ = 0.20 - 0.40 * max(0.0, t + 1.0 if late else t - SIGNAL) / (1.3 if late else 0.55)  # the living part of the trace runs off to the left
         live = np.clip((head_ - P[:, 0]) / 0.02, 0, 1)
         P[:, 2] += live * 0.085 * np.sin(75 * (P[:, 0] + 0.31 * t)) * (0.6 + 0.4 * np.sin(23 * (P[:, 0] + 0.31 * t)))
         co(trace, P)
