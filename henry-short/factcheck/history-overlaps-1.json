@@ -1,0 +1,239 @@
+{
+  "script": "script/history-overlaps-1.txt",
+  "sha256": "2b369d731cf2dd6e6d3f203f8a076b26ad9f18c16b6bc5356292ffb178ab4b93",
+  "checked": "2026-12-30",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "Hook: \"Five history facts that will break your sense of time. And the last one is wild.\" A viewer who swipes at second two takes away only that five surprising history facts follow.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "n/a (framing line; checked against the script itself)",
+      "note": "No factual content; nothing false is implied at second two (A4). Minor: fact 5 is palaeontology, not history, which is framing, not a factual error."
+    },
+    {
+      "n": 2,
+      "claim": "\"5 HISTORY FACTS\" / \"THE LAST ONE IS WILD\" / \"THE WILD ONE\"",
+      "where": "on-screen: hook and fact-5 labels",
+      "verdict": "confirmed",
+      "source_checked": "n/a (framing labels)",
+      "note": "Framing labels that repeat the hook. No figure or factual claim."
+    },
+    {
+      "n": 3,
+      "claim": "Oxford was already teaching students in 1096.",
+      "where": "spoken",
+      "verdict": "unverified",
+      "source_checked": "https://www.ox.ac.uk/about/the-university/history (attempted)",
+      "note": "www.ox.ac.uk blocked by this machine's network (proxy HTTP 403, connect_rejected). The quoted line ('teaching existed at Oxford in some form in 1096') could not be read. If it reads as quoted, 'already teaching ... in 1096' matches it; 'students' slightly sharpens 'teaching existed in some form', which is acceptable but should be re-read against the page."
+    },
+    {
+      "n": 4,
+      "claim": "\"TEACHING AT OXFORD BY\" + \"1096\"",
+      "where": "on-screen: fact 1 label",
+      "verdict": "unverified",
+      "source_checked": "https://www.ox.ac.uk/about/the-university/history (attempted)",
+      "note": "Same source as the spoken claim; www.ox.ac.uk blocked (proxy HTTP 403)."
+    },
+    {
+      "n": 5,
+      "claim": "Photo credit \"Merton College, Oxford (founded 1264), today\"",
+      "where": "on-screen: fact 1 photo credit",
+      "verdict": "unverified",
+      "source_checked": "https://www.ox.ac.uk/about/the-university/history; https://www.merton.ox.ac.uk/history-merton (both attempted)",
+      "note": "Both hosts blocked (proxy HTTP 403). Also note the SOURCES quote 'Established between 1249 and 1264' is about the first three colleges (University, Balliol, Merton) together, not Merton alone; 1264 for Merton needs a source that names Merton (e.g. Merton's own history page or its 1264 statutes)."
+    },
+    {
+      "n": 6,
+      "claim": "The Aztec capital wasn't founded until around 1325.",
+      "where": "spoken",
+      "verdict": "unverified",
+      "source_checked": "https://www.britannica.com/place/Tenochtitlan (attempted)",
+      "note": "www.britannica.com blocked by this machine's network (proxy HTTP 403, connect_rejected); source not opened."
+    },
+    {
+      "n": 7,
+      "claim": "\"AZTEC CAPITAL\" + \"c. 1325\" over the 1524 Nuremberg map of Tenochtitlan",
+      "where": "on-screen: fact 1 label and map",
+      "verdict": "unverified",
+      "source_checked": "https://www.britannica.com/place/Tenochtitlan (attempted)",
+      "note": "www.britannica.com blocked by this machine's network (proxy HTTP 403, connect_rejected); source not opened. The map's date and identification (1524 Nuremberg edition of Cortés's letters) has no entry in SOURCES; it rests on the image's own provenance/credit, which was not checked here."
+    },
+    {
+      "n": 8,
+      "claim": "Implied by the pairing: teaching at Oxford predates the founding of the Aztec capital (1096 vs c. 1325).",
+      "where": "spoken + on-screen: fact 1",
+      "verdict": "unverified",
+      "source_checked": "depends on claims above",
+      "note": "Follows arithmetically if both dates hold; both sources were unreachable."
+    },
+    {
+      "n": 9,
+      "claim": "France's last execution by guillotine? 1977.",
+      "where": "spoken",
+      "verdict": "unverified",
+      "source_checked": "https://www.britannica.com/topic/guillotine; https://www.bbc.com/audio/play/w3csv256 (both attempted)",
+      "note": "www.britannica.com and www.bbc.com blocked by this machine's network (proxy HTTP 403). Not opened."
+    },
+    {
+      "n": 10,
+      "claim": "\"FRANCE'S LAST GUILLOTINE EXECUTION\" + \"1977\" over a guillotine photo",
+      "where": "on-screen: fact 2 label",
+      "verdict": "unverified",
+      "source_checked": "https://www.britannica.com/topic/guillotine (attempted)",
+      "note": "www.britannica.com blocked by this machine's network (proxy HTTP 403, connect_rejected); source not opened."
+    },
+    {
+      "n": 11,
+      "claim": "The same year Star Wars came out (1977).",
+      "where": "spoken",
+      "verdict": "unverified",
+      "source_checked": "https://www.britannica.com/story/the-40th-anniversary-of-star-wars (attempted)",
+      "note": "www.britannica.com blocked by this machine's network (proxy HTTP 403, connect_rejected); source not opened."
+    },
+    {
+      "n": 12,
+      "claim": "Drawn cinema ticket \"ADMIT ONE / STAR WARS / IN CINEMAS · MAY 1977\"",
+      "where": "on-screen: fact 2 ticket",
+      "verdict": "unverified",
+      "source_checked": "https://www.britannica.com/story/the-40th-anniversary-of-star-wars (attempted)",
+      "note": "www.britannica.com blocked by this machine's network (proxy HTTP 403, connect_rejected); source not opened. Note when re-checking: 25 May 1977 is the US release; the film opened in France in October 1977. 'May 1977' is right only as the first release, which is how SOURCES frames it; the year match with the French execution holds either way."
+    },
+    {
+      "n": 13,
+      "claim": "Nintendo was founded in 1889, making playing cards.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nintendo.com/about",
+      "note": "Page: 'We've forged our own path since 1889, when we began making hanafuda playing cards in Kyoto, Japan' and '1889 Fusajiro Yamauchi began a small business manufacturing \"Hanafuda\" playing cards in Kyoto, Japan.' 'Founded in 1889, making playing cards' matches."
+    },
+    {
+      "n": 14,
+      "claim": "\"NINTENDO\" + \"1889\"",
+      "where": "on-screen: fact 3 label",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nintendo.com/about",
+      "note": "As above."
+    },
+    {
+      "n": 15,
+      "claim": "The Ottoman Empire kept its sultan for thirty-three more years (after 1889, i.e. until 1922).",
+      "where": "spoken",
+      "verdict": "unverified",
+      "source_checked": "https://www.britannica.com/biography/Mehmed-VI (attempted)",
+      "note": "www.britannica.com blocked by this machine's network (proxy HTTP 403, connect_rejected); source not opened. Arithmetic 1922 - 1889 = 33 is correct, but the 1922 abolition date was not read from the cited source."
+    },
+    {
+      "n": 16,
+      "claim": "\"THE LAST OTTOMAN SULTAN\" (photo of Mehmed VI)",
+      "where": "on-screen: fact 3 label",
+      "verdict": "unverified",
+      "source_checked": "https://www.britannica.com/biography/Mehmed-VI (attempted)",
+      "note": "www.britannica.com blocked by this machine's network (proxy HTTP 403, connect_rejected); source not opened. The identity and date of the photo itself were not checked (no photo provenance in SOURCES)."
+    },
+    {
+      "n": 17,
+      "claim": "Timeline 1889 to 1922 labelled \"33 YEARS\"",
+      "where": "on-screen: fact 3 timeline",
+      "verdict": "unverified",
+      "source_checked": "https://www.nintendo.com/about (1889 confirmed); https://www.britannica.com/biography/Mehmed-VI (attempted)",
+      "note": "1889 confirmed; 1922 unverified (britannica.com blocked). Arithmetic is right."
+    },
+    {
+      "n": 18,
+      "claim": "People were writing for over a thousand years while woolly mammoths were still alive.",
+      "where": "spoken",
+      "verdict": "unverified",
+      "source_checked": "https://www.britannica.com/topic/cuneiform (attempted); https://pubmed.ncbi.nlm.nih.gov/38942016/ (attempted); https://doi.org/10.1016/j.cell.2024.05.033 (attempted)",
+      "note": "www.britannica.com blocked (proxy 403); pubmed.ncbi.nlm.nih.gov returned a bot-check page ('Checking your browser'), no abstract; eutils.ncbi.nlm.nih.gov and linkinghub.elsevier.com (DOI target) blocked (proxy 403). Neither the c. 3200 BCE start of writing nor the c. 4,000-years-ago extinction was read. Note for re-check: '4,000 years ago' in a radiocarbon context is usually cal BP (before 1950), i.e. about 2050 BCE, giving ~1,150 years, still over a thousand; the SOURCES claim that it 'stays true even if both dates move by about 100 years' is only just true (1,200 - 200 = 1,000)."
+    },
+    {
+      "n": 19,
+      "claim": "\"WRITING BEGINS c. 3200 BC\"",
+      "where": "on-screen: fact 4 label",
+      "verdict": "unverified",
+      "source_checked": "https://www.britannica.com/topic/cuneiform (attempted)",
+      "note": "www.britannica.com blocked by this machine's network (proxy HTTP 403, connect_rejected); source not opened."
+    },
+    {
+      "n": 20,
+      "claim": "\"LAST MAMMOTHS c. 2000 BC\"",
+      "where": "on-screen: fact 4 label",
+      "verdict": "unverified",
+      "source_checked": "https://pubmed.ncbi.nlm.nih.gov/38942016/; https://doi.org/10.1016/j.cell.2024.05.033 (attempted)",
+      "note": "PubMed served a bot-check page; DOI target linkinghub.elsevier.com and eutils.ncbi.nlm.nih.gov blocked (proxy 403). Abstract not read."
+    },
+    {
+      "n": 21,
+      "claim": "Timeline 3200 BC to 2000 BC labelled \"1,000+ YEARS OVERLAP\"",
+      "where": "on-screen: fact 4 timeline",
+      "verdict": "unverified",
+      "source_checked": "depends on CUN and MAM (both unreachable)",
+      "note": "Arithmetic (about 1,200 years) is right if both endpoints hold."
+    },
+    {
+      "n": 22,
+      "claim": "T-rex lived about sixty-eight to sixty-six million years ago.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html",
+      "note": "Page: 'When it lived: Late Cretaceous, 68–66 million years ago'. Matches."
+    },
+    {
+      "n": 23,
+      "claim": "Stegosaurus? About a hundred and fifty million (years ago).",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/stegosaurus.html",
+      "note": "Page: 'When it lived: Late Jurassic, 152–145 million years ago'. 'About 150 million' is a fair rounding of that range (A3). The NHM 2014 news item quoted in SOURCES has no URL and was not opened; not needed."
+    },
+    {
+      "n": 24,
+      "claim": "So T-rex lived closer in time to you than to Stegosaurus.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html; https://www.nhm.ac.uk/discover/dino-directory/stegosaurus.html",
+      "note": "Worst case from NHM ranges: Stegosaurus to T. rex at least 145 - 68 = 77 Myr; T. rex to now at most 68 Myr. 77 > 68, so the claim holds for every pairing within both ranges."
+    },
+    {
+      "n": 25,
+      "claim": "\"MILLIONS OF YEARS AGO\" axis; ticks \"150M\", \"66–68M\", \"NOW\"; labels \"STEGOSAURUS\", \"T. REX\", \"YOU\"",
+      "where": "on-screen: fact 5 timeline",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html; https://www.nhm.ac.uk/discover/dino-directory/stegosaurus.html",
+      "note": "150M is within 152–145 Ma; 66–68M matches 68–66 Ma."
+    },
+    {
+      "n": 26,
+      "claim": "Span 150M to 66–68M labelled \"~80 MILLION YRS\"",
+      "where": "on-screen: fact 5 timeline",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html; https://www.nhm.ac.uk/discover/dino-directory/stegosaurus.html",
+      "note": "From the ticks shown: 150 - 68 = 82 to 150 - 66 = 84; over the full NHM ranges 77 to 86. '~80' is a fair rounding."
+    },
+    {
+      "n": 27,
+      "claim": "Span 66–68M to now labelled \"66–68 MILLION YRS\"",
+      "where": "on-screen: fact 5 timeline",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html",
+      "note": "Matches 68–66 million years ago."
+    },
+    {
+      "n": 28,
+      "claim": "\"T. REX IS CLOSER TO YOU\"",
+      "where": "on-screen: fact 5 label",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html; https://www.nhm.ac.uk/discover/dino-directory/stegosaurus.html",
+      "note": "Same reasoning as the spoken claim (77 > 68 in the worst case)."
+    },
+    {
+      "n": 29,
+      "claim": "Closing: \"So, which one broke your brain?\" / \"COMMENT 1–5\"",
+      "where": "spoken + on-screen: end card",
+      "verdict": "confirmed",
+      "source_checked": "n/a (call to action)",
+      "note": "No factual content."
+    }
+  ]
+}
