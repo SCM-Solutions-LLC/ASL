@@ -705,6 +705,220 @@ def shot_store():
     return frame
 
 
+# ---- why it mattered: the low city, the stairs, the tall city ------------------------------------------------------------
+def shot_wary():
+    """An empty hoist, still swinging a little on its one rope. Nobody will step on."""
+    car, line = hoisting()
+    W_ = [worker(i) for i in range(3)]
+    cam = camera((0.35, -7.6, 1.95), (0.0, 0, 1.42), 43, 1.6, (0.0, -0.4, 1.5))
+    p0 = cam.location.copy()
+
+    def frame(t):
+        z = 0.42 + 0.012 * math.sin(2.1 * t)
+        car.place(z, tilt=0.016 * math.sin(2.6 * t))
+        line.set((0, 0, z + 1.86), (0, 0, 5.15), z + 1.86 + (3.29 - z) / 2)
+        play(W_[0], t, (-1.30, -0.85, 0), 0.95, 5.0, L=((0.2, IDLE["L"]), (0.8, (0.16, -0.34, 1.12))), R=((0.2, IDLE["R"]), (0.8, (-0.16, -0.34, 1.10))), head=((0.1, (0.2, 0.30, 0)), (0.8, (-0.25, 0.05, 0)), (1.2, (0.25, 0.05, 0)), (1.6, (-0.22, 0.05, 0)), (2.0, (0.1, 0.05, 0))),
+             face=dict(plead=0.5, fear=((0.3, 0), (0.8, 0.45))), lean=((0.3, (0, 0)), (0.9, (-0.13, 0))))
+        play(W_[1], t, (1.28, -0.90, 0), -0.95, 8.0, R=((0.1, IDLE["R"]), (0.7, (-0.02, -0.24, 1.36)), (1.9, (-0.02, -0.24, 1.36))), head=((0, (0, 0.42, 0)), (1.3, (0, 0.42, 0)), (1.9, (0.30, 0.0, 0))), face=dict(awe=0.35, fear=0.3), gaze=((0, (0, 0.6)), (1.4, (0, 0))))
+        play(W_[2], t, (1.72, 0.15, 0), -1.05, 11.0, L=((0.6, IDLE["L"]), (1.1, (0.12, -0.22, 1.02))), R=((0.6, IDLE["R"]), (1.1, (-0.10, -0.24, 1.00))), head=((0.4, (0, 0.2, 0)), (1.0, (0.20, 0, 0)), (1.4, (-0.20, 0, 0)), (1.8, (0.12, 0, 0))), face=dict(plead=0.6), lean=(-0.05, 0))
+        cam.location = p0 + V((0, 0.10 * t, 0))
+    return frame
+
+
+FLOOR = 0.62  # one storey of the toy city
+
+
+def storey(w, d, m, n, sill, cols=None):
+    """One floor of a building as (wall, windows, sill course), centred on x, y with its foot at z 0. Windows only face the camera and the sides."""
+    a = box((0, 0, FLOOR / 2), (w, d, FLOOR), m, 0.02)
+    win = []
+    for i in range(n):
+        x = -w / 2 + w * (i + 0.5) / n
+        win.append(box((x, -d / 2, FLOOR * 0.52), (w / n * 0.46, 0.05, FLOOR * 0.58), cols, 0.016))
+    c = box((0, 0, 0.02), (w + 0.07, d + 0.07, 0.05), sill, 0.016)
+    return [a, *win, c]
+
+
+class Tower:
+    """Floors that can be stacked one by one; every floor after the first shares the first one's shape."""
+
+    def __init__(self, x, y, w, d, floors, wall, n, lit, trim, roof=0.16, base=0.0):
+        proto = storey(w, d, wall, n, trim, lit)
+        self.f = []
+        for k in range(floors):
+            e = bpy.data.objects.new("floor", None)
+            S.collection.objects.link(e)
+            e.location = (x, y, base + k * FLOOR)
+            for o in proto:
+                q = o if k == 0 else o.copy()
+                if k:
+                    S.collection.objects.link(q)
+                q.parent = e
+            self.f.append(e)
+        self.top = box((0, 0, roof / 2), (w + 0.16, d + 0.16, roof), trim, 0.03)
+        self.x, self.y, self.base = x, y, base
+        self.set(floors)
+
+    def set(self, n):
+        """n floors stand; the fraction is the next one landing."""
+        h = 0.0
+        for k, e in enumerate(self.f):
+            u = min(1.0, max(0.0, n - k))
+            s = u * (1 + 0.22 * math.sin(math.pi * u))
+            e.scale = (1, 1, max(1e-3, s))
+            for o in e.children:
+                o.hide_render = u <= 0
+            e.location.z = self.base + h
+            h += FLOOR * s
+        self.top.location = (self.x, self.y, self.base + h + 0.08)
+        return h
+
+
+BRICK = [(0.40, 0.085, 0.040), (0.30, 0.055, 0.030), (0.52, 0.30, 0.15), (0.44, 0.15, 0.07), (0.56, 0.42, 0.26), (0.24, 0.10, 0.07)]
+STONE = [(0.60, 0.52, 0.40), (0.50, 0.36, 0.22), (0.36, 0.42, 0.46), (0.62, 0.46, 0.30), (0.42, 0.24, 0.15)]
+
+
+def clouds(spots):
+    m = clay("cotton", (0.88, 0.88, 0.90), 0.95, 0.15, far=True)
+    for i, (x, y, z, k) in enumerate(spots):
+        mesh("cloud", *merge([egg((x + k * a, y, z + k * b), (k * c, k * 0.5, k * c * 0.72)) for a, b, c in ((-1.0, 0, 0.55), (-0.35, 0.22, 0.75), (0.4, 0.12, 0.68), (1.05, -0.02, 0.48))]), m)
+
+
+def city(row, day=True):
+    trim, dark = clay("trim", (0.60, 0.50, 0.36), 0.7, 0.3, far=True), clay("pane", (0.035, 0.055, 0.085), 0.30, 0.1, far=True)
+    warm = glow((1.0, 0.62, 0.24), 1.6)
+    box((0, 6, -0.06), (46, 46, 0.12), clay("street", (0.20, 0.165, 0.135), 0.9, 0.4, far=True))
+    box((0, -0.62, 0.03), (30, 0.8, 0.08), clay("kerb", (0.38, 0.33, 0.27), 0.9, 0.3, far=True))
+    T = []
+    for i, (x, w, n) in enumerate(row):
+        T.append(Tower(x, 0.75, w, 1.7, n, clay("brick%d" % i, BRICK[i % 6], 0.85, 0.35, far=True), max(2, round(w / 0.42)), warm if i % 4 == 2 else dark, trim))
+        box((x, -0.12, 0.24), (0.26, 0.06, 0.48), wood("door%d" % i, [(0.05, 0.14, 0.12), (0.22, 0.03, 0.02), (0.07, 0.09, 0.20)][i % 3]), 0.016)
+        for k in (-1, 1):
+            box((x + k * w * 0.3, 0.9, n * FLOOR + 0.34), (0.16, 0.2, 0.42), clay("chimney", (0.30, 0.09, 0.05), 0.9, 0.3, far=True), 0.02)
+    world((0.16, 0.46, 1.0), 1.0)
+    lamp("SUN", (0, 0, 9), 3.2, (1.0, 0.84, 0.62), 0.05, None).rotation_euler = (math.radians(52), 0, math.radians(-34))
+    return T, trim, dark, warm
+
+
+ROW = [(-5.1, 1.55, 4), (-3.5, 1.45, 5), (-2.0, 1.35, 4), (-0.62, 1.30, 5), (0.78, 1.36, 5), (2.2, 1.35, 4), (3.65, 1.45, 5), (5.2, 1.5, 4)]
+
+
+def shot_street():
+    """A street of about 1854: every roof ends at four or five floors."""
+    city(ROW)
+    clouds([(-2.6, 9, 6.6, 0.95), (2.3, 10, 7.9, 1.15), (0.2, 11, 5.6, 0.7)])
+    iron = clay("post", (0.03, 0.05, 0.05), 0.5, 0.2)
+    for x in (-1.32, 1.50):
+        tube([(x, -0.85, 0), (x, -0.85, 1.05)], 0.030, iron)
+        mesh("lantern", *egg((x, -0.85, 1.15), (0.085, 0.085, 0.12)), glow((1.0, 0.75, 0.40), 1.6))
+        mesh("lid", *egg((x, -0.85, 1.27), (0.10, 0.10, 0.035)), iron)
+    cam = camera((1.7, -8.4, 1.25), (0.05, 0.8, 1.95), 43, 4.0, (0, -0.1, 1.8))
+    p0 = cam.location.copy()
+
+    def frame(t):
+        u = float(keys(t, (0, 0), (4.5, 1)))
+        cam.location = p0 + V((-0.8 * u, 0.7 * u, 0.9 * u))
+        cam.rotation_euler = (V((0.05 - 0.1 * u, 0.8, 2.15 + 0.15 * u)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+    return frame
+
+
+def shot_stairs():
+    """The top landing: she has carried the shopping up five flights, and there is one more."""
+    wall, step, rail = clay("wallp", (0.34, 0.26, 0.15), 0.85, 0.3, 2, True), wood("step", (0.30, 0.13, 0.05)), wood("rail", (0.13, 0.045, 0.02))
+    box((0, 1.55, 2.6), (9, 0.12, 7.4), wall)
+    box((0.6, -1.6, -0.06), (9.0, 6.4, 0.12), step)
+    box((-0.9, 1.47, 0.14), (4.6, 0.05, 0.28), rail)
+    n = 13
+    for i in range(n):  # the next flight climbs away to the right
+        box((1.22 + 0.27 * i, 0.72, 0.10 + 0.20 * i), (0.30, 1.35, 0.20), step, 0.02)
+    for i in range(0, n, 1):
+        tube([(1.22 + 0.27 * i, 0.08, 0.20 + 0.20 * i), (1.22 + 0.27 * i, 0.08, 0.98 + 0.20 * i)], 0.022, rail, 8)
+    tube([(1.0, 0.08, 0.92), (1.22 + 0.27 * (n - 1), 0.08, 1.02 + 0.20 * (n - 1))], 0.042, rail)
+    tube([(0.98, 0.08, 0), (0.98, 0.08, 1.06)], 0.065, rail, 16)
+    mesh("knob", *egg((0.98, 0.08, 1.14), (0.10, 0.10, 0.10)), rail)
+    for x in (-2.15,):
+        box((x, 1.48, 1.05), (0.95, 0.08, 2.1), wood("door", (0.10, 0.16, 0.14)), 0.03)
+        mesh("doorknob", *egg((x + 0.34, 1.40, 1.0), (0.045, 0.045, 0.045)), clay("brass", (0.62, 0.34, 0.07), 0.35, 0.2))
+    box((0.05, 1.47, 2.05), (0.85, 0.05, 1.05), glow((0.42, 0.68, 1.0), 1.5), 0.02)
+    for a in (-0.42, 0, 0.42):
+        box((0.05 + a, 1.42, 2.05), (0.05, 0.06, 1.12), rail)
+    for a in (-0.54, 0, 0.54):
+        box((0.05, 1.42, 2.05 + a), (0.92, 0.06, 0.05), rail)
+    straw = clay("basket", (0.50, 0.30, 0.11), 0.9, 0.6)
+    for x in (-0.86,):
+        for i in range(5):
+            r = 0.20 + 0.022 * i
+            tube([(x + r * math.cos(a), -0.38 + 0.75 * r * math.sin(a), 0.05 + 0.065 * i) for a in np.linspace(0, math.tau, 25)], 0.036, straw, 10)
+        tube([(x + 0.27 * math.cos(a), -0.38, 0.33 + 0.26 * math.sin(a)) for a in np.linspace(0, math.pi, 15)], 0.026, straw)
+        for i, (c, q) in enumerate((((-0.10, 0), (0.42, 0.03, 0.02)), ((0.08, 0.05), (0.55, 0.30, 0.05)), ((0.0, -0.07), (0.16, 0.26, 0.05)))):
+            mesh("fruit", *egg((x + c[0], -0.38 + c[1], 0.36), (0.09, 0.09, 0.09)), clay("fruit%d" % i, q, 0.5, 0.2))
+    lady = Puppet(47, "f", "fair", "bun", (0.12, 0.045, 0.02), (0.05, 0.17, 0.20), hat="bonnet", hatc=(0.55, 0.36, 0.14), shawl=(0.42, 0.05, 0.05), size=0.97)
+    world((0.62, 0.58, 0.52), 0.42)
+    lamp("AREA", (-3.0, -4.4, 4.8), 420, (1.0, 0.82, 0.60), 2.2, (-0.2, 0, 1.2))
+    lamp("AREA", (3.6, -2.8, 4.2), 170, (0.60, 0.78, 1.0), 2.0, (0.6, 0, 1.6))
+    cam = camera((0.55, -6.5, 1.85), (0.52, 0.2, 1.48), 46, 1.6, (-0.1, -0.3, 1.5))
+    p0 = cam.location.copy()
+
+    def frame(t):
+        puff = 0.5 + 0.5 * math.sin(math.tau * 0.85 * t)  # she is out of breath
+        play(lady, t, (-0.22, -0.30, 0), 0.30, 4.0, L=((0.0, (0.10, -0.20, 1.02)), (1.0, (0.10, -0.20, 1.02)), (1.6, (0.28, -0.18, 0.92))), R=((0.0, (-0.20, -0.16, 0.95)), (0.25, (-0.13, -0.26, 1.55)), (0.75, (0.02, -0.27, 1.56)), (1.25, (-0.20, -0.16, 0.95))),
+             head=((0.0, (0.0, -0.22, 0.05)), (1.1, (0.0, -0.12, 0.05)), (1.7, (0.62, 0.34, 0.0)), (2.6, (0.62, 0.34, 0.0)), (3.0, (0.15, -0.16, 0.10))), gaze=((0, (0, -0.3)), (1.3, (0.6, 0.6)), (2.7, (0, 0))), lean=(0.10 + 0.035 * puff, 0), crouch=0.015 * puff,
+             face=dict(plead=((0, 0.5), (1.6, 0.8)), awe=((0.0, 0.25 + 0.0), (1.4, 0.2), (1.8, 0.55), (2.8, 0.15))))
+        cam.location = p0 + V((0.03 * t, 0.10 * t, 0.03 * t))
+    return frame
+
+
+HIGH = [(-3.9, 3.2, 1.7, 15, 0.0), (-1.75, 3.6, 1.6, 22, 0.35), (0.35, 3.4, 1.75, 30, 0.75), (2.45, 3.7, 1.6, 19, 0.2), (4.45, 3.2, 1.7, 13, 0.5), (-2.9, 6.2, 1.9, 34, 1.0), (1.4, 6.4, 2.0, 46, 0.9), (3.9, 6.6, 1.9, 28, 0.6)]
+
+
+def shot_skyline():
+    """The same street, and behind it towers stack up floor by floor while the camera rises with them."""
+    _, trim, dark, warm = city(ROW)
+    T = [(Tower(x, y, w, 1.6, n, clay("stone%d" % i, STONE[i % 5], 0.8, 0.3, far=True), 4, warm if i % 3 == 1 else dark, trim), n, d) for i, (x, y, w, n, d) in enumerate(HIGH)]
+    clouds([(-3.4, 14, 10.5, 1.5), (3.6, 15, 16.0, 1.8), (-2.6, 15, 21.0, 1.6)])
+    cam = camera((0.9, -10.2, 2.3), (0.05, 0.8, 2.4), 42, 5.0, (0, 1.0, 2.5))
+    p0 = cam.location.copy()
+    E = 5.4
+
+    def frame(t):
+        for b, n, d in T:
+            b.set(n * float(keys(t, (d * 0.6, 0), (E - 0.5 + 0.2 * d, 1))))
+        u = float(keys(t, (0.5, 0), (E, 1)))
+        cam.location = p0 + V((-0.6 * u, -4.2 * u, 9.6 * u))
+        cam.rotation_euler = (V((0.05, 0.8 + 2.8 * u, 2.4 + 10.4 * u)) - cam.location).to_track_quat("-Z", "Y").to_euler()
+        cam.data.dof.focus_distance = (V((0, 1 + 2.4 * u, 2.5 + 10 * u)) - cam.location).length
+    return frame
+
+
+def shot_view():
+    """The top floor: she walks out to the rail, and the whole city is below."""
+    _, trim, dark, warm = city([], True)
+    R = np.random.default_rng(9)
+    B = 11.0  # the terrace stands this high
+    for i in range(26):
+        x, y = -9 + 18 * R.random(), 5 + 15 * R.random()
+        n = int(R.integers(5, 14) if y < 9 else R.integers(9, 20))
+        Tower(x, y, 1.5 + 0.5 * R.random(), 1.6, n, clay("stone%d" % i, STONE[i % 5], 0.8, 0.3, far=True), 4, warm if i % 4 == 1 else dark, trim)
+    clouds([(-3.2, 24, 16.5, 1.6), (3.4, 25, 18.5, 1.9)])
+    fl, stone = clay("terrace", (0.46, 0.38, 0.28), 0.8, 0.3), clay("balus", (0.62, 0.54, 0.42), 0.7, 0.3)
+    box((0, -0.6, B - 0.08), (6.0, 3.4, 0.16), fl)
+    box((0, 1.0, B + 0.96), (6.0, 0.26, 0.14), stone, 0.03)
+    box((0, 1.0, B + 0.06), (6.0, 0.26, 0.12), stone, 0.03)
+    for i in range(19):
+        mesh("bal", *merge([capsule((-2.7 + 0.3 * i, 1.0, B + 0.1), (-2.7 + 0.3 * i, 1.0, B + 0.9), 0.045, 0.045), egg((-2.7 + 0.3 * i, 1.0, B + 0.40), (0.085, 0.085, 0.20))]), stone)
+    lady = Puppet(44, "f", "tan", "bun", (0.05, 0.028, 0.015), (0.46, 0.05, 0.06), size=0.97)
+    man = Puppet(45, "m", "fair", "part", (0.20, 0.09, 0.03), (0.035, 0.075, 0.12), (0.55, 0.36, 0.10), (0.09, 0.085, 0.09), size=1.04)
+    lamp("AREA", (-2.6, -3.6, B + 3.4), 240, (1.0, 0.86, 0.66), 2.0, (0, 0.3, B + 1.3))
+    cam = camera((0.35, -5.0, B + 2.55), (0.0, 1.2, B + 1.22), 46, 3.2, (0, 0.5, B + 1.4))
+    p0 = cam.location.copy()
+
+    def frame(t):
+        play(lady, t, (0.42, 0.40, B), 2.05, 2.0, L=((0.2, IDLE["L"]), (0.9, (0.20, -0.34, 1.02))), R=((0.2, (-0.20, -0.30, 1.02)), (1.0, (-0.20, -0.30, 1.02)), (1.7, (-0.30, -0.42, 1.42)), (2.9, (-0.30, -0.42, 1.42))), head=((0, (0.0, 0.0, 0)), (0.9, (-0.55, 0.02, 0)), (2.0, (-0.95, 0.0, 0.08))), face=dict(awe=((0.2, 0.2), (0.9, 0.8)), smile=0.8))
+        play(man, t, (-0.55, 0.40, B), -2.10, 6.0, L=(0.17, -0.32, 1.04), R=((0.5, IDLE["R"]), (1.3, (-0.18, -0.30, 1.04))), head=((0, (0.2, 0, 0)), (1.6, (0.85, 0.0, 0.05))), face=dict(smile=0.8, awe=0.3))
+        cam.location = p0 + V((0, 0.14 * t, 0.04 * t))
+    return frame
+
+
 def text(s, size, m, depth=0.012):
     cu = bpy.data.curves.new("t", "FONT")
     cu.body, cu.size, cu.extrude, cu.bevel_depth, cu.align_x, cu.align_y = s, size, depth, 0.004, "CENTER", "CENTER"
