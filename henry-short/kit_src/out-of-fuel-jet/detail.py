@@ -202,16 +202,77 @@ def flowers(n, area, seed, avoid=None):
             mesh("flower", *merge([egg((x, y, 0.13), (0.020, 0.020, 0.012)) for x, y in q]), clay("flower", c, 0.7, 0.0))
 
 
+GREENS = ((0.050, 0.125, 0.030), (0.085, 0.180, 0.040), (0.135, 0.215, 0.045))
+_TREES = {}
+
+
+def _tree(kind):
+    """One leafy tree of height 1 standing at the origin: trunk, a few branches, a lumpy crown covered in small leaves of three greens."""
+    if kind in _TREES:
+        return _TREES[kind]
+    R = np.random.default_rng(100 + kind)
+    tall = kind % 3 == 2
+    crown = [(A([0, 0, 0.62 if tall else 0.60]), A([0.19, 0.19, 0.36] if tall else [0.27, 0.27, 0.27]))]
+    for i in range(6):
+        a, z = i * math.tau / 6 + R.uniform(-0.3, 0.3), R.uniform(0.40, 0.78)
+        d = (0.12 if tall else 0.21) * R.uniform(0.7, 1.1)
+        crown.append((A([d * math.cos(a), d * math.sin(a), z]), A([1, 1, 0.9]) * R.uniform(0.11, 0.17) * (0.8 if tall else 1.0)))
+    parts, mats = [], []
+    wood = [capsule((0, 0, -0.03), (0, 0, 0.55), 0.034, 0.018, 8, 2)] + [capsule((0, 0, 0.24 + 0.05 * i), c * 0.92, 0.014, 0.007, 6, 2) for i, (c, _) in enumerate(crown[1:5])]
+    parts.append(merge(wood))
+    mats.append(0)
+    from head import orb
+    bv, bf = orb(16, 10)
+    parts.append(merge([(bv * r * 0.90 + c, bf) for c, r in crown]))
+    mats.append(1)
+    leaves = [[], [], []]
+    for c, r in crown:
+        n = int(1500 * float(np.mean(r)) + 40)
+        D = R.normal(0, 1, (n, 3))
+        D /= np.linalg.norm(D, axis=1)[:, None]
+        for d in D:
+            q = c + d * r * R.uniform(0.86, 1.12)
+            u = np.cross(d, R.normal(0, 1, 3))
+            u /= np.linalg.norm(u)
+            v = np.cross(d, u) + 0.5 * d
+            k = R.uniform(0.022, 0.038)
+            g = int(np.clip(1 + (0.9 * d[2] + R.normal(0, 0.6)), 0, 2))  # lighter above, darker below
+            leaves[g].append((A([q - u * k * 0.55, q - v * k, q + u * k * 0.55, q + v * k]), [(0, 1, 2, 3)]))
+    for g, L in enumerate(leaves):
+        parts.append(merge(L))
+        mats.append(1 + g)
+    P, F = merge(parts)
+    idx = [m for (_, f), m in zip(parts, mats) for _ in f]
+    o = mesh("treet", P, F, [clay("bark", (0.16, 0.095, 0.050), 0.9, 0.0)] + [clay("leaf", c, 0.85, 0.0) for c in GREENS], idx)
+    _TREES[kind] = o.data
+    bpy.data.objects.remove(o)
+    return _TREES[kind]
+
+
+def tree(loc, h, i=0):
+    """The one kind of tree used in every scene, at any size."""
+    o = bpy.data.objects.new("tree", _tree(i % 6))
+    S.collection.objects.link(o)
+    w = h * (0.92 + 0.05 * (i * 7 % 5))
+    o.location, o.scale, o.rotation_euler = loc, (w, w, h), (0, 0, i * 2.4)
+    return o
+
+
 def treeline(y, x0, x1, seed=1, k=1.0, n=60, along="x"):
-    """A far belt of trees in three greens."""
+    """A far belt of the same leafy trees, with bushes at their feet."""
     R = np.random.default_rng(seed)
-    G = [[], [], []]
-    for i in range(n):
-        u, h = R.uniform(x0, x1), k * R.uniform(1.6, 3.4)
+    for i in range(int(n * 1.6)):
+        u, h = R.uniform(x0, x1), k * (R.uniform(2.0, 4.2) if i % 4 else R.uniform(0.9, 1.5))
         x, q = (u, y + R.uniform(-2, 2) * k) if along == "x" else (y + R.uniform(-2, 2) * k, u)
-        G[i % 3] += [egg((x, q, h * 0.45), (h * 0.42, h * 0.42, h * 0.55)), egg((x + h * 0.22, q, h * 0.33), (h * 0.30, h * 0.3, h * 0.36))]
-    for g, c in zip(G, ((0.045, 0.12, 0.035), (0.075, 0.17, 0.045), (0.11, 0.18, 0.04))):
-        mesh("trees", *merge(g), clay("tree", c, 0.95, 0.15))
+        tree((x, q, 0.0), h, i)
+
+
+def fluffy(m, k=1.0):
+    """Cloud surface with small curls instead of smooth balls."""
+    n, p, _, b, _ = _of(m)
+    h = n.math("ADD", n.noise(p, 7.0 * k, 4.0), n.math("MULTIPLY", n.noise(p, 22.0 * k, 3.0), 0.35))
+    n.set(b.inputs["Normal"], n.n("Bump", Strength=0.9, Distance=1.0, Height=n.math("MULTIPLY", h, 0.10 / k)).outputs[0])
+    return m
 
 
 # ---- the jet -------------------------------------------------------------------------------------------------------------

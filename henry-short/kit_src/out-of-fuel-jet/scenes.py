@@ -135,6 +135,125 @@ def cocklight(k=1.0):
 
 
 # ---- in the air ----------------------------------------------------------------------------------------------------------
+def engine(e):
+    """The main engine's flame under the spacecraft: a bright core in a pale plume, and its light."""
+    core, plume = glow((1.0, 0.72, 0.40), 7), glow((1.0, 0.34, 0.07), 2.6)
+    n = next(x for x in plume.node_tree.nodes if x.type == "BSDF_PRINCIPLED")
+    n.inputs["Alpha"].default_value = 0.42
+    a = own(e, mesh("core", *capsule((0, 0, -0.34), (0, 0, -0.66), 0.045, 0.004, 20, 6), core), mesh("plume", *capsule((0, 0, -0.35), (0, 0, -1.05), 0.072, 0.010, 28, 8), plume))
+    a = [o for o in e.children if o.name.split(".")[0] in ("core", "plume")]
+    li = lamp("POINT", (0, 0, -0.55), 0, (1.0, 0.60, 0.28), 0.10)
+    li.parent = e
+
+    def burn(q, t):
+        for i, o in enumerate(a):
+            k = max(q, 1e-3) * (1 + 0.07 * wob(t, 3 + i, 9))
+            o.hide_render, o.scale = q < 0.02, (min(1.0, 0.4 + q) * 1.0, min(1.0, 0.4 + q) * 1.0, k)
+            o.location = (0, 0, -0.34 * (1 - k))
+        li.data.energy = 14 * q
+    return burn
+
+
+BURN = 2.4
+
+
+def shot_arrive():
+    """Mars swells up ahead; the spacecraft has turned its main engine forwards and lights it to slow down."""
+    space((-0.8, -0.45, 0.35), 70)
+    mars, e = marsball(A([0, 0, 0]), 3.0), probe()
+    burn = engine(e)
+    camera((-0.25, -4.4, 1.25), (0.05, 0, 1.18), 38, 8.0, (0, 0, 1.2))
+
+    def frame(t):
+        u = ease_(t / 5.4) * 0.5 + 0.5 * min(1.0, t / 5.4)
+        k = 0.40 + 0.75 * u
+        mars.scale = (k,) * 3
+        bpy.data.objects["air"].scale, bpy.data.objects["air"].location = (k,) * 3, (0, 0, 0)
+        mars.location = (3.0 - 0.75 * u, 8.0 - 1.2 * u, 0.25 - 0.55 * u)
+        bpy.data.objects["air"].location = mars.location
+        mars.rotation_euler = (0.2, 0.25, 0.015 * t)
+        q = float(keys(t, (BURN, 0), (BURN + 0.35, 1)))
+        e.location = (-0.42 + 0.05 * t - 0.03 * q, -0.2, 1.42 + 0.004 * wob(t, 2, 9) * q)
+        e.rotation_euler = (0.22, -1.00 + 0.03 * t, -0.30)
+        burn(q, t)
+    return frame
+
+
+def limb(cam_, look, lens):
+    """Mars filling the lower part of the picture, and a path that runs away from us low over the ground and down behind the edge."""
+    space((-0.70, -0.35, 0.50), 30)
+    C0, R0_ = A([0.25, 5.2, -5.6]), 6.0
+    mars, e = marsball(C0, R0_), probe()
+    e.scale = (1.0,) * 3
+    burn = engine(e)
+    cam = camera(cam_, look, lens, 11.0, (0, 0.5, 1.2))
+
+    def at(a, h, x):
+        return C0 + A([x, (R0_ + h) * math.sin(a), (R0_ + h) * math.cos(a)])
+    return mars, e, burn, cam, at
+
+
+AWAY = 1.65
+
+
+def shot_behind():
+    """It races away over the edge of Mars, its engine still burning, sinks towards the ground and is gone behind the planet."""
+    mars, e, burn, cam, at = limb((0.0, -6.2, 2.15), (0.10, 1.0, 1.15), 40)
+    e0 = cam.rotation_euler.copy()
+
+    def frame(t):
+        u = max(0.0, t) / AWAY
+        a = -1.02 + 0.62 * u + 0.80 * u * u
+        h = 1.25 - 0.85 * min(1.0, u)
+        e.location = tuple(at(a, max(h, 0.33), -0.55 + 0.85 * min(u, 1.3)))
+        e.rotation_euler = (0.45 + 0.75 * u, -0.95, -0.35 + 0.25 * u)
+        burn(1.0, t)
+        mars.rotation_euler = (0.2 - 0.02 * t, 0.25, 0.0)
+        cam.rotation_euler = e0
+        cam.rotation_euler.rotate_axis("X", -0.012 * t)
+    return frame
+
+
+def shot_low():
+    """Far too low: the ground tears past just under the spacecraft, and thin air begins to glow around it. What happened after that is not known, so the shot ends there."""
+    space((-0.70, -0.45, 0.40), 40)
+    C0, R0_ = A([0.0, 2.2, -7.32]), 8.0
+    mars, e = marsball(C0, R0_), probe()
+    hot = glow((1.0, 0.33, 0.06), 3.0)
+    ST = streaks(130, 6, hot, (0.50, 0.42), 0.55)
+    li = lamp("POINT", (0.75, -0.55, 0.95), 0, (1.0, 0.42, 0.12), 0.3)
+    cam = camera((-0.55, -3.1, 1.55), (0.02, 0, 1.00), 36, 8.0, (0, 0, 1.2))
+    p0 = cam.location.copy()
+
+    def frame(t):
+        mars.rotation_euler = (0.0, -0.16 * t - 0.3, 0.0)
+        q = float(keys(t, (0.2, 0), (1.8, 1)))
+        e.location = (0.05 + 0.012 * wob(t, 3, 14) * (0.3 + q), 0.010 * wob(t, 5, 12) * q, 1.33 - 0.07 * t + 0.014 * wob(t, 7, 15) * (0.3 + q))
+        e.rotation_euler = (0.18 + 0.02 * wob(t, 1, 11) * q, 0.10 + 0.03 * wob(t, 2, 13) * q, -0.55)
+        for o, y, z, w, k in ST:
+            v = (t * 3.2 * k + w) % 1.0
+            o.location = (1.05 - 3.1 * v, y * 0.7, 1.22 - 0.07 * t + z * 0.9 * (0.5 + 0.7 * v))
+            s_ = q * math.sin(math.pi * min(1.0, v * 1.5)) if v < 0.667 else 0.0
+            o.scale, o.hide_render = (0.4 + 0.8 * s_ * k, max(s_, 0.05) * 0.26, max(s_, 0.05) * 0.26), s_ < 0.12 or w > 0.25 + 0.75 * q
+        li.data.energy = 9 * q * (1 + 0.25 * wob(t, 4, 9))
+        cam.location = p0 + V((0, 0, 0.006 * wob(t, 6, 12) * q))
+    return frame
+
+
+def shot_ahead():
+    """Back to the long way there: the spacecraft from behind, Mars a small red ball ahead."""
+    space((-0.6, -0.7, 0.45), 70)
+    mars = marsball(A([-1.55, 13.0, 3.9]), 1.15)
+    e = probe()
+    camera((0.55, -3.9, 1.30), (-0.02, 0, 1.30), 40, 8.0, (0, 0, 1.2))
+
+    def frame(t):
+        mars.rotation_euler = (0.2, 0.25, 0.03 * t)
+        e.location = (0.10 - 0.05 * t, -0.1 + 0.12 * t, 1.05 + 0.02 * t)
+        e.rotation_euler = (0.24, -0.16 + 0.02 * t, -0.85 + 0.05 * t)
+    return frame
+
+
 def deck(m, z=-2.4, n=26, seed=3, far=26):
     """A layer of cloud under the jet."""
     from detail import cloudfloor
@@ -492,14 +611,21 @@ def shot_turn():
 def mapset():
     """The route on a clay map, seen from the south: lakes, a road, two pins. Places are roughly where they are; distances are not to scale."""
     world((0.75, 0.82, 0.95), 0.45)
-    land, water, road = grassy((0.36, 0.40, 0.13), 0.35), clay("water", (0.045, 0.22, 0.42), 0.35, 0.05), clay("road", (0.66, 0.55, 0.34), 0.8, 0.0)
+    land, water, road = grassy((0.27, 0.34, 0.09), 0.35), clay("water", (0.045, 0.22, 0.42), 0.35, 0.05), clay("road", (0.66, 0.55, 0.34), 0.8, 0.0)
     box((0, 4, -0.10), (30, 30, 0.2), land, 0.05)
     mesh("lake", *merge([egg((x, y, 0.0), (a, b, 0.022)) for x, y, a, b in ((-0.10, 0.74, 0.36, 0.40), (-0.05, 1.05, 0.39, 0.42), (0.0, 1.40, 0.40, 0.45), (0.03, 1.75, 0.38, 0.45), (0.0, 2.15, 0.42, 0.5), (-0.05, 2.6, 0.52, 0.5), (1.35, 0.35, 0.16, 0.09), (1.55, 1.25, 0.20, 0.12), (0.95, -0.95, 0.22, 0.10), (-1.05, 1.35, 0.13, 0.30))]), water)
     tube([(-3, -1.32, 0.004), (-0.80, -1.18, 0.004), (3, -1.30, 0.004)], 0.018, road, 8)
     tube([(-0.80, -1.18, 0.004), (-0.62, -0.2, 0.004), (-0.52, 0.72, 0.004)], 0.014, road, 8)
     R = np.random.default_rng(5)
     T = [(R.uniform(0.55, 2.2), R.uniform(-0.75, 2.6)) for _ in range(70)]
-    mesh("trees", *merge([egg((x, y, 0.05), (0.035, 0.035, 0.07)) for x, y in T if (x - 1.35) ** 2 + (y - 0.35) ** 2 > 0.07 and (x - 1.55) ** 2 + (y - 1.25) ** 2 > 0.09]), clay("tree", (0.055, 0.15, 0.045), 0.9, 0.0))
+    T += [(R.uniform(-2.4, -1.0), R.uniform(-0.8, 2.6)) for _ in range(60)] + [(R.uniform(-2.0, 2.4), R.uniform(-3.4, -1.62)) for _ in range(70)] + [(R.uniform(-0.4, 2.4), R.uniform(-1.15, -0.75)) for _ in range(14)]
+    wet = [(-0.10, 0.74, 0.36, 0.40), (-0.05, 1.05, 0.39, 0.42), (0.0, 1.40, 0.40, 0.45), (0.03, 1.75, 0.38, 0.45), (0.0, 2.15, 0.42, 0.5), (-0.05, 2.6, 0.52, 0.5), (1.35, 0.35, 0.16, 0.09), (1.55, 1.25, 0.20, 0.12), (0.95, -0.95, 0.22, 0.10), (-1.05, 1.35, 0.13, 0.30)]
+    dry = lambda x, y, g=0.05: all(((x - a) / (rx + g)) ** 2 + ((y - b) / (ry + g)) ** 2 > 1 for a, b, rx, ry in wet)  # noqa: E731
+    built = lambda x, y: -1.02 < x < -0.52 and -1.52 < y < -1.08 or abs(y + 1.28) < 0.12 or abs(x + 0.55) < 0.10 and 0.55 < y < 1.05 or -0.86 < x < -0.46 and -1.2 < y < 0.75 and abs(x + 0.66 - 0.12 * (y + 0.2)) < 0.12  # noqa: E731
+    for i, (x, y) in enumerate(T):
+        if dry(x, y) and not built(x, y):
+            tree((x, y, 0.0), R.uniform(0.13, 0.24), i)
+    blades(9000, (-2.4, 2.4, -3.3, 2.8), 21, lambda x, y: not dry(x, y, 0.0) or built(x, y), (0.012, 0.030), wide=0.0032, per=4)
     R = np.random.default_rng(7)
     town = [box((-0.92 + 0.10 * (i % 4), -1.42 + 0.10 * (i // 4), 0.05), (0.065, 0.065, R.uniform(0.08, 0.24)), clay("house", ((0.66, 0.60, 0.50), (0.55, 0.30, 0.18), (0.45, 0.47, 0.50))[i % 3], 0.7, 0.0), 0.016) for i in range(12)]  # noqa: F841
     box((-0.55, 0.80, 0.008), (0.06, 0.34, 0.02), clay("strip", (0.20, 0.20, 0.21), 0.8, 0.0), 0.006, (0, 0, 0.25))
@@ -748,13 +874,14 @@ def ground_(k=1.0):
         box((x, 1.15, 0.018), (0.34, 1.5, 0.03), road, 0.006)
     for x, y, L, a in ((4, -3.4, 60, 0.03), (8, 3.9, 60, -0.02), (-3.2, 0, 60, math.pi / 2 + 0.06), (17.5, 0, 60, math.pi / 2 - 0.04)):
         box((x, y, 0.030), (L, 0.09, 0.012), lane, 0.003, (0, 0, a))
-    T = [[], [], []]
-    for x, y, n_, sx, sy in ((-1.0, -2.3, 16, 1.0, 0.3), (3.2, -2.6, 22, 1.6, 0.35), (8.5, -2.2, 18, 1.2, 0.5), (1.5, 3.0, 20, 1.4, 0.35), (7.5, 3.1, 22, 1.8, 0.35), (13.0, 2.6, 20, 0.9, 0.7), (20, -3, 40, 2.5, 2.5), (24, 6, 40, 3, 2)):
+    k_ = 0
+    for x, y, n_, sx, sy in ((-1.0, -2.3, 16, 1.0, 0.3), (3.2, -2.6, 22, 1.6, 0.35), (8.5, -2.2, 18, 1.2, 0.5), (1.5, 3.0, 20, 1.4, 0.35), (7.5, 3.1, 22, 1.8, 0.35), (13.0, 2.6, 20, 0.9, 0.7), (20, -3, 60, 2.5, 2.5), (24, 6, 60, 3, 2), (-5.0, 3.2, 26, 2.2, 0.3), (-5.5, -3.4, 26, 2.2, 0.3)):
         for _ in range(n_):
-            h = R.uniform(0.07, 0.17)
-            T[R.integers(3)].append(egg((R.normal(x, sx * 0.6), R.normal(y, sy * 0.6), h * 0.7), (h * 0.75, h * 0.75, h)))
-    for g, c in zip(T, ((0.045, 0.12, 0.035), (0.075, 0.17, 0.045), (0.11, 0.18, 0.04))):
-        mesh("woods", *merge(g), clay("tree", c, 0.95, 0.0))
+            q = (R.normal(x, sx * 0.6), R.normal(y, sy * 0.6))
+            if abs(q[1]) > 0.75 or not -1.0 < q[0] < 14.0:
+                k_ += 1
+                tree((*q, 0.01), R.uniform(0.22, 0.42), k_)
+    blades(26000, (-9, 15, -5.2, 5.2), 23, lambda x, y: abs(y) < 0.60 and -0.4 < x < 13.4 or 0.4 < x < 10.1 and 1.6 < y < 2.15 or min(abs(x - 0.7), abs(x - 5.2), abs(x - 9.8)) < 0.22 and 0 < y < 2 or 13.6 < x < 15.4 and abs(y) < 1.0, (0.022, 0.060), wide=0.0060, per=4)
     for x, y, a, b, c in ((-6.2, -1.6, 4.5, 2.2, 0), (-7.5, 1.9, 5, 2.4, 2), (1.8, -4.8, 5, 2.4, 1), (7.4, -4.9, 5, 2.4, 0), (12.6, -2.0, 3.6, 2.6, 2), (-1.2, 5.1, 4, 2.2, 0), (4.0, 5.2, 5, 2.4, 2)):
         box((x, y, 0.024), (a, b, 0.02), field_[c], 0.006)
     # the racing end, and the camp behind it
@@ -790,11 +917,13 @@ def shot_glider():
     cols = [crop(c, 2.6, i) for i, c in enumerate(((0.46, 0.40, 0.10), (0.28, 0.18, 0.08), (0.34, 0.38, 0.12)))]
     land = [(box((0, 0, -8.862 + 0.001 * i), (R.uniform(8, 16), R.uniform(8, 18), 0.04), cols[i % 3], 0.016), R.uniform(-45, 45), R.uniform(6, 90)) for i in range(40)]
     R2 = np.random.default_rng(9)
-    tree = [clay("tree", c, 0.9, 0.0) for c in ((0.05, 0.11, 0.03), (0.08, 0.15, 0.04))]
-    for i in range(26):  # hedges and little woods between the fields
-        x0, y0, n_ = R2.uniform(-45, 45), R2.uniform(9, 95), int(R2.integers(5, 13))
-        ex, ey = (1.5, 0.15) if i % 2 else (0.5, 0.5)
-        land.append((mesh("wood", *merge([egg((R2.normal(0, ex) * 1.6, R2.normal(0, ey) * 1.6, -8.4), (0.55, 0.5, R2.uniform(0.45, 0.8))) for _ in range(n_)]), tree[i % 2]), x0, y0))
+    for i in range(420):  # hedges, single trees and little woods between the fields
+        g = i // 14
+        Rg = np.random.default_rng(900 + g)
+        x0, y0, turn_ = Rg.uniform(-45, 45), Rg.uniform(7, 80), Rg.uniform(0, math.pi)
+        u, v = (R2.uniform(-5, 5), R2.normal(0, 0.18)) if g % 3 else (R2.normal(0, 1.3), R2.normal(0, 1.3))
+        o = tree((0, 0, -8.86), R2.uniform(0.9, 1.7), i)
+        land.append((o, x0 + u * math.cos(turn_) - v * math.sin(turn_), y0 + u * math.sin(turn_) + v * math.cos(turn_)))
     m = cloudm()
     far = [(cloud((0, 0, z), k, 20 + i, m), x, y) for i, (x, y, z, k) in enumerate(((-7.5, 17, 3.6, 1.7), (3.0, 22, 5.2, 1.9), (8.5, 16, 1.6, 1.3)))]
     e = empty("glider")
@@ -894,7 +1023,7 @@ def runwayside(jet_kw=True):
     """The jet stands still in the frame; the airfield runs past it."""
     evening()
     roll = [box((0, 0, -0.10), (150, 90, 0.2), grassy(GRASS, 0.35), 0.02), box((0, 0, 0.0), (150, 2.3, 0.06), concrete((0.30, 0.295, 0.285), 0.40, 2.2), 0.01)]
-    white, post, tree = clay("paint", (0.80, 0.79, 0.74), 0.8, 0.0), clay("post", (0.85, 0.30, 0.03), 0.6, 0.0), clay("tree", (0.055, 0.15, 0.045), 0.9, 0.05)
+    white, post = clay("paint", (0.80, 0.79, 0.74), 0.8, 0.0), clay("post", (0.85, 0.30, 0.03), 0.6, 0.0)
     R = np.random.default_rng(3)
     mv = []
     for i in range(26):
@@ -903,8 +1032,10 @@ def runwayside(jet_kw=True):
         mv.append((mesh("light", *merge([capsule((0, 0, 0), (0, 0, 0.09), 0.018, 0.018, 10, 3), egg((0, 0, 0.11), (0.032, 0.032, 0.030))]), post), 1.95 * i, 39.0, -1.32, 0.0))
     for i in range(46):
         h = R.uniform(0.35, 0.75)
-        mv.append((mesh("tree", *merge([egg((0, 0, h * 0.75), (h * 0.42, h * 0.42, h * 0.62)), capsule((0, 0, 0), (0, 0, h * 0.4), 0.04, 0.03, 8, 2)]), tree), R.uniform(0, 39), 39.0, R.uniform(9, 16), 0.0))
-    for a, y0, y1, n_ in ((0, -4.6, -1.20, 3600), (1, 1.20, 6, 2400)):  # grass on both sides: three equal lengths that take turns
+        mv.append((tree((0, 0, 0), h * 1.9, i), R.uniform(0, 39), 39.0, R.uniform(9, 16), 0.0))
+    for i in range(60):
+        mv.append((tree((0, 0, 0), R.uniform(0.35, 0.7), i), R.uniform(0, 39), 39.0, R.uniform(8.0, 9.5), 0.0))
+    for a, y0, y1, n_ in ((0, -6.3, -1.20, 13000), (1, 1.20, 9, 9000)):  # grass on both sides: three equal lengths that take turns
         for o in blades(n_, (0, 39, y0, y1), 40 + a, None, (0.030, 0.085), wide=0.0075):
             for i in range(3):
                 q = o if i == 0 else bpy.data.objects.new("blades", o.data)
@@ -922,11 +1053,14 @@ def runwayside(jet_kw=True):
 
 def puffs(n, seed, m):
     R = np.random.default_rng(seed)
-    return [(mesh("puff", *egg((0, 0, 0), (1, 1, 0.8)), m), R.uniform(0, 1), R.uniform(-0.3, 0.3), R.uniform(0.7, 1.2)) for _ in range(n)]
+    return [(cloud((0, 0, 0), 1.0, i, m), R.uniform(0, 1), R.uniform(-0.3, 0.3), R.uniform(0.5, 0.9)) for i in range(n)]
+
+
+TOUCH = 0.92
 
 
 def shot_touch():
-    """The main wheels hit in a burst of smoke; then the nose wheel folds and the nose goes down."""
+    """The main wheels hit in a burst of smoke, the nose still up."""
     go = runwayside()
     j = Jet(True).dead()
     sm = clay("smoke", (0.62, 0.61, 0.60), 1.0, 0.0)
@@ -934,7 +1068,7 @@ def shot_touch():
     SP = [(mesh("spark", *egg((0, 0, 0), (0.030, 0.012, 0.012)), glow((1.0, 0.55, 0.12), 14)), w, a, b) for w, a, b in np.random.default_rng(8).uniform(0, 1, (30, 3))]
     li = lamp("POINT", (2.1, -0.3, 0.12), 0, (1.0, 0.45, 0.10), 0.05)
     cam = camera((0.9, -7.0, 1.35), (0.15, 0, 0.42), 40, 5.6, (0, -0.5, 0.7))
-    H, D, T0, T1 = 0.80 + 0.03, 0.55, 0.35, 1.85  # touch-down, nose wheel gives way
+    H, D, T0, T1 = 0.80 + 0.03, 0.55, TOUCH, 9.0  # touch-down; the nose comes down in shot_nose
     s = scroll((7.0, 0.35), 4.3)
 
     def frame(t):
@@ -962,6 +1096,87 @@ def shot_touch():
     return frame
 
 
+FOLD, HIT = 1.22, 1.92
+
+
+def shot_nose():
+    """Low on the runway, right in front of it: the nose wheel folds, the nose drops, hits the concrete and throws up sparks, dust and chips."""
+    go = runwayside()
+    j = Jet(True).dead()
+    dust = clay("smoke", (0.50, 0.48, 0.45), 1.0, 0.0)
+    PF = puffs(20, 5, dust)
+    R = np.random.default_rng(8)
+    hot = [glow(c, k) for c, k in (((1.0, 0.30, 0.03), 8), ((1.0, 0.52, 0.12), 11))]
+    SP = [(mesh("spark", *capsule((-0.5, 0, 0), (0.5, 0, 0), 0.02, 0.07, 6, 2), hot[i % 2]), *R.uniform(0, 1, 5)) for i in range(230)]
+    CH = [(mesh("chip", *egg((0, 0, 0), A([1, 0.8, 0.6]) * R.uniform(0.008, 0.022)), clay("chip", (0.27, 0.265, 0.255), 0.9, 0.0)), *R.uniform(0, 1, 4)) for _ in range(40)]
+    li = lamp("POINT", (2.25, -0.35, 0.10), 0, (1.0, 0.45, 0.10), 0.05)
+    cam = camera((3.95, -1.00, 0.27), (2.02, -0.02, 0.40), 40, 5.6, (2.2, -0.1, 0.4))
+    p0, e0 = cam.location.copy(), cam.rotation_euler.copy()
+    s = scroll((6.0, 2.6), 4.5)
+    LOW = -0.205
+
+    def frame(t):
+        go(s(t) + 3.0)
+        u = max(0.0, t - FOLD) / (HIT - FOLD)
+        if u < 1:
+            pitch = LOW * u ** 2.2 + 0.004 * wob(t, 3, 9)
+        else:  # one short bounce, then it grinds
+            v = t - HIT
+            pitch = LOW + 0.050 * math.exp(-5.5 * v) * abs(math.sin(11.0 * v)) + 0.0025 * wob(t, 5, 12)
+        Ry = rot("Y", -pitch)
+        c = A([-0.28, 0, 0.03]) - Ry @ A([-0.28, 0, -0.80])
+        j.at((c[0], 0, c[2]), 0, pitch, 0)
+        shimmy = 0.10 * math.sin(38 * t) * float(keys(t, (0.35, 0), (FOLD, 1)))
+        j.nose.rotation_euler = (0, 1.50 * min(1.0, u) ** 0.8, shimmy * (1 - min(1.0, u)))
+        v = t - HIT
+        nose = A([2.02, 0.0, 0.04])
+        for o, w, a, b, d, e_ in SP:
+            if w < 0.45:  # the burst at the moment it hits
+                q, live = v, 0 <= v < 0.35 + 0.5 * a
+                vel = A([1.6 - 4.4 * a, (b - 0.62) * 4.6, 1.0 + 2.8 * d])
+            else:  # and then a steady stream
+                q = ((t * 1.9 + e_) % 1.0) * 0.55
+                live = v > q + 0.02
+                vel = A([-1.2 - 3.4 * a, (b - 0.60) * 3.4, 0.4 + 1.8 * d])
+            q = max(q, 0.0)
+            pos = nose + A([0.12 * (d - 0.5), 0.30 * (b - 0.5), 0]) + vel * q - A([0, 0, 3.6]) * q * q
+            way = vel - A([0, 0, 7.2]) * q
+            live = live and pos[2] > 0.03
+            o.hide_render = not live
+            if live:
+                o.location = tuple(pos)
+                o.rotation_mode = "QUATERNION"
+                o.rotation_quaternion = V(way).to_track_quat("X", "Z")
+                k = 0.10 * (1 - 0.6 * q)
+                o.scale = (k * (0.7 + 0.8 * a), k, k)
+        for o, a, b, d, e_ in CH:
+            vel = A([2.0 - 5.0 * a, (b - 0.6) * 4.0, 1.4 + 2.6 * d])
+            pos = nose + vel * max(v, 0) - A([0, 0, 4.9]) * max(v, 0) ** 2
+            o.hide_render = v < 0 or pos[2] < 0.03
+            o.location, o.rotation_euler = tuple(pos), (9 * v * a, 11 * v * b, 0)
+        for i, (o, w, y, k) in enumerate(PF):
+            if i < 11:
+                q, live = v - 0.05 * w, 0 <= v - 0.05 * w < 1.5
+                pos = A([2.0 - 1.9 * max(q, 0) * (0.4 + w), (0.35 + 1.1 * (1 - math.exp(-2.5 * max(q, 0)))) * (-1 if i % 2 else 1) * (0.5 + abs(y) * 2), 0.05 + 0.30 * max(q, 0)])
+                size = 0.50 * k * (1 - math.exp(-5 * max(q, 0))) * max(0.0, 1 - max(q, 0) / 1.5) ** 0.5
+            else:
+                q = (t * 0.9 + w) % 1.0
+                live = v > q + 0.1
+                pos = A([1.8 - 3.2 * q, y * 1.6 * (0.4 + q), 0.06 + 0.34 * q])
+                size = 0.46 * k * math.sin(math.pi * q)
+            o.hide_render = not live or size < 0.01
+            o.location, o.scale = tuple(pos), (max(size, 1e-3),) * 3
+        glowq = 0.0 if v < 0 else 1.0 + 3.0 * math.exp(-6 * v)
+        li.data.energy = 7 * glowq * (1 + 0.35 * wob(t, 2, 7))
+        # the blow goes through the camera: one hard knock that dies away, then a faint tremble
+        k = 0.0 if v < 0 else math.exp(-5.0 * v)
+        cam.location = p0 + V((0.0, 0.0, -0.05 * k * math.cos(34 * v))) + V((0.10 * t, 0, 0))
+        cam.rotation_euler = e0
+        cam.rotation_euler.rotate_axis("X", 0.016 * k * math.sin(40 * v) + (0.0012 * wob(t, 4, 9) if v > 0 else 0))
+        cam.rotation_euler.rotate_axis("Z", 0.010 * k * math.sin(31 * v))
+    return frame
+
+
 def shot_stop():
     """Seen from the camp: the jet slides towards the families, nose on the ground, and stops."""
     evening()
@@ -985,19 +1200,19 @@ def shot_stop():
     camera((0.35, -4.6, 1.95), (0.05, 6, 1.95), 42, 5.6, (0, 6, 1.6))
 
     def frame(t):
-        y = float(keys(t, (-2.2, 62), (2.2, 25.5)))
+        y = float(keys(t, (-2.2, 66), (1.50, 25.5)))
         R = rot("Y", 0.205)
         c = R @ A([-0.28, 0, -0.80])
         j.at((0.3, y, 0.05 - c[2] * K), -math.pi / 2, -0.205, 0, K)
-        sp = max(0, 1 - max(0, t) / 2.2)
+        sp = max(0, 1 - max(0, t) / 1.7)
         for i, (o, w, a, k) in enumerate(PF):
             u = (t * 0.8 + w) % 1.0
             o.location = (0.3 + a * 9, y - 9 + 14 * u, 0.6 + 1.6 * u)
             q = k * (0.5 + 1.5 * u) * sp ** 0.7 * math.sin(math.pi * u)
             o.scale, o.hide_render = (max(q, 1e-3),) * 3, q < 0.05
         for p, x, yy, sd in ((dad, -0.74, 1.0, 1), (mum, 0.86, 1.2, 2), (kid, 0.08, 0.7, 3)):
-            up = float(keys(t, (0.1 + 0.15 * sd, 0), (0.9 + 0.15 * sd, 1)))
-            play(p, t, (x, yy, 0), math.pi - 0.25 * (1 if x < 0 else -1), sd, L=((0.3, IDLE["L"]), (1.1, (0.30, -0.24, 1.02 + 0.25 * (sd == 2)))), R=((0.3, IDLE["R"]), (1.1, (-0.30, -0.24, 1.02 + 0.25 * (sd == 2)))), lean=(-0.08 * up, 0), head=(0, 0.02, 0), face=dict(awe=0.7), palm=EASY)
+            up = float(keys(t, (0.0 + 0.10 * sd, 0), (0.6 + 0.10 * sd, 1)))
+            play(p, t, (x, yy, 0), math.pi - 0.25 * (1 if x < 0 else -1), sd, L=((0.1, IDLE["L"]), (0.75, (0.30, -0.24, 1.02 + 0.25 * (sd == 2)))), R=((0.1, IDLE["R"]), (0.75, (-0.30, -0.24, 1.02 + 0.25 * (sd == 2)))), lean=(-0.08 * up, 0), head=(0, 0.02, 0), face=dict(awe=0.7), palm=EASY)
     return frame
 
 
@@ -1380,6 +1595,10 @@ def shot_launch():
     sea = clay("sea", (0.05, 0.20, 0.32), 0.25, 0.0, far=True)
     box((0, 75, 0.02), (260, 70, 0.02), sea, 0.01)
     treeline(30, -26, 26, 4, 0.75, 120)
+    treeline(9, -9, -3.2, 14, 0.42, 16)
+    treeline(10, 4.2, 10, 15, 0.42, 16)
+    blades(15000, (-7, 7, -10.2, 9), 16, lambda x, y: abs(x) < 4.6 and abs(y) < 2.6, (0.05, 0.14), wide=0.012, per=5)
+    flowers(60, (-5, 5, -9, -3), 16)
     teal, w, st, dk, rd = clay("teal", (0.04, 0.27, 0.32), 0.5, 0.0), clay("rw", (0.80, 0.79, 0.76), 0.5, 0.0), props.steel(), clay("noz", (0.08, 0.08, 0.09), 0.4, 0.0), clay("tower", (0.62, 0.11, 0.04), 0.6, 0.0)
     r = empty("rocket")
     own(r, mesh("core", *merge([cyl((0, 0, 0.45), (0, 0, 3.35), 0.30)]), teal), mesh("upper", *turned([(0.0, 3.36), (0.30, 3.36), (0.30, 3.88), (0.35, 3.96), (0.35, 4.62), (0.345, 4.74), (0.32, 4.88), (0.275, 5.02), (0.21, 5.15), (0.13, 5.26), (0.05, 5.32), (0.0, 5.33)]), w),
@@ -1770,7 +1989,15 @@ def shot_approach():
     return frame
 
 
-def shot_silence():
+SIGNAL = 0.45
+
+
+def shot_signal():
+    """Close on the screen: the signal beats, then falls flat."""
+    return shot_silence((0.0, -2.05, 1.30), (0.0, -0.45, 1.17), 45, 0.0)
+
+
+def shot_silence(pos=(0.0, -4.3, 1.62), look=(0.0, 0, 1.38), lens=48, late=0.9):
     """The control room waits. The trace on the screen has gone flat."""
     craft = missionroom()
     craft(0.985)
@@ -1783,12 +2010,12 @@ def shot_silence():
     trace = mesh("trace", *merge([capsule((x0, -0.074, 0.325), (x1, -0.074, 0.325), 0.0048, 0.0048, 6, 2) for x0, x1 in zip(X, X[1:])]), g)
     own(e, trace)
     base = A([v.co[:] for v in trace.data.vertices])
-    camera((0.0, -4.3, 1.62), (0.0, 0, 1.38), 48, 4.0, (0, -0.1, 1.4))
+    camera(pos, look, lens, 4.0, (0, -0.1, 1.4) if late else (0, -0.68, 1.15))
 
     def frame(t):
-        t = t + 0.55
+        t = t + late
         P = base.copy()
-        head_ = 0.20 - 0.40 * t / 1.3  # the living part of the trace runs off to the left
+        head_ = 0.20 - 0.40 * max(0.0, t - (0.0 if late else SIGNAL)) / (1.3 if late else 0.55)  # the living part of the trace runs off to the left
         live = np.clip((head_ - P[:, 0]) / 0.02, 0, 1)
         P[:, 2] += live * 0.085 * np.sin(75 * (P[:, 0] + 0.31 * t)) * (0.6 + 0.4 * np.sin(23 * (P[:, 0] + 0.31 * t)))
         co(trace, P)

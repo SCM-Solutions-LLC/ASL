@@ -10,22 +10,24 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 FPS = 30
 # shot, start; each runs until the next one starts
-CUTS = [("jet", 0), ("cabin", 4.15), ("sticks", 6.6), ("paper", 10.1), ("teaser", 12.5), ("cruise", 17.6), ("warn", 21.6), ("engines", 24.5), ("glide", 26.95), ("route", 29.2), ("turn", 31.4), ("divert", 33.0), ("final", 34.7), ("glider", 37.4),
-        ("touch", 39.9), ("safe", 44.25), ("empty", 46.4), ("gauges", 49.85), ("litres", 53.4), ("scales", 55.6), ("balance", 58.05), ("half", 60.7), ("launch", 63.85), ("weather", 68.95), ("thrust", 71.0), ("control", 74.1), ("programs", 77.7),
-        ("weak", 82.2), ("notice", 86.0), ("approach", 91.1), ("mars", 97.2), ("silence", 99.0), ("both", 101.05), ("share", 104.6)]
-CARD, END = 108.05, 110.75
+CUTS = [("jet", 0), ("cabin", 4.15), ("sticks", 6.6), ("paper", 10.1), ("teaser", 12.5), ("cruise", 17.6), ("warn", 21.6), ("engines", 24.5), ("glide", 26.95), ("route", 29.2), ("turn", 31.4), ("divert", 33.0), ("final", 34.7),
+        ("touch", 37.3), ("nose", 39.45), ("stop", 43.1), ("safe", 44.75), ("empty", 47.1), ("gauges", 50.65), ("litres", 54.16), ("scales", 56.36), ("balance", 58.83), ("half", 61.46), ("launch", 64.63), ("weather", 69.75),
+        ("arrive", 71.85), ("behind", 76.35), ("signal", 78.45), ("silence", 81.6), ("approach", 84.75), ("low", 91.1), ("ahead", 93.3), ("thrust", 95.5), ("control", 99.3), ("programs", 103.18), ("weak", 107.85), ("both", 111.55), ("share", 115.5)]
+CARD, END = 118.95, 121.65
 # tag, from, to, centre x and y on a 1080 x 1920 picture (drawn by tags.py)
 TAGS = [("date", 17.95, 21.4, 540, 330), ("winnipeg", 29.45, 31.35, 290, 1105), ("name", 31.65, 32.95, 540, 330), ("winnipeg", 33.05, 34.65, 290, 1105), ("gimli", 33.55, 34.65, 270, 500),
-        ("litre", 55.7, 58.0, 540, 400), ("pounds", 56.3, 58.0, 285, 1360), ("kilograms", 56.6, 58.0, 795, 1360), ("dec1998", 66.3, 68.9, 540, 330), ("mars", 91.3, 97.15, 540, 230), ("plan", 92.75, 97.15, 540, 640), ("real", 95.95, 97.15, 540, 960)]
+        ("litre", 56.46, 58.78, 540, 400), ("pounds", 57.06, 58.78, 285, 1360), ("kilograms", 57.36, 58.78, 795, 1360), ("dec1998", 67.1, 69.7, 540, 330), ("mars", 72.4, 76.3, 540, 230), ("plan", 86.55, 91.05, 540, 640), ("real", 89.95, 91.05, 540, 960)]
 # sound, time, volume, playback rate
 FX = [("rumble", 0.0, 0.10, 0.8), ("flick", 7.6, 0.10, 0.8), ("tap", 11.7, 0.08, 1.4), ("whoosh", 12.5, 0.12, 0.45), ("whoosh", 17.65, 0.10, 0.7), ("flick", 23.05, 0.20, 0.9), ("flick", 23.52, 0.16, 0.9), ("flick", 23.95, 0.16, 0.9), ("whoosh", 24.95, 0.20, 0.5), ("whoosh", 25.95, 0.20, 0.45),
-      ("whoosh", 27.0, 0.10, 0.6), ("pop", 29.35, 0.12, 0.9), ("pop", 33.35, 0.12, 1.0), ("whoosh", 34.8, 0.10, 0.6), ("thud", 40.25, 0.24, 0.6), ("rumble", 40.3, 0.18, 0.8), ("thud", 42.0, 0.26, 0.5), ("dirt", 42.15, 0.22, 0.7), ("dirt", 43.0, 0.15, 0.6),
-      ("pop", 47.77, 0.15, 1.3), ("tap", 50.8, 0.2, 1.0), ("tap", 51.2, 0.2, 1.0), ("tap", 52.05, 0.18, 0.95), ("tap", 52.45, 0.16, 0.95), ("thud", 55.15, 0.14, 1.1), ("tap", 56.2, 0.2, 0.8), ("tap", 56.5, 0.2, 0.75), ("thud", 59.25, 0.14, 0.8), ("rumble", 60.9, 0.09, 1.2),
-      ("rumble", 65.6, 0.22, 0.6), ("rumble", 66.9, 0.20, 0.55), ("whoosh", 66.0, 0.16, 0.45), ("whoosh", 71.45, 0.09, 1.1), ("whoosh", 72.75, 0.09, 1.1), ("tap", 74.6, 0.07, 1.6), ("tap", 75.0, 0.07, 1.7), ("thud", 80.7, 0.10, 1.2), ("whoosh", 82.6, 0.12, 0.8), ("whoosh", 83.4, 0.08, 1.2),
-      ("pop", 92.45, 0.10, 1.0), ("pop", 95.85, 0.12, 0.8), ("whoosh", 97.2, 0.13, 0.45), ("thud", 101.95, 0.12, 1.2), ("thud", 102.55, 0.12, 1.2), ("pop", 108.05, 0.13, 1.0)]
+      ("whoosh", 27.0, 0.10, 0.6), ("pop", 29.35, 0.12, 0.9), ("pop", 33.35, 0.12, 1.0), ("whoosh", 34.8, 0.10, 0.6),
+      ("thud", 38.22, 0.26, 0.6), ("rumble", 38.25, 0.18, 0.8), ("rumble", 39.45, 0.16, 0.9), ("flick", 40.70, 0.22, 0.5), ("thud", 41.36, 0.55, 0.42), ("thud", 41.40, 0.30, 0.75), ("dirt", 41.38, 0.34, 0.6), ("rumble", 41.40, 0.30, 0.6), ("dirt", 42.1, 0.24, 0.55), ("dirt", 42.7, 0.18, 0.55), ("dirt", 43.3, 0.16, 0.5), ("rumble", 43.1, 0.16, 0.7),
+      ("pop", 48.47, 0.15, 1.3), ("tap", 51.6, 0.2, 1.0), ("tap", 52.0, 0.2, 1.0), ("tap", 52.85, 0.18, 0.95), ("tap", 53.25, 0.16, 0.95), ("thud", 55.91, 0.14, 1.1), ("tap", 56.96, 0.2, 0.8), ("tap", 57.26, 0.2, 0.75), ("thud", 60.03, 0.14, 0.8), ("rumble", 61.66, 0.09, 1.2),
+      ("rumble", 66.38, 0.22, 0.6), ("rumble", 67.68, 0.20, 0.55), ("whoosh", 66.78, 0.16, 0.45), ("rumble", 74.25, 0.26, 0.5), ("rumble", 75.4, 0.20, 0.5), ("rumble", 76.35, 0.20, 0.5), ("whoosh", 76.4, 0.20, 0.45), ("thud", 78.95, 0.22, 0.5),
+      ("pop", 86.35, 0.10, 1.0), ("pop", 89.85, 0.12, 0.8), ("rumble", 91.1, 0.30, 0.55), ("whoosh", 91.15, 0.24, 0.4), ("rumble", 92.2, 0.26, 0.7), ("whoosh", 93.35, 0.09, 0.6), ("whoosh", 95.95, 0.09, 1.1), ("whoosh", 97.25, 0.09, 1.1), ("tap", 99.8, 0.07, 1.6), ("tap", 100.2, 0.07, 1.7),
+      ("thud", 106.18, 0.10, 1.2), ("whoosh", 108.25, 0.12, 0.8), ("whoosh", 109.05, 0.08, 1.2), ("thud", 112.45, 0.12, 1.2), ("thud", 113.05, 0.12, 1.2), ("pop", 118.95, 0.13, 1.0)]
 
 # shots whose camera and people hold still for long: a slow one-way push in, so the picture never freezes
-PUSH, AMOUNT = {"cabin", "sticks", "paper", "warn", "safe", "empty", "gauges", "litres", "scales", "balance", "half", "launch", "weather", "thrust", "control", "programs", "weak", "notice", "approach", "silence", "both", "share"}, 0.010  # per second
+PUSH, AMOUNT = {"cabin", "sticks", "paper", "warn", "safe", "empty", "gauges", "litres", "scales", "balance", "half", "launch", "weather", "thrust", "control", "programs", "weak", "signal", "ahead", "approach", "silence", "both", "share"}, 0.010  # per second
 
 
 def picture_(job):

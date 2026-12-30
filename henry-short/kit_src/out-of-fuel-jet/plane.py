@@ -6,7 +6,7 @@ import bpy
 import numpy as np
 from mathutils import Vector as V
 
-from detail import blades, concrete, crop, flowers, grassy, haze_clouds, jet_detail, treeline
+from detail import blades, concrete, crop, flowers, fluffy, grassy, haze_clouds, jet_detail, tree, treeline
 from kit import A, S, box, capsule, clay, egg, glow, lamp, lump, merge, mesh, tube, world
 
 WHITE_, RED, GREY_, DARK = (0.74, 0.73, 0.69), (0.62, 0.035, 0.022), (0.36, 0.38, 0.41), (0.020, 0.024, 0.032)
@@ -217,6 +217,12 @@ def sky(low=(1.0, 0.62, 0.36), mid=(0.50, 0.66, 0.86), top=(0.10, 0.27, 0.58), k
 _CLOUDS = {}
 
 
+def small(c, q):
+    from head import orb
+    o, f = orb(18, 12)
+    return o * A([q, q, q * 0.92]) + c, f
+
+
 def cloud(loc, k=1.0, seed=0, m=None):
     """A heap of billows, large and small. Six shapes are made once and shared."""
     key = seed % 6
@@ -225,12 +231,12 @@ def cloud(loc, k=1.0, seed=0, m=None):
         P, big = [], [(A([R.uniform(-1.1, 1.1), R.uniform(-0.35, 0.35), R.uniform(-0.06, 0.14)]), A([R.uniform(0.35, 0.60), R.uniform(0.32, 0.5), R.uniform(0.26, 0.42)])) for _ in range(9)]
         for c, r in big:
             P.append(egg(c, r * 0.94))
-            for _ in range(13):
+            for w_ in range(44):
                 d = R.normal(0, 1, 3)
                 d[2] = abs(d[2]) * 0.9 - 0.15
                 d /= np.linalg.norm(d)
-                q = R.uniform(0.11, 0.30)
-                P.append(egg(c + d * r * 0.80, (q, q, q * 0.92)))
+                q = R.uniform(0.15, 0.27) if w_ < 12 else R.uniform(0.055, 0.13)
+                P.append(small(c + d * r * (0.80 if w_ < 12 else 0.97), q))
         vv, ff = merge(P)
         vv[:, 2] = np.maximum(vv[:, 2], -0.16 + 0.02 * np.sin(5 * vv[:, 0]))
         o = mesh("cloud", vv, ff, m or cloudm())
@@ -243,7 +249,7 @@ def cloud(loc, k=1.0, seed=0, m=None):
 
 
 def cloudm():
-    return clay("cloudm", (0.80, 0.80, 0.82), 0.95, 0.15)
+    return fluffy(clay("cloudm", (0.80, 0.80, 0.82), 0.95, 0.0))
 
 
 SHIRT_, NAVY = (0.66, 0.67, 0.68), (0.018, 0.028, 0.060)
@@ -280,15 +286,15 @@ class Panel:
         board, rim, dark, cream = clay("board", (0.20, 0.23, 0.25), 0.6, 0.12), clay("rim", (0.07, 0.08, 0.09), 0.5, 0.1), clay("screenoff", (0.010, 0.013, 0.016), 0.15, 0.0), clay("cream", (0.80, 0.76, 0.62), 0.6, 0.0)
         own(e, box((0, 0.10, 0.45), (3.2, 0.12, 3.6), board, 0.05))
         self.lit, self.mats = [], []
-        for x, z, kind in ((-0.27, 0.30, 0), (0.27, 0.30, 1), (-0.27, -0.24, 2), (0.27, -0.24, 0)):
+        for x, z, kind in ((-0.27, 0.30, 0), (0.27, 0.30, 1), (-0.27, -0.24, 2), (0.27, -0.24, 3)):
             own(e, box((x, 0.03, z), (0.49, 0.07, 0.47), rim, 0.03), box((x, -0.008, z), (0.42, 0.02, 0.40), dark, 0.016))
             self._screen(e, x, z, kind)
-        for i, x in enumerate((-0.39, -0.13, 0.13, 0.39)):
-            z = -0.66
-            own(e, mesh("rim", *egg((x, 0.03, z), (0.118, 0.045, 0.118)), rim), mesh("dial", *egg((x, 0.012, z), (0.098, 0.042, 0.098)), cream))
-            a = (2.2, 0.6, 1.2, 2.7)[i]
-            own(e, tube([(x, -0.036, z), (x + 0.070 * math.cos(a), -0.036, z + 0.070 * math.sin(a))], 0.0075, rim, 8))
-            own(e, mesh("tick", *merge([egg((x + 0.078 * math.cos(q), -0.020, z + 0.078 * math.sin(q)), (0.006, 0.006, 0.006)) for q in np.arange(8) * math.tau / 8]), rim))
+        hand_ = clay("needle", (0.75, 0.10, 0.04), 0.5, 0.0)
+        for i, x in enumerate((-0.39, -0.13, 0.13, 0.39)):  # flat round dials: a rim, a cream face, short marks and one straight needle
+            z, a = -0.66, (2.2, 0.6, 1.2, 2.7)[i]
+            own(e, mesh("rim", *cyl((x, 0.05, z), (x, -0.012, z), 0.118, 0.118, 56), rim), mesh("dial", *cyl((x, 0.0, z), (x, -0.018, z), 0.098, 0.098, 56, 0.004), cream))
+            own(e, mesh("tick", *merge([capsule((x + r * math.cos(q), -0.019, z + r * math.sin(q)), (x + 0.088 * math.cos(q), -0.019, z + 0.088 * math.sin(q)), 0.0030, 0.0030, 6, 2) for k_, q in enumerate(np.arange(12) * math.tau / 12) for r in (0.068 if k_ % 3 == 0 else 0.077,)]), rim))
+            own(e, mesh("needle", *capsule((x - 0.018 * math.cos(a), -0.028, z - 0.018 * math.sin(a)), (x + 0.066 * math.cos(a), -0.028, z + 0.066 * math.sin(a)), 0.0060, 0.0030, 10, 2), hand_), mesh("hub", *cyl((x, -0.018, z), (x, -0.036, z), 0.014, 0.014, 24, 0.003), rim))
         # the fuel row, above the screens
         self.fuel = []
         for i, x in enumerate((-0.24, 0.05, 0.34)):
@@ -310,17 +316,35 @@ class Panel:
 
     def _screen(self, e, x, z, kind):
         y = -0.024
-        cy, gr, am, bl, br = [self._g(c, 1.6) for c in ((0.10, 0.75, 1.0), (0.10, 1.0, 0.35), (1.0, 0.50, 0.05), (0.06, 0.25, 0.95), (0.42, 0.18, 0.05))]
+        cy, gr, am, bl, br, wh = [self._g(c, k) for c, k in (((0.10, 0.75, 1.0), 1.3), ((0.10, 1.0, 0.35), 1.3), ((1.0, 0.50, 0.05), 1.6), ((0.06, 0.25, 0.95), 1.0), ((0.42, 0.18, 0.05), 1.0), ((0.85, 0.90, 0.95), 1.1))]
+
+        def line(a, b, m, r=0.0045, up=0.0):
+            """A straight stroke on the glass, in the screen's own coordinates."""
+            return mesh("stroke", *capsule((x + a[0], y - up, z + a[1]), (x + b[0], y - up, z + b[1]), r, r, 8, 2), m)
+
+        def arc(c, r, q0, q1, m, w=0.0045, n=48):
+            Q = np.linspace(q0, q1, n)
+            return mesh("arc", *merge([capsule((x + c[0] + r * math.cos(p), y, z + c[1] + r * math.sin(p)), (x + c[0] + r * math.cos(q), y, z + c[1] + r * math.sin(q)), w, w, 8, 2) for p, q in zip(Q, Q[1:])]), m)
         o = []
-        if kind == 0:  # sky over ground
-            o += [box((x, y, z + 0.085), (0.36, 0.008, 0.17), bl, 0.004), box((x, y, z - 0.085), (0.36, 0.008, 0.17), br, 0.004)]
-            o += [tube([(x - 0.12, y - 0.010, z), (x - 0.04, y - 0.010, z), (x, y - 0.010, z - 0.03), (x + 0.04, y - 0.010, z), (x + 0.12, y - 0.010, z)], 0.007, am, 6)]
-        elif kind == 1:  # the route
-            o += [tube([(x + 0.15 * math.cos(q), y, z - 0.14 + 0.28 * math.sin(q)) for q in np.linspace(0.35, math.pi - 0.35, 15)], 0.006, cy, 6), tube([(x, y, z - 0.14), (x + 0.02, y, z), (x - 0.05, y, z + 0.13)], 0.007, gr, 6), mesh("me", *egg((x, y, z - 0.14), (0.022, 0.008, 0.022)), am)]
-        else:  # the engines
-            for dx in (-0.09, 0.09):
-                for dz in (0.09, -0.08):
-                    o += [tube([(x + dx + 0.060 * math.cos(q), y, z + dz + 0.060 * math.sin(q)) for q in np.linspace(-0.9, math.pi, 15)], 0.007, cy, 6), tube([(x + dx, y, z + dz), (x + dx - 0.045, y, z + dz + 0.03)], 0.007, gr, 6)]
+        if kind == 0:  # the artificial horizon: sky over ground, a level white line, short level marks, the aircraft's own two wings in the middle
+            o += [box((x, y, z + 0.085), (0.36, 0.008, 0.17), bl, 0.004), box((x, y, z - 0.085), (0.36, 0.008, 0.17), br, 0.004), line((-0.178, 0), (0.178, 0), wh, 0.0035, 0.004)]
+            o += [line((-w, dz), (w, dz), wh, 0.0026, 0.004) for dz, w in ((0.045, 0.022), (0.090, 0.040), (0.135, 0.022), (-0.045, 0.022), (-0.090, 0.040), (-0.135, 0.022))]
+            o += [line((-0.115, 0), (-0.045, 0), am, 0.0070, 0.012), line((0.045, 0), (0.115, 0), am, 0.0070, 0.012), mesh("dot", *cyl((x, y - 0.006, z), (x, y - 0.018, z), 0.009, 0.009, 24, 0.002), am)]
+        elif kind == 1:  # the route: a compass arc with marks, one straight course line to the next waypoint
+            c = (0, -0.125)
+            o += [arc(c, 0.255, 0.75, math.pi - 0.75, cy)] + [line((c[0] + 0.255 * math.cos(q), c[1] + 0.255 * math.sin(q)), (c[0] + 0.238 * math.cos(q), c[1] + 0.238 * math.sin(q)), cy, 0.0032) for q in np.linspace(0.75, math.pi - 0.75, 13)]
+            o += [line((0, -0.085), (0, 0.075), gr), arc((0, 0.088), 0.013, 0, math.tau, gr, 0.0035, 25)]
+            o += [line((0, -0.095), (-0.016, -0.135), wh, 0.0036), line((0, -0.095), (0.016, -0.135), wh, 0.0036), line((-0.016, -0.135), (0.016, -0.135), wh, 0.0036)]
+        elif kind == 2:  # the engines: two pairs of round gauges, each with one straight needle, left and right the same
+            for dx in (-0.088, 0.088):
+                for dz, a in ((0.088, 1.05), (-0.085, 1.55)):
+                    o += [arc((dx, dz), 0.066, -0.6, math.pi + 0.6, cy), line((dx, dz), (dx + 0.054 * math.cos(a), dz + 0.054 * math.sin(a)), gr, 0.0045, 0.004), mesh("dot", *cyl((x + dx, y - 0.002, z + dz), (x + dx, y - 0.014, z + dz), 0.009, 0.009, 24, 0.002), wh)]
+                    o += [line((dx + 0.066 * math.cos(q), dz + 0.066 * math.sin(q)), (dx + 0.056 * math.cos(q), dz + 0.056 * math.sin(q)), cy, 0.0028) for q in np.linspace(-0.6, math.pi + 0.6, 7)]
+        else:  # systems: four upright bars on one base line
+            o += [line((-0.15, -0.13), (0.15, -0.13), wh, 0.0035)]
+            for i, h in enumerate((0.19, 0.19, 0.155, 0.155)):
+                dx = -0.111 + 0.074 * i
+                o += [box((x + dx, y, z - 0.125 + h / 2), (0.034, 0.008, h), gr if i < 2 else cy, 0.003)] + [line((dx + 0.024, dz), (dx + 0.033, dz), wh, 0.0024) for dz in np.linspace(-0.10, 0.12, 6)]
         for q in o:
             own(e, q)
         self.lit += o
