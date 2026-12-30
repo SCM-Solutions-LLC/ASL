@@ -10,6 +10,7 @@ from pathlib import Path
 
 import bpy
 import numpy as np
+from mathutils import Matrix
 from mathutils import Vector as V
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -17,6 +18,8 @@ from kit import *  # noqa: E402,F403
 from kit import A, FPS, RF, S, SIZE, Puppet, Trek, blink, box, camera, capsule, clay, co, egg, glow, keys, lamp, merge, fuse, lump, mesh, planted, room, rot, rz, setup, spring, stance, surf, tube, wob, world  # noqa: E402
 from plane import *  # noqa: E402,F403
 import props  # noqa: E402
+import outfit  # noqa: E402
+from puppet import REST, WRITE_K, pen_hand  # noqa: E402
 from detail import dress, ribbon  # noqa: E402
 
 IDLE = {"L": (0.25, -0.07, 0.75), "R": (-0.25, -0.07, 0.75)}
@@ -28,7 +31,7 @@ def k_(v):
     return v if isinstance(v, (list, tuple)) and v and isinstance(v[0], tuple) else ((0, v),)
 
 
-def play(p, t, at, yaw=0.0, sd=1.0, L=None, R=None, head=(0, 0, 0), face=None, gaze=(0, 0), lean=(0, 0), crouch=0.0, twist=0.0, grip=None, poles=None, feet=None, f=1.5, z=1.0, toe=None, arms=0.0, wrist=0.0, palm=None, down=None):
+def play(p, t, at, yaw=0.0, sd=1.0, L=None, R=None, head=(0, 0, 0), face=None, gaze=(0, 0), lean=(0, 0), crouch=0.0, twist=0.0, grip=None, poles=None, feet=None, f=1.5, z=1.0, toe=None, arms=0.0, wrist=0.0, palm=None, down=None, write=None):
     """One actor standing at `at`. Everything can be keyed; arms settle without overshoot, eyes and head are eased. Nobody moves unless they are doing something."""
     k, at = p.size, A(at, float)
     sh = (0, 0, -0.012 - float(keys(t, *k_(crouch))))
@@ -40,7 +43,7 @@ def play(p, t, at, yaw=0.0, sd=1.0, L=None, R=None, head=(0, 0, 0), face=None, g
     for s, c, w in [(s, c, 0.075) for s, (c, _) in g.items()] + ([(s, hands[s], wrist) for s in "LR"] if wrist else []):  # the wrist sits behind the fist, towards the shoulder
         d = c - A([0.17 if s == "L" else -0.17, 0, 1.18])
         hands[s] = c - d / np.linalg.norm(d) * w
-    p.pose(b, yaw, keys(t, *k_(lean)), hands, poles or {}, ft, keys(t, *k_(head)), fc, blink(t, sd), keys(t, *k_(gaze)), g, float(keys(t, *k_(twist))) - 0.08 * arms, toe=toe, palm=palm, down=down)
+    p.pose(b, yaw, keys(t, *k_(lean)), hands, poles or {}, ft, keys(t, *k_(head)), fc, blink(t, sd), keys(t, *k_(gaze)), g, float(keys(t, *k_(twist))) - 0.08 * arms, toe=toe, palm=palm, down=down, write=write)
     p.now = b
     return hands
 
@@ -90,12 +93,14 @@ def headset(p):
 def pearson(hs=False):
     """An invented captain in his forties. Not a likeness of Robert Pearson."""
     p = uniform(Puppet(61, "lab", "fair", "part", (0.16, 0.13, 0.11), SHIRT_, SHIRT_, NAVY, shirt=True), 4)
+    outfit.shirt(p, SHIRT_, REST, "pilot", NAVY, pen=not hs)
     return headset(props.harness(p)) if hs else (props.badge(p), p)[1]
 
 
 def quintal(hs=False):
     """An invented first officer."""
     p = uniform(Puppet(23, "lab", "fair", "crop", (0.045, 0.026, 0.014), SHIRT_, SHIRT_, NAVY, shirt=True, size=0.98), 3)
+    outfit.shirt(p, SHIRT_, REST, "pilot", NAVY, pen=not hs)
     return headset(props.harness(p)) if hs else (props.badge(p), p)[1]
 
 
@@ -103,6 +108,7 @@ def mechanic(i=0):
     """Ground crew: orange working clothes and yellow ear defenders."""
     p = Puppet(33 + i, "lab", ("tan", "fair")[i % 2], ("crop", "part")[i % 2], ((0.03, 0.02, 0.012), (0.20, 0.09, 0.03))[i % 2], (0.72, 0.20, 0.015), (0.72, 0.20, 0.015), (0.045, 0.065, 0.12), shirt=True, size=(1.02, 0.97)[i % 2])
     dress(p, "bands", (0.85, 0.83, 0.62))
+    outfit.shirt(p, (0.72, 0.20, 0.015), REST, "work", (0.045, 0.065, 0.12))
     m = clay("ears", (0.90, 0.58, 0.03), 0.45, 0.0)
     a = np.linspace(0, math.pi, 17)
     stuck(p, "ears", *merge([capsule((0.119 * math.cos(q), -0.012, 0.145 * math.sin(q)), (0.119 * math.cos(w), -0.012, 0.145 * math.sin(w)), 0.008, 0.008, 10, 2) for q, w in zip(a, a[1:])] + [egg((s * 0.114, -0.012, -0.008), (0.023, 0.034, 0.040)) for s in (-1, 1)]), m)
@@ -148,21 +154,18 @@ def drift(o, t, v):
 
 
 def shot_jet():
-    """The opening: a big jet over the evening clouds, then the two pilots, and the lights go out on their faces."""
+    """The opening: a passenger jet over the evening clouds, calm, both engines still running."""
     sky()
     j, m = Jet(), cloudm()
     low = deck(m, n=44)
-    li = {s: lamp("POINT", (0.98, y, -0.06), 0, (1.0, 0.42, 0.10), 0.05) for s, y in (("L", 0.86), ("R", -0.86))}
+    li = {s: lamp("POINT", (0.98, y, -0.06), 1.2, (1.0, 0.42, 0.10), 0.05) for s, y in (("L", 0.86), ("R", -0.86))}
     camera((6.3, -1.15, 0.42), (0.6, 0.0, -0.42), 47, 5.6, (1.2, 0, 0))
 
     def frame(t):
-        j.at((0, 0, 0.35 - 0.05 * t), 0.0, 0.05 - 0.025 * t, 0.02 * math.sin(0.8 * t))
-        for s, t0 in (("L", 1.75), ("R", 0.95)):
-            u = max(0.0, t - t0)
-            j.fan(s, 5 * min(t, t0) + 5 * 0.55 * (1 - math.exp(-u / 0.55)))
-            q = 1 - float(keys(t, (t0, 0), (t0 + 0.35, 1)))
-            j.burn(s, q)
-            li[s].data.energy = 1.2 * q
+        j.at((0, 0, 0.35 - 0.03 * t), 0.0, 0.05 - 0.012 * t, 0.02 * math.sin(0.8 * t))
+        for s in li:
+            j.fan(s, 5 * t)
+            j.burn(s, 1)
         drift(low, t, 1.6)
     return frame
 
@@ -231,7 +234,7 @@ def shot_gauges():
     camera((-0.02, -2.3, 1.98), (-0.06, 0, 1.82), 46, 4.0, (0, 0, 2.05))
 
     def frame(t):
-        q = keys(t, (0.0, (0.55, -0.60, 1.55)), (0.75, (0.10, -0.075, 2.045)), (0.95, (0.10, -0.022, 2.075)), (1.15, (0.10, -0.075, 2.045)), (1.35, (0.10, -0.022, 2.075)), (1.55, (0.10, -0.075, 2.045)), (2.0, (0.30, -0.075, 2.045)), (2.2, (0.36, -0.022, 2.075)))
+        q = keys(t, (0.0, (0.55, -0.60, 1.55)), (0.75, (0.10, -0.075, 2.045)), (0.95, (0.10, -0.022, 2.075)), (1.15, (0.10, -0.075, 2.045)), (1.35, (0.10, -0.022, 2.075)), (1.55, (0.10, -0.075, 2.045)), (2.0, (0.30, -0.075, 2.045)), (2.2, (0.36, -0.022, 2.075)), (2.4, (0.36, -0.075, 2.045)), (2.6, (0.36, -0.022, 2.075)), (2.8, (0.36, -0.075, 2.045)), (3.6, (0.66, -0.55, 1.62)))
         for o in (hand, arm):
             o.location = V(tuple(q - tip))
     return frame
@@ -265,16 +268,66 @@ def stick():
     return e
 
 
-def clipboard():
+def scrawl(x0, y, R, n=34):
+    """Handwriting as one joined line that cannot be read."""
+    u, f, g = np.linspace(0, 1, n), R.uniform(0, 6, 3), R.uniform(0.7, 1.3, 3)
+    w = R.uniform(0.026, 0.038)
+    return [(x0 + w * a + 0.0022 * math.sin(26 * a * g[0] + f[0]), y + 0.0105 + 0.0052 * math.sin(26 * a * g[0] + f[0] + 1.4) * (0.65 + 0.5 * math.sin(7 * a * g[1] + f[1]))) for a in u]
+
+
+def clipboard(rows=5):
+    """A clipboard in the writer's own directions: x to the right, y up the page, z off the paper. Board, two sheets, a printed form with figures already filled in, a steel clip."""
     e = empty("clip")
-    own(e, box((0, 0, 0), (0.25, 0.02, 0.33), clay("board", (0.35, 0.16, 0.05), 0.6, 0.0), 0.010), box((0, 0.013, -0.01), (0.21, 0.012, 0.27), clay("paper", (0.82, 0.79, 0.68), 0.8, 0.0), 0.006), box((0, 0.018, 0.145), (0.09, 0.02, 0.03), clay("clipm", (0.5, 0.5, 0.52), 0.3, 0.0), 0.008))
+    dk, blue = clay("formink", (0.10, 0.10, 0.12), 0.7, 0.0), clay("penink", (0.03, 0.08, 0.36), 0.5, 0.0)
+    own(e, box((0, 0, 0), (0.23, 0.30, 0.011), clay("board", (0.30, 0.13, 0.04), 0.55, 0.0), 0.006),
+        box((0.002, -0.013, 0.0072), (0.205, 0.262, 0.0035), clay("paper2", (0.70, 0.67, 0.55), 0.8, 0.0), 0.001),
+        box((0, -0.010, 0.0095), (0.205, 0.262, 0.0025), clay("paper", (0.86, 0.84, 0.76), 0.8, 0.0), 0.001))
+    z = 0.0112
+    F = [capsule((-0.085, y, z), (0.085, y, z), 0.0009, 0.0009, 6, 2) for y in np.linspace(0.070, -0.125, 9)] + [capsule((x, 0.070, z), (x, -0.125, z), 0.0009, 0.0009, 6, 2) for x in (-0.085, -0.020, 0.032, 0.085)]
+    F += [capsule((-0.085, 0.092, z), (-0.010, 0.092, z), 0.0034, 0.0034, 6, 2), capsule((-0.078, 0.081, z), (0.020, 0.081, z), 0.0014, 0.0014, 6, 2)]
+    F += [capsule((-0.078, y + 0.008, z), (-0.078 + w, y + 0.008, z), 0.0020, 0.0020, 6, 2) for y, w in zip(np.linspace(0.0456, -0.125, 8), (0.044, 0.036, 0.048, 0.030, 0.042, 0.038, 0.046, 0.034))]
+    own(e, mesh("form", *merge(F), dk))
+    R, I = np.random.default_rng(4), []
+    for y in np.linspace(0.0456, -0.125, 8)[:rows]:
+        for x0 in (-0.014, 0.038):
+            P = scrawl(x0, y, R)
+            I += [capsule((*a, z), (*b_, z), 0.0012, 0.0012, 6, 2) for a, b_ in zip(P, P[1:])]
+    if I:
+        own(e, mesh("figures", *merge(I), blue))
+    st = props.steel()
+    own(e, box((0, 0.137, 0.013), (0.105, 0.028, 0.008), st, 0.003), mesh("spring", *capsule((-0.036, 0.143, 0.020), (0.036, 0.143, 0.020), 0.0065, 0.0065, 14, 3), st), mesh("lever", *capsule((0, 0.143, 0.020), (0, 0.166, 0.030), 0.010, 0.013, 14, 3, 0.4, (0, 0, 1)), st))
     return e
+
+
+def pen():
+    """The pen in a writing hand, nib at the origin, along z."""
+    e = empty("biro")
+    own(e, mesh("nib", *capsule((0, 0, 0), (0, 0, 0.012), 0.0012, 0.004, 10, 2), props.steel()), mesh("biro", *capsule((0, 0, 0.012), (0, 0, 0.128), 0.0062, 0.0062, 14, 3), clay("birom", (0.03, 0.09, 0.34), 0.3, 0.0)), mesh("cap", *capsule((0, 0, 0.128), (0, 0, 0.136), 0.0050, 0.0040, 12, 2), props.steel()))
+    return e
+
+
+def noting(p, t, at, yaw, sd, pad, biro, nib=((0, (0.045, -0.050)),), O=(0.000, -0.430, 1.085), tilt=0.62, hold_=False, **kw):
+    """Standing and writing on a clipboard. The left hand has it by the left edge, fingers under it and thumb on top; the right hand writes on top of it, nib on the paper.
+    nib: the pen's place on the page, keyed; hold_: the pen is lifted clear of the page."""
+    k, O = p.size, A(O, float)
+    M = np.column_stack([A([-1.0, 0, 0]), A([0, -math.cos(tilt), math.sin(tilt)]), A([0, math.sin(tilt), math.cos(tilt)])])  # the page's right, up and outwards
+    n = A(keys(t, *nib), float)
+    up = float(keys(t, *k_(hold_))) if hold_ else 0.0
+    N = O + M @ A([n[0] / k, n[1] / k, 0.0125 / k + 0.035 * up])
+    _, _, d, wr = pen_hand()
+    f = A([0.94, 0.34, 0.0])  # the left hand comes in from the side, so neither wrist nor sleeve is ever under or through the board
+    left = O + M @ (A([-0.115 / k, -0.045 / k, -0.036]) - 0.062 * f)
+    play(p, t, at, yaw, sd, L=tuple(left), R=tuple(N + M @ (wr * WRITE_K)), write={"R": (N, M)}, palm={"L": (M[:, 2], M @ f, "edge")}, poles={"L": (1.0, 0.25, -0.45), "R": (-0.95, 0.35, -0.45)}, **kw)
+    Q = rz(yaw) @ M
+    pad.matrix_world = Matrix.Translation(V(tuple(world_of(p, yaw, O)))) @ Matrix(Q.tolist()).to_4x4()
+    hold(biro, world_of(p, yaw, N), Q @ d)
+    return N
 
 
 def shot_sticks():
     """Fuel measured by hand: a mechanic draws the stick out of the wing, a pilot writes the figure down. Then again, at the next airport."""
     apron()
-    m, cap, st, pad = mechanic(0), quintal(), stick(), clipboard()
+    m, cap, st, pad, biro = mechanic(0), quintal(), stick(), clipboard(), pen()
     cam = camera((-0.35, -4.4, 1.55), (0.0, 0, 1.38), 48, 4.0, (-0.1, 0, 1.6))
     PT = A([-0.62, -0.42, 0.0])
 
@@ -286,8 +339,8 @@ def shot_sticks():
         c = rz(-yaw) @ (A([PT[0] + 0.0, PT[1], z]) - at) / m.size
         play(m, t, at + (0, 0, 0), yaw, 1.2, grip={"R": (c, (0, 0, 1))}, L=(0.24, -0.10, 0.76), poles={"R": (-0.9, 0.3, -0.3)}, head=(-0.35, ((0.4, 0.34), (1.5, 0.10))[1][1] if u > 1.5 else 0.34 - 0.24 * float(keys(u, (0.5, 0), (1.5, 1))), 0), gaze=(-0.3, 0.3), face=dict(focus=0.15, smile=0.15), palm={"L": EASY["L"]})
         st.location = (PT[0], PT[1], z - 0.045)
-        play(cap, t, (0.45, -0.05, 0), -0.55, 3.0, L=(0.10, -0.425, 1.03), R=((0.9, (-0.10, -0.40, 1.12)), (1.4, (-0.02, -0.47, 1.16)), (2.0, (0.02, -0.47, 1.16))), head=((0.3, (-0.25, 0.12, 0)), (1.3, (0.05, -0.26, 0))), gaze=((0.6, (-0.4, 0.2)), (1.1, (0, -0.7))), face=dict(focus=0.1, smile=0.15))
-        pad.location, pad.rotation_euler = V(tuple(world_of(cap, -0.55, (0.05, -0.525, 1.10)))), (-0.75, 0, -0.55)
+        w = 0.012 * math.sin(11 * u) * float(keys(u, (1.3, 0), (1.5, 1)))  # small strokes once the stick is out
+        noting(cap, t, (0.46, -0.05, 0), -0.80, 3.0, pad, biro, ((0, (0.045 + w, -0.055 + 0.3 * w)),), hold_=((0.9, 1.0), (1.35, 0.0)), head=((0.5, (-0.30, 0.14, 0)), (1.25, (-0.05, -0.30, 0))), gaze=((0.6, (-0.4, 0.2)), (1.1, (0, -0.7))), face=dict(focus=0.1, smile=0.15))
         if t >= 2.55:
             cam.location, cam.data.lens = (1.55, -3.3, 1.66), 60
             cam.rotation_euler = (V((-0.12, 0, 1.42)) - V((1.55, -3.3, 1.66))).to_track_quat("-Z", "Y").to_euler()
@@ -345,6 +398,8 @@ def shot_cabin(full=False):
             c, h, sx, sk, hc = C[(i * 3 + 5) % 8]
             c = C[(i * 5 + 2) % 8][0]
             P.append((Puppet(90 + i, sx, sk, h, hc, c, c if sx == "lab" else (0.62, 0.60, 0.54), (0.10, 0.10, 0.13), shirt=sx == "lab", size=0.92), X[i % 4], 1.05 * (2 + i // 4), False))
+    for (p, *_), (c, *_) in zip(P, C):  # sewn detail before the prints, so that pockets and collars stay plain
+        outfit.shirt(p, c, REST, "plain") if any(o.name.startswith("shirt") for o, *_ in p.parts) else outfit.coat(p, c, REST)
     for i, (kind, c2) in {1: ("stripes", (0.80, 0.74, 0.55)), 2: ("check", (0.03, 0.05, 0.13)), 3: ("dots", (0.80, 0.72, 0.66)), 4: ("check", (0.55, 0.52, 0.30)), 6: ("stripes", (0.70, 0.60, 0.42)), 7: ("check", (0.62, 0.62, 0.58))}.items():
         dress(P[i][0], kind, c2)
     bk = book_((0.05, 0.22, 0.36))
@@ -525,11 +580,11 @@ def shot_engines():
     low = deck(m, n=30)
     cam = camera((2.55, 1.75, -0.18), (0.40, 0.80, -0.36), 44, 4.0, (0.9, 0.86, -0.4))
     li = {s: lamp("POINT", (0.98, y, -0.42), 0, (1.0, 0.42, 0.10), 0.05) for s, y in (("L", 0.86), ("R", -0.86))}
-    T2 = 2.35
+    T2 = 1.25
 
     def frame(t):
         j.at((0, 0, 0), 0, 0.0, 0)
-        for s, t0 in (("L", 1.55), ("R", T2 + 0.30)):
+        for s, t0 in (("L", 0.45), ("R", T2 + 0.20)):
             u = max(0.0, t - t0)
             j.fan(s, 5 * min(t, t0) + 5 * 0.45 * (1 - math.exp(-u / 0.45)))
             q = 1 - float(keys(t, (t0, 0), (t0 + 0.5, 1)))
@@ -879,8 +934,8 @@ def shot_touch():
     SP = [(mesh("spark", *egg((0, 0, 0), (0.030, 0.012, 0.012)), glow((1.0, 0.55, 0.12), 14)), w, a, b) for w, a, b in np.random.default_rng(8).uniform(0, 1, (30, 3))]
     li = lamp("POINT", (2.1, -0.3, 0.12), 0, (1.0, 0.45, 0.10), 0.05)
     cam = camera((0.9, -7.0, 1.35), (0.15, 0, 0.42), 40, 5.6, (0, -0.5, 0.7))
-    H, D, T0, T1 = 0.80 + 0.03, 0.55, 0.35, 2.15  # touch-down, nose wheel gives way
-    s = scroll((7.5, 5.0), 6.0)
+    H, D, T0, T1 = 0.80 + 0.03, 0.55, 0.35, 1.85  # touch-down, nose wheel gives way
+    s = scroll((7.0, 0.35), 4.3)
 
     def frame(t):
         go(s(t))
@@ -897,10 +952,10 @@ def shot_touch():
             q = max(0.0, u)
             o.hide_render = u < 0 or u > 1.1
             o.location, o.scale = (-0.45 - 2.6 * q, (-0.44 if y < 0 else 0.44) + y, 0.10 + 0.34 * q), (max(1e-3, k * (0.05 + 0.34 * q) * min(1, 2.6 * (1.1 - q))),) * 3
-        rub = float(keys(t, (T1 + 0.35, 0), (T1 + 0.5, 1)))
+        rub = float(keys(t, (T1 + 0.35, 0), (T1 + 0.5, 1), (3.5, 1), (4.0, 0)))
         for o, w_, a, b in SP:
             u = ((t * 2.2 + w_) % 1.0) * 0.45
-            o.hide_render = rub < 0.5
+            o.hide_render = rub < 0.05 + 0.9 * w_
             o.location = (1.95 - (3.6 + 2.0 * a) * u, -0.30 * (b - 0.35) * (1 + 3 * u), 0.05 + 1.5 * a * u - 3.0 * u * u if 0.05 + 1.5 * a * u - 3.0 * u * u > 0.04 else 0.04)
         li.data.energy = 5 * rub * (1 + 0.3 * wob(t, 2, 6))
         nearer(cam, t, T1 - 0.35, (3.6, -3.6, 0.72), (1.45, 0, 0.32), 44)
@@ -961,6 +1016,8 @@ def shot_safe():
     cap = pearson()
     a = Puppet(70, "now", "tan", "bun", (0.05, 0.028, 0.015), (0.10, 0.28, 0.30), (0.62, 0.60, 0.54), (0.10, 0.10, 0.13), size=0.96)
     b = Puppet(71, "lab", "brown", "crop", (0.02, 0.014, 0.01), (0.62, 0.36, 0.05), (0.62, 0.36, 0.05), (0.10, 0.10, 0.13), shirt=True, size=0.68)
+    outfit.coat(a, (0.10, 0.28, 0.30), REST, (0.10, 0.10, 0.13))
+    outfit.shirt(b, (0.62, 0.36, 0.05), REST, "plain", (0.10, 0.10, 0.13), pen=False)
     camera((0.15, -4.6, 1.70), (0.02, 0.6, 1.24), 46, 5.6, (0, 0, 1.3))
 
     def frame(t):
@@ -1057,7 +1114,7 @@ def shot_litres():
     camera((0.0, -4.3, 1.72), (0.02, 0, 1.02), 52, 4.0, (0, 0, 1.1))
 
     def frame(t):
-        T = 2.1
+        T = 0.45
         up = float(keys(t, (T, 0), (T + 0.55, 1)))
         ac = float(keys(t, (T + 0.35, 0), (T + 1.05, 1)))
         dn = float(keys(t, (T + 0.95, 0), (T + 1.35, 1)))
@@ -1080,10 +1137,10 @@ def shot_scales():
     camera((0.0, -4.6, 1.80), (0.0, 0, 1.15), 56, 4.0, (0, 0, 1.2))
 
     def frame(t):
-        for o, x, f, t0, end in ((J[0], -0.40, a, 0.7, 1.15), (J[1], 0.40, b, 1.1, -0.55)):
-            q = float(keys(t, (t0, 0), (t0 + 0.7, 1)))
+        for o, x, f, t0, end in ((J[0], -0.40, a, 0.1, 1.15), (J[1], 0.40, b, 0.4, -0.55)):
+            q = float(keys(t, (t0, 0), (t0 + 0.55, 1)))
             o.location = (x, 0.05, zp + 1.40 * (1 - q))
-            w = max(0.0, t - t0 - 0.62)
+            w = max(0.0, t - t0 - 0.48)
             f(-2.0 + (end + 2.0) * (1 - math.exp(-5 * w) * math.cos(9 * w)))
     return frame
 
@@ -1187,119 +1244,651 @@ def shot_leave():
     return frame
 
 
-def shot_compare():
-    """The new rule: a mechanic and a pilot each measure and write for themselves, then turn and compare."""
-    apron()
-    m, cap = mechanic(0), pearson()
-    pads, sticks_ = [clipboard(), clipboard()], [stick(), stick()]
-    for st, x in zip(sticks_, (-1.02, 1.02)):
-        st.location = (x, -0.10, 1.50)
-    camera((0.0, -4.9, 1.60), (0.0, 0, 1.36), 48, 4.0, (0, -0.1, 1.5))
-
-    def frame(t):
-        T = 4.1  # they turn to each other on the word "compare"
-        for p, pad, x, s, sd in ((m, pads[0], -0.50, -1, 1.3), (cap, pads[1], 0.50, 1, 2.6)):
-            yaw = s * (0.42 - 1.02 * float(keys(t, (T, 0), (T + 0.7, 1))))
-            wr = 0.02 * math.sin(9 * t) * (1 if 0.5 < t < T - 0.2 else 0)
-            play(p, t, (x, 0, 0), yaw, sd, L=(0.10, -0.425, 1.03), R=((0.3, (-0.10, -0.40, 1.12)), (0.6, (0.02 + wr, -0.47, 1.16)), (T, (0.02, -0.47, 1.16)), (T + 0.6, (-0.13, -0.38, 1.02))),
-                 head=((0.15, (0.35 * s, 0.22, 0)), (0.7, (0.0, -0.26, 0)), (T, (0.0, -0.26, 0)), (T + 0.7, (-0.30 * s, -0.02, 0)), (T + 1.3, (-0.30 * s, -0.02, 0)), (T + 1.55, (-0.30 * s, -0.16, 0)), (T + 1.85, (-0.30 * s, 0.0, 0))),
-                 gaze=((0.1, (0.3 * s, 0.4)), (0.6, (0, -0.7)), (T, (0, -0.7)), (T + 0.4, (-0.2 * s, 0))), face=dict(focus=((T, 0.2), (T + 0.6, 0.0)), smile=((T + 0.8, 0.15), (T + 1.6, 0.85))))
-            pad.location, pad.rotation_euler = V(tuple(world_of(p, yaw, (0.05, -0.525, 1.10)))), (-0.75, 0, yaw)
-    return frame
+# ---- the spacecraft ------------------------------------------------------------------------------------------------------
+SUIT = (0.30, 0.42, 0.55)
 
 
-def shot_mars():
-    """The space probe comes in too low over Mars and passes behind the planet. NASA does not know whether it burned up or flew on, so neither is shown."""
-    from detail import _of, dark
+def stars(n=900, seed=5):
+    from detail import tiny
+    R = np.random.default_rng(seed)
+    D = R.normal(0, 1, (n, 3))
+    D = D[D[:, 1] > 0.2]
+    mesh("stars", *merge([tiny(d / np.linalg.norm(d) * 60, r_) for d, r_ in zip(D, R.uniform(0.03, 0.10, len(D)))]), glow((0.9, 0.93, 1.0), 2.5))
+
+
+def space(sun=(-0.75, -0.55, 0.45), fill=60):
     world((0.10, 0.12, 0.18), 0.10)
-    red = clay("mars", (0.50, 0.17, 0.055), 0.95, 0.0, far=True)
-    n, p, _, b, c = _of(red)
-    c = n.mix(n.step(n.noise(p, 0.55, 5.0), 0.42, 0.62), c, dark((0.50, 0.17, 0.055), 0.42))
-    c = n.mix(n.math("MULTIPLY", n.step(n.noise(p, 1.5, 4.0), 0.52, 0.68), 0.7), c, (0.68, 0.33, 0.14))
-    n.set(b.inputs["Base Color"], c)
-    n.set(b.inputs["Normal"], n.n("Bump", Strength=1.0, Distance=1.0, Height=n.math("MULTIPLY", n.noise(p, 3.5, 5.0), 0.10)).outputs[0])
+    stars()
+    o = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
+    S.collection.objects.link(o)
+    o.data.energy, o.data.color, o.data.angle = 4.2, (1.0, 0.93, 0.84), 0.03
+    o.rotation_euler = V(sun).to_track_quat("Z", "Y").to_euler()
+    lamp("AREA", (2.5, -3.5, 2.5), fill, (0.45, 0.6, 1.0), 2.0, (0, 0, 1.0)).data.specular_factor = 0.0
+
+
+def marsball(C0, R0_):
+    """Mars: dark plains, pale dust, craters, a white polar cap and a thin shell of air."""
+    from detail import _of, dark
     from head import orb
-    h, f = orb(160, 90)
-    C0, R0_ = A([0.6, 4.5, -3.1]), 4.0
-    mars = mesh("mars", h * R0_, f, red)
+    red = clay("mars", (0.50, 0.17, 0.055), 0.95, 0.0, far=True)
+    n, p, q, b, c = _of(red)
+    c = n.mix(n.step(n.noise(p, 2.2 / R0_, 5.0), 0.42, 0.62), c, dark((0.50, 0.17, 0.055), 0.42))
+    c = n.mix(n.math("MULTIPLY", n.step(n.noise(p, 6.0 / R0_, 4.0), 0.52, 0.68), 0.7), c, (0.68, 0.33, 0.14))
+    n.set(b.inputs["Base Color"], c)
+    n.set(b.inputs["Normal"], n.n("Bump", Strength=1.0, Distance=1.0, Height=n.math("MULTIPLY", n.noise(p, 14.0 / R0_, 5.0), 0.025 * R0_)).outputs[0])
+    h, f = orb(300, 170)
+    K = np.random.default_rng(12)
+    P = h.copy()
+    lift = np.zeros(len(P))
+    for d, r in zip(K.normal(0, 1, (150, 3)), 0.016 + 0.075 * K.random(150) ** 3):  # craters: a bowl with a raised rim
+        a = np.linalg.norm(P - d / np.linalg.norm(d), axis=1) / r
+        lift += np.where(a < 1, 0.22 * r * (a * a - 0.72), 0) + np.where((a >= 1) & (a < 1.7), 0.062 * r * (1.7 - a) / 0.7, 0)
+    mars = mesh("mars", h * (1 + lift)[:, None] * R0_, f, red)
     mars.location = C0
     air = seethrough((1.0, 0.50, 0.25), 0.07)
     ab = next(x for x in air.node_tree.nodes if x.type == "BSDF_PRINCIPLED")
     ab.inputs["Roughness"].default_value, ab.inputs["Specular IOR Level"].default_value = 1.0, 0.0
     mesh("air", h * (R0_ * 1.022) + C0, f, air)
-    R = np.random.default_rng(5)
-    D = R.normal(0, 1, (900, 3))
-    D = D[D[:, 1] > 0.2]
-    from detail import tiny
-    mesh("stars", *merge([tiny(d / np.linalg.norm(d) * 60, r_) for d, r_ in zip(D, R.uniform(0.03, 0.10, len(D)))]), glow((0.9, 0.93, 1.0), 2.5))
-    o = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN"))
-    S.collection.objects.link(o)
-    o.data.energy, o.data.color, o.data.angle = 4.2, (1.0, 0.93, 0.84), 0.03
-    o.rotation_euler = V((-0.75, -0.55, 0.45)).to_track_quat("Z", "Y").to_euler()
-    lamp("AREA", (2.5, -3.5, 2.5), 60, (0.45, 0.6, 1.0), 2.0, (0, 0, 1.0)).data.specular_factor = 0.0
-    # the probe: a box in gold foil, one wing of solar panels to one side, a dish, a thruster
+    return mars
+
+
+def probe():
+    """The orbiter, simplified from NASA's pictures: a box in gold foil, solar panels on one side only, a dish on a mast, tanks, thrusters and struts."""
     e = empty("probe")
-    foil, blue, st, w = clay("foil", (0.80, 0.46, 0.07), 0.28, 0.35), clay("cells", (0.018, 0.045, 0.16), 0.2, 0.0), props.steel(), clay("dish", (0.78, 0.77, 0.73), 0.5, 0.0)
+    foil, blue, st, w = clay("foil", (0.80, 0.46, 0.07), 0.26, 0.45), clay("cells", (0.018, 0.045, 0.16), 0.2, 0.0), props.steel(), clay("dish", (0.78, 0.77, 0.73), 0.5, 0.0)
+    dk = clay("noz", (0.10, 0.10, 0.11), 0.4, 0.0)
     own(e, box((0, 0, 0), (0.34, 0.32, 0.44), foil, 0.02), box((0, 0, 0.24), (0.38, 0.36, 0.04), st, 0.01), box((0, 0, -0.24), (0.38, 0.36, 0.04), st, 0.01))
+    # creases and tape on the foil, an equipment hatch, small boxes and a camera
+    R = np.random.default_rng(6)
+    own(e, mesh("foilfold", *merge([capsule((x, -0.163, z), (x + a, -0.163, z + b_), 0.0045, 0.0020, 8, 2) for x, z, a, b_ in zip(R.uniform(-0.14, 0.10, 22), R.uniform(-0.18, 0.18, 22), R.uniform(-0.05, 0.05, 22), R.uniform(-0.06, 0.06, 22))]), clay("foil2", (0.95, 0.62, 0.16), 0.22, 0.0)))
+    own(e, box((0.05, -0.168, 0.07), (0.15, 0.020, 0.16), w, 0.008), mesh("hatchbolts", *merge([egg((0.05 + a, -0.180, 0.07 + b_), (0.006, 0.004, 0.006)) for a in (-0.062, 0, 0.062) for b_ in (-0.066, 0.066)]), dk), box((-0.09, -0.185, -0.12), (0.09, 0.05, 0.09), dk, 0.010),
+        mesh("lens", *merge([cyl((-0.09, -0.21, -0.12), (-0.09, -0.25, -0.12), 0.030, 0.034, 24)]), st), mesh("glasseye", *egg((-0.09, -0.247, -0.12), (0.024, 0.006, 0.024)), clay("lensg", (0.02, 0.05, 0.12), 0.05, 0.0)))
+    own(e, mesh("struts", *merge([capsule((s * 0.17, -0.165, -0.22), (s * 0.02, -0.165, -0.02), 0.007, 0.007, 8, 2) for s in (1,)] + [capsule((0.17, y, 0.10), (0.25, y * 0.4, 0.0), 0.009, 0.009, 8, 2) for y in (-0.12, 0.12)] + [capsule((0.17, 0, 0), (0.26, 0, 0), 0.020, 0.020, 12, 2)]), st))
     for i in range(3):
         x = 0.42 + 0.37 * i
         own(e, box((x, 0, 0), (0.35, 0.02, 0.50), blue, 0.006), mesh("grid", *merge([capsule((x - 0.17, -0.012, z), (x + 0.17, -0.012, z), 0.003, 0.003, 6, 2) for z in np.linspace(-0.22, 0.22, 7)] + [capsule((x + d, -0.012, -0.245), (x + d, -0.012, 0.245), 0.003, 0.003, 6, 2) for d in (-0.17, -0.085, 0, 0.085, 0.17)]), st))
-    own(e, tube([(-0.17, 0, 0.05), (-0.34, 0, 0.18)], 0.016, st), mesh("dish", *merge([capsule((-0.34, 0, 0.18), (-0.40, -0.05, 0.22), 0.05, 0.19, 40, 8)]), w), tube([(-0.40, -0.05, 0.22), (-0.50, -0.13, 0.29)], 0.008, st), mesh("nozzle", *capsule((0, 0, -0.26), (0, 0, -0.36), 0.035, 0.075, 20, 2), clay("noz", (0.10, 0.10, 0.11), 0.4, 0.0)))
+        own(e, mesh("frame", *merge([capsule((x - 0.178, -0.004, z), (x + 0.178, -0.004, z), 0.009, 0.009, 8, 2) for z in (-0.252, 0.252)] + [capsule((x + d, -0.004, -0.252), (x + d, -0.004, 0.252), 0.009, 0.009, 8, 2) for d in (-0.178, 0.178)] + [egg((x - 0.185, -0.004, z), (0.016, 0.016, 0.026)) for z in (-0.15, 0.15)]), w))
+    own(e, tube([(-0.17, 0, 0.05), (-0.34, 0, 0.18)], 0.016, st), mesh("dish", *merge([capsule((-0.34, 0, 0.18), (-0.40, -0.05, 0.22), 0.05, 0.19, 40, 8)]), w), tube([(-0.40, -0.05, 0.22), (-0.50, -0.13, 0.29)], 0.008, st), mesh("feed", *egg((-0.50, -0.13, 0.29), (0.020, 0.020, 0.020)), foil),
+        mesh("nozzle", *capsule((0, 0, -0.26), (0, 0, -0.36), 0.035, 0.075, 20, 2), dk), mesh("mast", *merge([capsule((0.10, 0.10, 0.26), (0.10, 0.10, 0.46), 0.006, 0.004, 8, 2), egg((0.10, 0.10, 0.47), (0.012, 0.012, 0.012))]), st))
+    own(e, mesh("jets", *merge([capsule((sx * 0.17, -0.13, sz * 0.265), (sx * 0.215, -0.15, sz * 0.285), 0.010, 0.022, 14, 2) for sx in (-1, 1) for sz in (-1, 1)]), dk))
+    return e
+
+
+def shot_teaser():
+    """The spacecraft on its way, Mars still far off."""
+    space()
+    marsball(A([1.9, 13.0, 3.7]), 1.55)
+    e = probe()
+    camera((-0.1, -4.2, 1.15), (0.12, 0, 1.24), 40, 8.0, (0, 0, 1.2))
+
+    def frame(t):
+        e.location = (-0.42 + 0.075 * t, -0.35 + 0.05 * t, 1.08 + 0.02 * t)
+        e.rotation_euler = (0.16, 0.12 + 0.012 * t, -0.42 + 0.045 * t)
+    return frame
+
+
+def turned(P, n=48):
+    """A shape turned on a lathe from its outline [(radius, height), ...], bottom to top."""
+    a = np.linspace(0, math.tau, n, endpoint=False)
+    V_ = np.vstack([np.column_stack([r_ * np.cos(a), r_ * np.sin(a), np.full(n, h)]) for r_, h in P])
+    return V_, [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(len(P) - 1) for j in range(n)]
+
+
+def earthball(C0, k):
+    from detail import _of
+    from head import orb
+    sea = clay("earthm", (0.02, 0.10, 0.34), 0.5, 0.0, far=True)
+    n, p, _, b, c = _of(sea)
+    c = n.mix(n.step(n.noise(p, 0.55, 5.0), 0.53, 0.56), c, (0.10, 0.20, 0.045))
+    c = n.mix(n.step(n.noise(p, 1.1, 6.0), 0.55, 0.70), c, (0.86, 0.88, 0.90))
+    n.set(b.inputs["Base Color"], c)
+    h, f = orb(160, 90)
+    o = mesh("earth", h * 3.3, f, sea)
+    o.location, o.scale = C0, (k, k, k)
+    return o
+
+
+def shot_weather():
+    """What it was sent to study: Mars, with thin clouds and a storm of dust turning over the ground."""
+    from detail import _of
+    from head import orb
+    space()
+    mars = marsball(A([0.15, 4.5, 1.05]), 2.05)
+    h, f = orb(200, 110)
+    L = []
+    for name, col, sc, lo, hi, k in (("dust", (0.80, 0.48, 0.25), 0.55, 0.50, 0.70, 1.012), ("ice", (0.92, 0.92, 0.94), 0.95, 0.55, 0.68, 1.022)):
+        m = clay(name, col, 0.95, 0.0)
+        n, p, _, b, _ = _of(m)
+        n.set(b.inputs["Alpha"], n.math("MULTIPLY", n.step(n.noise(p, sc, 5.0), lo, hi), 0.75))
+        o = mesh(name, h * 2.05 * k, f, m)
+        o.location = mars.location
+        L.append(o)
+    camera((0.0, -5.2, 1.5), (0.0, 1.0, 1.30), 36, 11.0, (0, 2.6, 1.2))
+
+    def frame(t):
+        mars.rotation_euler = (0.2, 0.25, 0.06 * t)
+        for o, v in zip(L, (0.13, 0.20)):
+            o.rotation_euler = (0.2, 0.25, v * t)
+    return frame
+
+
+def shot_launch():
+    """December 1998: the rocket lifts off from the coast of Florida. Rocket and pad are simplified."""
+    sky((0.93, 0.80, 0.66), (0.42, 0.62, 0.86), (0.10, 0.28, 0.60), 0.85, 3.4, (-0.6, -0.65, 0.55))
+    box((0, 30, -0.10), (160, 100, 0.2), grassy(GRASS, 0.3), 0.02)
+    box((0, 0, 0.0), (9.0, 5.0, 0.16), concrete((0.34, 0.33, 0.31), 0.5, 1.2), 0.02)
+    sea = clay("sea", (0.05, 0.20, 0.32), 0.25, 0.0, far=True)
+    box((0, 75, 0.02), (260, 70, 0.02), sea, 0.01)
+    treeline(30, -26, 26, 4, 0.75, 120)
+    teal, w, st, dk, rd = clay("teal", (0.04, 0.27, 0.32), 0.5, 0.0), clay("rw", (0.80, 0.79, 0.76), 0.5, 0.0), props.steel(), clay("noz", (0.08, 0.08, 0.09), 0.4, 0.0), clay("tower", (0.62, 0.11, 0.04), 0.6, 0.0)
+    r = empty("rocket")
+    own(r, mesh("core", *merge([cyl((0, 0, 0.45), (0, 0, 3.35), 0.30)]), teal), mesh("upper", *turned([(0.0, 3.36), (0.30, 3.36), (0.30, 3.88), (0.35, 3.96), (0.35, 4.62), (0.345, 4.74), (0.32, 4.88), (0.275, 5.02), (0.21, 5.15), (0.13, 5.26), (0.05, 5.32), (0.0, 5.33)]), w),
+        mesh("rings", *merge([cyl((0, 0, z - 0.015), (0, 0, z + 0.015), 0.308) for z in (0.95, 1.55, 2.15, 2.75, 3.35)]), dk), mesh("fairseam", *merge([capsule((0, -0.352, 4.05), (0, -0.335, 4.72), 0.005, 0.005, 6, 2)]), dk))
+    B, N_ = [], [capsule((0, 0, 0.45), (0, 0, 0.22), 0.12, 0.19, 24, 3)]
+    for q in np.linspace(0, math.tau, 6, endpoint=False) + 0.30:
+        x, y = 0.43 * math.cos(q), 0.43 * math.sin(q)
+        B.append(merge([cyl((x, y, 0.45), (x, y, 1.75), 0.115), capsule((x, y, 1.75), (x * 0.90, y * 0.90, 2.02), 0.112, 0.020, 20, 5)]))
+        N_.append(capsule((x, y, 0.45), (x, y, 0.33), 0.06, 0.095, 16, 2))
+    own(r, mesh("boost", *merge(B), w), mesh("nozzles", *merge(N_), dk))
+    fl = [mesh("flame", *merge([capsule((0, 0, 0.25), (0, 0, -1.15), 0.20, 0.03, 24, 8)] + [capsule((0.43 * math.cos(q), 0.43 * math.sin(q), 0.33), (0.43 * math.cos(q), 0.43 * math.sin(q), -0.65), 0.09, 0.02, 14, 6) for q in np.linspace(0, math.tau, 6, endpoint=False) + 0.30]), glow((1.0, 0.45, 0.10), 9))]
+    own(r, *fl)
+    T = []
+    for x, y in ((1.05, 0.5), (1.65, 0.5), (1.05, 1.1), (1.65, 1.1)):
+        T.append(capsule((x, y, 0), (x, y, 5.1), 0.035, 0.035, 8, 2))
+    for i in range(10):
+        z = 0.15 + 0.5 * i
+        T += [capsule((1.05, 0.5, z), (1.65, 0.5, z + 0.5 if i % 2 else z), 0.018, 0.018, 6, 2), capsule((1.05, 0.5, z), (1.65, 0.5, z), 0.022, 0.022, 6, 2), capsule((1.05, 0.5, z), (1.05, 1.1, z), 0.022, 0.022, 6, 2), capsule((1.65, 0.5, z), (1.65, 1.1, z), 0.022, 0.022, 6, 2)]
+    mesh("gantry", *merge(T), rd)
+    arms = [(mesh("arm", *merge([capsule((0, 0, 0), (-0.62, -0.32, 0), 0.035, 0.028, 10, 2)]), rd), z) for z in (2.3, 3.6)]
+    for o, z in arms:
+        o.location = (1.05, 0.5, z)
+    mesh("mast", *merge([capsule((x, y, 0), (x, y, 6.3), 0.05, 0.02, 10, 2) for x, y in ((-2.9, 3.2), (3.3, 4.0))]), st)
+    li = lamp("POINT", (0, -0.7, 0.5), 0, (1.0, 0.55, 0.2), 0.4)
+    sm = clay("smoke", (0.80, 0.78, 0.76), 1.0, 0.0)
+    K_ = np.random.default_rng(3)
+    PF = [(cloud((0, 0, 0), 1.0, i, sm), K_.uniform(0, 1), 0, K_.uniform(0.7, 1.2)) for i in range(40)]
+    cam = camera((-1.2, -11.5, 1.10), (0.15, 0, 3.05), 40, 8.0, (0, 0, 2.0))
+
+    vent = [(cloud((0, 0, 0), 1.0, 7 + i, sm), i / 9) for i in range(9)]  # cold vapour before the start
+
+    def frame(t):
+        for o, w_ in vent:
+            q = (t * 0.55 + w_) % 1.0
+            o.hide_render = t > 1.9
+            o.location, o.scale = (-0.34 - 0.75 * q, -0.10 - 0.25 * q, 2.62 - 0.45 * q), (0.02 + 0.16 * math.sin(math.pi * q) * (1 - 0.3 * q),) * 3
+        t = t - 1.65
+        u = max(0.0, t - 0.55)
+        z = 0.42 * u * u + 0.10 * u
+        r.location = (0, 0, z)
+        b = float(keys(t, (0.05, 0.0), (0.45, 1.0)))
+        fl[0].scale = (max(0.01, b), max(0.01, b), max(0.01, b) * (1 + 0.06 * wob(t, 4, 7)))
+        fl[0].hide_render = b < 0.02
+        li.data.energy, li.location = 420 * b, (0, -0.8, 0.4 + z)
+        for o, _ in arms:
+            o.rotation_euler = (0, 0, -1.2 * float(keys(t, (-1.3, 0), (-0.1, 1))))
+        for i, (o, w_, y, k) in enumerate(PF):
+            a = i * 2.399
+            v = t - 0.15 - 1.1 * w_
+            o.hide_render = v < 0
+            v = max(v, 0.0)
+            d = (0.25 + 2.3 * (1 - math.exp(-1.0 * v))) * (0.55 + 0.6 * (i % 5) / 4)
+            s = k * (0.10 + 0.62 * (1 - math.exp(-1.3 * v)))
+            o.location, o.scale = (d * math.cos(a) * 1.35, d * math.sin(a) * 0.7 + 0.1, 0.16 * s + 0.05 * v), (max(s, 1e-3),) * 3
+        look = V((0.15, 0, 2.75 + 0.62 * z))
+        cam.rotation_euler = (look - cam.location).to_track_quat("-Z", "Y").to_euler()
+    return frame
+
+
+def gas(n, seed):
+    """Small pale puffs from a thruster."""
+    m = seethrough((0.85, 0.92, 1.0), 0.30)
+    next(x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED").inputs["Roughness"].default_value = 1.0
+    R = np.random.default_rng(seed)
+    return [(mesh("gas", *egg((0, 0, 0), (1, 1, 1)), m), i / n, R.normal(0, 1, 3)) for i in range(n)]
+
+
+def shot_thrust():
+    """Close to the spacecraft: a small thruster fires twice, and it turns a little each time."""
+    space((-0.55, -0.75, 0.40), 90)
+    e = probe()
+    earth = earthball((3.3, 17.0, 5.3), 0.55)
+    G_ = gas(60, 3)
+    camera((-0.75, -2.55, 1.45), (0.10, 0, 1.12), 42, 5.6, (0, -0.2, 1.1))
+    NZ, D = A([-0.215, -0.15, -0.285]), A([-0.62, -0.28, -0.72])
+    D = D / np.linalg.norm(D)
+
+    def frame(t):
+        earth.rotation_euler = (0.3, 0.2, 0.02 * t)
+        turn_ = sum(0.10 * float(keys(t, (a, 0), (a + 1.1, 1))) for a in (0.45, 1.75))
+        e.location, e.rotation_euler = (0.02, 0, 1.10), (0.10, 0.10 + 0.6 * turn_, -0.30 + turn_)
+        bpy.context.view_layer.update()
+        M = np.array(e.matrix_world)
+        o0, d = M[:3, :3] @ NZ + M[:3, 3], M[:3, :3] @ D
+        for o, w_, r in G_:
+            best = None
+            for a in (0.45, 1.75):
+                v = t - a - 0.50 * w_
+                if 0 <= v < 0.75:
+                    best = v
+            o.hide_render = best is None
+            if best is not None:
+                o.location = o0 + d * (0.02 + 1.15 * best) + r * 0.11 * best
+                o.scale = (0.010 + 0.16 * best * (1 - best / 0.78),) * 3
+    return frame
+
+
+def engineer(i):
+    """Invented mission engineers, 1998: shirts, trousers and a badge on a cord."""
+    a = (dict(seed=52, sex="lab", skin="brown", hair="crop", hairc=(0.015, 0.011, 0.009), col=(0.80, 0.77, 0.66)), dict(seed=35, sex="lab", skin="fair", hair="part", hairc=(0.24, 0.11, 0.035), col=(0.14, 0.34, 0.44)),
+         dict(seed=64, sex="lab", skin="tan", hair="bob", hairc=(0.022, 0.014, 0.010), col=(0.62, 0.20, 0.13)))[i]
+    p = Puppet(a["seed"], a["sex"], a["skin"], a["hair"], a["hairc"], a["col"], a["col"], ((0.12, 0.11, 0.10), (0.10, 0.09, 0.08), (0.035, 0.045, 0.075))[i], shirt=True, size=(1.0, 0.98, 0.95)[i])
+    outfit.shirt(p, a["col"], REST, "plain", ((0.12, 0.11, 0.10), (0.10, 0.09, 0.08), (0.035, 0.045, 0.075))[i], pen=i != 2)
+    cord, card = clay("cord", (0.04, 0.09, 0.26), 0.7, 0.0), clay("cardm", (0.86, 0.85, 0.80), 0.5, 0.0)
+    f = lambda x, z, l: outfit.front(p, "shirt", x, z, l)  # noqa: E731
+    for s in (-1, 1):
+        P = [f(s * 0.075, 1.215, 0.004), f(s * 0.058, 1.15, 0.006), f(s * 0.036, 1.07, 0.007), f(s * 0.006, 1.00, 0.009)]
+        outfit.sew(p, "shirt", "cord", merge([capsule(a_, b_, 0.0042, 0.0042, 8, 2) for a_, b_ in zip(P, P[1:])]), cord, True)
+    outfit.sew(p, "shirt", "idcard", outfit.patch(p, "shirt", (0, 0.955), 0.062, 0.082, 0.012), card, True)
+    outfit.sew(p, "shirt", "idface", outfit.patch(p, "shirt", (0, 0.968), 0.028, 0.032, 0.0145), clay("photo", (0.42, 0.25, 0.17), 0.6, 0.0), True)
+    if i == 1:  # glasses
+        m = clay("rims", (0.03, 0.025, 0.022), 0.3, 0.0)
+        G = []
+        for s in (-1, 1):
+            c = A([s * 0.040, surf(0.040, -0.002, 0.012), -0.002])
+            q = np.linspace(0, math.tau, 21)
+            R_ = [c + A([0.026 * math.cos(a_), 0.004, 0.026 * math.sin(a_)]) for a_ in q]
+            G += [capsule(u, v, 0.0028, 0.0028, 8, 2) for u, v in zip(R_, R_[1:])]
+            G.append(capsule(c + A([s * 0.026, 0.004, 0]), (s * 0.112, -0.005, 0.0), 0.0028, 0.0028, 8, 2))
+        G.append(capsule((-0.014, surf(0, 0.0, 0.018), 0.0), (0.014, surf(0, 0.0, 0.018), 0.0), 0.0028, 0.0028, 8, 2))
+        stuck(p, "glasses", *merge(G), m)
+    return p
+
+
+def monitor(x, y, z, yaw=0.0, k=1.0, kind="plot"):
+    """A deep 1990s screen in beige plastic; what it shows faces the camera. Returns its root and the parts of the picture that can change."""
+    e = empty("monitor", (x, y, z))
+    beige, dk = clay("beige", (0.52, 0.47, 0.36), 0.6, 0.0), clay("vent", (0.18, 0.16, 0.12), 0.7, 0.0)
+    own(e, box((0, 0, 0.30), (0.62, 0.10, 0.52), beige, 0.03), box((0, 0.17, 0.30), (0.50, 0.30, 0.42), beige, 0.05), box((0, 0.10, 0.025), (0.30, 0.28, 0.05), beige, 0.02), box((0, -0.045, 0.325), (0.50, 0.03, 0.38), dk, 0.012),
+        mesh("btns", *merge([egg((0.16 + 0.035 * i, -0.055, 0.075), (0.010, 0.008, 0.010)) for i in range(3)]), dk), mesh("led", *egg((-0.24, -0.055, 0.075), (0.008, 0.006, 0.008)), glow((0.2, 1.0, 0.35), 4)))
+    own(e, box((0, -0.062, 0.325), (0.455, 0.012, 0.335), glow((0.012, 0.055, 0.075), 1.0), 0.010))
+    e.scale, e.rotation_euler = (k,) * 3, (0, 0, yaw)
+    g, a = glow((0.25, 0.95, 0.55), 1.6), glow((1.0, 0.62, 0.12), 2.0)
+    parts = []
+    ax = mesh("axis", *merge([capsule((-0.19, -0.071, 0.20), (0.19, -0.071, 0.20), 0.0025, 0.0025, 6, 2), capsule((-0.19, -0.071, 0.20), (-0.19, -0.071, 0.45), 0.0025, 0.0025, 6, 2)]), glow((0.35, 0.55, 0.60), 0.9))
+    if kind == "plot":
+        P = [(-0.18 + 0.024 * i, 0.235 + 0.18 * (i / 15) ** 1.6) for i in range(16)]
+        Q = [(-0.18 + 0.024 * i, 0.235 + 0.10 * (i / 15) ** 1.6) for i in range(16)]
+        parts = [mesh("curve", *merge([capsule((a_[0], -0.072, a_[1]), (b_[0], -0.072, b_[1]), 0.0048, 0.0048, 6, 2) for a_, b_ in zip(R_, R_[1:])]), m) for R_, m in ((P, g), (Q, a))]
+        own(e, ax, *parts)
+    elif kind == "text":
+        R = np.random.default_rng(int(abs(x) * 100) + 3)
+        T = []
+        for i in range(9):
+            q = -0.19
+            while q < 0.12:
+                w = R.uniform(0.02, 0.075)
+                T.append(capsule((q, -0.071, 0.455 - 0.031 * i), (q + w, -0.071, 0.455 - 0.031 * i), 0.0050, 0.0050, 6, 2))
+                q += w + 0.020
+        parts = [mesh("text", *merge(T), g)]
+        own(e, *parts)
+    return e, parts
+
+
+def desk(x0, x1, y, z=0.74, d=0.62):
+    top, leg = clay("desk", (0.34, 0.30, 0.24), 0.6, 0.0), clay("deskleg", (0.10, 0.11, 0.12), 0.6, 0.0)
+    c, w = (x0 + x1) / 2, x1 - x0
+    box((c, y, z - 0.025), (w, d, 0.05), top, 0.016)
+    box((c, y - d / 2 + 0.06, z / 2 - 0.03), (w - 0.08, 0.04, z - 0.06), leg, 0.016)
+    mesh("deskseams", *merge([capsule((x, y - d / 2 + 0.037, 0.06), (x, y - d / 2 + 0.037, z - 0.08), 0.004, 0.004, 6, 2) for x in np.arange(x0 + 0.62, x1 - 0.2, 0.62)]), clay("gap", (0.02, 0.02, 0.022), 0.9, 0.0))
+
+
+def deskthings(x, y, z=0.74, seed=1):
+    """A keyboard, a mug, papers with rows of figures and a pencil on a desk."""
+    R = np.random.default_rng(seed)
+    beige, key, pap, dk = clay("beige", (0.52, 0.47, 0.36), 0.6, 0.0), clay("keysm", (0.72, 0.68, 0.58), 0.6, 0.0), clay("paper", (0.84, 0.82, 0.74), 0.8, 0.0), clay("formink", (0.10, 0.10, 0.12), 0.7, 0.0)
+    box((x, y, z + 0.014), (0.40, 0.15, 0.026), beige, 0.010)
+    mesh("keys", *merge([egg((x - 0.17 + 0.0262 * i, y - 0.048 + 0.031 * j, z + 0.029), (0.0105, 0.0125, 0.006)) for i in range(14) for j in range(4)]), key)
+    c = ((0.55, 0.08, 0.04), (0.06, 0.24, 0.36), (0.70, 0.42, 0.05))[seed % 3]
+    mg = clay("mug", c, 0.4, 0.0)
+    q = np.linspace(-1.35, 1.35, 9)
+    mesh("mug", *merge([cyl((x + 0.32, y + 0.02, z), (x + 0.32, y + 0.02, z + 0.098), 0.040, 0.043)] + [capsule((x + 0.36 + 0.026 * math.cos(a), y + 0.02, z + 0.050 + 0.030 * math.sin(a)), (x + 0.36 + 0.026 * math.cos(b), y + 0.02, z + 0.050 + 0.030 * math.sin(b)), 0.0065, 0.0065, 8, 2) for a, b in zip(q, q[1:])]), mg)
+    mesh("coffee", *cyl((x + 0.32, y + 0.02, z + 0.092), (x + 0.32, y + 0.02, z + 0.0995), 0.036), clay("coffeem", (0.05, 0.02, 0.008), 0.3, 0.0))
+    box((x - 0.34, y - 0.02, z + 0.005), (0.17, 0.22, 0.008), pap, 0.002, (0, 0, R.uniform(-0.2, 0.2)))
+
+
+def missionroom():
+    """An invented control room of the late 1990s: a wide wall map of the flight from Earth to Mars, clocks, shelves of folders, rows of screens."""
+    world((0.45, 0.58, 0.85), 0.24)
+    wall = clay("wall", (0.055, 0.085, 0.115), 0.85, 0.0, far=True)
+    box((0, 2.6, 2.0), (12, 0.12, 5.2), wall)
+    box((0, 0, -0.06), (12, 9, 0.12), clay("floor", (0.085, 0.095, 0.115), 0.7, 0.0, far=True))
+    g = clay("seamw", (0.028, 0.045, 0.062), 0.9, 0.0)
+    mesh("wallseams", *merge([capsule((x, 2.535, 0), (x, 2.535, 4.4), 0.007, 0.007, 6, 2) for x in np.arange(-3.0, 3.1, 1.0)]), g)
+    box((0, 2.52, 2.62), (3.10, 0.08, 1.55), clay("scrf", (0.09, 0.10, 0.11), 0.5, 0.0), 0.02)
+    box((0, 2.475, 2.62), (2.94, 0.02, 1.39), glow((0.010, 0.032, 0.060), 1.0), 0.008)
+    y = 2.455
+    mesh("suns", *egg((-0.10, y, 2.50), (0.105, 0.012, 0.105)), glow((1.0, 0.66, 0.16), 3.0))
+    mesh("orbits", *merge([capsule((-0.10 + r * math.cos(a), y, 2.50 + r * 0.52 * math.sin(a)), (-0.10 + r * math.cos(b), y, 2.50 + r * 0.52 * math.sin(b)), 0.0045, 0.0045, 6, 2) for r in (0.62, 1.12) for a, b in zip(np.linspace(0, math.tau, 61), np.linspace(0, math.tau, 61)[1:])]), glow((0.22, 0.38, 0.52), 1.0))
+    way = [A([-0.10 + (0.62 + 0.50 * u) * math.cos(-2.6 + 2.95 * u), y - 0.004, 2.50 + 0.52 * (0.62 + 0.50 * u) * math.sin(-2.6 + 2.95 * u)]) for u in np.linspace(0, 1, 40)]
+    mesh("way", *merge([capsule(a, b, 0.0080, 0.0080, 6, 2) for a, b in list(zip(way, way[1:]))[::2]]), glow((1.0, 0.72, 0.18), 2.4))
+    mesh("earths", *egg(way[0], (0.055, 0.012, 0.055)), glow((0.10, 0.42, 1.0), 2.2))
+    mesh("marss", *egg(way[-1], (0.050, 0.012, 0.050)), glow((1.0, 0.22, 0.06), 2.2))
+    dot = mesh("craft", *egg((0, 0, 0), (0.030, 0.012, 0.030)), glow((1.0, 0.98, 0.9), 5))
+    wh, dk = clay("clockw", (0.80, 0.78, 0.72), 0.6, 0.0), clay("ink", (0.03, 0.03, 0.035), 0.6, 0.0)
+    for i, (x, h) in enumerate(((-2.05, 1.1), (2.05, 3.9))):
+        mesh("clock", *cyl((x, 2.50, 2.95), (x, 2.54, 2.95), 0.20), wh)
+        mesh("hands_", *merge([capsule((x, 2.49, 2.95), (x + 0.10 * math.sin(h), 2.49, 2.95 + 0.10 * math.cos(h)), 0.010, 0.008, 6, 2), capsule((x, 2.49, 2.95), (x + 0.155 * math.sin(h * 5), 2.49, 2.95 + 0.155 * math.cos(h * 5)), 0.007, 0.006, 6, 2)] + [egg((x + 0.17 * math.sin(a), 2.495, 2.95 + 0.17 * math.cos(a)), (0.008, 0.005, 0.008)) for a in np.linspace(0, math.tau, 12, endpoint=False)]), dk)
+    R = np.random.default_rng(9)
+    for x0 in (-3.0, 1.55):  # folders on low cabinets
+        box((x0 + 0.72, 2.25, 0.50), (1.5, 0.44, 1.0), clay("cab", (0.13, 0.15, 0.17), 0.6, 0.0), 0.02)
+        x = x0 + 0.05
+        while x < x0 + 1.35:
+            w, h = R.uniform(0.05, 0.10), R.uniform(0.26, 0.36)
+            box((x + w / 2, 2.22, 1.0 + h / 2), (w * 0.94, 0.24, h), clay("folder", ((0.20, 0.035, 0.02), (0.03, 0.10, 0.17), (0.24, 0.15, 0.03), (0.20, 0.20, 0.18), (0.04, 0.12, 0.07))[R.integers(5)], 0.6, 0.0), 0.006)
+            mesh("spine", *egg((x + w / 2, 2.098, 1.0 + h * 0.62), (w * 0.28, 0.003, 0.045)), wh)
+            x += w + 0.006
+    lamp("AREA", (-1.9, -2.6, 3.3), 150, (1.0, 0.88, 0.70), 1.3, (0, 0, 1.2))
+    lamp("AREA", (2.3, -1.6, 2.4), 60, (0.48, 0.70, 1.0), 1.2, (0, 0, 1.2))
+    lamp("AREA", (0.0, 1.9, 2.6), 26, (0.45, 0.75, 1.0), 1.4, (0, -0.6, 1.2))
+
+    def craft(u):
+        k = min(max(u, 0), 0.999) * 39
+        i = int(k)
+        dot.location = way[i] + (way[i + 1] - way[i]) * (k - i) - A([0, 0.01, 0])
+    craft(0.5)
+    return craft
+
+
+TYPE = dict(poles={"L": (0.9, 0.35, -0.5), "R": (-0.9, 0.35, -0.5)}, down={"L": (0.0, 0.05, 1.0), "R": (0.0, 0.05, 1.0)})
+
+
+def shot_control():
+    """Mission control: two engineers at their keyboards follow the flight on the wall."""
+    craft = missionroom()
+    desk(-1.45, 1.45, -0.52)
+    a, b = engineer(0), engineer(2)
+    for x, s in ((-0.52, 3), (0.52, 1)):
+        deskthings(x, -0.475, 0.74, s)
+    monitor(-1.10, -0.50, 0.74, 0.50, 0.78, "text")
+    monitor(1.10, -0.50, 0.74, -0.50, 0.78, "plot")
+    camera((0.0, -4.7, 1.72), (0.0, 0, 1.34), 57, 4.0, (0, -0.1, 1.4))
+
+    def frame(t):
+        craft(0.30 + 0.035 * t)
+        for p, x, s, sd, k in ((a, -0.52, 1, 1.7, 1.0), (b, 0.52, -1, 3.1, 0.95)):
+            q = [0.012 * max(0.0, math.sin(9.0 * t + f + sd)) * (1 if 0.2 < t < 2.4 else 0) for f in (0, 2.1)]
+            play(p, t, (x, 0.05, 0), 0.0, sd, L=(0.095, -0.44 / k, 0.790 / k + q[0]), R=(-0.095, -0.44 / k, 0.790 / k + q[1]), lean=((0, (0.13, 0)),),
+                 head=((0.6 + 0.4 * (s < 0), (0.0, -0.24, 0)), (1.3 + 0.4 * (s < 0), (0.55 * s, -0.04, 0))), gaze=((0.5, (0, -0.6)), (1.2 + 0.4 * (s < 0), (0.4 * s, 0))), face=dict(focus=0.25, smile=0.15), **TYPE)
+    return frame
+
+
+def shot_programs():
+    """Two programs as two machines: the first sends out a block marked "lb"; the second has a slot marked "metric" and takes it in all the same."""
+    missionroom()
+    top = clay("desk", (0.34, 0.30, 0.24), 0.6, 0.0)
+    box((0, 0, 0.70), (2.7, 0.9, 0.08), top, 0.02)
+    box((0, -0.38, 0.33), (2.6, 0.05, 0.66), clay("deskleg", (0.10, 0.11, 0.12), 0.6, 0.0), 0.02)
+    cream, dk = clay("cream", (0.86, 0.82, 0.70), 0.6, 0.0), clay("ink", (0.03, 0.03, 0.035), 0.6, 0.0)
+    red, teal, st = clay("lbm", (0.55, 0.075, 0.03), 0.45, 0.05), clay("kgm", (0.10, 0.33, 0.36), 0.45, 0.05), props.steel()
+    M = []
+    for x, col, word in ((-0.66, red, "pounds"), (0.66, teal, "metric")):
+        s = 1 if x < 0 else -1
+        e, pr = monitor(x, 0.10, 1.22, 0.0, 0.92, "text")
+        box((x, 0.10, 0.98), (0.62, 0.56, 0.46), col, 0.03)
+        box((x, -0.185, 1.12), (0.46, 0.02, 0.11), cream, 0.008)
+        label(word, (x, -0.200, 1.118), 0.088, dk, deep=0.003)
+        box((x + s * 0.312, -0.02, 0.925), (0.03, 0.30, 0.27), dk, 0.010)  # the opening towards the belt
+        mesh("vents", *merge([capsule((x - 0.16 + 0.04 * i, -0.186, 0.84), (x - 0.16 + 0.04 * i, -0.186, 0.97), 0.006, 0.006, 6, 2) for i in range(9)]), dk)
+        M.append(pr[0])
+    belt = clay("beltm", (0.06, 0.065, 0.07), 0.8, 0.0)
+    box((0, -0.02, 0.775), (0.78, 0.30, 0.05), belt, 0.02)
+    rib = mesh("ribs", *merge([capsule((-0.36 + 0.06 * i, -0.165, 0.802), (-0.36 + 0.06 * i, 0.125, 0.802), 0.004, 0.004, 6, 2) for i in range(13)]), clay("ribm", (0.13, 0.135, 0.14), 0.8, 0.0))
+    mesh("rolls", *merge([cyl((x, -0.185, 0.775), (x, -0.172, 0.775), 0.018) for x in np.linspace(-0.33, 0.33, 7)]), st)
+    B = []
+    for _ in range(3):
+        e = empty("block")
+        own(e, box((0, 0, 0), (0.20, 0.20, 0.19), red, 0.02), label("lb", (0, -0.106, 0.008), 0.135, cream, deep=0.006))
+        B.append(e)
+    camera((0.0, -4.0, 1.62), (0.0, 0, 1.16), 46, 4.0, (0, -0.1, 1.0))
+
+    def frame(t):
+        rib.location = ((0.20 * t) % 0.06 - 0.03, 0, 0)
+        for i, e in enumerate(B):
+            x = -0.62 + 0.42 * (t - 0.1 - 1.35 * i)
+            e.location, inside = (x, -0.02, 0.902), abs(x) > 0.60
+            for o in e.children:
+                o.hide_render = inside
+        for i, o in enumerate(M):
+            o.scale = (1, 1, 1)
+    return frame
+
+
+def arrow_(m, r=0.035):
+    """An arrow along +x from the origin; grow() sets its whole length, tip included."""
+    e = empty("arrow")
+    s, h = mesh("shaft", *cyl((0, 0, 0), (1, 0, 0), r), m), mesh("tip", *capsule((0, 0, 0), (0.16, 0, 0), r * 2.5, 0.006, 28, 6), m)
+    own(e, s, h)
+
+    def grow(L):
+        k = min(1.0, max(1e-3, L / 0.24))
+        L = max(1e-3, L - 0.166 * k)
+        s.scale, h.location = (L, 1, 1), (L, 0, 0)
+        h.scale = (k, k, k)
+    return e, grow
+
+
+def shot_weak():
+    """One push of the thruster, twice: what really happened, and what the computer believed. The arrows are 4.45 to 1."""
+    missionroom()
+    st, yel = props.steel(), clay("yel", (0.93, 0.62, 0.05), 0.6, 0.0)
+    box((0, 0.35, 1.50), (2.30, 0.06, 2.0), clay("boardm", (0.035, 0.065, 0.085), 0.8, 0.0), 0.03)
+    mesh("legs_", *merge([capsule((x, 0.36, 0.03), (x, 0.36, 0.60), 0.026, 0.026, 10, 2) for x in (-0.95, 0.95)] + [capsule((x, 0.05, 0.03), (x, 0.70, 0.03), 0.026, 0.026, 10, 2) for x in (-0.95, 0.95)]), st)
+    mesh("bframe", *merge([capsule((-1.15, 0.31, z), (1.15, 0.31, z), 0.022, 0.022, 10, 2) for z in (0.50, 1.50, 2.50)] + [capsule((x, 0.31, 0.50), (x, 0.31, 2.50), 0.022, 0.022, 10, 2) for x in (-1.15, 1.15)]), st)
+    mesh("grid_", *merge([capsule((x, 0.317, 0.52), (x, 0.317, 2.48), 0.0022, 0.0022, 6, 2) for x in np.arange(-1.0, 1.1, 0.2)] + [capsule((-1.13, 0.317, z), (1.13, 0.317, z), 0.0022, 0.0022, 6, 2) for z in np.arange(0.7, 2.45, 0.2)]), clay("gridm", (0.09, 0.15, 0.19), 0.8, 0.0))
+    A_ = []
+    for z, word, m in ((2.0, "REAL PUSH", clay("ar", (0.86, 0.30, 0.02), 0.4, 0.0)), (1.0, "WHAT THE COMPUTER SAW", clay("ab", (0.07, 0.42, 0.52), 0.4, 0.0))):
+        e = probe()
+        e.scale, e.location, e.rotation_euler = (0.52,) * 3, (-0.72, 0.05, z - 0.02), (0.05, 0.0, math.pi)
+        t_ = label(word, (0, 0.300, z + 0.335), 0.105 if len(word) > 12 else 0.125, yel, deep=0.006)
+        a, g = arrow_(m, 0.036)
+        a.location = (-0.42, -0.02, z)
+        A_.append((e, g, t_, a))
+    camera((0.0, -4.3, 1.60), (0.0, 0, 1.36), 43, 5.6, (0, 0, 1.4))
+
+    def frame(t):
+        for (_, g, *_), L, t0 in zip(A_, (1.34, 1.34 / 4.45), (0.35, 1.15)):
+            q = float(keys(t, (t0, 0), (t0 + 0.9, 1)))
+            g(L * q)
+    return frame
+
+
+def shot_notice():
+    """One of the engineers sees two curves drift apart and points it out. The other looks, and goes back to work."""
+    craft = missionroom()
+    desk(-1.45, 1.45, -0.62)
+    a, b = engineer(2), engineer(1)
+    deskthings(0.62, -0.535, 0.74, 5)
+    mon, _ = monitor(-0.98, -0.52, 0.74, 0.62, 0.95, "plot")
+    camera((-0.06, -4.2, 1.66), (-0.12, 0, 1.36), 45, 4.0, (0, -0.1, 1.4))
+
+    def frame(t):
+        craft(0.62 + 0.02 * t)
+        k = 0.95
+        play(a, t, (-0.28, 0.05, 0), -0.30, 2.1, R=((0.5, (-0.10, -0.40, 0.90)), (1.2, (-0.25, -0.38, 1.11)), (3.3, (-0.25, -0.38, 1.11)), (4.0, (-0.12, -0.38, 0.92))), L=((0.5, (0.16, -0.36, 0.90)),),
+             palm={"R": (A([0.0, 0.0, -1.0]), A([-0.96, -0.26, 0.10]), "point")}, down={"L": (0, 0.05, 1.0)}, head=((0.3, (-0.35, -0.12, 0)), (1.3, (-0.35, -0.10, 0)), (1.9, (0.62, 0.02, 0)), (3.4, (0.62, 0.02, 0)), (4.1, (0.10, -0.18, 0))), gaze=((0.3, (-0.5, -0.3)), (1.2, (-0.5, -0.3)), (1.7, (0.5, 0)), (3.5, (0.3, 0)), (3.9, (0, -0.5))),
+             face=dict(focus=((0.8, 0.2), (1.3, 0.5)), plead=((1.8, 0.1), (2.4, 0.7)), smile=0.0))
+        q = [0.012 * max(0.0, math.sin(9.0 * t + f)) * (1 if t < 1.4 or t > 3.7 else 0) for f in (0, 2.1)]
+        play(b, t, (0.62, 0.05, 0), 0.0, 3.3, L=(0.095, -0.50, 0.780 + q[0]), R=(-0.095, -0.50, 0.780 + q[1]), lean=((0, (0.13, 0)),), head=((1.5, (0.0, -0.24, 0)), (2.1, (-0.62, -0.02, 0)), (3.1, (-0.62, -0.02, 0)), (3.7, (0.0, -0.24, 0))), gaze=((1.4, (0, -0.6)), (1.9, (-0.5, 0)), (3.1, (-0.5, 0)), (3.6, (0, -0.6))),
+             face=dict(focus=((1.6, 0.2), (2.3, 0.6))), **TYPE)
+    return frame
+
+
+def shot_approach():
+    """Two ways past Mars: the planned one well above the ground, the real one far lower. Heights are 140 to 35; the planet's size is not to that scale."""
+    space((-0.55, -0.65, 0.55), 40)
+    C0, R0_ = A([0.0, 3.0, -4.55]), 5.0
+    mars = marsball(C0, R0_)
+    cream, red = glow((0.98, 0.90, 0.66), 1.5), glow((1.0, 0.24, 0.05), 2.4)
+
+    def way(h, n=46):
+        out = []
+        for u in np.linspace(-1, 1, n):
+            a = 0.62 * u
+            r = R0_ + h + 1.10 * h * u * u + 0.42 * u * u
+            out.append(C0 + A([r * math.sin(a), -0.9, r * math.cos(a)]))
+        return out
+    W = [(way(1.52), cream, 0.15, 2.3), (way(0.38), red, 4.0, 5.3)]
+    D = []
+    for P, m, t0, t1 in W:
+        for i, (p, q) in enumerate(list(zip(P, P[1:]))[::2]):
+            D.append((mesh("dash", *capsule(p, p + (q - p) * 0.9, 0.022, 0.022, 10, 2), m), t0 + (t1 - t0) * i / (len(P) / 2)))
+    e = probe()
+    e.scale = (0.62,) * 3
+    st = clay("ruler", (0.86, 0.82, 0.70), 0.6, 0.0)
+    G = []
+    for h, x, t0 in ((1.52, -0.02, 1.35), (0.38, 0.02, 4.75)):
+        o = mesh("height", *merge([capsule((0, 0, 0), (0, 0, h), 0.010, 0.010, 8, 2), capsule((-0.06, 0, 0.004), (0.06, 0, 0.004), 0.010, 0.010, 8, 2), capsule((-0.06, 0, h), (0.06, 0, h), 0.010, 0.010, 8, 2)]), st)
+        o.location = (x, 2.1, R0_ + C0[2])
+        G.append((o, t0))
+    camera((0.0, -5.6, 1.75), (0.0, 1.5, 1.42), 39, 11.0, (0, 2.0, 1.0))
+
+    def frame(t):
+        for o, t0 in D:
+            o.hide_render = t < t0
+        for o, t0 in G:
+            k = float(keys(t, (t0, 0), (t0 + 0.35, 1)))
+            o.scale, o.hide_render = (1, 1, max(1e-3, k)), k < 0.02
+        G[0][0].hide_render = G[0][0].hide_render or t > 4.0
+        P = W[1][0]
+        u = float(np.clip((t - 3.95) / 1.7, 0, 0.999)) * (len(P) - 1)
+        i = int(u)
+        p = P[i] + (P[min(i + 1, len(P) - 1)] - P[i]) * (u - i)
+        e.location, e.rotation_euler = tuple(p + A([0, -0.05, 0.0])), (0.18, 0.25 + 0.5 * (u / len(P) - 0.5), -0.3)
+        for o in e.children:
+            o.hide_render = t < 3.95
+        mars.rotation_euler = (0.0, 0.012 * t, 0.0)
+    return frame
+
+
+def shot_silence():
+    """The control room waits. The trace on the screen has gone flat."""
+    craft = missionroom()
+    craft(0.985)
+    desk(-1.45, 1.45, -0.62)
+    a, b, c = engineer(0), engineer(2), engineer(1)
+    e, _ = monitor(0.0, -0.62, 0.74, 0.0, 0.92, "none")
+    g = glow((0.25, 0.95, 0.55), 2.0)
+    N = 60
+    X = np.linspace(-0.20, 0.20, N)
+    trace = mesh("trace", *merge([capsule((x0, -0.074, 0.325), (x1, -0.074, 0.325), 0.0048, 0.0048, 6, 2) for x0, x1 in zip(X, X[1:])]), g)
+    own(e, trace)
+    base = A([v.co[:] for v in trace.data.vertices])
+    camera((0.0, -4.3, 1.62), (0.0, 0, 1.38), 48, 4.0, (0, -0.1, 1.4))
+
+    def frame(t):
+        t = t + 0.55
+        P = base.copy()
+        head_ = 0.20 - 0.40 * t / 1.3  # the living part of the trace runs off to the left
+        live = np.clip((head_ - P[:, 0]) / 0.02, 0, 1)
+        P[:, 2] += live * 0.085 * np.sin(75 * (P[:, 0] + 0.31 * t)) * (0.6 + 0.4 * np.sin(23 * (P[:, 0] + 0.31 * t)))
+        co(trace, P)
+        for p, x, y, yaw, sd, hd, d in ((a, -0.72, 0.10, 0.35, 1.7, (0.05, -0.12, 0), 0.0), (b, 0.02, 0.42, 0.0, 3.1, (0.0, -0.14, 0), 0.25), (c, 0.74, 0.10, -0.35, 2.3, (-0.05, -0.12, 0), 0.5)):
+            s = 1 if p is c else -1
+            play(p, t, (x, y, 0), yaw, sd, head=((1.5 + d, hd), (2.3 + d, (hd[0] + (0.0 if p is b else -0.45 * s), -0.20 if p is b else 0.0, 0.0))), gaze=((0.2, (0, -0.5)), (1.7 + d, (0, -0.5)), (2.2 + d, (0, -0.7) if p is b else (-0.4 * s, 0))), face=dict(plead=((0.8 + d, 0.2), (1.8 + d, 0.9)), focus=((0.8 + d, 0.3), (1.8 + d, 0.0)), smile=0.0), palm=EASY)
+    return frame
+
+
+def shot_mars():
+    """The spacecraft comes in too low over Mars and passes behind the planet. NASA does not know whether it burned up or flew on, so neither is shown."""
+    space()
+    mars, e = marsball(A([0.6, 4.5, -3.1]), 4.0), probe()
     camera((0.0, -5.2, 1.7), (0.0, 1.0, 1.05), 40, 11.0, (0, 0.2, 1.2))
 
     def frame(t):
+        t = 1.3 + 1.9 * t
         u = ease_(t / 6.0) * 0.4 + 0.6 * t / 6.0
         e.location = (-1.15 + 1.9 * u, -0.6 + 2.6 * u, 2.05 - 0.95 * u)
         e.rotation_euler = (0.18, 0.22 + 0.10 * u, -0.35 + 0.22 * u)
-        mars.rotation_euler = (0.2, 0.25, 0.035 * t)
+        mars.rotation_euler = (0.2, 0.25, 0.012 * t)
     return frame
 
 
-def shot_unit():
-    """The number they were given, 1.77, beside an empty place for its unit. A pound block slides in; a kilogram block waits."""
+def shot_paper():
+    """Over the writer's own shoulder: the last row of the fuel form is filled in and ticked. The figures cannot be read, on purpose."""
+    apron()
+    cap, pad, biro = quintal(), clipboard(4), pen()
+    z = 0.0112
+    blue = clay("penink", (0.03, 0.08, 0.36), 0.5, 0.0)
+    y = float(np.linspace(0.0456, -0.125, 8)[4])
+    R = np.random.default_rng(15)
+    P = [scrawl(-0.014, y, R), scrawl(0.038, y, R), [(0.046, y - 0.030), (0.054, y - 0.041), (0.076, y - 0.010)]]  # two figures and a tick
+    I, K, t = [], [(P[0][0], 0.0)], 0.25
+    for s_, dur in zip(P, (0.75, 0.75, 0.35)):  # pen keys: along each stroke, then over to the next
+        t += 0.22
+        K.append((s_[0], t))
+        Q = s_ if len(s_) > 4 else [tuple(A(a) + (A(b_) - A(a)) * k) for a, b_ in zip(s_, s_[1:]) for k in np.linspace(0, 1, 6)]
+        for a, b_ in zip(Q, Q[1:]):
+            t += dur / (len(Q) - 1)
+            o = mesh("ink_", *capsule((*a, z), (*b_, z), 0.0013, 0.0013, 6, 2), blue)
+            own(pad, o)
+            I.append((o, t))
+            K.append((b_, t))
+    K.append(((0.088, y - 0.030), t + 0.35))
+    T = [k[1] for k in K]
+    camera((0.03, -0.24, 1.62), (0.0, -0.470, 1.045), 35, 5.6, (0.0, -0.45, 1.09))
+
+    def frame(t):
+        nib = (float(np.interp(t, T, [k[0][0] for k in K])), float(np.interp(t, T, [k[0][1] for k in K])))
+        noting(cap, t, (0, 0, 0), 0.0, 3.0, pad, biro, ((0, nib),))
+        cap.head.hide_render = True  # the camera is where the writer's eyes are
+        for o, _ in cap.extra:
+            o.hide_render = True
+        for o, a in I:
+            o.hide_render = t < a
+    return frame
+
+
+def shot_both():
+    """The jet and the spacecraft as two models. Each needed its own unit; each was given pounds."""
     studio(board=False)
-    box((0, 0, 0.28), (3.4, 1.0, 0.56), clay("bench", (0.16, 0.075, 0.03), 0.7, 0.10), 0.05)
-    props.bench_detail(3.4, 0.56)
-    cream, dk = clay("num", (0.84, 0.76, 0.58), 0.55, 0.0), clay("ink", (0.03, 0.03, 0.035), 0.6, 0.0)
-    n = label("1.77", (0.0, -0.05, 1.34), 0.62, cream, deep=0.075)
-    n.data.bevel_depth, n.data.bevel_resolution = 0.018, 3
-    box((0, 0.0, 1.10), (1.30, 0.26, 0.05), clay("shelfs", (0.10, 0.12, 0.14), 0.6, 0.0), 0.012)
-    for x in (-0.5, 0.5):
-        box((x, 0.0, 0.83), (0.06, 0.20, 0.52), clay("shelfs", (0.10, 0.12, 0.14), 0.6, 0.0), 0.012)
-    r_ = clay("slotl", (0.90, 0.58, 0.05), 0.5, 0.0)
-    Z, W_, H_ = 0.745, 0.20, 0.155
-    P = [(-W_, Z - H_), (W_, Z - H_), (W_, Z + H_), (-W_, Z + H_), (-W_, Z - H_)]
-    dash = []
-    for (x0, z0), (x1, z1) in zip(P, P[1:]):
-        for i in range(5):
-            a, b_ = i / 5 + 0.03, i / 5 + 0.14
-            dash.append(capsule((x0 + (x1 - x0) * a, -0.12, z0 + (z1 - z0) * a), (x0 + (x1 - x0) * b_, -0.12, z0 + (z1 - z0) * b_), 0.009, 0.009, 8, 2))
-    mesh("slot", *merge(dash), r_)
+    box((0, 0, 0.28), (3.0, 1.0, 0.56), clay("bench", (0.16, 0.075, 0.03), 0.7, 0.10), 0.05)
+    props.bench_detail(3.0, 0.56)
+    cream, dk, st = clay("num", (0.84, 0.76, 0.58), 0.55, 0.0), clay("ink", (0.03, 0.03, 0.035), 0.6, 0.0), props.steel()
+    red, teal = clay("blk", (0.55, 0.075, 0.03), 0.45, 0.05), clay("blk2", (0.10, 0.33, 0.36), 0.45, 0.05)
+    j = Jet()
+    e = probe()
+    e.scale = (0.36,) * 3
+    for x in (-0.44, 0.32):
+        mesh("stand", *merge([capsule((x, 0.10, 0.57), (x, 0.10, 1.47 if x < 0 else 1.44), 0.016, 0.012, 12, 3), egg((x, 0.10, 0.565), (0.17, 0.13, 0.022))]), st)
     B = []
-    for u, col, x in (("lb", (0.55, 0.075, 0.03), -0.80), ("kg", (0.10, 0.33, 0.36), 0.80)):
-        e = empty("block", (x, -0.30, 0.71))
-        t_ = label(u, (0, -0.136, 0.01), 0.20, cream, deep=0.008)
-        own(e, box((0, 0, 0), (0.30, 0.26, 0.27), clay("blk", col, 0.45, 0.06), 0.03), t_)
-        B.append(e)
-    camera((0.0, -4.5, 1.62), (0.0, 0, 1.12), 50, 4.0, (0, -0.1, 1.2))
+    for x, word in ((-0.44, "kg"), (0.44, "metric")):
+        box((x, -0.30, 0.615), (0.50, 0.24, 0.10), teal, 0.02)
+        label(word, (x, -0.428, 0.612), 0.080, cream, deep=0.005)
+        b = empty("block")
+        own(b, box((0, 0, 0), (0.23, 0.22, 0.21), red, 0.025), label("lb", (0, -0.116, 0.010), 0.155, cream, deep=0.007))
+        B.append(b)
+    camera((0.0, -4.5, 1.66), (0.0, 0, 1.12), 54, 4.0, (0, -0.1, 1.1))
 
     def frame(t):
-        q = float(keys(t, (0.9, 0), (1.7, 1)))
-        B[0].location = (-0.80 + 0.80 * q, -0.30, 0.71)
+        j.at((-0.44, 0.10, 1.50), 0.0 - 2.55 + 0.05 * t, 0.03, 0.0, 0.165)
+        e.location, e.rotation_euler = (0.32, 0.10, 1.52), (0.10, 0.08, -0.28 + 0.05 * t)
+        for b, x, t0 in ((B[0], -0.44, 0.35), (B[1], 0.44, 0.95)):
+            q = float(keys(t, (t0, 0), (t0 + 0.65, 1)))
+            b.location = (x + (1 - q) * 1.1 * (1 if x > 0 else -1), -0.30, 0.772)
     return frame
 
 
-def shot_ask():
-    """Back in the cockpit before takeoff: he looks at the dark gauges, then at us."""
-    w = cockpit()
-    cap, fo = pearson(True), quintal(True)
-    cocklight(1.1)
-    cam = camera((0.0, -3.35, 1.62), (0.0, 0, 1.20), 55, 2.8, (0, -0.1, 1.45))
+def shot_share():
+    """A pilot and an engineer, side by side: a sheepish look at each other, then at us."""
+    studio()
+    cap, en = pearson(), engineer(2)
+    camera((0.0, -4.3, 1.62), (0.0, 0, 1.22), 59, 4.0, (0, -0.2, 1.4))
 
     def frame(t):
-        fly(cap, t, 0.43, 2.2, w[0], 0.0, head=((0.2, (-0.25, -0.14, 0)), (2.0, (-0.25, -0.14, 0)), (2.9, (-0.05, 0.03, 0.08))), gaze=((0.2, (-0.2, -0.6)), (1.9, (-0.2, -0.6)), (2.4, (0, 0.1))), face=dict(focus=((1.8, 0.4), (2.6, 0.0)), plead=((2.4, 0.1), (3.2, 0.6)), smile=((3.2, 0.0), (4.0, 0.2))))
-        fly(fo, t, -0.43, 3.4, w[1], 0.0, head=((0.4, (0.25, -0.14, 0)), (1.0, (0.45, 0.0, 0)), (2.2, (0.45, 0.0, 0)), (3.2, (0.05, 0.03, -0.05))), gaze=((0.4, (0.2, -0.6)), (0.9, (0.4, 0)), (2.6, (0.4, 0)), (3.0, (0, 0.1))), face=dict(plead=((0.8, 0.1), (1.4, 0.5))))
-        nearer(cam, t, 3.4, (0.10, -2.25, 1.56), (0.36, 0, 1.33), 54)
+        up = lambda s: ((1.9, IDLE[s]), (2.6, (0.31 if s == "L" else -0.31, -0.24, 1.00)), (4.2, (0.31 if s == "L" else -0.31, -0.24, 1.00)), (4.9, IDLE[s]))  # noqa: E731
+        op = {"L": (A([-0.15, -0.35, 0.92]), A([0.45, -0.85, 0.10])), "R": (A([0.15, -0.35, 0.92]), A([-0.45, -0.85, 0.10]))}
+        play(cap, t, (0.44, 0, 0), -0.16, 1.4, head=((0.3, (-0.45, 0.0, 0)), (1.1, (-0.45, 0.0, 0)), (1.8, (0.12, 0.02, 0.07))), gaze=((0.2, (-0.5, 0)), (1.0, (-0.5, 0)), (1.5, (0.0, 0.05))), face=dict(plead=((0.3, 0.2), (1.8, 0.5)), smile=((1.6, 0.2), (2.6, 0.7))), palm=EASY)
+        play(en, t, (-0.44, 0, 0), 0.16, 2.8, L=up("L"), R=up("R"), head=((0.5, (0.48, 0.0, 0)), (1.3, (0.48, 0.0, 0)), (2.1, (-0.12, 0.02, -0.08))), gaze=((0.3, (0.5, 0)), (1.2, (0.5, 0)), (1.8, (0.0, 0.05))), face=dict(plead=((0.3, 0.3), (2.2, 0.7)), smile=((2.0, 0.1), (3.0, 0.6))), palm=op if 1.95 < t else EASY)
     return frame
 
 

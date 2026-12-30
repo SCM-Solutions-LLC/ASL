@@ -1,113 +1,102 @@
-Sixty-nine people are six miles up, and both engines just died.
-The tanks are empty.
-But the crew checked the fuel before takeoff. Twice.
-So what did everyone miss?
-It's July 23rd, 1983. Air Canada Flight 143 is crossing Canada when a warning appears: low fuel pressure.
-Captain Robert Pearson turns for Winnipeg, 120 miles away.
-Within minutes, the left engine dies. Then the right.
-With no power, the main screens go blank.
-The jet is now a glider, and Winnipeg is too far.
-Twelve miles away, there's an old air base called Gimli.
-But part of that runway is now a drag racing strip. And just past it, families are camping in tents.
+This passenger jet is about to run out of fuel in the middle of a flight.
+There are sixty-nine people on board.
+The crew checked the fuel before takeoff. Twice.
+But they missed a mistake in the numbers.
+And sixteen years later, the same kind of mistake would cost NASA a spacecraft.
+It's July 23rd, 1983. The jet is flying across Canada when a warning comes on: low fuel pressure.
+Within minutes, both engines stop.
+The jet is now a glider, and the airport they're heading for is too far away.
+So Captain Robert Pearson turns toward an old air base.
 With no engines, there's only one chance to land.
-Luckily, Captain Pearson also flies gliders.
-So he turns the jet partly sideways. The extra drag slows it down, and it sinks faster.
-The wheels hit the runway. The nose wheel folds, and the nose scrapes along the concrete.
-That helps stop the jet before it reaches the families.
+Luckily, the captain also flies gliders.
+On the runway, the nose wheel folds, and the jet scrapes to a stop.
 Everyone on board survives.
-So where was all the fuel?
+So where did all the fuel go?
 It was never there.
-The crew had measured litres. But this new jet counted its fuel by weight, in kilograms.
-So they multiplied. But the number they were given turned litres into pounds.
+The fuel gauges weren't working, so the crew did the math by hand.
+This new jet counted fuel in kilograms. But they were given the number for pounds.
 And a pound is less than half a kilogram.
 So they took off with only half the fuel they thought they had.
-The gauges could have warned them. But they were blank before takeoff.
-By the airline's own rules, the jet should never have left.
-The inquiry said a full plane, or a fire, would have meant disaster.
-After that, if the gauges failed, pilots and mechanics had to measure the fuel separately, then compare.
-But sixteen years later, NASA lost a spacecraft at Mars, because software used pounds instead of metric units.
-A number means nothing without its unit.
-So if your gauges were blank, but the math said you had enough, would you have taken off?
+You'd think that would never happen again.
+But in 1998, NASA launched a spacecraft to watch the weather on Mars.
+On the way, it fired small thrusters to stay steady.
+Each time, computers on Earth worked out how hard it had been pushed.
+But one program gave the answer in pounds. The next one expected metric units.
+So the pushes looked more than four times weaker than they really were.
+Some of the team noticed the numbers didn't match. But nobody got to the bottom of it in time.
+The spacecraft was meant to pass 140 miles above Mars. Instead, it came in at about 35.
+That was too low to survive. NASA never heard from it again.
+Both times, people trusted a number with the wrong unit.
+So what's a small mistake you made that turned into a huge problem?
 ---
 SOURCES (for approval: every claim in the script, with the number behind it)
 
-Sources, read 2026-12-28 and 2026-12-29 (ET):
+Sources, read 2026-12-28 to 2026-12-30 (ET):
 - INQUIRY: Final Report of the Board of Inquiry into Air Canada Boeing 767 C-GAUN accident, Gimli, Manitoba,
   July 23, 1983. Commissioner: the Honourable Mr. Justice George H. Lockwood, April 1985. The copy hosted by the
   US Federal Aviation Administration: https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf
   (208 pages, primary document, read in full text; the text is not copied into this repository).
-- FAA: Airplane Flying Handbook (FAA-H-8083-3C), chapter 9, "Intentional Slips",
-  https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/10_afh_ch9.pdf
 - NASA: Mars Climate Orbiter Mishap Investigation Board, Phase I Report, November 10, 1999, in NASA's Lessons Learned system, lesson 641,
   https://llis.nasa.gov/lesson/641 and https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf
 - NIST: 1 pound = 0.453 592 37 kilogram exactly, NIST Special Publication 811, Appendix B,
   https://www.nist.gov/pml/special-publication-811
 
-1. "Sixty-nine people are six miles up, and both engines just died." INQUIRY: 61 passengers, 6 cabin crew and 2 pilots; "The
-   aircraft was then at 35,000 feet" when both engines had failed. 35,000 feet is 6.6 miles, rounded down to "six miles up".
-2. "The tanks are empty." INQUIRY: the aircraft "ran out of fuel over Red Lake, Ontario"; "Both fuel tanks were found to be dry."
-3. "the crew checked the fuel before takeoff. Twice." INQUIRY: measuring sticks in the tanks, in Montreal and again in
-   Ottawa, "a joint effort on the part of the flight crew and the maintenance personnel". "The crew" here is
-   flight crew and ground crew together.
-5. "It's July 23rd, 1983. Air Canada Flight 143 is crossing Canada when a warning appears: low fuel pressure." INQUIRY: AC 143,
-   Montreal to Edmonton with a stop at Ottawa, July 23, 1983; instruments "warned of low fuel pressure in the left fuel pump".
-   The warning came at 41,000 feet, before the engines failed: the opening is the later moment, told first.
-6. "Captain Robert Pearson turns for Winnipeg, 120 miles away." INQUIRY: "at once decided to divert the flight to
-   Winnipeg, then 120 miles away".
-7. "Within minutes, the left engine dies. Then the right." INQUIRY: "Within minutes, the left engine failed, followed by
-   failure of the right engine."
-8. "With no power, the main screens go blank." INQUIRY: "Without power to generate electricity all the
-   electronic gauges in the cockpit became blank, leaving only stand-by instruments": compass, artificial horizon,
-   airspeed indicator, altimeter.
-9. "now a glider, and Winnipeg is too far." INQUIRY: "It soon became evident that they would not be able to make it to Winnipeg."
-10. "Twelve miles away, there's an old air base called Gimli." INQUIRY: "redirected the aircraft towards Gimli, some
-   12 miles away"; "a disused military base".
-11. "part of that runway is now a drag racing strip. And just past it, families are camping in tents."
-   INQUIRY: the far end of the runway "has been adapted for use as a drag racing strip. Just beyond the strip used for
-   racing, drag racing drivers and their families were staying for the weekend in tents and caravans."
-   CBC's archive page says go-cart races were running on the runway that day; the report does not, so the script does not.
-12. "only one chance to land." INQUIRY: "There was only one chance at a landing."
-13. "also flies gliders." INQUIRY: "one of Captain Pearson's skills is gliding ... his skill as a glider pilot".
-14. "he turns the jet partly sideways. The extra drag slows it down, and it sinks faster."
-   INQUIRY: "using gliding techniques"; a "side-slip to lose height and speed ... This the Captain did on the final approach".
-   FAA: an airplane in a slip "is in fact flying sideways through the air", with "a marked increase in drag", and a slip can
-   rapidly reduce airspeed where wing flaps do not work.
-15-16. "The nose wheel folds, and the nose scrapes along the concrete. That helps stop the jet before it reaches
-   the families." INQUIRY: the nose wheel was not locked and "immediately collapsed"; the failure "helped to slow down the aircraft ... because of the
-   friction caused by contact of the bottom of the nose with the concrete runway. This averted disaster to people at the
-   far end of the runway"; "the aircraft came to a stop before it reached them".
-17. "Everyone on board survives." INQUIRY: "there was no loss of life, nor were there any significant physical injuries."
-19. "It was never there." INQUIRY: about 20,000 litres were needed in Montreal and about 5,000 were added.
-20. "The crew had measured litres. But this new jet counted its fuel by weight, in kilograms." INQUIRY: stick readings in
-   centimetres were turned into litres with a table; the 767, new to the airline (4 of 12 delivered), was ordered with
-   gauges in kilograms, and its take-off weight was worked out in kilograms; older types used pounds.
-21. "the number they were given turned litres into pounds." INQUIRY: the factor supplied was 1.77, "the figure used to
-   convert litres to pounds"; for kilograms it is about 0.8.
-22. "a pound is less than half a kilogram." NIST: 0.4536 kg. INQUIRY: "divided by 2.2".
-23. "only half the fuel they thought they had." INQUIRY: "the aircraft left each airport in turn with only half the
-   amount of fuel the flight crew thought they had".
-24. "The gauges could have warned them. But they were blank before takeoff." INQUIRY: Pearson "left Montreal and later left
-   Ottawa with blank fuel gauges"; "if the gauges had been working there would have been no need to" work the fuel out by hand.
-25. "By the airline's own rules, the jet should never have left." INQUIRY: the Minimum Equipment List, which says what may be
-   broken on a jet that leaves, did not allow departure with every fuel gauge blank: "Objectively there was an illegal dispatch".
-   The report adds that the captain "formed the genuine and honest opinion" that he could go, so the script blames nobody.
-26. "The inquiry said a full plane, or a fire, would have meant disaster." INQUIRY, on the escape chutes: "If the aircraft had been
-   full or had other problems developed such as fire or panic, disaster would undoubtedly have occurred".
-27. "After that, if the gauges failed, pilots and mechanics had to measure the fuel separately, then compare." INQUIRY, on changes
-   Air Canada had already made by 1985, for "abnormal situations": "both the flight crew and maintenance personnel independently
-   to read the inclinometers and to determine the weight of fuel on board ... They are then required to compare their findings."
-28. "sixteen years later, NASA lost a spacecraft at Mars, because software used pounds instead of metric units."
-   NASA: Mars Climate Orbiter, lost September 23, 1999. "the root cause for the loss of the MCO spacecraft was the failure to use
-   metric units in the coding of a ground software file"; the data were in pound-seconds (pounds of force) instead of newton-seconds.
-29. "A number means nothing without its unit." The lesson drawn from both cases, not a quotation.
+THE JET
+1. "about to run out of fuel in the middle of a flight." INQUIRY: Montreal to Edmonton with a stop at Ottawa; "ran out of fuel over
+   Red Lake, Ontario"; "Both fuel tanks were found to be dry." In the picture both engines still run.
+2. "sixty-nine people on board." INQUIRY: 61 passengers, 6 cabin crew and 2 pilots.
+3. "The crew checked the fuel before takeoff. Twice." INQUIRY: measuring sticks in the tanks, in Montreal and again in Ottawa, "a joint
+   effort on the part of the flight crew and the maintenance personnel". "The crew" here is flight crew and ground crew together.
+4. "they missed a mistake in the numbers." INQUIRY: the factor 1.77 was used at both stops; see 14.
+5. "sixteen years later, the same kind of mistake would cost NASA a spacecraft." NASA: Mars Climate Orbiter, lost September 23, 1999;
+   see 18 to 23. "The same kind": a number in pounds taken for metric (pounds of weight for the jet, pounds of force for the orbiter).
+6. "July 23rd, 1983 ... flying across Canada ... low fuel pressure." INQUIRY: instruments "warned of low fuel pressure in the left fuel pump".
+7. "Within minutes, both engines stop." INQUIRY: "Within minutes, the left engine failed, followed by failure of the right engine."
+8. "the airport they're heading for is too far away." INQUIRY: they had "at once decided to divert the flight to Winnipeg"; "It soon became
+   evident that they would not be able to make it to Winnipeg."
+9. "Captain Robert Pearson turns toward an old air base." INQUIRY: "redirected the aircraft towards Gimli, some 12 miles away"; "a disused military base".
+10. "only one chance to land." INQUIRY: "There was only one chance at a landing."
+    "also flies gliders." INQUIRY: "one of Captain Pearson's skills is gliding".
+11. "the nose wheel folds, and the jet scrapes to a stop." INQUIRY: the nose wheel was not locked and "immediately collapsed", which "helped to slow
+    down the aircraft ... because of the friction caused by contact of the bottom of the nose with the concrete runway".
+    "Everyone on board survives." INQUIRY: "there was no loss of life, nor were there any significant physical injuries."
+12. "It was never there." INQUIRY: about 20,000 litres were needed in Montreal and about 5,000 were added.
+13. "The fuel gauges weren't working, so the crew did the math by hand." INQUIRY: Pearson "left Montreal and later left Ottawa with blank fuel
+    gauges"; "if the gauges had been working there would have been no need to" work the fuel out by hand.
+14. "This new jet counted fuel in kilograms. But they were given the number for pounds." INQUIRY: the 767, new to the airline, was ordered with
+    gauges in kilograms; the factor supplied was 1.77, "the figure used to convert litres to pounds"; for kilograms it is about 0.8.
+15. "a pound is less than half a kilogram." NIST: 0.4536 kg.
+16. "only half the fuel they thought they had." INQUIRY: "the aircraft left each airport in turn with only half the
+    amount of fuel the flight crew thought they had".
 
-Left out on purpose: the report calls the "metric mix-up" label simplistic: the mistake was between volume and weight, and between pounds and
-kilograms. It also blames the blank gauges, a misunderstanding about whether the jet could legally fly, missing training (nobody
-had been taught the sum) and poor communication. The script names the gauges, the number and the rule, and does not say who was to blame.
+THE SPACECRAFT (all NASA, the Phase I report)
+17. "You'd think that would never happen again." The narrator's remark, not a claim about any rule.
+18. "in 1998, NASA launched a spacecraft to watch the weather on Mars." "launched on December 11, 1998"; "to orbit Mars as the first
+    interplanetary weather satellite".
+19. "On the way, it fired small thrusters to stay steady. Each time, computers on Earth worked out how hard it had been pushed."
+    Thrusters were fired during the 9-month journey to unload the spinning wheels that hold the craft steady; after each firing, data
+    "is telemetered to the ground, processed by the SM_FORCES software" and used "to model the forces on the spacecraft".
+20. "one program gave the answer in pounds. The next one expected metric units." The ground software reported "in English units of pounds
+    (force)-seconds (lbf-s) rather than the metric units specified"; "the trajectory modelers assumed the data was provided in metric units".
+21. "the pushes looked more than four times weaker than they really were." The navigation software "underestimated the effect of the thruster
+    firings on the spacecraft trajectory by a factor of 4.45 (1 pound force=4.45 Newtons)".
+22. "Some of the team noticed the numbers didn't match. But nobody got to the bottom of it in time." "Throughout spring and summer of 1999,
+    concerns existed at the working level regarding discrepancies"; "only informally reported"; "These discrepancies were not resolved."
+    The unit error was found on September 29, 1999, six days after the loss.
+23. "meant to pass 140 miles above Mars. Instead, it came in at about 35." The planned closest approach after the last course correction was
+    226 km (140.4 miles); estimates after the loss gave 57 km (35.4 miles).
+24. "That was too low to survive. NASA never heard from it again." 57 km "was judged too low for spacecraft survival"; the lowest height
+    considered survivable was 80 km. "Signal was not reacquired"; attempts went on through September 25.
+25. "Both times, people trusted a number with the wrong unit." The lesson drawn from both cases, not a quotation.
 
-PEOPLE (C4): Robert Pearson is a real person, named in the public inquiry. The clay figure is invented, not a likeness.
-ON SCREEN: date tag "JULY 23, 1983"; name plate "CAPTAIN ROBERT PEARSON"; map tags "WINNIPEG" and "GIMLI"; tags "1 LITRE OF JET FUEL", "1.77 POUNDS" and
-"0.8 KILOGRAMS" over one jug on two scales (INQUIRY: 1.77 lbs. per litre; about 0.8 for kilograms);
-"MARS, 1999"; a clay "1.77" with blocks marked "lb" and "kg".
-VISUALS: clay-style 3D scenes; the cockpit, cabin, camp and staging are invented and not to scale. NASA could not tell whether the
+Left out on purpose: the inquiry calls the "metric mix-up" label simplistic. It also blames the blank gauges, a misunderstanding about whether the
+jet could legally fly, missing training and poor communication. The script names the blank gauges and the number, and does not say who was
+to blame. NASA's report also names contributing causes (staffing, training, communication) beside the unit error.
+
+PEOPLE (C4): Robert Pearson is a real person, named in the public inquiry. The clay figure is invented, not a likeness. The NASA
+engineers are invented figures; no real member of the team is named or shown.
+ON SCREEN: tags "JULY 23, 1983", "CAPTAIN ROBERT PEARSON", "WINNIPEG", "GIMLI", "1 LITRE OF JET FUEL", "1.77 POUNDS" and "0.8 KILOGRAMS" (INQUIRY:
+1.77 lbs. per litre; about 0.8 for kilograms), "DECEMBER 1998", "MARS, SEPTEMBER 1999", "THE PLAN: 140 MILES", "WHAT HAPPENED: 35 MILES"; clay labels "lb",
+"kg", "pounds", "metric", "REAL PUSH" and "WHAT THE COMPUTER SAW" (the two arrows are 4.45 to 1).
+VISUALS: clay-style 3D scenes; the cockpit, cabin, rocket, launch pad, control room, people and staging are invented or simplified and not to scale. NASA could not tell whether the
 orbiter burned up or flew on, so the picture only shows it passing low over Mars.

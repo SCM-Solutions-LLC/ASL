@@ -161,14 +161,14 @@ class Head:
         side = 1 if seed % 2 else -1
         if style == "part":
             thick += 0.016 * t * np.clip(np.sin((side * h[:, 0] + 0.35) * 2.4), -0.5, 1) * np.clip(up, 0, 1)
-            groove = 0.0035 * np.sin(h[:, 1] * 17 + side * h[:, 0] * 5) * t
+            groove = 0.0050 * np.sin(h[:, 1] * 21 + side * h[:, 0] * 5) * t
         elif style == "quiff":
             thick += 0.022 * t * np.clip(front * 1.3 - 0.2, 0, 1) * np.clip(up * 1.6 - 0.5, 0, 1)
             groove = 0.0035 * np.sin(h[:, 0] * 19 + 2 * h[:, 1]) * t
         elif style in ("curls", "afro"):
             groove = 0.012 * lump * t
         elif style == "crop":
-            groove = 0.002 * lump * t
+            groove = 0.0030 * np.sin(a * 23 + 2.5 * np.sin(up * 6 + seed)) * t * np.clip(1.25 - up, 0, 1)  # short hair combed down from the crown
         else:
             groove = 0.0035 * np.sin(a * 17 + 2.0 * np.sin(up * 5 + seed)) * t
         if style == "bob":
