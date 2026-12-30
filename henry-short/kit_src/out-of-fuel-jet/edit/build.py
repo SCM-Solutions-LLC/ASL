@@ -25,7 +25,7 @@ FX = [("rumble", 0.0, 0.10, 0.8), ("flick", 7.6, 0.10, 0.8), ("tap", 11.7, 0.08,
       ("pop", 92.45, 0.10, 1.0), ("pop", 95.85, 0.12, 0.8), ("whoosh", 97.2, 0.13, 0.45), ("thud", 101.95, 0.12, 1.2), ("thud", 102.55, 0.12, 1.2), ("pop", 108.05, 0.13, 1.0)]
 
 # shots whose camera and people hold still for long: a slow one-way push in, so the picture never freezes
-PUSH, AMOUNT = {"cabin", "sticks", "paper", "warn", "safe", "empty", "gauges", "litres", "scales", "balance", "half", "launch", "weather", "control", "programs", "weak", "notice", "approach", "silence", "both", "share"}, 0.010  # per second
+PUSH, AMOUNT = {"cabin", "sticks", "paper", "warn", "safe", "empty", "gauges", "litres", "scales", "balance", "half", "launch", "weather", "thrust", "control", "programs", "weak", "notice", "approach", "silence", "both", "share"}, 0.010  # per second
 
 
 def picture_(job):

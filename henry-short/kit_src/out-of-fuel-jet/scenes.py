@@ -340,10 +340,10 @@ def shot_sticks():
         play(m, t, at + (0, 0, 0), yaw, 1.2, grip={"R": (c, (0, 0, 1))}, L=(0.24, -0.10, 0.76), poles={"R": (-0.9, 0.3, -0.3)}, head=(-0.35, ((0.4, 0.34), (1.5, 0.10))[1][1] if u > 1.5 else 0.34 - 0.24 * float(keys(u, (0.5, 0), (1.5, 1))), 0), gaze=(-0.3, 0.3), face=dict(focus=0.15, smile=0.15), palm={"L": EASY["L"]})
         st.location = (PT[0], PT[1], z - 0.045)
         w = 0.012 * math.sin(11 * u) * float(keys(u, (1.3, 0), (1.5, 1)))  # small strokes once the stick is out
-        noting(cap, t, (0.46, -0.05, 0), -0.80, 3.0, pad, biro, ((0, (0.045 + w, -0.055 + 0.3 * w)),), hold_=((0.9, 1.0), (1.35, 0.0)), head=((0.5, (-0.30, 0.14, 0)), (1.25, (-0.05, -0.30, 0))), gaze=((0.6, (-0.4, 0.2)), (1.1, (0, -0.7))), face=dict(focus=0.1, smile=0.15))
+        noting(cap, t, (0.46 if t < 2.55 else 0.66, -0.05, 0), -0.80, 3.0, pad, biro, ((0, (0.045 + w, -0.055 + 0.3 * w)),), hold_=((0.9, 1.0), (1.35, 0.0)), head=((0.5, (-0.30, 0.14, 0)), (1.25, (-0.05, -0.30, 0))), gaze=((0.6, (-0.4, 0.2)), (1.1, (0, -0.7))), face=dict(focus=0.1, smile=0.15))
         if t >= 2.55:
-            cam.location, cam.data.lens = (1.55, -3.3, 1.66), 60
-            cam.rotation_euler = (V((-0.12, 0, 1.42)) - V((1.55, -3.3, 1.66))).to_track_quat("-Z", "Y").to_euler()
+            cam.location, cam.data.lens = (1.55, -3.3, 1.66), 49
+            cam.rotation_euler = (V((-0.08, 0, 1.44)) - V((1.55, -3.3, 1.66))).to_track_quat("-Z", "Y").to_euler()
             cam.data.dof.focus_distance = 3.5
     return frame
 
