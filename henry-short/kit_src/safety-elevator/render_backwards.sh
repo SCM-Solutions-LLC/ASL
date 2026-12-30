@@ -7,7 +7,7 @@ mkdir -p "$2"
 "$1" -c "
 import sys; sys.path.insert(0, 'edit')
 from build import shots
-for n, a, k in reversed(shots()): print(n, k / 30)" | while read -r n b; do
+for n, _, k, skip in reversed(shots()): print(n, (k + skip) / 30)" | while read -r n b; do
   [ "$n" = "${3:-}" ] && break
   [ -f "$2/STOP" ] && break
   [ -f "$2/$n.tar" ] && continue

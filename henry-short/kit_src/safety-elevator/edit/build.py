@@ -7,19 +7,20 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
 FPS = 30
-# shot, start; each runs until the next one starts
-CUTS = [("hook", 0), ("rope", 6.5), ("problem", 11.1), ("hoist", 18.4), ("snap", 21.6), ("fall", 23.5), ("thick", 26.4), ("idea", 30.55), ("rails", 35.3), ("spring", 40.3),
-        ("slide", 42.9), ("bite", 47.2), ("trust", 52.95), ("ride", 56.8), ("cut", 62.0), ("holds", 65.2), ("store", 67.1), ("name", 71.1), ("today", 73.5), ("invite", 77.1)]
-CARD, END = 79.1, 80.9
+# shot, start in the film, first frame used of that shot; each runs until the next one starts
+CUTS = [("hook", 0, 0), ("rope", 2.8, 0), ("hoist", 4.3, 0), ("snap", 7.4, 0), ("fall", 9.05, 0), ("wary", 11.9, 0), ("street", 14.45, 0), ("stairs", 18.2, 0),
+        ("spring", 22.65, 0), ("slide", 25.1, 0), ("bite", 28.0, 0), ("ride", 33.1, 0), ("rope", 36.95, 45), ("cut", 39.5, 0), ("holds", 41.35, 0), ("store", 42.75, 0),
+        ("skyline", 46.75, 0), ("view", 54.0, 0), ("name", 58.6, 0), ("photo1", 61.0, 0), ("photo2", 63.2, 0), ("today", 65.3, 0), ("invite", 66.9, 0)]
+CARD, END = 68.9, 70.7
 # sound, time, volume, playback rate
-FX = [("whoosh", 23.55, 0.35, 0.8), ("thud", 24.3, 0.9, 0.75), ("whoosh", 36.9, 0.25, 0.8), ("thud", 51.3, 0.6, 1.3),
-      ("thud", 63.5, 0.6, 1.2), ("tap", 74.4, 0.5, 1.0), ("pop", 79.25, 0.3, 1.0)]
+FX = [("whoosh", 9.1, 0.35, 0.8), ("thud", 9.85, 0.9, 0.75), ("thud", 32.1, 0.6, 1.3), ("thud", 41.0, 0.6, 1.2),
+      ("whoosh", 47.6, 0.3, 0.7), ("tap", 61.0, 0.4, 1.0), ("tap", 63.2, 0.4, 1.0), ("tap", 66.2, 0.5, 1.0), ("pop", 69.05, 0.3, 1.0)]
 
 
 def shots():
-    """(name, first frame, number of frames) on the film's own clock, so that rounding never adds up."""
-    at = [round(t * FPS) for _, t in CUTS] + [round(END * FPS)]
-    return [(n, a, b - a) for (n, _), a, b in zip(CUTS, at, at[1:])]
+    """(name, first frame, number of frames, first frame used of the shot) on the film's own clock, so that rounding never adds up."""
+    at = [round(t * FPS) for _, t, _ in CUTS] + [round(END * FPS)]
+    return [(n, a, b - a, k) for (n, _, k), a, b in zip(CUTS, at, at[1:])]
 
 
 if __name__ == "__main__":
@@ -42,9 +43,9 @@ if __name__ == "__main__":
     film.mkdir(exist_ok=True)
     for old in film.glob("*.jpg"):
         old.unlink()
-    for name, first, n in shots():
+    for name, first, n, skip in shots():
         for f in range(n):
-            p = (a.frames / name / f"{f // a.every * a.every:04d}.jpg").resolve()
+            p = (a.frames / name / f"{(f + skip) // a.every * a.every:04d}.jpg").resolve()
             if not p.exists():
                 raise SystemExit(f"missing frame: {p}")
             (film / f"{first + f:05d}.jpg").symlink_to(p)
