@@ -1,8 +1,8 @@
 {
- "generated_by": "tools/tts.py --engine qwen3 --seed 0 --tempo 1.0 ; silences over 0.28s shortened, sentences removed: ['Four.', 'One.', 'Three.', 'Two.'] (/tmp/ho/tighten.py)",
+ "generated_by": "tools/tts.py --engine qwen3 --seed 0 --tempo 1.0 ; silences over 0.5s shortened, sentences removed: [] (/tmp/ho/tighten.py) ; extra pauses before each fact (v2)",
  "script": "script/history-overlaps-1.txt",
  "audio": "public/vo/history-overlaps-1.wav",
- "sha256": "044ec8e0c41a1fd7e1546fd5a46f6e9c112de0dbd19c5edc1b0c59eb21eb82e1",
+ "sha256": "d03d729ca9a48feee72803f285078ba9212de9506b48dcf9f7060e7e02845ad7",
  "words": [
   {
    "text": "Five",
@@ -56,508 +56,528 @@
   },
   {
    "text": "And",
-   "start": 2.78,
-   "end": 2.781
+   "start": 2.88,
+   "end": 3.001
   },
   {
    "text": "the",
-   "start": 2.781,
-   "end": 3.083
+   "start": 3.001,
+   "end": 3.303
   },
   {
    "text": "last",
-   "start": 3.083,
-   "end": 3.413
+   "start": 3.303,
+   "end": 3.633
   },
   {
    "text": "one",
-   "start": 3.413,
-   "end": 3.715
+   "start": 3.633,
+   "end": 3.935
   },
   {
    "text": "is",
-   "start": 3.715,
-   "end": 3.987
+   "start": 3.935,
+   "end": 4.207
   },
   {
    "text": "wild.",
-   "start": 3.987,
-   "end": 4.317
+   "start": 4.207,
+   "end": 4.537
+  },
+  {
+   "text": "One.",
+   "start": 5.23,
+   "end": 5.912
   },
   {
    "text": "Oxford",
-   "start": 4.54,
-   "end": 4.621
+   "start": 6.17,
+   "end": 6.501
   },
   {
    "text": "was",
-   "start": 4.621,
-   "end": 5.009
+   "start": 6.501,
+   "end": 6.889
   },
   {
    "text": "already",
-   "start": 5.009,
-   "end": 5.547
+   "start": 6.889,
+   "end": 7.427
   },
   {
    "text": "teaching",
-   "start": 5.547,
-   "end": 6.122
+   "start": 7.427,
+   "end": 8.002
   },
   {
    "text": "students",
-   "start": 6.122,
-   "end": 6.698
+   "start": 8.002,
+   "end": 8.578
   },
   {
    "text": "in",
-   "start": 6.698,
-   "end": 7.049
+   "start": 8.578,
+   "end": 8.929
   },
   {
    "text": "1096.",
-   "start": 7.049,
-   "end": 7.474
+   "start": 8.929,
+   "end": 9.354
   },
   {
    "text": "The",
-   "start": 7.62,
-   "end": 7.959
+   "start": 9.68,
+   "end": 10.019
   },
   {
    "text": "Aztec",
-   "start": 7.959,
-   "end": 8.363
+   "start": 10.019,
+   "end": 10.423
   },
   {
    "text": "capital",
-   "start": 8.363,
-   "end": 8.833
+   "start": 10.423,
+   "end": 10.893
   },
   {
    "text": "wasn't",
-   "start": 8.833,
-   "end": 9.27
+   "start": 10.893,
+   "end": 11.33
   },
   {
    "text": "founded",
-   "start": 9.27,
-   "end": 9.74
+   "start": 11.33,
+   "end": 11.8
   },
   {
    "text": "until",
-   "start": 9.74,
-   "end": 10.144
+   "start": 11.8,
+   "end": 12.204
   },
   {
    "text": "around",
-   "start": 10.144,
-   "end": 10.581
+   "start": 12.204,
+   "end": 12.641
   },
   {
    "text": "1325.",
-   "start": 10.581,
-   "end": 10.953
+   "start": 12.641,
+   "end": 13.013
+  },
+  {
+   "text": "Two.",
+   "start": 13.86,
+   "end": 14.257
   },
   {
    "text": "France's",
-   "start": 11.24,
-   "end": 11.59
+   "start": 14.58,
+   "end": 15.05
   },
   {
    "text": "last",
-   "start": 11.59,
-   "end": 11.937
+   "start": 15.05,
+   "end": 15.397
   },
   {
    "text": "execution",
-   "start": 11.937,
-   "end": 12.437
+   "start": 15.397,
+   "end": 15.897
   },
   {
    "text": "by",
-   "start": 12.437,
-   "end": 12.723
+   "start": 15.897,
+   "end": 16.183
   },
   {
    "text": "guillotine?",
-   "start": 12.723,
-   "end": 13.251
+   "start": 16.183,
+   "end": 16.711
   },
   {
    "text": "1977.",
-   "start": 13.4,
-   "end": 14.747
+   "start": 16.97,
+   "end": 18.427
   },
   {
    "text": "The",
-   "start": 14.9,
-   "end": 15.163
+   "start": 18.66,
+   "end": 18.923
   },
   {
    "text": "same",
-   "start": 15.163,
-   "end": 15.452
+   "start": 18.923,
+   "end": 19.212
   },
   {
    "text": "year",
-   "start": 15.452,
-   "end": 15.741
+   "start": 19.212,
+   "end": 19.501
   },
   {
    "text": "Star",
-   "start": 15.741,
-   "end": 16.029
+   "start": 19.501,
+   "end": 19.789
   },
   {
    "text": "Wars",
-   "start": 16.029,
-   "end": 16.318
+   "start": 19.789,
+   "end": 20.078
   },
   {
    "text": "came",
-   "start": 16.318,
-   "end": 16.607
+   "start": 20.078,
+   "end": 20.367
   },
   {
    "text": "out.",
-   "start": 16.607,
-   "end": 16.87
+   "start": 20.367,
+   "end": 20.63
+  },
+  {
+   "text": "Three.",
+   "start": 21.48,
+   "end": 21.988
   },
   {
    "text": "Nintendo",
-   "start": 17.14,
-   "end": 17.297
+   "start": 22.25,
+   "end": 22.657
   },
   {
    "text": "was",
-   "start": 17.297,
-   "end": 17.686
+   "start": 22.657,
+   "end": 23.046
   },
   {
    "text": "founded",
-   "start": 17.686,
-   "end": 18.225
+   "start": 23.046,
+   "end": 23.585
   },
   {
    "text": "in",
-   "start": 18.225,
-   "end": 18.576
+   "start": 23.585,
+   "end": 23.936
   },
   {
    "text": "1889,",
-   "start": 18.576,
-   "end": 19.003
+   "start": 23.936,
+   "end": 24.363
   },
   {
    "text": "making",
-   "start": 19.003,
-   "end": 19.505
+   "start": 24.363,
+   "end": 24.865
   },
   {
    "text": "playing",
-   "start": 19.505,
-   "end": 20.044
+   "start": 24.865,
+   "end": 25.404
   },
   {
    "text": "cards.",
-   "start": 20.044,
-   "end": 20.508
+   "start": 25.404,
+   "end": 25.868
   },
   {
    "text": "The",
-   "start": 20.64,
-   "end": 20.92
+   "start": 26.2,
+   "end": 26.5
   },
   {
    "text": "Ottoman",
-   "start": 20.92,
-   "end": 21.337
+   "start": 26.5,
+   "end": 26.917
   },
   {
    "text": "Empire",
-   "start": 21.337,
-   "end": 21.725
+   "start": 26.917,
+   "end": 27.305
   },
   {
    "text": "kept",
-   "start": 21.725,
-   "end": 22.054
+   "start": 27.305,
+   "end": 27.634
   },
   {
    "text": "its",
-   "start": 22.054,
-   "end": 22.355
+   "start": 27.634,
+   "end": 27.935
   },
   {
    "text": "sultan",
-   "start": 22.355,
-   "end": 22.742
+   "start": 27.935,
+   "end": 28.322
   },
   {
    "text": "for",
-   "start": 22.742,
-   "end": 23.043
+   "start": 28.322,
+   "end": 28.623
   },
   {
    "text": "thirty-three",
-   "start": 23.043,
-   "end": 23.544
+   "start": 28.623,
+   "end": 29.124
   },
   {
    "text": "more",
-   "start": 23.544,
-   "end": 23.873
+   "start": 29.124,
+   "end": 29.453
   },
   {
    "text": "years.",
-   "start": 23.873,
-   "end": 24.14
+   "start": 29.453,
+   "end": 29.812
+  },
+  {
+   "text": "Four.",
+   "start": 30.54,
+   "end": 31.132
   },
   {
    "text": "People",
-   "start": 24.14,
-   "end": 24.33
+   "start": 31.52,
+   "end": 31.83
   },
   {
    "text": "were",
-   "start": 24.33,
-   "end": 24.594
+   "start": 31.83,
+   "end": 32.094
   },
   {
    "text": "writing",
-   "start": 24.594,
-   "end": 24.928
+   "start": 32.094,
+   "end": 32.428
   },
   {
    "text": "for",
-   "start": 24.928,
-   "end": 25.169
+   "start": 32.428,
+   "end": 32.669
   },
   {
    "text": "over",
-   "start": 25.169,
-   "end": 25.433
+   "start": 32.669,
+   "end": 32.933
   },
   {
    "text": "a",
-   "start": 25.433,
-   "end": 25.627
+   "start": 32.933,
+   "end": 33.127
   },
   {
    "text": "thousand",
-   "start": 25.627,
-   "end": 25.984
+   "start": 33.127,
+   "end": 33.484
   },
   {
    "text": "years",
-   "start": 25.984,
-   "end": 26.271
+   "start": 33.484,
+   "end": 33.771
   },
   {
    "text": "while",
-   "start": 26.271,
-   "end": 26.558
+   "start": 33.771,
+   "end": 34.058
   },
   {
    "text": "woolly",
-   "start": 26.558,
-   "end": 26.869
+   "start": 34.058,
+   "end": 34.369
   },
   {
    "text": "mammoths",
-   "start": 26.869,
-   "end": 27.226
+   "start": 34.369,
+   "end": 34.726
   },
   {
    "text": "were",
-   "start": 27.226,
-   "end": 27.49
+   "start": 34.726,
+   "end": 34.99
   },
   {
    "text": "still",
-   "start": 27.49,
-   "end": 27.777
+   "start": 34.99,
+   "end": 35.277
   },
   {
    "text": "alive.",
-   "start": 27.777,
-   "end": 28.064
+   "start": 35.277,
+   "end": 35.564
   },
   {
    "text": "And",
-   "start": 28.2,
-   "end": 28.468
+   "start": 36.36,
+   "end": 36.788
   },
   {
    "text": "five.",
-   "start": 28.468,
-   "end": 29.091
+   "start": 36.788,
+   "end": 37.411
   },
   {
    "text": "T-rex",
-   "start": 29.18,
-   "end": 29.491
+   "start": 37.66,
+   "end": 37.971
   },
   {
    "text": "lived",
-   "start": 29.491,
-   "end": 29.829
+   "start": 37.971,
+   "end": 38.309
   },
   {
    "text": "about",
-   "start": 29.829,
-   "end": 30.168
+   "start": 38.309,
+   "end": 38.648
   },
   {
    "text": "sixty-eight",
-   "start": 30.168,
-   "end": 30.64
+   "start": 38.648,
+   "end": 39.12
   },
   {
    "text": "to",
-   "start": 30.64,
-   "end": 30.896
+   "start": 39.12,
+   "end": 39.376
   },
   {
    "text": "sixty-six",
-   "start": 30.896,
-   "end": 31.317
+   "start": 39.376,
+   "end": 39.797
   },
   {
    "text": "million",
-   "start": 31.317,
-   "end": 31.71
+   "start": 39.797,
+   "end": 40.19
   },
   {
    "text": "years",
-   "start": 31.71,
-   "end": 32.048
+   "start": 40.19,
+   "end": 40.528
   },
   {
    "text": "ago.",
-   "start": 32.048,
-   "end": 32.332
+   "start": 40.528,
+   "end": 40.812
   },
   {
    "text": "Stegosaurus?",
-   "start": 32.48,
-   "end": 33.417
+   "start": 41.07,
+   "end": 42.117
   },
   {
    "text": "About",
-   "start": 33.56,
-   "end": 33.806
+   "start": 42.48,
+   "end": 42.726
   },
   {
    "text": "a",
-   "start": 33.806,
-   "end": 33.972
+   "start": 42.726,
+   "end": 42.892
   },
   {
    "text": "hundred",
-   "start": 33.972,
-   "end": 34.258
+   "start": 42.892,
+   "end": 43.178
   },
   {
    "text": "and",
-   "start": 34.258,
-   "end": 34.465
+   "start": 43.178,
+   "end": 43.385
   },
   {
    "text": "fifty",
-   "start": 34.465,
-   "end": 34.711
+   "start": 43.385,
+   "end": 43.631
   },
   {
    "text": "million.",
-   "start": 34.711,
-   "end": 34.997
+   "start": 43.631,
+   "end": 43.917
   },
   {
    "text": "So",
-   "start": 35.14,
-   "end": 35.183
+   "start": 44.08,
+   "end": 44.323
   },
   {
    "text": "T-rex",
-   "start": 35.183,
-   "end": 35.503
+   "start": 44.323,
+   "end": 44.643
   },
   {
    "text": "lived",
-   "start": 35.503,
-   "end": 35.851
+   "start": 44.643,
+   "end": 44.991
   },
   {
    "text": "closer",
-   "start": 35.851,
-   "end": 36.227
+   "start": 44.991,
+   "end": 45.367
   },
   {
    "text": "in",
-   "start": 36.227,
-   "end": 36.49
+   "start": 45.367,
+   "end": 45.63
   },
   {
    "text": "time",
-   "start": 36.49,
-   "end": 36.81
+   "start": 45.63,
+   "end": 45.95
   },
   {
    "text": "to",
-   "start": 36.81,
-   "end": 37.073
+   "start": 45.95,
+   "end": 46.213
   },
   {
    "text": "you",
-   "start": 37.073,
-   "end": 37.365
+   "start": 46.213,
+   "end": 46.505
   },
   {
    "text": "than",
-   "start": 37.365,
-   "end": 37.685
+   "start": 46.505,
+   "end": 46.825
   },
   {
    "text": "to",
-   "start": 37.685,
-   "end": 37.948
+   "start": 46.825,
+   "end": 47.088
   },
   {
    "text": "Stegosaurus.",
-   "start": 37.948,
-   "end": 38.434
+   "start": 47.088,
+   "end": 47.574
   },
   {
    "text": "So,",
-   "start": 38.58,
-   "end": 38.615
+   "start": 48.32,
+   "end": 48.475
   },
   {
    "text": "which",
-   "start": 38.615,
-   "end": 38.978
+   "start": 48.475,
+   "end": 48.838
   },
   {
    "text": "one",
-   "start": 38.978,
-   "end": 39.282
+   "start": 48.838,
+   "end": 49.142
   },
   {
    "text": "broke",
-   "start": 39.282,
-   "end": 39.645
+   "start": 49.142,
+   "end": 49.505
   },
   {
    "text": "your",
-   "start": 39.645,
-   "end": 39.979
+   "start": 49.505,
+   "end": 49.839
   },
   {
    "text": "brain?",
-   "start": 39.979,
-   "end": 40.342
+   "start": 49.839,
+   "end": 50.202
   }
  ]
 }

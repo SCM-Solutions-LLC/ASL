@@ -18,6 +18,10 @@ const edit = makeEdit({ alignment, outro: 100 });
 const at = edit.at;
 
 const F = {
+  f1: at("one", 1),
+  f2: at("two"),
+  f3: at("three"),
+  f4: at("four"),
   time: at("time"),
   last: at("last", 0),
   oxford: at("oxford"),
@@ -436,40 +440,40 @@ const Ui: React.FC = () => {
         })}
         <Tag from={4} to={F.last} y={230} text="5 HISTORY FACTS" size={64} />
       </Scene>
-      <Scene a={F.last} b={F.oxford}>
-        <Card img="trex" a={F.last} b={F.oxford} top={300} h={1080} from="up" dim={0.72} tone="grayscale(1) contrast(1.3)" credit={false} />
-        <Tag from={F.last + 6} to={F.oxford} y={840} text="?" size={260} tone="ink" />
-        <Tag from={F.last + 2} to={F.oxford} y={230} text="THE LAST ONE IS WILD" size={56} tone="red" />
+      <Scene a={F.last} b={F.f1}>
+        <Card img="trex" a={F.last} b={F.f1} top={300} h={1080} from="up" dim={0.72} tone="grayscale(1) contrast(1.3)" credit={false} />
+        <Tag from={F.last + 6} to={F.f1} y={840} text="?" size={260} tone="ink" />
+        <Tag from={F.last + 2} to={F.f1} y={230} text="THE LAST ONE IS WILD" size={56} tone="red" />
       </Scene>
 
       {/* 1. Oxford vs the Aztec capital */}
-      <Badge n={1} a={F.oxford} b={F.france} />
-      <Scene a={F.oxford} b={F.france}>
-        <Card img="merton" a={F.oxford} b={F.france} top={300} h={540} from="left" punch={[F.y1096]} />
-        <Card img="map1524" a={F.aztec} b={F.france} top={900} h={540} from="right" punch={[F.y1325]} tone="sepia(0.15) contrast(1.12)" />
-        <Tag from={F.oxford + 4} to={F.france} y={330} x={300} text="TEACHING AT OXFORD BY" size={40} tone="white" />
-        <Year from={F.y1096 - 6} to={F.france} start={1500} year={1096} y={700} x={760} size={130} />
-        <Tag from={F.aztec + 4} to={F.france} y={930} x={360} text="AZTEC CAPITAL" size={48} tone="white" />
-        <Year from={F.y1325 - 6} to={F.france} start={900} year={1325} prefix="c. " y={1300} x={720} size={120} tone="red" />
+      <Badge n={1} a={F.f1} b={F.f2} />
+      <Scene a={F.f1} b={F.f2}>
+        <Card img="merton" a={F.f1} b={F.f2} top={300} h={540} from="left" punch={[F.y1096]} />
+        <Card img="map1524" a={F.aztec} b={F.f2} top={900} h={540} from="right" punch={[F.y1325]} tone="sepia(0.15) contrast(1.12)" />
+        <Tag from={F.oxford + 4} to={F.f2} y={330} x={300} text="TEACHING AT OXFORD BY" size={40} tone="white" />
+        <Year from={F.y1096 - 6} to={F.f2} start={1500} year={1096} y={700} x={760} size={130} />
+        <Tag from={F.aztec + 4} to={F.f2} y={930} x={360} text="AZTEC CAPITAL" size={48} tone="white" />
+        <Year from={F.y1325 - 6} to={F.f2} start={900} year={1325} prefix="c. " y={1300} x={720} size={120} tone="red" />
       </Scene>
 
       {/* 2. The last guillotine execution and a 1977 film */}
-      <Badge n={2} a={F.france} b={F.nintendo} />
-      <Scene a={F.france} b={F.nintendo}>
-        <Card img="guillotine" a={F.france} b={F.nintendo} top={300} h={1120} from="left" punch={[F.y1977]} />
-        <Tag from={F.guillotine} to={F.nintendo} y={330} x={W / 2} text="FRANCE'S LAST GUILLOTINE EXECUTION" size={36} tone="white" />
-        <Year from={F.y1977 - 4} to={F.nintendo} start={1792} year={1977} y={900} x={300} size={160} roll={22} />
+      <Badge n={2} a={F.f2} b={F.f3} />
+      <Scene a={F.f2} b={F.f3}>
+        <Card img="guillotine" a={F.f2} b={F.f3} top={300} h={1120} from="left" punch={[F.y1977]} />
+        <Tag from={F.guillotine} to={F.f3} y={330} x={W / 2} text="FRANCE'S LAST GUILLOTINE EXECUTION" size={36} tone="white" />
+        <Year from={F.y1977 - 4} to={F.f3} start={1792} year={1977} y={900} x={300} size={160} roll={22} />
         <Ticket a={F.star - 6} top={1050} />
       </Scene>
 
       {/* 3. Nintendo vs the Ottoman sultanate */}
-      <Badge n={3} a={F.nintendo} b={F.people} />
-      <Scene a={F.nintendo} b={F.people}>
-        <Card img="nintendo" a={F.nintendo} b={F.people} top={300} h={470} from="left" punch={[F.y1889]} />
-        <Card img="sultan" a={F.ottoman - 4} b={F.people} top={820} h={420} from="right" />
-        <Tag from={F.nintendo + 4} to={F.people} y={330} x={330} text="NINTENDO" size={48} tone="red" />
-        <Year from={F.y1889 - 6} to={F.people} start={1700} year={1889} y={700} x={790} size={110} />
-        <Tag from={F.ottoman} to={F.people} y={1212} x={W / 2} text="THE LAST OTTOMAN SULTAN" size={40} tone="white" />
+      <Badge n={3} a={F.f3} b={F.f4} />
+      <Scene a={F.f3} b={F.f4}>
+        <Card img="nintendo" a={F.f3} b={F.f4} top={300} h={470} from="left" punch={[F.y1889]} />
+        <Card img="sultan" a={F.ottoman - 4} b={F.f4} top={820} h={420} from="right" />
+        <Tag from={F.nintendo + 4} to={F.f4} y={330} x={330} text="NINTENDO" size={48} tone="red" />
+        <Year from={F.y1889 - 6} to={F.f4} start={1700} year={1889} y={700} x={790} size={110} />
+        <Tag from={F.ottoman} to={F.f4} y={1212} x={W / 2} text="THE LAST OTTOMAN SULTAN" size={40} tone="white" />
         <Timeline
           y={1330}
           t0={1880}
@@ -484,9 +488,9 @@ const Ui: React.FC = () => {
       </Scene>
 
       {/* 4. Writing and woolly mammoths */}
-      <Badge n={4} a={F.people} b={F.five} />
-      <Scene a={F.people} b={F.five}>
-        <Card img="tablet" a={F.people - 2} b={F.five} top={300} h={420} from="left" />
+      <Badge n={4} a={F.f4} b={F.five} />
+      <Scene a={F.f4} b={F.five}>
+        <Card img="tablet" a={F.f4} b={F.five} top={300} h={420} from="left" />
         <Card img="mammoth" a={F.mammoths - 14} b={F.five} top={760} h={420} from="right" />
         <Tag from={F.people + 6} to={F.five} y={330} x={W / 2} text="WRITING BEGINS c. 3200 BC" size={42} tone="white" />
         <Tag from={F.people + 14} to={F.five} y={640} x={W - 250} text="THIS TABLET: c. 2000–1500 BC" size={26} tone="ink" />
@@ -565,29 +569,15 @@ export const historyOverlaps1: Short = {
   looks: [{ id: "Story", Set: () => null, cast: () => [] }],
   ui: () => <Ui />,
   music: "discovery",
+  // No pops, taps, sparkles or chimes (owner, 2026-12-31: the chime after each fact was annoying;
+  // also 2026-12-25: no bell/chime sounds). Soft whooshes on scene changes and two low hits only.
   sfx: [
-    { at: 0, name: "whoosh", volume: 0.25 },
-    ...HOOK.map((_, i) => ({ at: Math.round((F.last / HOOK.length) * i) + 1, name: "flick", volume: 0.25 })),
-    { at: F.last, name: "rumble", volume: 0.3 },
-    { at: F.oxford, name: "whoosh", volume: 0.25 },
-    { at: F.y1096 + 10, name: "pop", volume: 0.25 },
-    { at: F.aztec, name: "whoosh", volume: 0.2 },
-    { at: F.y1325 + 10, name: "pop", volume: 0.25 },
-    { at: F.france, name: "whoosh", volume: 0.25 },
-    { at: F.y1977 + 16, name: "thud", volume: 0.4 },
-    { at: F.star - 6, name: "whoosh", volume: 0.2 },
-    { at: F.nintendo, name: "whoosh", volume: 0.25 },
-    { at: F.y1889 + 10, name: "pop", volume: 0.25 },
-    { at: F.ottoman - 4, name: "whoosh", volume: 0.2 },
-    { at: F.thirty - 6, name: "tap", volume: 0.3 },
-    { at: F.people, name: "whoosh", volume: 0.25 },
-    { at: F.mammoths - 14, name: "whoosh", volume: 0.2 },
-    { at: F.thousand, name: "pop", volume: 0.25 },
-    { at: F.five, name: "rumble", volume: 0.35 },
-    { at: F.trex, name: "pop", volume: 0.25 },
-    { at: F.steg, name: "pop", volume: 0.25 },
-    { at: F.so, name: "whoosh", volume: 0.2 },
-    { at: F.closer, name: "thud", volume: 0.4 },
-    { at: F.which, name: "sparkle", volume: 0.25 },
+    { at: F.f1, name: "whoosh", volume: 0.15 },
+    { at: F.f2, name: "whoosh", volume: 0.15 },
+    { at: F.y1977 + 16, name: "thud", volume: 0.25 },
+    { at: F.f3, name: "whoosh", volume: 0.15 },
+    { at: F.f4, name: "whoosh", volume: 0.15 },
+    { at: F.five, name: "whoosh", volume: 0.15 },
+    { at: F.closer, name: "thud", volume: 0.25 },
   ],
 };
