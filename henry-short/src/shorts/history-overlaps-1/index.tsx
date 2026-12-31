@@ -89,7 +89,7 @@ const CREDIT: Record<keyof typeof I, string> = {
   sultan: "Mehmed VI · Bain News Service · public domain",
   tablet: "Cuneiform school tablet · The Met (CC0)",
   mammoth: "Woolly mammoth skeleton, Field Museum · Jonathan Chen (CC BY-SA 4.0)",
-  trex: "T. rex skeleton cast, Kerala · Athulvis (CC BY-SA 4.0)",
+  trex: "T. rex skeleton replica, Kerala · Athulvis (CC BY-SA 4.0)",
   steg: "Stegosaurus skeleton, AMNH · Vicpeters (CC BY 4.0)",
 };
 // How each picture sits in its card: focus point (0..1) and zoom.
@@ -554,7 +554,7 @@ const Ui: React.FC = () => {
             </React.Fragment>
           );
         })}
-        <Credits a={F.which} b={F.follow} text="Photos: Hadrianus1959, Kleon3, fuzzcat, Jonathan Chen, Athulvis (CC BY / BY-SA)" />
+        <Credits a={F.which} b={F.follow} text="Photos: Hadrianus1959, MHM55, fuzzcat, Jonathan Chen, Athulvis, Vicpeters · CC BY/BY-SA" />
       </Scene>
       <FollowCard from={F.follow} />
     </AbsoluteFill>
