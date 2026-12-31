@@ -1,0 +1,151 @@
+{
+  "script": "script/safety-elevator.txt",
+  "sha256": "90d04e0127b6075ef5acfe55c94e054144720a985813669f33a87cc6fa1d606c",
+  "checked": "2026-12-30",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "This man is about to cut the only rope holding him up, on purpose.",
+      "where": "spoken (hook)",
+      "verdict": "confirmed",
+      "source_checked": "EW1: full article by Lee E. Gray (Elevator World, Jan 2022), read as text pasted by the project owner; the site itself was not opened; ASME, 'Elisha Graves Otis', opened live; OTIS, company history page, opened live (URL redirects to otis.com/en/company/about-us/history)",
+      "note": "Tribune, 30 May 1854: he \"occasionally cuts the rope by which it is supported\" while riding. The Practical Mechanic's Journal says the exhibitor cut it while on the platform. ASME and OTIS say he ordered it cut; the 1854 reports are the better evidence and the SOURCES block records the conflict. A4: a viewer leaving at second two believes something true."
+    },
+    {
+      "n": 2,
+      "claim": "It's 1854.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "EW1: full article by Lee E. Gray (Elevator World, Jan 2022), read as text pasted by the project owner; the site itself was not opened; LARSON, IJHRB 9(1), 2020, full extracted text, p. 5; ASME, 'Elisha Graves Otis', opened live",
+      "note": "New York Crystal Palace, 1854. EW1 has the model hoist shipped on May 5 and reported on May 30; Larson says summer 1854. Only the year is spoken."
+    },
+    {
+      "n": 3,
+      "claim": "When the rope snaps on a hoist like this, everything on it comes crashing down.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "ASME, 'Elisha Graves Otis', opened live; LARSON, IJHRB 9(1), 2020, full extracted text, p. 4",
+      "note": "ASME: hoists \"occasionally crashed to the ground if the cable broke\". Larson: the weak point \"had always been the breaking of the rope\". The line is conditional on the rope snapping, so it does not claim this was frequent."
+    },
+    {
+      "n": 4,
+      "claim": "So workers don't want to step on.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "ASME, 'Elisha Graves Otis', opened live",
+      "note": "ASME: workers \"were reluctant to use hoists because they were regarded as unsafe\". Same cause, same strength. ASME says it about Otis's workplace around 1852."
+    },
+    {
+      "n": 5,
+      "claim": "Without a safe elevator, cities stay low. Buildings stop at about five or six floors, because people have to climb the stairs.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "LARSON, IJHRB 9(1), 2020, full extracted text, pp. 1, 11, 14",
+      "note": "Larson: \"five-six story limit imposed by stairways\"; typical limit for commercial buildings \"usually five, or if it was pushed, six\". It is a typical limit, not an absolute one (Larson himself mentions a seven-story grain elevator); \"about\" carries that."
+    },
+    {
+      "n": 6,
+      "claim": "He's built something into his platform: a spring, held back by the rope. If the rope snaps, the spring lets go.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "EW1: full article by Lee E. Gray (Elevator World, Jan 2022), read as text pasted by the project owner; the site itself was not opened; ASME, 'Elisha Graves Otis', opened live; LARSON, IJHRB 9(1), 2020, full extracted text, p. 4",
+      "note": "All three agree that rope tension restrains the spring and that a break releases it. 1854 report: pads \"drawn back by the tension of the rope\", then thrown forward \"by a stiff spring\"."
+    },
+    {
+      "n": 7,
+      "claim": "The spring slams two catches into teeth on both sides.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "EW1: full article by Lee E. Gray (Elevator World, Jan 2022), read as text pasted by the project owner; the site itself was not opened; ASME, 'Elisha Graves Otis', opened live; LARSON, IJHRB 9(1), 2020, full extracted text, p. 4",
+      "note": "1854 report: ratchet teeth on the inner side of each upright, engaged by \"a set of pads\"; Larson: a catch mechanism pushes lugs into teeth; ASME: \"both ends of the spring\" engage bars on either side. No source states the number two for the pads; one per toothed side is the plain reading. The disagreement over what enters the teeth is recorded in the SOURCES block."
+    },
+    {
+      "n": 8,
+      "claim": "If it works, he stays up. If not, he falls in front of everyone.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "EW1: full article by Lee E. Gray (Elevator World, Jan 2022), read as text pasted by the project owner; the site itself was not opened; ASME, 'Elisha Graves Otis', opened live; OTIS, company history page, opened live (URL redirects to otis.com/en/company/about-us/history)",
+      "note": "He stood on the raised platform before onlookers (OTIS: \"high above the crowd\"; ASME: \"cheering crowd\"). His son recalled a movement of probably 30 to 40 feet. The stakes follow from the mechanism."
+    },
+    {
+      "n": 9,
+      "claim": "He cuts the rope, and he doesn't fall.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "EW1: full article by Lee E. Gray (Elevator World, Jan 2022), read as text pasted by the project owner; the site itself was not opened; ASME, 'Elisha Graves Otis', opened live; OTIS, company history page, opened live (URL redirects to otis.com/en/company/about-us/history)",
+      "note": "Charles Otis: he \"cut the rope, his safety appliances preventing the platform from falling\". ASME and OTIS give a drop of a few inches before the stop; the 1854 reports quoted in EW1 do not. The SOURCES block records this, and \"doesn't fall\" holds in the ordinary sense."
+    },
+    {
+      "n": 10,
+      "claim": "Three years later, a New York store has an elevator for its shoppers.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "SAH Archipedia, 'Haughwout Building', opened live; LARSON, IJHRB 9(1), 2020, full extracted text, p. 5; OTIS, company history page, opened live (URL redirects to otis.com/en/company/about-us/history)",
+      "note": "E. V. Haughwout store, 1857. SAH: \"explicitly for passenger use\", opening upper levels to \"the store's wealthy clients\". The script does not say it was the first, which matters because Larson calls Tufts's later elevator the first designed primarily for people."
+    },
+    {
+      "n": 11,
+      "claim": "Add metal frames, and buildings shoot up.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "LARSON, IJHRB 9(1), 2020, full extracted text, pp. 1, 7, 14; OTIS, company history page, opened live (URL redirects to otis.com/en/company/about-us/history), 1880s entry; SAH Archipedia, 'Haughwout Building', opened live",
+      "note": "Larson joins the elevator and the iron skeleton frame as the parts needed for the skyscraper; OTIS: the steel I-beam \"enables architects to build taller structures\"; SAH says the same of cast iron and elevators. The line gives no time span; the rise took decades."
+    },
+    {
+      "n": 12,
+      "claim": "Buildings shoot up past a hundred floors.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "OTIS, company history page, opened live (URL redirects to otis.com/en/company/about-us/history), 1931 entry; ASME2, 'Safety Standards Enable Elevators to Reach New Heights', opened live",
+      "note": "OTIS: the Empire State Building \"is the first to exceed 100 floors\", 102 stories, 1931. ASME2 independently mentions its 102nd floor observatory."
+    },
+    {
+      "n": 13,
+      "claim": "The top floor goes from the worst climb in the building to the best view.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "ASME2, 'Safety Standards Enable Elevators to Reach New Heights', opened live",
+      "note": "ASME2: \"Instead of counting steps\", tenants \"started considering views\", and top floors \"became status symbols\". A fair paraphrase."
+    },
+    {
+      "n": 14,
+      "claim": "His name was Elisha Otis, so next time you step into an elevator, look for his name.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "ASME, 'Elisha Graves Otis', opened live; EW1: full article by Lee E. Gray (Elevator World, Jan 2022), read as text pasted by the project owner; the site itself was not opened; OTIS, company history page, opened live (URL redirects to otis.com/en/company/about-us/history)",
+      "note": "Name confirmed in every source. The company he founded still trades as Otis (OTIS). An invitation to look, not a claim that every elevator is an Otis."
+    },
+    {
+      "n": 15,
+      "claim": "OTIS, on two photographs of real elevators",
+      "where": "on-screen: public/kit/otis/plate.jpg and display.jpg",
+      "verdict": "confirmed",
+      "source_checked": "Both image files viewed; OTIS, company history page, opened live (URL redirects to otis.com/en/company/about-us/history)",
+      "note": "The name is legible in both photos, on a load plate and on a cab display, and is the brand of the company he founded. The Commons file pages could not be rechecked (rate limited), so authorship and licence rest on public/SOURCES.json."
+    },
+    {
+      "n": 16,
+      "claim": "OTIS, on a plate in an invented present-day elevator",
+      "where": "on-screen: plate",
+      "verdict": "confirmed",
+      "source_checked": "OTIS, company history page, opened live (URL redirects to otis.com/en/company/about-us/history); plate.jpg viewed; SOURCES block; render not viewed",
+      "note": "Otis elevators do carry the name today. The SOURCES block declares the elevator invented."
+    },
+    {
+      "n": 17,
+      "claim": "The mechanism as drawn: a leaf spring and two catches meeting toothed uprights",
+      "where": "on-screen: clay illustration",
+      "verdict": "confirmed",
+      "source_checked": "On screen paragraph of the script file, against EW1: full article by Lee E. Gray (Elevator World, Jan 2022), read as text pasted by the project owner; the site itself was not opened; LARSON, IJHRB 9(1), 2020, full extracted text, p. 4; ASME, 'Elisha Graves Otis', opened live; render not viewed",
+      "note": "Described outline agrees with the sources: leaf spring (Larson), wagon spring (ASME), pads and toothed uprights (1854 report). Colour, catch shape and lever are declared invented. This covers the description, not the rendered frames."
+    },
+    {
+      "n": 18,
+      "claim": "The 1854 exhibit, workshop, street, store and skyline scenes",
+      "where": "on-screen: clay illustration",
+      "verdict": "confirmed",
+      "source_checked": "On screen paragraph of the script file, against EW1: full article by Lee E. Gray (Elevator World, Jan 2022), read as text pasted by the project owner; the site itself was not opened; render not viewed",
+      "note": "EW1: no contemporary drawings or photographs of the exhibit have been found, as the block says. Staging, the knife and the time-compressed skyline are declared invented (A6). ASME names an axe; the 1854 reports quoted in EW1 name no tool."
+    }
+  ]
+}
