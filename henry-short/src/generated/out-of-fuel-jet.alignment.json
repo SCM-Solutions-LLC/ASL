@@ -1,0 +1,1833 @@
+{
+ "generated_by": "tools/tts.py --engine qwen3 --seed 7 male reference huhnestly-narrator-male, pauses set per line, long pauses inside lines shortened, after the opening 4% faster at the same pitch + tools/align-whisper.py",
+ "script": "script/out-of-fuel-jet.txt",
+ "audio": "public/vo/out-of-fuel-jet.wav",
+ "sha256": "689a2d17450c4cc0787a3bcf9097b9b199623c4ab9d9525bf438387b89efaf3d",
+ "words": [
+  {
+   "text": "This",
+   "start": 0.0,
+   "end": 0.1
+  },
+  {
+   "text": "passenger",
+   "start": 0.1,
+   "end": 0.6
+  },
+  {
+   "text": "jet",
+   "start": 0.6,
+   "end": 0.96
+  },
+  {
+   "text": "is",
+   "start": 0.96,
+   "end": 1.18
+  },
+  {
+   "text": "about",
+   "start": 1.18,
+   "end": 1.38
+  },
+  {
+   "text": "to",
+   "start": 1.38,
+   "end": 1.6
+  },
+  {
+   "text": "run",
+   "start": 1.6,
+   "end": 1.8
+  },
+  {
+   "text": "out",
+   "start": 1.8,
+   "end": 1.94
+  },
+  {
+   "text": "of",
+   "start": 1.94,
+   "end": 2.02
+  },
+  {
+   "text": "fuel",
+   "start": 2.02,
+   "end": 2.3
+  },
+  {
+   "text": "in",
+   "start": 2.3,
+   "end": 2.56
+  },
+  {
+   "text": "the",
+   "start": 2.56,
+   "end": 2.62
+  },
+  {
+   "text": "middle",
+   "start": 2.62,
+   "end": 2.86
+  },
+  {
+   "text": "of",
+   "start": 2.86,
+   "end": 2.98
+  },
+  {
+   "text": "a",
+   "start": 2.98,
+   "end": 3.04
+  },
+  {
+   "text": "flight.",
+   "start": 3.04,
+   "end": 3.3
+  },
+  {
+   "text": "There",
+   "start": 4.32,
+   "end": 4.44
+  },
+  {
+   "text": "are",
+   "start": 4.44,
+   "end": 4.56
+  },
+  {
+   "text": "sixty-nine",
+   "start": 4.56,
+   "end": 4.88
+  },
+  {
+   "text": "people",
+   "start": 4.88,
+   "end": 5.4
+  },
+  {
+   "text": "on",
+   "start": 5.4,
+   "end": 5.6
+  },
+  {
+   "text": "board.",
+   "start": 5.6,
+   "end": 5.86
+  },
+  {
+   "text": "The",
+   "start": 6.74,
+   "end": 6.8
+  },
+  {
+   "text": "crew",
+   "start": 6.8,
+   "end": 7.02
+  },
+  {
+   "text": "checked",
+   "start": 7.02,
+   "end": 7.3
+  },
+  {
+   "text": "the",
+   "start": 7.3,
+   "end": 7.5
+  },
+  {
+   "text": "fuel",
+   "start": 7.5,
+   "end": 7.76
+  },
+  {
+   "text": "before",
+   "start": 7.76,
+   "end": 8.08
+  },
+  {
+   "text": "takeoff.",
+   "start": 8.08,
+   "end": 8.44
+  },
+  {
+   "text": "Twice.",
+   "start": 9.04,
+   "end": 9.24
+  },
+  {
+   "text": "But",
+   "start": 10.2,
+   "end": 10.3
+  },
+  {
+   "text": "they",
+   "start": 10.3,
+   "end": 10.38
+  },
+  {
+   "text": "missed",
+   "start": 10.38,
+   "end": 10.54
+  },
+  {
+   "text": "a",
+   "start": 10.54,
+   "end": 10.7
+  },
+  {
+   "text": "mistake",
+   "start": 10.7,
+   "end": 11.06
+  },
+  {
+   "text": "in",
+   "start": 11.06,
+   "end": 11.22
+  },
+  {
+   "text": "the",
+   "start": 11.22,
+   "end": 11.28
+  },
+  {
+   "text": "numbers.",
+   "start": 11.28,
+   "end": 11.54
+  },
+  {
+   "text": "And",
+   "start": 12.64,
+   "end": 12.7
+  },
+  {
+   "text": "sixteen",
+   "start": 12.7,
+   "end": 13.02
+  },
+  {
+   "text": "years",
+   "start": 13.02,
+   "end": 13.42
+  },
+  {
+   "text": "later,",
+   "start": 13.42,
+   "end": 13.76
+  },
+  {
+   "text": "the",
+   "start": 14.04,
+   "end": 14.14
+  },
+  {
+   "text": "same",
+   "start": 14.14,
+   "end": 14.34
+  },
+  {
+   "text": "kind",
+   "start": 14.34,
+   "end": 14.58
+  },
+  {
+   "text": "of",
+   "start": 14.58,
+   "end": 14.7
+  },
+  {
+   "text": "mistake",
+   "start": 14.7,
+   "end": 15.04
+  },
+  {
+   "text": "would",
+   "start": 15.04,
+   "end": 15.3
+  },
+  {
+   "text": "cost",
+   "start": 15.3,
+   "end": 15.52
+  },
+  {
+   "text": "NASA",
+   "start": 15.52,
+   "end": 15.76
+  },
+  {
+   "text": "a",
+   "start": 15.76,
+   "end": 16.08
+  },
+  {
+   "text": "spacecraft.",
+   "start": 16.08,
+   "end": 16.36
+  },
+  {
+   "text": "It's",
+   "start": 17.78,
+   "end": 17.98
+  },
+  {
+   "text": "July",
+   "start": 17.98,
+   "end": 18.1
+  },
+  {
+   "text": "23rd,",
+   "start": 18.1,
+   "end": 19.0
+  },
+  {
+   "text": "1983.",
+   "start": 19.0,
+   "end": 19.42
+  },
+  {
+   "text": "The",
+   "start": 20.14,
+   "end": 20.24
+  },
+  {
+   "text": "jet",
+   "start": 20.24,
+   "end": 20.4
+  },
+  {
+   "text": "is",
+   "start": 20.4,
+   "end": 20.6
+  },
+  {
+   "text": "flying",
+   "start": 20.6,
+   "end": 20.84
+  },
+  {
+   "text": "across",
+   "start": 20.84,
+   "end": 21.22
+  },
+  {
+   "text": "Canada",
+   "start": 21.22,
+   "end": 21.66
+  },
+  {
+   "text": "when",
+   "start": 21.66,
+   "end": 21.9
+  },
+  {
+   "text": "a",
+   "start": 21.9,
+   "end": 21.98
+  },
+  {
+   "text": "warning",
+   "start": 21.98,
+   "end": 22.18
+  },
+  {
+   "text": "comes",
+   "start": 22.18,
+   "end": 22.48
+  },
+  {
+   "text": "on:",
+   "start": 22.48,
+   "end": 22.68
+  },
+  {
+   "text": "low",
+   "start": 23.06,
+   "end": 23.24
+  },
+  {
+   "text": "fuel",
+   "start": 23.24,
+   "end": 23.48
+  },
+  {
+   "text": "pressure.",
+   "start": 23.48,
+   "end": 23.88
+  },
+  {
+   "text": "Within",
+   "start": 24.6,
+   "end": 24.7
+  },
+  {
+   "text": "minutes,",
+   "start": 24.7,
+   "end": 25.06
+  },
+  {
+   "text": "both",
+   "start": 25.56,
+   "end": 25.74
+  },
+  {
+   "text": "engines",
+   "start": 25.74,
+   "end": 25.98
+  },
+  {
+   "text": "stop.",
+   "start": 25.98,
+   "end": 26.42
+  },
+  {
+   "text": "The",
+   "start": 26.96,
+   "end": 27.18
+  },
+  {
+   "text": "jet",
+   "start": 27.18,
+   "end": 27.34
+  },
+  {
+   "text": "is",
+   "start": 27.34,
+   "end": 27.54
+  },
+  {
+   "text": "now",
+   "start": 27.54,
+   "end": 27.82
+  },
+  {
+   "text": "a",
+   "start": 27.82,
+   "end": 27.98
+  },
+  {
+   "text": "glider,",
+   "start": 27.98,
+   "end": 28.4
+  },
+  {
+   "text": "and",
+   "start": 28.8,
+   "end": 28.96
+  },
+  {
+   "text": "the",
+   "start": 28.96,
+   "end": 29.06
+  },
+  {
+   "text": "airport",
+   "start": 29.06,
+   "end": 29.22
+  },
+  {
+   "text": "they're",
+   "start": 29.22,
+   "end": 29.6
+  },
+  {
+   "text": "heading",
+   "start": 29.6,
+   "end": 29.76
+  },
+  {
+   "text": "for",
+   "start": 29.76,
+   "end": 30.0
+  },
+  {
+   "text": "is",
+   "start": 30.0,
+   "end": 30.22
+  },
+  {
+   "text": "too",
+   "start": 30.22,
+   "end": 30.36
+  },
+  {
+   "text": "far",
+   "start": 30.36,
+   "end": 30.58
+  },
+  {
+   "text": "away.",
+   "start": 30.58,
+   "end": 30.82
+  },
+  {
+   "text": "So",
+   "start": 31.5,
+   "end": 31.72
+  },
+  {
+   "text": "Captain",
+   "start": 31.72,
+   "end": 31.96
+  },
+  {
+   "text": "Robert",
+   "start": 31.96,
+   "end": 32.28
+  },
+  {
+   "text": "Pearson",
+   "start": 32.28,
+   "end": 32.68
+  },
+  {
+   "text": "turns",
+   "start": 32.68,
+   "end": 33.1
+  },
+  {
+   "text": "toward",
+   "start": 33.1,
+   "end": 33.38
+  },
+  {
+   "text": "an",
+   "start": 33.38,
+   "end": 33.5
+  },
+  {
+   "text": "old",
+   "start": 33.5,
+   "end": 33.68
+  },
+  {
+   "text": "air",
+   "start": 33.68,
+   "end": 34.151
+  },
+  {
+   "text": "base.",
+   "start": 34.151,
+   "end": 34.74
+  },
+  {
+   "text": "With",
+   "start": 34.74,
+   "end": 34.96
+  },
+  {
+   "text": "no",
+   "start": 34.96,
+   "end": 35.1
+  },
+  {
+   "text": "engines,",
+   "start": 35.1,
+   "end": 35.32
+  },
+  {
+   "text": "there's",
+   "start": 35.64,
+   "end": 35.76
+  },
+  {
+   "text": "only",
+   "start": 35.76,
+   "end": 35.92
+  },
+  {
+   "text": "one",
+   "start": 35.92,
+   "end": 36.14
+  },
+  {
+   "text": "chance",
+   "start": 36.14,
+   "end": 36.4
+  },
+  {
+   "text": "to",
+   "start": 36.4,
+   "end": 36.7
+  },
+  {
+   "text": "land.",
+   "start": 36.7,
+   "end": 36.9
+  },
+  {
+   "text": "The",
+   "start": 37.66,
+   "end": 37.8
+  },
+  {
+   "text": "main",
+   "start": 37.8,
+   "end": 37.96
+  },
+  {
+   "text": "wheels",
+   "start": 37.96,
+   "end": 38.22
+  },
+  {
+   "text": "hit",
+   "start": 38.22,
+   "end": 38.62
+  },
+  {
+   "text": "the",
+   "start": 38.62,
+   "end": 38.78
+  },
+  {
+   "text": "runway.",
+   "start": 38.78,
+   "end": 38.94
+  },
+  {
+   "text": "Then",
+   "start": 39.58,
+   "end": 39.72
+  },
+  {
+   "text": "the",
+   "start": 39.72,
+   "end": 39.86
+  },
+  {
+   "text": "nose",
+   "start": 39.86,
+   "end": 40.14
+  },
+  {
+   "text": "wheel",
+   "start": 40.14,
+   "end": 40.3
+  },
+  {
+   "text": "folds,",
+   "start": 40.3,
+   "end": 40.62
+  },
+  {
+   "text": "and",
+   "start": 40.62,
+   "end": 41.02
+  },
+  {
+   "text": "the",
+   "start": 41.02,
+   "end": 41.1
+  },
+  {
+   "text": "nose",
+   "start": 41.1,
+   "end": 41.36
+  },
+  {
+   "text": "drops",
+   "start": 41.36,
+   "end": 41.68
+  },
+  {
+   "text": "onto",
+   "start": 41.68,
+   "end": 41.94
+  },
+  {
+   "text": "the",
+   "start": 41.94,
+   "end": 42.14
+  },
+  {
+   "text": "concrete.",
+   "start": 42.14,
+   "end": 42.34
+  },
+  {
+   "text": "The",
+   "start": 43.28,
+   "end": 43.38
+  },
+  {
+   "text": "jet",
+   "start": 43.38,
+   "end": 43.54
+  },
+  {
+   "text": "scrapes",
+   "start": 43.54,
+   "end": 44.04
+  },
+  {
+   "text": "to",
+   "start": 44.04,
+   "end": 44.14
+  },
+  {
+   "text": "a",
+   "start": 44.14,
+   "end": 44.22
+  },
+  {
+   "text": "stop.",
+   "start": 44.22,
+   "end": 44.42
+  },
+  {
+   "text": "And",
+   "start": 44.84,
+   "end": 45.02
+  },
+  {
+   "text": "everyone",
+   "start": 45.02,
+   "end": 45.34
+  },
+  {
+   "text": "on",
+   "start": 45.34,
+   "end": 45.58
+  },
+  {
+   "text": "board",
+   "start": 45.58,
+   "end": 45.8
+  },
+  {
+   "text": "survives.",
+   "start": 45.8,
+   "end": 46.12
+  },
+  {
+   "text": "So",
+   "start": 47.24,
+   "end": 47.6
+  },
+  {
+   "text": "where",
+   "start": 47.6,
+   "end": 47.76
+  },
+  {
+   "text": "did",
+   "start": 47.76,
+   "end": 47.86
+  },
+  {
+   "text": "all",
+   "start": 47.86,
+   "end": 48.0
+  },
+  {
+   "text": "the",
+   "start": 48.0,
+   "end": 48.14
+  },
+  {
+   "text": "fuel",
+   "start": 48.14,
+   "end": 48.28
+  },
+  {
+   "text": "go?",
+   "start": 48.28,
+   "end": 48.54
+  },
+  {
+   "text": "It",
+   "start": 49.16,
+   "end": 49.32
+  },
+  {
+   "text": "was",
+   "start": 49.32,
+   "end": 49.42
+  },
+  {
+   "text": "never",
+   "start": 49.42,
+   "end": 49.64
+  },
+  {
+   "text": "there.",
+   "start": 49.64,
+   "end": 49.9
+  },
+  {
+   "text": "The",
+   "start": 50.78,
+   "end": 50.92
+  },
+  {
+   "text": "fuel",
+   "start": 50.92,
+   "end": 51.14
+  },
+  {
+   "text": "gauges",
+   "start": 51.14,
+   "end": 51.52
+  },
+  {
+   "text": "weren't",
+   "start": 51.52,
+   "end": 51.76
+  },
+  {
+   "text": "working,",
+   "start": 51.76,
+   "end": 52.08
+  },
+  {
+   "text": "so",
+   "start": 52.28,
+   "end": 52.42
+  },
+  {
+   "text": "the",
+   "start": 52.42,
+   "end": 52.52
+  },
+  {
+   "text": "crew",
+   "start": 52.52,
+   "end": 52.68
+  },
+  {
+   "text": "did",
+   "start": 52.68,
+   "end": 52.92
+  },
+  {
+   "text": "the",
+   "start": 52.92,
+   "end": 53.04
+  },
+  {
+   "text": "math",
+   "start": 53.04,
+   "end": 53.22
+  },
+  {
+   "text": "by",
+   "start": 53.22,
+   "end": 53.48
+  },
+  {
+   "text": "hand.",
+   "start": 53.48,
+   "end": 53.7
+  },
+  {
+   "text": "This",
+   "start": 54.32,
+   "end": 54.54
+  },
+  {
+   "text": "new",
+   "start": 54.54,
+   "end": 54.72
+  },
+  {
+   "text": "jet",
+   "start": 54.72,
+   "end": 54.96
+  },
+  {
+   "text": "counted",
+   "start": 54.96,
+   "end": 55.34
+  },
+  {
+   "text": "fuel",
+   "start": 55.34,
+   "end": 55.64
+  },
+  {
+   "text": "in",
+   "start": 55.64,
+   "end": 55.92
+  },
+  {
+   "text": "kilograms.",
+   "start": 55.92,
+   "end": 56.12
+  },
+  {
+   "text": "But",
+   "start": 56.78,
+   "end": 57.08
+  },
+  {
+   "text": "they",
+   "start": 57.08,
+   "end": 57.18
+  },
+  {
+   "text": "were",
+   "start": 57.18,
+   "end": 57.28
+  },
+  {
+   "text": "given",
+   "start": 57.28,
+   "end": 57.44
+  },
+  {
+   "text": "the",
+   "start": 57.44,
+   "end": 57.62
+  },
+  {
+   "text": "number",
+   "start": 57.62,
+   "end": 57.86
+  },
+  {
+   "text": "for",
+   "start": 57.86,
+   "end": 58.04
+  },
+  {
+   "text": "pounds.",
+   "start": 58.04,
+   "end": 58.32
+  },
+  {
+   "text": "And",
+   "start": 58.96,
+   "end": 59.18
+  },
+  {
+   "text": "a",
+   "start": 59.18,
+   "end": 59.26
+  },
+  {
+   "text": "pound",
+   "start": 59.26,
+   "end": 59.58
+  },
+  {
+   "text": "is",
+   "start": 59.58,
+   "end": 59.8
+  },
+  {
+   "text": "less",
+   "start": 59.8,
+   "end": 59.98
+  },
+  {
+   "text": "than",
+   "start": 59.98,
+   "end": 60.22
+  },
+  {
+   "text": "half",
+   "start": 60.22,
+   "end": 60.42
+  },
+  {
+   "text": "a",
+   "start": 60.42,
+   "end": 60.58
+  },
+  {
+   "text": "kilogram.",
+   "start": 60.58,
+   "end": 60.96
+  },
+  {
+   "text": "So",
+   "start": 61.58,
+   "end": 61.8
+  },
+  {
+   "text": "they",
+   "start": 61.8,
+   "end": 61.92
+  },
+  {
+   "text": "took",
+   "start": 61.92,
+   "end": 62.06
+  },
+  {
+   "text": "off",
+   "start": 62.06,
+   "end": 62.24
+  },
+  {
+   "text": "with",
+   "start": 62.24,
+   "end": 62.38
+  },
+  {
+   "text": "only",
+   "start": 62.38,
+   "end": 62.6
+  },
+  {
+   "text": "half",
+   "start": 62.6,
+   "end": 62.8
+  },
+  {
+   "text": "the",
+   "start": 62.8,
+   "end": 62.98
+  },
+  {
+   "text": "fuel",
+   "start": 62.98,
+   "end": 63.22
+  },
+  {
+   "text": "they",
+   "start": 63.22,
+   "end": 63.38
+  },
+  {
+   "text": "thought",
+   "start": 63.38,
+   "end": 63.6
+  },
+  {
+   "text": "they",
+   "start": 63.6,
+   "end": 63.76
+  },
+  {
+   "text": "had.",
+   "start": 63.76,
+   "end": 64.0
+  },
+  {
+   "text": "You'd",
+   "start": 64.76,
+   "end": 65.12
+  },
+  {
+   "text": "think",
+   "start": 65.12,
+   "end": 65.28
+  },
+  {
+   "text": "that",
+   "start": 65.28,
+   "end": 65.48
+  },
+  {
+   "text": "would",
+   "start": 65.48,
+   "end": 65.58
+  },
+  {
+   "text": "never",
+   "start": 65.58,
+   "end": 65.76
+  },
+  {
+   "text": "happen",
+   "start": 65.76,
+   "end": 66.06
+  },
+  {
+   "text": "again.",
+   "start": 66.06,
+   "end": 66.3
+  },
+  {
+   "text": "But",
+   "start": 67.08,
+   "end": 67.24
+  },
+  {
+   "text": "in",
+   "start": 67.24,
+   "end": 67.36
+  },
+  {
+   "text": "1998,",
+   "start": 67.36,
+   "end": 67.98
+  },
+  {
+   "text": "NASA",
+   "start": 68.62,
+   "end": 68.88
+  },
+  {
+   "text": "launched",
+   "start": 68.88,
+   "end": 69.3
+  },
+  {
+   "text": "a",
+   "start": 69.3,
+   "end": 69.5
+  },
+  {
+   "text": "spacecraft",
+   "start": 69.5,
+   "end": 69.8
+  },
+  {
+   "text": "to",
+   "start": 69.8,
+   "end": 70.3
+  },
+  {
+   "text": "watch",
+   "start": 70.3,
+   "end": 70.46
+  },
+  {
+   "text": "the",
+   "start": 70.46,
+   "end": 70.68
+  },
+  {
+   "text": "weather",
+   "start": 70.68,
+   "end": 70.88
+  },
+  {
+   "text": "on",
+   "start": 70.88,
+   "end": 71.06
+  },
+  {
+   "text": "Mars.",
+   "start": 71.06,
+   "end": 71.24
+  },
+  {
+   "text": "Nine",
+   "start": 71.96,
+   "end": 72.22
+  },
+  {
+   "text": "months",
+   "start": 72.22,
+   "end": 72.46
+  },
+  {
+   "text": "later,",
+   "start": 72.46,
+   "end": 72.8
+  },
+  {
+   "text": "it",
+   "start": 72.8,
+   "end": 73.06
+  },
+  {
+   "text": "reaches",
+   "start": 73.06,
+   "end": 73.3
+  },
+  {
+   "text": "Mars,",
+   "start": 73.3,
+   "end": 73.56
+  },
+  {
+   "text": "and",
+   "start": 74.02,
+   "end": 74.24
+  },
+  {
+   "text": "fires",
+   "start": 74.24,
+   "end": 74.48
+  },
+  {
+   "text": "its",
+   "start": 74.48,
+   "end": 74.68
+  },
+  {
+   "text": "main",
+   "start": 74.68,
+   "end": 74.86
+  },
+  {
+   "text": "engine",
+   "start": 74.86,
+   "end": 75.2
+  },
+  {
+   "text": "to",
+   "start": 75.2,
+   "end": 75.36
+  },
+  {
+   "text": "slow",
+   "start": 75.36,
+   "end": 75.54
+  },
+  {
+   "text": "down.",
+   "start": 75.54,
+   "end": 75.84
+  },
+  {
+   "text": "It",
+   "start": 76.48,
+   "end": 76.62
+  },
+  {
+   "text": "slips",
+   "start": 76.62,
+   "end": 76.78
+  },
+  {
+   "text": "behind",
+   "start": 76.78,
+   "end": 77.16
+  },
+  {
+   "text": "the",
+   "start": 77.16,
+   "end": 77.36
+  },
+  {
+   "text": "planet,",
+   "start": 77.36,
+   "end": 77.64
+  },
+  {
+   "text": "and",
+   "start": 78.04,
+   "end": 78.24
+  },
+  {
+   "text": "the",
+   "start": 78.24,
+   "end": 78.34
+  },
+  {
+   "text": "signal",
+   "start": 78.34,
+   "end": 78.58
+  },
+  {
+   "text": "cuts",
+   "start": 78.58,
+   "end": 78.92
+  },
+  {
+   "text": "out.",
+   "start": 78.92,
+   "end": 79.18
+  },
+  {
+   "text": "Forty-nine",
+   "start": 79.18,
+   "end": 79.88
+  },
+  {
+   "text": "seconds",
+   "start": 79.88,
+   "end": 80.3
+  },
+  {
+   "text": "too",
+   "start": 80.3,
+   "end": 80.66
+  },
+  {
+   "text": "early.",
+   "start": 80.66,
+   "end": 80.88
+  },
+  {
+   "text": "The",
+   "start": 81.76,
+   "end": 81.88
+  },
+  {
+   "text": "team",
+   "start": 81.88,
+   "end": 82.08
+  },
+  {
+   "text": "waits",
+   "start": 82.08,
+   "end": 82.28
+  },
+  {
+   "text": "for",
+   "start": 82.28,
+   "end": 82.52
+  },
+  {
+   "text": "it",
+   "start": 82.52,
+   "end": 82.58
+  },
+  {
+   "text": "to",
+   "start": 82.58,
+   "end": 82.68
+  },
+  {
+   "text": "come",
+   "start": 82.68,
+   "end": 82.84
+  },
+  {
+   "text": "back.",
+   "start": 82.84,
+   "end": 83.06
+  },
+  {
+   "text": "It",
+   "start": 83.52,
+   "end": 83.64
+  },
+  {
+   "text": "never",
+   "start": 83.64,
+   "end": 83.78
+  },
+  {
+   "text": "does.",
+   "start": 83.78,
+   "end": 84.14
+  },
+  {
+   "text": "The",
+   "start": 84.86,
+   "end": 85.38
+  },
+  {
+   "text": "spacecraft",
+   "start": 85.38,
+   "end": 85.68
+  },
+  {
+   "text": "was",
+   "start": 85.68,
+   "end": 86.1
+  },
+  {
+   "text": "meant",
+   "start": 86.1,
+   "end": 86.26
+  },
+  {
+   "text": "to",
+   "start": 86.26,
+   "end": 86.38
+  },
+  {
+   "text": "pass",
+   "start": 86.38,
+   "end": 86.58
+  },
+  {
+   "text": "140",
+   "start": 86.58,
+   "end": 86.94
+  },
+  {
+   "text": "miles",
+   "start": 86.94,
+   "end": 87.72
+  },
+  {
+   "text": "above",
+   "start": 87.72,
+   "end": 88.1
+  },
+  {
+   "text": "Mars.",
+   "start": 88.1,
+   "end": 88.4
+  },
+  {
+   "text": "Instead,",
+   "start": 88.9,
+   "end": 89.24
+  },
+  {
+   "text": "it",
+   "start": 89.38,
+   "end": 89.42
+  },
+  {
+   "text": "came",
+   "start": 89.42,
+   "end": 89.6
+  },
+  {
+   "text": "in",
+   "start": 89.6,
+   "end": 89.76
+  },
+  {
+   "text": "at",
+   "start": 89.76,
+   "end": 89.84
+  },
+  {
+   "text": "about",
+   "start": 89.84,
+   "end": 90.02
+  },
+  {
+   "text": "35.",
+   "start": 90.02,
+   "end": 90.28
+  },
+  {
+   "text": "That",
+   "start": 91.22,
+   "end": 91.44
+  },
+  {
+   "text": "was",
+   "start": 91.44,
+   "end": 91.52
+  },
+  {
+   "text": "too",
+   "start": 91.52,
+   "end": 91.74
+  },
+  {
+   "text": "low",
+   "start": 91.74,
+   "end": 92.0
+  },
+  {
+   "text": "to",
+   "start": 92.0,
+   "end": 92.16
+  },
+  {
+   "text": "survive.",
+   "start": 92.16,
+   "end": 92.42
+  },
+  {
+   "text": "So",
+   "start": 93.42,
+   "end": 93.7
+  },
+  {
+   "text": "how",
+   "start": 93.7,
+   "end": 93.88
+  },
+  {
+   "text": "did",
+   "start": 93.88,
+   "end": 94.04
+  },
+  {
+   "text": "it",
+   "start": 94.04,
+   "end": 94.14
+  },
+  {
+   "text": "end",
+   "start": 94.14,
+   "end": 94.3
+  },
+  {
+   "text": "up",
+   "start": 94.3,
+   "end": 94.46
+  },
+  {
+   "text": "so",
+   "start": 94.46,
+   "end": 94.62
+  },
+  {
+   "text": "close?",
+   "start": 94.62,
+   "end": 95.1
+  },
+  {
+   "text": "On",
+   "start": 95.64,
+   "end": 95.84
+  },
+  {
+   "text": "the",
+   "start": 95.84,
+   "end": 95.94
+  },
+  {
+   "text": "way",
+   "start": 95.94,
+   "end": 96.08
+  },
+  {
+   "text": "there,",
+   "start": 96.08,
+   "end": 96.4
+  },
+  {
+   "text": "it",
+   "start": 96.72,
+   "end": 96.88
+  },
+  {
+   "text": "had",
+   "start": 96.88,
+   "end": 96.94
+  },
+  {
+   "text": "fired",
+   "start": 96.94,
+   "end": 97.22
+  },
+  {
+   "text": "small",
+   "start": 97.22,
+   "end": 97.56
+  },
+  {
+   "text": "thrusters",
+   "start": 97.56,
+   "end": 98.08
+  },
+  {
+   "text": "to",
+   "start": 98.08,
+   "end": 98.36
+  },
+  {
+   "text": "stay",
+   "start": 98.36,
+   "end": 98.54
+  },
+  {
+   "text": "steady.",
+   "start": 98.54,
+   "end": 98.84
+  },
+  {
+   "text": "Each",
+   "start": 99.44,
+   "end": 99.46
+  },
+  {
+   "text": "time,",
+   "start": 99.46,
+   "end": 99.76
+  },
+  {
+   "text": "computers",
+   "start": 100.12,
+   "end": 100.44
+  },
+  {
+   "text": "on",
+   "start": 100.44,
+   "end": 100.74
+  },
+  {
+   "text": "Earth",
+   "start": 100.74,
+   "end": 101.0
+  },
+  {
+   "text": "worked",
+   "start": 101.0,
+   "end": 101.28
+  },
+  {
+   "text": "out",
+   "start": 101.28,
+   "end": 101.52
+  },
+  {
+   "text": "how",
+   "start": 101.52,
+   "end": 101.74
+  },
+  {
+   "text": "hard",
+   "start": 101.74,
+   "end": 102.02
+  },
+  {
+   "text": "it",
+   "start": 102.02,
+   "end": 102.12
+  },
+  {
+   "text": "had",
+   "start": 102.12,
+   "end": 102.22
+  },
+  {
+   "text": "been",
+   "start": 102.22,
+   "end": 102.38
+  },
+  {
+   "text": "pushed.",
+   "start": 102.38,
+   "end": 102.64
+  },
+  {
+   "text": "But",
+   "start": 103.32,
+   "end": 103.44
+  },
+  {
+   "text": "one",
+   "start": 103.44,
+   "end": 103.6
+  },
+  {
+   "text": "program",
+   "start": 103.6,
+   "end": 103.88
+  },
+  {
+   "text": "gave",
+   "start": 103.88,
+   "end": 104.24
+  },
+  {
+   "text": "the",
+   "start": 104.24,
+   "end": 104.42
+  },
+  {
+   "text": "answer",
+   "start": 104.42,
+   "end": 104.68
+  },
+  {
+   "text": "in",
+   "start": 104.68,
+   "end": 104.82
+  },
+  {
+   "text": "pounds.",
+   "start": 104.82,
+   "end": 105.04
+  },
+  {
+   "text": "The",
+   "start": 105.7,
+   "end": 105.74
+  },
+  {
+   "text": "next",
+   "start": 105.74,
+   "end": 105.88
+  },
+  {
+   "text": "one",
+   "start": 105.88,
+   "end": 106.14
+  },
+  {
+   "text": "expected",
+   "start": 106.14,
+   "end": 106.56
+  },
+  {
+   "text": "metric",
+   "start": 106.56,
+   "end": 106.92
+  },
+  {
+   "text": "units.",
+   "start": 106.92,
+   "end": 107.26
+  },
+  {
+   "text": "So",
+   "start": 107.98,
+   "end": 108.2
+  },
+  {
+   "text": "the",
+   "start": 108.2,
+   "end": 108.3
+  },
+  {
+   "text": "pushes",
+   "start": 108.3,
+   "end": 108.48
+  },
+  {
+   "text": "looked",
+   "start": 108.48,
+   "end": 108.78
+  },
+  {
+   "text": "more",
+   "start": 108.78,
+   "end": 109.0
+  },
+  {
+   "text": "than",
+   "start": 109.0,
+   "end": 109.18
+  },
+  {
+   "text": "four",
+   "start": 109.18,
+   "end": 109.44
+  },
+  {
+   "text": "times",
+   "start": 109.44,
+   "end": 109.82
+  },
+  {
+   "text": "weaker",
+   "start": 109.82,
+   "end": 110.16
+  },
+  {
+   "text": "than",
+   "start": 110.16,
+   "end": 110.48
+  },
+  {
+   "text": "they",
+   "start": 110.48,
+   "end": 110.6
+  },
+  {
+   "text": "really",
+   "start": 110.6,
+   "end": 110.78
+  },
+  {
+   "text": "were.",
+   "start": 110.78,
+   "end": 111.1
+  },
+  {
+   "text": "Both",
+   "start": 111.68,
+   "end": 112.18
+  },
+  {
+   "text": "times,",
+   "start": 112.18,
+   "end": 112.52
+  },
+  {
+   "text": "people",
+   "start": 112.98,
+   "end": 113.24
+  },
+  {
+   "text": "trusted",
+   "start": 113.24,
+   "end": 113.56
+  },
+  {
+   "text": "a",
+   "start": 113.56,
+   "end": 113.78
+  },
+  {
+   "text": "number",
+   "start": 113.78,
+   "end": 114.02
+  },
+  {
+   "text": "with",
+   "start": 114.02,
+   "end": 114.2
+  },
+  {
+   "text": "the",
+   "start": 114.2,
+   "end": 114.28
+  },
+  {
+   "text": "wrong",
+   "start": 114.28,
+   "end": 114.46
+  },
+  {
+   "text": "unit.",
+   "start": 114.46,
+   "end": 114.82
+  },
+  {
+   "text": "So",
+   "start": 115.64,
+   "end": 115.9
+  },
+  {
+   "text": "what's",
+   "start": 115.9,
+   "end": 116.16
+  },
+  {
+   "text": "a",
+   "start": 116.16,
+   "end": 116.22
+  },
+  {
+   "text": "small",
+   "start": 116.22,
+   "end": 116.4
+  },
+  {
+   "text": "mistake",
+   "start": 116.4,
+   "end": 116.78
+  },
+  {
+   "text": "you",
+   "start": 116.78,
+   "end": 116.98
+  },
+  {
+   "text": "made",
+   "start": 116.98,
+   "end": 117.18
+  },
+  {
+   "text": "that",
+   "start": 117.18,
+   "end": 117.34
+  },
+  {
+   "text": "turned",
+   "start": 117.34,
+   "end": 117.56
+  },
+  {
+   "text": "into",
+   "start": 117.56,
+   "end": 117.82
+  },
+  {
+   "text": "a",
+   "start": 117.82,
+   "end": 117.98
+  },
+  {
+   "text": "huge",
+   "start": 117.98,
+   "end": 118.18
+  },
+  {
+   "text": "problem?",
+   "start": 118.18,
+   "end": 118.58
+  }
+ ]
+}

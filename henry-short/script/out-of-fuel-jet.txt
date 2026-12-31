@@ -1,0 +1,112 @@
+This passenger jet is about to run out of fuel in the middle of a flight.
+There are sixty-nine people on board.
+The crew checked the fuel before takeoff. Twice.
+But they missed a mistake in the numbers.
+And sixteen years later, the same kind of mistake would cost NASA a spacecraft.
+It's July 23rd, 1983. The jet is flying across Canada when a warning comes on: low fuel pressure.
+Within minutes, both engines stop.
+The jet is now a glider, and the airport they're heading for is too far away.
+So Captain Robert Pearson turns toward an old air base.
+With no engines, there's only one chance to land.
+The main wheels hit the runway. Then the nose wheel folds, and the nose drops onto the concrete.
+The jet scrapes to a stop. And everyone on board survives.
+So where did all the fuel go?
+It was never there.
+The fuel gauges weren't working, so the crew did the math by hand.
+This new jet counted fuel in kilograms. But they were given the number for pounds.
+And a pound is less than half a kilogram.
+So they took off with only half the fuel they thought they had.
+You'd think that would never happen again.
+But in 1998, NASA launched a spacecraft to watch the weather on Mars.
+Nine months later, it reaches Mars, and fires its main engine to slow down.
+It slips behind the planet, and the signal cuts out. Forty-nine seconds too early.
+The team waits for it to come back. It never does.
+The spacecraft was meant to pass 140 miles above Mars. Instead, it came in at about 35.
+That was too low to survive.
+So how did it end up so close?
+On the way there, it had fired small thrusters to stay steady. Each time, computers on Earth worked out how hard it had been pushed.
+But one program gave the answer in pounds. The next one expected metric units.
+So the pushes looked more than four times weaker than they really were.
+Both times, people trusted a number with the wrong unit.
+So what's a small mistake you made that turned into a huge problem?
+---
+SOURCES (for approval: every claim in the script, with the number behind it)
+
+Sources, read 2026-12-28 to 2026-12-30 (ET):
+- INQUIRY: Final Report of the Board of Inquiry into Air Canada Boeing 767 C-GAUN accident, Gimli, Manitoba,
+  July 23, 1983. Commissioner: the Honourable Mr. Justice George H. Lockwood, April 1985. The copy hosted by the
+  US Federal Aviation Administration: https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf
+  (208 pages, primary document, read in full text; the text is not copied into this repository).
+- NASA: Mars Climate Orbiter Mishap Investigation Board, Phase I Report, November 10, 1999, in NASA's Lessons Learned system, lesson 641,
+  https://llis.nasa.gov/lesson/641 and https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf
+- NIST: 1 pound = 0.453 592 37 kilogram exactly, NIST Special Publication 811, Appendix B,
+  https://www.nist.gov/pml/special-publication-811
+
+THE JET
+1. "about to run out of fuel in the middle of a flight." INQUIRY: Montreal to Edmonton with a stop at Ottawa; "ran out of fuel over
+   Red Lake, Ontario"; "Both fuel tanks were found to be dry." In the picture both engines still run.
+2. "sixty-nine people on board." INQUIRY: 61 passengers, 6 cabin crew and 2 pilots.
+3. "The crew checked the fuel before takeoff. Twice." INQUIRY: measuring sticks in the tanks, in Montreal and again in Ottawa, "a joint
+   effort on the part of the flight crew and the maintenance personnel". "The crew" here is flight crew and ground crew together.
+4. "they missed a mistake in the numbers." INQUIRY: the factor 1.77 was used at both stops; see 14.
+5. "sixteen years later, the same kind of mistake would cost NASA a spacecraft." NASA: Mars Climate Orbiter, lost September 23, 1999;
+   see 18 to 25. "The same kind": a number in pounds taken for metric (pounds of weight for the jet, pounds of force for the orbiter).
+6. "July 23rd, 1983 ... flying across Canada ... low fuel pressure." INQUIRY: instruments "warned of low fuel pressure in the left fuel pump".
+7. "Within minutes, both engines stop." INQUIRY: "Within minutes, the left engine failed, followed by failure of the right engine."
+8. "the airport they're heading for is too far away." INQUIRY: they had "at once decided to divert the flight to Winnipeg"; "It soon became
+   evident that they would not be able to make it to Winnipeg."
+9. "Captain Robert Pearson turns toward an old air base." INQUIRY: "redirected the aircraft towards Gimli, some 12 miles away"; "a disused military base".
+10. "only one chance to land." INQUIRY: "There was only one chance at a landing."
+11. "The main wheels hit the runway. Then the nose wheel folds, and the nose drops onto the concrete." INQUIRY: "only the main wheels locked in the
+    down position"; the nose wheel, "as soon as it came in contact with the runway, it immediately collapsed and was forced back into the nose
+    wheel housing"; "contact of the bottom of the nose with the concrete runway".
+    "The jet scrapes to a stop. And everyone on board survives." INQUIRY: the friction of the nose on the concrete "helped to slow down the
+    aircraft"; "there was no loss of life, nor were there any significant physical injuries". In the picture: families were camping
+    just beyond the racing strip at the far end, and "the aircraft came to a stop before it reached them".
+12. "It was never there." INQUIRY: about 20,000 litres were needed in Montreal and about 5,000 were added.
+13. "The fuel gauges weren't working, so the crew did the math by hand." INQUIRY: Pearson "left Montreal and later left Ottawa with blank fuel
+    gauges"; "if the gauges had been working there would have been no need to" work the fuel out by hand.
+14. "This new jet counted fuel in kilograms. But they were given the number for pounds." INQUIRY: the 767, new to the airline, was ordered with
+    gauges in kilograms; the factor supplied was 1.77, "the figure used to convert litres to pounds"; for kilograms it is about 0.8.
+15. "a pound is less than half a kilogram." NIST: 0.4536 kg.
+16. "only half the fuel they thought they had." INQUIRY: "the aircraft left each airport in turn with only half the
+    amount of fuel the flight crew thought they had".
+
+THE SPACECRAFT (all NASA, the Phase I report)
+17. "You'd think that would never happen again." The narrator's remark, not a claim about any rule.
+18. "in 1998, NASA launched a spacecraft to watch the weather on Mars." "launched on December 11, 1998"; "to orbit Mars as the first
+    interplanetary weather satellite".
+19. "Nine months later, it reaches Mars, and fires its main engine to slow down." Launch December 11, 1998; "Nine and a half months after launch,
+    in September 1999, MCO was to fire its main engine to achieve an elliptical orbit around Mars"; "The MOI engine start occurred at 09:00:46
+    (UTC) on September 23, 1999".
+20. "It slips behind the planet, and the signal cuts out. Forty-nine seconds too early." "All systems performed nominally until Mars's
+    occultation loss of signal at 09:04:52 (UTC), which occurred 49 seconds earlier than predicted." Occultation: the planet comes between.
+21. "The team waits for it to come back. It never does." "Signal was not reacquired following the 21 minute predicted occultation interval."
+    Attempts went on through September 25.
+22. "meant to pass 140 miles above Mars. Instead, it came in at about 35." The planned closest approach after the last course correction was
+    226 km (140.4 miles); estimates after the loss gave 57 km (35.4 miles).
+    "That was too low to survive." 57 km "was judged too low for spacecraft survival"; the lowest height considered survivable was 80 km.
+23. "On the way there, it had fired small thrusters to stay steady. Each time, computers on Earth worked out how hard it had been pushed."
+    Thrusters were fired during the 9-month journey to unload the spinning wheels that hold the craft steady; after each firing, data
+    "is telemetered to the ground, processed by the SM_FORCES software" and used "to model the forces on the spacecraft".
+    "So how did it end up so close?" The answer the script gives is the one the board names as the root cause: the unit error.
+24. "one program gave the answer in pounds. The next one expected metric units." The ground software reported "in English units of pounds
+    (force)-seconds (lbf-s) rather than the metric units specified"; "the trajectory modelers assumed the data was provided in metric units".
+25. "the pushes looked more than four times weaker than they really were." The navigation software "underestimated the effect of the thruster
+    firings on the spacecraft trajectory by a factor of 4.45 (1 pound force=4.45 Newtons)".
+26. "Both times, people trusted a number with the wrong unit." The lesson drawn from both cases, not a quotation.
+
+Left out on purpose: the inquiry says "To suggest that the accident was the result of a metric mix-up is simplistic and inaccurate." It also blames the blank gauges, a misunderstanding about whether the
+jet could legally fly, missing training and poor communication. The script names the blank gauges and the number, and does not say who was
+to blame. NASA's report also names contributing causes (staffing, training, communication) beside the unit error, and says
+that some of the team had noticed numbers that did not match, a concern that was "only informally reported". This version leaves that out for length.
+
+PEOPLE (C4): Robert Pearson is a real person, named in the public inquiry. The clay figure is invented, not a likeness. The NASA
+engineers are invented figures; no real member of the team is named or shown.
+ON SCREEN: tags "JULY 23, 1983", "CAPTAIN ROBERT PEARSON", "WINNIPEG", "GIMLI", "1 LITRE OF JET FUEL", "1.77 POUNDS" and "0.8 KILOGRAMS" (INQUIRY:
+1.77 lbs. per litre; about 0.8 for kilograms), "DECEMBER 1998", "MARS, SEPTEMBER 1999", "THE PLAN: 140 MILES", "WHAT HAPPENED: 35 MILES"; clay labels "lb",
+"kg", "pounds", "metric", "REAL PUSH" and "WHAT THE COMPUTER SAW" (the two arrows are 4.45 to 1).
+VISUALS: clay-style 3D scenes; the cockpit, cabin, rocket, launch pad, control room, people and staging are invented or simplified and not to scale. NASA could not tell whether the
+orbiter burned up or flew on, so the picture shows it passing
+behind the planet and, once, low over the ground with thin air starting to glow around it; it does not show the spacecraft breaking up. The sparks, dust and
+smoke when the nose hits are staging. The family on the grass and the families in front of the tents are invented figures.

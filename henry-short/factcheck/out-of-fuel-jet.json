@@ -1,0 +1,367 @@
+{
+  "script": "script/out-of-fuel-jet.txt",
+  "sha256": "e8aa3dfd5c15f4cd4b46e7a1f714fdcac60d1733b5f36fda47b2d5c13d8cda67",
+  "checked": "2026-12-30",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "This passenger jet is about to run out of fuel in the middle of a flight. (hook, A4)",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part I.A, Brief Particulars; https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part II, Factual Circumstances",
+      "note": "'ran out of fuel over Red Lake, Ontario, about halfway to its destination'; both tanks found dry. True as a standalone sentence."
+    },
+    {
+      "n": 2,
+      "claim": "There are sixty-nine people on board.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part I.A, Brief Particulars",
+      "note": "2 flight crew + 6 cabin crew + 61 passengers = 69."
+    },
+    {
+      "n": 3,
+      "claim": "The crew checked the fuel before takeoff. Twice.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part II, Factual Circumstances",
+      "note": "Drip checks made in Montreal and again in Ottawa, each before departure, as 'a joint effort on the part of the flight crew and the maintenance personnel'. 'The crew' covers both, as the SOURCES block records."
+    },
+    {
+      "n": 4,
+      "claim": "But they missed a mistake in the numbers.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part II, Factual Circumstances; https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part III.B.1, Miscalculation of the Fuel Load",
+      "note": "'On each occasion all concerned used the incorrect conversion factor.' Pearson checked the sums and found them mathematically correct."
+    },
+    {
+      "n": 5,
+      "claim": "And sixteen years later, the same kind of mistake would cost NASA a spacecraft.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part II, Factual Circumstances; https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), Executive Summary",
+      "note": "1983 to 1999. The board names the unit error as the root cause of the loss. 'Same kind' (a pounds value taken as metric) is fair for both."
+    },
+    {
+      "n": 6,
+      "claim": "It's July 23rd, 1983. The jet is flying across Canada when a warning comes on: low fuel pressure.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part I.A, Brief Particulars; https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part II, Factual Circumstances",
+      "note": "Montreal to Edmonton via Ottawa; instruments 'warned of low fuel pressure in the left fuel pump'."
+    },
+    {
+      "n": 7,
+      "claim": "Within minutes, both engines stop.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part II, Factual Circumstances",
+      "note": "'Within minutes, the left engine failed, followed by failure of the right engine.'"
+    },
+    {
+      "n": 8,
+      "claim": "The jet is now a glider, and the airport they're heading for is too far away.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part II, Factual Circumstances",
+      "note": "Already diverted to Winnipeg; 'they would not be able to make it to Winnipeg'. Pearson used gliding techniques."
+    },
+    {
+      "n": 9,
+      "claim": "So Captain Robert Pearson turns toward an old air base.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part I.A, Brief Particulars; https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part II, Factual Circumstances",
+      "note": "'Captain Pearson redirected the aircraft towards Gimli'; 'a disused military base'."
+    },
+    {
+      "n": 10,
+      "claim": "With no engines, there's only one chance to land.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part II, Factual Circumstances",
+      "note": "'There was only one chance at a landing.'"
+    },
+    {
+      "n": 11,
+      "claim": "The main wheels hit the runway. Then the nose wheel folds, and the nose drops onto the concrete.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part II, Factual Circumstances; https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part III.D.3, The Landing Gear",
+      "note": "Only the main wheels locked; the nose wheel 'immediately collapsed' on contact; the nose rubbed on 'the concrete runway'."
+    },
+    {
+      "n": 12,
+      "claim": "The jet scrapes to a stop. And everyone on board survives.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part I.A, Brief Particulars; https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part II, Factual Circumstances",
+      "note": "Friction of the nose helped slow the aircraft; 'no loss of life'."
+    },
+    {
+      "n": 13,
+      "claim": "So where did all the fuel go? It was never there.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part III.B.1, Miscalculation of the Fuel Load",
+      "note": "About 20,000 litres should have been boarded in Montreal; 5,000 were. No leak or loss is reported."
+    },
+    {
+      "n": 14,
+      "claim": "The fuel gauges weren't working, so the crew did the math by hand.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part II, Factual Circumstances; Part III.A, Overview; https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part III.B.1, Miscalculation of the Fuel Load",
+      "note": "Blank gauges; this 'necessarily led to the manual calculation of the fuel'. A calculator was used to check the longhand sums, which does not change the sense."
+    },
+    {
+      "n": 15,
+      "claim": "This new jet counted fuel in kilograms. But they were given the number for pounds.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part II, Factual Circumstances",
+      "note": "767s, newly introduced to the fleet, were ordered with gauges in kilograms; the factor supplied, 1.77, is 'the figure used to convert litres to pounds'."
+    },
+    {
+      "n": 16,
+      "claim": "And a pound is less than half a kilogram.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "NIST SP 811 Appendix B.9 and footnote 22, https://www.nist.gov/pml/special-publication-811/nist-guide-si-footnotes",
+      "note": "Exact factor 0.453 592 37."
+    },
+    {
+      "n": 17,
+      "claim": "So they took off with only half the fuel they thought they had.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part II, Factual Circumstances",
+      "note": "'the aircraft left each airport in turn with only half the amount of fuel the flight crew thought they had'. The report calls a metric mix-up alone a 'simplistic and inaccurate' explanation of the accident; the script claims only the shortfall, also names the blank gauges, and SOURCES records the caveat."
+    },
+    {
+      "n": 18,
+      "claim": "You'd think that would never happen again.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "No source needed",
+      "note": "Narrator's remark; asserts no fact."
+    },
+    {
+      "n": 19,
+      "claim": "But in 1998, NASA launched a spacecraft to watch the weather on Mars.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), Executive Summary",
+      "note": "Launched December 11, 1998, as 'the first interplanetary weather satellite'."
+    },
+    {
+      "n": 20,
+      "claim": "Nine months later, it reaches Mars, and fires its main engine to slow down.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), section 1, Project Descriptions; https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), section 2, MCO Mishap",
+      "note": "December 11 to September 23 is nine months and twelve days; the report says both '9-month journey' and 'nine and a half months'. Main engine start at 09:00:46 UTC, to enter orbit."
+    },
+    {
+      "n": 21,
+      "claim": "It slips behind the planet, and the signal cuts out. Forty-nine seconds too early.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), section 2, MCO Mishap",
+      "note": "Occultation loss of signal 'occurred 49 seconds earlier than predicted'."
+    },
+    {
+      "n": 22,
+      "claim": "The team waits for it to come back. It never does.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), section 2, MCO Mishap",
+      "note": "Signal 'was not reacquired'; attempts continued through September 25 without success."
+    },
+    {
+      "n": 23,
+      "claim": "The spacecraft was meant to pass 140 miles above Mars. Instead, it came in at about 35.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), section 2, MCO Mishap",
+      "note": "Planned first periapsis 226 km = 140.4 miles; after-the-fact estimate 57 km = 35.4 miles. 'About' marks the estimate."
+    },
+    {
+      "n": 24,
+      "claim": "That was too low to survive.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), section 2, MCO Mishap",
+      "note": "57 km 'was judged too low for spacecraft survival'; minimum considered survivable 80 km."
+    },
+    {
+      "n": 25,
+      "claim": "So how did it end up so close? (implied answer: the unit error)",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), section 4, Root Cause",
+      "note": "The board determined one root cause, the failure to use metric units in the ground software file. Contributing causes are recorded in SOURCES."
+    },
+    {
+      "n": 26,
+      "claim": "On the way there, it had fired small thrusters to stay steady.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), Executive Summary; https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), section 5, Contributing Cause No. 1; NASA safety message, August 2009, on sma.nasa.gov (search excerpt only, the direct link returned 404)",
+      "note": "The report: firings were made periodically in cruise to remove momentum from the reaction wheels. It does not spell out what the wheels are for; the NASA safety message excerpt says they controlled the craft's attitude and orientation. 'To stay steady' is a fair simplification of unloading them."
+    },
+    {
+      "n": 27,
+      "claim": "Each time, computers on Earth worked out how hard it had been pushed.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), section 5, Contributing Cause No. 1",
+      "note": "'When an AMD event occurs', data 'is telemetered to the ground, processed by the SM_FORCES software'. The files were not used for navigation in the first four months; the script does not say otherwise."
+    },
+    {
+      "n": 28,
+      "claim": "But one program gave the answer in pounds. The next one expected metric units.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), section 2, MCO Mishap; https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), section 5, Contributing Cause No. 1",
+      "note": "Delivered in pound-force seconds 'instead of the specified and expected units of Newton-sec'. 'Pounds' is a fair simplification of pound-force seconds."
+    },
+    {
+      "n": 29,
+      "claim": "So the pushes looked more than four times weaker than they really were.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), section 5, Contributing Cause No. 1",
+      "note": "The navigation software 'underestimated the effect of the thruster firings' by a factor of 4.45."
+    },
+    {
+      "n": 30,
+      "claim": "Both times, people trusted a number with the wrong unit.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part III.B.1, Miscalculation of the Fuel Load; https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), Executive Summary",
+      "note": "Jet: 'everyone involved believed it to be kilograms'. Orbiter: modelers 'assumed the data was provided in metric units'. Some navigation discrepancies were noticed but only informally reported; SOURCES records this."
+    },
+    {
+      "n": 31,
+      "claim": "JULY 23, 1983",
+      "where": "on-screen: JULY 23, 1983",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part I.A, Brief Particulars",
+      "note": "Date of the accident."
+    },
+    {
+      "n": 32,
+      "claim": "CAPTAIN ROBERT PEARSON",
+      "where": "on-screen: CAPTAIN ROBERT PEARSON",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part I.A, Brief Particulars",
+      "note": "Named as captain."
+    },
+    {
+      "n": 33,
+      "claim": "WINNIPEG; GIMLI",
+      "where": "on-screen: WINNIPEG, GIMLI",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part II, Factual Circumstances",
+      "note": "First diversion airport, and the place they landed."
+    },
+    {
+      "n": 34,
+      "claim": "LOW FUEL PRESSURE",
+      "where": "on-screen: LOW FUEL PRESSURE (warning light)",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part II, Factual Circumstances",
+      "note": "States the warning the report describes; not presented as the exact cockpit wording."
+    },
+    {
+      "n": 35,
+      "claim": "Dark fuel windows LEFT, CENTER, RIGHT",
+      "where": "on-screen: LEFT, CENTER, RIGHT",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part II, Factual Circumstances",
+      "note": "Three gauges, for the left main, centre auxiliary and right main tanks, 'on an overhead panel', were 'found to be blank'."
+    },
+    {
+      "n": 36,
+      "claim": "1 LITRE OF JET FUEL = 1.77 POUNDS = 0.8 KILOGRAMS; labels lb, kg, LITRES",
+      "where": "on-screen: 1 LITRE OF JET FUEL, 1.77 POUNDS, 0.8 KILOGRAMS, lb, kg, LITRES",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part II, Factual Circumstances; Part III.C.5 and C.6",
+      "note": "'one litre of fuel weighed 1.77 lbs'; about .8 for kilograms. 1.77 lb = 0.803 kg."
+    },
+    {
+      "n": 37,
+      "claim": "DECEMBER 1998 (launch)",
+      "where": "on-screen: DECEMBER 1998",
+      "verdict": "confirmed",
+      "source_checked": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), Executive Summary",
+      "note": "Launched December 11, 1998."
+    },
+    {
+      "n": 38,
+      "claim": "MARS, SEPTEMBER 1999 (arrival)",
+      "where": "on-screen: MARS, SEPTEMBER 1999",
+      "verdict": "confirmed",
+      "source_checked": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), section 2, MCO Mishap",
+      "note": "Orbit insertion September 23, 1999."
+    },
+    {
+      "n": 39,
+      "claim": "THE PLAN: 140 MILES; WHAT HAPPENED: 35 MILES",
+      "where": "on-screen: THE PLAN: 140 MILES, WHAT HAPPENED: 35 MILES",
+      "verdict": "confirmed",
+      "source_checked": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), section 2, MCO Mishap",
+      "note": "226 km and 57 km, rounded. 35 is an after-the-fact estimate; the voice says 'about 35'."
+    },
+    {
+      "n": 40,
+      "claim": "REAL PUSH against WHAT THE COMPUTER SAW, arrows 4.45 to 1; labels pounds, metric",
+      "where": "on-screen: REAL PUSH, WHAT THE COMPUTER SAW, pounds, metric",
+      "verdict": "confirmed",
+      "source_checked": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), section 5, Contributing Cause No. 1",
+      "note": "Factor of 4.45, underestimated, so the shorter arrow is the right one."
+    },
+    {
+      "n": 41,
+      "claim": "Picture: the nose wheel folds and the nose hits the runway with sparks",
+      "where": "on-screen: picture, landing",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part II, Factual Circumstances; https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part III.D.3, The Landing Gear",
+      "note": "Collapse and nose contact are in the report. Sparks are not; SOURCES declares them staging, as A6 asks."
+    },
+    {
+      "n": 42,
+      "claim": "Picture: the jet stops short of families with tents at the end of the runway",
+      "where": "on-screen: picture, end of runway",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/sites/faa.gov/files/2024-12/AirCanada143_C-GAUN.pdf (full text read; title page and index matched to the cited URL), Part II, Factual Circumstances",
+      "note": "Drag racing drivers and their families were staying 'in tents and caravans' just beyond the strip at the far end; the aircraft 'came to a stop before it reached them'."
+    },
+    {
+      "n": 43,
+      "claim": "Picture: the spacecraft burns its engine, passes behind Mars, and a signal trace goes flat",
+      "where": "on-screen: picture, Mars arrival",
+      "verdict": "confirmed",
+      "source_checked": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), section 2, MCO Mishap",
+      "note": "Engine start 09:00:46, loss of signal at occultation 09:04:52, not reacquired."
+    },
+    {
+      "n": 44,
+      "claim": "Picture: a low pass over Mars with a faint glow",
+      "where": "on-screen: picture, low pass",
+      "verdict": "confirmed",
+      "source_checked": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), Executive Summary; https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), section 1, Project Descriptions; https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), section 2, MCO Mishap",
+      "note": "It entered the atmosphere on a lower than expected trajectory; the board could not say if it was destroyed or flew on. The picture shows no breakup, and SOURCES declares the glow an illustration."
+    },
+    {
+      "n": 45,
+      "claim": "Picture: engineers waiting",
+      "where": "on-screen: picture, control room",
+      "verdict": "confirmed",
+      "source_checked": "https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf (full text read; key figures matched to the cited URL), section 2, MCO Mishap",
+      "note": "Reacquisition was attempted through September 25. Figures are invented and declared so in SOURCES."
+    }
+  ]
+}
