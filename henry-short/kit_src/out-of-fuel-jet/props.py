@@ -140,13 +140,14 @@ def seatback(x, y, col):
     tube([(x - 0.205, y0, 0.24), (x - 0.205, y0, 1.03), (x + 0.205, y0, 1.03), (x + 0.205, y0, 0.24)], 0.008, clay("hem", dark(col, 0.35), 0.8, 0.0), 8)
 
 
-def cabin_detail(X, seat):
+def cabin_detail(X, seat, rise=0.0):
     lamp_, w, trim = glow((1.0, 0.88, 0.68), 2.2), ink((0.25, 0.25, 0.25)), clay("trim", (0.40, 0.39, 0.36), 0.6, 0.0)
     for x in X:
         seatback(x, -0.80, seat)
         for r in range(4):  # piping and ribs on the seats that face us
             y = 0.195 + 1.05 * r
-            tube([(x - 0.195, y, 0.60), (x - 0.195, y, 1.50), (x + 0.195, y, 1.50), (x + 0.195, y, 0.60)], 0.007, clay("hem", dark(seat, 0.45), 0.8, 0.0), 6)
+            z = rise * r
+            tube([(x - 0.195, y, 0.35 + z), (x - 0.195, y, 1.25 + z), (x + 0.195, y, 1.25 + z), (x + 0.195, y, 0.35 + z)], 0.007, clay("hem", dark(seat, 0.45), 0.8, 0.0), 6)
     for s in (-1, 1):
         for i in range(6):
             y = 0.2 + 0.72 * i

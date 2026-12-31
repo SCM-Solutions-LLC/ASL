@@ -1,6 +1,6 @@
 # DRAFT: the jet that ran out of fuel (Fri 1 Jan 2027)
 
-Status: **draft, not approved, not posted.** Version 4. Length: 2:02 (voice 1:59, then a silent follow card).
+Status: **draft, not approved, not posted.** Version 5. Length: 2:02 (voice 1:59, then a silent follow card).
 
 Closing question (same on every platform): **So what's a small mistake you made that turned into a huge problem?**
 
@@ -12,20 +12,19 @@ Closing question (same on every platform): **So what's a small mistake you made 
 4. **"Metric mix-up" is avoided on purpose.** The inquiry calls that label "simplistic and inaccurate". Its point: the error was made turning litres into a weight, and the blank gauges, missing training and poor communication mattered too. The video says the gauges weren't working and that the crew were given the number for pounds, and it blames nobody. Please keep "metric mix-up" out of titles and replies.
 5. **Two simplifications.** "The crew" who did the math includes ground staff. The inquiry's summary gives 1.77 for both airports; its detailed evidence gives 1.78 at the second one.
 
-## Changed from version 3 (Saawan's notes of Dec 30, evening)
+## Changed from version 4 (Saawan's note of Dec 30, 11:04 PM ET)
 
-- **Two even stories:** the plane and the Mars mission now run in the same order (what happened, then why) and take the same time, about 46 seconds each. The line about the captain flying gliders and the line about the team noticing the numbers were cut to make room.
-- **One level of detail:** every outdoor scene uses the same leafy trees, grass and fields, from the map to the rocket launch. The clouds have texture instead of smooth balls.
-- **Dashboard:** rebuilt with round dials, straight needles, a level horizon and matching engine gauges.
-- **The nose hitting the runway:** a new low shot right in front of the plane. The wheel folds, the nose drops, and sparks and dust fly. Then the plane slides up to the families camping at the end of the runway, as the inquiry describes.
-- **The spacecraft too close to Mars:** four new shots. It fires its engine, races over the edge of the planet and is gone, the signal goes flat, and the team waits. Later we see how low it really was.
+- **More people in the airplane:** the cabin near the start now shows sixteen passengers with different faces and clothes, in four full rows, instead of about four.
+- **A second passenger scene:** the same people, worried, just before the landing (0:36 to 0:37). It takes the second half of the approach shot.
+- **No pointing hand:** the hand and its tapping sounds are gone from the dashboard scene (0:51). The view moves in slowly on the three dark fuel windows instead.
+- Script, voice, length and every other scene are unchanged.
 
 ## Files
 
-- Video: `out-of-fuel-jet-v4.mp4`
+- Video: `out-of-fuel-jet-v5.mp4`
 - 9:16 cover: `out-of-fuel-jet-cover-1080x1920-v2.jpg`, headline "THEY CHECKED THE FUEL TWICE"
 - YouTube thumbnail: `out-of-fuel-jet-youtube-1280x720-v2.jpg`, same headline
-- Subtitles for YouTube: `out-of-fuel-jet-v4.srt`
+- Subtitles for YouTube: `out-of-fuel-jet-v5.srt`
 - Upload settings: not made for kids; turn on TikTok's "AI-generated content" label (synthetic voice).
 
 ## Captions, ready to paste
@@ -72,5 +71,5 @@ What's a small mistake you made that turned into a huge problem?
 - Voice: "warm storyteller", the male narrator Saawan picked on 28 Dec. Synthetic, cloned with Qwen3-TTS, 184 words a minute with the pauses. The speech check matched 359 of the 365 words directly.
 - What it teaches: a number means nothing without its unit. The figure 1.77 turns litres of jet fuel into pounds; for kilograms it is about 0.8.
 - Two source sites are blocked from the cloud (faa.gov and cbc.ca). Both were read through a web reader instead.
-- Video file: 1080 x 1920, 30 frames a second, 3,650 frames, no frozen stretches of half a second or more, loudness -14.5 LUFS. SHA-256 `06e0181b89d55a83ce49cb890b6e8146091a8818866a0af2532224b08fc3eb0f`.
+- Video file: 1080 x 1920, 30 frames a second, 3,650 frames, no frozen stretches of half a second or more, loudness -14.5 LUFS. SHA-256 `5418692898447b123c41a199236dcbb175855c81c4e8e393721cd8a20f3240bd`.
 - The "Render short" workflow covers Remotion shorts only. This one is made in Blender and cut with ffmpeg: `kit_src/out-of-fuel-jet/edit/render.sh`, then `edit/build.py`.

@@ -335,27 +335,20 @@ def shot_crew():
 
 
 def shot_gauges():
-    """Before takeoff: all three fuel windows are dark, and a finger taps them."""
+    """Before takeoff: the screens work, but all three fuel windows stay dark. The view moves in on them."""
     world((0.6, 0.7, 0.85), 0.40)
     p = Panel((0, 0, 1.3))
     p.on(1)
     p.warn(0)
     lamp("AREA", (-1.2, -2.0, 2.8), 48, (1.0, 0.86, 0.68), 0.9, (0, 0, 1.7))
     lamp("AREA", (1.4, -1.8, 1.8), 16, (0.55, 0.75, 1.0), 0.8, (0, 0, 1.5))
-    skin, cuff = clay("clayskin", (0.66, 0.36, 0.25), dent=0.0), clay("cuff", SHIRT_, 0.8, 0.1)
-    import hands as H
-    n, d = A([0.25, -0.55, 0.65]), A([-0.42, 0.62, 0.52])
-    HV, HF = H.place("point", A([0, 0, 0]), d / np.linalg.norm(d), n / np.linalg.norm(n), -1)[:2]
-    hand = mesh("hand", HV, HF, skin)
-    dn = d / np.linalg.norm(d)
-    arm = mesh("sleeve", *merge([capsule(-dn * 0.02, -dn * 0.55, 0.042, 0.070)]), cuff)
-    tip = HV[np.argmax(HV @ dn)]
-    camera((-0.02, -2.3, 1.98), (-0.06, 0, 1.82), 46, 4.0, (0, 0, 2.05))
+    cam = camera((-0.02, -2.3, 1.98), (-0.06, 0, 1.82), 46, 4.0, (0, 0, 2.05))
 
     def frame(t):
-        q = keys(t, (0.0, (0.55, -0.60, 1.55)), (0.75, (0.10, -0.075, 2.045)), (0.95, (0.10, -0.022, 2.075)), (1.15, (0.10, -0.075, 2.045)), (1.35, (0.10, -0.022, 2.075)), (1.55, (0.10, -0.075, 2.045)), (2.0, (0.30, -0.075, 2.045)), (2.2, (0.36, -0.022, 2.075)), (2.4, (0.36, -0.075, 2.045)), (2.6, (0.36, -0.022, 2.075)), (2.8, (0.36, -0.075, 2.045)), (3.6, (0.66, -0.55, 1.62)))
-        for o in (hand, arm):
-            o.location = V(tuple(q - tip))
+        k = float(keys(t, (0.3, 0.0), (3.5, 1.0)))
+        pos, look = A([-0.02, -2.48, 1.98]) * (1 - k) + A([-0.06, -2.10, 2.06]) * k, A([-0.06, 0, 1.82]) * (1 - k) + A([-0.06, 0, 1.96]) * k
+        cam.location = V(tuple(pos))
+        cam.rotation_euler = (V(tuple(look)) - V(tuple(pos))).to_track_quat("-Z", "Y").to_euler()
     return frame
 
 
@@ -486,74 +479,76 @@ def book_(col):
 
 
 def shot_cabin(full=False):
-    """The passengers: a calm cabin on a summer evening. full: every seat taken, and nobody smiling."""
+    """The passengers, every seat taken: a calm cabin on a summer evening. full: the same people once the engines have stopped, and nobody smiling."""
     wall, seat, bin_ = clay("wall", (0.62, 0.60, 0.54), 0.7, 0.08), clay("seat", (0.42, 0.045, 0.030), 0.8, 0.08), clay("bin", (0.70, 0.68, 0.62), 0.6, 0.08)
     world((0.75, 0.80, 0.9), 0.45)
     for s in (-1, 1):
         box((s * 1.27, 1.6, 1.4), (0.14, 7, 3.2), wall, 0.04)
         box((s * 0.95, 1.6, 2.22), (0.80, 7, 0.44), bin_, 0.10)
     box((0, 5.0, 1.4), (3, 0.1, 3.2), wall)
-    box((0, 1.6, 2.62), (3, 7, 0.10), wall)
+    box((0, 0.3, 2.62), (3, 9.6, 0.10), wall)
     box((0, 1.6, -0.05), (3, 9, 0.1), clay("carpet", (0.10, 0.13, 0.20), 0.95, 0.08))
     box((0, 4.9, 1.05), (0.42, 0.10, 2.1), clay("door", (0.35, 0.37, 0.38), 0.6, 0.08))
     for y in (-0.4, 1.0, 2.4):
         mesh("tube", *capsule((-0.12, y, 2.55), (0.12, y, 2.55), 0.03, 0.03), glow((1.0, 0.86, 0.66), 4))
-    X = (-0.87, -0.37, 0.37, 0.87)
+    X, RISE = (-0.87, -0.37, 0.37, 0.87), 0.20  # every row sits a little higher than the one before it, so that all sixteen faces are seen
+    red = (0.42, 0.045, 0.030)
     for r in range(4):
         for x in X:
-            box((x, 0.27 + 1.05 * r, 1.05), (0.44, 0.14, 1.0), seat, 0.07)
-            box((x, 0.25 + 1.05 * r, 1.60), (0.29, 0.10, 0.20), clay("rest", (0.72, 0.70, 0.62), 0.8, 0.0), 0.05)
+            box((x, 0.27 + 1.05 * r, 0.80 + RISE * r), (0.44, 0.14, 1.0), seat, 0.07)
+            box((x, 0.25 + 1.05 * r, 1.31 + RISE * r), (0.29, 0.10, 0.15), clay("rest", (0.72, 0.70, 0.62), 0.8, 0.0), 0.05)
     for x in X:  # the row in front, seen from behind
-        box((x, -0.80, 0.62), (0.46, 0.14, 0.92), seat, 0.07)
-    props.cabin_detail(X, (0.42, 0.045, 0.030))
-    C = [((0.10, 0.28, 0.30), "bun", "now", "tan", (0.05, 0.028, 0.015)), ((0.62, 0.36, 0.05), "crop", "lab", "brown", (0.02, 0.014, 0.01)), ((0.10, 0.16, 0.36), "ring", "lab", "fair", (0.36, 0.35, 0.33)), ((0.40, 0.10, 0.22), "bun", "now", "fair", (0.30, 0.13, 0.04)),
-         ((0.20, 0.30, 0.10), "part", "lab", "light", (0.04, 0.025, 0.015)), ((0.62, 0.60, 0.52), "bun", "now", "dark", (0.015, 0.012, 0.01)), ((0.35, 0.10, 0.04), "part", "lab", "fair", (0.12, 0.06, 0.03)), ((0.06, 0.20, 0.34), "crop", "lab", "tan", (0.03, 0.02, 0.012))]
+        box((x, -0.80, 0.52), (0.46, 0.14, 0.92), seat, 0.07)
+    props.cabin_detail(X, red, RISE)
+    # shirt or coat, hair, "now" a woman and "lab" a man, skin, hair colour, print
+    C = [((0.10, 0.28, 0.30), "bun", "now", "tan", (0.05, 0.028, 0.015), None), ((0.62, 0.36, 0.05), "crop", "lab", "brown", (0.02, 0.014, 0.01), ("stripes", (0.80, 0.74, 0.55))),
+         ((0.10, 0.16, 0.36), "ring", "lab", "fair", (0.36, 0.35, 0.33), ("check", (0.03, 0.05, 0.13))), ((0.40, 0.10, 0.22), "bun", "now", "fair", (0.30, 0.13, 0.04), ("dots", (0.80, 0.72, 0.66))),
+         ((0.20, 0.30, 0.10), "part", "lab", "light", (0.04, 0.025, 0.015), ("check", (0.55, 0.52, 0.30))), ((0.62, 0.60, 0.52), "bun", "now", "dark", (0.015, 0.012, 0.01), None),
+         ((0.42, 0.13, 0.04), "part", "lab", "fair", (0.12, 0.06, 0.03), ("stripes", (0.70, 0.60, 0.42))), ((0.06, 0.20, 0.34), "crop", "lab", "tan", (0.03, 0.02, 0.012), ("check", (0.62, 0.62, 0.58))),
+         ((0.55, 0.42, 0.08), "bob", "now", "fair", (0.42, 0.24, 0.07), None), ((0.30, 0.42, 0.50), "ring", "lab", "light", (0.05, 0.045, 0.04), None),
+         ((0.24, 0.10, 0.34), "bob", "now", "brown", (0.018, 0.013, 0.010), ("dots", (0.72, 0.66, 0.74))), ((0.52, 0.50, 0.44), "part", "lab", "tan", (0.025, 0.017, 0.012), ("stripes", (0.12, 0.20, 0.36))),
+         ((0.08, 0.30, 0.18), "crop", "lab", "fair", (0.36, 0.17, 0.05), None), ((0.50, 0.16, 0.10), "bun", "now", "light", (0.03, 0.02, 0.014), ("dots", (0.80, 0.74, 0.60))),
+         ((0.12, 0.13, 0.17), "part", "lab", "dark", (0.012, 0.010, 0.009), ("check", (0.42, 0.44, 0.50))), ((0.10, 0.34, 0.42), "bob", "now", "tan", (0.10, 0.045, 0.02), None)]
     P = []
-    for i, (c, h, sx, sk, hc) in enumerate(C):
-        kid = i == 1
-        P.append((Puppet(70 + i, sx, sk, h, hc, c, c if sx == "lab" else (0.62, 0.60, 0.54), (0.10, 0.10, 0.13), shirt=sx == "lab", size=0.78 if kid else 0.88), X[i % 4], 1.05 * (i // 4), kid))
-    if full:  # the two rows behind, with the colours dealt out differently
-        for i in range(8):
-            c, h, sx, sk, hc = C[(i * 3 + 5) % 8]
-            c = C[(i * 5 + 2) % 8][0]
-            P.append((Puppet(90 + i, sx, sk, h, hc, c, c if sx == "lab" else (0.62, 0.60, 0.54), (0.10, 0.10, 0.13), shirt=sx == "lab", size=0.92), X[i % 4], 1.05 * (2 + i // 4), False))
-    for (p, *_), (c, *_) in zip(P, C):  # sewn detail before the prints, so that pockets and collars stay plain
-        outfit.shirt(p, c, REST, "plain") if any(o.name.startswith("shirt") for o, *_ in p.parts) else outfit.coat(p, c, REST)
-    for i, (kind, c2) in {1: ("stripes", (0.80, 0.74, 0.55)), 2: ("check", (0.03, 0.05, 0.13)), 3: ("dots", (0.80, 0.72, 0.66)), 4: ("check", (0.55, 0.52, 0.30)), 6: ("stripes", (0.70, 0.60, 0.42)), 7: ("check", (0.62, 0.62, 0.58))}.items():
-        dress(P[i][0], kind, c2)
-    bk = book_((0.05, 0.22, 0.36))
-    lamp("AREA", (0, -2.6, 2.5), 60, (1.0, 0.88, 0.72), 1.2, (0, 0.4, 1.4))
-    lamp("AREA", (0, 1.7, 2.5), 20, (1.0, 0.88, 0.72), 0.8, (0, 1.7, 1.0))
-    camera(*(((0.0, -3.3, 2.16), (0.0, 0.5, 1.30), 40, 8.0, (0, 0.6, 1.4)) if full else ((0.0, -3.5, 1.98), (0.0, 0.5, 1.20), 50, 4.0, (0, 0.1, 1.4))))
-    if full:
-        bk.hide_render = True
-        for o in bk.children:
-            o.hide_render = True
+    for i, (c, h, sx, sk, hc, pr) in enumerate(C):
+        r, kid = i // 4, i == 1
+        p = Puppet(70 + i, sx, sk, h, hc, c, c if sx == "lab" else (0.62, 0.60, 0.54), (0.10, 0.10, 0.13), shirt=sx == "lab", size=0.78 if kid else (0.86, 0.87, 0.85)[i % 3])
+        P.append((p, X[i % 4], 1.05 * r, (0.16 if kid else 0.0) + RISE * r))
+        outfit.shirt(p, c, REST, "plain") if sx == "lab" else outfit.coat(p, c, REST)  # sewn detail before the prints, so that pockets and collars stay plain
+        if pr:
+            dress(p, *pr)
+    lamp("AREA", (0, -3.7, 2.45), 190, (1.0, 0.88, 0.72), 1.2, (0, 0.4, 1.4))
+    lamp("AREA", (0, 1.2, 2.5), 40, (1.0, 0.88, 0.72), 0.9, (0, 2.2, 1.3))
+    camera(*(((0.0, -2.95, 2.34), (0.0, 0.6, 1.27), 38, 9.0, (0, 0.9, 1.4)) if full else ((0.0, -3.3, 2.34), (0.0, 0.5, 1.27), 40, 9.0, (0, 0.7, 1.4))))
+    H = dict(L=(0.13, -0.30, 0.93), R=(-0.13, -0.30, 0.93))
+    seat_ = lambda x, y, z: (x + (0.060 if abs(x) > 0.5 else -0.010) * (1 if x > 0 else -1), y, z)  # noqa: E731
 
     def tense(t):
-        """Everybody looks up and around, one after another."""
-        for i, (p, x, y, kid) in enumerate(P):
-            a, d = 0.15 + 0.11 * ((i * 7) % 11), (0.42, -0.42, 0.15, -0.20)[(i * 3) % 4]
-            play(p, t, (x + (0.045 if abs(x) > 0.5 else -0.005) * (1 if x > 0 else -1), y, 0.16 if kid else 0.0), 0.0, 1 + i, L=(0.13, -0.30, 0.93), R=(-0.13, -0.30, 0.93), head=((a, (0.0, -0.06, 0)), (a + 0.7, (d, 0.06, 0.04 * (i % 3 - 1)))), gaze=((a, (0, 0)), (a + 0.4, (d, 0.2))), face=dict(plead=((a, 0.2), (a + 0.8, 0.8)), awe=((a, 0.0), (a + 0.8, 0.35))))
+        """The engines are silent: everybody looks up and around, one after another."""
+        for i, (p, x, y, z) in enumerate(P):
+            a, d = -0.35 + 0.09 * ((i * 7) % 11), (0.42, -0.42, 0.15, -0.20)[(i * 3) % 4]
+            play(p, t, seat_(x, y, z), 0.0, 1 + i, **H, head=((a, (0.0, -0.06, 0)), (a + 0.7, (d, 0.06, 0.04 * (i % 3 - 1)))), gaze=((a, (0, 0)), (a + 0.4, (d, 0.2))), face=dict(plead=((a, 0.4), (a + 0.6, 0.8)), awe=((a, 0.1), (a + 0.6, 0.35))))
     if full:
         return tense
 
+    book = book_((0.05, 0.22, 0.36))
+
     def frame(t):
-        for i, (p, x, y, kid) in enumerate(P):
-            z = 0.16 if kid else 0.0
-            kw = dict(head=(0.04 * (i % 3 - 1), -0.03, 0), face=dict(smile=0.35))
-            hands = dict(L=(0.13, -0.30, 0.93), R=(-0.13, -0.30, 0.93))
+        for i, (p, x, y, z) in enumerate(P):
+            kw, hands = dict(head=(0.05 * (i % 3 - 1), -0.03, 0), face=dict(smile=0.35)), H
             if i == 0:
                 hands, kw = dict(L=(0.12, -0.32, 1.02), R=(-0.12, -0.32, 1.02)), dict(head=(0, -0.30, 0), gaze=(0, -0.7), face=dict(focus=0.2, smile=0.2))
-            if kid:
+            elif i == 1:
                 kw = dict(head=((0.4, (-0.15, 0.0, 0)), (1.3, (0.55, 0.05, 0.0))), gaze=((0.3, (0, 0)), (0.8, (0.6, 0))), face=dict(smile=((0.6, 0.3), (1.4, 0.95))))
-            if i == 2:
+            elif i == 2:
                 kw = dict(head=((0.7, (0.05, -0.05, 0)), (1.7, (-0.45, -0.10, 0.0))), gaze=((0.7, (0, 0)), (1.2, (-0.6, -0.1))), face=dict(smile=((1.2, 0.2), (2.0, 0.9))))
-            if i == 3:
-                kw = dict(head=(0.12, -0.16, 0.22), face=dict(shut=1.0, smile=0.1))
-            play(p, t, (x + (0.045 if abs(x) > 0.5 else -0.005) * (1 if x > 0 else -1), y, z), 0.0, 1 + i, **hands, **kw)
-        b, yaw = P[0][0], 0.0
-        bk.location, bk.rotation_euler = V(tuple(world_of(b, yaw, (0, -0.42, 1.06)))), (-0.65, 0, 0)
+            elif i in (3, 9):
+                kw = dict(head=(0.12, -0.16, 0.22 if i == 3 else -0.20), face=dict(shut=1.0, smile=0.1))
+            elif i in (4, 7, 11, 13):  # neighbours chatting, or a look out of the window
+                d, a = (0.45, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -0.40, 0.0, 0.0, 0.0, 0.50, 0.0, 0.42)[i], 0.25 + 0.11 * i
+                kw = dict(head=((a, (0.0, -0.03, 0)), (a + 0.9, (d, 0.0, 0.03))), gaze=((a, (0, 0)), (a + 0.5, (d, 0))), face=dict(smile=((a, 0.3), (a + 0.9, 0.75))))
+            play(p, t, seat_(x, y, z), 0.0, 1 + i, **hands, **kw)
+        book.location, book.rotation_euler = V(tuple(world_of(P[0][0], 0.0, (0, -0.42, 1.06)))), (-0.65, 0, 0)
     return frame
 
 
