@@ -86,7 +86,7 @@ const CREDIT: Record<keyof typeof I, string> = {
   map1524: "Tenochtitlan, Nuremberg map, 1524 · Newberry Library · public domain",
   guillotine: "Guillotine, Geneva · MHM55 (CC BY-SA 4.0)",
   nintendo: "Nintendo hanafuda cards in a museum case · fuzzcat (CC BY 2.0)",
-  sultan: "Mehmed VI, 1918 · Bain News Service · public domain",
+  sultan: "Mehmed VI, c. 1918–22 · Bain News Service · public domain",
   tablet: "Cuneiform school tablet · The Met (CC0)",
   mammoth: "Woolly mammoth skeleton, Field Museum · Jonathan Chen (CC BY-SA 4.0)",
   trex: "T. rex skeleton cast, Kerala · Athulvis (CC BY-SA 4.0)",
@@ -492,7 +492,7 @@ const Ui: React.FC = () => {
       <Scene a={F.f4} b={F.five}>
         <Card img="tablet" a={F.f4} b={F.five} top={300} h={420} from="left" />
         <Card img="mammoth" a={F.mammoths - 14} b={F.five} top={760} h={420} from="right" />
-        <Tag from={F.people + 6} to={F.five} y={330} x={W / 2} text="WRITING BEGINS c. 3200 BC" size={42} tone="white" />
+        <Tag from={F.people + 6} to={F.five} y={330} x={W / 2} text="WRITING BEGINS c. 3100 BC" size={42} tone="white" />
         <Tag from={F.people + 14} to={F.five} y={640} x={W - 250} text="THIS TABLET: c. 2000–1500 BC" size={26} tone="ink" />
         <Tag from={F.mammoths - 8} to={F.five} y={790} x={W / 2} text="LAST MAMMOTHS c. 2000 BC" size={42} tone="white" />
         <Timeline
@@ -501,12 +501,12 @@ const Ui: React.FC = () => {
           t1={-1500}
           a={F.people + 4}
           ticks={[
-            { v: -3200, text: "3200 BC" },
+            { v: -3100, text: "3100 BC" },
             { v: -2000, text: "2000 BC" },
           ]}
           spans={[
-            { from: F.writing, a: -3200, b: -1500, color: COLOR.white },
-            { from: F.thousand - 4, a: -3200, b: -2000, color: COLOR.highlight, label: "1,000+ YEARS OVERLAP", labelY: 1258 },
+            { from: F.writing, a: -3100, b: -1500, color: COLOR.white },
+            { from: F.thousand - 4, a: -3100, b: -2000, color: COLOR.highlight, label: "1,000+ YEARS OVERLAP", labelY: 1258 },
           ]}
         />
       </Scene>
@@ -554,7 +554,6 @@ const Ui: React.FC = () => {
             </React.Fragment>
           );
         })}
-        <Tag from={F.which + 24} y={1340} text="COMMENT 1–5" size={64} tone="red" />
         <Credits a={F.which} b={F.follow} text="Photos: Hadrianus1959, Kleon3, fuzzcat, Jonathan Chen, Athulvis (CC BY / BY-SA)" />
       </Scene>
       <FollowCard from={F.follow} />

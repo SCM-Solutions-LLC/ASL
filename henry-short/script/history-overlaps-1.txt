@@ -28,9 +28,17 @@ Sources.
   the Ottoman Empire, whose forced abdication and exile in 1922"; the Grand National Assembly's vote "[Nov.]
   1, 1922, abolished the sultanate". Britannica, "Turkey: History": "abolish the sultanate (November 1,
   1922)".
-- CUN: Encyclopaedia Britannica, "Cuneiform", www.britannica.com/topic/cuneiform: "Emerging around 3200
-  BCE"; "evolved from pictographs of commodities around 3200 BCE"; Britannica, "Writing: Sumerian
-  writing": "the earliest writing system in the world was Sumerian script".
+- CUN: Encyclopaedia Britannica, "Writing: Sumerian writing" (D. R. Olson),
+  www.britannica.com/topic/writing/Sumerian-writing (the edited article, not the "Britannica AI" box):
+  "the earliest writing system in the world was Sumerian script"; "the historical record is much more
+  explicit after 3200 bce"; Sumerian tablets "date back to about 3100 bce". Britannica, "Cuneiform",
+  www.britannica.com/topic/cuneiform: origins go "approximately to the end of the 4th millennium bce".
+- NEWB: Newberry Library, "Europeans Invade the Aztec Empire", publications.newberry.org/aztecs/s2i1.html:
+  "Cortés' 1524 Map of Tenochtitlan", in Praeclara Ferdinādi Cortesii de Noua maris Oceani Hyspania
+  narratio (Nuremberg: Friedrich Peypus, 1524), Newberry Library Ayer 655.51 .C8 1524d. Source of the
+  on-screen credit "Tenochtitlan, Nuremberg map, 1524 · Newberry Library".
+- MEH-PHOTO: the Mehmed VI portrait is dated only "c. 1918–22" on screen, matching Britannica's own
+  caption of a photo of him (OTT page); the exact 1918 date rests on Commons only, so it is not shown.
 - MAM: Dehasque et al., "Temporal dynamics of woolly mammoth genome erosion prior to extinction", Cell
   187(14): 3531-3540 (2024), doi:10.1016/j.cell.2024.05.033 (abstract, PubMed 38942016): woolly mammoths
   "became isolated on Wrangel Island around 10,000 years ago and persisted for over 200 generations
@@ -57,10 +65,10 @@ Claims.
 7. "The Ottoman Empire kept its sultan for thirty-three more years": OTT (sultanate abolished
    1 November 1922); 1922 - 1889 = 33.
 8. "People were writing for over a thousand years while woolly mammoths were still alive": writing
-   began around 3200 BCE (CUN: cuneiform, the earliest writing system, "Emerging around 3200 BCE"); the
+   began around 3100 BCE (CUN: Sumerian script, the earliest writing system; tablets "about 3100 bce"); the
    last woolly mammoths, on Wrangel Island, became extinct around 4,000 years ago, about 2000 BCE (MAM).
-   3200 BCE to about 2000 BCE = about 1,200 years. "Over a thousand" stays true even if both dates move
-   by about 100 years. On screen: "WRITING BEGINS c. 3200 BC" and "LAST MAMMOTHS c. 2000 BC" (= about 4,000
+   3100 BCE to about 2000 BCE = about 1,100 years ("much more explicit after 3200 bce" gives up to
+   1,200). On screen: "WRITING BEGINS c. 3100 BC" and "LAST MAMMOTHS c. 2000 BC" (= about 4,000
    years ago, MAM).
 9. "T-rex lived about sixty-eight to sixty-six million years ago": TREX.
 10. "Stegosaurus? About a hundred and fifty million": STEG ("around 150 million years ago";
@@ -70,14 +78,14 @@ Claims.
 12. Closing question "So, which one broke your brain?": an open question about the five facts (G2).
 
 On-screen items (A6): every year or number shown is one of the spoken figures above, or follows
-from them: "33 YEARS" (1889 to 1922, OTT, NIN); "1,000+ YEARS OVERLAP" on a 3200 BC to 2000 BC
+from them: "33 YEARS" (1889 to 1922, OTT, NIN); "1,000+ YEARS OVERLAP" on a 3100 BC to 2000 BC
 timeline (claim 8); fact 5 timeline ticks "150M", "66–68M", "NOW" with spans "~80 MILLION YRS"
 (150 - 68 = 82; 145 - 68 = 77, so about 80) and "66–68 MILLION YRS" (TREX), and "T. REX IS CLOSER TO
 YOU" (claim 11). Labels: "TEACHING AT OXFORD BY 1096" over a present-day photo credited "Merton College,
-Oxford, photographed today" (the label dates the teaching, not the building); "AZTEC CAPITAL c. 1325" over the 1524 Nuremberg map;
+Oxford, photographed today" (the label dates the teaching, not the building); "AZTEC CAPITAL c. 1325" over the 1524 Nuremberg map (NEWB);
 "FRANCE'S LAST GUILLOTINE EXECUTION 1977"; a drawn cinema ticket "STAR WARS · IN CINEMAS · MAY 1977"
 (SW: first released 25 May 1977; no film imagery, copyright); "NINTENDO 1889"; "THE LAST OTTOMAN
-SULTAN" over a photo of Mehmed VI (OTT: last sultan); "WRITING BEGINS c. 3200 BC" and "LAST MAMMOTHS
+SULTAN" over a photo of Mehmed VI credited "c. 1918–22" (OTT: last sultan; MEH-PHOTO); "WRITING BEGINS c. 3100 BC" and "LAST MAMMOTHS
 c. 2000 BC" (MAM: about 4,000 years ago). The tablet shown is labelled "THIS TABLET: c. 2000–1500 BC"
 (The Met's own dating, "ca. 20th–16th century B.C.", Met Open Access DP360672). Photo credits are in
 public/SOURCES.json and kit_src/history-overlaps-1/LICENCES.md. Photos are

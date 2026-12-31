@@ -1,239 +1,247 @@
 {
   "script": "script/history-overlaps-1.txt",
-  "sha256": "2b369d731cf2dd6e6d3f203f8a076b26ad9f18c16b6bc5356292ffb178ab4b93",
-  "checked": "2026-12-30",
+  "sha256": "ce8dbfefcf3069f173e6e736061cfaffccf38c3ccdc1f4db6bba73e04491bab1",
+  "checked": "2026-12-31",
   "claims": [
     {
       "n": 1,
-      "claim": "Hook: \"Five history facts that will break your sense of time. And the last one is wild.\" A viewer who swipes at second two takes away only that five surprising history facts follow.",
+      "claim": "Hook: \"Five history facts that will break your sense of time. And the last one is wild.\" A viewer who swipes at second two takes away only that five surprising facts follow.",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "n/a (framing line; checked against the script itself)",
-      "note": "No factual content; nothing false is implied at second two (A4). Minor: fact 5 is palaeontology, not history, which is framing, not a factual error."
+      "source_checked": "n/a (framing line)",
+      "note": "No factual content, so nothing false is left with a viewer who leaves at second two (A4). Pedant's note only: fact 5 is palaeontology, not history; that is framing, not a factual error."
     },
     {
       "n": 2,
-      "claim": "\"5 HISTORY FACTS\" / \"THE LAST ONE IS WILD\" / \"THE WILD ONE\"",
-      "where": "on-screen: hook and fact-5 labels",
+      "claim": "\"5 HISTORY FACTS\" / \"THE LAST ONE IS WILD\" / \"THE WILD ONE\" / number badges 1/5 to 5/5",
+      "where": "on-screen: hook and fact labels",
       "verdict": "confirmed",
       "source_checked": "n/a (framing labels)",
-      "note": "Framing labels that repeat the hook. No figure or factual claim."
+      "note": "Repeat the hook; no figure or factual claim."
     },
     {
       "n": 3,
-      "claim": "Oxford was already teaching students in 1096.",
+      "claim": "\"Oxford was already teaching students in 1096.\"",
       "where": "spoken",
-      "verdict": "unverified",
-      "source_checked": "https://www.ox.ac.uk/about/the-university/history (attempted)",
-      "note": "www.ox.ac.uk blocked by this machine's network (proxy HTTP 403, connect_rejected). The quoted line ('teaching existed at Oxford in some form in 1096') could not be read. If it reads as quoted, 'already teaching ... in 1096' matches it; 'students' slightly sharpens 'teaching existed in some form', which is acceptable but should be re-read against the page."
+      "verdict": "confirmed",
+      "source_checked": "https://www.ox.ac.uk/about/the-university/history (via Firecrawl)",
+      "note": "Page, under \"1096 / Evidence of teaching\": \"There is no clear date of foundation but teaching existed at Oxford in some form in 1096.\" \"Already ... in 1096\" says teaching was going on by then, which matches; it does not claim a founding date."
     },
     {
       "n": 4,
-      "claim": "\"TEACHING AT OXFORD BY\" + \"1096\"",
-      "where": "on-screen: fact 1 label",
-      "verdict": "unverified",
-      "source_checked": "https://www.ox.ac.uk/about/the-university/history (attempted)",
-      "note": "Same source as the spoken claim; www.ox.ac.uk blocked (proxy HTTP 403)."
+      "claim": "\"TEACHING AT OXFORD BY\" + \"1096\" over a photo credited \"Merton College, Oxford, photographed today\"",
+      "where": "on-screen: fact 1 label and credit",
+      "verdict": "confirmed",
+      "source_checked": "https://www.ox.ac.uk/about/the-university/history (via Firecrawl)",
+      "note": "Label matches the source. Same page: Merton was established between 1249 and 1264, so the building is not from 1096; the credit \"photographed today\" says so and the label dates the teaching, not the building."
     },
     {
       "n": 5,
-      "claim": "Photo credit \"Merton College, Oxford (founded 1264), today\"",
-      "where": "on-screen: fact 1 photo credit",
-      "verdict": "unverified",
-      "source_checked": "https://www.ox.ac.uk/about/the-university/history; https://www.merton.ox.ac.uk/history-merton (both attempted)",
-      "note": "Both hosts blocked (proxy HTTP 403). Also note the SOURCES quote 'Established between 1249 and 1264' is about the first three colleges (University, Balliol, Merton) together, not Merton alone; 1264 for Merton needs a source that names Merton (e.g. Merton's own history page or its 1264 statutes)."
+      "claim": "\"The Aztec capital wasn't founded until around 1325.\"",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/place/Tenochtitlan (via Firecrawl)",
+      "note": "Britannica: \"Tenochtitlán, ancient capital of the Aztec empire ... it was founded c. 1325 in the marshes of Lake Texcoco.\" \"Around 1325\" matches \"c. 1325\"."
     },
     {
       "n": 6,
-      "claim": "The Aztec capital wasn't founded until around 1325.",
-      "where": "spoken",
-      "verdict": "unverified",
-      "source_checked": "https://www.britannica.com/place/Tenochtitlan (attempted)",
-      "note": "www.britannica.com blocked by this machine's network (proxy HTTP 403, connect_rejected); source not opened."
+      "claim": "\"AZTEC CAPITAL\" + \"c. 1325\" over the 1524 Nuremberg map of Tenochtitlan",
+      "where": "on-screen: fact 1 label",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/place/Tenochtitlan (via Firecrawl)",
+      "note": "Label matches Britannica (\"founded c. 1325\"). The map's own date is checked separately under its credit line."
     },
     {
       "n": 7,
-      "claim": "\"AZTEC CAPITAL\" + \"c. 1325\" over the 1524 Nuremberg map of Tenochtitlan",
-      "where": "on-screen: fact 1 label and map",
+      "claim": "Credit \"Tenochtitlan, Nuremberg map, 1524 · Newberry Library · public domain\"",
+      "where": "on-screen: credit line",
       "verdict": "unverified",
-      "source_checked": "https://www.britannica.com/place/Tenochtitlan (attempted)",
-      "note": "www.britannica.com blocked by this machine's network (proxy HTTP 403, connect_rejected); source not opened. The map's date and identification (1524 Nuremberg edition of Cortés's letters) has no entry in SOURCES; it rests on the image's own provenance/credit, which was not checked here."
+      "source_checked": "not opened (the Newberry Library record is not a cited source; only Wikimedia Commons is listed in public/SOURCES.json)",
+      "note": "The 1524 date and Newberry holding are not in the script's SOURCES block, and Commons is not an A2 source. Low risk, but A6 makes credit lines claims too. Fix: cite the Newberry Library catalogue record (or another library record of the 1524 Nuremberg edition of Cortés's second letter) in SOURCES."
     },
     {
       "n": 8,
-      "claim": "Implied by the pairing: teaching at Oxford predates the founding of the Aztec capital (1096 vs c. 1325).",
-      "where": "spoken + on-screen: fact 1",
-      "verdict": "unverified",
-      "source_checked": "depends on claims above",
-      "note": "Follows arithmetically if both dates hold; both sources were unreachable."
+      "claim": "\"France's last execution by guillotine? 1977.\"",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/topic/guillotine (via Firecrawl)",
+      "note": "Britannica: \"...with only eight executions occurring between 1965 and the last one in 1977. In September 1981 France outlawed capital punishment and abandoned the use of the guillotine.\" The BBC Witness History page cited for the exact date (10 September 1977) was not opened: the fetch was blocked in this session. That date is not spoken or shown, so it does not affect this verdict."
     },
     {
       "n": 9,
-      "claim": "France's last execution by guillotine? 1977.",
-      "where": "spoken",
-      "verdict": "unverified",
-      "source_checked": "https://www.britannica.com/topic/guillotine; https://www.bbc.com/audio/play/w3csv256 (both attempted)",
-      "note": "www.britannica.com and www.bbc.com blocked by this machine's network (proxy HTTP 403). Not opened."
+      "claim": "\"FRANCE'S LAST GUILLOTINE EXECUTION\" + \"1977\" over a guillotine photo (Geneva)",
+      "where": "on-screen: fact 2 label",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/topic/guillotine (via Firecrawl)",
+      "note": "Label matches Britannica. The photo is an object only, credited \"Guillotine, Geneva\"; it is not claimed to be the 1977 guillotine, and no execution is shown (C1)."
     },
     {
       "n": 10,
-      "claim": "\"FRANCE'S LAST GUILLOTINE EXECUTION\" + \"1977\" over a guillotine photo",
-      "where": "on-screen: fact 2 label",
-      "verdict": "unverified",
-      "source_checked": "https://www.britannica.com/topic/guillotine (attempted)",
-      "note": "www.britannica.com blocked by this machine's network (proxy HTTP 403, connect_rejected); source not opened."
+      "claim": "\"The same year Star Wars came out.\"",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/story/the-40th-anniversary-of-star-wars (via Firecrawl)",
+      "note": "Britannica: \"Star Wars—first released on May 25, 1977\". Same year as the 1977 execution."
     },
     {
       "n": 11,
-      "claim": "The same year Star Wars came out (1977).",
-      "where": "spoken",
-      "verdict": "unverified",
-      "source_checked": "https://www.britannica.com/story/the-40th-anniversary-of-star-wars (attempted)",
-      "note": "www.britannica.com blocked by this machine's network (proxy HTTP 403, connect_rejected); source not opened."
+      "claim": "Drawn cinema ticket \"ADMIT ONE / STAR WARS / IN CINEMAS · MAY 1977\"",
+      "where": "on-screen: fact 2 ticket",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/story/the-40th-anniversary-of-star-wars (via Firecrawl)",
+      "note": "First release 25 May 1977 (Britannica). Note: that was the US release; it opened in France later in 1977. The ticket names no country, so it stays true."
     },
     {
       "n": 12,
-      "claim": "Drawn cinema ticket \"ADMIT ONE / STAR WARS / IN CINEMAS · MAY 1977\"",
-      "where": "on-screen: fact 2 ticket",
-      "verdict": "unverified",
-      "source_checked": "https://www.britannica.com/story/the-40th-anniversary-of-star-wars (attempted)",
-      "note": "www.britannica.com blocked by this machine's network (proxy HTTP 403, connect_rejected); source not opened. Note when re-checking: 25 May 1977 is the US release; the film opened in France in October 1977. 'May 1977' is right only as the first release, which is how SOURCES frames it; the year match with the French execution holds either way."
+      "claim": "\"Nintendo was founded in 1889, making playing cards.\"",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nintendo.com/about (direct fetch)",
+      "note": "Nintendo: \"We've forged our own path since 1889, when we began making hanafuda playing cards in Kyoto, Japan.\" The SOURCES quote about Fusajiro Yamauchi was not in the text fetched from this page, but the 1889 hanafuda wording above supports the line as spoken."
     },
     {
       "n": 13,
-      "claim": "Nintendo was founded in 1889, making playing cards.",
-      "where": "spoken",
+      "claim": "\"NINTENDO\" + \"1889\" over Nintendo hanafuda cards, credited \"Nintendo hanafuda cards in a museum case\"",
+      "where": "on-screen: fact 3 label and credit",
       "verdict": "confirmed",
-      "source_checked": "https://www.nintendo.com/about",
-      "note": "Page: 'We've forged our own path since 1889, when we began making hanafuda playing cards in Kyoto, Japan' and '1889 Fusajiro Yamauchi began a small business manufacturing \"Hanafuda\" playing cards in Kyoto, Japan.' 'Founded in 1889, making playing cards' matches."
+      "source_checked": "https://www.nintendo.com/about (direct fetch)",
+      "note": "1889 matches. The credit does not say the cards are from 1889, so the picture does not imply that."
     },
     {
       "n": 14,
-      "claim": "\"NINTENDO\" + \"1889\"",
-      "where": "on-screen: fact 3 label",
+      "claim": "\"The Ottoman Empire kept its sultan for thirty-three more years.\"",
+      "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "https://www.nintendo.com/about",
-      "note": "As above."
+      "source_checked": "https://www.britannica.com/biography/Mehmed-VI (via Firecrawl)",
+      "note": "Britannica: \"The Grand National Assembly on Nov. 1, 1922, abolished the sultanate.\" From 1889 to November 1922 is 33 years."
     },
     {
       "n": 15,
-      "claim": "The Ottoman Empire kept its sultan for thirty-three more years (after 1889, i.e. until 1922).",
-      "where": "spoken",
-      "verdict": "unverified",
-      "source_checked": "https://www.britannica.com/biography/Mehmed-VI (attempted)",
-      "note": "www.britannica.com blocked by this machine's network (proxy HTTP 403, connect_rejected); source not opened. Arithmetic 1922 - 1889 = 33 is correct, but the 1922 abolition date was not read from the cited source."
+      "claim": "\"THE LAST OTTOMAN SULTAN\" over a portrait of Mehmed VI",
+      "where": "on-screen: fact 3 label",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/biography/Mehmed-VI (via Firecrawl)",
+      "note": "Britannica: Mehmed VI \"was the last sultan of the Ottoman Empire\" (sultan 1918-1922)."
     },
     {
       "n": 16,
-      "claim": "\"THE LAST OTTOMAN SULTAN\" (photo of Mehmed VI)",
-      "where": "on-screen: fact 3 label",
+      "claim": "Credit \"Mehmed VI, 1918 · Bain News Service · public domain\"",
+      "where": "on-screen: credit line",
       "verdict": "unverified",
-      "source_checked": "https://www.britannica.com/biography/Mehmed-VI (attempted)",
-      "note": "www.britannica.com blocked by this machine's network (proxy HTTP 403, connect_rejected); source not opened. The identity and date of the photo itself were not checked (no photo provenance in SOURCES)."
+      "source_checked": "not opened (only Wikimedia Commons is listed in kit_src/history-overlaps-1/LICENCES.md)",
+      "note": "The 1918 date comes from the Commons file page, which is not an A2 source. Britannica captions its own photo of him \"c. 1918–22\". Fix: confirm against the Library of Congress Bain collection record, or change the credit to \"Mehmed VI, c. 1918–22\"."
     },
     {
       "n": 17,
       "claim": "Timeline 1889 to 1922 labelled \"33 YEARS\"",
       "where": "on-screen: fact 3 timeline",
-      "verdict": "unverified",
-      "source_checked": "https://www.nintendo.com/about (1889 confirmed); https://www.britannica.com/biography/Mehmed-VI (attempted)",
-      "note": "1889 confirmed; 1922 unverified (britannica.com blocked). Arithmetic is right."
+      "verdict": "confirmed",
+      "source_checked": "https://www.nintendo.com/about (direct fetch); https://www.britannica.com/biography/Mehmed-VI (via Firecrawl)",
+      "note": "1922 - 1889 = 33 (Nintendo 1889; sultanate abolished 1 Nov 1922)."
     },
     {
       "n": 18,
-      "claim": "People were writing for over a thousand years while woolly mammoths were still alive.",
+      "claim": "\"People were writing for over a thousand years while woolly mammoths were still alive.\"",
       "where": "spoken",
-      "verdict": "unverified",
-      "source_checked": "https://www.britannica.com/topic/cuneiform (attempted); https://pubmed.ncbi.nlm.nih.gov/38942016/ (attempted); https://doi.org/10.1016/j.cell.2024.05.033 (attempted)",
-      "note": "www.britannica.com blocked (proxy 403); pubmed.ncbi.nlm.nih.gov returned a bot-check page ('Checking your browser'), no abstract; eutils.ncbi.nlm.nih.gov and linkinghub.elsevier.com (DOI target) blocked (proxy 403). Neither the c. 3200 BCE start of writing nor the c. 4,000-years-ago extinction was read. Note for re-check: '4,000 years ago' in a radiocarbon context is usually cal BP (before 1950), i.e. about 2050 BCE, giving ~1,150 years, still over a thousand; the SOURCES claim that it 'stays true even if both dates move by about 100 years' is only just true (1,200 - 200 = 1,000)."
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/topic/cuneiform and https://www.britannica.com/topic/writing/Sumerian-writing (via Firecrawl); doi:10.1016/j.cell.2024.05.033, abstract at https://pubmed.ncbi.nlm.nih.gov/38942016/ (via Firecrawl)",
+      "note": "Writing: Britannica's \"Writing\" article says Sumerian clay tablets \"date back to about 3100 bce\", and \"the historical record is much more explicit after 3200 bce\". The \"Cuneiform\" article says its origins go back \"approximately to the end of the 4th millennium bce\". Mammoths: Dehasque et al. 2024 abstract, \"becoming extinct around 4,000 years ago\", which is about 2000 BCE. The overlap is about 1,050 years from 3100 BCE and about 1,200 from 3200 BCE, so \"over a thousand\" holds either way, but the margin from 3100 BCE is thin. See the SOURCES fix under claim 19."
     },
     {
       "n": 19,
       "claim": "\"WRITING BEGINS c. 3200 BC\"",
       "where": "on-screen: fact 4 label",
-      "verdict": "unverified",
-      "source_checked": "https://www.britannica.com/topic/cuneiform (attempted)",
-      "note": "www.britannica.com blocked by this machine's network (proxy HTTP 403, connect_rejected); source not opened."
+      "verdict": "fix",
+      "source_checked": "https://www.britannica.com/topic/cuneiform and https://www.britannica.com/topic/writing/Sumerian-writing (via Firecrawl)",
+      "note": "The figure can stand, but the SOURCES entry CUN has to change. Both quotes it gives for 3200 (\"Emerging around 3200 BCE\"; \"evolved from pictographs of commodities around 3200 BCE\") come from Britannica's \"Britannica AI\" question box, which the page labels \"Created from Britannica articles using AI. AI can make mistakes, so verify using Britannica articles.\" That box is not the edited article, so it fails A2. The edited text says origins go \"approximately to the end of the 4th millennium bce\" (Cuneiform), and \"the historical record is much more explicit after 3200 bce\" with tablets \"about 3100 bce\" (Writing, D. R. Olson). Change: in CUN, replace the AI-box quotes with the edited text from the Writing article. \"c. 3200 BC\" is supported by that text; \"c. 3100 BC\" would be the narrower reading."
     },
     {
       "n": 20,
-      "claim": "\"LAST MAMMOTHS c. 2000 BC\"",
+      "claim": "\"THIS TABLET: c. 2000–1500 BC\" over a Met cuneiform school tablet",
       "where": "on-screen: fact 4 label",
-      "verdict": "unverified",
-      "source_checked": "https://pubmed.ncbi.nlm.nih.gov/38942016/; https://doi.org/10.1016/j.cell.2024.05.033 (attempted)",
-      "note": "PubMed served a bot-check page; DOI target linkinghub.elsevier.com and eutils.ncbi.nlm.nih.gov blocked (proxy 403). Abstract not read."
+      "verdict": "confirmed",
+      "source_checked": "https://www.metmuseum.org/art/collection/search?q=student+exercise+tablet+cuneiform (via Firecrawl; result: object 321878, image DP360672)",
+      "note": "The Met lists \"Cuneiform tablet: student exercise tablet\", Babylonian, image DP360672 (object 321878), as \"ca. 20th–16th century BCE\", which is c. 2000–1500 BC."
     },
     {
       "n": 21,
-      "claim": "Timeline 3200 BC to 2000 BC labelled \"1,000+ YEARS OVERLAP\"",
-      "where": "on-screen: fact 4 timeline",
-      "verdict": "unverified",
-      "source_checked": "depends on CUN and MAM (both unreachable)",
-      "note": "Arithmetic (about 1,200 years) is right if both endpoints hold."
+      "claim": "\"LAST MAMMOTHS c. 2000 BC\"",
+      "where": "on-screen: fact 4 label",
+      "verdict": "confirmed",
+      "source_checked": "doi:10.1016/j.cell.2024.05.033, abstract at https://pubmed.ncbi.nlm.nih.gov/38942016/ (via Firecrawl)",
+      "note": "Abstract: woolly mammoths \"became isolated on Wrangel Island around 10,000 years ago and persisted for over 200 generations before becoming extinct around 4,000 years ago\". About 4,000 years ago is c. 2000 BC. The label says \"last\", which fits a population that survived only on Wrangel Island."
     },
     {
       "n": 22,
-      "claim": "T-rex lived about sixty-eight to sixty-six million years ago.",
-      "where": "spoken",
+      "claim": "Timeline 3200 BC to 2000 BC labelled \"1,000+ YEARS OVERLAP\"",
+      "where": "on-screen: fact 4 timeline",
       "verdict": "confirmed",
-      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html",
-      "note": "Page: 'When it lived: Late Cretaceous, 68–66 million years ago'. Matches."
+      "source_checked": "https://www.britannica.com/topic/cuneiform and https://www.britannica.com/topic/writing/Sumerian-writing (via Firecrawl); doi:10.1016/j.cell.2024.05.033, abstract at https://pubmed.ncbi.nlm.nih.gov/38942016/ (via Firecrawl)",
+      "note": "3200 - 2000 = 1,200 years, and still about 1,050 from 3100 BCE. Depends on claim 19's SOURCES fix for the 3200 end."
     },
     {
       "n": 23,
-      "claim": "Stegosaurus? About a hundred and fifty million (years ago).",
+      "claim": "\"T-rex lived about sixty-eight to sixty-six million years ago.\"",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/stegosaurus.html",
-      "note": "Page: 'When it lived: Late Jurassic, 152–145 million years ago'. 'About 150 million' is a fair rounding of that range (A3). The NHM 2014 news item quoted in SOURCES has no URL and was not opened; not needed."
+      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html (direct fetch)",
+      "note": "NHM: \"When it lived: Late Cretaceous, 68–66 million years ago\"."
     },
     {
       "n": 24,
-      "claim": "So T-rex lived closer in time to you than to Stegosaurus.",
+      "claim": "\"Stegosaurus? About a hundred and fifty million.\"",
       "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html; https://www.nhm.ac.uk/discover/dino-directory/stegosaurus.html",
-      "note": "Worst case from NHM ranges: Stegosaurus to T. rex at least 145 - 68 = 77 Myr; T. rex to now at most 68 Myr. 77 > 68, so the claim holds for every pairing within both ranges."
+      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/stegosaurus.html (direct fetch)",
+      "note": "NHM: \"When it lived: Late Jurassic, 152–145 million years ago\". \"About 150\" is inside that range. The NHM 2014 news item in SOURCES was not opened; it was not needed."
     },
     {
       "n": 25,
-      "claim": "\"MILLIONS OF YEARS AGO\" axis; ticks \"150M\", \"66–68M\", \"NOW\"; labels \"STEGOSAURUS\", \"T. REX\", \"YOU\"",
-      "where": "on-screen: fact 5 timeline",
+      "claim": "\"So T-rex lived closer in time to you than to Stegosaurus.\"",
+      "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html; https://www.nhm.ac.uk/discover/dino-directory/stegosaurus.html",
-      "note": "150M is within 152–145 Ma; 66–68M matches 68–66 Ma."
+      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html (direct fetch); https://www.nhm.ac.uk/discover/dino-directory/stegosaurus.html (direct fetch)",
+      "note": "T. rex to today: at most 68 Myr. Stegosaurus to T. rex: at least 145 - 68 = 77 Myr. 77 > 68 for any pairing inside the NHM ranges."
     },
     {
       "n": 26,
-      "claim": "Span 150M to 66–68M labelled \"~80 MILLION YRS\"",
+      "claim": "\"MILLIONS OF YEARS AGO\" axis; ticks \"150M\", \"66–68M\", \"NOW\"; labels \"STEGOSAURUS\", \"T. REX\", \"YOU\"",
       "where": "on-screen: fact 5 timeline",
       "verdict": "confirmed",
-      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html; https://www.nhm.ac.uk/discover/dino-directory/stegosaurus.html",
-      "note": "From the ticks shown: 150 - 68 = 82 to 150 - 66 = 84; over the full NHM ranges 77 to 86. '~80' is a fair rounding."
+      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html (direct fetch); https://www.nhm.ac.uk/discover/dino-directory/stegosaurus.html (direct fetch)",
+      "note": "150M is inside 152–145 Ma; 66–68M matches NHM."
     },
     {
       "n": 27,
-      "claim": "Span 66–68M to now labelled \"66–68 MILLION YRS\"",
+      "claim": "Span 150M to 66–68M labelled \"~80 MILLION YRS\"",
       "where": "on-screen: fact 5 timeline",
       "verdict": "confirmed",
-      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html",
-      "note": "Matches 68–66 million years ago."
+      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html (direct fetch); https://www.nhm.ac.uk/discover/dino-directory/stegosaurus.html (direct fetch)",
+      "note": "The gap runs from 77 (145-68) to 86 (152-66) Myr; 150-68 = 82. \"~80\" is fair."
     },
     {
       "n": 28,
-      "claim": "\"T. REX IS CLOSER TO YOU\"",
-      "where": "on-screen: fact 5 label",
+      "claim": "Span 66–68M to now labelled \"66–68 MILLION YRS\"; \"T. REX IS CLOSER TO YOU\"",
+      "where": "on-screen: fact 5 timeline",
       "verdict": "confirmed",
-      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html; https://www.nhm.ac.uk/discover/dino-directory/stegosaurus.html",
-      "note": "Same reasoning as the spoken claim (77 > 68 in the worst case)."
+      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html (direct fetch); https://www.nhm.ac.uk/discover/dino-directory/stegosaurus.html (direct fetch)",
+      "note": "Matches NHM and the arithmetic in claim 24."
     },
     {
       "n": 29,
-      "claim": "Closing: \"So, which one broke your brain?\" / \"COMMENT 1–5\"",
-      "where": "spoken + on-screen: end card",
+      "claim": "\"So, which one broke your brain?\"",
+      "where": "spoken",
       "verdict": "confirmed",
-      "source_checked": "n/a (call to action)",
-      "note": "No factual content."
+      "source_checked": "n/a (closing question)",
+      "note": "Open question; no factual claim (G2)."
+    },
+    {
+      "n": 30,
+      "claim": "\"COMMENT 1–5\"",
+      "where": "on-screen: end card",
+      "verdict": "confirmed",
+      "source_checked": "n/a (no factual claim)",
+      "note": "No factual content. Outside section A: GUARDRAILS E2 bans \"comment X\" engagement bait, and this card may fall under that. The reviewer should decide."
     }
   ]
 }
