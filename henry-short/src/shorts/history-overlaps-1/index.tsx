@@ -82,11 +82,11 @@ const I = {
   steg: "img/history-overlaps-1/stegosaurus.jpg",
 };
 const CREDIT: Record<keyof typeof I, string> = {
-  merton: "Merton College, Oxford, photographed today · Hadrianus1959 (CC BY-SA 4.0)",
+  merton: "Merton College, Oxford, modern photo · Hadrianus1959 (CC BY-SA 4.0)",
   map1524: "Tenochtitlan, Nuremberg map, 1524 · Newberry Library · public domain",
   guillotine: "Guillotine, Geneva · MHM55 (CC BY-SA 4.0)",
   nintendo: "Nintendo hanafuda cards in a museum case · fuzzcat (CC BY 2.0)",
-  sultan: "Mehmed VI, c. 1918–22 · Bain News Service · public domain",
+  sultan: "Mehmed VI · Bain News Service · public domain",
   tablet: "Cuneiform school tablet · The Met (CC0)",
   mammoth: "Woolly mammoth skeleton, Field Museum · Jonathan Chen (CC BY-SA 4.0)",
   trex: "T. rex skeleton cast, Kerala · Athulvis (CC BY-SA 4.0)",
