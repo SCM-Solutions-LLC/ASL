@@ -10,7 +10,7 @@ out, seed = Path(sys.argv[1]), int(sys.argv[2]); out.mkdir(exist_ok=True, parent
 lines = Path("script/sunken-ship-survivor.txt").read_text().split("\n---\n")[0].strip().split("\n")
 pick = [int(x) for x in sys.argv[3:]] or range(len(lines))
 V = "public/vo/voice/huhnestly-narrator-male"
-SAY = {"Okene": "Okeh-neh"}  # spoken form only: three syllables
+SAY = {"Okene": "Oh Kenneh"}  # spoken form only: three syllables
 torch.set_num_threads(4)
 m = Qwen3TTSModel.from_pretrained(snapshot_download("Qwen/Qwen3-TTS-12Hz-1.7B-Base"), device_map="cpu", dtype=torch.float32)
 p = m.create_voice_clone_prompt(ref_audio=V + ".wav", ref_text=Path(V + ".txt").read_text().strip(), x_vector_only_mode=False)

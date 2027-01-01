@@ -49,7 +49,7 @@ void main(){
 const FRAG = `precision highp float; precision highp sampler2D;
 layout(location=0) out vec4 oC; layout(location=1) out vec4 oN;
 in vec3 vW,vN,vO,vC; in float vZ;
-uniform vec3 uFoamC,uCol,uEmit,uUp,uDn,uFog,uWaterC,uRimC; uniform float uTex,uTexS,uSpec,uRim,uId,uT,uFogD,uCaus,uShOn,uNoFog,uStreak,uGrime,uSoft,uTile,uWarm,uFoam; uniform vec4 uWater; uniform mat4 uShM; uniform sampler2D uSh;
+uniform vec3 uFoamC,uCol,uEmit,uUp,uDn,uFog,uWaterC,uRimC; uniform float uTex,uTexS,uSpec,uRim,uId,uT,uFogD,uCaus,uShOn,uNoFog,uStreak,uGrime,uSoft,uTile,uWarm,uFoam,uVC; uniform vec4 uWater; uniform mat4 uShM; uniform sampler2D uSh;
 uniform vec3 uLP[${NL}],uLD[${NL}],uLC[${NL}]; uniform vec4 uLR[${NL}];
 ${NOISE}
 float shadow(vec3 p,float nl){ if(uShOn<.5) return 1.; vec4 q=uShM*vec4(p,1.); if(q.w<=0.) return 1.; vec3 s=q.xyz/q.w*.5+.5; if(s.x<0.||s.x>1.||s.y<0.||s.y>1.) return 1.; s.xy+=(vec2(n3(p*16.),n3(p*16.+9.))-.5)*.006; float d=q.w,b=.025+.05*(1.-nl),a=0.; for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++){vec2 c=s.xy*2048.+vec2(i,j)*1.3-.5,f=fract(c); ivec2 k=ivec2(c); float e=texelFetch(uSh,k,0).r+b<d?0.:1.,g=texelFetch(uSh,k+ivec2(1,0),0).r+b<d?0.:1.,h=texelFetch(uSh,k+ivec2(0,1),0).r+b<d?0.:1.,m=texelFetch(uSh,k+ivec2(1,1),0).r+b<d?0.:1.; a+=mix(mix(e,g,f.x),mix(h,m,f.x),f.y);} return smoothstep(.3,.7,a/25.); }
@@ -63,7 +63,7 @@ void main(){
   for(int i=0;i<${NL};i++){ vec3 L=uLP[i]-vW; float d=length(L); L/=d; vec4 R=uLR[i]; if(d>R.x) continue; float a=1.-d/R.x; a=a*a*(1.+.6*a); float cn=dot(-L,uLD[i]); float cone=.45*st(R.y,cn+bb*.05,.012)+.55*st(R.z,cn+bb*.05,.02); if(R.y<-1.) cone=1.;
     float nl=dot(N,L); float sh=i==0?shadow(vW+N*.01,max(nl,0.)):1.; float w=.018+uSoft; float tn=.42*st(.04,nl+bb,w)+.33*st(.36,nl+bb,w)+.25*st(.72,nl+bb,w); tn*=sh;
     c+=alb*uLC[i]*tn*a*cone*1.9; vec3 H=normalize(L+E); c+=uLC[i]*uSpec*st(.5,pow(max(dot(N,H),0.),38.)+bb*.5,.05)*a*cone*sh*step(0.,nl); }
-  float fr=1.-max(dot(N,E),0.); c+=uRimC*uRim*st(.66,fr+bb*.4,.03)*(.35+.65*st(.5,.5+.5*N.y,.1));
+  float fr=1.-max(dot(N,E),0.); vec3 rc=uVC>.5?uRimC*(.10+2.2*alb):uRimC; c+=rc*uRim*st(uVC>.5?.80:.66,fr+bb*.4,.03)*(.35+.65*st(.5,.5+.5*N.y,.1));  // on people the edge light keeps the skin's own colour
   float uw=step(vW.y,uWater.x); if(uWater.y>0.){ c=mix(c,c*uWaterC*1.25+uWaterC*.05,uw*uWater.y); float wl=abs(vW.y-uWater.x-.012*sin(vW.x*7.+uT*1.3)); c+=uWaterC*.7*(1.-st(.012,wl,.004)); }
   if(uCaus>0.) c+=uWaterC*uCaus*st(.28,caus(vW.xz*1.1+vW.y*.5,uT),.05)*(.25+.75*max(N.y,0.))*mix(1.,uw,step(.01,uWater.y));
   c+=uEmit; c=mix(c,uFog,(1.-exp(-vZ*uFogD))*(1.-uNoFog)); oC=vec4(c,uId); oN=vec4(N,vZ);

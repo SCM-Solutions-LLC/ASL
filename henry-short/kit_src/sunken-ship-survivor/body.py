@@ -115,9 +115,19 @@ def eye(s):
         d = P-c; d /= np.linalg.norm(d, axis=1)[:, None]; a = np.degrees(np.arccos(np.clip(d[:, 2], -1, 1))); col = np.tile(hexc("d9d2c4"), (len(P), 1)); col[a < 27] = hexc("3a2214"); col[a < 13] = hexc("0c0807"); return col
     return bake("eye"+s, fs, paint=p, sub=2, bone="head")
 hipx = hip[1]
-tee = bake("tee", [f for f in tights if waist-.10 < cen(f)[1] < nk+.03 and not sleeve(f, .62)], offs=loose, paint=lambda P, n: np.tile(hexc("b9ae94"), (len(P), 1)))
-pants = bake("pants", [f for f in tights if joint("joint-l-ankle")[1]+.03 < cen(f)[1] < waist and abs(cen(f)[0]) < .28], offs=lambda P, n: n*(.012+.006*noise(P, 27)+.014*ss(hipx, .1, P[:, 1]))[:, None], paint=lambda P, n: np.tile(hexc("3a4a55"), (len(P), 1)))
+def drape(f, lo):   # cloth hangs straight across the back of the hips instead of following the body
+    def g(P, n):
+        o = f(P, n); Q = P+o; back = (Q[:, 2] < hips[2]) & (abs(Q[:, 0]) < .085) & (Q[:, 1] > lo) & (Q[:, 1] < waist+.10)
+        for k in np.flatnonzero(back): o[k, 2] += .9*(Q[(abs(Q[:, 1]-Q[k, 1]) < .025) & back][:, 2].min()-Q[k, 2])
+        return o
+    return g
+hips = (joint("joint-l-upper-leg")+joint("joint-r-upper-leg"))/2
+tee = bake("tee", [f for f in tights if waist-.12 < cen(f)[1] < nk+.03 and not sleeve(f, .62)], offs=drape(loose, 0), paint=lambda P, n: np.tile(hexc("b9ae94"), (len(P), 1)))
+pants = bake("pants", [f for f in tights if joint("joint-l-ankle")[1]+.03 < cen(f)[1] < waist and abs(cen(f)[0]) < .28], offs=drape(lambda P, n: n*(.012+.006*noise(P, 27)+.014*ss(hipx, .1, P[:, 1]))[:, None], hips[1]-.06), paint=lambda P, n: np.tile(hexc("3a4a55"), (len(P), 1)))
+calm = V.copy()   # the last shot's diver smiles
+for n, k in (("mouth-corner-puller", 1.0), ("mouth-angles-up", .5)): q, d = tgt(n); V[q] += d*S*k
 headonly = bake("headonly", [f for f in body if cen(f)[1] > nk+.0 and abs(cen(f)[0]) < .2], paint=skin)
+V[:] = calm
 parts = [tee, pants, headonly, man, trunks, suit, glove, boots, eye("l"), eye("r"), bake("teeth", G["helper-upper-teeth"], bone="head", paint=lambda P, n: np.tile(hexc("d8d0c0"), (len(P), 1)))]
 blob, head_, at = b"", [], 0
 def put(a):

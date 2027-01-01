@@ -28,7 +28,7 @@ export class Person {
   limb(a, b, c, target, pole) {
     const S = this.frame(a).p, l1 = this.rest[b].distanceTo(this.rest[a]), l2 = this.rest[c].distanceTo(this.rest[b]); const d = target.clone().sub(S); let L = Math.min(d.length(), (l1 + l2) * .997); d.normalize(); const k = (l1 * l1 - l2 * l2 + L * L) / (2 * L), h = Math.sqrt(Math.max(l1 * l1 - k * k, 0)); const p = pole.clone().sub(S); p.addScaledVector(d, -p.dot(d)).normalize(); const E = S.clone().addScaledVector(d, k).addScaledVector(p, h); this.aim(a, b, E); this.aim(b, c, S.clone().addScaledVector(d, L)); return E;
   }
-  hand0(s) { const f = this.rest[`finger3-1.${s}`].clone().sub(this.rest[`wrist.${s}`]).normalize(), a = this.rest[`finger2-1.${s}`].clone().sub(this.rest[`finger5-1.${s}`]); const n = s === "R" ? f.clone().cross(a) : a.clone().cross(f); n.addScaledVector(f, -n.dot(f)).normalize(); return [f, n]; }
+  hand0(s) { const f = this.rest[`finger3-1.${s}`].clone().sub(this.rest[`wrist.${s}`]).normalize(), a = this.rest[`finger2-1.${s}`].clone().sub(this.rest[`finger5-1.${s}`]); const n = s === "R" ? a.clone().cross(f) : f.clone().cross(a); /* out of the palm */ n.addScaledVector(f, -n.dot(f)).normalize(); return [f, n]; }
   // wrist point, elbow direction point, where the fingers point, where the palm faces (all in the figure's space)
   arm(s, wrist, pole, f, n, lift = 0) {
     if (lift) this.turn(`clavicle.${s}`, 0, 0, (s === "L" ? 1 : -1) * lift);
