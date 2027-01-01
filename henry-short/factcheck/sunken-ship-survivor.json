@@ -1,0 +1,319 @@
+{
+  "script": "script/sunken-ship-survivor.txt",
+  "sha256": "2b8f8eddabef9db08b310fa67500f44cdc1a6e37f2f8671aab4a142b1a1ac9df",
+  "checked": "2027-01-01",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "A diver is searching a sunken ship for bodies.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.ksl.com/article/27984260",
+      "note": "AP: rescuers 'were looking only for bodies'. BBC agrees ('body recovery job'). 'Ship' for a tugboat is everyday usage, and the script says tugboat later."
+    },
+    {
+      "n": 2,
+      "claim": "He reaches for a hand. And the hand grabs him back.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.theguardian.com/lifeandstyle/2023/sep/26/i-survived-three-days-in-a-capsized-boat-on-the-ocean-floor-praying-in-my-air-bubble",
+      "note": "Guardian: the helmet video shows the palm in the water, then 'Okene's hand grabs his'. AP: 'When he brought his hand close to me, I pulled on his hand.'"
+    },
+    {
+      "n": 3,
+      "claim": "Hook as a whole, for a viewer who leaves after two seconds: a diver looking for bodies in a wreck finds a hand that grabs him.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.ksl.com/article/27984260",
+      "note": "True as stated; nothing later has to correct it (A4)."
+    },
+    {
+      "n": 4,
+      "claim": "This man has been at the bottom of the sea for about sixty hours.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.bbc.com/news/world-africa-22888828",
+      "note": "BBC: 60 hours. LLNL text: 60-hour ordeal. DCN: 62 hours. AP and Guardian say three days / nearly three days; 'about sixty' follows the specific figures."
+    },
+    {
+      "n": 5,
+      "claim": "It's May 2013, off the coast of Nigeria.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.bbc.com/news/world-africa-22888828",
+      "note": "BBC: 26 May, about 32 km (20 miles) off Nigeria. DCN gives the same date and about 30 km."
+    },
+    {
+      "n": 6,
+      "claim": "MAY 2013",
+      "where": "on-screen: MAY 2013",
+      "verdict": "confirmed",
+      "source_checked": "https://www.bbc.com/news/world-africa-22888828",
+      "note": "Capsized 26 May 2013."
+    },
+    {
+      "n": 7,
+      "claim": "Harrison Okene is the cook on a tugboat.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.bbc.com/news/world-africa-22888828",
+      "note": "BBC: working as a cook on the tug Jascon-4. AP and Guardian agree."
+    },
+    {
+      "n": 8,
+      "claim": "HARRISON OKENE",
+      "where": "on-screen: HARRISON OKENE",
+      "verdict": "confirmed",
+      "source_checked": "https://www.bbc.com/news/world-africa-22888828",
+      "note": "Spelling matches BBC, AP and Guardian."
+    },
+    {
+      "n": 9,
+      "claim": "The sea flips the tugboat upside down.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.theguardian.com/lifeandstyle/2023/sep/26/i-survived-three-days-in-a-capsized-boat-on-the-ocean-floor-praying-in-my-air-bubble",
+      "note": "Guardian: a 'freak wave hit the tugboat' and 'turned it upside down'. BBC: capsized in heavy swells. AP (sudden lurch) and DCN (ran into difficulties while towing) name no cause and do not contradict it."
+    },
+    {
+      "n": 10,
+      "claim": "Within minutes, it's lying on the seabed.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.theguardian.com/lifeandstyle/2023/sep/26/i-survived-three-days-in-a-capsized-boat-on-the-ocean-floor-praying-in-my-air-bubble",
+      "note": "Guardian, Okene: 'One minute, two minutes', then he felt it touch the seabed. His own recollection."
+    },
+    {
+      "n": 11,
+      "claim": "The wreck is a hundred feet down.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.ksl.com/article/27984260",
+      "note": "AP: about 100 feet (30 m). BBC gives 30 m (98 ft)."
+    },
+    {
+      "n": 12,
+      "claim": "100 FEET DOWN",
+      "where": "on-screen: 100 FEET DOWN",
+      "verdict": "confirmed",
+      "source_checked": "https://www.ksl.com/article/27984260",
+      "note": "About 100 feet (30 m); 98 ft in BBC is the same depth converted exactly."
+    },
+    {
+      "n": 13,
+      "claim": "Water sweeps him into a tiny bathroom.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.theguardian.com/lifeandstyle/2023/sep/26/i-survived-three-days-in-a-capsized-boat-on-the-ocean-floor-praying-in-my-air-bubble",
+      "note": "Guardian: 'the force of the water swept him into another toilet'. NatGeo calls it a four-foot bathroom."
+    },
+    {
+      "n": 14,
+      "claim": "The water rises around him but can't fill the room, because air is trapped in there with him.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.theguardian.com/lifeandstyle/2023/sep/26/i-survived-three-days-in-a-capsized-boat-on-the-ocean-floor-praying-in-my-air-bubble",
+      "note": "Guardian: the water rose but 'the bathroom did not fill completely'; 'Some had to be trapped inside'. DCN: air pocket in an intact compartment. Guardian also says the level kept rising; the script does not say it stopped."
+    },
+    {
+      "n": 15,
+      "claim": "AIR",
+      "where": "on-screen: AIR",
+      "verdict": "confirmed",
+      "source_checked": "https://www.offshore-energy.biz/2013/06/10/dcn-divers-rescue-survivor-from-jascon-4-nigeria",
+      "note": "DCN: trapped in an air pocket."
+    },
+    {
+      "n": 16,
+      "claim": "The trapped air is why he can breathe.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.bbc.com/news/world-africa-22888828",
+      "note": "BBC: 'trapped in an air pocket and able to breathe'."
+    },
+    {
+      "n": 17,
+      "claim": "You would not run out of oxygen first; something else gets you first.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nationalgeographic.com/adventure/article/131204-nigerian-air-bubble-survival-shipwreck-viral-video-science",
+      "note": "NatGeo, Hexdall: carbon dioxide reaches a toxic level 'before you use up the oxygen'. LLNL text says the same."
+    },
+    {
+      "n": 18,
+      "claim": "Every breath out adds carbon dioxide, and it can knock you out while there's still oxygen left.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nationalgeographic.com/adventure/article/131204-nigerian-air-bubble-survival-shipwreck-viral-video-science",
+      "note": "NatGeo: breathing adds carbon dioxide; at 70,000 ppm 'you lose consciousness pretty rapidly', before the oxygen is used up."
+    },
+    {
+      "n": 19,
+      "claim": "CARBON DIOXIDE",
+      "where": "on-screen: CARBON DIOXIDE",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nationalgeographic.com/adventure/article/131204-nigerian-air-bubble-survival-shipwreck-viral-video-science",
+      "note": "Correct gas for this beat."
+    },
+    {
+      "n": 20,
+      "claim": "One expert estimated he had about seventy-nine hours.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nationalgeographic.com/adventure/article/131204-nigerian-air-bubble-survival-shipwreck-viral-video-science",
+      "note": "NatGeo, Hexdall: 'about 79 hours for him to be unconscious from carbon dioxide'. It is time to unconsciousness, not death; the line before ('knock you out') makes that the natural reading. Assumes about 13.5 cubic meters of air."
+    },
+    {
+      "n": 21,
+      "claim": "ABOUT 79 HOURS",
+      "where": "on-screen: ABOUT 79 HOURS",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nationalgeographic.com/adventure/article/131204-nigerian-air-bubble-survival-shipwreck-viral-video-science",
+      "note": "Same estimate, with 'about' kept. Should appear with the carbon dioxide beat, not as time to death."
+    },
+    {
+      "n": 22,
+      "claim": "The water is cold, so he builds a raft out of wooden panels and climbs on.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.theguardian.com/lifeandstyle/2023/sep/26/i-survived-three-days-in-a-capsized-boat-on-the-ocean-floor-praying-in-my-air-bubble",
+      "note": "Guardian: 'The water was very cold, so next Okene ripped the wooden panels from the ceiling' and tied them into a little raft he could sit on."
+    },
+    {
+      "n": 23,
+      "claim": "Then his flashlights die.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.ksl.com/article/27984260",
+      "note": "AP: two flashlights 'gave up after less than one day'. No source times this against the raft explicitly; Guardian's telling puts total darkness after the raft, and nothing contradicts the order."
+    },
+    {
+      "n": 24,
+      "claim": "After more than two days, he sees a light. It's a diver.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.bbc.com/news/world-africa-22888828",
+      "note": "BBC: about 60 hours (two and a half days) before he heard the team. AP: saw lights and knew it had to be a diver; AP rounds to three days."
+    },
+    {
+      "n": 25,
+      "claim": "He swims after it, but it's already gone.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.ksl.com/article/27984260",
+      "note": "AP: 'before I could get to him, he was already out. I tried to follow him'."
+    },
+    {
+      "n": 26,
+      "claim": "When the light comes back, he reaches out.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.ksl.com/article/27984260",
+      "note": "AP: when the diver returned he swam to him, tapped him and pulled his hand. Guardian: looked again and saw the diver. BBC says it was the second diver; the script does not say which."
+    },
+    {
+      "n": 27,
+      "claim": "He's alive!",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.ksl.com/article/27984260",
+      "note": "AP: Okene remembers hearing 'He's alive! He's alive! He's alive!'"
+    },
+    {
+      "n": 28,
+      "claim": "They can't just swim him to the surface. That could kill him.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nationalgeographic.com/adventure/article/131204-nigerian-air-bubble-survival-shipwreck-viral-video-science",
+      "note": "NatGeo, Denoble: 'If he did, he would die.' BBC, Cridge: likely cardiac arrest or, at best, serious neurological issues. 'Could' is the careful version."
+    },
+    {
+      "n": 29,
+      "claim": "Down here, the pressure is about four times what it is at the surface.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.rdworldonline.com/underwater-survival-story-presents-physics-puzzle/",
+      "note": "LLNL text: at 100 feet air is compressed 'by a factor of about four by the water pressure'. Checks by calculation: 30 m of seawater adds about 3 atmospheres to 1."
+    },
+    {
+      "n": 30,
+      "claim": "SURFACE PRESSURE x1 / DOWN HERE x4",
+      "where": "on-screen: SURFACE PRESSURE x1, DOWN HERE x4",
+      "verdict": "confirmed",
+      "source_checked": "https://www.rdworldonline.com/underwater-survival-story-presents-physics-puzzle/",
+      "note": "Same ratio; the spoken line carries the 'about'."
+    },
+    {
+      "n": 31,
+      "claim": "The pressure has pushed extra nitrogen into his blood.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.merckmanuals.com/home/injuries-and-poisoning/diving-and-compressed-air-injuries/decompression-sickness",
+      "note": "Merck: under high pressure the extra nitrogen molecules 'accumulate in the blood and tissues'. NatGeo says this of Okene himself."
+    },
+    {
+      "n": 32,
+      "claim": "NITROGEN",
+      "where": "on-screen: NITROGEN",
+      "verdict": "confirmed",
+      "source_checked": "https://www.merckmanuals.com/home/injuries-and-poisoning/diving-and-compressed-air-injuries/decompression-sickness",
+      "note": "Correct gas for this beat."
+    },
+    {
+      "n": 33,
+      "claim": "Come up too fast, and the nitrogen turns into bubbles, like opening a bottle of soda.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.faa.gov/pilots/safety/pilotsafetybrochures/media/dcs.pdf",
+      "note": "FAA: nitrogen forced out of solution too rapidly forms bubbles, with opening a soft drink as its demonstration. Merck confirms the mechanism for ascent from a dive."
+    },
+    {
+      "n": 34,
+      "claim": "They bring him up in a diving bell, still under pressure.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nationalgeographic.com/adventure/article/131204-nigerian-air-bubble-survival-shipwreck-viral-video-science",
+      "note": "NatGeo, Denoble: the bell would have been 'at the same pressure as the bottom of the ocean'. Guardian: taken to the divers' bell, then the chamber."
+    },
+    {
+      "n": 35,
+      "claim": "They keep him in a chamber for days while his body adjusts.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.ksl.com/article/27984260",
+      "note": "AP: decompression chamber for 60 hours. Guardian: a further three days. 'Days' fits both."
+    },
+    {
+      "n": 36,
+      "claim": "There were twelve people on that boat.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.offshore-energy.biz/2013/06/10/dcn-divers-rescue-survivor-from-jascon-4-nigeria",
+      "note": "DCN: crew of 12 on board. AP: crew of 12. BBC's 'other 12 people' is the outlier against the company and AP."
+    },
+    {
+      "n": 37,
+      "claim": "He was the only one who lived.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.ksl.com/article/27984260",
+      "note": "AP: 'the only survivor in a crew of 12'. DCN recovered 10 bodies, so one person was never found; AP still reports a sole survivor."
+    },
+    {
+      "n": 38,
+      "claim": "He swore he would never go back to the sea.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.ksl.com/article/27984260",
+      "note": "AP, Okene: 'I will never go back to the sea again, never.'"
+    },
+    {
+      "n": 39,
+      "claim": "Ten years later, he was working as a diver.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.theguardian.com/lifeandstyle/2023/sep/26/i-survived-three-days-in-a-capsized-boat-on-the-ocean-floor-praying-in-my-air-bubble",
+      "note": "Guardian, 26 September 2023: 'works as a diver'. He trained earlier (the article implies about 2015); the line says what he was doing at ten years, not when he began."
+    }
+  ]
+}
