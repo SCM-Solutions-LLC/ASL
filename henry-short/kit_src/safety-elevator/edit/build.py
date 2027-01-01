@@ -11,13 +11,13 @@ REPO = Path(__file__).resolve().parents[3]
 FPS = 30
 # shot, start in the film, first frame used of that shot; each runs until the next one starts
 CUTS = [("hook", 0.0, 0), ("rope", 2.65, 0), ("hoist", 4.0, 0), ("snap", 5.35, 0), ("fall", 7.2, 0), ("wary", 9.55, 0), ("street", 11.65, 0), ("stairs", 14.55, 0),
-        ("spring", 18.9, 0), ("slide", 21.05, 0), ("bite", 23.1, 0), ("ride", 28.7, 0), ("rope", 31.4, 45), ("cut", 32.95, 0), ("holds", 34.8, 0), ("store", 36.2, 0),
-        ("skyline", 40.2, 0), ("view", 44.9, 0), ("name", 48.85, 0), ("photo1", 50.85, 0), ("photo2", 52.7, 0), ("today", 54.4, 0), ("invite", 57.2, 0)]
-CARD, END = 58.75, 60.55
+        ("spring", 18.9, 0), ("slide", 21.05, 0), ("bite", 22.95, 0), ("ride", 28.65, 0), ("rope", 31.4, 45), ("cut", 32.95, 0), ("holds", 34.8, 0), ("store", 36.2, 0),
+        ("skyline", 40.2, 0), ("view", 44.9, 0), ("name", 48.85, 0), ("photo1", 50.85, 0), ("photo2", 52.7, 0), ("today", 54.4, 0), ("invite", 56.3, 0)]
+CARD, END = 57.85, 59.65
 PUSH = {"skyline": (90, 0.0009)}  # shot: frame where a slow push in starts, growth per frame; the towers finish growing before the cut
 # sound, time, volume, playback rate
-FX = [("whoosh", 7.25, 0.35, 0.8), ("thud", 8.0, 0.9, 0.75), ("thud", 27.2, 0.6, 1.3), ("thud", 34.45, 0.6, 1.2),
-      ("whoosh", 41.05, 0.3, 0.7), ("tap", 50.85, 0.4, 1.0), ("tap", 52.7, 0.4, 1.0), ("tap", 55.3, 0.5, 1.0), ("pop", 58.9, 0.3, 1.0)]
+FX = [("whoosh", 7.25, 0.35, 0.8), ("thud", 8.0, 0.9, 0.75), ("thud", 27.05, 0.6, 1.3), ("thud", 34.45, 0.6, 1.2),
+      ("whoosh", 41.05, 0.3, 0.7), ("tap", 50.85, 0.4, 1.0), ("tap", 52.7, 0.4, 1.0), ("tap", 55.3, 0.5, 1.0), ("pop", 58.0, 0.3, 1.0)]
 
 
 def shots():
