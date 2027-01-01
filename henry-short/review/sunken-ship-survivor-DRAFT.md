@@ -68,7 +68,7 @@ What's something that terrified you, but you went back and did it anyway?
 - Where sources differ: 60 hours (BBC and most) against 62 (the diving company), so the script says "about sixty". Time in the pressure chamber is 60 hours or about three days, so it says "days".
 - "About 79 hours" is one expert's estimate of the time until he passed out from carbon dioxide, and the video presents it as an estimate.
 - The eleven who died are not shown. Lights on the water stand for the crew.
-- Voice check: @WORDS@ words matched by speech recognition.
-- Video file: @FILE@
+- Voice check: 318 of 319 matched by speech recognition.
+- Video file: 1080 x 1920, 30 frames a second, 3,157 frames, 96 MB, drawn at full size, no frozen stretches of half a second or more, loudness -14.7 LUFS. SHA-256 `410d86ecd60fc69b551d5670de017cf5cf6a24233ded7891f9a6d5fb969dc8a5`.
 - Blocked from the cloud and read through a web reader instead: rdworldonline.com, offshore-energy.biz, gcaptain.com and some news sites.
 - The "Render short" workflow covers Remotion shorts only. This one is drawn by `kit_src/sunken-ship-survivor` (see its README).
