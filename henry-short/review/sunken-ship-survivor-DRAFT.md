@@ -1,13 +1,14 @@
 # DRAFT: the man found alive in a sunken ship (Mon 4 Jan 2027)
 
-Status: **draft, not approved, not posted.** Version 2, replaces version 1. Length: 1:45 (voice 1:42, then a silent follow card).
+Status: **draft, not approved, not posted.** Version 3, replaces version 2. Length: 1:45 (voice 1:42, then a silent follow card).
 
 Closing question (same on every platform): **So what's something that terrified you, but you went back and did it anyway?**
 
-## What changed in version 2
+## What changed in version 3
 
-- The man's face and body are rebuilt to resemble Harrison Okene: heavier build, round face, close-cropped hair, thin moustache and goatee. They were shaped by eye from published news photos, and he is still clearly painted.
-- His arms and hands now stay in front of him in every scene.
+- His face is redrawn in every shot, as approved by Saawan from large stills on Jan 2. His eyes now point the same way, and the fixed smile is gone.
+- Each scene has its own expression: fear, cold, exhaustion, relief.
+- His arm in the hand-grab shot now matches his skin colour in the other scenes.
 - The story, voice, sound, timing and painted look are unchanged.
 
 ## Needs Saawan
@@ -20,10 +21,10 @@ Closing question (same on every platform): **So what's something that terrified 
 
 ## Files
 
-- Video: `sunken-ship-survivor-v2.mp4`
-- 9:16 cover: `sunken-ship-survivor-v2-cover-1080x1920.jpg`, headline "THE HAND GRABBED BACK"
-- YouTube thumbnail: `sunken-ship-survivor-v2-youtube-1280x720.jpg`, same headline
-- Subtitles for YouTube: `sunken-ship-survivor-v2.srt`
+- Video: `sunken-ship-survivor-v3.mp4`
+- 9:16 cover: `sunken-ship-survivor-v3-cover-1080x1920.jpg`, headline "THE HAND GRABBED BACK"
+- YouTube thumbnail: `sunken-ship-survivor-v3-youtube-1280x720.jpg`, same headline
+- Subtitles for YouTube: `sunken-ship-survivor-v3.srt`
 - Upload settings: not made for kids; turn on TikTok's "AI-generated content" label (synthetic voice).
 
 ## Captions, ready to paste
