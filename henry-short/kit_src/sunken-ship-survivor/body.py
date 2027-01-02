@@ -23,16 +23,26 @@ def shape(W):
     return P
 LEAN = {"african-male-young": 1, "universal-male-young-averagemuscle-averageweight": .45, "universal-male-young-maxmuscle-averageweight": .35, "universal-male-young-averagemuscle-maxweight": .2, "prop": .4}
 COOK = {"african-male-young": 1, "universal-male-young-averagemuscle-maxweight": .85, "universal-male-young-maxmuscle-maxweight": .25, "prop": .4,
-        "head-round": .55, "head-fat-incr": .45, "head-scale-horiz-incr": .25, "measure-neck-circ-incr": .5, "neck-double-incr": .25, "measure-neck-height-decr": .35, "*cheek-volume-incr": .5, "*cheek-bones-decr": .3, "chin-width-incr": .4, "chin-height-decr": .2, "chin-prominent-decr": .2,
-        "nose-width2-incr": .4, "nose-width3-incr": .5, "nose-point-width-incr": .5, "nose-nostrils-width-incr": .4, "nose-volume-incr": .3, "nose-scale-vert-decr": .25, "nose-hump-decr": .5, "mouth-scale-horiz-incr": .25, "mouth-upperlip-volume-incr": .35, "mouth-lowerlip-volume-incr": .35, "*eye-scale-incr": .25, "*eye-height2-incr": .5, "*eye-height1-incr": .3, "*eye-height3-incr": .3, "eyebrows-angle-down": .2, "mouth-angles-up": .35, "measure-waist-circ-incr": .35, "measure-bust-circ-incr": .2, "stomach-pregnant-incr": .3, "stomach-tone-decr": .4}
+        "head-round": .25, "head-oval": .25, "head-fat-incr": .35, "head-scale-horiz-incr": .15, "measure-neck-circ-incr": .5, "neck-double-incr": .2, "measure-neck-height-decr": .3, "*cheek-volume-incr": .35, "*cheek-bones-decr": .2, "chin-width-incr": .3,
+        "nose-width2-incr": .15, "nose-width3-incr": .3, "nose-nostrils-width-incr": .25, "nose-scale-vert-decr": .35, "nose-hump-decr": .5, "mouth-scale-horiz-incr": .1, "mouth-upperlip-volume-incr": .2, "mouth-lowerlip-volume-incr": .2, "mouth-trans-up": .15,
+        "*eye-scale-incr": .35, "*eye-height2-incr": .15, "measure-waist-circ-incr": .35, "measure-bust-circ-incr": .2, "stomach-pregnant-incr": .3, "stomach-tone-decr": .4}
 V = shape(COOK if FIG == "man" else LEAN)
 blink = V.copy()
 for n in ("eye-left-closure", "eye-right-closure"): i, d = tgt(n); blink[i] += d
 mo = V.copy(); i, d = tgt("mouth-open"); mo[i] += d
+def feel(*q):      # one feeling, made of several small moves
+    P = V.copy()
+    for n, w in q:
+        for m in ([n] if not n.startswith("*") else ["l-"+n[1:], "r-"+n[1:]]): i, d = tgt(m); P[i] += d*w
+    return P
+FEEL = [feel(("eyebrows-angle-up", .9), ("eyebrows-trans-up", .5), ("*eye-height2-incr", .7), ("*eye-height1-incr", .3), ("mouth-angles-down", .35)),
+        feel(("eyebrows-angle-down", .8), ("eyebrows-trans-down", .5), ("*eye-height2-decr", .3)),
+        feel(("eyebrows-angle-up", .5), ("mouth-angles-down", .6), ("*eye-height2-decr", .35)),
+        feel(("mouth-corner-puller", .5), ("mouth-angles-up", .25), ("*cheek-trans-up", .3), ("*eye-height3-decr", .35))]
 S = .1                                        # decimetres -> metres; y up, facing +z
 foot = V[[i for f in G["body"] for i in f]][:, 1].min()
 fix = lambda P: (P-[0, foot, 0])*S
-V, blink, mo = fix(V), fix(blink), fix(mo)
+V, blink, mo = fix(V), fix(blink), fix(mo); FEEL = [fix(P) for P in FEEL]
 J = json.load(open(MH+"rig.json")); J = J.get("bones", J); W = json.load(open(MH+"w.json"))["weights"]
 def joint(n): return V[sorted({i for f in G[n] for i in f})].mean(0)
 def pt(q): return joint(q["cube_name"]) if q["strategy"] == "CUBE" else V[q["vertex_index"]] if q["strategy"] == "VERTEX" else V[q["vertex_indices"]].mean(0)
@@ -76,7 +86,7 @@ def bake(name, faces, offs=None, paint=None, morphs=(), sub=1, bone=None):
     em.calc_loop_triangles(); T = np.empty(len(em.loop_triangles)*3, int); em.loop_triangles.foreach_get("vertices", T)
     w = C[:, :len(order)]; top = np.argsort(-w, 1)[:, :4]; tw = np.take_along_axis(w, top, 1); tw /= tw.sum(1, keepdims=True)+1e-9
     col = paint(P, nn) if paint else np.ones((N, 3))
-    if paint is skin: k = np.clip(C[:, len(order)+3*len(morphs)]*1.6-.35, 0, 1); col = mix(col, hexc("6f4039"), k*.7)
+    if paint is skin: k = np.clip(C[:, len(order)+3*len(morphs)]*1.6-.35, 0, 1); col = mix(col, hexc("6a413a"), k*.6)
     M = [C[:, len(order)+3*k:len(order)+3*k+3] for k in range(len(morphs))]
     if name == "man": P, M = P, M
     bpy.data.objects.remove(o); print(name, N, len(T)//3); return dict(name=name, P=P, C=col, I=top, W=tw, T=T, M=M)
@@ -96,13 +106,13 @@ def marks():
     chin = V[[i for f in G["body"] for i in f]]; chin = chin[(abs(chin[:, 0]) < .012) & (chin[:, 2] > ez-.01) & (chin[:, 1] < lo_[:, 1].mean()-.015) & (chin[:, 1] > lo_[:, 1].mean()-.07)]; chin = chin[chin[:, 2].argmax()]
     face = dict(ey=ey, ez=ez, ex=ex, up=up_[:, 1].max(), lo=lo_[:, 1].min(), mw=abs(mq[:, 0]).max(), chin=chin[1], mz=up_[:, 2].max()); print(face)
 marks()
-def skin(P, n): return np.tile(hexc("6b4634"), (len(P), 1))
+def skin(P, n): return np.tile(hexc("624235"), (len(P), 1))
 def hand(P): return np.minimum(*[np.linalg.norm(P-wrist[s], axis=1) for s in "lr"])
 body = G["body"]; cen = lambda f: V[f].mean(0)
 # the mouth's inside and the far side of the lids are kept; teeth make the open mouth read
 hip, kn = joint("joint-l-upper-leg"), joint("joint-l-knee"); waist = joint("joint-spine-4")[1]+.02; hem = hip[1]-.20
 under = lambda P: ss(hem+.03, hem+.08, P[:, 1])*ss(waist-.02, waist-.06, P[:, 1])*(abs(P[:, 0]) < .28)   # the skin under the trunks is drawn in, so a deep crouch cannot push it through the cloth
-man = bake("man", body, offs=lambda P, n: n*np.where((P[:, 1] > ey+.066) | ((P[:, 2] < ez-.10) & (P[:, 1] > ey-.03)), .006, -.026*under(P))[:, None], paint=skin, morphs=(blink, mo))
+man = bake("man", body, offs=lambda P, n: n*np.where((P[:, 1] > ey+.066) | ((P[:, 2] < ez-.10) & (P[:, 1] > ey-.03)), .006, -.026*under(P))[:, None], paint=skin, morphs=(blink, mo, *FEEL))
 tights = G["helper-tights"]
 def straight(f, y0):   # a straight waistband, whatever the mesh does at the cut
     def g(P, n):
@@ -149,7 +159,7 @@ tee = bake("tee", [f for f in tights if waist-.12 < cen(f)[1] < nk+.03 and not s
 pants = bake("pants", [f for f in tights if joint("joint-l-ankle")[1]+.03 < cen(f)[1] < waist and abs(cen(f)[0]) < .28], offs=drape(lambda P, n: n*(.012+.006*noise(P, 27)+.014*ss(hipx, .1, P[:, 1]))[:, None], hips[1]-.06), paint=lambda P, n: np.tile(hexc("3a4a55"), (len(P), 1)))
 if FIG == "diver":   # the last shot's diver is the cook: his head, set on the diver's shoulders, with a smile
     P = shape(COOK)
-    for n, k in (("mouth-corner-puller", 1.0), ("mouth-angles-up", .5)): q, d = tgt(n); P[q] += d*k
+    for n, k in (("mouth-corner-puller", .45), ("mouth-angles-up", .2), ("l-cheek-trans-up", .25), ("r-cheek-trans-up", .25)): q, d = tgt(n); P[q] += d*k
     P *= S; P += V[sorted({i for f in G["joint-head"] for i in f})].mean(0)-P[sorted({i for f in G["joint-head"] for i in f})].mean(0); V[:] = P; eyeL, eyeR = joint("joint-l-eye"), joint("joint-r-eye"); marks()
     headonly = bake("headonly", [f for f in body if cen(f)[1] > nk+.0 and abs(cen(f)[0]) < .2], paint=skin)
 parts = ([man, trunks, tee, pants] if FIG == "man" else [suit, glove, boots, headonly])+[eye("l"), eye("r"), bake("teeth", G["helper-upper-teeth"], bone="head", paint=lambda P, n: np.tile(hexc("d8d0c0"), (len(P), 1)))]
