@@ -1,0 +1,287 @@
+{
+  "script": "script/history-overlaps-1.txt",
+  "sha256": "c14fd19a018ba9114e3b0bd8e8b02dea286aaacfc34904237d9d41dd00a6e863",
+  "checked": "2027-01-01",
+  "claims": [
+    {
+      "n": 1,
+      "claim": "Five history facts that will break your sense of time. And the last one is wild. (on screen: \"5 HISTORY FACTS\", \"THE LAST ONE IS WILD\", \"?\")",
+      "where": "spoken + on-screen: hook tags",
+      "verdict": "confirmed",
+      "source_checked": "n/a (framing)",
+      "note": "A4: a viewer who swipes at second two takes away only that five surprising overlaps follow; no fact is stated, so nothing false is left behind. Fact 5 (dinosaurs) is deep time rather than human history, a loose use of 'history' in a framing line, not a factual claim."
+    },
+    {
+      "n": 2,
+      "claim": "Oxford was already teaching students in 1096.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.ox.ac.uk/about/the-university/history (via Firecrawl scrape)",
+      "note": "University of Oxford: \"There is no clear date of foundation but teaching existed at Oxford in some form in 1096.\" 'Already ... in 1096' says teaching was going on by then, not that the university was founded then; the source's hedge 'in some form' is simplified but not contradicted."
+    },
+    {
+      "n": 3,
+      "claim": "TEACHING AT OXFORD BY 1096 (label + big year 1096)",
+      "where": "on-screen: Oxford tag",
+      "verdict": "confirmed",
+      "source_checked": "https://www.ox.ac.uk/about/the-university/history (via Firecrawl scrape)",
+      "note": "Matches the source: teaching existed at Oxford in 1096. 'By 1096' is the right, narrow wording."
+    },
+    {
+      "n": 4,
+      "claim": "Merton College, Oxford, modern photo · Hadrianus1959 (CC BY-SA 4.0)",
+      "where": "on-screen: photo credit (Oxford)",
+      "verdict": "confirmed",
+      "source_checked": "public/SOURCES.json record public/img/aztec-oxford/merton-mob-quad.jpg; https://www.ox.ac.uk/about/the-university/history (via Firecrawl scrape)",
+      "note": "SOURCES.json: Mob Quad, Merton College, author Hadrianus1959, cc-by-sa-4.0, photo dated 2010. Credit marks it a modern photo; the Oxford page says Merton was established between 1249 and 1264, so the credit rightly does not imply the buildings date from 1096."
+    },
+    {
+      "n": 5,
+      "claim": "The Aztec capital wasn't founded until around 1325.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/place/Tenochtitlan (via Firecrawl scrape)",
+      "note": "Britannica: \"Tenochtitlán, ancient capital of the Aztec empire ... it was founded c. 1325 in the marshes of Lake Texcoco\". 'Around 1325' = 'c. 1325'. Script says 'Aztec capital', not 'Aztec civilization', so it stays accurate (Britannica also notes it 'was the Aztec capital by the late 15th century'; the city itself dates from c. 1325)."
+    },
+    {
+      "n": 6,
+      "claim": "AZTEC CAPITAL c. 1325",
+      "where": "on-screen: Aztec tag + big year",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/place/Tenochtitlan (via Firecrawl scrape)",
+      "note": "Same as the spoken claim; 'c. 1325' is Britannica's own wording."
+    },
+    {
+      "n": 7,
+      "claim": "Tenochtitlan, Nuremberg map, 1524 · Newberry Library · public domain",
+      "where": "on-screen: photo credit (map)",
+      "verdict": "confirmed",
+      "source_checked": "https://publications.newberry.org/aztecs/s2i1.html (direct fetch); public/SOURCES.json record public/img/aztec-oxford/nuremberg-1524.jpg",
+      "note": "Newberry: \"Cortés' 1524 Map of Tenochtitlan\", Nuremberg: Friedrich Peypus, 1524, Newberry Library Ayer 655.51 .C8 1524d; shows the Aztec capital. SOURCES.json: Newberry Library copy, public domain (1524 woodcut). The map is dated on screen, so it is not presented as the city in 1325."
+    },
+    {
+      "n": 8,
+      "claim": "France's last execution by guillotine? 1977.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/topic/guillotine (via Firecrawl scrape); https://www.bbc.com/audio/play/w3csv256 (direct fetch)",
+      "note": "Britannica: \"only eight executions occurring between 1965 and the last one in 1977. In September 1981 France outlawed capital punishment and abandoned the use of the guillotine.\" BBC Witness History: Hamida Djandoubi \"was beheaded on September 10th 1977 at the Baumettes prison in Marseille\"; \"The death penalty was outlawed in France in 1981.\""
+    },
+    {
+      "n": 9,
+      "claim": "FRANCE'S LAST GUILLOTINE EXECUTION 1977",
+      "where": "on-screen: guillotine tag + big year",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/topic/guillotine (via Firecrawl scrape); https://www.bbc.com/audio/play/w3csv256 (direct fetch)",
+      "note": "Same as the spoken claim."
+    },
+    {
+      "n": 10,
+      "claim": "Guillotine, Geneva · MHM55 (CC BY-SA 4.0)",
+      "where": "on-screen: photo credit (guillotine)",
+      "verdict": "confirmed",
+      "source_checked": "public/SOURCES.json record public/img/history-overlaps-1/guillotine.jpg",
+      "note": "SOURCES.json: author MHM55, cc-by-sa-4.0, Guillotine de Genève. The credit names Geneva, so the object is not passed off as the 1977 French guillotine. No execution shown."
+    },
+    {
+      "n": 11,
+      "claim": "The same year Star Wars came out.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/story/the-40th-anniversary-of-star-wars (via Firecrawl scrape)",
+      "note": "Britannica (edited story, byline John P. Rafferty): \"Star Wars—first released on May 25, 1977\". Same year as the 10 September 1977 execution."
+    },
+    {
+      "n": 12,
+      "claim": "Ticket: ADMIT ONE · STAR WARS · IN CINEMAS · MAY 1977",
+      "where": "on-screen: drawn ticket",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/story/the-40th-anniversary-of-star-wars (via Firecrawl scrape)",
+      "note": "First released 25 May 1977 per Britannica. A drawn prop, no film imagery."
+    },
+    {
+      "n": 13,
+      "claim": "Nintendo was founded in 1889, making playing cards.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nintendo.com/about/ (direct fetch)",
+      "note": "Nintendo: \"We've forged our own path since 1889, when we began making hanafuda playing cards in Kyoto, Japan\"; \"1889 Fusajiro Yamauchi began a small business manufacturing 'Hanafuda' playing cards\"."
+    },
+    {
+      "n": 14,
+      "claim": "NINTENDO 1889",
+      "where": "on-screen: Nintendo tag + big year",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nintendo.com/about/ (direct fetch)",
+      "note": "Same as the spoken claim."
+    },
+    {
+      "n": 15,
+      "claim": "Nintendo hanafuda cards in a museum case · fuzzcat (CC BY 2.0)",
+      "where": "on-screen: photo credit (Nintendo)",
+      "verdict": "confirmed",
+      "source_checked": "public/SOURCES.json record public/img/history-overlaps-1/nintendo.jpg",
+      "note": "SOURCES.json: Nintendo_Hanafuda.jpg, author fuzzcat, cc-by-2.0, Nintendo-made hanafuda cards in a museum case."
+    },
+    {
+      "n": 16,
+      "claim": "The Ottoman Empire kept its sultan for thirty-three more years.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/biography/Mehmed-VI (via Firecrawl scrape); https://www.nintendo.com/about/ (direct fetch)",
+      "note": "Britannica: \"The Grand National Assembly on Nov. 1, 1922, abolished the sultanate\"; Mehmed VI \"was the last sultan of the Ottoman Empire\". 1922 - 1889 = 33."
+    },
+    {
+      "n": 17,
+      "claim": "1889 → 1922 timeline, span \"33 YEARS\"",
+      "where": "on-screen: Ottoman timeline",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/biography/Mehmed-VI (via Firecrawl scrape); https://www.nintendo.com/about/ (direct fetch)",
+      "note": "1889 (Nintendo) and 1922 (sultanate abolished) both confirmed; 33 years follows."
+    },
+    {
+      "n": 18,
+      "claim": "THE LAST OTTOMAN SULTAN (over the Mehmed VI portrait)",
+      "where": "on-screen: sultan tag",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/biography/Mehmed-VI (via Firecrawl scrape); https://www.loc.gov/pictures/collection/ggbain/item/2014711130/ (via Firecrawl scrape)",
+      "note": "Britannica: Mehmed VI \"was the last sultan of the Ottoman Empire\". LoC record: \"Photograph shows Sultan Mehmed VI (1861-1926), the last Sultan of the Ottoman Empire.\""
+    },
+    {
+      "n": 19,
+      "claim": "Mehmed VI · Bain News Service · public domain",
+      "where": "on-screen: photo credit (sultan)",
+      "verdict": "confirmed",
+      "source_checked": "https://www.loc.gov/pictures/collection/ggbain/item/2014711130/ (via Firecrawl scrape); public/SOURCES.json record public/img/history-overlaps-1/mehmed-vi.jpg",
+      "note": "LoC: title \"Sultan Mohammed VI\", creator Bain News Service (publisher), [1918], LC-DIG-ggbain-30974, published in Current History Magazine Dec. 1918; Rights Advisory \"No known restrictions on publication\". SOURCES.json: public-domain. Shown undated on screen, so no date claim to check."
+    },
+    {
+      "n": 20,
+      "claim": "People were writing for over a thousand years while woolly mammoths were still alive.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/topic/writing/Sumerian-writing; https://www.britannica.com/topic/cuneiform (both via Firecrawl scrape; edited article text, not the Britannica AI boxes); https://pubmed.ncbi.nlm.nih.gov/38942016/ (via Firecrawl scrape; abstract of Dehasque et al., Cell 187(14):3531-3540, doi:10.1016/j.cell.2024.05.033)",
+      "note": "Britannica (Olson): \"the earliest writing system in the world was Sumerian script\"; tablets \"that date back to about 3100 bce and that are unambiguously related to the Sumerian language\"; \"The historical record is much more explicit after 3200 bce\". Britannica Cuneiform (Puhvel): origins \"approximately to the end of the 4th millennium bce\". Dehasque et al. (Cell 2024) abstract: woolly mammoths \"became isolated on Wrangel Island around 10,000 years ago and persisted for over 200 generations before becoming extinct around 4,000 years ago\" (= c. 2000 BCE). c. 3100 BCE to c. 2000 BCE = about 1,100 years, so 'over a thousand' holds on both sources' round figures."
+    },
+    {
+      "n": 21,
+      "claim": "WRITING BEGINS c. 3100 BC",
+      "where": "on-screen: writing tag + timeline tick 3100 BC",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/topic/writing/Sumerian-writing; https://www.britannica.com/topic/cuneiform (both via Firecrawl scrape; edited article text, not the Britannica AI boxes)",
+      "note": "Britannica: earliest Sumerian tablets \"about 3100 bce\"; cuneiform origins at \"the end of the 4th millennium bce\"."
+    },
+    {
+      "n": 22,
+      "claim": "LAST MAMMOTHS c. 2000 BC",
+      "where": "on-screen: mammoth tag + timeline tick 2000 BC",
+      "verdict": "confirmed",
+      "source_checked": "https://pubmed.ncbi.nlm.nih.gov/38942016/ (via Firecrawl scrape; abstract of Dehasque et al., Cell 187(14):3531-3540, doi:10.1016/j.cell.2024.05.033)",
+      "note": "\"extinct around 4,000 years ago\" = c. 2000 BC. Wording 'c.' keeps the precision honest."
+    },
+    {
+      "n": 23,
+      "claim": "1,000+ YEARS OVERLAP (3100 BC to 2000 BC span)",
+      "where": "on-screen: overlap timeline",
+      "verdict": "confirmed",
+      "source_checked": "https://www.britannica.com/topic/writing/Sumerian-writing; https://www.britannica.com/topic/cuneiform (both via Firecrawl scrape; edited article text, not the Britannica AI boxes); https://pubmed.ncbi.nlm.nih.gov/38942016/ (via Firecrawl scrape; abstract of Dehasque et al., Cell 187(14):3531-3540, doi:10.1016/j.cell.2024.05.033)",
+      "note": "3100 - 2000 = 1,100 years; '1,000+' follows from the two confirmed endpoints."
+    },
+    {
+      "n": 24,
+      "claim": "THIS TABLET: c. 2000–1500 BC",
+      "where": "on-screen: tablet tag",
+      "verdict": "confirmed",
+      "source_checked": "https://www.metmuseum.org/art/collection/search/321878 (via Firecrawl scrape)",
+      "note": "The Met, object 321878 (86.11.251), \"Cuneiform tablet: student exercise tablet\", Old Babylonian, \"ca. 20th–16th century BCE\". 20th–16th century BCE = 2000–1501 BCE, i.e. c. 2000–1500 BC. The label correctly dates this tablet rather than implying it is from 3100 BC."
+    },
+    {
+      "n": 25,
+      "claim": "Cuneiform school tablet · The Met (CC0)",
+      "where": "on-screen: photo credit (tablet)",
+      "verdict": "confirmed",
+      "source_checked": "https://www.metmuseum.org/art/collection/search/321878 (via Firecrawl scrape); public/SOURCES.json record public/img/history-overlaps-1/cuneiform.jpg",
+      "note": "Met page: a student exercise tablet for scribes learning to write ('school tablet' is a fair paraphrase); Met Open Access public-domain images \"available for unrestricted commercial and noncommercial use\". SOURCES.json: MET DP360672, The Met Open Access, cc0."
+    },
+    {
+      "n": 26,
+      "claim": "Woolly mammoth skeleton, Field Museum · Jonathan Chen (CC BY-SA 4.0)",
+      "where": "on-screen: photo credit (mammoth)",
+      "verdict": "confirmed",
+      "source_checked": "public/SOURCES.json record public/img/history-overlaps-1/mammoth.jpg",
+      "note": "SOURCES.json: Woolly_Mammoth-Field_Museum.jpg, author Jonathan Chen, cc-by-sa-4.0. Labelled as a museum skeleton."
+    },
+    {
+      "n": 27,
+      "claim": "T-rex lived about sixty-eight to sixty-six million years ago.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html (direct fetch)",
+      "note": "NHM Dino Directory: \"When it lived: Late Cretaceous, 68–66 million years ago\"."
+    },
+    {
+      "n": 28,
+      "claim": "Stegosaurus? About a hundred and fifty million.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/stegosaurus.html (direct fetch)",
+      "note": "NHM Dino Directory: \"When it lived: Late Jurassic, 152–145 million years ago\". 'About 150 million' sits inside that range. (The NHM 2014 news item in the SOURCES block has no URL and was not opened; the Dino Directory alone supports the wording.)"
+    },
+    {
+      "n": 29,
+      "claim": "So T-rex lived closer in time to you than to Stegosaurus.",
+      "where": "spoken",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html (direct fetch); https://www.nhm.ac.uk/discover/dino-directory/stegosaurus.html (direct fetch)",
+      "note": "T. rex to now: at most 68 Myr. Stegosaurus to T. rex: at least 145 - 68 = 77 Myr. 77 > 68, so it holds at every end of both NHM ranges."
+    },
+    {
+      "n": 30,
+      "claim": "Timeline ticks \"150M\", \"66–68M\", \"NOW\"; axis \"MILLIONS OF YEARS AGO\"",
+      "where": "on-screen: deep-time timeline",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html (direct fetch); https://www.nhm.ac.uk/discover/dino-directory/stegosaurus.html (direct fetch)",
+      "note": "150M = 'about 150' (NHM 152–145); 66–68M = NHM 68–66."
+    },
+    {
+      "n": 31,
+      "claim": "\"~80 MILLION YRS\" (Stegosaurus to T. rex) and \"66–68 MILLION YRS\" (T. rex to now)",
+      "where": "on-screen: timeline spans",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html (direct fetch); https://www.nhm.ac.uk/discover/dino-directory/stegosaurus.html (direct fetch)",
+      "note": "Stegosaurus–T. rex gap from NHM ranges: 77 (145-68) to 86 (152-66) Myr, so '~80' is a fair round figure. T. rex to now = 66–68 Myr (NHM)."
+    },
+    {
+      "n": 32,
+      "claim": "T. REX IS CLOSER TO YOU; labels T. REX / STEGOSAURUS",
+      "where": "on-screen: fact 5 tags",
+      "verdict": "confirmed",
+      "source_checked": "https://www.nhm.ac.uk/discover/dino-directory/tyrannosaurus.html (direct fetch); https://www.nhm.ac.uk/discover/dino-directory/stegosaurus.html (direct fetch)",
+      "note": "Same arithmetic as the spoken claim."
+    },
+    {
+      "n": 33,
+      "claim": "T. rex skeleton, Kerala · Athulvis (CC BY-SA 4.0) · Stegosaurus skeleton, AMNH · Vicpeters (CC BY 4.0)",
+      "where": "on-screen: photo credits (fact 5)",
+      "verdict": "confirmed",
+      "source_checked": "public/SOURCES.json record public/img/history-overlaps-1/trex.jpg, stegosaurus.jpg",
+      "note": "SOURCES.json: trex.jpg author Athulvis, cc-by-sa-4.0 (Global Science Festival, Kerala, 2024; record says 'likely a cast', which a 'skeleton' credit does not misstate as a claim about the animal); stegosaurus.jpg author Vicpeters, cc-by-4.0, AMNH. Labelled as modern skeletons, not as the living animals."
+    },
+    {
+      "n": 34,
+      "claim": "Photos: Hadrianus1959, MHM55, fuzzcat, Jonathan Chen, Athulvis, Vicpeters · CC BY/BY-SA",
+      "where": "on-screen: end-card credit line",
+      "verdict": "confirmed",
+      "source_checked": "public/SOURCES.json record (all nine images)",
+      "note": "All six named authors match SOURCES.json, and each of their licences is CC BY (2.0/4.0) or CC BY-SA (4.0). The remaining three images (Newberry map, Bain portrait, Met tablet) are public domain/CC0 and credited on screen during their shots."
+    },
+    {
+      "n": 35,
+      "claim": "So, which one broke your brain?",
+      "where": "spoken + on-screen: numbered recap 1–5",
+      "verdict": "confirmed",
+      "source_checked": "n/a",
+      "note": "An open question about the five facts; no factual content."
+    }
+  ]
+}

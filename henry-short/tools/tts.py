@@ -145,8 +145,11 @@ def synthesise(lines, voice, speed, seed):
 # text description each time (two VoiceDesign takes of one description sound like two people).
 # It is a voice the model invented, not a real person's, so D3's ban on cloned real voices is kept.
 QWEN_MODEL = "Qwen/Qwen3-TTS-12Hz-1.7B-Base"  # Apache-2.0
-QWEN_REF = Path("public/vo/voice/huhnestly-narrator.wav")
-QWEN_REF_TEXT = Path("public/vo/voice/huhnestly-narrator.txt")
+# HUHNESTLY_VOICE picks another reference take in public/vo/voice/ (e.g. huhnestly-narrator-male, the
+# male storyteller the owner chose on 2026-12-25 and 2026-12-30).
+_VOICE = os.environ.get("HUHNESTLY_VOICE", "huhnestly-narrator")
+QWEN_REF = Path(f"public/vo/voice/{_VOICE}.wav")
+QWEN_REF_TEXT = Path(f"public/vo/voice/{_VOICE}.txt")
 
 
 def synthesise_qwen3(lines, seed, tempo=1.0):
