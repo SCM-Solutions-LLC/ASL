@@ -76,6 +76,6 @@ What's something that terrified you, but you went back and did it anyway?
 - "About 79 hours" is one expert's estimate of the time until he passed out from carbon dioxide, and the video presents it as an estimate.
 - The eleven who died are not shown. Lights on the water stand for the crew.
 - Voice check: 318 of 319 matched by speech recognition.
-- Video file: 1080 x 1920, 30 frames a second, 3,157 frames, 96 MB, drawn at full size, no frozen stretches of half a second or more, loudness -14.7 LUFS. SHA-256 `d2b63c2decc0f6e9a0c3daaf06c97c4f496f3602796894cdc19075c518a0df02`.
+- Video file: 1080 x 1920, 30 frames a second, 3,157 frames, 96 MB, drawn at full size, no frozen stretches of half a second or more, loudness -14.7 LUFS. SHA-256 `47c921665e783ab4a0cea9ebb3d90162f88d3ec6a305e103ca90a24139287a92`.
 - Blocked from the cloud and read through a web reader instead: rdworldonline.com, offshore-energy.biz, gcaptain.com and some news sites.
 - The "Render short" workflow covers Remotion shorts only. This one is drawn by `kit_src/sunken-ship-survivor` (see its README).
