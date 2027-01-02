@@ -12,4 +12,4 @@ def cover(im, lines, size, top, name):
 tall, wide = Image.open(sys.argv[1]).convert("RGB"), Image.open(sys.argv[2]).convert("RGB"); W, H = wide.size
 wide = wide.crop((round(.385 * W), round(.23 * H), round(.885 * W), round(.73 * H))).resize((1280, 720), Image.LANCZOS)
 tall = tall.crop((64, 230, 928, 1766)).resize((1080, 1920), Image.LANCZOS)
-cover(tall, ("THE HAND", "GRABBED BACK"), 106, 250, "sunken-ship-survivor-cover-1080x1920.jpg"); cover(wide, ("THE HAND GRABBED BACK",), 82, 40, "sunken-ship-survivor-youtube-1280x720.jpg")
+cover(tall, ("THE HAND", "GRABBED BACK"), 106, 250, "sunken-ship-survivor-v2-cover-1080x1920.jpg"); cover(wide, ("THE HAND GRABBED BACK",), 82, 40, "sunken-ship-survivor-v2-youtube-1280x720.jpg")

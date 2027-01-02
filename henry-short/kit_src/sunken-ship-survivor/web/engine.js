@@ -28,14 +28,14 @@ float caus(vec2 p,float t){float a=0.;vec2 q=p;for(int i=0;i<3;i++){float f=floa
 const VERT = `
 #include <common>
 #include <skinning_pars_vertex>
-attribute vec3 color; varying vec3 vW,vN,vO,vC; varying float vZ; uniform float uVC,uBend,uT;
+attribute vec3 color,rest; varying vec3 vW,vN,vO,vC,vR; varying float vZ; uniform float uVC,uBend,uT;
 void main(){
   vec3 objectNormal=normal;
   #include <skinbase_vertex>
   #include <skinnormal_vertex>
   vec3 transformed=position;
   #include <skinning_vertex>
-  vO=position; vC=mix(vec3(1.),color,uVC); vec4 w=vec4(transformed,1.); vec3 n=objectNormal;
+  vO=position; vR=rest; vC=mix(vec3(1.),color,uVC); vec4 w=vec4(transformed,1.); vec3 n=objectNormal;
   #ifdef USE_INSTANCING
   w=instanceMatrix*w; n=mat3(instanceMatrix)*n; vO+=instanceMatrix[3].xyz*3.1;
   #endif
@@ -48,15 +48,22 @@ void main(){
 }`;
 const FRAG = `precision highp float; precision highp sampler2D;
 layout(location=0) out vec4 oC; layout(location=1) out vec4 oN;
-in vec3 vW,vN,vO,vC; in float vZ;
+in vec3 vW,vN,vO,vC,vR; in float vZ; uniform vec4 uFa,uFb; uniform float uFace;
 uniform vec3 uFoamC,uCol,uEmit,uUp,uDn,uFog,uWaterC,uRimC; uniform float uTex,uTexS,uSpec,uRim,uId,uT,uFogD,uCaus,uShOn,uNoFog,uStreak,uGrime,uSoft,uTile,uWarm,uFoam,uVC; uniform vec4 uWater; uniform mat4 uShM; uniform sampler2D uSh;
 uniform vec3 uLP[${NL}],uLD[${NL}],uLC[${NL}]; uniform vec4 uLR[${NL}];
 ${NOISE}
 float shadow(vec3 p,float nl){ if(uShOn<.5) return 1.; vec4 q=uShM*vec4(p,1.); if(q.w<=0.) return 1.; vec3 s=q.xyz/q.w*.5+.5; if(s.x<0.||s.x>1.||s.y<0.||s.y>1.) return 1.; s.xy+=(vec2(n3(p*16.),n3(p*16.+9.))-.5)*.006; float d=q.w,b=.025+.05*(1.-nl),a=0.; for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++){vec2 c=s.xy*2048.+vec2(i,j)*1.3-.5,f=fract(c); ivec2 k=ivec2(c); float e=texelFetch(uSh,k,0).r+b<d?0.:1.,g=texelFetch(uSh,k+ivec2(1,0),0).r+b<d?0.:1.,h=texelFetch(uSh,k+ivec2(0,1),0).r+b<d?0.:1.,m=texelFetch(uSh,k+ivec2(1,1),0).r+b<d?0.:1.; a+=mix(mix(e,g,f.x),mix(h,m,f.x),f.y);} return smoothstep(.3,.7,a/25.); }
+// the cook's crop, brows, moustache and goatee, laid on by place on the head: uFa = eye x, y, z and lip top; uFb = lip bottom, mouth half-width, chin, lip front
+vec3 facePaint(vec3 a){ vec3 p=vR; float ax=abs(p.x),dy=p.y-uFa.y,dz=p.z-uFa.z; if(dy<-.19) return a; vec3 hr=vec3(.085,.062,.055); float g=(n3(p*420.)-.5),g2=n3(p*150.)-.5;
+  float top=.064+.003*cos(ax*40.)-.052*smoothstep(.048,.068,ax),nape=-.062+.02*smoothstep(-.17,-.12,dz); float line=mix(top,nape,smoothstep(-.090,-.118,dz)); vec2 eq=vec2((dz+.078)/.036,(dy+.018)/.040); float ear=step(.06,ax)*(1.-smoothstep(.94,1.06,length(eq))); float e=dy-line+g2*.003; float h=smoothstep(-.0025,.0025,e)*(1.-ear); float side=smoothstep(.05,.068,ax); float fade=mix(smoothstep(-.004,.010,e+g*.008),smoothstep(-.01,.062,e+g*.010),max(side,smoothstep(-.10,-.13,dz))); a=mix(a,hr,h*mix(.50,1.,fade));
+  float u=(ax-uFa.x)/.025; float bc=.0245+.0035*(1.-u*u)-.003*max(u,0.); float bt=.0046*(1.-.45*smoothstep(.1,1.,u)); float br=(1.-smoothstep(bt-.0012,bt+.0012,abs(dy-bc)+g*.0016))*(1.-smoothstep(.93,1.05,abs(u)))*step(-.03,dz); a=mix(a,hr,br*.92);
+  float fr=step(-.035,dz),mw=uFb.y; float my=uFa.w+.0052-.0065*smoothstep(.25*mw,1.05*mw,ax); float mt=.0026*smoothstep(.0005,.006,ax)*(1.-.35*ax/mw)+.0008; float mu=(1.-smoothstep(mt-.001,mt+.0015,abs(p.y-my)+g*.0022))*(1.-smoothstep(mw*.90,mw*1.02,ax));
+  float cy=(uFb.x+uFb.z)*.5-.010; vec2 q=vec2(p.x/(mw*1.02),(p.y-cy)/(uFb.x-cy+.004)); float go=1.-smoothstep(.72,1.12,length(vec2(q.x*1.22,q.y*.95))+g*.26); go*=1.-smoothstep(-.004,.001,p.y-uFb.x+.0045)*(1.-smoothstep(.35*mw,.2*mw,ax)*.6);
+  float rim=(1.-smoothstep(.0022,.0042,abs(ax-mw*1.13)+g*.002))*step(uFb.x-.012,p.y)*step(p.y,uFa.w+.002); float be=max(mu*.72,max(go*.66,rim*.16))*fr; a=mix(a,hr,be); float jaw=smoothstep(uFa.y-.085,uFa.y-.105,p.y+g*.01)*smoothstep(uFa.y-.165,uFa.y-.14,p.y)*step(-.095,dz); return mix(a,hr,jaw*.13*(1.-be)); }
 void main(){
   vec3 N=normalize(vN); if(!gl_FrontFacing) N=-N; vec3 E=normalize(cameraPosition-vW);
   float br=fbm(vO*uTexS)-.5, b2=fbm(vO*uTexS*vec3(.35,2.2,.35)+11.)-.5;
-  vec3 alb=uCol*(uFoam>0.?vec3(1.):vC); float fo=0.; if(uFoam>0.){ float q=vC.x+(fbm(vW*vec3(1.6,1.,2.6)+vec3(0.,0.,uT*.12))-.5)*.9; fo=.45*st(.42,q,.03)+.55*st(.62,q,.025); alb=mix(alb,uFoamC,fo); } float tx=mix(br,b2,uStreak); tx=.6*(st(.06,tx,.02)-st(-.08,-tx,.02)*0.)-.5*st(.07,-tx,.02)+tx*.9; alb*=1.+uTex*tx;
+  vec3 alb=uCol*(uFoam>0.?vec3(1.):vC); if(uFace>.5) alb=facePaint(alb); float fo=0.; if(uFoam>0.){ float q=vC.x+(fbm(vW*vec3(1.6,1.,2.6)+vec3(0.,0.,uT*.12))-.5)*.9; fo=.45*st(.42,q,.03)+.55*st(.62,q,.025); alb=mix(alb,uFoamC,fo); } float tx=mix(br,b2,uStreak); tx=.6*(st(.06,tx,.02)-st(-.08,-tx,.02)*0.)-.5*st(.07,-tx,.02)+tx*.9; alb*=1.+uTex*tx;
   if(uTile>0.){vec3 a=abs(vN); vec2 q=(a.y>max(a.x,a.z)?vO.xz:a.x>a.z?vO.zy:vO.xy)/uTile; vec2 g=abs(fract(q)-.5); alb*=1.-.34*st(.465,max(g.x,g.y),.01); alb*=.93+.14*h3(vec3(floor(q),3.));}
   if(uGrime>0.){float g=.72*fbm(vO*2.1+5.)+.5*fbm(vO*7.); alb=mix(alb,alb*vec3(.62,.50,.40),uGrime*.8*st(.68,g,.03)); alb=mix(alb,alb*vec3(.45,.36,.30),uGrime*.7*st(.79,g,.02));}
   float bb=br*.16; vec3 up=mix(uUp,dot(uUp,vec3(.33))*vec3(1.35,1.02,.85),uWarm),dn=mix(uDn,dot(uDn,vec3(.33))*vec3(1.35,1.,.85),uWarm); vec3 c=alb*mix(dn,up,.25+.45*st(.42,.5+.5*N.y+bb,.03+uSoft)+.3*st(.80,.5+.5*N.y+bb,.03+uSoft));
@@ -66,12 +73,13 @@ void main(){
   float fr=1.-max(dot(N,E),0.); vec3 rc=uVC>.5?uRimC*(.10+2.2*alb):uRimC; c+=rc*uRim*st(uVC>.5?.80:.66,fr+bb*.4,.03)*(.35+.65*st(.5,.5+.5*N.y,.1));  // on people the edge light keeps the skin's own colour
   float uw=step(vW.y,uWater.x); if(uWater.y>0.){ c=mix(c,c*uWaterC*1.25+uWaterC*.05,uw*uWater.y); float wl=abs(vW.y-uWater.x-.012*sin(vW.x*7.+uT*1.3)); c+=uWaterC*.7*(1.-st(.012,wl,.004)); }
   if(uCaus>0.) c+=uWaterC*uCaus*st(.28,caus(vW.xz*1.1+vW.y*.5,uT),.05)*(.25+.75*max(N.y,0.))*mix(1.,uw,step(.01,uWater.y));
+  if(uFace<-.5) c=max(c,alb*(.25*dot(uUp+uDn,vec3(.7))+.24));  // eyes never sink to black holes
   c+=uEmit; c=mix(c,uFog,(1.-exp(-vZ*uFogD))*(1.-uNoFog)); oC=vec4(c,uId); oN=vec4(N,vZ);
 }`;
 let ids = 0;
 const all = [];
 export function mat(col, o = {}) {
-  const u = { ...world, uCol: { value: C(col) }, uEmit: { value: o.emit ? C(o.emit).multiplyScalar(o.glow ?? 1) : new THREE.Color(0) }, uTex: { value: o.tex ?? .16 }, uTexS: { value: o.scale ?? 3 }, uSpec: { value: o.spec ?? 0 }, uRim: { value: o.rim ?? 0 }, uRimC: { value: C(o.rimC ?? "#6fc7bd") }, uId: { value: o.id ?? (ids = (ids + 37) % 251) + 1 }, uVC: { value: o.vc ? 1 : 0 }, uBend: { value: o.bend ?? 0 }, uNoFog: { value: o.nofog ?? 0 }, uStreak: { value: o.streak ?? 0 }, uGrime: { value: o.grime ?? 0 }, uSoft: { value: o.soft ?? 0 }, uTile: { value: o.tile ?? 0 }, uWarm: { value: o.warm ?? 0 }, uFoam: { value: o.foam ? 1 : 0 }, uFoamC: { value: C(o.foam ?? '#fff') } };
+  const u = { ...world, uCol: { value: C(col) }, uEmit: { value: o.emit ? C(o.emit).multiplyScalar(o.glow ?? 1) : new THREE.Color(0) }, uTex: { value: o.tex ?? .16 }, uTexS: { value: o.scale ?? 3 }, uSpec: { value: o.spec ?? 0 }, uRim: { value: o.rim ?? 0 }, uRimC: { value: C(o.rimC ?? "#6fc7bd") }, uId: { value: o.id ?? (ids = (ids + 37) % 251) + 1 }, uVC: { value: o.vc ? 1 : 0 }, uBend: { value: o.bend ?? 0 }, uNoFog: { value: o.nofog ?? 0 }, uStreak: { value: o.streak ?? 0 }, uGrime: { value: o.grime ?? 0 }, uSoft: { value: o.soft ?? 0 }, uTile: { value: o.tile ?? 0 }, uWarm: { value: o.warm ?? 0 }, uFoam: { value: o.foam ? 1 : 0 }, uFace: { value: o.face ? 1 : o.eye ? -1 : 0 }, uFa: { value: new THREE.Vector4(...(o.face?.slice(0, 4) ?? [0, 0, 0, 0])) }, uFb: { value: new THREE.Vector4(...(o.face?.slice(4) ?? [0, 0, 0, 0])) }, uFoamC: { value: C(o.foam ?? '#fff') } };
   const m = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: u, vertexShader: VERT.replace(/attribute /g, "in ").replace(/varying /g, "out "), fragmentShader: FRAG, side: o.side ?? THREE.DoubleSide });
   m.defaultAttributeValues = { color: [1, 1, 1] }; all.push(m); return m;
 }
@@ -139,7 +147,8 @@ export class Painter {
     this.q1 = quad(`uniform sampler2D uG,uN; uniform vec2 uP; uniform float uW,uFogD,uLine; uniform vec3 uInk,uFog,uBg0,uBg1,uClC; uniform float uCl,uT,uHor;
 void main(){ vec4 c=texture(uG,u),n=texture(uN,u); float z=n.w; if(z<=0.){c.rgb=mix(uBg0,uBg1,smoothstep(uHor,1.,u.y)); if(uCl>0.){float y=max(u.y-uHor,.02); float q=fbm(vec3(u.x*2.2+uT*.02,y*5.5,uT*.03))+.35*fbm(vec3(u.x*6.+uT*.03,y*13.,2.)); c.rgb=mix(c.rgb,uClC*.75,uCl*st(.60,q,.02)); c.rgb=mix(c.rgb,uClC,uCl*st(.74,q,.02)); c.rgb=mix(c.rgb,uClC*1.25,uCl*st(.88,q,.02));} z=1e3;}
  float w=uW*(.95+.75*n3(vec3(u*vec2(14.,24.),1.)))*mix(1.35,.75,smoothstep(1.,14.,z))*1.25; float e=0.,nr=1e4; for(int i=0;i<8;i++){ float a=float(i)*.785398; vec2 d=vec2(cos(a),sin(a))*uP*w; vec4 m=texture(uN,u+d),m2=texture(uN,u-d); float y=m.w<=0.?1e3:m.w,y2=m2.w<=0.?1e3:m2.w; float ci=texture(uG,u+d).a;
-   nr=min(nr,y); float jump=smoothstep(.035,.07,(abs(y+y2-2.*z))/min(z,min(y,y2))); float id=abs(ci-c.a)>.5?1.:0.; float cr=smoothstep(.45,.75,1.-dot(normalize(n.xyz+1e-5),normalize(m.xyz+1e-5)))*step(.5,abs(float(z<900.)))*.85; e=max(e,max(max(jump,id),cr)); }
+   nr=min(nr,y); float jump=smoothstep(.035,.07,(abs(y+y2-2.*z))/min(z,min(y,y2))); float di=abs(ci-c.a),id=di>1.5?1.:di>.5?smoothstep(2.5,1.7,z):0.;  // neighbours one id apart (eye and lid) are only outlined close up
+   float cr=smoothstep(.45,.75,1.-dot(normalize(n.xyz+1e-5),normalize(m.xyz+1e-5)))*step(.5,abs(float(z<900.)))*.85; e=max(e,max(max(jump,id),cr)); }
  float f=exp(-min(z,nr)*uFogD); vec3 ik=mix(uFog*.75,uInk,f); c.rgb=mix(c.rgb,ik,e*uLine*mix(.35,1.,f)); o=vec4(c.rgb,1.); }`, this.ink);
     this.fin = { uC: { value: this.c.texture }, uT: world.uT, uPx: { value: new THREE.Vector2(w, h) }, uFade: { value: 0 }, uVig: { value: .55 }, uSat: { value: 1.08 } };
     this.q2 = quad(`uniform sampler2D uC; uniform vec2 uPx; uniform float uT,uFade,uVig,uSat; void main(){ vec2 p=.25/uPx; vec3 c=(texture(uC,u+p).rgb+texture(uC,u-p).rgb+texture(uC,u+vec2(p.x,-p.y)).rgb+texture(uC,u+vec2(-p.x,p.y)).rgb)*.25;

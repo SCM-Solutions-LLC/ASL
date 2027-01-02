@@ -10,4 +10,4 @@ Run in `henry-short/`, in this order (`K=kit_src/sunken-ship-survivor`):
 4. `covers.py` and `srt.py` make the covers and the subtitles.
 
 - `web/engine.js`: renderer, materials, light beams, particles, water. `web/figure.js`: posing. `web/props.js`: diver, tug, rooms, sea. `web/film.js`: the 27 shots; each starts on a spoken word from `timing.json`.
-- `body.py` builds `model/` from the MakeHuman base mesh and targets (CC0, github.com/makehumancommunity/mpfb2). The man is invented, not a likeness.
+- `body.py` builds `model/` from the MakeHuman base mesh and targets (CC0, github.com/makehumancommunity/mpfb2). Run `python body.py <makehuman dir> model man`, then the same with `diver`. The man is a painted likeness of Harrison Okene (build, round face, close crop, thin moustache and goatee), shaped by eye from published news photos; no photo is used in the render or kept here.
